@@ -51,7 +51,11 @@ export function actValue(act, words) {
  */
 export function actRow(act, words) {
   if (act.line) return act.line;
-  if (act.how === "absent") return words.absent?.[act.detail] ?? "";
+  if (act.how === "absent") {
+    const why = words.absent?.[act.detail];
+    if (!why) throw new Error(`A missed vote has no words for ${act.detail}.`);
+    return why;
+  }
   const came =
     act.how === "own-choice"
       ? words.ownChoice

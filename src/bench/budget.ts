@@ -14,6 +14,7 @@ import {
   officeById,
   servingTerms,
   servingTermsOf,
+  isOutsideOffice,
 } from "../core2/modules/offices";
 import { gameStartDate } from "../core2/game-start";
 import { appointmentsIn } from "../core2/modules/executive";
@@ -26,15 +27,21 @@ import { headsExecutive } from "../core2/offices-executives";
 const NAMES = lineNames.lines as Record<string, { name: string }>;
 
 /** The governments whose executive the person is, by the government's id. */
-function executiveOf(core: CoreState, personId: string): Set<string> {
+export function executiveOf(core: CoreState, personId: string): Set<string> {
   const api = coreAPI(core);
   const out = new Set<string>();
   for (const term of servingTermsOf(api, personId)) {
     const office = officeById(api, term.officeId);
     if (!office || !headsExecutive(office.kind)) continue;
+    // The world keeps the budget of one state, its own: another state's governor has no books here.
+    if (isOutsideOffice(api, office)) continue;
     // An office can name its city or municipio by another id than the government's.
     const government = governmentOfJurisdiction(api, office.jurisdiction);
-    if (government) out.add(government.id);
+    if (!government)
+      throw new Error(
+        `${office.id} heads ${office.jurisdiction}, which has no government.`,
+      );
+    out.add(government.id);
   }
   return out;
 }

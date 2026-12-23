@@ -50,7 +50,7 @@ import {
 import { officeById, termsOfPerson } from "../core2/modules/offices";
 import { billOf as legislatureBillOf } from "../core2/modules/legislature";
 import { deskVetoReasons } from "../core2/modules/office-day";
-import type { CoreState } from "../core2/types";
+import type { CoreAPI, CoreState } from "../core2/types";
 import {
   billOf,
   bodyOf,
@@ -114,8 +114,10 @@ import {
 import {
   committeeHeading,
   dutyLine,
+  dutyPeople,
   federalDutyLine,
   stateDutyLine,
+  stateDutyPeople,
 } from "./office-duties";
 import { letGoBy, oneForEachTalk } from "./office-told";
 import { headsExecutive } from "../core2/offices-executives";
@@ -819,6 +821,47 @@ function postCandidates(core: CoreState, person: string, post: string) {
     });
 }
 
+/** The government whose budget a state entry is about, by its id. */
+export function governmentFor(api: CoreAPI, jurisdiction: string): string {
+  const government = governmentOfJurisdiction(api, jurisdiction);
+  if (!government)
+    throw new Error(`No government keeps the budget of ${jurisdiction}.`);
+  return government.id;
+}
+
+/** The office stops with a screen of their own; every other one opens the desk. */
+const OWN_SCREEN: ReadonlySet<string> = new Set([
+  "office-day.meeting",
+  "office-day.desk",
+]);
+
+/**
+ * The people the duties on the desk are with, in the order it lists them: whoever is in the room
+ * while it asks. `reasons` are the open stop's own; with no duty stopped, nobody is.
+ */
+export function waitingPeople(
+  core: CoreState,
+  personId: string,
+  reasons: readonly string[],
+): string[] {
+  if (
+    !reasons.some(
+      (reason) => reason.startsWith("office-day.") && !OWN_SCREEN.has(reason),
+    )
+  )
+    return [];
+  const api = coreAPI(core);
+  const state = api.state.modules.has(OFFICE_DAY_STATE_MODULE_ID)
+    ? waitingEntries(api, personId).filter((entry) => entry.stop)
+    : [];
+  return [
+    ...new Set([
+      ...dutiesWaiting(api, personId).flatMap((duty) => dutyPeople(core, duty)),
+      ...state.flatMap((entry) => stateDutyPeople(core, personId, entry)),
+    ]),
+  ];
+}
+
 /** What waits on the player's answer now, each with its line from the calendar and its buttons. */
 export function ordersView(core: CoreState) {
   const api = coreAPI(core);
@@ -882,10 +925,7 @@ export function ordersView(core: CoreState) {
           ? (names[orderQuestionOf(entry.subject) ?? ""] ?? null)
           : null,
         governmentId:
-          stop === "budget-proposal"
-            ? (governmentOfJurisdiction(api, entry.subject)?.id ??
-              entry.subject)
-            : null,
+          stop === "budget-proposal" ? governmentFor(api, entry.subject) : null,
         candidates:
           stop === "appointment"
             ? postCandidates(core, person, entry.subject)

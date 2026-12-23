@@ -123,6 +123,27 @@ export function outletSaid(
     : name;
 }
 
+/** The people a local duty is with, by the record it comes from: the ones its line names and the room shows. */
+export function dutyPeople(core: CoreState, duty: Duty): string[] {
+  if (duty.kind === "office-hours")
+    return [
+      ...new Set(officeCases(core, duty.personId).map((row) => row.personId)),
+    ];
+  return duty.kind === "talk-to-colleague" ? [duty.targetId] : [];
+}
+
+/** The people a state officeholder's entry is with. A prisoner asking for clemency is not in the room. */
+export function stateDutyPeople(
+  core: CoreState,
+  personId: string,
+  entry: StateDayEntry,
+): string[] {
+  const api = coreAPI(core);
+  return entry.kind === "legislative-leaders"
+    ? [...legislativeLeaders(api, stateOfficeOf(api, personId)!.stateKey)]
+    : [];
+}
+
 /** What a local duty is, in the words of the record it comes from. */
 export function dutyLine(core: CoreState, duty: Duty): string {
   const api = coreAPI(core);
@@ -263,7 +284,7 @@ export function stateDutyLine(
         order: orderSaid(entry.subject),
       });
     case "legislative-leaders": {
-      const leaders = legislativeLeaders(api, office.stateKey);
+      const leaders = stateDutyPeople(core, personId, entry);
       return say(entry.kind, {
         names: leaders.length
           ? namesSaid(leaders.map((id) => personName(core, id)))

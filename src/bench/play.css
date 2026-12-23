@@ -2753,6 +2753,9 @@ body:not(.dev) .dev-only {
 #meeting-items > .meeting-note {
   margin: 0 0 12px;
 }
+#desk-items > .meeting-note {
+  margin: 0 16px 12px;
+}
 .meeting-item + .meeting-item {
   margin-top: 16px;
   padding-top: 14px;

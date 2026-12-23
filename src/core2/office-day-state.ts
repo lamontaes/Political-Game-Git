@@ -722,11 +722,6 @@ const petitioners = (api: CoreAPI, stateKey: string) =>
   );
 
 /**
- * The prisoner whose clemency the governor takes up on a review day: the one
- * who has served the largest share of their term and has not been reviewed
- * in the last `clemencyReviewMonths`.
- */
-/**
  * Whether the player's last word on a post or an order, inside the year, was to
  * leave it: it is not brought back to the desk each morning after that. Your
  * office still fills the post.
@@ -755,6 +750,11 @@ function setAside(
   );
 }
 
+/**
+ * The prisoner whose clemency the governor takes up on a review day: the one
+ * who has served the largest share of their term and has not been reviewed
+ * in the last `clemencyReviewMonths`.
+ */
 function clemencyDue(
   api: CoreAPI,
   governorId: string,

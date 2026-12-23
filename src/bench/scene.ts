@@ -12,7 +12,8 @@ import {
 import { backdropStaging } from "./staging";
 import { isOnShift } from "../director/shift";
 import type { CoreState, PersonId, PersonState } from "../core2/types";
-import { coreAPI, fillInPerson } from "../core2/state";
+import { coreAPI, fillInPerson, personOrFillIn } from "../core2/state";
+import { fullName } from "../english/said-as";
 import { residentsRuntime } from "../core2/modules/residents";
 import { HOUSING_MODULE_ID, dwellingKind } from "../core2/modules/housing";
 import type { PlayerPacketV1 } from "../core2/player-v1";
@@ -881,6 +882,31 @@ export function benchScene(
     backdrop,
     people,
     more,
+  };
+}
+
+/** The officeholder's own office while a duty waits on them, with the people the duty is with. */
+export function dutyScene(
+  core: CoreState,
+  personId: string,
+  waiting: readonly string[],
+  minuteOfDay: number,
+): BenchScene {
+  const place = workplaceOf(core, core.people.get(personId)!);
+  const backdrop = backdropFor(core, place, minuteOfDay, personId);
+  return {
+    place,
+    why: "office-duty",
+    backdrop,
+    ...peopleHere(core, backdrop.file, [
+      { id: personId, name: "", reason: "you" },
+      ...waiting.map((id) => {
+        // Someone still in the counts is filled in the moment they are met.
+        const person = personOrFillIn(core, id);
+        if (!person) throw new Error(`No record holds ${id}, who is waiting.`);
+        return { id, name: fullName(person), reason: "moment" as const };
+      }),
+    ]),
   };
 }
 

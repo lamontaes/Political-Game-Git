@@ -1631,17 +1631,22 @@ function atOrders() {
                   ...(nominee ? { nomineeId: nominee } : {}),
                 })}`,
               );
-              if (Array.isArray(next)) return draw(next);
+              if (Array.isArray(next)) {
+                // Whoever the next duty is with is who is there now.
+                if (next.length) await renderScene();
+                return draw(next);
+              }
               // Naming someone to a post asks them: the sit-down plays, then the desk
               // goes on with what is still waiting (brief J).
               if (next.packet) renderPacket(next.packet);
               show("desk", false);
               if (next.story) await showStory(next.story);
               draw(await api("/api/orders"));
-            } catch {
-              // The entry is no longer waiting (the day moved, or another stop cleared it): the
-              // desk redraws from what is waiting now, never a stale plate with a dead button.
-              draw(await api("/api/orders"));
+            } catch (error) {
+              // It did not happen: the desk stays as it is and says so at its top, as the meeting does.
+              show("desk", true);
+              $("desk-items").querySelector(".meeting-note")?.remove();
+              $("desk-items").prepend(prose(error.message, "meeting-note"));
             }
           };
           const press = (label, onClick) => {
