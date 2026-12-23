@@ -1,0 +1,390 @@
+{
+  "schema": "talk-claims/1",
+  "about": "What each spoken line claims, read by a person. A line's pieces, in order, are the whole line. A piece that states something about a person, a place or something that already happened names the record it rests on; any other piece says why it claims nothing. scripts/words/talk-claims.ts checks a talk against these. A line that is not here fails that check. Only the party's meeting invitation has been read so far.",
+  "lines": {
+    "scene-talk.narrate-narrate.the-phone-rings-it-s-name-who-chairs-the-party-party": [
+      {
+        "words": "The phone rings.",
+        "restsOn": {
+          "fact": "apart"
+        }
+      },
+      {
+        "words": "It's {name}, who chairs the {party}.",
+        "restsOn": {
+          "cause": "chairId",
+          "is": "speaker"
+        }
+      }
+    ],
+    "scene-talk.narrate-narrate.name-from-the-party-party-is-on-the-line": [
+      {
+        "words": "{name}, from the {party},",
+        "restsOn": {
+          "cause": "chairId",
+          "is": "speaker"
+        }
+      },
+      {
+        "words": "is on the line.",
+        "restsOn": {
+          "fact": "apart"
+        }
+      }
+    ],
+    "scene-talk.narrate-narrate.your-phone-lights-up-with-a-call-from-name-at-the-party-party": [
+      {
+        "words": "Your phone lights up with a call",
+        "restsOn": {
+          "fact": "apart"
+        }
+      },
+      {
+        "words": "from {name} at the {party}.",
+        "restsOn": {
+          "cause": "chairId",
+          "is": "speaker"
+        }
+      }
+    ],
+    "scene-talk.open-greet.hello-it-s-name-have-you-got-a-minute": [
+      {
+        "words": "Hello, it's {name}.",
+        "restsOn": {
+          "fact": "name"
+        }
+      },
+      {
+        "words": "Have you got a minute?",
+        "claimsNothing": "question"
+      }
+    ],
+    "scene-talk.open-greet.hi-it-s-name-with-the-party-party-is-this-a-good-time": [
+      {
+        "words": "Hi, it's {name} with the {party}.",
+        "restsOn": {
+          "cause": "chairId",
+          "is": "speaker"
+        }
+      },
+      {
+        "words": "Is this a good time?",
+        "claimsNothing": "question"
+      }
+    ],
+    "scene-talk.open-greet.it-s-name-i-hope-i-m-not-catching-you-at-a-bad-moment": [
+      {
+        "words": "It's {name}.",
+        "restsOn": {
+          "fact": "name"
+        }
+      },
+      {
+        "words": "I hope I'm not catching you at a bad moment.",
+        "claimsNothing": "courtesy"
+      }
+    ],
+    "scene-talk.state-request.we-re-holding-the-party-party-s-meeting-on-day-and-i-d-like-you-to-come": [
+      {
+        "words": "We're holding the {party}'s meeting on {day},",
+        "restsOn": {
+          "cause": "meetingDate"
+        }
+      },
+      {
+        "words": "and I'd like you to come.",
+        "claimsNothing": "feeling"
+      }
+    ],
+    "scene-talk.state-request.the-party-party-meets-on-day-will-you-come-i-d-like-you-there": [
+      {
+        "words": "The {party} meets on {day}.",
+        "restsOn": {
+          "cause": "meetingDate"
+        }
+      },
+      {
+        "words": "Will you come?",
+        "claimsNothing": "question"
+      },
+      {
+        "words": "I'd like you there.",
+        "claimsNothing": "feeling"
+      }
+    ],
+    "scene-talk.state-request.i-m-calling-to-ask-you-to-the-party-party-s-next-meeting-on-day": [
+      {
+        "words": "I'm calling to ask you",
+        "restsOn": {
+          "cause": "askedId",
+          "is": "listener"
+        }
+      },
+      {
+        "words": "to the {party}'s next meeting, on {day}.",
+        "restsOn": {
+          "cause": "meetingDate"
+        }
+      }
+    ],
+    "scene-talk.state-request.the-party-party-meets-on-day-and-anyone-is-welcome-i-d-like-you-to-come-and-see": [
+      {
+        "words": "The {party} meets on {day},",
+        "restsOn": {
+          "cause": "meetingDate"
+        }
+      },
+      {
+        "words": "and anyone is welcome.",
+        "claimsNothing": "rule"
+      },
+      {
+        "words": "I'd like you to come and see what it's like.",
+        "claimsNothing": "feeling"
+      },
+      {
+        "words": "Going wouldn't sign you up for anything.",
+        "claimsNothing": "rule"
+      }
+    ],
+    "scene-talk.state-request.i-m-calling-to-invite-you-to-the-party-party-s-meeting-on-day-you-don-t-have-to": [
+      {
+        "words": "I'm calling to invite you",
+        "restsOn": {
+          "cause": "askedId",
+          "is": "listener"
+        }
+      },
+      {
+        "words": "to the {party}'s meeting on {day}.",
+        "restsOn": {
+          "cause": "meetingDate"
+        }
+      },
+      {
+        "words": "You don't have to be a member to come, and coming doesn't make you one.",
+        "claimsNothing": "rule"
+      }
+    ],
+    "scene-talk.state-request.we-meet-on-day-and-you-d-be-welcome-whether-you-re-a-member-or-not-would-you-com": [
+      {
+        "words": "We meet on {day},",
+        "restsOn": {
+          "cause": "meetingDate"
+        }
+      },
+      {
+        "words": "and you'd be welcome whether you're a member or not.",
+        "claimsNothing": "rule"
+      },
+      {
+        "words": "Would you come?",
+        "claimsNothing": "question"
+      }
+    ],
+    "scene-talk.reply-ask.what-goes-on-at-a-party-party-meeting": [
+      {
+        "words": "What goes on at a {party} meeting?",
+        "claimsNothing": "question"
+      }
+    ],
+    "scene-talk.reply-ask.who-comes-to-the-party-party-s-meetings": [
+      {
+        "words": "Who comes to the {party}'s meetings?",
+        "claimsNothing": "question"
+      }
+    ],
+    "scene-talk.reply-ask.what-would-you-want-from-me-there-on-day": [
+      {
+        "words": "What would you want from me there on {day}?",
+        "claimsNothing": "question"
+      }
+    ],
+    "scene-talk.reply-agree.yes-i-ll-come-on-day": [
+      {
+        "words": "Yes, I'll come on {day}.",
+        "claimsNothing": "promise"
+      }
+    ],
+    "scene-talk.reply-agree.i-ll-be-there-on-day-thank-you-for-calling-name": [
+      {
+        "words": "I'll be there on {day}.",
+        "claimsNothing": "promise"
+      },
+      {
+        "words": "Thank you for calling, {name}.",
+        "restsOn": {
+          "fact": "apart"
+        }
+      }
+    ],
+    "scene-talk.reply-agree.okay-count-me-in-for-day": [
+      {
+        "words": "Okay, count me in for {day}.",
+        "claimsNothing": "promise"
+      }
+    ],
+    "scene-talk.reply-decline.thank-you-for-asking-name-but-i-can-t-make-it-on-day": [
+      {
+        "words": "Thank you for asking, {name},",
+        "restsOn": {
+          "said": "state-request"
+        }
+      },
+      {
+        "words": "but I can't make it on {day}.",
+        "claimsNothing": "refusal"
+      }
+    ],
+    "scene-talk.reply-decline.i-m-not-ready-for-that-name-thank-you-for-thinking-of-me": [
+      {
+        "words": "I'm not ready for that, {name}. Thank you for thinking of me.",
+        "claimsNothing": "refusal"
+      }
+    ],
+    "scene-talk.reply-decline.i-d-rather-not-come-to-a-party-party-meeting-i-hope-you-understand": [
+      {
+        "words": "I'd rather not come to a {party} meeting. I hope you understand.",
+        "claimsNothing": "refusal"
+      }
+    ],
+    "scene-talk.follow-answer.people-from-the-party-party-in-place-get-together-and-talk-about-what-s-coming-u": [
+      {
+        "words": "People from the {party} in {place} get together",
+        "restsOn": {
+          "world": "party-has-people-here"
+        }
+      },
+      {
+        "words": "and talk about what's coming up. You'd sit and listen, and meet whoever's there.",
+        "claimsNothing": "rule"
+      }
+    ],
+    "scene-talk.follow-answer.people-from-the-party-party-in-place-get-together-and-talk-about-what-s-coming-u-2": [
+      {
+        "words": "People from the {party} in {place} get together",
+        "restsOn": {
+          "world": "party-has-people-here"
+        }
+      },
+      {
+        "words": "and talk about what's coming up. You can just listen, and going doesn't sign you up for anything.",
+        "claimsNothing": "rule"
+      }
+    ],
+    "scene-talk.follow-answer.people-from-the-party-party-in-place-it-s-a-good-way-to-meet-them-and-they-d-lik": [
+      {
+        "words": "People from the {party} in {place}.",
+        "restsOn": {
+          "world": "party-has-people-here"
+        }
+      },
+      {
+        "words": "It's a good way to meet them, and they'd like to meet you.",
+        "claimsNothing": "opinion"
+      }
+    ],
+    "scene-talk.follow-answer.just-that-you-come-and-sit-with-us-nothing-else-is-asked-of-you-on-day": [
+      {
+        "words": "Just that you come and sit with us. Nothing else is asked of you on {day}.",
+        "claimsNothing": "rule"
+      }
+    ],
+    "scene-talk.follow-press.would-you-think-about-it-the-meeting-is-on-day-and-you-can-still-change-your-min": [
+      {
+        "words": "Would you think about it? You can still change your mind any time before {day}.",
+        "claimsNothing": "rule"
+      }
+    ],
+    "scene-talk.follow-press.you-d-only-have-to-sit-and-listen-on-day-could-you-try-one": [
+      {
+        "words": "You'd only have to sit and listen on {day}. Could you try one?",
+        "claimsNothing": "rule"
+      }
+    ],
+    "scene-talk.follow-press.you-wouldn-t-be-signing-anything-and-you-can-leave-whenever-you-like-on-day": [
+      {
+        "words": "You wouldn't be signing anything, and you can leave whenever you like on {day}.",
+        "claimsNothing": "rule"
+      }
+    ],
+    "scene-talk.reply-agree.that-sounds-fine-i-ll-come-on-day": [
+      {
+        "words": "That sounds fine. I'll come on {day}.",
+        "claimsNothing": "promise"
+      }
+    ],
+    "scene-talk.reply-decline.that-s-still-not-for-me-name-but-thank-you-for-explaining": [
+      {
+        "words": "That's still not for me, {name},",
+        "claimsNothing": "refusal"
+      },
+      {
+        "words": "but thank you for explaining.",
+        "restsOn": {
+          "said": "follow-answer"
+        }
+      }
+    ],
+    "scene-talk.follow-thank.good-we-ll-see-you-on-day": [
+      {
+        "words": "Good. We'll see you on {day}.",
+        "claimsNothing": "courtesy"
+      }
+    ],
+    "scene-talk.follow-thank.thank-you-it-means-a-lot-that-you-d-come-on-day": [
+      {
+        "words": "Thank you. It means a lot that you'd come on {day}.",
+        "claimsNothing": "feeling"
+      }
+    ],
+    "scene-talk.follow-accept.i-understand-the-offer-stands-if-you-change-your-mind-before-day": [
+      {
+        "words": "I understand. The offer stands if you change your mind before {day}.",
+        "claimsNothing": "promise"
+      }
+    ],
+    "scene-talk.close-thank.thank-you-i-m-glad-you-ll-come-on-day": [
+      {
+        "words": "Thank you. I'm glad you'll come on {day}.",
+        "claimsNothing": "feeling"
+      }
+    ],
+    "scene-talk.close-promise.i-ll-look-for-you-when-you-get-there-on-day": [
+      {
+        "words": "I'll look for you when you get there on {day}.",
+        "claimsNothing": "promise"
+      }
+    ],
+    "scene-talk.close-accept.then-i-ll-leave-it-there-thank-you-for-hearing-me-out-about-the-party-party": [
+      {
+        "words": "Then I'll leave it there.",
+        "claimsNothing": "promise"
+      },
+      {
+        "words": "Thank you for hearing me out about the {party}.",
+        "restsOn": {
+          "said": "state-request"
+        }
+      }
+    ],
+    "scene-talk.close-warn.then-i-won-t-ask-again-about-day-the-door-is-open-if-you-change-your-mind": [
+      {
+        "words": "Then I won't ask again about {day}. The door is open if you change your mind.",
+        "claimsNothing": "promise"
+      }
+    ],
+    "scene-talk.close-press.think-about-it-before-day-and-call-me-if-you-d-like-to-come": [
+      {
+        "words": "Think about it before {day}, and call me if you'd like to come.",
+        "claimsNothing": "ask"
+      }
+    ],
+    "scene-talk.close-warn.don-t-wait-too-long-the-meeting-is-on-day": [
+      {
+        "words": "Don't wait too long to decide. Let me know before {day}.",
+        "claimsNothing": "ask"
+      }
+    ]
+  }
+}
