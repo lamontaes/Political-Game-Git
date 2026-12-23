@@ -9,7 +9,6 @@ import {
   seatAct,
 } from "../legislature";
 import {
-  meetingSceneView,
   meetingItem,
   meetingSpeak,
   meetingAttend,
@@ -26,7 +25,7 @@ import type { PersonId } from "../../core2/types";
 import { applyForOpeningAs, leaveJobAs } from "../openings";
 import { officeCases, decideCase } from "../office-cases";
 import type { Route } from "../session-state";
-import { requireCore, shownMinute, sitDown, state } from "../session-state";
+import { meetingNow, requireCore, sitDown, state } from "../session-state";
 
 export const meetingRoutes: readonly Route[] = [
   {
@@ -69,11 +68,7 @@ export const meetingRoutes: readonly Route[] = [
       send(
         200,
         state.player?.personId
-          ? meetingSceneView(
-              requireCore(),
-              state.player.personId,
-              shownMinute() ?? 18 * 60,
-            )
+          ? meetingNow(requireCore(), state.player.personId as PersonId)
           : null,
       );
       return;
@@ -90,14 +85,7 @@ export const meetingRoutes: readonly Route[] = [
         url.searchParams.get("billId") ?? "",
         url.searchParams.get("vote") ?? "",
       );
-      send(
-        200,
-        meetingSceneView(
-          requireCore(),
-          state.player.personId,
-          shownMinute() ?? 18 * 60,
-        ),
-      );
+      send(200, meetingNow(requireCore(), state.player.personId as PersonId));
       return;
     },
   },
@@ -112,14 +100,7 @@ export const meetingRoutes: readonly Route[] = [
         url.searchParams.get("billId") ?? "",
         url.searchParams.get("position") ?? "",
       );
-      send(
-        200,
-        meetingSceneView(
-          requireCore(),
-          state.player.personId,
-          shownMinute() ?? 18 * 60,
-        ),
-      );
+      send(200, meetingNow(requireCore(), state.player.personId as PersonId));
       return;
     },
   },

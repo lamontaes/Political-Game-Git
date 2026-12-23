@@ -8,6 +8,7 @@
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
+import { playThroughOpening } from "./opening.mjs";
 const SHOTS = process.env.SHOTS_DIR;
 /** Longest the way to a meeting may take: under the job step's own limit, so a stuck day is named. */
 const LIMIT = 5 * 60000;
@@ -91,12 +92,7 @@ try {
     "Player:",
     names[at],
   );
-  for (let i = 0; i < 20; i += 1) {
-    if (await visible("talk-next")) await press(page.locator("#talk-next"));
-    else if (await visible("continue")) await press(page.locator("#continue"));
-    else if (!(await page.locator("#week").isDisabled())) break;
-    await page.waitForTimeout(800);
-  }
+  await playThroughOpening(page);
   // Draft the first bill the body has the power to pass.
   await page
     .locator('#rings [data-tab="politics"]')

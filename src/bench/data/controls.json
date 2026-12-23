@@ -170,7 +170,8 @@
   },
   "opening": {
     "news": "News",
-    "closeNews": "Close the news"
+    "closeNews": "Close the news",
+    "closeYou": "Close"
   },
   "person": {
     "whoIs": "Who {lower} is",
@@ -614,6 +615,13 @@
       "item-veto": "veto items in a bill"
     },
     "townActDetail": {
+      "case": {
+        "help": "helped",
+        "decline": "turned away"
+      },
+      "talk-to-colleague": {
+        "asked": "asked"
+      },
       "attend": {
         "0": "nothing was on the agenda",
         "attend:items": "items were on the agenda"

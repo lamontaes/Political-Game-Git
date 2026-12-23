@@ -156,7 +156,7 @@ import { bargainFacts } from "./bargain-facts";
 import bargainReasons from "./data/bargain-reasons.json" with { type: "json" };
 import { voteStandFacts } from "./vote-stand-facts";
 import { custodyFacts } from "./custody-facts";
-import { meetingFacts } from "./meeting-facts";
+import { meetingFacts, partySaid } from "./meeting-facts";
 import { quarrelFacts } from "./quarrel-facts";
 import { lastDayFacts } from "./last-day-facts";
 import { promiseSubject } from "./promise-talk";
@@ -350,10 +350,12 @@ export function purposeScene(
     variant?: string;
     /** Only looking: what a door would say does not count as said to the doors after it. */
     look?: boolean;
+    /** The moment, for one weighed ahead of its record and not on the ledger. */
+    moment?: Moment;
   } = {},
 ): PurposeSceneResult | null {
   const book = director.ledger.people.get(personId);
-  const moment = book?.momentsById.get(entry.momentId);
+  const moment = options.moment ?? book?.momentsById.get(entry.momentId);
   if (!moment) return null;
   // Each scene the moment stages is its own exchange, about its own record.
   const units = entry.bindings.flatMap((binding) => {
@@ -2253,10 +2255,9 @@ function composeBinding(
   // engine writes yet. stopgapId: SG-WORDS-recall-promise-record
 
   // A chair asking a member to run: the party the record names, by its name.
-  // The lines say "the {party} Party", so a name that already ends in "Party" is given without it.
   if (type.purpose === "ask-to-run" && typeof said.party === "string")
     facts.party = {
-      text: said.party.replace(/\s+party$/i, ""),
+      text: partySaid(said.party),
       sourceRecordIds: [moment.causeId],
     };
 
@@ -2266,7 +2267,7 @@ function composeBinding(
   if (record?.kind === "party-meeting-invited") {
     if (typeof said.party === "string")
       facts.party = {
-        text: said.party.replace(/\s+party$/i, ""),
+        text: partySaid(said.party),
         sourceRecordIds: [moment.causeId],
       };
     if (typeof said.meetingDate === "string")
@@ -2281,7 +2282,7 @@ function composeBinding(
   // Joining a party: the party the record names, by its name.
   if (type.purpose === "party-welcome" && typeof said.party === "string") {
     facts.party = {
-      text: said.party.replace(/\s+party$/i, ""),
+      text: partySaid(said.party),
       sourceRecordIds: [moment.causeId],
     };
     // What the party holds and runs in this place, from the offices' terms and
