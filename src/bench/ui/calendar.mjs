@@ -23,6 +23,7 @@ const dayIcon = (kind) =>
     "filing-deadline": "deadline",
     primary: "election",
     election: "election",
+    home: "deadline",
     holiday: "meeting",
   })[kind] ?? "meeting";
 
@@ -31,6 +32,7 @@ const dayIcon = (kind) =>
 // hide them if you want"); the key above the month names them and hides them.
 const GROUPS = [
   { key: "duty", kinds: ["duty"] },
+  { key: "home", kinds: ["home"] },
   { key: "birthday", kinds: ["birthday", "your-birthday"] },
   { key: "deadline", kinds: ["filing-opens", "filing-deadline"] },
   { key: "election", kinds: ["primary", "election"] },

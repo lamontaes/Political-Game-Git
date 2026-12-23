@@ -119,6 +119,112 @@ export function openEvictionCaseOf(
   ).find((row) => row.open === true);
 }
 
+/** The rent a household owes next, from its open lease: the day, the month's rent, and what is still owed from before. */
+export interface RentAhead {
+  readonly leaseId: string;
+  readonly dueAt: string;
+  readonly rentMinor: number;
+  /** What earlier due dates left unpaid, asked for again with the next rent, and the day the first of it went unpaid. */
+  readonly behind?: { readonly owedMinor: number; readonly since: string };
+}
+
+/** The next rent of each open lease a household holds; none for an owner or a household with no home. */
+export function rentAheadOf(
+  api: CoreAPI,
+  householdId: string,
+): readonly RentAhead[] {
+  const { contracts, obligationsByHousehold } = (api.state as CoreState)
+    .finance;
+  return [...(obligationsByHousehold.get(householdId) ?? [])]
+    .filter((id) => id.startsWith("lease:"))
+    .map((id) => contracts.get(id)!)
+    .filter((row) => !row.endedAt)
+    .map((row) => {
+      const next = {
+        leaseId: row.id,
+        dueAt: row.dueAt,
+        rentMinor: row.amountMinor,
+      };
+      if (row.arrearsMinor <= 0) return next;
+      if (!row.firstUnpaidAt)
+        throw new Error(
+          `Rent is owed on ${row.id} with no day it went unpaid.`,
+        );
+      return {
+        ...next,
+        behind: { owedMinor: row.arrearsMinor, since: row.firstUnpaidAt },
+      };
+    });
+}
+
+/** The next dated step of a household's eviction case. */
+export interface EvictionStepAhead {
+  readonly caseId: string;
+  /**
+   * `pay-by`: the notice's last day, and paying stops the case; `notice-ends`: its last day where
+   * the law gives no right to pay and stay; `hearing`; `move-out`: the day the home is lost;
+   * `plan-payment`: an installment of the plan agreed at the hearing.
+   */
+  readonly step:
+    "pay-by" | "notice-ends" | "hearing" | "move-out" | "plan-payment";
+  readonly date: string;
+  /** The rent still owed, or for a plan the installment due. */
+  readonly amountMinor: number;
+}
+
+/**
+ * What a household's open eviction case does next and when, from the date the housing engine set for
+ * it. None with no case, or once the rent is paid before a judgment: the engine closes that case
+ * when its day comes, so the day asks nothing.
+ */
+export function evictionStepAheadOf(
+  api: CoreAPI,
+  householdId: string,
+): EvictionStepAhead | undefined {
+  const row = openEvictionCaseOf(api, householdId) as
+    | (EvictionCaseRow & {
+        readonly leaseId: string;
+        readonly stage: string;
+        readonly cureBy?: string;
+        readonly hearingAt?: string;
+        readonly removalAt?: string;
+        readonly planInstallmentMinor?: number;
+        readonly planPaymentsMade?: number;
+        readonly law: { readonly cureAllowed: boolean };
+      })
+    | undefined;
+  if (!row) return undefined;
+  const lease = (api.state as CoreState).finance.contracts.get(row.leaseId);
+  // The household left this lease another way; the engine closes the case on its next day.
+  if (!lease || lease.endedAt) return undefined;
+  const owed = lease.arrearsMinor;
+  const at = (
+    step: EvictionStepAhead["step"],
+    date: string | undefined,
+    amountMinor = owed,
+  ): EvictionStepAhead => {
+    if (!date)
+      throw new Error(`${row.id} is at ${row.stage} with no date set.`);
+    return { caseId: row.id, step, date, amountMinor };
+  };
+  if (row.stage === "judgment") return at("move-out", row.removalAt);
+  if (owed <= 0) return undefined;
+  if (row.stage === "notice")
+    return at(row.law.cureAllowed ? "pay-by" : "notice-ends", row.cureBy);
+  if (row.stage === "filed") return at("hearing", row.hearingAt);
+  if (row.stage === "settled")
+    return at(
+      "plan-payment",
+      api
+        .moduleCalendar(HOUSING_ID)
+        .get(`plan:${row.id}:${Number(row.planPaymentsMade) + 1}`)?.date,
+      Math.min(owed, Number(row.planInstallmentMinor)),
+    );
+  throw new Error(
+    `${row.id} is open at a stage with no next day: ${row.stage}.`,
+  );
+}
+
 /** Every open eviction case on a counted household, oldest notice first. */
 export function openCountedEvictionCases(
   api: CoreAPI,

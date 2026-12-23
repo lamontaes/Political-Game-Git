@@ -12,6 +12,7 @@ import {
 } from "../core2/modules/office-day";
 import { officeById, townSeats } from "../core2/modules/offices";
 import { executiveRow } from "../core2/offices-executives";
+import { evictionStepAheadOf, rentAheadOf } from "../core2/housing-reads";
 import { officeDutyItems } from "./office-duties";
 import { wordArchiveStory, wordPrintedStory } from "./archive-words";
 import { snapshotExplicitControlV1 } from "../core2/player-control-state-v1";
@@ -35,6 +36,7 @@ import {
 } from "../english/screen-words";
 import type { CoreState, LogRecord } from "../core2/types";
 import { freshSince, storiesHeard } from "../core2/modules/news";
+import { dateWords, moneyWords } from "../english/plain-words.mjs";
 
 const ELECTIONS = "core2-elections-v1";
 // Engineering window for the calendar screen, not a model value.
@@ -147,9 +149,56 @@ export function filingNotices(
   return out;
 }
 
+/** The kind the days of a person's home share on the month and in its key. */
+const HOME_KIND = "home";
+
+/**
+ * The days a household can lose its home by missing: its next rent, with what it still owes from
+ * before, and the next day of an eviction. Every one has to be said, so a day the bank has no line
+ * for is an error.
+ */
+function homeDays(core: CoreState, householdId: string): CalendarItem[] {
+  const api = coreAPI(core);
+  const say = (
+    move: string,
+    date: string,
+    recordId: string,
+    facts: Record<string, string>,
+  ): CalendarItem => {
+    const line = screenPick(
+      "calendar",
+      screenWays("calendar", `calendar.${move}.1`),
+      facts,
+      { momentKey: `${recordId}:${date}`, sourceIds: [recordId] },
+    )?.text;
+    if (!line) throw new Error(`The calendar has no line for ${move}.`);
+    return { date, kind: HOME_KIND, line, own: true, recordIds: [recordId] };
+  };
+  const rent = rentAheadOf(api, householdId).map((lease) =>
+    lease.behind
+      ? say("rent-behind", lease.dueAt, lease.leaseId, {
+          rent: moneyWords(lease.rentMinor),
+          owed: moneyWords(lease.behind.owedMinor),
+          since: dateWords(lease.behind.since, { year: core.date }),
+        })
+      : say("rent-due", lease.dueAt, lease.leaseId, {
+          rent: moneyWords(lease.rentMinor),
+        }),
+  );
+  const next = evictionStepAheadOf(api, householdId);
+  return next
+    ? [
+        ...rent,
+        say(`eviction-${next.step}`, next.date, next.caseId, {
+          owed: moneyWords(next.amountMinor),
+        }),
+      ]
+    : rent;
+}
+
 /**
  * The dated things ahead of a person that they act on or feel: the filing dates and
- * elections of the races here, and their family's birthdays. Seats of one office that
+ * elections of the races here, their home's rent and any eviction, and their family's birthdays. Seats of one office that
  * share a date are one line; a race the person has filed in is theirs.
  */
 export function calendarItems(
@@ -264,6 +313,12 @@ export function calendarItems(
       own: true,
       recordIds: [person.id],
     });
+  if (person)
+    items.push(
+      ...homeDays(core, person.householdId).filter((item) =>
+        inWindow(item.date),
+      ),
+    );
   // Birthdays only for the household and close kin (owner, Nov 1: "it's just
   // people's birthdays"): the people who live with the person, and parents,
   // children, siblings and a partner by the closeness table's own marking of
