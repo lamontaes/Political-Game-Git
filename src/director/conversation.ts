@@ -139,7 +139,7 @@ import {
   townFigureWords,
 } from "../english/question-names";
 import { lawInForce } from "../core2/modules/laws";
-import { LEGISLATURE_MODULE_ID } from "../core2/modules/legislature";
+import { LEGISLATURE_MODULE_ID, vetoed } from "../core2/modules/legislature";
 import {
   asksQuestion,
   composedConversationBank,
@@ -2223,7 +2223,8 @@ function governmentNews(
       facts.motion === "adopt" &&
       Number(facts.yes ?? zero) > Number(facts.no ?? zero)
     ) {
-      // An ordinance the local body passed, from the story read.
+      // An ordinance the local body passed, from the story read; one vetoed since is not told as done.
+      if (facts.billId && vetoed(api, facts.billId)) continue;
       const body = facts.level
         ? (saidAsData.deciders as Readonly<Record<string, string>>)[facts.level]
         : undefined;
@@ -2492,6 +2493,13 @@ function printedSubject(
     // The policy question the story is about, as people say it, where the
     // story names one ("a mileage fee in place of the fuel tax").
     const reported = storyEvent(core, story);
+    // A bill passed and then vetoed is not told as passed, nor as still to be voted.
+    if (
+      reported?.event === "passed" &&
+      story.facts.billId &&
+      vetoed(coreAPI(core as CoreState), story.facts.billId)
+    )
+      return null;
     // A budget line moved is told by what happened to the money: more or
     // less for what the line pays for, never by the proposal the question
     // names; its row says which way (the sign of the change).

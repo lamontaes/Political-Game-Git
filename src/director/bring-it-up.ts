@@ -16,7 +16,11 @@ import {
   outletsHere,
   printedStoryOf,
 } from "../core2/modules/press";
-import { LEGISLATURE_MODULE_ID, billOf } from "../core2/modules/legislature";
+import {
+  LEGISLATURE_MODULE_ID,
+  billOf,
+  vetoed,
+} from "../core2/modules/legislature";
 import { applyCoreEvent, coreAPI } from "../core2/state";
 import { decisionLean } from "../core2/trait-decisions";
 import { partyLean } from "../core2/modules/campaigns";
@@ -238,6 +242,8 @@ function ownBillVote(
   // Theirs only when they sponsored it: a vote they merely cast on another's
   // bill is not "your ordinance".
   if (bill?.sponsorId !== listenerId) return null;
+  // A bill its body passed and an executive vetoed is neither passed nor failed.
+  if (outcome === "passed" && vetoed(api, billId)) return null;
   return outcome && form ? { outcome, form, recordId: record.id } : null;
 }
 
