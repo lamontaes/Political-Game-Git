@@ -16,9 +16,12 @@ import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import {
+  ELECTIONS_MODULE_ID,
   fileCandidacy,
   openContests,
   playerMayFileFor,
+  playerRaceReachable,
+  type ContestRow,
 } from "../../../src/core2/modules/elections";
 import { coreAPI } from "../../../src/core2/state";
 import type { PersonId } from "../../../src/core2/types";
@@ -48,8 +51,8 @@ const ALWAYS: readonly Kind[] = [
   "volunteer-offer",
   "party-meeting-invite",
 ];
-/** A debate is asked once a race, so its standing no is the meetings test's. */
-const REFUSABLE = ALWAYS.filter((kind) => kind !== "debate-invite");
+/** The ones a single race brings twice, so one can be given up and another can stand. */
+const REFUSABLE: readonly Kind[] = ["volunteer-offer", "party-meeting-invite"];
 
 it("a no given up in the same talk is a yes; a no that stands is a no", () => {
   setBookkeeping(false);
@@ -59,7 +62,7 @@ it("a no given up in the same talk is a yes; a no that stands is a no", () => {
   const reachedAll = () =>
     ALWAYS.every((kind) => gaveUp.has(kind)) &&
     REFUSABLE.every((kind) => stood.has(kind));
-  for (let draw = 0; draw < 8; draw += 1) {
+  for (let draw = 0; draw < 24; draw += 1) {
     const place = drawPlace(`${seed}:${draw}`, "a-later-yes-counts");
     const where = `${place.name} (${place.key}), seed ${seed}:${draw}`;
     const world = buildBenchWorld(place.seed, gameStartDate(), {
@@ -78,22 +81,30 @@ it("a no given up in the same talk is a yes; a no that stands is a no", () => {
     });
     director.watch(core, me);
     const api = coreAPI(core);
+    // Only a race of the first year is played: one two years off is not worth
+    // its days here, and another place is drawn.
+    const yearOn = addDays(makeIsoDate(core.date), 330);
+    const soon = (date: string) =>
+      date >= addDays(makeIsoDate(core.date), 77) && date <= yearOn;
     const next = (days: number) =>
       advanceCore(core, addDays(makeIsoDate(core.date), days));
     const open = () =>
       [...openContests(api)]
-        .filter(
-          (c) =>
-            c.electionDate >= addDays(makeIsoDate(core.date), 77) &&
-            playerMayFileFor(api, c.id),
-        )
+        .filter((c) => soon(c.electionDate) && playerMayFileFor(api, c.id))
         .sort(
           (a, b) =>
             a.electionDate.localeCompare(b.electionDate) ||
             a.id.localeCompare(b.id),
         )[0];
+    const ahead = (
+      api
+        .moduleState(ELECTIONS_MODULE_ID)
+        .table("contests")
+        .rows() as unknown as ContestRow[]
+    ).some((c) => soon(c.electionDate) && playerRaceReachable(api, c.id));
+    if (!ahead) continue;
     let contest = open();
-    for (let week = 0; week < 60 && !contest; week += 1) {
+    while (!contest && core.date < yearOn) {
       next(7);
       contest = open();
     }
@@ -252,4 +263,4 @@ it("a no given up in the same talk is a yes; a no that stands is a no", () => {
     REFUSABLE.filter((kind) => !stood.has(kind)),
     `no standing no, seed ${seed}: ${log.join("; ")}`,
   ).toEqual([]);
-}, 600_000);
+}, 900_000);
