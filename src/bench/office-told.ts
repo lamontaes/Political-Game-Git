@@ -1,6 +1,7 @@
 /**
  * What the player's office came to since a day, a line each: every duty done,
- * by them or left to their character, and every one let go by. Read from the
+ * by them or left to their character, and every one let go by, without the
+ * routine sittings (`ROUTINE`). Read from the
  * acts and the let-go records the office day keeps; the words are the labels
  * in controls.json, and nothing here is stored.
  */
@@ -294,7 +295,19 @@ export function actTold(core: CoreState, act: OfficeActRow): string | null {
   );
 }
 
-/** Everything the office came to from a day on, oldest first. */
+/**
+ * The sittings and meetings that come round most working days: Your office
+ * keeps each one, and telling them every day buried what the note is for
+ * (a state legislator got one on 28 of 42 days).
+ */
+const ROUTINE: ReadonlySet<string> = new Set([
+  "committee",
+  "interim-committee",
+  "caucus",
+  "legislative-leaders",
+]);
+
+/** What the office came to from a day on that the player would want told, oldest first. */
 export function officeTold(
   core: CoreState,
   personId: string,
@@ -305,6 +318,7 @@ export function officeTold(
   for (const act of oneForEachTalk(officeActsOf(api, personId))) {
     // What the office did before the game began has no record of its own to tell from.
     if (act.date < since || act.detail === OPENING_ACT) continue;
+    if (ROUTINE.has(act.kind)) continue;
     const said = actTold(core, act);
     if (!said) continue;
     out.push({

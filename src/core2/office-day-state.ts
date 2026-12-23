@@ -2141,8 +2141,8 @@ export const OFFICE_DAY_STATE_MODULE: CoreModule = {
     { kind: "appointment", byDefault: true },
     // The state budget the governor sends the legislature: the player writes the lines, the character does not.
     { kind: "budget-proposal", byDefault: true },
-    // A prisoner's petition: granted or turned down by the governor the player plays.
-    { kind: "clemency", byDefault: true },
+    // A prisoner's petition. Off until the question says what they did and what they have served (CTO, Dec 23, 2026).
+    { kind: "clemency", byDefault: false },
     // A legislator's day at the district office with cases open.
     { kind: "district-office", byDefault: true },
     // The routine sittings and meetings: only when the player asks.

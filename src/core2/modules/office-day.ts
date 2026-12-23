@@ -380,7 +380,8 @@ export const OFFICE_DAY_MODULE: CoreModule = {
     // work: the ones with something to decide stop them by default (CTO,
     // Dec 21, 2026), the routine ones when the player asks.
     { kind: "propose-budget", byDefault: true },
-    { kind: "name-department-head", byDefault: true },
+    // Off until the question shows the people the job could go to (CTO, Dec 23, 2026).
+    { kind: "name-department-head", byDefault: false },
     { kind: "state-of-the-city", byDefault: true },
     { kind: "town-hall", byDefault: true },
     { kind: "office-hours", byDefault: true },

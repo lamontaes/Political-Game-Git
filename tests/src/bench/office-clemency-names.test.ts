@@ -20,6 +20,7 @@ import { lawChain } from "../../../src/core2/modules/laws";
 import { waitingEntries } from "../../../src/core2/office-day-state";
 import { coreAPI } from "../../../src/core2/state";
 import {
+  askFor,
   imprison,
   leaveAll,
   playAs,
@@ -40,6 +41,7 @@ it(`a ruling on clemency is told by the prisoner's name, in the note and on Your
     });
     const { core, personId, where } = play;
     const api = coreAPI(core);
+    askFor(play, "clemency");
     // Three serve at once, so a wrong name is there to be said.
     const prisoners = [...core.people.values()]
       .filter(

@@ -28,6 +28,7 @@ import { townSeats } from "../../../src/core2/modules/offices";
 import { coreAPI } from "../../../src/core2/state";
 import type { PersonState } from "../../../src/core2/types";
 import {
+  askFor,
   imprison,
   playAs,
   playDays,
@@ -47,6 +48,7 @@ function governor(
   const passed: string[] = [];
   for (let draw = 0; draw < 12; draw += 1) {
     const play = playAs("governor", `${seed}:${why}:${draw}`);
+    askFor(play, "clemency");
     if (fits(play)) return play;
     passed.push(play.where);
   }

@@ -26,6 +26,7 @@ import { corePlaceByKey } from "../../src/core2/place-lookup";
 import { JUSTICE_MODULE_ID } from "../../src/core2/modules/justice";
 import { lawChain } from "../../src/core2/modules/laws";
 import { draftBill } from "../../src/core2/modules/legislature";
+import { setStops } from "../../src/core2/modules/office-day";
 import {
   isOutsideOffice,
   officeById,
@@ -106,6 +107,18 @@ export function playAs(
   }
   throw new Error(`No ${role} in ${passed.join("; ")}`);
 }
+
+/** Turns on "Stop me for" kinds that start off, as the player's switch does. */
+export const askFor = (
+  { core, personId }: OfficePlay,
+  ...kinds: string[]
+): void => {
+  setStops(
+    coreAPI(core),
+    personId,
+    Object.fromEntries(kinds.map((kind) => [kind, true])),
+  );
+};
 
 /** The player files a bill of theirs with their body, as Draft a bill does: its members are then theirs to talk to. False where they may file none. */
 export function fileABill({ core, personId }: OfficePlay): boolean {

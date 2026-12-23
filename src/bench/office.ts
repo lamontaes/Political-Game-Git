@@ -427,10 +427,10 @@ export const STOP_SWITCHES = [
     key: "address",
     kinds: ["state-of-the-city", "state-of-the-state", "joint-address"],
   },
-  {
-    key: "posts",
-    kinds: ["name-department-head", "appointment", "nomination"],
-  },
+  // A town's own jobs and a cabinet's are two questions with two defaults: one switch for both would
+  // read On while the seat's own question is off.
+  { key: "posts", kinds: ["name-department-head"] },
+  { key: "cabinet", kinds: ["appointment", "nomination"] },
   { key: "orders", kinds: ["executive-order"] },
   { key: "clemency", kinds: ["clemency"] },
   { key: "town-hall", kinds: ["town-hall"] },
@@ -471,7 +471,8 @@ function seatSwitches(api: ReturnType<typeof coreAPI>, personId: string) {
     desk: executive,
     budget: heads,
     address: heads,
-    posts: heads,
+    posts: executive && local,
+    cabinet: state === "governor" || federal?.kind === "president",
     orders: state === "governor",
     clemency: state === "governor",
     leaders: state === "governor",
