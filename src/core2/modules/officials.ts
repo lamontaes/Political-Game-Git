@@ -2107,7 +2107,8 @@ function tookOffice(api: CoreAPI, personId: string, seatId: string): void {
     districtLean: lean.lean,
     leanSource: lean.source,
     stateLean: stateLeanOf(facts.stateKey, api.state.seed),
-    serviceStart: api.state.date,
+    // A term that begins later (a President-elect's successor) is served from then.
+    serviceStart: term.startDate,
     nextElectionYear,
     termYears: facts.office.termYears,
     ended: null,
