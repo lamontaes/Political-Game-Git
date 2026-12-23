@@ -154,6 +154,7 @@ import {
 import { factsSetBy, type Fact } from "../english/scene-talk-words";
 import { bargainFacts } from "./bargain-facts";
 import bargainReasons from "./data/bargain-reasons.json" with { type: "json" };
+import { billBehind } from "./law-part";
 import { voteStandFacts } from "./vote-stand-facts";
 import { custodyFacts } from "./custody-facts";
 import { meetingFacts, partySaid } from "./meeting-facts";
@@ -828,21 +829,17 @@ function composeBinding(
   );
   // A law in force that a bill enacted (a story that it took effect): the
   // bill by its number, cited to the law and the bill.
-  if (!said.number && said.lawId && said.enactedBy) {
-    const bill = core.modules.has(LEGISLATURE_MODULE_ID)
-      ? billOf(coreAPI(core as CoreState), said.enactedBy)
-      : undefined;
-    if (bill?.number)
-      facts.bill = {
-        text: spokenDesignation(bill.number, bill.form.kind),
-        sourceRecordIds: [bill.id, said.lawId, moment.causeId],
-      };
-  }
+  const madeLaw = said.lawId ? billBehind(core, said) : undefined;
+  if (!said.number && said.lawId && madeLaw?.number)
+    facts.bill = {
+      text: spokenDesignation(madeLaw.number, madeLaw.form.kind),
+      sourceRecordIds: [madeLaw.id, said.lawId, moment.causeId],
+    };
   // What the asked person did on the cause's bill (or the bill that enacted
   // its law) and why, from their row of the roll (vote-stand-facts.ts), so no
   // line says the opposite of the vote and a "why" is answered by a reason
   // the record holds.
-  const votedOn = billId ?? said.enactedBy;
+  const votedOn = billId ?? madeLaw?.id;
   if (votedOn) voteStandFacts(core, facts, votedOn, askedId, moment.causeId);
   // The chair a committee's hold names, for a member who is asked to press them.
   const chair = said.chair

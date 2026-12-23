@@ -1,0 +1,184 @@
+/**
+ * Nobody who had a part in a law or a bill stops the player as someone who
+ * only read about it, and the player's own vote is found every time (played
+ * Dec 23: the chair signed on to the player's raise, voted for it, then said
+ * "Nobody asked people like me", and the player who wrote it could answer "I
+ * didn't vote on the law").
+ *
+ * Towns are drawn until one holds both cases from its own records: a member of
+ * the player's board who read the story of a law the board passed, and one who
+ * read the story of a bill it voted down.
+ */
+import { randomBytes } from "node:crypto";
+import { expect, it } from "vitest";
+import { seatAct, seatView } from "../../../src/bench/legislature";
+import { buildBenchWorld } from "../../../src/bench/world";
+import { drawPlace } from "../../../scripts/core2-year/place";
+import { setBookkeeping } from "../../../src/core2/bookkeeping";
+import { gameStartDate } from "../../../src/core2/game-start";
+import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
+import { advanceCore } from "../../../src/core2/life";
+import { lawRowById } from "../../../src/core2/modules/laws-reads";
+import {
+  castMemberVote,
+  LEGISLATURE_MODULE_ID,
+  votesOn,
+  type BillRow,
+} from "../../../src/core2/modules/legislature";
+import { NEWS_READ } from "../../../src/core2/modules/news";
+import { coreAPI } from "../../../src/core2/state";
+import type { CoreState, PersonId } from "../../../src/core2/types";
+import {
+  CIRCUMSTANCES,
+  circumstancePicks,
+  queuedOf,
+} from "../../../src/director/circumstance";
+import { billBehind, hadPartIn } from "../../../src/director/law-part";
+import type { Director } from "../../../src/director/ledger";
+import { voteStandFacts } from "../../../src/director/vote-stand-facts";
+import type { Fact } from "../../../src/english/scene-talk-words";
+
+const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
+const DRAWS = 12;
+const DAYS = 75;
+const ADULT = 18;
+
+/** The rows on which someone stops the player about a law or a vote they read of. */
+const STREET = CIRCUMSTANCES.rows
+  .filter((row) => row.typeKey === "constituent-stop")
+  .map((row) => row.id);
+
+/** Who the street rows cast for a record when only `may` can be cast. */
+function castFor(
+  core: CoreState,
+  director: Director,
+  me: PersonId,
+  recordId: string,
+  may: (id: PersonId) => boolean,
+) {
+  return circumstancePicks(
+    core,
+    director.ledger.people.get(me)!,
+    [queuedOf(core.durableLog.get(recordId)!)],
+    {
+      named: 1,
+      witnessed: 0.5,
+      tie: 1,
+      sociability: 0,
+      traitScale: 1,
+      newsTellerMinAge: ADULT,
+    },
+    {
+      importance: () => 0,
+      staged: new Set<string>(),
+      due: () => true,
+      castDue: may,
+    },
+  ).filter((pick) => STREET.includes(pick.row.id));
+}
+
+it(`a member who voted never stops you as someone who read about it, and your vote is found (seed ${seed})`, () => {
+  setBookkeeping(false);
+  const passed: string[] = [];
+  const met = new Set<string>();
+  for (let draw = 0; draw < DRAWS && met.size < 2; draw += 1) {
+    const place = drawPlace(`${seed}:${draw}`, "law-part");
+    const where = `${place.name} (${place.key}), seed ${seed}:${draw}`;
+    const { core, director } = buildBenchWorld(place.seed, gameStartDate(), {
+      twoLevel: true,
+      placeKey: place.key,
+    });
+    const api = coreAPI(core);
+    const me = [...core.people.values()]
+      .filter((p) => p.alive && p.id.startsWith("person_"))
+      .map((p) => p.id as PersonId)
+      .sort()
+      .find((id) => seatView(core, id).bodies.length > 0);
+    if (!me) {
+      passed.push(`${where}: nobody here sits on a body`);
+      continue;
+    }
+    core.playerId = me;
+    core.focusPersonIds.add(me);
+    director.watch(core, me);
+    const seat = seatView(core, me);
+    const mine: string[] = [];
+    for (const question of seat.questions) {
+      if (mine.length >= 8) break;
+      const bill = seatAct(core, me, {
+        kind: "draft",
+        officeId: seat.bodies[0]!.officeId,
+        question,
+        value: 1,
+      }) as { id: string; status: string };
+      if (bill.status === "blocked") continue;
+      castMemberVote(api, bill.id, me, "yes");
+      mine.push(bill.id);
+    }
+    for (let day = 0; day < DAYS && met.size < 2; day += 1) {
+      advanceCore(core, addDays(makeIsoDate(core.date), 1));
+      if (!core.people.get(me)?.alive) break;
+      for (const record of core.durableLog.values()) {
+        if (record.kind !== NEWS_READ || record.date !== core.date) continue;
+        const facts = (record.facts ?? {}) as Record<string, string>;
+        const law = facts.lawId ? lawRowById(api, facts.lawId) : undefined;
+        // Read apart from the code under test: the law row's bill, by its id.
+        const billId = facts.billId ?? law?.terms?.enactedByBill;
+        if (typeof billId !== "string" || !mine.includes(billId)) continue;
+        const bill = api
+          .moduleState(LEGISLATURE_MODULE_ID)
+          .table("bills")
+          .get(billId) as unknown as BillRow;
+        const kind = law ? "law" : bill.status === "failed" ? "lost" : null;
+        if (!kind || met.has(kind)) continue;
+        const roll = votesOn(api, billId);
+        if (!roll.some((row) => row.memberId === me)) continue;
+        const readers = (record.witnessIds ?? []).filter(
+          (id) => id !== me && core.people.get(id)?.alive,
+        );
+        const voter = (id: PersonId) =>
+          roll.some((row) => row.memberId === id && row.memberId !== me);
+        if (!readers.some(voter)) continue;
+        const told = `${where}: ${core.date}, ${kind} ${billId}`;
+        // The board's own members are refused, and a resident who had no part
+        // in it still comes.
+        expect(
+          castFor(core, director, me, record.id, voter).map((p) => p.castId),
+          `${told}: a member who voted on it`,
+        ).toEqual([]);
+        const outsider = castFor(
+          core,
+          director,
+          me,
+          record.id,
+          (id) => !voter(id),
+        );
+        if (!outsider.length) continue;
+        for (const pick of outsider)
+          expect(hadPartIn(core, facts, pick.castId), told).toBe(false);
+        // The player wrote it and voted yes, and the record's bill says so.
+        const said: Record<string, Fact> = {};
+        voteStandFacts(core, said, billBehind(core, facts)!.id, me, record.id);
+        for (const key of ["acted", "voted-yes", "wrote-bill"])
+          expect(said, `${told}: ${key}`).toHaveProperty(key);
+        // A member the roll names whose vote is gone is an error, not a
+        // "didn't vote".
+        const votes = api.moduleState(LEGISLATURE_MODULE_ID).table("votes");
+        const row = votes.get(`vote:${billId}:${me}`)!;
+        votes.remove(row.id);
+        expect(
+          () => voteStandFacts(core, {}, billId, me, record.id),
+          told,
+        ).toThrow(/no vote kept/);
+        votes.put(row);
+        met.add(kind);
+        process.stdout.write(
+          `LAW PART ${told}: readers who voted ${readers.filter(voter).length}, refused; ${outsider[0]!.castId} may come\n`,
+        );
+      }
+    }
+    if (met.size < 2)
+      passed.push(`${where}: met ${[...met].join(", ") || "neither"}`);
+  }
+  expect([...met].sort(), passed.join("; ")).toEqual(["law", "lost"]);
+}, 900_000);
