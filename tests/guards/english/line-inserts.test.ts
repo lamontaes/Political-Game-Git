@@ -328,3 +328,68 @@ describe("a listener's name is not tacked onto a line", () => {
     expect(pads("I'm for it.")).toBe(false);
   });
 });
+
+/**
+ * In a scene `{name}` is the person who came to ask and `{first}` is the one
+ * they asked, whoever is speaking (purpose-scene.ts sceneFacts). So the asker
+ * who says "This is {first}" gives the listener's name as their own, and the
+ * asker who says "Think about it, {name}" calls the listener by the asker's
+ * name. Both shipped (a reporter told Sam "This is Sam."), so each side is read
+ * for the two mistakes it can make.
+ */
+const SPEAKERS_OWN: Record<string, string> = { asker: "name", asked: "first" };
+const LISTENERS: Record<string, string> = { asker: "first", asked: "name" };
+
+/** What is wrong with the names in a scene line said by `role`, or null. */
+export function crossedNames(text: string, role: string): string | null {
+  const own = SPEAKERS_OWN[role];
+  const listener = LISTENERS[role];
+  if (!own || !listener) return null;
+  if (
+    new RegExp(
+      `\\b(?:this is|it['’]s|i['’]m|i am|my name is) \\{${listener}\\}`,
+      "i",
+    ).test(text) &&
+    !new RegExp(`\\bis this \\{${listener}\\}`, "i").test(text)
+  )
+    return "the speaker gives the listener's name as their own";
+  if (new RegExp(`, \\{${own}\\}(?=[,.!?])`).test(text))
+    return "the speaker calls the listener by the speaker's own name";
+  return null;
+}
+
+describe("a scene's speaker never crosses their name with the listener's", () => {
+  it("catches both mistakes and passes a real introduction", () => {
+    expect(crossedNames("This is {first}. I'm calling.", "asker")).toBeTruthy();
+    expect(crossedNames("Think about it, {name}.", "asker")).toBeTruthy();
+    expect(crossedNames("Thank you, {first}.", "asked")).toBeTruthy();
+    expect(crossedNames("This is {name}. I'm calling.", "asker")).toBeNull();
+    expect(crossedNames("Hello, is this {first}?", "asker")).toBeNull();
+    expect(crossedNames("Thank you, {name}.", "asked")).toBeNull();
+  });
+
+  it("finds neither in scene-talk.json", () => {
+    const parts = (
+      JSON.parse(
+        readFileSync(path.join(ROOT, BANK_DIR, "scene-talk.json"), "utf8"),
+      ) as {
+        parts: readonly {
+          key: string;
+          text: string;
+          uses: readonly { role?: string }[];
+        }[];
+      }
+    ).parts;
+    const read = new Set<string>();
+    const wrong: string[] = [];
+    for (const part of parts)
+      for (const role of new Set(part.uses.map((use) => use.role ?? ""))) {
+        if (role in SPEAKERS_OWN && /\{(?:name|first)\}/.test(part.text))
+          read.add(part.key);
+        const fault = crossedNames(part.text, role);
+        if (fault) wrong.push(`${part.key} (${role}): ${fault}`);
+      }
+    expect(read.size, "no scene line says a name").toBeGreaterThan(0);
+    expect(wrong).toEqual([]);
+  });
+});
