@@ -16,6 +16,7 @@ import {
   officeActsOf,
   officeHost,
   budgetSeason,
+  OPENING_ACT,
   type OfficeActRow,
   type PutOffRow,
 } from "../core2/modules/office-day";
@@ -268,7 +269,8 @@ export function officeTold(
   const api = coreAPI(core);
   const out = letGoBy(core, personId, since);
   for (const act of oneForEachTalk(officeActsOf(api, personId))) {
-    if (act.date < since) continue;
+    // What the office did before the game began has no record of its own to tell from.
+    if (act.date < since || act.detail === OPENING_ACT) continue;
     const line = actLine(core, act);
     if (!line) continue;
     const own = act.how === "own-choice";
