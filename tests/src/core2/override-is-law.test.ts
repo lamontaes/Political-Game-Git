@@ -78,6 +78,13 @@ const BODIES: Readonly<Record<string, (api: Api) => string | undefined>> = {
   Congress: () => FEDERAL_HOUSE,
 };
 
+/** One bill's raises: days after the first takes effect, and cents an hour more than it. */
+const RAISES = [
+  { days: 0, more: 0 },
+  { days: 10, more: 60 },
+  { days: 20, more: 125 },
+];
+
 /** The jobs in town the minimum wage reaches (as `raiseOne` reads them). */
 const wageJobs = (core: CoreState) =>
   [...core.work.commitments.values()].filter((job) => {
@@ -139,30 +146,28 @@ describe(`a veto beaten at a later meeting is law (seed ${seed})`, () => {
         }
         const floor =
           Math.max(lowest, lawInForce(api, "minimum-wage").value ?? 0) + 100;
-        const sections: Provision[] = [
-          {
+        // A wage that goes up three times, each on its own day; else one question.
+        const drafts: Provision[][] = [
+          RAISES.map(({ days, more }) => ({
             kind: "law-amount",
             series: "minimum-wage",
-            value: floor,
+            value: floor + more,
             unit: "minor/hour",
-            effectiveDate,
-          },
+            effectiveDate: addDays(makeIsoDate(effectiveDate), days),
+          })),
           ...PLATFORM_QUESTIONS.filter(
             (question) => !yesLevels(api, question).length,
-          ).map((question): Provision => ({
-            kind: "policy-question",
-            question,
-            value: 1,
-            effectiveDate,
-          })),
+          ).map((question): Provision[] => [
+            { kind: "policy-question", question, value: 1, effectiveDate },
+          ]),
         ];
         const dev = new DevMode(core, world.director, player, world.placeId);
         let bill: BillRow | undefined;
-        for (const section of sections) {
+        for (const provisions of drafts) {
           const draft = draftBill(api, {
             bodyOfficeId: body,
             sponsorId: sponsor,
-            provisions: [section],
+            provisions,
           });
           if (draft.status === "blocked") continue;
           const { bill: held } = dev.decideAt(draft.id, 1000, {
@@ -201,11 +206,11 @@ describe(`a veto beaten at a later meeting is law (seed ${seed})`, () => {
 
         const wage = section.series === "minimum-wage";
         const series = section.series ?? section.question!;
-        const rowOf = () =>
-          storedLawRowsOfSeries(api, series).find(
-            (row) => row.terms?.enactedByBill === bill!.id,
-          );
-        expect(rowOf(), `${where}: no law while it waits`).toBeUndefined();
+        const rows = () =>
+          storedLawRowsOfSeries(api, series)
+            .filter((row) => row.terms?.enactedByBill === bill!.id)
+            .sort((a, b) => a.effectiveDate.localeCompare(b.effectiveDate));
+        expect(rows(), `${where}: no law while it waits`).toEqual([]);
         while (overridePending(api, bill.id)) nextDay();
         expect(billOf(api, bill.id).status, where).toBe("overridden");
         expect(said(), `${where}: once it is law`).toEqual(["bill-passed"]);
@@ -213,47 +218,60 @@ describe(`a veto beaten at a later meeting is law (seed ${seed})`, () => {
         const beatenOn = billPaper(core, bill.id).decision!.decidedOn!;
         expect(beatenOn, where).toBe(addDays(makeIsoDate(vetoedOn), window));
 
-        const law = rowOf();
-        expect(law, `${where}: the beaten veto wrote the law`).toBeDefined();
-        expect(law!.effectiveDate, where).toBe(effectiveDate);
-        expect(law!.terms, where).toMatchObject({
-          decidedBy: vetoer,
-          decision: "overridden",
-          margin: expect.any(Number) as number,
-        });
+        const laws = rows();
+        expect(
+          laws.map((law) => [law.effectiveDate, law.value]),
+          `${where}: the beaten veto wrote the law, every section of it`,
+        ).toEqual(bill.provisions.map((p) => [p.effectiveDate, p.value]));
+        for (const law of laws)
+          expect(law.terms, where).toMatchObject({
+            decidedBy: vetoer,
+            decision: "overridden",
+            margin: expect.any(Number) as number,
+          });
 
-        const before = wage
-          ? wageJobs(core)
-              .filter(({ hourlyMinor }) => hourlyMinor < floor)
-              .map(({ id, hourlyMinor }) => ({ id, hourlyMinor }))
-          : [];
-        if (wage)
-          expect(before.length, `${where}: paid under it`).toBeGreaterThan(0);
-        while (core.date <= effectiveDate) nextDay();
         let raised = "";
-        if (wage) {
-          expect(lawInForce(api, series).value, where).toBe(floor);
+        for (const law of laws) {
+          const day = law.effectiveDate;
+          while (core.date < addDays(makeIsoDate(day), -1)) nextDay();
+          if (!wage) {
+            while (core.date <= day) nextDay();
+            expect(
+              yesLevels(api, series).map((level) => level.lawId),
+              `${where}: ${series} is in force`,
+            ).toContain(law.id);
+            continue;
+          }
+          // The day before, it isn't the wage yet, and somebody is paid under it.
+          const value = law.value!;
+          expect(
+            lawInForce(api, series).value,
+            `${where}: before ${day}`,
+          ).toBeLessThan(value);
+          const before = wageJobs(core)
+            .filter(({ hourlyMinor }) => hourlyMinor < value)
+            .map(({ id, hourlyMinor }) => ({ id, hourlyMinor }));
+          expect(before.length, `${where}: paid under it`).toBeGreaterThan(0);
+          while (core.date <= day) nextDay();
+          expect(lawInForce(api, series).value, `${where}: ${day}`).toBe(value);
           // Whoever still holds one of those jobs is paid the new wage now.
           const held = before.filter(
             ({ id }) =>
               !core.jobs.get(core.work.commitments.get(id)!.jobId)?.endsAt,
           );
           expect(held.length, `${where}: still at work`).toBeGreaterThan(0);
-          for (const { id, hourlyMinor } of held) {
-            const now = core.work.commitments.get(id)!;
-            expect(now.hourlyMinor, `${where}: ${id}`).toBeGreaterThanOrEqual(
-              floor,
-            );
-            const person = core.people.get(now.personId)!;
-            raised ||= `; ${person.givenName} ${person.familyName} ${hourlyMinor} to ${now.hourlyMinor} cents an hour, ${held.length} in all`;
-          }
-        } else
-          expect(
-            yesLevels(api, series).map((level) => level.lawId),
-            `${where}: ${series} is in force`,
-          ).toContain(law!.id);
+          for (const { id } of held)
+            expect(
+              core.work.commitments.get(id)!.hourlyMinor,
+              `${where}: ${id} on ${day}`,
+            ).toBeGreaterThanOrEqual(value);
+          const { id, hourlyMinor } = held[0]!;
+          const now = core.work.commitments.get(id)!;
+          const person = core.people.get(now.personId)!;
+          raised += `; ${day}: ${person.givenName} ${person.familyName} ${hourlyMinor} to ${now.hourlyMinor} cents an hour, ${held.length} in all`;
+        }
         process.stdout.write(
-          `override-is-law: ${where}: ${bill.number} (${series}) vetoed ${vetoedOn}, beaten ${beatenOn}, in force ${effectiveDate}${raised}\n`,
+          `override-is-law: ${where}: ${bill.number} (${series}) vetoed ${vetoedOn}, beaten ${beatenOn}, in force from ${effectiveDate}${raised}\n`,
         );
         return;
       }
