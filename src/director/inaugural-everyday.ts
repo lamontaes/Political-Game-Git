@@ -55,6 +55,16 @@ const landsShort = (part: SpeechPart) =>
   wordCount((part.text.at(-P.one) ?? "").replace("{bless}", "")) <=
   speechNumber("shortTail");
 
+/** Whether this voice has words for a stand on its side; it speaks on the ones it does. */
+const hasWords = (voice: Speaker["voice"], row: SpokenStand): boolean =>
+  INAUGURAL_WORDS.parts.some(
+    (part) =>
+      part.kind === "aim" &&
+      part.question === row.question &&
+      part.side === row.side &&
+      (part.fits?.includes(voice) || part.borrows?.includes(voice)),
+  );
+
 /** The order's places, with what this President and this month put in or take out. */
 function placesOf(
   speaker: Speaker,
@@ -194,7 +204,7 @@ export function buildEveryday(
   const holds = new Set(facts.holds.keys());
   if (kind === "doubt") holds.add("doubtful");
 
-  const ranked = rankedStands(speaker);
+  const ranked = rankedStands(speaker).filter((row) => hasWords(voice, row));
   const need = places.filter(isPoint).length;
   const first = answerFirst(ranked, facts);
   const chosen = first ? [first] : [];

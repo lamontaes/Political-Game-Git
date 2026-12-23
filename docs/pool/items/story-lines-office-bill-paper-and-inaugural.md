@@ -38,7 +38,7 @@ Shown by `npx vitest run tests/src/english/bill-paper-words.test.ts` on the cut.
 
 **Waits on.** Nothing.
 
-**Files.** data/english/parts/bill-paper.json, data/english/parts/outline.json, tests/src/english/bill-paper-words.test.ts, tests/english-parts-banks.test.ts
+**Files.** data/english/parts/bill-paper.json, data/english/inaugural.json, tests/src/english/bill-paper-words.test.ts, tests/english-parts-banks.test.ts
 
 **Notes.** Nov 19 (Story): filed with the cut, as the CTO asked on #9750 at 04:53Z.
 

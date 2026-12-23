@@ -900,6 +900,62 @@
       "says": ["first-term", "jobs", "prices"]
     },
     {
+      "id": "rec.nothing.jobs",
+      "kind": "record",
+      "text": [
+        "I don't have a long list from my first term to read you.",
+        "A lot of people lost their jobs while I was President, and most of what I wanted to change is still waiting to be changed.",
+        "You could've picked somebody else over that.",
+        "You gave me four more years, and I know what they're for."
+      ],
+      "voices": ["explainer"],
+      "fits": ["blunt one", "explainer", "neighbor", "fighter"],
+      "when": ["term2", "!wins", "trouble.jobs"],
+      "says": ["first-term", "jobs"]
+    },
+    {
+      "id": "rec.nothing.prices",
+      "kind": "record",
+      "text": [
+        "I don't have a long list from my first term to read you.",
+        "Prices went up faster than your pay did, and most of what I wanted to change is still waiting to be changed.",
+        "You could've picked somebody else over that.",
+        "You gave me four more years, and I know what they're for."
+      ],
+      "voices": ["explainer"],
+      "fits": ["blunt one", "explainer", "neighbor", "fighter"],
+      "when": ["term2", "!wins", "trouble.prices"],
+      "says": ["first-term", "prices"]
+    },
+    {
+      "id": "rec.nothing.good",
+      "kind": "record",
+      "text": [
+        "My first term was good for a lot of you.",
+        "More people are working today than when I started, and that's your work, not mine.",
+        "The laws I came here to change are mostly still the way I found them.",
+        "That's the part I'd like to do better."
+      ],
+      "voices": ["explainer"],
+      "fits": ["blunt one", "explainer", "neighbor", "fighter"],
+      "when": ["term2", "!wins", "good"],
+      "says": ["first-term"]
+    },
+    {
+      "id": "rec.nothing.calm",
+      "kind": "record",
+      "text": [
+        "My first term was pretty quiet.",
+        "Nothing fell apart, and I'm glad about that.",
+        "But I came here to change some laws, and most of them are still the way I found them.",
+        "That's what I want these four years for."
+      ],
+      "voices": ["explainer"],
+      "fits": ["blunt one", "explainer", "neighbor", "fighter"],
+      "when": ["term2", "!wins", "calm"],
+      "says": ["first-term"]
+    },
+    {
       "id": "tr.jobs.first",
       "kind": "trouble",
       "text": [

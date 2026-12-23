@@ -7,12 +7,23 @@ import { gameStartDate } from "../../../src/core2/game-start";
 import { officialsIn } from "../../../src/core2/modules/officials";
 import { coreAPI } from "../../../src/core2/state";
 import { partsOf } from "../../../src/director/address-render";
-import { lean } from "../../../src/director/inaugural-facts";
+import {
+  lean,
+  type InauguralFacts,
+  type SpokenStand,
+} from "../../../src/director/inaugural-facts";
+import { buildEveryday } from "../../../src/director/inaugural-everyday";
+import { buildFormal } from "../../../src/director/inaugural-formal";
 import { RULES, tieOf } from "../../../src/director/inaugural-picks";
 import { inauguralSpeech } from "../../../src/director/inaugural-speech";
 import { composeOpeningStory } from "../../../src/director/opening-story";
 import { standsAt } from "../../../src/director/speech-outline";
-import { INAUGURAL_WORDS } from "../../../src/english/inaugural-words";
+import {
+  INAUGURAL_WORDS,
+  type StandSide,
+  type Trouble,
+  type Voice,
+} from "../../../src/english/inaugural-words";
 
 // The President's opening speech, over drawn worlds and drawn temperaments:
 // it is whole, it never argues against the President's own record, and it
@@ -176,5 +187,111 @@ describe("the President's opening speech", () => {
       if (speech.speech.says.some((row) => row.kind.startsWith("refrain")))
         expect(speech.speech.voice, where).toBe("orator");
     expect(lean({}, RULES.refrainFacets)).toBe(0);
+  });
+});
+
+describe("every President there could be", () => {
+  // The drawn worlds hold only a few of the ways an election, a Congress and
+  // four years can go. A second-term fighter with nothing passed had no words,
+  // and that stopped a new game (Petal, Mississippi, seed feb74ade1d4d71e3).
+  it("has something to say in every voice, whatever the years held", () => {
+    const TRIES = 2500;
+    const draw = (key: string) => tieOf(SEED, `possible/${key}`);
+    const one = <T>(key: string, of: readonly T[]): T =>
+      of[Math.floor(draw(key) * of.length)]!;
+    const facets = [
+      ...new Set([
+        ...Object.values(RULES.voices).flatMap((row) => row.facets),
+        ...Object.values(RULES.kinds).flatMap((row) => row.pull),
+        ...RULES.caresFacets,
+        ...RULES.refrainFacets,
+      ]),
+    ];
+    const silent = new Map<string, string>();
+    for (let n = 0; n < TRIES; n += 1) {
+      const at = (key: string) => `${n}/${key}`;
+      const year = one(at("year"), ["jobs", "prices", "both", "good", "calm"]);
+      const trouble: Trouble[] =
+        year === "both"
+          ? ["jobs", "prices"]
+          : year === "jobs" || year === "prices"
+            ? [year]
+            : [];
+      const second = draw(at("term")) < 0.5;
+      const congress = one(at("congress"), [
+        "own",
+        "other",
+        "split",
+        "tied",
+        null,
+      ]);
+      const disaster = one(at("disaster"), [null, null, "month", "year"]);
+      const keys = [
+        second ? "term2" : "term1",
+        one(at("votes"), ["now.more", "now.fewer"]),
+        second
+          ? one(at("before"), ["then.more", "then.fewer"])
+          : one(at("seat"), ["beat", "open.same", "open.other"]),
+        `prior.${one(at("prior"), ["vp", "governor", "senate", "cabinet", "none"])}`,
+        one(at("vice"), ["vp.same", "vp.new"]),
+        ...(congress ? [`congress.${congress}`] : []),
+        ...(trouble.length ? ["trouble", `trouble.${year}`] : [year]),
+        ...(disaster
+          ? [
+              "disaster",
+              `dis.${disaster}`,
+              `hz.${one(at("hazard"), ["flood", "storm", "wildfire"])}`,
+            ]
+          : []),
+      ];
+      const stands = [...INAUGURAL_WORDS.named].map((question): SpokenStand => {
+        const side = one<StandSide>(at(question), [
+          "want",
+          "wont",
+          "keep",
+          "undo",
+        ]);
+        const inForce = side === "keep" || side === "undo";
+        const pro = side === "want" || side === "keep";
+        return {
+          question,
+          side,
+          stand: {
+            stance: (pro ? 1 : -1) * (0.2 + draw(at(`${question}/much`))),
+            law: { inForce, id: "law" },
+          },
+        } as SpokenStand;
+      });
+      // Some want everything changed, so nothing was kept or held off.
+      const restless = draw(at("restless")) < 0.3;
+      const facts = {
+        traits: Object.fromEntries(
+          facets.map((facet) => [facet, Math.floor(draw(at(facet)) * 5) - 2]),
+        ),
+        holds: new Map(keys.map((key) => [key, ["record"]])),
+        trouble,
+        stands: restless
+          ? stands.filter((row) => row.side === "want" || row.side === "undo")
+          : stands,
+        pull: new Map(),
+        firstTerm: [],
+        fills: {},
+        hazard: null,
+      } as unknown as InauguralFacts;
+      for (const [voice, row] of Object.entries(RULES.voices)) {
+        if (row.bars?.some((key) => facts.holds.has(key))) continue;
+        const speaker = {
+          facts,
+          voice: voice as Voice,
+          tie: (key: string) => tieOf(String(n), key),
+        };
+        try {
+          (row.formal ? buildFormal : buildEveryday)(speaker);
+        } catch (error) {
+          silent.set((error as Error).message, keys.join(" "));
+        }
+      }
+    }
+    expect(Object.fromEntries(silent), SEED).toEqual({});
   });
 });
