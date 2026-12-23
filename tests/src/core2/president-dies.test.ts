@@ -235,12 +235,6 @@ describe(`the successor is the President (seed ${seed})`, () => {
       } as never,
       new Set(),
     );
-    const giversPost = [
-      presidingOfficer(api, FEDERAL_HOUSE),
-      presidingOfficer(api, FEDERAL_SENATE),
-    ];
-    process.stdout.write(`${at}: the oath is given by ${giver}\n`);
-    expect(giversPost, `${at}: who gives the oath`).toContain(giver);
     const rosesOffice = termOf(api).officeId;
     expect(rosesOffice, at).toBeTruthy();
     const madeUp = api
@@ -249,6 +243,12 @@ describe(`the successor is the President (seed ${seed})`, () => {
       .rows()
       .filter((row) => row.chamber === rosesOffice);
     expect(madeUp, `${at}: posts at the President's own office`).toEqual([]);
+    const giversPost = [
+      presidingOfficer(api, FEDERAL_HOUSE),
+      presidingOfficer(api, FEDERAL_SENATE),
+    ];
+    process.stdout.write(`${at}: the oath is given by ${giver}\n`);
+    expect(giversPost, `${at}: who gives the oath`).toContain(giver);
   });
 
   it("a President-elect dies before the oath: the Vice President-elect takes it, and the game opens on their address", () => {

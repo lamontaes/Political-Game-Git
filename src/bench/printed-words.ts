@@ -74,6 +74,7 @@ import {
   stanceGroupAmong,
 } from "../english/group-names";
 import { areaName } from "../english/area-names";
+import { fullName } from "../english/said-as";
 import { lineName } from "./budget";
 import { measureSaid, policyNames } from "./words";
 import { placeLabel } from "../director/journal";
@@ -3281,10 +3282,7 @@ const succession: Builder = (read, f) => {
       ...(f.acting === "true" ? { acting: read.yes() } : {}),
       ...(left && vacancy
         ? {
-            before: read.fact(
-              `${left.identity.givenName} ${left.identity.familyName}`,
-              left.id,
-            ),
+            before: read.fact(fullName(left.identity), left.id),
             vacated: read.fact(spokenDate(vacancy.since), vacancy.id),
             // One elected who died before the term began never held the office.
             ...(vacancy.cause === "death" && left.startDate <= vacancy.since

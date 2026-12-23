@@ -6640,6 +6640,7 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-12-23",
+      "elements": ["headline-names-what-the-body-holds"],
       "tag": {
         "move": "headline",
         "key": "news-received"
