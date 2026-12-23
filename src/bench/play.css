@@ -203,8 +203,6 @@
   --section-fill: rgba(222, 200, 154, 0.085);
   --section-name-fill: rgba(0, 0, 0, 0.32);
   --section-name-w: 206px;
-  /* A section's name stays beside its rows while they keep this width; else it sits over them. */
-  --section-body-min: 420px;
   --control-font: 500 var(--t-ui) / 1.2 var(--ui);
   /* Election night's page of the governor races elsewhere: columns across the board. */
   --night-nation-columns: 3;
@@ -4189,12 +4187,13 @@ body:not(.dev) .dev-only {
   flex-direction: column;
   gap: 14px;
 }
-/* A section is a row across the panel: its name in a darker block on the left, its rows
-   beside it. Where the rows would be squeezed, the name sits over them instead. */
+/* A section is a filled surface with its name in a darker block: on top inside a column,
+   and beside its rows only where the row runs the full width of the panel (a board of one
+   column; Agrippa's call, Dec 23). */
 .strip-screen .sec {
   position: relative;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   background: var(--section-fill);
   border-radius: var(--section-radius);
 }
@@ -4204,15 +4203,26 @@ body:not(.dev) .dev-only {
   color: var(--cream);
 }
 .strip-screen .sec > .sechead {
-  flex: 1 1 var(--section-name-w);
-  padding: 12px 14px;
+  padding: 4px 14px;
   background: var(--section-name-fill);
   border-radius: var(--section-radius);
 }
 .strip-screen .secbody {
-  flex: 999 1 0;
-  min-width: min(100%, var(--section-body-min));
-  padding: 10px 14px;
+  padding: 8px 14px 6px;
+}
+.strip-board .board-cols:has(> .mx3col:only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.strip-board .board-cols > .mx3col:only-child > .sec {
+  flex-direction: row;
+}
+.strip-board .board-cols > .mx3col:only-child > .sec > .sechead {
+  flex: 0 0 var(--section-name-w);
+  padding-top: 10px;
+}
+.strip-board .board-cols > .mx3col:only-child > .sec > .secbody {
+  flex: 1 1 0;
+  min-width: 0;
 }
 .strip-screen .intro {
   margin: 0;
