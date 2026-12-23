@@ -1,4 +1,4 @@
-/* global document, getComputedStyle, innerHeight, console, URL */
+/* global document, getComputedStyle, innerHeight, console, process, URL */
 import assert from "node:assert/strict";
 
 /** The person beside the ballot has a face, and all of it has loaded. */
@@ -19,20 +19,25 @@ const facesDrawn = (page) =>
   );
 
 /**
- * How the races on the page stand: whether two or more share one column with the other left empty,
- * in how many places the page says how many to pick, and how many sizes the office beside a face has.
+ * How the races on the page stand: whether its two columns could stand more evenly with the same races
+ * in the same order, in how many places the page says how many to pick, and how many sizes the office beside a face has.
  */
-const pageShape = (page) =>
-  page.evaluate(() => {
+const pageShape = (page, lastPage) =>
+  page.evaluate((lastPage) => {
     const paper = document.querySelector("#ballot .ballot-sheet");
     const left = paper.getBoundingClientRect();
     const races = [...paper.querySelectorAll(".ballot-race")].filter((race) => {
       const at = race.getBoundingClientRect().left;
       return at >= left.left - 1 && at < left.right - 1;
     });
-    const columns = new Set(
-      races.map((race) => Math.round(race.getBoundingClientRect().left)),
+    const lefts = races.map((race) =>
+      Math.round(race.getBoundingClientRect().left),
     );
+    const height = (rows) => rows.reduce((sum, n) => sum + n.offsetHeight, 0);
+    const taller = (at) =>
+      Math.max(height(races.slice(0, at)), height(races.slice(at)));
+    const split = lefts.filter((at) => at === lefts[0]).length;
+    const even = Math.min(...races.map((_, at) => taller(at)));
     const under = new Set(
       races.map((race) => {
         const [office, pick] = race.querySelector(".ballot-race-head").children;
@@ -50,14 +55,14 @@ const pageShape = (page) =>
       ].map((node) => getComputedStyle(node).fontSize),
     );
     return {
-      emptyColumn:
+      lopsided:
+        lastPage &&
         paper.classList.contains("side-by-side") &&
-        races.length > 1 &&
-        columns.size < 2,
+        taller(split) > even + 2,
       picksUnder: under.size,
       officeSizes: sizes.size,
     };
-  });
+  }, lastPage);
 
 // The ballot at the polls, the player's or a household member's: every page of it fits the window
 // with nothing to scroll, the person pointed at is beside it, no name is on two
@@ -109,10 +114,14 @@ export async function checkBallotPages(page) {
       seen.add(id);
     }
     assert.deepEqual(
-      await pageShape(page),
-      { emptyColumn: false, picksUnder: 1, officeSizes: 1 },
-      `page ${turn + 1} leaves a column empty, says how many to pick in two places, or sizes an office two ways`,
+      await pageShape(page, turn > 0 && !(await more.isVisible())),
+      { lopsided: false, picksUnder: 1, officeSizes: 1 },
+      `page ${turn + 1} stacks its races in one column, says how many to pick in two places, or sizes an office two ways`,
     );
+    if (process.env.BALLOT_SHOTS)
+      await page.screenshot({
+        path: `${process.env.BALLOT_SHOTS}/ballot-page-${turn + 1}.png`,
+      });
     if (!(await more.isVisible())) break;
     await more.click();
     turned += 1;

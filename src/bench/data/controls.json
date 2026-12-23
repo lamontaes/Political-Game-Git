@@ -1133,7 +1133,6 @@
     "seatsTotal": "{n} seats",
     "recentVotes": "Recent votes",
     "noVotes": "No roll calls on record yet",
-    "comingUp": "Coming up",
     "nothingComing": "Nothing on the calendar yet",
     "regularMeeting": "Regular meeting",
     "billOnFloor": "{number}: {title}",
@@ -1338,15 +1337,10 @@
     "short": "short",
     "ahead": "ahead",
     "savings": "Savings",
-    "lastYear": "Last year",
     "whoWrote": "Who wrote it",
     "adoptedBy": "Adopted by",
     "fiscalYear": "Fiscal year",
     "asked": "Asked",
-    "sinceLastYear": "Since last year",
-    "increased": "Up {amount} ({pct})",
-    "decreased": "Down {amount} ({pct})",
-    "unchanged": "No change",
     "myChange": "My change"
   },
   "saves": {
@@ -1393,11 +1387,8 @@
     "draft": "Draft",
     "title": "Draft a bill",
     "issue": "What it is about",
-    "today": "In force today",
-    "newAmount": "The new amount",
     "addStep": "Add a step",
     "firstStep": "Takes effect when it becomes law",
-    "stepDate": "Takes effect on",
     "risePerYear": "Raise it by a percent a year",
     "risePercent": "Percent a year",
     "riseYears": "Years it runs",
@@ -1673,7 +1664,6 @@
     }
   },
   "nominations": {
-    "own": "Decided for me",
     "nominate": "Nominate",
     "leave": "Leave it open",
     "nobody": "No one is available to nominate"

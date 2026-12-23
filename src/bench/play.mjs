@@ -1529,7 +1529,7 @@ function atNominations() {
               ? [
                   select({
                     options: [
-                      { value: "", label: words.own ?? "" },
+                      { value: "", label: controls.orders.ownPick },
                       ...entry.candidates.map((c) => ({
                         value: c.id,
                         label: (c.work && c.place
@@ -3760,8 +3760,11 @@ const sheets = {
         return [];
       const how =
         record.changeMinor === 0
-          ? words.unchanged
-          : (record.changeMinor > 0 ? words.increased : words.decreased)
+          ? controls.bill.unchanged
+          : (record.changeMinor > 0
+              ? controls.bill.increased
+              : controls.bill.decreased
+            )
               .replace("{amount}", roundedMoney(Math.abs(record.changeMinor)))
               // A total's row is the amount alone; a line's carries its share too.
               .replace(
@@ -3770,18 +3773,18 @@ const sheets = {
                   ? ""
                   : pctFormat.format(Math.abs(record.changePct ?? 0) / 100),
               );
-      return [typedRow(words.sinceLastYear, how)];
+      return [typedRow(controls.bill.sinceLastYear, how)];
     };
     // What the executive has set to add to or cut from the line, as a signed amount.
     const changeWords = (minor) =>
       minor === 0
-        ? words.unchanged
+        ? controls.bill.unchanged
         : `${minor > 0 ? "+" : "−"}${roundedMoney(Math.abs(minor))}`;
     // Last year is a row of its own with the figure on the same line, never a note under.
     const lastYear = (minor) =>
       minor === undefined
         ? []
-        : [typedRow(words.lastYear, roundedMoney(minor))];
+        : [typedRow(controls.bill.lastYear, roundedMoney(minor))];
     // A government whose books list no spending line has no department to open (opened is undefined).
     const stepButtons = (opened ? steps(opened) : []).map((step) => {
       const button = makeButton({
@@ -5279,7 +5282,11 @@ const sheets = {
                   ),
                 ),
               ),
-              stripSection(4, labels.comingUp, comingList(body.comingUp)),
+              stripSection(
+                4,
+                controls.calendar.upcoming,
+                comingList(body.comingUp),
+              ),
               ...(chief?.members[0]
                 ? [
                     stripSection(
@@ -5325,7 +5332,7 @@ const sheets = {
         .sort((x, y) => x.date.localeCompare(y.date))
         .slice(0, 4);
       const coming = comingItems.length
-        ? [stripSection(3, labels.comingUp, comingList(comingItems))]
+        ? [stripSection(3, controls.calendar.upcoming, comingList(comingItems))]
         : [];
       return {
         main: chief
