@@ -134,7 +134,6 @@
   --brass-hi: #f3dba7;
   --brass-lo: #806337;
   --key: linear-gradient(#34343a, #1d1d20);
-  --key-hover: linear-gradient(#3e3e44, #26262a);
   /* The rail's round buttons, from the approved mock's .rbtn. */
   --rail-size: 44px;
   --rail-icon: 23px;
