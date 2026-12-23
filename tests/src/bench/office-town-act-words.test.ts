@@ -109,6 +109,12 @@ describe("a town act's detail key reads as words", () => {
     const row = { kind: "state-of-the-city", detail: "enact a:b; 9 heard it" };
     expect(actRow({ ...row, how: "own-choice" }, words)).toBe("Decided for me");
     expect(actRow({ ...row, how: "did" }, words)).toBe("");
+    // A duty let go by has no act, only its own line; its row says it (Buffalo, Dec 23: three bare dates).
+    const line = "Office hours let go by, now on March 24";
+    expect(actRow({ kind: "office-hours", line }, words)).toBe(line);
+    // Every reason for missing a vote is said too.
+    for (const [detail, said] of Object.entries(words.absent))
+      expect(actRow({ kind: "vote", how: "absent", detail }, words)).toBe(said);
     expect(
       actRow({ kind: "case", detail: "help", how: "own-choice" }, words),
     ).toBe("Helped · Decided for me");
@@ -200,6 +206,7 @@ describe("a council member's acts at places drawn from all 56", () => {
           expect(act.line, `${place.name} (${place.seed})`).toMatch(
             /^[A-Z][^:{}]+$/,
           );
+          expect(actRow(act, words), place.name).toBe(act.line);
           seen.add("let go by");
           continue;
         }
@@ -213,9 +220,7 @@ describe("a council member's acts at places drawn from all 56", () => {
         expect(heading, note).not.toBe("");
         expect(heading, note).not.toMatch(/[{}]|undefined/);
         const said =
-          act.how === "absent"
-            ? ((words.absent as Record<string, string>)[act.detail] ?? "")
-            : actValue(act, words);
+          act.how === "absent" ? actRow(act, words) : actValue(act, words);
         // Said in the file's words, or not at all: never the engine's own text.
         expect(said === "" || said !== act.detail, note).toBe(true);
         expect(said, note).not.toMatch(/[:;{}\d]|undefined/);

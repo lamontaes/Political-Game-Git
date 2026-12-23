@@ -45,8 +45,13 @@ export function actValue(act, words) {
   return phrase.charAt(0).toUpperCase() + phrase.slice(1);
 }
 
-/** An act's words and how it came about ("Decided for me"), with neither missing its place. */
+/**
+ * What a row says beside its date: a duty let go by, its own line; a vote they were not at, why; an
+ * act, its words and how it came about ("Decided for me"), with neither missing its place.
+ */
 export function actRow(act, words) {
+  if (act.line) return act.line;
+  if (act.how === "absent") return words.absent?.[act.detail] ?? "";
   const came =
     act.how === "own-choice"
       ? words.ownChoice
@@ -248,9 +253,7 @@ export async function officeParts(ctx) {
                   a.line
                     ? dateWords(a.date)
                     : `${dateWords(a.date)} · ${a.heading ?? actHeading(a.kind, ctx.controls.actions, words.stateActs, words.townActs)}`,
-                  a.line || a.how === "absent"
-                    ? (words.absent?.[a.detail] ?? "")
-                    : actRow(a, words),
+                  actRow(a, words),
                 ),
               ),
               {
