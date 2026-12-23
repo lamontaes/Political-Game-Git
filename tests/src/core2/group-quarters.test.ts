@@ -411,7 +411,9 @@ describe("group quarters in the played world", { timeout: 750_000 }, () => {
       // year (`fillInPerson` brings a returned household back with its own
       // records), so it is read where it is at the year's end: a counted
       // room keeps its group tenure and type, and a room filled in again is
-      // full, of its type, with no member left in the counts.
+      // full, of its type, with no member left in the counts. One the
+      // institution let go has left the building and the town, which the
+      // discharges above checked.
       const back = store.liveHousehold(met.id);
       const full = core.households.get(met.id);
       const filledAgain =
@@ -422,12 +424,12 @@ describe("group quarters in the played world", { timeout: 750_000 }, () => {
           return person?.alive && !isDemoted(person);
         });
       console.log(
-        `group-quarters: ${key} room ${met.id} (${metType}) met on day one, ${demoted ? (back ? `returned to the counts with tenure ${back.tenure}` : `returned to the counts and was filled in again (${filledAgain ? "full" : "neither counted nor full"})`) : "still full"} at the year's end`,
+        `group-quarters: ${key} room ${met.id} (${metType}) met on day one, ${demoted ? (back ? `returned to the counts with tenure ${back.tenure}` : `returned to the counts and ${letGo.has(met.id) ? "was let go" : `was filled in again (${filledAgain ? "full" : "neither counted nor full"})`}`) : "still full"} at the year's end`,
       );
       if (demoted && back) {
         expect(back.tenure, met.id).toBe("group");
         expect(back.quarters, met.id).toBe(metType);
-      } else if (demoted) {
+      } else if (demoted && !letGo.has(met.id)) {
         expect(filledAgain, met.id).toBe(true);
         expect(full?.quarters, met.id).toBe(metType);
         for (const id of full!.memberIds) {
