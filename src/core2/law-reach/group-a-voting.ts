@@ -637,7 +637,9 @@ export function prisonersBarredHere(api: CoreAPI): boolean {
  * serving a prison term is barred, and after it a felony conviction on the
  * justice record bars them until the sentence is served where the state's law
  * in force restores the vote (`RESTORE_VOTE`), and for good where it does
- * not. Counted adults carry the state's share of the same rule
+ * not. Whoever lives in the town's prison is barred while they do, as its
+ * counted residents are (`countedVoters`): those the world opened with there
+ * have no sentence on the justice record. Counted adults carry the state's share of the same rule
  * (`felonyDisenfranchisedShare`). The justice engine's cases are all
  * felony-grade, so any conviction on record counts.
  */
@@ -647,6 +649,9 @@ export function barredFromVoting(api: CoreAPI, personId: string): boolean {
   );
   if (incarceratedMayVote(api, stateKey ?? "").may) return false;
   if (inCustody(api, personId)) return true;
+  const home = api.state.people.get(personId)?.householdId;
+  if (home && api.state.households.get(home)?.quarters === "adultCorrectional")
+    return true;
   if (!convictionsOf(api, personId).length) return false;
   return !inForce(api, RESTORE_VOTE) || sentenceUnfinished(api, personId);
 }

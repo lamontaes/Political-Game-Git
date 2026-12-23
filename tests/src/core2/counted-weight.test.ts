@@ -12,6 +12,8 @@ import {
 } from "../../../src/core2/law-reach/group-b-people";
 import { COUNTED_MOVES_MODULE_ID } from "../../../src/core2/modules/counted-moves";
 import { reachOf } from "../../../src/core2/counted-reach";
+import { placePopulation } from "../../../src/core2/gov-rules/place-population";
+import { parameter } from "../../../src/core2/parameters";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { lawChain } from "../../../src/core2/modules/laws";
 import {
@@ -27,6 +29,34 @@ const SCALE = 3;
 const FIT_BAND = 0.15;
 // Households of different weights mix a little differently in a group's average rate.
 const RATE_BAND = 0.2;
+
+/** The run's seed: `GOLDEN_PATH_SEED` replays one. */
+const SEED = process.env.GOLDEN_PATH_SEED || randomBytes(32).toString("hex");
+console.log(`counted-weight: seed ${SEED}`);
+
+/**
+ * A place the game itself opens from a sample: one whose people outnumber the
+ * sample. In a village most homes are met by name as it opens and hand their
+ * extra weight to the few left counted, so a scale forced on one runs far past
+ * the multiple.
+ */
+function drawSampledPlace(purpose: string) {
+  const passedOver: string[] = [];
+  for (let draw = 0; draw < 60; draw++) {
+    const place = drawPlace(`${SEED}:${draw}`, purpose);
+    const people = placePopulation(place.key, place.seed) ?? 0;
+    if (people > parameter("targetPopulation")) {
+      console.log(
+        `counted-weight: ${place.name} (${place.key}), ${people} people, seed ${SEED}:${draw}`,
+      );
+      return place;
+    }
+    passedOver.push(`${place.name} (${place.key}), ${people} people`);
+  }
+  throw new Error(
+    `seed ${SEED}: no drawn place opens from a sample; passed over ${passedOver.join("; ")}`,
+  );
+}
 
 function openTown(seed: string, key: string, countScale?: number) {
   setBookkeeping(false);
@@ -61,7 +91,7 @@ const weightedByHousehold = (
 };
 
 it("reads a counted household as many times as it stands for, and keeps the people when one is filled in", () => {
-  const draw = drawPlace(randomBytes(32).toString("hex"), "census-weight");
+  const draw = drawSampledPlace("census-weight");
   const base = openTown(draw.seed, draw.key);
   const scaled = openTown(draw.seed, draw.key, SCALE);
   const everyone = { ageFrom: 0 };
@@ -126,43 +156,49 @@ it("weighs movers in real people: the monthly pull is the unscaled pull times th
         .map((row) => [String(row.id), row as unknown as Pull]),
     );
   };
-  // Draw places until one opens with counted groups in the town itself.
-  for (let attempt = 0; attempt < 8; attempt++) {
-    const draw = drawPlace(
-      randomBytes(32).toString("hex"),
-      "census-weight-moves",
+  const draw = drawSampledPlace("census-weight-moves");
+  const base = openTown(draw.seed, draw.key);
+  const before = pulls(base);
+  // Only the town opens from a sample; its neighbors' groups are not scaled.
+  const townGroups = [...before].filter(([id]) =>
+    id.startsWith(`group:${base.town}:`),
+  );
+  expect(townGroups.length, draw.name).toBeGreaterThan(0);
+  const scaled = openTown(draw.seed, draw.key, SCALE);
+  const after = pulls(scaled);
+  const homesOf = (world: typeof base, id: string) =>
+    world.store.groups.find((group) => group.id === id)?.households.size ?? 0;
+  let peopleBefore = 0,
+    peopleAfter = 0,
+    moversBefore = 0,
+    moversAfter = 0;
+  for (const [id, row] of townGroups) {
+    peopleBefore += row.people;
+    moversBefore += row.moversPerMonth;
+    // The two openings do not meet quite the same residents by name, so a
+    // group of a few homes can keep different ones, or none, at the scale.
+    const homes = homesOf(base, id);
+    const homesAfter = homesOf(scaled, id);
+    expect(homes, id).toBeGreaterThan(0);
+    expect(after.has(id), `${id}: ${homesAfter} homes counted`).toBe(
+      homesAfter > 0,
     );
-    const base = openTown(draw.seed, draw.key);
-    const before = pulls(base);
-    // Only the town opens from a sample; its neighbors' groups are not scaled.
-    const townGroups = [...before].filter(([id]) =>
-      id.startsWith(`group:${base.town}:`),
-    );
-    if (!townGroups.length) continue;
-    const after = pulls(openTown(draw.seed, draw.key, SCALE));
-    let peopleBefore = 0,
-      peopleAfter = 0,
-      moversBefore = 0,
-      moversAfter = 0;
-    for (const [id, row] of townGroups) {
-      const scaled = after.get(id)!;
-      expect(scaled.people).toBeGreaterThan(row.people);
-      peopleBefore += row.people;
-      peopleAfter += scaled.people;
-      moversBefore += row.moversPerMonth;
-      moversAfter += scaled.moversPerMonth;
-    }
-    // Fitted weights run near the scale, so the town's real people and its
-    // movers rise by about the scale, and movers per real person stay put.
-    expect(peopleAfter / peopleBefore).toBeGreaterThan(SCALE * (1 - FIT_BAND));
-    expect(peopleAfter / peopleBefore).toBeLessThan(SCALE * (1 + FIT_BAND));
-    expect(
-      moversAfter / peopleAfter / (moversBefore / peopleBefore),
-    ).toBeGreaterThan(1 - RATE_BAND);
-    expect(
-      moversAfter / peopleAfter / (moversBefore / peopleBefore),
-    ).toBeLessThan(1 + RATE_BAND);
-    return;
+    if (homesAfter === homes)
+      expect(after.get(id)!.people, id).toBeGreaterThan(row.people);
   }
-  throw new Error("No drawn place opened with counted groups in its town.");
+  for (const [id, row] of after)
+    if (id.startsWith(`group:${scaled.town}:`)) {
+      peopleAfter += row.people;
+      moversAfter += row.moversPerMonth;
+    }
+  // Fitted weights run near the scale, so the town's real people and its
+  // movers rise by about the scale, and movers per real person stay put.
+  expect(peopleAfter / peopleBefore).toBeGreaterThan(SCALE * (1 - FIT_BAND));
+  expect(peopleAfter / peopleBefore).toBeLessThan(SCALE * (1 + FIT_BAND));
+  expect(
+    moversAfter / peopleAfter / (moversBefore / peopleBefore),
+  ).toBeGreaterThan(1 - RATE_BAND);
+  expect(
+    moversAfter / peopleAfter / (moversBefore / peopleBefore),
+  ).toBeLessThan(1 + RATE_BAND);
 }, 900_000);

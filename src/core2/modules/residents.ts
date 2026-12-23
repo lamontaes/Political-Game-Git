@@ -23,6 +23,7 @@ import {
 import { livingCostParts, outsideCostParts } from "../living-cost-split";
 import { splitMarketDemand } from "../business-books";
 import { openingWorkCommitments } from "../work-reads";
+import { drawnRoom } from "./counted-moves";
 import { coreAPI } from "../state";
 import { OUTSIDE_MARKET_KIND } from "../opening-outside-market";
 import { notifyCountedWages, notifySalesReceipt } from "../finance-notices";
@@ -1951,7 +1952,7 @@ export function takeResidentHousehold(
     arrears,
   });
   // One real household is filled in; the rest it stood for stay counted.
-  releaseToOne(core, rt, h);
+  releaseToOne(core, rt, h, true);
   store.retire(h, MemberState.Filled);
   rt.filledIn.add(h.id);
   rt.filledAt.set(h.id, makeIsoDate(core.date));
@@ -1967,10 +1968,44 @@ function releaseToOne(
   core: CoreState,
   rt: ResidentsRuntime,
   h: CountedHousehold,
+  filled: boolean,
 ): void {
   const held = heldJobHeads(rt, h);
-  rt.store.releaseWeight(h);
+  if (rt.store.weightOf(h) > 1)
+    keepBuildingRecord(core, rt, h, rt.store.countedMembers(h));
+  rt.store.releaseWeight(h, filled);
   keepJobHeads(core, rt, h, held);
+}
+
+/**
+ * The last record of a building (a town's group home, prison or dormitory) is
+ * about to hand over people it stood for. They still live there, so a record
+ * of their own is drawn in the building. It stands for nobody until they are
+ * handed to it, and it holds the same group's money, which is theirs.
+ */
+function keepBuildingRecord(
+  core: CoreState,
+  rt: ResidentsRuntime,
+  h: CountedHousehold,
+  /** The members of the record that those left behind are like. */
+  members: readonly number[],
+): void {
+  if (!h.quarters || !members.length) return;
+  const store = rt.store;
+  for (const other of store.liveHouseholds())
+    if (
+      other !== h &&
+      other.placeId === h.placeId &&
+      other.quarters === h.quarters &&
+      store.countedCount(other)
+    )
+      return;
+  const record = drawnRoom(coreAPI(core), rt, h, members);
+  admitCountedHousehold(core, record, 0);
+  store.regroup(
+    store.liveHousehold(record.household.id)!,
+    store.groups[h.group]!,
+  );
 }
 
 /**
@@ -1988,7 +2023,7 @@ export function keepOneCountedHousehold(
   if (!rt || h.gone || weight === 1) return;
   // Its bank savings are its group's (`countedDeposits`): the households it
   // no longer stands for keep their part of them through the group's claims.
-  releaseToOne(core, rt, h);
+  releaseToOne(core, rt, h, false);
   delete h.weight;
   const members = new Set(rt.store.memberIdsOf(h));
   for (const job of rt.jobs.values())
@@ -2790,6 +2825,12 @@ export function countedPartDeath(
   h.workCommitments = h.workCommitments.filter((row) => !ended.has(row.jobId));
   // The heads are set against the weight the record stood for, then the
   // record's weight falls by the share (so the default heads fall with it).
+  keepBuildingRecord(
+    core,
+    rt,
+    h,
+    store.countedMembers(h).filter((member) => member !== m),
+  );
   store.dieInPart(h, share);
   for (const row of left) {
     const job = h.jobs.find((candidate) => candidate.id === row.id)!;

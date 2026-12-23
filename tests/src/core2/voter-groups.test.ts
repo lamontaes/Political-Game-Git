@@ -7,7 +7,7 @@
  * `countPlaces`. This reads them from the bench world in a drawn place and
  * checks what the code promises: each counted voter is one live household
  * member, weights are their household's, the sample covers the town's
- * counted adults in lean order, a place's count stays inside its eligible
+ * adults, counted and named, in lean order, a place's count stays inside its eligible
  * voters, and reading changes no record.
  */
 import { randomBytes } from "node:crypto";
@@ -22,6 +22,7 @@ import { residentsRuntime } from "../../../src/core2/modules/residents";
 import {
   countedVoters,
   electorateSample,
+  mayVoteOn,
 } from "../../../src/core2/modules/voting";
 import {
   countPlaces,
@@ -43,6 +44,9 @@ const place = process.env.GOLDEN_PATH_PLACE_KEY
         process.env.GOLDEN_PATH_PLACE_KEY,
     }
   : drawPlace(seed, "voter-groups");
+
+/** Real households each counted household of the town opens standing for: set here, so it is known without asking the engine. */
+const OPENED_AT = 2.5;
 
 /** Two typical party candidates, no one holding the seat. */
 const typical: readonly CountedFieldEntry[] = [-1, 1].map((side) => ({
@@ -77,6 +81,7 @@ it(`voter groups are the counted electorate in ${place.name}, seed ${place.seed}
   const { core, playerId } = buildBenchWorld(place.seed, gameStartDate(), {
     twoLevel: true,
     placeKey: place.key,
+    countScale: OPENED_AT,
   });
   const where = `${place.name} [${place.key}], seed ${place.seed}`;
   const api = coreAPI(core);
@@ -120,12 +125,14 @@ it(`voter groups are the counted electorate in ${place.name}, seed ${place.seed}
   expect(weighted, where).toBeLessThanOrEqual(recorded + rounding);
   expect(weighted, where).toBeGreaterThan(0);
 
-  // The sample is the town's counted adults who may vote, in lean order by
-  // real voters. The eligible set is read here from the counted rows checked
-  // above (the town is the player's place), not from the sample: every counted
-  // adult of the town who may vote is in it once, with their household's
-  // weight, and nobody else.
-  // Only a town with no counted adult falls back to its named adults.
+  // The sample is the town's adults who may vote, in lean order by real
+  // voters. The eligible set is read here from the counted rows checked above
+  // and the named people on record (the town is the player's place), not from
+  // the sample: every counted or named adult of the town who may vote is in it
+  // once, and nobody else. Each stands for what their record did the day the
+  // town opened, met or not: the scale the town was opened at.
+  // (Today's weights differ: whoever is met hands the rest of theirs to
+  // neighbors.) Someone who never had a counted record stands for themselves.
   const sample = electorateSample(api, core.date, 0);
   expect(sample.length, where).toBeGreaterThan(0);
   const townId = core.people.get(playerId!)!.placeId;
@@ -142,22 +149,22 @@ it(`voter groups are the counted electorate in ${place.name}, seed ${place.seed}
       "adultCorrectional",
     );
   const adults = new Map(
-    townAdults.filter((v) => mayVote.has(v.id)).map((v) => [v.id, v.weight]),
+    townAdults.filter((v) => mayVote.has(v.id)).map((v) => [v.id, OPENED_AT]),
   );
   const sampled = new Map(sample.map((s) => [s.id, s.weight]));
   expect(sampled.size, `${where}: one row per voter`).toBe(sample.length);
-  if (adults.size) {
-    expect([...sampled.keys()].sort(), where).toEqual(
-      [...adults.keys()].sort(),
-    );
-    for (const [id, weight] of adults)
-      expect(sampled.get(id), `${where}: ${id}`).toBe(weight);
-  } else
-    for (const s of sample) {
-      const p = core.people.get(s.id);
-      expect(p?.placeId, `${where}: ${s.id} is a named adult`).toBe(townId);
-      expect(s.weight, where).toBe(1);
+  for (const p of core.people.values())
+    if (p.placeId === townId && mayVoteOn(api, p.id, core.date)) {
+      expect(adults.has(p.id), `${where}: ${p.id} is counted and named`).toBe(
+        false,
+      );
+      adults.set(p.id, store.memberOf.has(p.id) ? OPENED_AT : 1);
     }
+  expect([...sampled.keys()].sort(), where).toEqual([...adults.keys()].sort());
+  // What a record took on from neighbors is added and taken off again, so it
+  // may part from the opening scale in a decimal's last bits, no more.
+  for (const [id, weight] of adults)
+    expect(sampled.get(id), `${where}: ${id}`).toBeCloseTo(weight, 9);
   let last = 0;
   for (const s of sample) {
     expect(s.rank, where).toBeGreaterThan(0);

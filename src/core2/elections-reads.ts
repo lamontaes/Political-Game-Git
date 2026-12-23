@@ -34,7 +34,11 @@ import {
 } from "./counted-groups";
 import type { CoreState } from "./types";
 import type { CountedVoter } from "./electorate";
-import { residentsRuntime } from "./residents-reads";
+import {
+  awayWorkOf,
+  countedParameter,
+  residentsRuntime,
+} from "./residents-reads";
 import { bookkeeping } from "./bookkeeping";
 import type { TieRow, PartyRow, PartyMeetingRow } from "./modules/parties";
 import type { CandidacyDecision } from "./modules/candidacy";
@@ -621,11 +625,18 @@ export function countedResidents(core: CoreState): readonly CountedVoter[] {
   let at: CountedHousehold | undefined;
   const minutes = new Map<string, number>();
   const hourly = new Map<string, number>();
+  let away: ReturnType<typeof awayWorkOf> | undefined;
+  const awayWeek =
+    countedParameter("countedCommuterWorkdayHours") *
+    countedParameter("countedCommuterWorkdaysPerWeek") *
+    60;
   eachCountedResident(core, (store, h, m, id) => {
     if (h !== at) {
       at = h;
       minutes.clear();
       hourly.clear();
+      away =
+        h.unplacedWorkers > 0 ? awayWorkOf(store, h, core.date) : undefined;
       for (const c of h.workCommitments) {
         if (c.endsAt !== undefined && c.endsAt <= core.date) continue;
         minutes.set(
@@ -645,6 +656,9 @@ export function countedResidents(core: CoreState): readonly CountedVoter[] {
       householdId: h.id,
       traits: store.packedTraits(m),
       weeklyMinutes: minutes.get(id) ?? 0,
+      ...(away?.free.has(id)
+        ? { awayMinutes: Math.min(1, away.share) * awayWeek }
+        : {}),
       hourlyMinor: hourly.get(id) ?? 0,
       weight: store.weightOf(h),
       ...(h.since ? { yearsInPlace: ageOn(h.since, core.date) } : {}),

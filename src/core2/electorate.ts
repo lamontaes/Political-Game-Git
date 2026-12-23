@@ -15,6 +15,7 @@ import {
   type StanceProfile,
   registerCountedPeople,
   registerViewLeans,
+  personLean,
 } from "./campaign-views";
 import { campaignParameter, type Stance } from "./campaign-data";
 import {
@@ -25,6 +26,7 @@ import {
   type CandidateReasons,
   type RaceConditions,
 } from "./electorate-inputs";
+import { stopgap } from "./stopgaps";
 import { interestOf, turnoutRule } from "./turnout";
 import type { ElectoratePlace } from "./electorate-places";
 import { placeStateKey } from "./place-map";
@@ -54,6 +56,12 @@ export interface CountedVoter {
   readonly traits: Readonly<Record<string, number>>;
   /** Scheduled weekly work, from their recorded commitments. */
   readonly weeklyMinutes: number;
+  /**
+   * Weekly minutes of work outside the town, on top of `weeklyMinutes`: their
+   * household's record says how many of its members work away, not which, so
+   * each member free to holds an equal part of those hours (absent at none).
+   */
+  readonly awayMinutes?: number;
   /** The highest hourly pay of their open work commitments; zero with no work. */
   readonly hourlyMinor: number;
   /** Real voters this record stands for (its household's weight; one where the town opened at its own count). */
@@ -167,17 +175,39 @@ export function registerElectorate(core: CoreState): void {
   // education and faith) spread by their personality.
   if (!core.modules.has(VIEWS_MODULE_ID)) return;
   const api = coreAPI(core);
-  const counted = new Map<string, CountedVoter>();
   registerViewLeans(core.people, (person) => {
     if (core.people.has(person.id)) return viewOf(api, person.id)?.lean ?? 0;
-    if (!counted.size)
-      for (const row of countedResidents(core)) counted.set(row.id, row);
-    const row = counted.get(person.id);
-    if (!row) return 0;
     // One formula for both tiers: the lean the views engine gives the record
     // (the one it keeps when they are filled in), not a survey-cell stand-in.
-    return countedLean(api, row);
+    // It is read from the record in hand, so someone who moved in since the
+    // world opened, or a stranger weighed for a post, has theirs too.
+    const record = person as Partial<CountedVoter>;
+    if (!record.birthDate || !record.placeId || !record.householdId) {
+      // Someone drawn for a state cabinet: an id and traits, no birth or home.
+      stopgap("SG-GOV-drawn-nominee-has-no-lean");
+      return 0;
+    }
+    return countedLean(api, record as CountedVoter);
   });
+}
+
+/**
+ * Where a voter stands on the lean order when they stand for people elsewhere
+ * (`electorateSample`): the lean their record opened with, met or not. What
+ * someone has lived through or been talked into since is their own, and no
+ * reason for a county to move.
+ */
+export function leanForOthers(
+  core: CoreState,
+  voter: Pick<
+    CountedVoter,
+    "id" | "traits" | "birthDate" | "placeId" | "householdId"
+  >,
+  townLean: number,
+): number {
+  return core.modules.has(VIEWS_MODULE_ID)
+    ? countedLean(coreAPI(core), voter)
+    : personLean(core.people, voter, townLean);
 }
 
 const MIN_CELL = (

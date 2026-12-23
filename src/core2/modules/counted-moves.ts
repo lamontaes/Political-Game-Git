@@ -2007,12 +2007,12 @@ function drawHousehold(
   template: CountedHousehold,
   origin: string,
   source: Source,
-  /** Draw only this member of the template (a lone adult), not the household. */
-  only?: number,
+  /** Draw only these members of the template (a lone adult), not the household. */
+  only?: readonly number[],
 ): ResidentHouseholdRecord {
   const core = api.state as CoreState;
   const store = residents.store;
-  const members = only === undefined ? store.countedMembers(template) : [only];
+  const members = only ?? store.countedMembers(template);
   const householdId = createStableId(
     "household",
     `${core.seed}:${COUNTED_MOVES_MODULE_ID}:${template.id}:${salt}`,
@@ -2131,8 +2131,43 @@ export function drawnResident(
     template,
     "the wider population",
     source,
-    memberIx,
+    [memberIx],
   );
+}
+
+/**
+ * A room of a building's other residents, drawn like these members of the
+ * record that has stood for them, as an institution's intake draws one
+ * (`admitToRooms`). They have lived there all along: they bring no money from
+ * outside, and nobody moved in. Nothing is stored until it is admitted.
+ */
+export function drawnRoom(
+  api: CoreAPI,
+  residents: ResidentsRuntime,
+  like: CountedHousehold,
+  members: readonly number[],
+): ResidentHouseholdRecord {
+  const source: Source = {
+    tag: "ESTIMATED",
+    asOf: api.state.date,
+    citation:
+      "One of the residents a building's last counted record stood for, with a new identity and a temperament drawn from the opening's temperament model.",
+    estimatedFrom: `Like the counted room ${like.id}.`,
+  };
+  const record = drawHousehold(
+    api,
+    `${api.state.date}:rest-of-building`,
+    residents,
+    like,
+    "the same building",
+    source,
+    members,
+  );
+  return {
+    ...record,
+    household: { ...record.household, quarters: like.quarters! },
+    people: record.people.map((row) => ({ ...row, liquidMinor: 0, source })),
+  };
 }
 
 /**

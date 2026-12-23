@@ -51,6 +51,7 @@ import {
   liftHeldPledges,
   partyStrength,
   engagementOf,
+  leanForOthers,
   type CountedAppeal,
   countedEndorsed,
   type CountedFieldEntry,
@@ -120,11 +121,14 @@ import { workFromHome } from "../places";
 import { drawStateHome } from "../places";
 import { feelingBetween } from "../closeness";
 import { isDemoted } from "../counted-groups";
+import { OUTSIDE_MARKET_KIND } from "../opening-outside-market";
+import { householdsStoodFor } from "../residents-reads";
 import {
   decisionLean,
   decisionTraitWeight,
   leanedByKinds,
   leanedYes,
+  openingTraitLevels,
   reportOutcome,
 } from "../trait-decisions";
 import type {
@@ -249,6 +253,7 @@ import {
 } from "./candidacy";
 import {
   agreementWith,
+  countedEngagement,
   countedStanceProfile,
   VIEWS_DATA,
   VIEWS_MODULE_ID,
@@ -2053,13 +2058,29 @@ export function incumbentLeanOf(
   );
 }
 
-/** A named person's scheduled weekly work, from their commitments. */
+/**
+ * A named person's scheduled weekly work, from their commitments still
+ * running: a job that has ended takes none of their week, as for a counted
+ * resident (`countedResidents`).
+ */
 export function weeklyWorkOf(state: CoreState, personId: string): number {
-  return [...(state.work.commitmentsByPerson.get(personId) ?? [])].reduce(
-    (sum, id) =>
-      sum + (state.work.commitments.get(id)?.expectedWeeklyMinutes ?? 0),
-    0,
-  );
+  let minutes = 0;
+  for (const id of state.work.commitmentsByPerson.get(personId) ?? []) {
+    const row = state.work.commitments.get(id);
+    if (row && (row.endsAt === undefined || row.endsAt > state.date))
+      minutes += row.expectedWeeklyMinutes;
+  }
+  return minutes;
+}
+
+/**
+ * A counted resident's week of work, in town and away, as a met person's
+ * commitments hold both (`weeklyWorkOf`).
+ */
+function workWeekOf(
+  voter: Pick<CountedVoter, "weeklyMinutes" | "awayMinutes">,
+): number {
+  return voter.weeklyMinutes + (voter.awayMinutes ?? 0);
 }
 
 /** One voter on the roll the election laws are applied to: a named person, or a counted group. */
@@ -2100,7 +2121,7 @@ export function electorateRoll(api: CoreAPI): readonly RollVoter[] {
         count: v.weight * scale,
         birthDate: v.birthDate,
         traits: v.traits,
-        weeklyMinutes: v.weeklyMinutes,
+        weeklyMinutes: workWeekOf(v),
       });
   return rows;
 }
@@ -2255,6 +2276,12 @@ export function turnoutReasons(
    * registration are left out of their cost.
    */
   registrationIsRecord = false,
+  /**
+   * How closely the voter follows politics, where the caller has read it
+   * (`electorateSample`, for someone who stands for people elsewhere); their
+   * own reading today otherwise.
+   */
+  engagement = engagementOf(api.state as CoreState, voter),
 ): {
   readonly duty: number;
   readonly cost: number;
@@ -2262,7 +2289,6 @@ export function turnoutReasons(
   readonly trait: number;
   readonly lean: number;
 } {
-  const engagement = engagementOf(api.state as CoreState, voter);
   const lean = decisionLean(
     api.state,
     voter,
@@ -2825,7 +2851,7 @@ function countPrimary(
         extraCost,
         contacts: reached,
         pledged: heldPledge(appeal) / Math.max(1, voter.weight),
-        recordedWeeklyMinutes: voter.weeklyMinutes,
+        recordedWeeklyMinutes: workWeekOf(voter),
         local: localDay,
       });
       // A record stands for `weight` real voters like it, who divide by the
@@ -3604,7 +3630,7 @@ function registrationRoll(api: CoreAPI): readonly RollEntry[] {
         age,
         weight: v.weight * scale,
         inputs: {
-          duty: turnoutReasons(api, v, v.weeklyMinutes, 0, true).duty,
+          duty: turnoutReasons(api, v, workWeekOf(v), 0, true).duty,
           yearsInPlace: v.yearsInPlace,
           yearsAdult: age - adultAge,
           moveRate:
@@ -3658,7 +3684,7 @@ export function registeredShareOfRoll(api: CoreAPI): number {
     registered = 0;
   for (const v of electorateRoll(api)) {
     const voter = api.state.people.get(v.id) ?? counted.get(v.id)!;
-    const { duty } = turnoutReasons(api, voter, v.weeklyMinutes, 0, true);
+    const { duty } = turnoutReasons(api, voter, workWeekOf(v), 0, true);
     const reading = registrationReading(api, voter, date, duty);
     people += v.count;
     registered += v.count * reading.share;
@@ -4289,7 +4315,7 @@ export function holdElection(api: CoreAPI, contestId: string): ResultRow {
       voter,
       contest.electionDate,
       cycleCost,
-      voter.weeklyMinutes,
+      workWeekOf(voter),
     );
     // The record's voters divide by the race's rule; a door reached one of
     // the households it stands for, whose word holds for that one
@@ -4958,11 +4984,13 @@ function publicReasons(
 const samples = new WeakMap<object, Map<string, readonly SampleVoter[]>>();
 
 /**
- * The town's counted adults as the places counted coarsely see them (its
- * named adults where it has no counted residents): each one's rank in the
- * town's lean order, readiness to vote apart from the race (duty and
+ * The town's adults as the places counted coarsely see them: each one's rank
+ * in the town's lean order, readiness to vote apart from the race (duty and
  * engagement less the cost of voting that day, with what the election adds
- * to it), and the incumbent side of their traits.
+ * to it), and the incumbent side of their traits. Named adults stand in it
+ * beside the counted ones. A knock at the door fills a counted household in
+ * as named people, so a sample of the counted alone shrank as a campaign
+ * worked, and a hard-worked town left a handful to stand for a district.
  */
 export function electorateSample(
   api: CoreAPI,
@@ -4977,31 +5005,75 @@ export function electorateSample(
   const { townPlaceId } = town(api);
   const adultAge = api.parameter("votingAge");
   const today = api.state.date;
-  const counted = countedVoters(api).filter(
-    (v) => v.placeId === townPlaceId && ageOn(v, today) >= adultAge,
-  );
-  const voters: {
+  const opened = openingTraitLevels(api);
+  const voters: readonly {
     id: string;
     traits: Readonly<Record<string, number>>;
     birthDate: string;
-    weeklyMinutes?: number;
-    weight?: number;
-  }[] = counted.length
-    ? counted
-    : [...api.state.people.values()].filter(
-        (p) =>
-          p.alive &&
-          p.placeId === townPlaceId &&
-          ageOn(p, today) >= adultAge &&
-          !barredFromVoting(api, p.id),
-      );
+    placeId: string;
+    householdId: string;
+    workWeek?: number;
+  }[] = [
+    // The counted list is a day's: someone met since stands as themselves.
+    ...countedVoters(api)
+      .filter(
+        (v) =>
+          v.placeId === townPlaceId &&
+          ageOn(v, today) >= adultAge &&
+          !api.state.people.has(v.id),
+      )
+      .map((v) => ({
+        id: v.id,
+        traits: v.traits,
+        birthDate: v.birthDate,
+        placeId: v.placeId,
+        householdId: v.householdId,
+        workWeek: workWeekOf(v),
+      })),
+    // Traits move with the years once someone is met; for others they stand
+    // as their record opened, as the counted do.
+    ...townAdults(api).map((p) => ({
+      id: p.id,
+      traits: opened.has(p.id)
+        ? { ...p.traits, ...opened.get(p.id) }
+        : p.traits,
+      birthDate: p.birthDate,
+      placeId: p.placeId,
+      householdId: p.householdId,
+    })),
+  ];
+  // A met household's work away from town is one member's whole week.
+  for (const p of townAdults(api)) {
+    const job = p.jobId ? api.state.jobs.get(p.jobId) : undefined;
+    if (
+      job &&
+      api.state.organizations.get(job.organizationId)?.kind ===
+        OUTSIDE_MARKET_KIND
+    ) {
+      api.stopgap("SG-GOV-met-away-worker-whole-week");
+      break;
+    }
+  }
   const lean0 = townLean(api);
   const rows = voters
     .map((voter) => {
-      const t = turnoutReasons(api, voter, voter.weeklyMinutes, extraCost);
+      const t = turnoutReasons(
+        api,
+        voter,
+        voter.workWeek,
+        extraCost,
+        false,
+        // The interest in politics their record opened with, the same number
+        // met or not. Reading each at their group's average would drop the
+        // keen ones, and a mix of keen and bored people turns out more than
+        // as many people who are all average.
+        api.state.modules.has(VIEWS_MODULE_ID)
+          ? countedEngagement(api, voter)
+          : null,
+      );
       return {
         id: voter.id,
-        lean: personLean(api.state.people, voter, lean0),
+        lean: leanForOthers(api.state as CoreState, voter, lean0),
         // No campaign reaches a place counted from afar, and no one there
         // has a record in play.
         readiness: readinessOf({
@@ -5014,11 +5086,21 @@ export function electorateSample(
       };
     })
     .sort((a, b) => b.lean - a.lean || a.id.localeCompare(b.id));
-  // A record's place in the lean order is by the real voters it stands for.
-  const weightOf = new Map(voters.map((v) => [v.id, v.weight ?? 1]));
-  const all = rows.reduce((n, r) => n + weightOf.get(r.id)!, 0);
+  // A record's place in the lean order is by the real voters it stands for. A
+  // met household hands all but its own to its neighbors' records, so each is
+  // read as it stood before anyone was met.
+  const weightOf = new Map(
+    voters.map((v) => [
+      v.id,
+      householdsStoodFor(api.state as CoreState, v.id as PersonId),
+    ]),
+  );
+  // Someone drawn into a building since stands for people a met resident
+  // already speaks for, so they are no one more.
+  const spoken = rows.filter((r) => weightOf.get(r.id)! > 1e-9);
+  const all = spoken.reduce((n, r) => n + weightOf.get(r.id)!, 0);
   let before = 0;
-  const sample = rows.map((row) => {
+  const sample = spoken.map((row) => {
     const weight = weightOf.get(row.id)!;
     const rank = (before + weight / 2) / all;
     before += weight;
