@@ -2858,7 +2858,7 @@ function composeBinding(
     if (!opens)
       return {
         kind: "skipped",
-        reason: `no version of ${type.purpose} has words for this cause that were not said lately`,
+        reason: `no version of ${type.purpose} has words for this cause that were not just said`,
       };
     if (opens !== variant.variant)
       variant = chooseVariant(core, { ...asks, play: opens });
@@ -3789,7 +3789,7 @@ interface VariantConditions {
  * toward most, whose own statement (or the family's) can be worded from the
  * scene's facts and which, where it was written whole, the player has not been
  * told lately (arc-variants.json `wholeScenes`: by another person, or by the
- * same one coming back). Null when none is left.
+ * same one coming back). Null when all that is left was just told.
  */
 function versionThatOpens(
   core: Readonly<CoreState>,
@@ -3838,7 +3838,7 @@ function versionThatOpens(
     } | null;
     return (
       !!arc &&
-      (arc.stateMoves ?? [arc.state]).every((move) =>
+      (arc.stateMoves ?? [arc.state]).some((move) =>
         sceneMoveFits(
           {
             step: "state",
@@ -3854,16 +3854,16 @@ function versionThatOpens(
       )
     );
   };
+  const toldLately = (name: string) => !!rows?.[name]?.whole && lately(name);
   const leaned = choice.scores.find((row) => row.variant === choice.variant)!;
   return (
     [
       leaned,
       ...choice.scores.filter((row) => row !== leaned && row.score > P.zero),
-    ].find(
-      (row) =>
-        !(rows?.[row.variant]?.whole && lately(row.variant)) &&
-        worded(row.purpose),
-    )?.variant ?? null
+    ].find((row) => !toldLately(row.variant) && worded(row.purpose))?.variant ??
+    // Nothing else has words: the composer says why the leaned one does not,
+    // unless it is the one just told.
+    (toldLately(leaned.variant) ? null : leaned.variant)
   );
 }
 
