@@ -390,5 +390,45 @@
     "tag": "SOURCED",
     "role": "law",
     "citation": "A term longer than a year is served in a state prison and a shorter one in the county jail: the line between a felony's and a misdemeanor's incarceration in most state codes (for example Cal. Penal Code 17 and 18; N.Y. Penal Law 70.00 and 70.15)."
+  },
+  "chargeDecisionDays": {
+    "value": 60,
+    "tag": "ESTIMATED",
+    "role": "level",
+    "citation": "Days from a referral to the prosecutor's charging decision: the game's labeled estimate. No source for this step was read in any place (research request criminal-time-to-disposition).",
+    "estimatedFrom": "the game's earlier hand-set figure",
+    "spread": {
+      "low": 30,
+      "high": 120,
+      "unit": "days",
+      "citation": "From a quick declination to a long grand-jury review."
+    },
+    "stopgapId": "SG-JUSTICE-court-docket"
+  },
+  "courtWorkDays": {
+    "value": 60,
+    "tag": "TUNABLE",
+    "role": "coefficient",
+    "citation": "Days a felony case needs in court with no docket ahead of it: discovery, motions and the plea or trial setting. The wait beyond this comes from the court's own docket (src/core2/modules/justice.ts recordDocket). Felony courts' time standards put most dispositions past 90 days (National Center for State Courts, Model Time Standards for State Trial Courts, 2011).",
+    "spread": {
+      "low": 30,
+      "high": 120,
+      "unit": "days",
+      "citation": "From a plea at arraignment to a contested setting."
+    },
+    "stopgapId": "SG-JUSTICE-court-docket"
+  },
+  "courtCasesPerResidentMonth": {
+    "value": 0.0015,
+    "tag": "TUNABLE",
+    "role": "coefficient",
+    "citation": "How many felony defendants a court decides a month for each resident it serves: courts are staffed by the population of their county, so a docket heavier than that pace waits longer. Set so the world's own docket gives waits in the range felony courts report (National Center for State Courts, felony time to disposition); that range is a check, never a value read. Set Dec 10, 2026 from a year of play in three drawn towns (seed cal1: Melia NE, Piti GU, Long Point IL): at 0.001 the Nebraska town's docket rose toward a wait near 290 days; at 0.0015 it rests near 125.",
+    "spread": {
+      "low": 0.0005,
+      "high": 0.004,
+      "unit": "defendants per resident per month",
+      "citation": "From a thinly staffed rural court to a well staffed urban one."
+    },
+    "stopgapId": "SG-JUSTICE-court-docket"
   }
 }
