@@ -632,6 +632,16 @@ function answerMeetingInvite(
   });
 }
 
+/**
+ * Whether an invitation still stands: the player's own party's, or with no
+ * party any. Joining one party ends the other's invitation.
+ */
+function inviteStands(api: CoreAPI, row: Readonly<PlayerAttendsRow>): boolean {
+  const { playerId } = api.state;
+  const tie = playerId ? partyTie(api, playerId) : undefined;
+  return !tie?.partyId || tie.partyId === row.partyId;
+}
+
 /** The record of a party meeting the player said they would come to, made as its day begins: the scene at its door stages from it. */
 export const PARTY_MEETING_DUE = "party-meeting-due";
 
@@ -650,6 +660,7 @@ function expectPlayer(api: CoreAPI, row: Readonly<PlayerAttendsRow>): void {
   const party = partiesHere(api).find((held) => held.id === row.partyId);
   const chairId = party?.leaderId as PersonId | null | undefined;
   if (row.answer !== "yes" || !player?.alive || !party) return;
+  if (!inviteStands(api, row)) return;
   if (!chairId || chairId === player.id || !core.people.get(chairId)?.alive)
     return;
   const id = `${PARTY_MEETING_DUE}:${row.id}:${player.id}`;
@@ -692,7 +703,7 @@ export function playerPartyMeeting(api: CoreAPI): {
       .table("playerAttends")
       .rows() as unknown as PlayerAttendsRow[]
   )
-    .filter((held) => held.date > api.state.date)
+    .filter((held) => held.date > api.state.date && inviteStands(api, held))
     .sort((a, b) => a.date.localeCompare(b.date))[0];
   const party = row && partiesHere(api).find((held) => held.id === row.partyId);
   if (!row || !party) return null;
@@ -751,7 +762,7 @@ function playerSaidYes(api: CoreAPI, partyId: string, date: string): boolean {
     .moduleState(PARTIES_MODULE_ID)
     .table("playerAttends")
     .get(`${partyId}:${date}`) as unknown as PlayerAttendsRow | undefined;
-  return held?.answer === "yes";
+  return held?.answer === "yes" && inviteStands(api, held);
 }
 
 /**

@@ -17,6 +17,7 @@ import {
   PARTIES_MODULE_ID,
   playerPartyMeeting,
 } from "../core2/modules/parties";
+import { partySaid } from "../director/meeting-facts";
 import { wordArchiveStory, wordPrintedStory } from "./archive-words";
 import { snapshotExplicitControlV1 } from "../core2/player-control-state-v1";
 import { coreAPI } from "../core2/state";
@@ -75,18 +76,6 @@ export interface CalendarItem {
    */
   file?: { contestId: string; filedWith: string };
 }
-
-/** A meeting the player plans to be at, said one way for each meeting. */
-const meetingPlan = (
-  body: string,
-  meeting: { id: string; startMinute: number },
-): string | null =>
-  screenPick(
-    "calendar",
-    screenWays("calendar", "calendar.meeting-plan.1"),
-    { body, time: spokenHour(meeting.startMinute) },
-    { momentKey: meeting.id, sourceIds: [meeting.id] },
-  )?.text ?? null;
 
 /** A meeting's hour as people say it: "7 p.m.", "6:30 p.m.", from its record's start minute. */
 const spokenHour = (minuteOfDay: number) => {
@@ -394,7 +383,14 @@ export function calendarItems(
                 officeId,
                 date: body.date,
                 marked: open.marked,
-                plan: open.marked ? meetingPlan(body.title, open) : null,
+                plan: open.marked
+                  ? (screenPick(
+                      "calendar",
+                      screenWays("calendar", "calendar.meeting-plan.1"),
+                      { body: body.title, time: spokenHour(open.startMinute) },
+                      { momentKey: open.id, sourceIds: [open.id] },
+                    )?.text ?? null)
+                  : null,
               },
             }
           : {}),
@@ -408,7 +404,9 @@ export function calendarItems(
       : null;
   const partyLine =
     party && inWindow(party.date)
-      ? screenLineByMove("calendar", "meeting", "plain", { body: party.party })
+      ? screenLineByMove("calendar", "meeting", "plain", {
+          body: partySaid(party.party),
+        })
       : null;
   if (party && partyLine)
     items.push({
@@ -421,7 +419,8 @@ export function calendarItems(
         officeId: party.partyId,
         date: party.date,
         marked: party.going,
-        plan: party.going ? meetingPlan(party.party, party) : null,
+        // The plan lines are a body's ("gavels in"); a party's own is not written yet.
+        plan: null,
       },
     });
   for (const year of [Number(from.slice(0, 4)), Number(from.slice(0, 4)) + 1])
