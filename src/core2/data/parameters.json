@@ -7796,7 +7796,7 @@
   "kinContactsPerYearAtFull": {
     "value": 12,
     "tag": "TUNABLE",
-    "citation": "Contacts a year (a letter, a call, a message) from a relative living elsewhere to a town resident at full closeness; a tie writes in proportion to its closeness. Stand-in for the GSS frequencies of seeing parents, siblings and relatives behind the opening closeness (data/closeness.json).",
+    "citation": "Times a year a relative living elsewhere is in touch with a town resident at full closeness, in proportion to the tie's closeness. Stand-in for the GSS frequencies of seeing parents, siblings and relatives behind the opening closeness (data/closeness.json).",
     "spread": {
       "low": 4,
       "high": 26,
@@ -7804,10 +7804,22 @@
       "citation": "Checked against the played year's count of family.contact records against the opening's visits-per-year stand-ins (CLOSENESS.visitsPerYearByCategory, 1 to 30 a month)."
     }
   },
+  "kinContactFromAge": {
+    "value": 6,
+    "tag": "TUNABLE",
+    "role": "coefficient",
+    "citation": "The age from which a relative living elsewhere gets in touch on their own: school age, when a child can use a phone and read. A younger child is never the one who got in touch.",
+    "spread": {
+      "low": 5,
+      "high": 12,
+      "unit": "years",
+      "citation": "From the start of school to the age many children have a phone; checked by no small child appearing as the one in touch."
+    }
+  },
   "kinContactHours": {
     "value": 0.5,
     "tag": "TUNABLE",
-    "citation": "Hours of time together one letter or call from a relative elsewhere counts as on their tie (SG-LIVES-kin-contact-traits).",
+    "citation": "Hours of time together one contact with a relative elsewhere counts as on their tie (SG-LIVES-kin-contact-traits).",
     "spread": {
       "low": 0.1,
       "high": 1,

@@ -484,7 +484,7 @@ function drawHere(scene, onClick) {
 let talkFace;
 /** Who you are talking to, when someone speaks; nobody while the narrator does. */
 let talkPersonId;
-// A call or a letter: the one who rings or writes is not in the room, so the strip
+// A call: the one who rings is not in the room, so the strip
 // shows no one of theirs (owner, Nov 16, N16-44).
 let talkApart = false;
 function drawTalkStrip() {

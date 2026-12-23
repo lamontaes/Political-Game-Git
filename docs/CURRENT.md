@@ -1009,3 +1009,5 @@ These keep what was said or shipped. A path they name may be long gone, and the 
 | `scripts/cleanup/retire-proof-shots.mjs` | nothing stands in its place: no job, command or skill ran it | 2026-12-21 | Checks nothing runs: it only printed, or was a one-off already spent. |
 | `scripts/cleanup/retire-root-calendar-proof.mjs` | nothing stands in its place: no job, command or skill ran it | 2026-12-21 | Checks nothing runs: it only printed, or was a one-off already spent. |
 | `scripts/guards/write-no-steering-baseline.ts` | nothing stands in its place: no job, command or skill ran it | 2026-12-21 | Checks nothing runs: it only printed, or was a one-off already spent. |
+| `src/director/letter-facts.ts` | nothing stands in its place: a relative's letter is no longer a scene | 2026-12-23 | The owner ruled on Dec 1 that nobody sends letters. The record that a relative was in touch stays (src/core2/modules/kin-contact.ts). |
+| `tests/src/director/reunion-letter-scene.test.ts` | `tests/src/director/no-family-letters.test.ts` | 2026-12-23 | It tested the letter scene, which is gone; the new test fails if a relative's contact reaches the player as a letter. |

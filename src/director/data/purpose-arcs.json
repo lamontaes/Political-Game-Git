@@ -3300,44 +3300,6 @@
         }
       ]
     },
-    "letter-ask": {
-      "state": "request",
-      "replies": ["agree", "ask", "decline"],
-      "follow": {
-        "agree": ["thank", "accept"],
-        "ask": ["answer"],
-        "decline": ["press", "accept"]
-      },
-      "again": {
-        "press": ["agree"],
-        "answer": ["agree", "decline"]
-      },
-      "endings": [
-        {
-          "id": "wrote-back-yes",
-          "label": "You wrote back that you would",
-          "keeps": "kept-in-scene",
-          "when": {
-            "anyReply": ["agree"]
-          }
-        },
-        {
-          "id": "wrote-back-no",
-          "label": "You wrote back no, and it showed",
-          "keeps": "relationship-strained",
-          "when": {
-            "reply": ["decline"],
-            "asker": ["press"]
-          }
-        },
-        {
-          "id": "letter-left-open",
-          "label": "You left it for later",
-          "keeps": "none",
-          "when": {}
-        }
-      ]
-    },
     "celebration-ask": {
       "state": "request",
       "replies": ["agree", "promise", "ask", "decline"],

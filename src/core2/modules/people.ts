@@ -235,7 +235,7 @@ export { countedHeadcountOf, limitOutsideSales } from "../residents-economy";
 export { lifeOf, type LifeEvent } from "../person-life";
 
 export { heldDrivesOf } from "./drives";
-// A relative's letter and a missed family gathering, for the director's letter scene.
+// A relative getting in touch and a missed family gathering, for the tests and the director.
 export { FAMILY_CONTACT, FAMILY_GATHERING_MISSED } from "./kin-contact";
 export { FAMILY_QUARREL } from "./quarrel";
 // A housemate's call for help, for the director's rescue scene.

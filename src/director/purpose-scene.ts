@@ -163,7 +163,6 @@ import { promiseSubject } from "./promise-talk";
 
 /** The situation type a broken promise stages (`kept-fact-due`). */
 const BETRAYAL_TYPE = "betrayal";
-import { letterFacts } from "./letter-facts";
 import { celebrationFacts } from "./celebration-facts";
 import { careFacts } from "./care-facts";
 import { moveInFacts } from "./move-in-facts";
@@ -681,8 +680,8 @@ export function swornLevelFacts(
   };
 }
 
-/** Settings where the two are apart: a letter or a call (situation-types.json `settings`). */
-const APART_SETTINGS: ReadonlySet<string> = new Set(["letter", "phone"]);
+/** Settings where the two are apart: a call (situation-types.json `settings`). */
+const APART_SETTINGS: ReadonlySet<string> = new Set(["phone"]);
 
 /** One purpose scene of a moment, worded from its records. */
 function composeBinding(
@@ -1129,9 +1128,6 @@ function composeBinding(
     meetingFacts(core, binding.typeKey, moment.causeId, askerId, askedId),
   ))
     facts[key] = fact;
-  // A letter from a relative elsewhere (kin-contact.ts's `family.contact`):
-  // how long, where they live, what changed in their life and what the tie
-  // records, each cited. stopgapId: SG-WORDS-letter-ask-unrecorded
   const { placeNamed, nearNamed } = relativePlaceSaid(core, askedId);
   // A promise the other broke to the one betrayed (`betrayal`): what was
   // promised (its kind, the bill, the question, the meeting or the payment),
@@ -1150,18 +1146,6 @@ function composeBinding(
   // A quarrel over money (`family.quarrel`): the payment it was over, by
   // the loan's kind, so the apology can say what it is for.
   for (const [key, fact] of Object.entries(quarrelFacts(core, moment.causeId)))
-    facts[key] = fact;
-  for (const [key, fact] of Object.entries(
-    letterFacts(
-      core,
-      binding.typeKey,
-      moment.causeId,
-      askerId,
-      askedId,
-      placeNamed,
-      nearNamed,
-    ),
-  ))
     facts[key] = fact;
   // A celebration (a wedding, a new job) and a family gathering with a
   // relative missing (`family.gathering-missed`): what is celebrated and whose
@@ -2406,7 +2390,7 @@ function composeBinding(
       moment.causeId,
     ),
   );
-  // A line about coming in or sitting down is not for a letter or a call.
+  // A line about coming in or sitting down is not for a call.
   if (APART_SETTINGS.has(binding.setting.kind))
     facts.apart = { text: "yes", sourceRecordIds: [moment.causeId] };
 
@@ -3989,7 +3973,7 @@ export function replyInScene(
   // other side of the scene know each other by name, and the first tie holds
   // the scene's time together, an exchange's minutes for each reply said. A
   // party's chair met at the welcome is then someone the player knows.
-  // A scene played by letter or phone is not in one place, so it meets no
+  // A scene played by phone is not in one place, so it meets no
   // one (the settings situation-types.json describes as between two apart).
   const otherId = scene.askerId === personId ? scene.askedId : scene.askerId;
   const settingKind = entry.bindings.find(

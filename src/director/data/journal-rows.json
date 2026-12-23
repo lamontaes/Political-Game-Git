@@ -77,20 +77,6 @@
     "ten times"
   ],
   "manyTimes": "many times",
-  "seasonWords": [
-    "winter",
-    "winter",
-    "spring",
-    "spring",
-    "spring",
-    "summer",
-    "summer",
-    "summer",
-    "fall",
-    "fall",
-    "fall",
-    "winter"
-  ],
   "possessive": {
     "journal": "my",
     "scene": "your"
@@ -212,20 +198,6 @@
       "kindPrefix": "unpaid-wages",
       "turn": false,
       "entry": "setting"
-    },
-    {
-      "kindPrefix": "event:family.contact",
-      "turn": false,
-      "entry": "story",
-      "oncePer": "other+season-of",
-      "wordOnce": true,
-      "firstToldStage": "first",
-      "stageFact": "kept",
-      "stageWords": {
-        "first": "\\ba letter\\b",
-        "again": "\\bagain\\b",
-        "through": "\\bkept\\b"
-      }
     },
     {
       "kindPrefix": "contact:",

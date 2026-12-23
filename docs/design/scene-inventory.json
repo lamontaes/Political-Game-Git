@@ -2870,8 +2870,8 @@
       "cause": "src/core2/modules/kin-contact.ts (family.contact)",
       "writes": "time together and any strain, to closeness (src/core2/closeness.ts) through replyInScene (src/director/purpose-scene.ts)",
       "models": "src/core2/modules/kin-contact.ts",
-      "verdict": "KEEP",
-      "why": "kin-contact.ts writes the contact; the reply is the tie.",
+      "verdict": "DELETE",
+      "why": "Nobody sends letters (owner, Dec 1). The contact record stays, because it keeps the two close.",
       "computed": {
         "purpose": "letter-ask",
         "setting": ["letter"],
@@ -2893,7 +2893,8 @@
           "onlyHere": 78,
           "onlyHereCounted": 50
         }
-      }
+      },
+      "removed": true
     },
     {
       "key": "argument",

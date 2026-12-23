@@ -144,21 +144,6 @@
     "conceded": ["conceded-after-fight", "conceded-after-numbers", "conceded"],
     "notConceded": ["not-yet"]
   },
-  "letterFacts": {
-    "about": "What a relative's letter may say about the days around it (letter-facts.ts). Read from the person records and the kin-contact engine's records; nothing is rolled.",
-    "missedBirthdayDays": {
-      "value": 120,
-      "tag": "TUNABLE",
-      "spread": [60, 365],
-      "checkedAgainst": "How long a birthday missed at the reader's table stays on a relative's mind: about four months, which keeps it inside the letters written after it (the engine writes about one letter a month at full closeness) and lets it fade after that."
-    },
-    "birthdayNearDays": {
-      "value": 30,
-      "tag": "TUNABLE",
-      "spread": [14, 45],
-      "checkedAgainst": "How far ahead a writer says their own birthday is coming up: a month, the cadence of the kin-contact letters, so one letter at most mentions each birthday."
-    }
-  },
   "occasionFacts": {
     "about": "What a celebration or a gathering with someone missing may say about the days around it (celebration-facts.ts, gathering-facts.ts). Read from the life news and the person records; nothing is rolled.",
     "newsDays": {

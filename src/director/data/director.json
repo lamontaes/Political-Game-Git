@@ -563,12 +563,12 @@
       "checkRange": {
         "ref": "LIVES-KIN-CONTACT-RANK"
       },
-      "citation": "Word from a relative living elsewhere at full closeness, scaled by the tie's closeness on the record (scaleFact), a small event that is told at home and never stops the day (SG-LIVES-kin-contact-traits).",
+      "citation": "A family matter between relatives (a birthday someone missed, a quarrel) at full closeness, scaled by the tie's closeness on the record (scaleFact), a small event that is told at home and never stops the day.",
       "spread": {
         "low": 0.3,
         "high": 0.8,
         "unit": "impact",
-        "citation": "Checked against how many letters a played year stages next to the other kin scenes (scripts/dialogue-batch/scene-year.ts)."
+        "citation": "Checked against how many missed birthdays and quarrels a played year stages next to the other kin scenes (scripts/dialogue-batch/scene-year.ts)."
       }
     },
     "directorOwnMarriageImpact": {
@@ -1064,10 +1064,6 @@
         "opens": null,
         "closes": 1290
       },
-      "letter": {
-        "opens": null,
-        "closes": 1320
-      },
       "workplace": {
         "opens": 480,
         "closes": 1080
@@ -1346,13 +1342,6 @@
     },
     {
       "eventKind": "family.quarrel",
-      "channel": "feeling",
-      "impactParameter": "directorKinContactImpact",
-      "scaleFact": "closeness",
-      "minDaysApart": 30
-    },
-    {
-      "eventKind": "family.contact",
       "channel": "feeling",
       "impactParameter": "directorKinContactImpact",
       "scaleFact": "closeness",

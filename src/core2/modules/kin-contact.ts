@@ -4,10 +4,12 @@
  * living elsewhere builds with how close the two still are, at the pace one
  * whole contact a month at full closeness (`kinContactsPerYearAtFull`); a pull
  * that reaches one whole is a contact, written as `family.contact` (the
- * relative writes, the resident reads) and recorded as time together on the
- * tie (`relationship`), so the tie fades slower the more they write. Nothing
- * is rolled: closeness decides, and a tie that has faded to nothing writes
- * nothing. The director's `letter` scene reads the record.
+ * relative got in touch with the resident) and recorded as time together on
+ * the tie (`relationship`), so the tie fades slower the more they are in
+ * touch. Nothing is rolled: closeness decides, and a tie that has faded to
+ * nothing brings no contact. A small child gets in touch with nobody on their
+ * own (`kinContactFromAge`). The record holds that they were in touch and
+ * never how: no scene and no Journal line reads it (owner, Dec 1: no letters).
  *
  * It runs inside the partnerships review (one monthly entry for the lives of
  * people outside the played town), so it installs nothing of its own.
@@ -32,20 +34,22 @@ export function reviewKinContact(api: CoreAPI): void {
   const pulls = api.moduleState("partnerships").table("contacts");
   const perMonth = p("kinContactsPerYearAtFull") * month;
   const adultAge = p("votingAge");
-  const readers = [...core.people.values()].filter(
+  const fromAge = p("kinContactFromAge");
+  const residents = [...core.people.values()].filter(
     (row) =>
       row.alive &&
       row.tier !== "husk" &&
       ageOnDate(makeIsoDate(row.birthDate), today) >= adultAge,
   );
-  readers.sort((a, b) => a.id.localeCompare(b.id));
-  for (const reader of readers) {
-    for (const id of [...reader.familyIds].sort()) {
-      const writer = core.people.get(id);
-      if (!writer || !livesElsewhere(core, writer)) continue;
-      const level = closenessBetween(core, reader.id, id);
+  residents.sort((a, b) => a.id.localeCompare(b.id));
+  for (const resident of residents) {
+    for (const id of [...resident.familyIds].sort()) {
+      const kin = core.people.get(id);
+      if (!kin || !livesElsewhere(core, kin)) continue;
+      if (ageOnDate(makeIsoDate(kin.birthDate), today) < fromAge) continue;
+      const level = closenessBetween(core, resident.id, id);
       if (!(level > p("zero"))) continue;
-      const key = `${reader.id}:${id}`;
+      const key = `${resident.id}:${id}`;
       const held = pulls.get(key) as unknown as
         { id: string; value: number } | undefined;
       let value = (held?.value ?? p("zero")) + perMonth * level;
@@ -54,29 +58,29 @@ export function reviewKinContact(api: CoreAPI): void {
         const source: Source = {
           tag: "ESTIMATED",
           asOf: core.date,
-          citation: `${writer.givenName} ${writer.familyName} wrote to ${reader.givenName} ${reader.familyName}.`,
+          citation: `${kin.givenName} ${kin.familyName} got in touch with ${resident.givenName} ${resident.familyName}.`,
           estimatedFrom:
             "Closeness of the tie times one contact a month at full closeness (kinContactsPerYearAtFull), a tunable stand-in for the GSS visit frequencies behind the opening closeness.",
         };
         api.emit({
-          id: `${FAMILY_CONTACT}:${reader.id}:${id}:${core.date}`,
+          id: `${FAMILY_CONTACT}:${resident.id}:${id}:${core.date}`,
           date: core.date,
           kind: FAMILY_CONTACT,
-          personIds: [reader.id as PersonId, id as PersonId],
-          placeId: reader.placeId,
+          personIds: [resident.id as PersonId, id as PersonId],
+          placeId: resident.placeId,
           publicRecord: false,
           source,
-          facts: { how: "letter", writerId: id, closeness: String(level) },
+          facts: { kinId: id, closeness: String(level) },
         });
         api.relationship(
-          reader.id,
+          resident.id,
           id as PersonId,
           "contact",
           p("kinContactHours"),
           undefined,
           {
             cause: "kin-contact",
-            sourceId: `${FAMILY_CONTACT}:${reader.id}:${id}:${core.date}`,
+            sourceId: `${FAMILY_CONTACT}:${resident.id}:${id}:${core.date}`,
           },
         );
       }
