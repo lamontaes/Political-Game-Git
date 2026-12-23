@@ -15,7 +15,12 @@ import {
 } from "../../../src/core2/office-day-federal";
 import { coreAPI } from "../../../src/core2/state";
 import { DevMode } from "../../../src/bench/dev-mode";
-import { ordersDecide, ordersView } from "../../../src/bench/office";
+import {
+  floorDecide,
+  floorView,
+  ordersDecide,
+  ordersView,
+} from "../../../src/bench/office";
 import { BenchPlayer } from "../../../src/bench/player";
 import { leaving } from "../../support/office-play";
 
@@ -92,6 +97,9 @@ describe(`a scheduled dev bill holds the player for a floor vote (seed ${seed})`
         // A duty of the seat (a hearing they chair, their district office) holds the clock until it is answered.
         for (const order of ordersView(world.core))
           ordersDecide(world.core, order.entryId, leaving(order.answers));
+        // Another bill's floor vote holds it the same way until the member votes on that one.
+        for (const bill of floorView(world.core))
+          floorDecide(world.core, bill.billId, "no");
         stops = world.core.date === day ? stops + 1 : 0;
         day = world.core.date;
         const packet = player.packet;

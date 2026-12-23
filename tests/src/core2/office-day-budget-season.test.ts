@@ -709,7 +709,7 @@ it("as mayor, a budget the council amends is voted at the amended amount, and th
       (b!.spendingMinor[line] ?? 0) - (b!.passThroughMinor?.[line] ?? 0);
     expect(
       withoutThrough(adopted) - withoutThrough(previous),
-      `${where}: ${line} moved by the amended amount, ${adopted!.adoptedBy}`,
+      `${where}: ${line} moved by the amended amount, ${JSON.stringify(adopted!.adoptedBy)}; draw seed ${seed}`,
     ).toBe(amended);
     // The treasury pays the amended line: the first month under it owes the
     // twelfth of the line in force.
