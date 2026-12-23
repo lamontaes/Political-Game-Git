@@ -11,6 +11,8 @@ import { governmentFor, ordersView } from "../../../src/bench/office";
 import { officeCases } from "../../../src/bench/office-cases";
 import { sceneNow, state } from "../../../src/bench/session-state";
 import { actRow } from "../../../src/bench/ui/office-screen.mjs";
+import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
+import { CASES_MODULE_ID } from "../../../src/core2/modules/constituent-cases";
 import { setStops } from "../../../src/core2/modules/office-day";
 import {
   isOutsideOffice,
@@ -18,7 +20,10 @@ import {
   OFFICES_MODULE_ID,
   servingTermsOf,
 } from "../../../src/core2/modules/offices";
-import { legislativeLeaders } from "../../../src/core2/office-day-state";
+import {
+  legislativeLeaders,
+  stateDaysAhead,
+} from "../../../src/core2/office-day-state";
 import { coreAPI } from "../../../src/core2/state";
 import type { CoreState } from "../../../src/core2/types";
 import {
@@ -58,6 +63,44 @@ const recorded = {
   },
 } as const;
 
+/**
+ * Two residents the mayor neither lives nor works with bring a case. Six weeks can pass in a small
+ * town with nobody at office hours, so this places them, as office-day-cases.test.ts does; it
+ * proves who is shown, not that people come (office-duty-answer.browser.mjs plays to that).
+ */
+function bringTwo({ core, personId, where }: OfficePlay) {
+  const me = core.people.get(personId)!;
+  const residents = [...core.people.values()]
+    .filter(
+      (row) =>
+        row.alive &&
+        row.tier !== "husk" &&
+        row.id !== personId &&
+        row.householdId !== me.householdId &&
+        (!row.jobId || row.jobId !== me.jobId),
+    )
+    .slice(-2);
+  expect(residents.length, where).toBe(2);
+  for (const { id } of residents)
+    coreAPI(core)
+      .moduleState(CASES_MODULE_ID)
+      .table("cases")
+      .put({
+        id: `case:${id}:${core.date}`,
+        personId: id,
+        officialId: personId,
+        problem: "looking-for-work",
+        severity: 0.5,
+        standing: 0,
+        facts: { cushionMonths: 1 },
+        opened: core.date,
+        respondBy: addDays(makeIsoDate(core.date), 60),
+        status: "open",
+        handledBy: null,
+        outcome: null,
+      } as never);
+}
+
 /** Plays drawn places until the duty with people stops the player; `at` runs while it does. */
 function untilAsked(
   role: keyof typeof recorded,
@@ -65,13 +108,26 @@ function untilAsked(
 ): OfficePlay {
   const passed: string[] = [];
   for (let draw = 0; draw < 4; draw += 1) {
-    const play = playAs(role, `${seed}:${draw}`);
+    // A governor whose legislature sits: their own calendar has the leaders' meeting.
+    const play = playAs(
+      role,
+      `${seed}:${draw}`,
+      (core, id) =>
+        role === "mayor" ||
+        stateDaysAhead(
+          coreAPI(core),
+          id,
+          core.date,
+          addDays(makeIsoDate(core.date), 14),
+        ).some((entry) => entry.kind === "legislative-leaders"),
+    );
     const { core, personId, player, where } = play;
     state.core = core;
     state.player = player;
     // A leaders' meeting stops only the governor who asks it to.
     const { stop } = recorded[role];
     setStops(coreAPI(core), personId, { [stop]: true });
+    if (role === "mayor") bringTwo(play);
     let met = false;
     for (let day = 0; day < 42 && !met; day += 1)
       playDays(play, 1, () => {

@@ -23,7 +23,6 @@ import { contractFor } from "../../../src/core2/modules/contracts";
 import { lawChain } from "../../../src/core2/modules/laws";
 import spendingData from "../../../src/core2/data/budgets/treasury-spending.json" with { type: "json" };
 import {
-  BUDGETS_MODULE_ID,
   budgetPriorities,
   budgetsOf,
   governments,
@@ -204,15 +203,6 @@ it("the executive's budget act opens in its season and its changes are what the 
     advanceCore(core, addDays(makeIsoDate(next), -1));
     // The council votes the budget at the year's start with the executive's changes in its bill.
     advanceCore(core, addDays(makeIsoDate(next), 1));
-    // What each line fell short at the last close under the old budget: the
-    // first month under the new budget pays it on top of its twelfth. The close
-    // on the year's first day still runs under the old budget (it closes the
-    // old year's last month, before the vote), so this is read after it.
-    const arrearsBefore =
-      (
-        api.moduleState(BUDGETS_MODULE_ID).table("arrears").get(city.id) as
-          { lines: Record<string, number> } | undefined
-      )?.lines ?? {};
     // The budget bill the council voted carries the executive's line change, sponsored by the executive.
     const bill = (
       api
@@ -266,7 +256,6 @@ it("the executive's budget act opens in its season and its changes are what the 
     expect(adopted, `${where}: the ${fiscalYear} budget adopted`).toBeDefined();
     // The treasury reads the passed budget when it pays: the first month
     // closed under it pays the line's twelfth plus what it fell short before.
-    const owedBefore = arrearsBefore[line] ?? 0;
     const paidUnder = () =>
       treasuryMonthsOf(api, city.id).find((m) => m.budgetId === adopted!.id);
     for (let day = 0; day < 45 && !paidUnder(); day += 1)
@@ -299,6 +288,10 @@ it("the executive's budget act opens in its season and its changes are what the 
       oldBudget,
       `${where}: the budget before ${adopted!.id}`,
     ).toBeDefined();
+    // What the line fell short at the last close under the old budget, by that month's own record. The
+    // close on the year's first day can run before the council votes or after it, so what the
+    // treasury owes by the next morning may already be the new budget's.
+    const owedBefore = priorMonth!.lines[line]?.shortMinor ?? 0;
     // The line as the budget in force carries it at the close (an act may
     // have amended it since the vote; the treasury reads it then).
     const inForce = budgetsOf(api, city.id).find((b) => b.id === adopted!.id)!;
