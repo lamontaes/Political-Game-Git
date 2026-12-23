@@ -11,6 +11,7 @@
       },
       "recordKinds": ["news.read"],
       "recordFacts": ["billId", "number"],
+      "outsider": true,
       "place": "public",
       "pool": ["witnessed"],
       "where": "same-town",
@@ -28,6 +29,7 @@
         "seat": "any"
       },
       "recordKinds": ["law.effect-learned"],
+      "outsider": true,
       "place": "public",
       "pool": ["named"],
       "where": "same-town",
@@ -183,6 +185,7 @@
       },
       "recordKinds": ["news.read"],
       "recordFacts": ["lawId"],
+      "outsider": true,
       "place": "public",
       "pool": ["witnessed"],
       "where": "same-town",

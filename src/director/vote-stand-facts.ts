@@ -22,7 +22,8 @@
  *   question (`last-vote`). The person playing chose their vote, so their own
  *   view is always one of their reasons;
  * - `against-people`: the town's lean pulled the other way;
- * - `wrote-bill`: the member is the bill's sponsor, read off the bill;
+ * - `wrote-bill`: the member is the bill's sponsor, read off the bill, set
+ *   whether or not they voted;
  * - `top-reason-*`: the two largest parts of their position that lean the way
  *   they voted, among the ones a member says to a reporter: their own view
  *   (`own-view`), the people (`people`), the bill's author (`own-bill` when
@@ -51,7 +52,11 @@ import { seatSaid } from "../english/journal-words";
 import type { Fact } from "../english/scene-talk-words";
 import { publicReasons, type SaidPosition } from "./floor-debate-facts";
 
-/** Facts of `memberId`'s vote on `billId`, added to `facts`; nothing when they cast none. */
+/**
+ * Facts of what `memberId` did on `billId`, added to `facts`: that they wrote
+ * it, and their vote where they cast one. A member the roll names with no row
+ * on it is an error.
+ */
 export function voteStandFacts(
   core: Readonly<CoreState>,
   facts: Record<string, Fact>,
@@ -77,7 +82,23 @@ export function voteStandFacts(
       traded?: readonly unknown[];
     }[]
   ).find((row) => row.memberId === memberId && !row.override);
-  if (!own || (own.vote !== "yes" && own.vote !== "no")) return;
+  // Whoever wrote the bill wrote it, whether or not they were there to vote.
+  const wroteIt = bill.sponsorId === memberId;
+  if (wroteIt)
+    facts["wrote-bill"] = {
+      text: "yes",
+      sourceRecordIds: [causeId, bill.id],
+    };
+  if (!own) {
+    // Every member seated at a roll has a row on it, "absent" included, so a
+    // member the roll names with no row is a fault, never a "didn't vote".
+    const roll = chambersOf(api, bill)
+      .map((id) => `bill-vote:${bill.id}:${id}`)
+      .find((id) => core.durableLog.get(id)?.personIds.includes(memberId));
+    if (roll) throw new Error(`${memberId} sat at ${roll} with no vote kept`);
+    return;
+  }
+  if (own.vote !== "yes" && own.vote !== "no") return;
   const chamber = own.chamber ?? chambersOf(api, bill)[P.zero];
   const voteId = `bill-vote:${bill.id}:${chamber}`;
   const cited = [...new Set([causeId, voteId])];
@@ -93,7 +114,6 @@ export function voteStandFacts(
 
   const votedFor = own.vote === "yes";
   const sign = votedFor ? P.one : -P.one;
-  const wroteIt = bill.sponsorId === memberId;
   const reasons = new Set<string>(
     publicReasons(own.position, votedFor, wroteIt),
   );
@@ -107,8 +127,6 @@ export function voteStandFacts(
   for (const reason of reasons)
     facts[`reason-${reason}`] = { text: "yes", sourceRecordIds: why };
   if (own.position.constituents * sign < P.zero) facts["against-people"] = yes;
-  if (wroteIt)
-    facts["wrote-bill"] = { text: "yes", sourceRecordIds: [bill.id, voteId] };
   // A member voting against the bill they wrote has a story of their own (the
   // second reader's hold, upheld Nov 16): no reason the bank words for a no
   // says why an author turns on their own bill, so none is set.

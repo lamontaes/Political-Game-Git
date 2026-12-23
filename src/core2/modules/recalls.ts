@@ -76,8 +76,10 @@ export interface RecallRow {
   readonly seatId: string;
   readonly memberId: string;
   readonly organizerId: string;
-  /** The ordinance a vote on it caused this, or the misconduct record's event id. */
-  readonly lawId: string;
+  /** The ordinance a vote on it caused this; absent where misconduct did. */
+  readonly lawId?: string;
+  /** The misconduct record (the charge or the exposure) that caused this; absent where an ordinance did. */
+  readonly misconductId?: string;
   /** The ordinance's question, or `misconduct` for a petition over a charge or an exposure. */
   readonly question: string;
   /** What started it: a member's vote on an ordinance (the default), or misconduct on the record. */
@@ -765,7 +767,7 @@ function weighMisconduct(
     rule,
     grievanceOf: (voter) =>
       misconductGrievance(api, voter, memberId!, heard, exposure),
-    lawId: eventId!,
+    misconductId: eventId!,
     question: "misconduct",
     cause: "misconduct",
     causeMatch: cause,
@@ -781,13 +783,20 @@ function startRecall(
     readonly rule: NonNullable<ReturnType<typeof recallRule>>;
     /** Each voter's grievance with the member over what started the petition. */
     readonly grievanceOf: (voter: TownVoter) => number;
-    readonly lawId: string;
+    /** The ordinance, or the misconduct record: whichever started it. */
+    readonly lawId?: string;
+    readonly misconductId?: string;
     readonly question: string;
     readonly cause?: "misconduct";
     readonly causeMatch?: string;
   },
 ): void {
   const { organizer, term, rule } = input;
+  // What started it, each under its own name: a story is never kept as a law.
+  const startedBy = {
+    ...(input.lawId ? { lawId: input.lawId } : {}),
+    ...(input.misconductId ? { misconductId: input.misconductId } : {}),
+  };
   // Neighbors sign for their own reasons: their grievance with the member.
   // The counted residents sign by the same rule, each record for as many
   // voters as its household stands for.
@@ -810,7 +819,7 @@ function startRecall(
     seatId: term.seatId,
     memberId: input.memberId,
     organizerId: organizer.id,
-    lawId: input.lawId,
+    ...startedBy,
     question: input.question,
     ...(input.cause
       ? { cause: input.cause, causeMatch: input.causeMatch ?? "" }
@@ -827,12 +836,12 @@ function startRecall(
   table(api).put(recall as unknown as ModuleRow);
   // The bill that enacted the ordinance, which the petitioners name to the
   // member; a petition over misconduct names none.
-  const law = input.cause
-    ? undefined
-    : (api
+  const law = input.lawId
+    ? (api
         .moduleState(LAWS_MODULE_ID)
         .table("laws")
-        .get(input.lawId) as unknown as LawRowInput | undefined);
+        .get(input.lawId) as unknown as LawRowInput | undefined)
+    : undefined;
   const bill = billIdFor(law)
     ? (api
         .moduleState(LEGISLATURE_MODULE_ID)
@@ -860,7 +869,7 @@ function startRecall(
     facts: {
       recallId: recall.id,
       termId: term.id,
-      lawId: input.lawId,
+      ...startedBy,
       memberId: input.memberId,
       ...(bill ? { billId: bill.id, number: bill.number } : {}),
     },
@@ -1114,7 +1123,11 @@ function voteGrievance(
   recall: RecallRow,
 ): (voter: TownVoter) => number {
   if (recall.cause === "misconduct") {
-    const heard = heardOfMisconduct(api, recall.lawId, recall.causeMatch ?? "");
+    const heard = heardOfMisconduct(
+      api,
+      recall.misconductId!,
+      recall.causeMatch ?? "",
+    );
     const exposure = heard.size / Math.max(1, adults(api).length);
     return (voter) =>
       misconductGrievance(api, voter, recall.memberId, heard, exposure);
@@ -1122,7 +1135,7 @@ function voteGrievance(
   const law = api
     .moduleState(LAWS_MODULE_ID)
     .table("laws")
-    .get(recall.lawId) as unknown as LawRowInput | undefined;
+    .get(recall.lawId!) as unknown as LawRowInput | undefined;
   const enacted = law?.value === 1 ? 1 : -1;
   // The member's own vote on the law, from the record.
   const side =

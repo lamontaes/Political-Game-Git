@@ -17,6 +17,7 @@
  * cause carries the row's label.
  */
 import type { CardFields } from "./card-facts";
+import { hadPartIn } from "./law-part";
 import { lawRowById } from "../core2/modules/laws-reads";
 import { receives, SITUATION_LIBRARY, type ReceiveRule } from "./scheduling";
 import { cardsByString, rowsOnRecord, type StringIndex } from "./strings";
@@ -122,6 +123,12 @@ export interface CircumstanceRow extends CardFields {
    * sitting): the board reads it first (board.ts pickFromBoard).
    */
   before?: boolean;
+  /**
+   * The cast comes as someone who only heard about the bill or law the record
+   * names: nobody who wrote it, signed on, voted on it or holds a governing
+   * seat is cast (law-part.ts `hadPartIn`).
+   */
+  outsider?: boolean;
   /** The kind of place it happens at: the situation type's setting. */
   place: string;
   pool: readonly string[];
@@ -713,6 +720,7 @@ export function circumstancePicks(
           // The one who comes does not live with the player where the row
           // says apart, and a seat's scene reaches only a player in office.
           if (!receives(core, playerId, row.receive, [id], row.place)) continue;
+          if (row.outsider && hadPartIn(core, record.facts, id)) continue;
           const importance = options.importance(id);
           const closeness = importance / (one + importance);
           const sociability =

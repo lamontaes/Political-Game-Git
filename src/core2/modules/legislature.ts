@@ -2504,6 +2504,7 @@ function amendedRow(
 const BILL_RECORD_TERMS = new Set([
   "enactedBy",
   "enactedByBill",
+  "pastAct",
   "enactedSequence",
   "margin",
   "decidedBy",
