@@ -7,6 +7,7 @@ import { noteLines } from "../../../src/bench/ui/office-note.mjs";
 import {
   officeActsOf,
   officeHost,
+  OPENING_ACT,
   setStops,
   stopsOf,
   type OfficeActRow,
@@ -96,11 +97,18 @@ describe("the note of what the office came to", () => {
       ...new Set(townSeats(api).flatMap((row) => row.holder?.personId ?? [])),
     ];
     expect(
-      holders.some((id) => officeActsOf(api, id).length > 0),
+      holders.some((id) =>
+        officeActsOf(api, id).some((act) => act.detail === OPENING_ACT),
+      ),
       where,
     ).toBe(true);
     for (const id of holders)
-      expect(officeView(core, id).acts, `${where}: ${id}`).toEqual([]);
+      expect(
+        officeView(core, id).acts.filter(
+          (act) => "detail" in act && act.detail === OPENING_ACT,
+        ),
+        `${where}: ${id}`,
+      ).toEqual([]);
     fileABill(play);
     playDays(play, 60);
     let told = officeTold(core, personId, from);

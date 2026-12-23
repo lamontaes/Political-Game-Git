@@ -22,6 +22,7 @@ import { setBookkeeping } from "../../src/core2/bookkeeping";
 import { gameStartDate } from "../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../src/core2/kernel/dates";
 import { placeLocalGovernmentUnits } from "../../src/core2/gov-rules/local-governments";
+import { workedToday } from "../../src/core2/job-lifecycle";
 import { corePlaceByKey } from "../../src/core2/place-lookup";
 import { JUSTICE_MODULE_ID } from "../../src/core2/modules/justice";
 import { lawChain } from "../../src/core2/modules/laws";
@@ -62,6 +63,18 @@ export interface OfficePlay {
 /** For `drawPlace`: whether a place has a government of its own, by the Census record of governments. Many have none. */
 export const hasCityGovernment = (key: string): boolean =>
   placeLocalGovernmentUnits(corePlaceByKey(key)).municipal.length > 0;
+
+/** Someone dies today, and their job ends with them: after the day's shift where they worked it. */
+export function dies(core: CoreState, personId: string): void {
+  const person = core.people.get(personId as PersonId)!;
+  Object.assign(person, { alive: false, diedOn: makeIsoDate(core.date) });
+  if (person.jobId)
+    coreAPI(core).endJob(
+      person.jobId,
+      `died:${core.date}`,
+      workedToday(core, person),
+    );
+}
 
 /** The world of a drawn place played as the first person who holds the office (and is who `fits` asks for); draws until a place has one, naming those passed over. */
 export function playAs(

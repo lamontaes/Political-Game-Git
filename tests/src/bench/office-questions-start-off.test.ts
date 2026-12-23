@@ -8,11 +8,11 @@ import {
   clemencyAuthority,
   GOVERNOR_DECIDES_CLEMENCY,
 } from "../../../src/core2/modules/executive";
-import { makeIsoDate } from "../../../src/core2/kernel/dates";
 import { lawChain } from "../../../src/core2/modules/laws";
 import { officeActsOf, stopsOf } from "../../../src/core2/modules/office-day";
 import { coreAPI } from "../../../src/core2/state";
 import {
+  dies,
   imprison,
   leaveAll,
   playAs,
@@ -106,9 +106,7 @@ it(
         continue;
       }
       expect(switchOf(play, "posts"), where).toBe(false);
-      const head = core.people.get(post.holderId as never)!;
-      Object.assign(head, { alive: false, diedOn: makeIsoDate(core.date) });
-      if (head.jobId) api.endJob(head.jobId, `died:${core.date}`);
+      dies(core, post.holderId);
       expect(asked(play, 14), where).not.toContain("name-department-head");
       const named = officeActsOf(api, personId).filter(
         (act) => act.kind === "name-department-head" && act.date >= from,

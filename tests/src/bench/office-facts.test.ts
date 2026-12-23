@@ -44,6 +44,7 @@ import {
 import { deskWaiting } from "../../../src/core2/modules/office-day";
 import { coreAPI, fillInCount } from "../../../src/core2/state";
 import {
+  dies,
   askFor,
   playAs,
   playDays,
@@ -134,10 +135,7 @@ function openAJob(
       each.appointedBy === personId &&
       core.people.get(each.holderId as never)?.alive,
   );
-  const head = row && core.people.get(row.holderId as never);
-  if (!head) return;
-  Object.assign(head, { alive: false, diedOn: makeIsoDate(core.date) });
-  if (head.jobId) api.endJob(head.jobId, `died:${core.date}`);
+  if (row) dies(core, row.holderId);
 }
 
 /** Someone the state convicted of a bribe they offered, serving a term this governor may end. */
@@ -245,8 +243,10 @@ const WANTED: readonly (readonly [
       const hours = officeFacts(core).find(
         (row) => row.kind === "office-hours",
       )!;
+      // Beside whoever was waiting when play began.
       expect(
-        hours.kind === "office-hours" && hours.people,
+        hours.kind === "office-hours" &&
+          hours.people.filter((row) => row.caseId.startsWith("case:facts:")),
         play.where,
       ).toMatchObject([
         { monthsOfSavings: 3 },

@@ -32,6 +32,7 @@ import { coreAPI } from "../../../src/core2/state";
 import { ordersDecide, ordersView } from "../../../src/bench/office";
 import { officeTold } from "../../../src/bench/office-told";
 import {
+  dies,
   askFor,
   fileABill,
   leaveAll,
@@ -507,9 +508,7 @@ describe("a duty that needs the player", () => {
           passed.push(`${where}: names no head`);
           continue;
         }
-        const head = core.people.get(post.holderId as never)!;
-        Object.assign(head, { alive: false, diedOn: makeIsoDate(core.date) });
-        if (head.jobId) api.endJob(head.jobId, `died:${core.date}`);
+        dies(core, post.holderId);
         const offered = answering(play, 14, "pass").filter(
           (row) => row.kind === "name-department-head",
         );

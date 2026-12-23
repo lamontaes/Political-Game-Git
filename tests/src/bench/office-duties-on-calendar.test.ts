@@ -7,13 +7,18 @@ import {
   type OfficeActRow,
 } from "../../../src/core2/modules/office-day";
 import type { CalendarItem } from "../../../src/bench/calendar";
-import { addDaysText, makeIsoDate } from "../../../src/core2/kernel/dates";
+import { addDaysText } from "../../../src/core2/kernel/dates";
 import { appointmentsIn } from "../../../src/core2/modules/executive";
 import { lawChain } from "../../../src/core2/modules/laws";
 import { DUTY_ORDER, dutiesAhead } from "../../../src/core2/office-day-duties";
-import type { CoreState, PersonState } from "../../../src/core2/types";
+import type { CoreState } from "../../../src/core2/types";
 import { coreAPI } from "../../../src/core2/state";
-import { playAs, playDays, type OfficeRole } from "../../support/office-play";
+import {
+  dies,
+  playAs,
+  playDays,
+  type OfficeRole,
+} from "../../support/office-play";
 
 // The game held a mayor's meetings, office hours, address and town hall with
 // nothing on the calendar (CTO's play, Dec 21; owner, Oct 29: "you look at your
@@ -144,10 +149,7 @@ describe("a department head gone overnight", () => {
         passed.push(where);
         continue;
       }
-      const head = core.people.get(gone.holderId as never) as PersonState;
-      head.alive = false;
-      head.diedOn = makeIsoDate(core.date);
-      if (head.jobId) api.endJob(head.jobId, `died:${core.date}`);
+      dies(core, gone.holderId);
       const died = core.date;
       more(12);
       if (!alive()) {
