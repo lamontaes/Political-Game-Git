@@ -18,7 +18,7 @@ import {
   addressMontage,
   namedInParts,
   partLevels,
-  stagedAddress,
+  stagedSpeech,
 } from "./montage";
 import { backdropFor, peopleHere, type StageReason } from "./scene";
 import type { CoreState, PersonId } from "../core2/types";
@@ -276,12 +276,10 @@ export function storyScene(
   const apart =
     scene.setting.kind === "phone" || scene.setting.kind === "letter";
   // The address as the montage stages it (cutaways on a sentence when the
-  // address has too few parts for every cutaway).
+  // address has too few parts for every cutaway), from its own record: a
+  // later address is never staged from the opening's.
   const staged = scene.speech?.montage
-    ? stagedAddress(
-        director.ledger.opening?.address.sentences ?? [],
-        director.ledger.opening?.speechKind,
-      )
+    ? stagedSpeech(core, scene.speech.sourceRecordIds[0]!)
     : undefined;
   const stagedCount = staged?.parts?.length || scene.speech?.parts?.length || 1;
   return {
@@ -345,7 +343,7 @@ export function storyScene(
               stagedCount,
               scene.speech.speakerId,
             ),
-            director.ledger.opening?.speechKind,
+            staged.speechKind,
           ),
         }
       : {}),

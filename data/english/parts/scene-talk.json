@@ -35616,132 +35616,6 @@
       }
     },
     {
-      "key": "scene-talk.reply-decline.not-this-time",
-      "move": "reply-decline",
-      "kind": "spoken",
-      "text": "Not this time.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "purpose": "offer-help",
-          "key": "favor-asked"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "purpose": "letter-ask",
-          "key": "news-received"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "purpose": "introduction",
-          "key": "arrival",
-          "onlyWhen": ["employer"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "purpose": "introduction",
-          "key": "arrival",
-          "after": "answer",
-          "onlyWhen": ["employer"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "purpose": "friend-ask",
-          "key": "routine",
-          "onlyWhen": ["employer"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "purpose": "friend-ask",
-          "key": "routine",
-          "onlyWhen": ["schoolmate", "school"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "purpose": "friend-ask",
-          "key": "routine",
-          "onlyWhen": ["meeting", "body"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "purpose": "friend-ask",
-          "key": "routine",
-          "after": "answer",
-          "onlyWhen": ["employer"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "purpose": "friend-ask",
-          "key": "routine",
-          "after": "answer",
-          "onlyWhen": ["schoolmate", "school"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "purpose": "friend-ask",
-          "key": "routine",
-          "after": "answer",
-          "onlyWhen": ["meeting", "body"]
-        },
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "volunteer",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "excludesFacts": ["tie-friend", "tie-rival"]
-        },
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "endorse",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "excludesFacts": ["tie-friend", "tie-rival"]
-        }
-      ],
-      "bearing": "firm",
-      "origin": "authored",
-      "author": "Story helper, for the Story lead",
-      "date": "2026-11-18",
-      "tag": {
-        "move": "decline",
-        "key": "favor-asked"
-      }
-    },
-    {
       "key": "scene-talk.reply-decline.still-no-sorry",
       "move": "reply-decline",
       "kind": "spoken",
@@ -80899,31 +80773,6 @@
       }
     },
     {
-      "key": "scene-talk.reply-decline.sorry-i-can-t-volunteer-tie-friend",
-      "move": "reply-decline",
-      "kind": "spoken",
-      "text": "Sorry, I can't.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "volunteer",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "requiresFacts": ["tie-friend"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "decline",
-        "key": "volunteer"
-      }
-    },
-    {
       "key": "scene-talk.reply-decline.not-a-chance-volunteer-tie-rival",
       "move": "reply-decline",
       "kind": "spoken",
@@ -86881,32 +86730,6 @@
         "key": "run-asked"
       },
       "elements": ["the-recruit-is-eager-and-able"]
-    },
-    {
-      "key": "scene-talk.reply-decline.i-can-t-run-for-office-not-this-time",
-      "move": "reply-decline",
-      "kind": "spoken",
-      "text": "I can't run for {office}. Not this time.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "ask-to-run",
-          "key": "run-asked",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "requiresFacts": ["office"]
-        }
-      ],
-      "bearing": "solemn",
-      "origin": "authored",
-      "author": "Story (W1, deciding to run)",
-      "date": "2026-11-27",
-      "tag": {
-        "move": "decline",
-        "key": "run-asked"
-      },
-      "elements": ["a-party-starts-recruiting-for-a-seat"]
     },
     {
       "key": "scene-talk.reply-decline.i-m-not-the-right-one-for-office",
