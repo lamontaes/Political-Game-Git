@@ -1247,6 +1247,7 @@
         "tests/src/core2/saving-weight-draw.test.ts",
         "tests/src/core2/school.test.ts",
         "tests/src/core2/sibling-births.test.ts",
+        "tests/src/core2/parents-near-chosen-birthday.test.ts",
         "tests/src/core2/parents-near-in-age.test.ts",
         "tests/src/core2/parents-near-in-play.test.ts",
         "tests/support/parents-near.ts",

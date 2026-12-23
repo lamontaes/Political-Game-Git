@@ -25,6 +25,7 @@ import { ssa2023AnnualProbability } from "./health-mortality-table";
 import { SeededRng } from "./kernel/rng";
 import { parameter as p } from "./parameters";
 import { parentChildGapYears } from "./parent-ages";
+import { birthsAroundAnyOne } from "./sibling-births";
 import { stopgap } from "./stopgaps";
 
 export const OPENING_PARTNERSHIP = data;
@@ -896,17 +897,17 @@ export function partnerAgedHousehold<
     // No more of them than births that fit between the first these parents
     // could have had and the last child grown today.
     const parentAges = parents.map((parent) => parent.age);
+    const years =
+      Math.min(...parentAges) -
+      parentChildGapYears(parentAges) +
+      p("one") -
+      minimum;
     const count = Math.min(
       countWithMean(
         new SeededRng(input.seed).fork(`${data.version}:${key}`),
         mean,
       ),
-      birthsThatFit(
-        Math.min(...parentAges) -
-          parentChildGapYears(parentAges) +
-          p("one") -
-          minimum,
-      ),
+      birthsAroundAnyOne(years * p("daysPerMeanYear") - p("one")),
     );
     for (let i = p("zero"); i < count; i += p("one")) {
       const age = pickAge(input.seed, `${key}:${i}:age`, minimum, weights);

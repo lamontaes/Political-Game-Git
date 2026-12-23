@@ -26,6 +26,7 @@ import {
   type CharacterHistoryContextPersonInput,
 } from "./opening-people";
 import {
+  addDays,
   ageOnDate,
   daysBetween,
   isoDateFromParts,
@@ -128,7 +129,7 @@ import {
   partnershipGeo,
   type Sex,
 } from "./opening-partnership";
-import { earliestChildBirth } from "./parent-ages";
+import { openingFirstBirth } from "./parent-ages";
 import { spacedSiblingBirths } from "./sibling-births";
 import { distinctSiblingGivenName } from "./sibling-names";
 import { openingTemperaments } from "./opening-personality";
@@ -671,18 +672,37 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
       member.role === "child" || drawn.grownChildren.includes(n) ? [n] : [],
     );
     if (!siblings.length) return drawn;
+    const people = [...drawn.people];
     const parents = drawn.skeleton.members.flatMap((member, n) =>
-      member.role === "adult" && !drawn.grownChildren.includes(n)
-        ? [drawn.people[n]!.birthDate]
-        : [],
+      member.role === "adult" && !drawn.grownChildren.includes(n) ? [n] : [],
     );
-    const earliest = earliestChildBirth(parents);
+    const firstBirth = () =>
+      openingFirstBirth(
+        cohortsOn,
+        parents.map((n) => people[n]!.birthDate),
+      );
+    // Parents a year of age apart on the opening day are two apart on the day
+    // the player's age is read, where the older has a birthday in between:
+    // where a child needs them near in age, that birthday falls after it.
+    const oldestChild = siblings.map((n) => people[n]!.birthDate).sort()[0]!;
+    if (parents.length > p("one") && oldestChild < firstBirth()) {
+      const older = parents.reduce((a, b) =>
+        people[a]!.birthDate <= people[b]!.birthDate ? a : b,
+      );
+      const born = makeIsoDate(people[older]!.birthDate);
+      const age = ageOnDate(born, startedAt);
+      if (ageOnDate(born, cohortsOn) > age)
+        people[older] = {
+          ...people[older]!,
+          birthDate: addDays(yearsBefore(cohortsOn, age + p("one")), p("one")),
+        };
+    }
+    const earliest = parents.length ? firstBirth() : undefined;
     const births = spacedSiblingBirths(
       startedAt,
       siblings.map((n) => drawn.people[n]!.birthDate),
       siblings.map(() => earliest),
     );
-    const people = [...drawn.people];
     const members = [...drawn.skeleton.members];
     const siblingNames: string[] = [];
     siblings.forEach((n, i) => {
@@ -1627,6 +1647,7 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
     earnings: placeEarningsOf(place.key, options.seed, options.startedAt),
     placeKey: place.key,
     startedAt,
+    agesOn: cohortsOn,
     plans: options.kinHouseholdIds
       ? plans.filter((plan) => options.kinHouseholdIds!.has(plan.id))
       : plans,
@@ -1711,6 +1732,7 @@ interface OpeningFamilyInput {
   /** The town's place key, for its citizen share (src/core2/person-birthplace.ts). */
   placeKey: string;
   startedAt: WorldDate;
+  agesOn: WorldDate;
   plans: readonly HouseholdPlan[];
   people: readonly PersonInput[];
   source: Source;
@@ -1757,6 +1779,7 @@ function openingFamilies(input: OpeningFamilyInput): {
       seed: input.seed,
       worldId: world.id,
       startedAt,
+      agesOn: input.agesOn,
       townId: input.town,
       ...(input.stateId ? { stateId: input.stateId } : {}),
       departurePerYearByAge: (

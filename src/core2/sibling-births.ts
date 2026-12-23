@@ -58,6 +58,16 @@ export function birthsWithRoom(
   return count;
 }
 
+/**
+ * How many births fit in this many days with any one of them on any day: a
+ * grown child can be the player, who chooses their birthday, and the rest
+ * still have room around it.
+ */
+export function birthsAroundAnyOne(days: number): number {
+  if (days < p("zero")) return p("zero");
+  return Math.max(p("one"), Math.floor(days / p("siblingBirthGapDays")));
+}
+
 interface Slot {
   readonly index: number;
   readonly drawn: number;
@@ -184,38 +194,13 @@ const parentsOf = (core: CoreState, of: Pick<PersonState, "pastFacts">) =>
   });
 
 /**
- * The birthdays someone's parents have once they are born on this day: one it
- * falls too early for is older by whole years, and so on up the family.
+ * The brothers and sisters of someone born on a chosen day of the year their
+ * age gives, with the birthdays they have around it: months apart from it and
+ * each other. Their parents and children were drawn to fit any day of that
+ * year (`openingFirstBirth`), so none of them moves; a day that doesn't fit
+ * one is an error here.
  */
-function parentBirthsBefore(
-  core: CoreState,
-  person: Pick<PersonState, "pastFacts">,
-  birthDate: string,
-): (readonly [{ birthDate?: string }, IsoDate])[] {
-  const parents = parentsOf(core, person);
-  const births = parents.map((row) => makeIsoDate(row.birthDate!));
-  while (parents.length && !canBeParentsOn(births, birthDate)) {
-    const younger = births.indexOf([...births].sort().at(-p("one"))!);
-    births[younger] = yearsBefore(births[younger]!, p("one"));
-  }
-  return parents.flatMap((row, i) => {
-    const full = core.people.get(row.id);
-    return [
-      [row, births[i]!] as const,
-      ...(full && births[i] !== row.birthDate
-        ? parentBirthsBefore(core, full, births[i]!)
-        : []),
-    ];
-  });
-}
-
-/**
- * The birthdays of someone's family once they are born on a chosen day: their
- * parents could have had them then, and could have had each brother and sister,
- * born months apart; and they could have had their own children. The rest move
- * as little as fits, keeping their age where their year allows.
- */
-export function familyBirthsAround(
+export function siblingBirthsAround(
   core: CoreState,
   person: Readonly<PersonState>,
   birthDate: string,
@@ -224,32 +209,43 @@ export function familyBirthsAround(
     const row = core.people.get(id);
     return row ? [row] : [];
   };
-  const elders = parentBirthsBefore(core, person, birthDate);
-  const parents = new Set<object>(parentsOf(core, person));
-  const parentBirths = elders.flatMap(([row, date]) =>
-    parents.has(row) ? [date] : [],
-  );
+  const parents = parentsOf(core, person).map((row) => row.birthDate!);
+  const families = [
+    { child: birthDate, parents },
+    ...kinIds(person, ["family:child"])
+      .flatMap(full)
+      .map((child) => ({
+        child: child.birthDate as string,
+        parents: parentsOf(core, child).map((row) =>
+          row.id === person.id ? birthDate : row.birthDate!,
+        ),
+      })),
+  ];
+  for (const family of families)
+    if (family.parents.length && !canBeParentsOn(family.parents, family.child))
+      throw new Error(
+        `Born ${birthDate}, ${person.id} would be in a family that can't be: a child born ${family.child} to parents born ${family.parents.join(" and ")}.`,
+      );
   const siblings = kinIds(person, ["family:sibling"]).flatMap(full);
-  const siblingBirths = spacedSiblingBirths(
+  const births = spacedSiblingBirths(
     core.startedAt,
     siblings.map((row) => row.birthDate),
     siblings.map(() =>
-      parentBirths.length ? earliestChildBirth(parentBirths) : undefined,
+      parents.length ? earliestChildBirth(parents) : undefined,
     ),
     [birthDate],
   );
-  const children = kinIds(person, ["family:child"]).flatMap(full);
-  const childBirths = spacedSiblingBirths(
-    core.startedAt,
-    children.map((row) => row.birthDate),
-    children.map((row) =>
-      earliestChildBirth(parentsOf(core, row).map((one) => one.birthDate!)),
-    ),
-  );
-  const births = [
-    ...elders,
-    ...siblings.map((row, i) => [row, siblingBirths[i]!] as const),
-    ...children.map((row, i) => [row, childBirths[i]!] as const),
-  ];
-  return { siblings, births };
+  return siblings.map((row, i) => [row, births[i]!] as const);
+}
+
+/** Those birthdays written, and whose they are. The people engine's write, for a player's chosen birthday. */
+export function moveSiblingsAround(
+  core: CoreState,
+  person: Readonly<PersonState>,
+  birthDate: string,
+): PersonState[] {
+  return siblingBirthsAround(core, person, birthDate).map(([row, born]) => {
+    row.birthDate = born;
+    return row;
+  });
 }

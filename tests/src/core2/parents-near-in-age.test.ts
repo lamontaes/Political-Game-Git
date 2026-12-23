@@ -17,7 +17,6 @@ import { PAST_PARTNERSHIP_ENDED } from "../../../src/core2/past-partners";
 import { buildPopulation } from "../../../src/core2/population";
 import { preStartHistory } from "../../../src/core2/pre-start";
 import { spacedSiblingBirths } from "../../../src/core2/sibling-births";
-import { coreAPI } from "../../../src/core2/state";
 import {
   ADULT,
   birthDateIn,
@@ -142,44 +141,6 @@ describe(`a child's two parents, seed ${seed}`, () => {
     );
     expect(youngParents, `seed ${seed}: such parents`).toBeGreaterThan(0);
     expect(early, `seed ${seed}`).toEqual([]);
-  }, 600_000);
-
-  it("fits the parents and children of a player who chooses another birthday", () => {
-    const place = drawPlace(`${seed}:birthday`, "parents-near");
-    const where = `${place.name} (${place.key}), seed ${seed}, world seed ${place.seed}`;
-    const { core } = buildBenchWorld(place.seed, gameStartDate(), {
-      twoLevel: true,
-      placeKey: place.key,
-    });
-    const birthDateOf = birthDateIn(core);
-    const today = makeIsoDate(core.date);
-    const played = core.playerId;
-    let tried = 0;
-    // The first and the last birthday of the same age, for each grown person here.
-    for (const person of [...core.people.values()]) {
-      const age = ageOnDate(person.birthDate, today);
-      if (!person.alive || age < ADULT || !person.pastFacts?.length) continue;
-      core.playerId = person.id;
-      const [year, ...rest] = today.split("-");
-      for (const birthDate of [
-        addDays(makeIsoDate([Number(year) - age - 1, ...rest].join("-")), 1),
-        makeIsoDate([Number(year) - age, ...rest].join("-")),
-      ]) {
-        coreAPI(core).chooseIdentityV1(person.id, {
-          givenName: person.givenName,
-          familyName: person.familyName,
-          birthDate,
-          looks: person.looks ?? {},
-        });
-        tried += 1;
-      }
-    }
-    core.playerId = played;
-    expect(tried, where).toBeGreaterThan(0);
-    expect(
-      judged(familiesOf(core.people.values(), birthDateOf)).wrong,
-      where,
-    ).toEqual([]);
   }, 600_000);
 });
 

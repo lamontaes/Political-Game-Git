@@ -83,29 +83,49 @@ export function parentChildGapYears(ages: readonly number[]): number {
 }
 
 /**
+ * The first day the opening lets these parents have had a child: from it on,
+ * the child is `parentChildGapYears` or more years younger, whatever birthday
+ * any one of them has in the year that gives their age that day. Someone who
+ * chooses another birthday of their age (state.ts) keeps every parent and
+ * child they were drawn with.
+ */
+export function openingFirstBirth(
+  on: string,
+  birthDates: readonly string[],
+): IsoDate {
+  const ages = birthDates.map((born) => ageOnDate(makeIsoDate(born), on));
+  const oldestChild = Math.min(...ages) - parentChildGapYears(ages);
+  return addDays(yearsBefore(on, oldestChild + p("one")), p("one"));
+}
+
+/**
  * A birthday for a child's other parent, drawn among those near this parent's
- * where the one drawn first can't be theirs: up to the gap older, or up to the
- * gap younger and still old enough at the birth.
+ * where the one drawn first can't be theirs: up to a year of age older, or up
+ * to a year of age younger and still old enough at the birth.
  */
 export function birthdayNearParent(
   rng: SeededRng,
+  on: string,
   parentBirth: string,
   older: boolean,
   firstChildBirth: string,
 ): IsoDate {
   const born = makeIsoDate(parentBirth);
-  const years = p("minorParentAgeGapYears");
-  const from = older ? addDays(yearsBefore(born, years), p("one")) : born;
-  const latest: IsoDate = older
+  const age = ageOnDate(born, on);
+  const from = older
+    ? addDays(yearsBefore(on, age + p("minorParentAgeGapYears")), p("one"))
+    : born;
+  const latest = older
     ? born
-    : [
-        turnsOn(born, years),
-        yearsBefore(firstChildBirth, p("minimumParentAgeAtBirth")),
-      ].sort()[p("zero")]!;
-  const span = daysBetween(from, latest);
-  if (span < p("zero"))
+    : [age - p("one"), age]
+        .map((years) => yearsBefore(on, years))
+        .find((day) => firstChildBirth >= openingFirstBirth(on, [born, day]));
+  if (!latest)
     throw new Error(
       `No birthday near ${parentBirth} is old enough for a child born ${firstChildBirth}.`,
     );
-  return addDays(from, rng.integer(p("zero"), span + p("one")));
+  return addDays(
+    from,
+    rng.integer(p("zero"), daysBetween(from, latest) + p("one")),
+  );
 }

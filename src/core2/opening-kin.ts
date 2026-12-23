@@ -29,11 +29,15 @@ import partnershipJson from "./data/opening-partnership.json" with { type: "json
 import { parameter as p } from "./parameters";
 import {
   birthdayNearParent,
-  canBeParentsOn,
-  earliestChildBirth,
+  openingFirstBirth,
+  parentChildGapYears,
   yearsBefore,
 } from "./parent-ages";
-import { birthsWithRoom, spacedSiblingBirths } from "./sibling-births";
+import {
+  birthsAroundAnyOne,
+  birthsWithRoom,
+  spacedSiblingBirths,
+} from "./sibling-births";
 import { RENEWAL_PARAMETERS } from "./births-parameters";
 import pastParameters from "./data/past/parameters.json" with { type: "json" };
 import { stopgap } from "./stopgaps";
@@ -81,6 +85,8 @@ export interface OpeningKinOptions {
   seed: string;
   worldId: string;
   startedAt: IsoDate;
+  /** The day the ages a player chooses from are read on (`cohortsOn` in population.ts). */
+  agesOn: IsoDate;
   townId: string;
   countyId?: string;
   stateId?: string;
@@ -395,6 +401,7 @@ interface KinContext {
   readonly options: OpeningKinOptions;
   readonly out: OpeningKin;
   readonly startedAt: ReturnType<typeof makeIsoDate>;
+  readonly agesOn: IsoDate;
   readonly adultAge: number;
   readonly archiveDays: number;
   readonly interval: number;
@@ -404,6 +411,11 @@ interface KinContext {
   readonly afterYears: (date: string, years: number) => IsoDate;
   readonly ageAt: (date: string) => number;
   readonly ageOf: (row: Dated) => number;
+  /** Whether these parents can have had this child, whichever birthday one of them or the child has in their year. */
+  readonly couldHave: (
+    parents: readonly IsoDate[],
+    childBirth: IsoDate,
+  ) => boolean;
   readonly parentBornBefore: (
     birthDate: IsoDate,
     childBirth: IsoDate,
@@ -470,11 +482,13 @@ function kinOfOrigins(house: KinHousehold) {
     newHome,
     options,
     out,
+    couldHave,
     parentBornBefore,
     parentOf,
     relate,
     rng,
     startedAt,
+    agesOn,
     stayed,
     yearsBetween,
   } = house;
@@ -494,6 +508,20 @@ function kinOfOrigins(house: KinHousehold) {
       order === p("one")
         ? adult.birthDate
         : afterYears(adult.birthDate, yearsBetween(sr0, order, p("one")));
+    // Early enough, too, for every grown one of them to have room around
+    // whichever birthday this one has.
+    const lastGrown = yearsBefore(startedAt, adultAge);
+    let grown = order;
+    while (
+      grown < sibship &&
+      afterYears(adult.birthDate, yearsBetween(sr0, order, grown + p("one"))) <=
+        lastGrown
+    )
+      grown += p("one");
+    const firstNeeded = [
+      oldestBirth,
+      addDays(lastGrown, -grown * p("siblingBirthGapDays")),
+    ].sort()[p("zero")]!;
     const motherAge = Math.min(
       maxMotherAge,
       firstAge + yearsBetween(sr0, p("one"), order),
@@ -527,7 +555,7 @@ function kinOfOrigins(house: KinHousehold) {
         draw: pr.next(),
         birthDate: parentBornBefore(
           dateInYear(pr, birthYear - Math.round(parentAge)),
-          oldestBirth,
+          firstNeeded,
         ),
       };
     };
@@ -538,12 +566,13 @@ function kinOfOrigins(house: KinHousehold) {
     );
     // A father who can't have had the oldest child with her at her age then
     // is drawn again among those near her age.
-    if (!canBeParentsOn([mother.birthDate, father.birthDate], oldestBirth)) {
+    if (!couldHave([mother.birthDate, father.birthDate], firstNeeded)) {
       father.birthDate = birthdayNearParent(
         r.fork("father:near-in-age"),
+        agesOn,
         mother.birthDate,
         true,
-        oldestBirth,
+        firstNeeded,
       );
       father.parentAge = birthYear - yearOfDate(father.birthDate);
     }
@@ -720,6 +749,7 @@ function kinOfOrigins(house: KinHousehold) {
 /** Children born to each parent unit who live elsewhere, and their children. */
 function kinElsewhere(house: KinHousehold) {
   const {
+    agesOn,
     startedAt,
     adultAge,
     minParentAge,
@@ -728,6 +758,7 @@ function kinElsewhere(house: KinHousehold) {
     afterYears,
     ageAt,
     ageOf,
+    couldHave,
     parentBornBefore,
     relate,
     addParents,
@@ -778,9 +809,10 @@ function kinElsewhere(house: KinHousehold) {
         birthDate = parentBornBefore(birthDate, child.birthDate);
       // Someone who can't have had their first child with this parent is
       // drawn again among those near their age.
-      if (!canBeParentsOn([reference.birthDate, birthDate], firstBirth))
+      if (!couldHave([reference.birthDate, birthDate], firstBirth))
         birthDate = birthdayNearParent(
           or.fork("near-in-age"),
+          agesOn,
           reference.birthDate,
           gender === MALE,
           firstBirth,
@@ -845,14 +877,17 @@ function kinElsewhere(house: KinHousehold) {
     // father's minor children can live elsewhere, with their mother.
     const minorsElsewhere = !household.couple && reference.gender !== FEMALE;
     const dayOf = (date: string) => daysBetween(startedAt, makeIsoDate(date));
-    const earliest = () =>
-      earliestChildBirth(
-        [...unit.parents, ...(otherParent ? [otherParent] : [])].map(
+    const firstBirthOf = (second: KinPerson | undefined) =>
+      openingFirstBirth(
+        agesOn,
+        [...unit.parents, ...(second ? [second] : [])].map(
           (parent) => parent.birthDate,
         ),
       );
+    const earliest = () => firstBirthOf(otherParent);
+    const lastGrownDay = dayOf(yearsBefore(startedAt, adultAge));
     const lastDay = Math.min(
-      minorsElsewhere ? p("zero") : dayOf(yearsBefore(startedAt, adultAge)),
+      minorsElsewhere ? p("zero") : lastGrownDay,
       dayOf(isoDateFromParts(refYear + shift + maxMotherAge, 12, 31)),
     );
     const hereDays = unit.here.map((child) => dayOf(child.birthDate));
@@ -883,6 +918,8 @@ function kinElsewhere(house: KinHousehold) {
       const parentAge = yearOfDate(date) - refYear - shift;
       if (parentAge < minParentAge || parentAge > maxMotherAge) continue;
       if (date > startedAt) continue;
+      if (born.length >= birthsWithRoom(dayOf(earliest()), lastDay, hereDays))
+        continue;
       // Too early for these parents to have had together: drawn again among
       // the days they could have.
       if (date < earliest())
@@ -894,18 +931,22 @@ function kinElsewhere(house: KinHousehold) {
         );
       if (ageAt(date) < adultAge && (!minorsElsewhere || !other(date)))
         continue;
+      // Every grown one of them has room around whichever birthday one of
+      // them at home chooses.
+      const grown = [...unit.here.map((child) => child.birthDate)]
+        .concat(born.map((row) => row.date))
+        .filter((birth) => ageAt(birth) >= adultAge).length;
+      if (
+        ageAt(date) >= adultAge &&
+        grown >= birthsAroundAnyOne(lastGrownDay - dayOf(earliest()))
+      )
+        continue;
       born.push({ i, date, other: otherParent });
     }
     const birthDates = spacedSiblingBirths(
       startedAt,
       born.map((row) => row.date),
-      born.map((row) =>
-        earliestChildBirth(
-          [...unit.parents, ...(row.other ? [row.other] : [])].map(
-            (parent) => parent.birthDate,
-          ),
-        ),
-      ),
+      born.map((row) => firstBirthOf(row.other)),
       unit.here.map((child) => child.birthDate),
     );
     for (const [n, { i, other: second }] of born.entries()) {
@@ -1036,16 +1077,16 @@ export function buildOpeningKin(
 
   // Generated birthdays use days 1–28. Keep the drawn month and day, but
   // move a generated parent back enough whole years for their oldest child.
-  // Comparing birth years alone admits a parent who is still fourteen.
+  // Ages on the day a player chooses from are compared, so it holds for every birthday of
+  // theirs or the child's that keeps their age.
+  const { agesOn } = options;
   const parentBornBefore = (birthDate: IsoDate, childBirth: IsoDate) => {
-    const atBirth = ageOnDate(birthDate, childBirth);
-    if (atBirth >= minParentAge) return birthDate;
-    return isoDateFromParts(
-      yearOfDate(birthDate) - (minParentAge - atBirth),
-      Number(birthDate.slice(5, 7)),
-      Number(birthDate.slice(8, 10)),
-    );
+    const age = ageOnDate(birthDate, agesOn);
+    const needed = ageOnDate(childBirth, agesOn) + parentChildGapYears([age]);
+    return yearsBefore(birthDate, Math.max(needed - age, p("zero")));
   };
+  const couldHave = (parents: readonly IsoDate[], childBirth: IsoDate) =>
+    childBirth >= openingFirstBirth(agesOn, parents);
 
   const relate = (a: Dated, b: Dated, aToB: KinRelation, bToA: KinRelation) => {
     const date = a.birthDate > b.birthDate ? a.birthDate : b.birthDate;
@@ -1076,6 +1117,7 @@ export function buildOpeningKin(
     options,
     out,
     startedAt,
+    agesOn,
     adultAge,
     archiveDays,
     interval,
@@ -1085,6 +1127,7 @@ export function buildOpeningKin(
     afterYears,
     ageAt,
     ageOf,
+    couldHave,
     parentBornBefore,
     relate,
     addParents,

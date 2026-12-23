@@ -19,6 +19,7 @@ describe("filling in one household gets the same kin as the whole town", () => {
     seed: "fill-in-kin",
     worldId: "world",
     startedAt: makeIsoDate("2021-01-01"),
+    agesOn: makeIsoDate("2021-01-01"),
     townId: "town",
     countyId: "county",
     departurePerYearByAge: moverRates.national.departurePerYearByAge,

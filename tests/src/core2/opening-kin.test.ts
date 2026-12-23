@@ -178,6 +178,7 @@ describe("kin structure from one household", () => {
     seed,
     worldId: "kin-structure",
     startedAt: startedAt as IsoDate,
+    agesOn: startedAt as IsoDate,
     townId: "town",
     countyId: "county",
     stateId: "state",
