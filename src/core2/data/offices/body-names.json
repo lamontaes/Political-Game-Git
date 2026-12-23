@@ -672,12 +672,14 @@
     "WI": {
       "city": {
         "value": "Common Council",
+        "member": "Alderperson",
         "tag": "ESTIMATED",
         "citation": "https://cityofberlin.net/wp-content/uploads/sites/40/2020/12/New-Officials-Guidelines-2014-Update.pdf: \"Under this form, corporate authority is vested in a common council, consisting of alderpersons generally elected by districts and a mayor elected at large.\"",
         "spread": "League of Wisconsin Municipalities guidance reproduced by City of Berlin; Wis. Stat. 62.11(1) also says the mayor and alderpersons shall be the common council."
       },
       "village": {
         "value": "Village Board",
+        "member": "Trustee",
         "tag": "ESTIMATED",
         "citation": "https://cityofberlin.net/wp-content/uploads/sites/40/2020/12/New-Officials-Guidelines-2014-Update.pdf: \"Most of these 585 municipalities use the mayor-council or president-village board form of government.\"",
         "spread": "Same guidance document; village government is the president and village board of trustees."
@@ -718,5 +720,28 @@
       }
     }
   },
+  "membersNamed": {
+    "aldermen": "Alderman",
+    "trustees": "Trustee",
+    "selectmen": "Selectman",
+    "commissioners": "Commissioner",
+    "supervisors": "Supervisor",
+    "councilmen": "Councilman",
+    "councilors": "Councilor",
+    "councillors": "Councilor",
+    "burgesses": "Burgess",
+    "jurors": "Juror",
+    "freeholders": "Freeholder",
+    "directors": "Director",
+    "assessors": "Assessor"
+  },
+  "memberOf": {
+    "council": "Council member",
+    "commission": "Commissioner",
+    "assembly": "Assembly member",
+    "board": "Board member",
+    "managers": "Board member"
+  },
+  "membersAbout": "What one member of a body is called, by the last word of the body's name: membersNamed where the body is named for its members, memberOf where it is named as a body. A state's row above says `member` where its law or league calls them something the body's name does not.",
   "municipalAbout": "The usual elected body of each kind of municipality the Census Bureau's 2025 government-units listing names (\"CITY OF\", \"TOWN OF\", \"VILLAGE OF\", \"BOROUGH OF\"), nationally and by state, for a town whose own charter is not compiled. Each is the name the state's general law or municipal league gives the most common class of that kind, ESTIMATED because a town's charter may name its body otherwise; the spread notes the classes and towns that differ. Delaware's villages are left to the national default: they are governed by a town meeting of their residents (Delaware Public Archives, Ardentown), which seats no members."
 }

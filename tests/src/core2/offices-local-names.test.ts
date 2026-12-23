@@ -244,4 +244,30 @@ describe("a local body is named the way people write it", () => {
       );
     }
   }, 300_000);
+
+  it("calls a member of a town's body what the body's own name does", () => {
+    // Trustees sit on a Board of Trustees; only a council has council members.
+    const said: Record<string, RegExp> = {
+      trustees: /^Trustee$/,
+      aldermen: /^Alderman$/,
+      board: /^(?:Trustee|Board member)$/,
+      council: /^(?:Council member|Alderperson)$/,
+    };
+    const seen = new Map<string, string>();
+    for (let i = 0; i < 600 && seen.size < 4; i += 1) {
+      const place = drawPlace(`${seed}:members:${i}`, "body-members");
+      const office = localOfficesForPlace(place.key, place.seed).find(
+        (row) => row.kind === "council",
+      );
+      const last = office?.bodyName?.split(" ").at(-1)?.toLowerCase() ?? "";
+      if (!said[last]) continue;
+      expect(office!.title, `${place.name}: ${office!.bodyName}`).toMatch(
+        said[last],
+      );
+      seen.set(last, `${place.name}: ${office!.bodyName}, ${office!.title}`);
+    }
+    process.stdout.write(`members: ${[...seen.values()].join("; ")}\n`);
+    for (const last of ["trustees", "aldermen", "council"])
+      expect([...seen.keys()], `no ${last} in 600 towns`).toContain(last);
+  }, 300_000);
 });

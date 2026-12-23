@@ -184,6 +184,8 @@ const STATE_LEVEL_GOVERNMENTS = new Set(
 
 interface NamedBody {
   readonly value: string;
+  /** What its members are called, where the name of the body does not say. */
+  readonly member?: string;
 }
 /** The usual body of each kind of municipality, nationally and by state. */
 const BODY_BY_KIND = bodyNames.municipalByKind as Readonly<
@@ -203,6 +205,45 @@ export function townAndBody(town: string, body: string): string {
   return town.split(" ").at(-1) === first && body.includes(" ")
     ? `${town}${body.slice(first.length)}`
     : `${town} ${body}`;
+}
+
+/** The usual body of a town's kind of municipality in its state, or nationally; null where its name gives no kind. */
+function usualBody(unit: GovernmentUnitIdentity): NamedBody | null {
+  const words = unit.name.trim().split(" ");
+  const kind = words[1] === "OF" ? words[0]!.toLowerCase() : "";
+  return BODY_BY_STATE[unit.stateUsps]?.[kind] ?? BODY_BY_KIND[kind] ?? null;
+}
+
+/** The last word of a body's name, which says what it is or who sits on it. */
+const bodyWord = (bodyName: string): string =>
+  bodyName.trim().split(/\s+/).at(-1)!.toLowerCase();
+
+/**
+ * The title of one member of a body named for its members ("Trustee" for a
+ * Board of Trustees); null for one named as a body ("City Council").
+ */
+export const titleInBodyName = (bodyName: string): string | null =>
+  (bodyNames.membersNamed as Readonly<Record<string, string>>)[
+    bodyWord(bodyName)
+  ] ?? null;
+
+/**
+ * What a member of a town's body is called: as its state's law calls them
+ * where that is on the body's row, else as the body's own name says it.
+ */
+function municipalMemberTitle(
+  unit: GovernmentUnitIdentity,
+  bodyName: string,
+): string {
+  const usual = localGoverningBodyName(unit) ? null : usualBody(unit);
+  return (
+    usual?.member ??
+    titleInBodyName(bodyName) ??
+    (bodyNames.memberOf as Readonly<Record<string, string>>)[
+      bodyWord(bodyName)
+    ] ??
+    bodyNames.memberOf.council
+  );
 }
 
 /**
@@ -226,10 +267,7 @@ function municipalBodyName(unit: GovernmentUnitIdentity): string {
       ? townAndBody(town, charter)
       : charter;
   }
-  const words = unit.name.trim().split(" ");
-  const kind = words[1] === "OF" ? words[0]!.toLowerCase() : "";
-  const usual =
-    BODY_BY_STATE[unit.stateUsps]?.[kind] ?? BODY_BY_KIND[kind] ?? null;
+  const usual = usualBody(unit);
   // The town by its place record's own name ("McCall"), never the listing's
   // capitals recased ("Mccall").
   const proper = governmentProperName(unit.name, unit.id);
@@ -255,15 +293,16 @@ function cityOffices(
   const seats = body?.seats?.value ? body.seats : null;
   const method = seats ? councilElectionMethod(unit) : null;
   const councilLaw = islandTerritory(unit)?.councilVacancy ?? null;
+  const bodyName = municipalBodyName(unit);
   if (body && seats)
     offices.push({
       id: `office:${unit.id}:council`,
       level: "city",
       jurisdiction: unit.id,
       governmentName: unit.name,
-      bodyName: municipalBodyName(unit),
+      bodyName,
       kind: "council",
-      title: "Council member",
+      title: municipalMemberTitle(unit, bodyName),
       seats: seats.value,
       termYears: body.termYears?.value ?? null,
       elected: true,

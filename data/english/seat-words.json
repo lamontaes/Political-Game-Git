@@ -17,21 +17,6 @@
       "said": "the state House"
     }
   ],
-  "memberBodies": {
-    "aldermen": "alderman",
-    "trustees": "trustee",
-    "selectmen": "selectman",
-    "commissioners": "commissioner",
-    "supervisors": "supervisor",
-    "councilmen": "councilman",
-    "councilors": "councilor",
-    "councillors": "councilor",
-    "burgesses": "burgess",
-    "jurors": "juror",
-    "freeholders": "freeholder",
-    "directors": "director",
-    "assessors": "assessor"
-  },
   "again": [
     {
       "has": "lieutenant governor",

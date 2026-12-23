@@ -18,6 +18,7 @@ import {
 import { journalDataFromBank, type RACE_MARGINS } from "./mined/journal-bank";
 import articleSounds from "../../data/english/article-sounds.json" with { type: "json" };
 import { ordinalDay } from "./day-words";
+import { titleInBodyName } from "../core2/offices-local";
 import seatWords from "../../data/english/seat-words.json" with { type: "json" };
 
 const zero = P.zero;
@@ -642,18 +643,13 @@ export interface SeatRecord {
  * The one member of a body named for its members ("alderman" for the Board
  * of Aldermen, "trustee" for the Board of Trustees), or null for a body named
  * as a body ("City Council"). The same table `seatSaid` reads for a candidate's
- * own seat (data/english/seat-words.json), so a paper that names the race and
+ * own seat (the office record's, src/core2/data/offices/body-names.json), so a paper that names the race and
  * a screen that names the seat say the same word.
  */
 export function memberOfBody(
   bodyName: string | null | undefined,
 ): string | null {
-  const last = (bodyName ?? "").trim().split(/\s+/).at(-1) ?? "";
-  return (
-    (seatWords.memberBodies as Readonly<Record<string, string>>)[
-      last.toLowerCase()
-    ] ?? null
-  );
+  return titleInBodyName(bodyName ?? "")?.toLowerCase() ?? null;
 }
 
 /**
