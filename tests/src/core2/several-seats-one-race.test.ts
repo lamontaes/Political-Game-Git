@@ -22,7 +22,12 @@ import {
   type ContestRow,
   type FilingRow,
 } from "../../../src/core2/modules/elections";
-import { recordVote, votesOf } from "../../../src/core2/modules/record";
+import {
+  RECORD_MODULE_ID,
+  recordVote,
+  votesOf,
+  type VoteRecordRow,
+} from "../../../src/core2/modules/record";
 import {
   countedField,
   countedVoters,
@@ -80,11 +85,6 @@ function severalSeats() {
       continue;
     }
     const members = race.slice(0, 2).map((c) => sitting(c)!);
-    // The votes staged below are on a question their board has voted on.
-    if (!members.some((m) => votesOf(api, m.id).length)) {
-      passedOver.push(`${where}: neither member has a vote on record`);
-      continue;
-    }
     const challengers = [...core.people.values()]
       .filter(
         (p) =>
@@ -140,8 +140,9 @@ it("everyone in a race for several seats is weighed, promised and heard as one r
     ];
 
     // Each sitting member on their own votes: a vote one of them casts, on a
-    // question the board has already voted on, moves the town's view of that
-    // member and of nobody else in the race.
+    // question already voted on (by them, or by anyone where their own board
+    // has no vote on record yet), moves the town's view of that member and of
+    // nobody else in the race.
     // (The day's view of a field is kept by its order, so each reading lists
     // the candidates in a new one.)
     let turned = 0;
@@ -152,11 +153,14 @@ it("everyone in a race for several seats is weighed, promised and heard as one r
         countedField(api, race[0]!, order).map((e) => [e.id, e.standing]),
       );
     };
-    const question = [first, second]
-      .flatMap((f) => votesOf(api, f.personId))
-      .map((vote) => vote.stance.question)[0];
-    if (!question)
-      throw new Error(`${where}: neither member has a vote on record`);
+    const question = [
+      ...[first, second].flatMap((f) => votesOf(api, f.personId)),
+      ...(api
+        .moduleState(RECORD_MODULE_ID)
+        .table("votes")
+        .rows() as unknown as VoteRecordRow[]),
+    ].map((vote) => vote.stance.question)[0];
+    if (!question) throw new Error(`${where}: nobody has a vote on record`);
     const before = [standings()];
     for (const [n, member] of [first, second].entries()) {
       recordVote(api, {
