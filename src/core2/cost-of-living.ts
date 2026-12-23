@@ -22,7 +22,7 @@
  */
 import {
   dailyPay,
-  essentialsMinor,
+  essentialsUnspentMinor,
   heldForPlayerHome,
 } from "./player-home-money";
 import { transfer } from "./accounts";
@@ -243,7 +243,8 @@ export function mainBalance(core: CoreState, ownerId: string): number {
 
 /**
  * What the household keeps back for its home before it spends on everyday
- * living (rent or mortgage first): any arrears, and each payment that falls due
+ * living (rent or mortgage first; in the player's home, after what food and
+ * medicine cost): any arrears, and each payment that falls due
  * by its next everyday day (one due that day is paid before it spends), less
  * the members' pay due in before then. A payment already made today has moved
  * its due date on, so it is counted once, against the month's pay. The
@@ -331,8 +332,8 @@ function settle(
     nextMonth(plan.dueAt, plan.billingDay),
     pay,
   );
-  // The player's home buys its food and medicine before its rent.
-  const first = Math.min(held, essentialsMinor(core, plan.householdId));
+  // The player's home spends what food and medicine cost before its rent.
+  const first = Math.min(held, essentialsUnspentMinor(core, plan.householdId));
   const budget = Math.max(
     0,
     Math.min(requestedMinor, Math.max(first, held - keptBack)),

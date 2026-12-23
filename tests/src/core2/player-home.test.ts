@@ -15,7 +15,6 @@ import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import { playerHomeId } from "../../../src/core2/player-home";
 import { worldMonthlyHouseholdLivingCosts } from "../../../src/core2/reference/living-costs-data";
-import { residentsRuntime } from "../../../src/core2/residents-reads";
 import { coreAPI } from "../../../src/core2/state";
 import type { CoreState } from "../../../src/core2/types";
 
@@ -105,13 +104,11 @@ it.each(["lease:", "mortgage:"])(
         lowest = Math.min(lowest, cash());
         const month = core.date.slice(0, 7);
         const plan = core.finance.livingPlans.get(home);
-        const flow = residentsRuntime(core)?.flows.get(
-          `residents:outside-living:${home}`,
-        );
+        const outside = core.households.get(home)!.outsideLivingPaid;
         living.set(
           month,
           (plan?.lastAt?.startsWith(month) ? plan.lastPaidMinor : 0) +
-            (flow?.lastPaidMonth === month ? (flow.monthPaidMinor ?? 0) : 0),
+            (outside?.month === month ? outside.minor : 0),
         );
         expect(balance(), `${at}, ${core.date}: loan`).toBeLessThanOrEqual(
           owed,

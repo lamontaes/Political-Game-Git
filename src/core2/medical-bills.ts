@@ -736,7 +736,7 @@ function payFull(
     (n, person) => n + mainBalance(core, person.id),
     0,
   );
-  // Rent or the mortgage first, as for everyday living: what falls due by
+  // Rent or the mortgage first in every home but the player's: what falls due by
   // the next bill day, less the pay due in before then.
   const until = nextFirst(today);
   let pay = 0;

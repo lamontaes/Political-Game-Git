@@ -1,9 +1,11 @@
 /**
- * The order the player's home pays in (owner, Dec 23, 2026): food and medicine
- * first, then the rent or the mortgage, then everything else. Which parts of
- * the everyday basket come first is data (housing.json, `playerHome`). The
- * game has no power bill of its own to put with them: the rent stands for a
- * rent with its utilities. For every other home each of these answers zero.
+ * The order the player's home pays in (the CTO's brief, Dec 23, 2026): what
+ * food and medicine cost first, then the rent or the mortgage, then everything
+ * else. Which parts of the everyday basket come first is data (housing.json,
+ * `playerHome`). The game has no power bill to put with them, and a home's
+ * living costs don't record which part bought food, so what comes first is an
+ * amount of money (stopgap SG-WORLD-player-home-food-is-an-amount). For every
+ * other home each of these answers zero.
  */
 import housingData from "./data/housing/housing.json" with { type: "json" };
 import { daysBetween, makeIsoDate } from "./kernel/dates";
@@ -43,6 +45,22 @@ export function essentialsMinor(core: CoreState, householdId: string): number {
     .categories.filter((row) => FIRST.has(row.key))
     .reduce((n, row) => n + row.annualMeanUsd, 0);
   return Math.round((usd * 100) / 12);
+}
+
+/** The part of this month's food and medicine the home hasn't spent on living yet. */
+export function essentialsUnspentMinor(
+  core: CoreState,
+  householdId: string,
+): number {
+  const month = essentialsMinor(core, householdId);
+  if (!month) return 0;
+  const now = core.date.slice(0, 7);
+  const plan = core.finance.livingPlans.get(householdId);
+  const outside = core.households.get(householdId)!.outsideLivingPaid;
+  const spent =
+    (plan?.lastAt?.slice(0, 7) === now ? plan.lastPaidMinor : 0) +
+    (outside?.month === now ? outside.minor : 0);
+  return Math.max(0, month - spent);
 }
 
 const daysTo = (core: CoreState, at: string): number =>

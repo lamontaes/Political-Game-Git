@@ -614,6 +614,18 @@
     "status": "resolved"
   },
   {
+    "id": "SG-WORLD-player-home-food-is-an-amount",
+    "kind": "partial-model",
+    "file": "src/core2/player-home-money.ts",
+    "line": 1,
+    "whatItFakes": "The player's home sets aside what a month's food and medicine cost before its rent, but the money is spent on living as a whole: a short month's spending still goes to every seller in the usual shares, a clothes shop among them. There is no power bill to put with it.",
+    "why": "A household's living plan adds its purchases up by seller and doesn't keep which were food, and the everyday basket has no power, heat or water in it.",
+    "addedBy": "OPUS-WORLD",
+    "addedAt": "2026-12-23",
+    "replacement": "A living plan that keeps its categories, so a short month buys food and medicine first in every home, and a power bill a home can pay or miss.",
+    "status": "open"
+  },
+  {
     "id": "SG-WORLD-housing-shelter-beds-state-rate",
     "kind": "assumed-data",
     "file": "src/core2/housing-homeless.ts",
