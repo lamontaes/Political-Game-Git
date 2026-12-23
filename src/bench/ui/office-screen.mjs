@@ -84,7 +84,7 @@ export function actRow(act, words) {
 
 export async function officeParts(ctx) {
   const v = await ctx.api(`/api/office?id=${encodeURIComponent(ctx.me.id)}`);
-  if (!v.jobs.length && !v.stops.length)
+  if (!v.jobs.length && !v.stops.length && !v.unpaid.length)
     return { seat: [], stops: [], budget: [], deals: [] };
   const words = ctx.controls.officeStops ?? {};
   const labels = ctx.controls.officeScreen ?? {};
@@ -130,6 +130,25 @@ export async function officeParts(ctx) {
       ]
     : [];
   const seat = [
+    ...v.unpaid.map((held) =>
+      stripSection(
+        1,
+        labels.mySeat,
+        dotRows(
+          [
+            { label: labels.office, value: held.title },
+            held.government && {
+              label: labels.government,
+              value: held.government,
+            },
+            held.termEnds && {
+              label: labels.termEnds,
+              value: dateWords(held.termEnds),
+            },
+          ].filter(Boolean),
+        ),
+      ),
+    ),
     ...v.jobs.map((job) =>
       stripSection(
         1,

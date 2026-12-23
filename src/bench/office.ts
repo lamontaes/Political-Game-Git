@@ -51,7 +51,12 @@ import {
   servingStaffOf,
   staffCandidates,
 } from "../core2/modules/staff";
-import { officeById, termsOfPerson } from "../core2/modules/offices";
+import {
+  officeById,
+  servingTermsOf,
+  termsOfPerson,
+} from "../core2/modules/offices";
+import { governmentProperName } from "../core2/government-proper-name";
 import { billOf as legislatureBillOf } from "../core2/modules/legislature";
 import { deskVetoReasons } from "../core2/modules/office-day";
 import type { CoreAPI, CoreState } from "../core2/types";
@@ -470,7 +475,29 @@ export function officeView(core: CoreState, personId: string) {
   const aides = jobs.length
     ? aidesView(core, personId)
     : { serving: [], candidates: [] };
+  // A local office held with no pay on record (a county's row officers: no pay
+  // table covers them yet) is still the official's seat, shown without a sum.
+  // stopgapId: SG-SCREENS-row-officer-unpaid
+  const paid = new Set(jobs.map((j) => j.officeId));
+  const unpaid = servingTermsOf(api, personId).flatMap((term) => {
+    const office = officeById(api, term.officeId);
+    if (!office?.title || paid.has(office.id)) return [];
+    if (office.level === "state" || office.level === "federal") return [];
+    return [
+      {
+        title: office.title,
+        government: office.governmentName
+          ? governmentProperName(
+              office.governmentName,
+              office.jurisdiction ?? "",
+            )
+          : "",
+        termEnds: term.endDate ?? null,
+      },
+    ];
+  });
   return {
+    unpaid,
     jobs: jobs.map((j) => ({
       title: j.title,
       annualMinor: j.annualMinor,

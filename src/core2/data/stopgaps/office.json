@@ -221,5 +221,17 @@
     "addedAt": "2026-11-11",
     "replacement": "Each such place assigned by its own Census interior point (or its blocks) against each chamber's district lines.",
     "status": "open"
+  },
+  {
+    "id": "SG-SCREENS-row-officer-unpaid",
+    "kind": "missing-mechanic",
+    "file": "src/bench/office.ts",
+    "line": 0,
+    "whatItFakes": "A county's row officers (sheriff, prosecutor, clerk, treasurer, assessor, coroner) hold a real office but are paid nothing for it: they have no job row and no pay. Your office shows the office, the government and the day the term ends, with no pay row.",
+    "why": "The local office pay table covers council members, mayors and county commissioners only (office-day-pay.ts PAY_ROWS).",
+    "addedBy": "Dov (B)",
+    "addedAt": "2026-12-23",
+    "replacement": "A pay row and weekly hours for each row office kind, from research, so the holder has an office job and is paid like the other local seats; Your office then shows pay.",
+    "status": "open"
   }
 ]
