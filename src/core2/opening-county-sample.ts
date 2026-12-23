@@ -63,6 +63,7 @@ export function withCountySample(
   };
   const people: PersonInput[] = [];
   const households: HouseholdInput[] = [];
+  const couples = new Map<string, readonly [string, string]>();
   const subjects: {
     id: string;
     birthDate: string;
@@ -106,6 +107,12 @@ export function withCountySample(
     const ids = named.map((row) =>
       createStableId("person", `county-sample:${row.stableKey}`),
     );
+    if (["couple", "couple-with-children"].includes(skeleton.shape)) {
+      const [a, b] = ids.filter(
+        (_, n) => skeleton.members[n]!.role === "adult",
+      );
+      couples.set(householdId, [a!, b!]);
+    }
     named.forEach((row, n) => {
       const id = ids[n]!;
       subjects.push({
@@ -303,6 +310,24 @@ export function withCountySample(
       input: {
         ...input,
         people: [...input.people, ...people],
+        familyLinks: [
+          ...(input.familyLinks ?? []),
+          ...households.flatMap((home) => {
+            const personIds = couples.get(home.id);
+            return personIds
+              ? [
+                  {
+                    id: createStableId(
+                      "partnership",
+                      `county-sample:${home.id}`,
+                    ),
+                    kind: "partner" as const,
+                    personIds,
+                  },
+                ]
+              : [];
+          }),
+        ],
         households: [
           ...input.households.map((home) =>
             kinHouseholds.has(home.id) ? { ...home, weight: p("one") } : home,
