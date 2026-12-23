@@ -471,6 +471,11 @@ jobs:
         timeout-minutes: 8
         run: node --import tsx tests/src/bench/skip-open-stop.browser.mjs
 
+      - name: A press that fails is told beside the buttons, and works again
+        if: always()
+        timeout-minutes: 8
+        run: node --import tsx tests/src/bench/failed-press-is-told.browser.mjs
+
       - name: A scene that comes due plays whole, however fast the player presses
         if: always()
         timeout-minutes: 12
