@@ -2284,8 +2284,8 @@ export type SuccessorProvider = (
   readonly personId: string;
   readonly party: string | null;
   readonly reached: string;
-  /** The provider's own record is the news, so the paper prints one story. */
-  readonly reported?: true;
+  /** The provider's own record, where it is the news of the rise. */
+  readonly reportedBy?: string;
   readonly then?: () => void;
 } | null;
 
@@ -2356,8 +2356,8 @@ function recordFill(
     readonly winnerIdentity: TermRow["identity"];
     readonly resultId: string;
   },
-  /** False where another record already carries the news of it (a succession). */
-  news: boolean = seat.coversTown,
+  /** The record that already carries the news of it (a succession). */
+  reportedBy?: string,
 ): void {
   const date = api.state.date;
   const id = `took-office:${seat.id}:${date}`;
@@ -2375,13 +2375,14 @@ function recordFill(
       rule.estimate,
     ),
     publicRecord: true,
-    news,
+    news: seat.coversTown,
     facts: {
       office: office.title,
       seatId: seat.id,
       winnerId: term.personId ?? term.id,
       vacancyId: vacancy.id,
       how: term.reached,
+      ...(reportedBy ? { reportedBy } : {}),
       ...(elected
         ? {
             winnerParty: elected.winnerParty,
@@ -2535,15 +2536,7 @@ function seatNamedSuccessor(
   // The rise is a seating like any other: the took-office record the
   // officials and elections engines read. It follows the leaving of the
   // successor's own seat, which its readers would otherwise empty again.
-  recordFill(
-    api,
-    office,
-    seat,
-    term,
-    vacancy,
-    undefined,
-    seat.coversTown && !named.reported,
-  );
+  recordFill(api, office, seat, term, vacancy, undefined, named.reportedBy);
   return filled;
 }
 

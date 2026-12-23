@@ -457,10 +457,11 @@ function presidentialSuccessor(
     }
     const personId = holder.personId!;
     const date = api.state.date;
+    const recordId = `succession:${input.seatId}:${date}:${vacancyNumber(api, input.seatId)}`;
     record(
       api,
       {
-        id: `succession:${input.seatId}:${date}:${vacancyNumber(api, input.seatId)}`,
+        id: recordId,
         date,
         seatId: input.seatId,
         previousId: input.previous.personId,
@@ -475,7 +476,7 @@ function presidentialSuccessor(
     return {
       personId,
       party: holder.party,
-      reported: true as const,
+      reportedBy: recordId,
       reached: `${entry.acting ? "acting as President" : "succeeded to the presidency"} as ${entry.title} (${entry.citation})`,
       then: () => {
         // The vice president's office, or a member's seat in Congress, is
@@ -517,10 +518,11 @@ function vicePresidentialSuccessor(
     chambers: [FEDERAL_HOUSE, FEDERAL_SENATE],
   });
   if (!chosen) return null;
+  const recordId = `succession:${input.seatId}:${date}:${vacancyNumber(api, input.seatId)}`;
   record(
     api,
     {
-      id: `succession:${input.seatId}:${date}:${vacancyNumber(api, input.seatId)}`,
+      id: recordId,
       date,
       seatId: input.seatId,
       previousId: input.previous.personId,
@@ -535,7 +537,7 @@ function vicePresidentialSuccessor(
   return {
     personId: chosen.row.id,
     party: chosen.row.party,
-    reported: true as const,
+    reportedBy: recordId,
     reached: `nominated by the President, confirmed by both houses (${LAW.vicePresidentVacancy.citation})`,
   };
 }
