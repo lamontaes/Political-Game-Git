@@ -9,9 +9,9 @@
  * counts as a voter the next day (`mayVoteOn`, the count's own rule), as the
  * director's own visit record; the bench reads that record (`stagedPollingVisit`)
  * and builds the ballot from it. The contests on the ballot are the elections
- * engine's, each candidate as the ballot lists them, and what the voter marks
- * is cast through the voting engine's own `castBallot`, so the count when the
- * polls close reads it. The scene filter decides whether the visit is staged:
+ * engine's, each candidate as the ballot lists them. Marks stay on the visit's
+ * record until the voter casts the ballot, through the voting engine's own
+ * `castBallot`, so the count when the polls close reads it. The scene filter decides whether the visit is staged:
  * a voter who leaves the polling place out of the scenes that stop their day
  * votes or stays home on their own reasons, like everyone else. Words come
  * from no hand-written bank: the screen shows the ballot's record data and
@@ -258,61 +258,69 @@ function pollingPlaceFields(api: CoreAPI, personId: PersonId, date: IsoDate) {
 }
 
 /**
- * The voter marks one contest: a candidate on its ballot, or null to leave
- * it blank. The voting engine keeps the mark and counts it on election day.
- * Once every contest is marked, the visit is done.
+ * The voter marks the paper, which counts nothing until the ballot is cast
+ * (`castPollingBallot`); only the visit record changes. A marked name picked
+ * again comes off. In a race for one seat another name takes its place; in a
+ * race for several a name takes the next open place, and one more than the
+ * seats is refused.
  */
 export function markBallot(
-  core: CoreState,
   ledger: Ledger,
   visit: PollingVisit,
   contestId: string,
-  candidateId: string | null,
+  candidateId: string,
 ): PollingVisitRecord {
-  // A mark names the race by its first seat or by any seat of it (a save made before at-large
-  // seats were one race marked each seat by its own id).
-  const contest = visit.contests.find(
-    (row) => row.id === contestId || row.seatIds.includes(contestId),
-  );
+  const contest = visit.contests.find((row) => row.id === contestId);
   if (!contest) throw new Error("That race isn't on this ballot.");
-  if (
-    candidateId !== null &&
-    !contest.candidates.some((row) => row.personId === candidateId)
-  )
+  if (!contest.candidates.some((row) => row.personId === candidateId))
     throw new Error("That candidate isn't on the ballot for this race.");
+  const marked: Record<string, string | null> = { ...visit.record.marked };
+  const { seatIds } = contest;
+  const held = seatIds.find((id) => marked[id] === candidateId);
+  if (held !== undefined) delete marked[held];
+  else {
+    const [only, ...more] = seatIds;
+    const open = more.length ? seatIds.find((id) => !marked[id]) : only;
+    if (open === undefined)
+      throw new Error("Every place in that race is already marked.");
+    marked[open] = candidateId;
+  }
+  const record: PollingVisitRecord = { ...visit.record, marked };
+  ledger.pollingVisits.set(record.id, record);
+  return record;
+}
+
+/**
+ * The voter casts the ballot as marked: every seat of every race goes to the
+ * voting engine's own `castBallot`, a place with no name as blank, and the
+ * visit is done.
+ */
+export function castPollingBallot(
+  core: CoreState,
+  ledger: Ledger,
+  visit: PollingVisit,
+): PollingVisitRecord {
   const api = coreAPI(core);
   const marked: Record<string, string | null> = { ...visit.record.marked };
-  const open = contest.seatIds.filter((id) => !(id in marked));
-  const [nextSeat] = open;
-  if (nextSeat === undefined) throw new Error("That race is already marked.");
-  if (candidateId === null) {
-    // Leave blank: every seat of the race still open stays blank, and the race is done.
-    for (const id of open) {
-      castBallot(api, visit.record.personId, id, null);
-      marked[id] = null;
+  for (const contest of visit.contests)
+    for (const seatId of contest.seatIds) {
+      const candidateId = marked[seatId] ?? null;
+      castBallot(api, visit.record.personId, seatId, candidateId);
+      marked[seatId] = candidateId;
     }
-  } else {
-    // A mark takes the race's next open seat; one candidate takes one of the places.
-    if (contest.seatIds.some((id) => marked[id] === candidateId))
-      throw new Error("That candidate is already marked in this race.");
-    castBallot(api, visit.record.personId, nextSeat, candidateId);
-    marked[nextSeat] = candidateId;
-  }
   const record: PollingVisitRecord = {
     ...visit.record,
     marked,
-    status: visit.record.contestIds.every((id) => id in marked)
-      ? "voted"
-      : "open",
+    status: "voted",
   };
   ledger.pollingVisits.set(record.id, record);
   return record;
 }
 
 /**
- * The voter stays home, or leaves before marking every race: what they marked
- * stands, and the rest goes unmarked. The count casts no vote for the player
- * (voting.ts writes their unmarked ballot as not voted).
+ * The voter stays home, or leaves without casting: nothing on the paper is
+ * counted. The count casts no vote for the player (voting.ts writes their
+ * uncast ballot as not voted).
  */
 export function leavePollingPlace(
   ledger: Ledger,

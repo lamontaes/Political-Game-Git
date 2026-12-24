@@ -207,11 +207,11 @@ it("election morning offers a canvass and the vote, staying home casts nothing, 
     );
     player.leavePolls();
     expect(home?.text, where).toBeTruthy();
-    // Day lands on election morning (days start in the morning, owner Oct
-    // 27); the count runs when the polls close, at the day's end on the
-    // player's clock, so the player lives election day through to the next
-    // morning before the returns exist.
-    player.advance("day");
+    // Leaving the polls begins election day, unless a scene that morning holds
+    // the clock first: a Day then lands on it. A Day pressed once it has begun
+    // would end on that night's returns, and the Week below would be the next
+    // morning's, so it is pressed only when the day is still to begin.
+    if (core.date < filed.electionDate) player.advance("day");
     while (player.packet?.kind === "stop")
       player.resume({ kind: "stop", pauseId: player.packet.pauseId });
     expect(core.date, `${where}: election morning`).toBe(filed.electionDate);

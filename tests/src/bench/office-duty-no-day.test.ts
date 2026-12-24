@@ -71,26 +71,24 @@ function draftsABill({ core, personId }: OfficePlay): boolean {
 function letGoOn(play: OfficePlay, kind: DutyKind, date: string): void {
   const { core, personId } = play;
   const api = coreAPI(core);
-  const targetId = officeHost.officesOf(api, personId)[0]!;
+  const targetId = officeHost.localOfficesOf(api, personId)[0]!;
   officeHost.keepPutOff(api, {
     id: `put-off:${personId}:${kind}:${targetId}`,
     personId,
     kind,
     targetId,
     date,
+    asked: false,
   });
 }
 
 describe("a duty that finds no day", () => {
   it(`says the holder's job fills the week (draw ${seed})`, () => {
-    const play = drawn(
-      "council",
-      "had a job",
-      ({ core, personId }) =>
-        !!core.work.commitmentsByPerson.get(personId)?.size &&
-        [...core.work.commitmentsByPerson.get(personId)!].some(
-          (id) => core.work.commitments.get(id)!.slots.length > 0,
-        ),
+    // Any member of the council with a job, so a world is not built again for each one without.
+    const play = playAs("council", `${seed}:had a job`, (core, personId) =>
+      [...(core.work.commitmentsByPerson.get(personId) ?? [])].some(
+        (id) => core.work.commitments.get(id)!.slots.length > 0,
+      ),
     );
     const { core, personId, where } = play;
     // One of their jobs takes every evening to midnight.

@@ -73,6 +73,7 @@ import {
   officeActsOf,
   officeHost,
   preparedFor,
+  prioritiesSetBy,
   stopsOf,
 } from "./modules/office-day";
 import {
@@ -504,6 +505,7 @@ export function requestBudget(
   api: CoreAPI,
   presidentId: string,
   changes?: Readonly<Record<string, number>>,
+  how: "did" | "own-choice" | "staff" = changes ? "did" : "own-choice",
 ): string {
   mustBePresident(api, presidentId);
   if (!api.state.modules.has(BUDGETS_MODULE_ID))
@@ -558,7 +560,7 @@ export function requestBudget(
   officeHost.keep(api, {
     personId: presidentId,
     kind: "budget-request",
-    how: changes ? "did" : "own-choice",
+    how,
     recordId: id,
     position: null,
     // The year after the one in force (the request is for the next fiscal year).
@@ -569,6 +571,20 @@ export function requestBudget(
 }
 
 export const BUDGET_REQUEST = "federal-budget-request";
+
+/** The president lets the joint address go by: nothing is said to Congress, and the record says so. */
+export function letAddressPass(api: CoreAPI, presidentId: string): void {
+  mustBePresident(api, presidentId);
+  officeHost.keep(api, {
+    personId: presidentId,
+    kind: "joint-address",
+    how: "did",
+    recordId: `joint-address:${api.state.date}`,
+    position: null,
+    detail: "passed",
+  });
+  releaseFederal(api, JOINT_ADDRESS);
+}
 
 /**
  * The address to a joint session (the State of the Union, or a new term's
@@ -583,6 +599,7 @@ export function deliverAddress(
   api: CoreAPI,
   presidentId: string,
   answers?: readonly InterviewAnswer[],
+  how: "did" | "own-choice" = answers ? "did" : "own-choice",
 ): string {
   mustBePresident(api, presidentId);
   const speaker = officeholderSpeaker(api, presidentId) ?? {
@@ -651,7 +668,7 @@ export function deliverAddress(
   officeHost.keep(api, {
     personId: presidentId,
     kind: "joint-address",
-    how: answers ? "did" : "own-choice",
+    how,
     recordId: id,
     position: null,
     detail: `${address.kind}: ${statements.length} questions, ${viewers.length} viewers, ${moved} moved`,
@@ -795,11 +812,9 @@ addFederalDayPart((api, personId) => {
   if (
     budgetRequestDate(year(date)).date === date &&
     !gave(api, personId, "budget-request", date)
-  ) {
-    const prepared = preparedFor(api, personId, BUDGET_REQUEST);
-    requestBudget(api, personId, prepared?.changes);
-    clearPrepared(api, personId, BUDGET_REQUEST);
-  }
+  )
+    // The lines the president set on the Budgets screen, else their own rule.
+    requestBudget(api, personId, prioritiesSetBy(api, "US", personId));
   if (
     budgetRequestDate(year(tomorrow)).date === tomorrow &&
     stops["budget-request"]

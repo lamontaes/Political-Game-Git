@@ -7,6 +7,7 @@
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
+import { memberInPickList } from "../../support/pick-member.mjs";
 import { playThroughOpening } from "./opening.mjs";
 
 const SHOTS = process.env.SHOTS_DIR;
@@ -48,13 +49,9 @@ try {
     seed = new URL((await built).url()).searchParams.get("seed");
     await page.locator("#front-pick:not([hidden])").waitFor();
     names = await page.locator("#pick-list button").allInnerTexts();
-    at = names.findIndex((t) =>
-      new RegExp(
-        process.env.PICK ??
-          "council|commissioner|alderm|trustee|supervisor|selectm",
-        "i",
-      ).test(t),
-    );
+    at = process.env.PICK
+      ? names.findIndex((t) => new RegExp(process.env.PICK, "i").test(t))
+      : await memberInPickList(page);
     if (at < 0)
       console.log(
         `unusable draw ${attempt}: seed ${seed}, no member of a body`,
@@ -147,6 +144,20 @@ try {
     await browser.close();
     process.exit(0);
   }
+  const switched = () =>
+    page
+      .locator(
+        '.office-board [data-testid^="office-stop-"][data-testid$="-on"]',
+      )
+      .evaluateAll((all) =>
+        all.map((b) => [
+          b.dataset.testid.slice("office-stop-".length, -"-on".length),
+          b.classList.contains("active") ||
+            b.getAttribute("aria-pressed") === "true",
+        ]),
+      );
+  const before = await switched();
+  assert.ok(before.length > 1, `one switch for every duty: ${before}`);
   // Off: play 70 days; no meeting may hold the clock.
   const off = page.waitForResponse((r) =>
     r.url().includes("/api/office/stops"),
@@ -155,7 +166,8 @@ try {
   const reply = await (await off).json();
   assert.deepEqual(
     reply.stops.map((s) => [s.key, s.on]),
-    [["meetings", false]],
+    before.map(([key, on]) => [key, key === "meetings" ? false : on]),
+    "Off changes the meetings switch and no other",
   );
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/stops-off.png` });
   await closeSheet();

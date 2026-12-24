@@ -5685,6 +5685,12 @@
       "now": "nothing stands in its place: no job, command or skill ran it",
       "when": "2026-12-21",
       "why": "Checks nothing runs: it only printed, or was a one-off already spent."
+    },
+    {
+      "old": "data/english/parts/outline.json",
+      "now": "data/english/inaugural.json",
+      "when": "2026-12-23",
+      "why": "The President's opening speech is written whole; its one-line pieces are gone."
     }
   ]
 }

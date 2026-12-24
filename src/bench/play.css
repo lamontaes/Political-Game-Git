@@ -79,7 +79,10 @@
   --date-cell: 38px;
   /* Issues: the space between the Level and In force bars. */
   --issues-gap: 18px;
-  /* The ballot's panel at most this tall, so a long ballot scrolls inside it. */
+  /* A section on a panel. */
+  --section-fill: rgba(222, 200, 154, 0.085);
+  --section-radius: 4px;
+  /* The ballot's panel at most this tall; a longer ballot goes on to a next page. */
   --ballot-max-h: calc(var(--vh) * 0.86);
   /* A week's row in the calendar's month: room for two things named on a day. */
   --month-row: 96px;
@@ -605,23 +608,23 @@ ol {
 #game:has(#talk:not([hidden])) #here .busts-person.in-talk {
   display: none;
 }
-/* A panel at the side of the room (the meeting, the desk, the ballot, election
+/* A panel at the side of the room (the meeting, the desk, election
    day, the returns) never covers the people: they stand in the room it leaves,
    smaller, and nobody is cut in half (owner, Nov 11: "it's being covered up by
-   the menu"). A bill read there takes the whole frame, and the foot with it. */
-#game:has(:is(#ballot, #election-day, #returns, #meeting, #desk):not([hidden]))
-  #here {
+   the menu"). A bill read there takes the whole frame, and the foot with it,
+   and the ballot stands in front of the room. */
+#game:has(:is(#election-day, #returns, #meeting, #desk):not([hidden])) #here {
   right: calc(
     var(--gutter) + min(560px, calc(var(--vw) - 2 * var(--gutter))) + 16px
   );
 }
-#game:has(:is(#ballot, #election-day, #returns, #meeting, #desk):not([hidden]))
+#game:has(:is(#election-day, #returns, #meeting, #desk):not([hidden]))
   #here
   .bust-strip {
   --bust: 96px;
 }
 /* Three stand in the room the panel leaves; the rest are the faces on it. */
-#game:has(:is(#ballot, #election-day, #returns, #meeting, #desk):not([hidden]))
+#game:has(:is(#election-day, #returns, #meeting, #desk):not([hidden]))
   #here
   .busts-person
   ~ .busts-person
@@ -629,6 +632,7 @@ ol {
   ~ .busts-person {
   display: none;
 }
+#game:has(#ballot:not([hidden])) #here,
 #game:has(:is(#meeting, #desk) .bill-board) #here {
   display: none;
 }
@@ -2296,7 +2300,8 @@ body:not(.dev) .dev-only {
 #game.sheet-open #journal-note,
 #game.sheet-open #news-surface,
 #game.sheet-open #you-note,
-#game.sheet-open #filing-note {
+#game.sheet-open #filing-note,
+#game.sheet-open #office-note {
   visibility: hidden;
 }
 
@@ -2571,7 +2576,8 @@ body:not(.dev) .dev-only {
 }
 #game.person-open #news-surface,
 #game.person-open #you-note,
-#game.person-open #filing-note {
+#game.person-open #filing-note,
+#game.person-open #office-note {
   visibility: hidden;
 }
 @media (max-width: 700px) {
@@ -2630,7 +2636,8 @@ body:not(.dev) .dev-only {
   display: none;
 }
 #news-surface,
-#filing-note {
+#filing-note,
+#office-note {
   top: var(--gutter);
   right: var(--gutter);
   z-index: 4;
@@ -2663,9 +2670,22 @@ body:not(.dev) .dev-only {
   right: auto;
   left: var(--gutter);
 }
+/* What the office came to hangs under the top middle, clear of the other two. */
+#office-note {
+  right: auto;
+  left: 50%;
+  width: max-content;
+  max-width: 520px;
+  transform: translateX(-50%);
+}
+#office-note-lines {
+  display: grid;
+  gap: 4px;
+}
 #news-surface-open,
 #you-note-open,
-#filing-note-open {
+#filing-note-open,
+#office-note-open {
   display: grid;
   gap: 4px;
   text-align: left;
@@ -2711,6 +2731,13 @@ body:not(.dev) .dev-only {
   flex-direction: column;
   overflow: hidden;
 }
+/* The desk is as tall and as wide as what waits on it: one question is never a panel of empty space. */
+#desk:not(:has(.bill-board)) {
+  bottom: auto;
+  width: max-content;
+  max-width: min(560px, calc(var(--vw) - 2 * var(--gutter)));
+  max-height: calc(var(--vh) - var(--gutter) - calc(var(--vh) * 0.09) - 18px);
+}
 /* A bill read from the meeting or the desk takes a menu's frame: its three
    columns need the width, and squeezed into the side panel they ran over each
    other. */
@@ -2736,6 +2763,9 @@ body:not(.dev) .dev-only {
 /* A line above the agenda (a refusal, or a resident's one line). */
 #meeting-items > .meeting-note {
   margin: 0 0 12px;
+}
+#desk-items > .meeting-note {
+  margin: 0 16px 12px;
 }
 .meeting-item + .meeting-item {
   margin-top: 16px;
@@ -2841,17 +2871,35 @@ body:not(.dev) .dev-only {
 #election-day-lines p {
   margin: 0 0 10px;
 }
-#ballot .race + .race {
-  margin-top: 18px;
-}
-#ballot .heading {
-  margin: 0 0 8px;
-}
-#ballot .acts,
 #meeting > .acts,
 #desk .acts {
   display: grid;
   gap: 6px;
+}
+/* A duty's answers sit side by side, each as wide as its words. */
+#desk .acts {
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+}
+/* A day with more duties than the panel is tall (a chair of nine committees): each is one row, its
+   name and its answers, and the panel is as wide as the longest. */
+#desk:not(:has(.bill-board)):has(#desk-items > .plate:nth-child(8)) {
+  max-width: calc(var(--vw) - 2 * var(--gutter));
+}
+#desk-items:has(> .plate:nth-child(8)) > .plate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+#desk-items:has(> .plate:nth-child(8)) > .plate > :first-child {
+  margin: 0;
+}
+#desk-items > .plate {
+  padding-block: 0;
+}
+#desk-items > .plate:last-child {
+  margin-bottom: 0;
 }
 
 /* The line a screen shows when it has nothing to list. */
@@ -3056,7 +3104,8 @@ body:not(.dev) .dev-only {
 }
 #game.sheet-open #news-surface,
 #game.sheet-open #you-note,
-#game.sheet-open #filing-note {
+#game.sheet-open #filing-note,
+#game.sheet-open #office-note {
   visibility: hidden;
 }
 
@@ -5328,12 +5377,45 @@ body:not(.dev) .dev-only {
 .office-board .board-cols {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
 }
+/* Each kind that can stop you is one row, its name and its switch, so every kind shows at once. */
+.strip-board.office-board .setting {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+}
+.strip-board.office-board .setting-label {
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+}
+.strip-board.office-board .setting .tab-rail {
+  flex: none;
+  margin: 0;
+  padding: 0;
+}
 .desk-bill {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 4px;
   margin-bottom: 10px;
+}
+
+/* Typed rows with a person beside them (rowsBeside): a government's money and the one who wrote its budget. */
+.rows-beside {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.rows-beside > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+.rows-beside > :nth-child(2) {
+  flex: none;
 }
 
 /* The ballot (pl-ballot), election night (pl-night) and election morning (pl-eday), over the
@@ -5347,71 +5429,122 @@ body:not(.dev) .dev-only {
   transform: translateX(-50%);
   width: min(1180px, calc(var(--vw) - 2 * var(--gutter)));
 }
-/* A long ballot (a county's offices, several commissioners) stays inside the
-   window: the paper scrolls in its own column and "What I know about them"
-   stays beside it, as the mock sets them. */
+/* The ballot (drawn Dec 23): the races at the left, the person pointed at beside them. A long
+   one flows into columns past the panel's edge, a page at a time; it never scrolls. */
 #ballot {
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(1232px, calc(var(--vw) - 2 * var(--gutter)));
   max-height: var(--ballot-max-h);
+  padding: 26px 30px;
 }
 .ballot-paper {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
-  gap: 28px;
-  flex: 1 1 auto;
-  min-height: 0;
-  font-family: var(--ui);
-}
-.ballot-column {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-}
-.ballot-foot {
-  padding-top: 12px;
-  border-top: 1px solid var(--brass-lo);
-}
-.ballot-sheet {
-  flex: 1 1 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  min-height: 0;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--brass-lo) transparent;
-  font-family: var(--ui);
-}
-.ballot-race {
-  margin: 14px 0 2px;
-  font: 700 var(--t-ui) var(--ui);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  gap: 20px;
+  font: 500 var(--t-read) var(--ui);
   color: var(--cream);
 }
-#ballot .ballot-sheet .ballot-choice {
+.ballot-head,
+.ballot-foot,
+.ballot-race-head {
   display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+/* In narrow columns every race says how many to pick under its office. */
+.side-by-side .ballot-race-head {
+  flex-direction: column;
+  gap: 0;
+}
+.ballot-head h2 {
+  margin: 0;
+  font: 800 var(--t-h1) var(--name);
+}
+.ballot-head span,
+.ballot-race-head span,
+.ballot-aside {
+  flex: none;
+  color: var(--gold);
+  font-size: var(--t-ui);
+}
+.ballot-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 8px;
+  min-height: 368px;
+}
+.ballot-sheet {
+  position: relative;
+  columns: 1;
+  column-gap: 8px;
+  max-height: calc(var(--ballot-max-h) - 190px);
+  overflow: hidden;
+}
+/* Holds the last page's width (ui/ballot-paper.mjs). */
+.ballot-page-end {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+}
+.ballot-sheet.side-by-side {
+  columns: 2;
+}
+.ballot-race,
+.ballot-know {
+  background: var(--section-fill);
+  border-radius: var(--section-radius);
+  padding: 14px 20px;
+}
+.ballot-race {
+  break-inside: avoid;
+  margin-bottom: 8px;
+}
+.ballot-race h3,
+.ballot-know h3 {
+  margin: 0;
+  font: 600 var(--t-h3) var(--ui);
+}
+.ballot-names {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 8px;
+  margin: 8px -8px 0;
+}
+.side-by-side h3 {
+  font-size: var(--t-read);
+}
+.side-by-side .ballot-names {
+  grid-template-columns: minmax(0, 1fr);
+}
+#ballot .ballot-choice {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
   margin: 0;
-  padding: 4px 6px;
+  padding: 8px;
   background: none;
   border: none;
   box-shadow: none;
   color: var(--cream);
-  font: 600 var(--t-ui) var(--ui);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font: 500 var(--t-read) var(--ui);
+  text-align: left;
+}
+#ballot .ballot-choice:disabled {
+  color: var(--muted);
 }
 .ballot-choice .oval {
-  width: 28px;
-  height: 16px;
+  width: 26px;
+  height: 15px;
   border: 1.5px solid var(--gold);
   border-radius: 50%;
 }
 .ballot-choice[aria-pressed="true"] .oval {
   background: var(--gold);
+}
+#ballot .ballot-choice.shown {
+  background: var(--section-fill);
 }
 #ballot .ballot-choice:hover,
 #ballot .ballot-choice:focus-visible {
@@ -5420,17 +5553,39 @@ body:not(.dev) .dev-only {
 }
 .ballot-person {
   display: grid;
-  grid-template-columns: 72px 1fr;
-  gap: 12px;
-  margin-bottom: 14px;
-  align-items: start;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
 }
-.ballot-person b {
-  font:
-    600 var(--t-h3) "Playfair Display",
-    Georgia,
-    serif;
-  color: var(--cream);
+.ballot-person > div > b {
+  display: block;
+  font: 600 var(--t-h3) var(--ui);
+}
+.ballot-person span:last-child {
+  font-size: var(--t-ui);
+  text-wrap: balance;
+  color: var(--gold);
+}
+.ballot-know h3 {
+  margin-top: 18px;
+}
+.ballot-know p {
+  margin: 6px 0 0;
+  font-size: var(--t-ui);
+  text-wrap: balance;
+}
+.ballot-foot #ballot-failed {
+  display: block;
+}
+#ballot-failed p {
+  margin: 0;
+}
+.ballot-foot > div {
+  display: flex;
+  gap: 8px;
+}
+.ballot-foot .action {
+  margin-right: 0;
 }
 .night-board.strip-screen {
   display: flex;
@@ -5511,14 +5666,6 @@ body:not(.dev) .dev-only {
 #election-day-acts .action:focus-visible {
   background: var(--pick-hover);
   box-shadow: var(--pick-hover-glow);
-}
-.ballot-know.strip-screen {
-  display: block;
-  width: auto;
-  min-height: 0;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--brass-lo) transparent;
 }
 
 .roster-screen.guide .sec {

@@ -192,8 +192,11 @@ it.each(["lease:", "mortgage:"])(
         .table("households")
         .query("byHousehold", [home])) {
         const month = addDays(makeIsoDate(String(row.date)), -1).slice(0, 7);
-        const spent = living.get(month) ?? 0;
-        if (!spent) continue;
+        // The month the game opened in has no shopping day of its own.
+        if (month <= core.startedAt.slice(0, 7)) continue;
+        const spent = living.get(month);
+        if (spent === undefined)
+          throw new Error(`${at}: ${month} wasn't watched`);
         expect(
           Number(row.fedMinor ?? 0),
           `${at}: eaten without the money in ${month}, having spent ${spent} of ${food}`,
@@ -201,6 +204,10 @@ it.each(["lease:", "mortgage:"])(
         ate += Number(row.fedMinor ?? 0);
       }
       process.stdout.write(`${at}: eaten without the money ${ate}\n`);
+      if (!ate) {
+        passed.push(`${at}: its money covered every month's food`);
+        continue;
+      }
       const kept = api
         .moduleState("credit")
         .table("households")
