@@ -351,6 +351,7 @@ describe("every President there could be", () => {
         second
           ? one(at("before"), ["then.more", "then.fewer"])
           : one(at("seat"), ["beat", "open.same", "open.other"]),
+        ...(second ? [] : ["former"]),
         `prior.${one(at("prior"), ["vp", "governor", "senate", "cabinet", "none"])}`,
         one(at("vice"), ["vp.same", "vp.new"]),
         ...(congress ? [`congress.${congress}`] : []),
@@ -399,7 +400,12 @@ describe("every President there could be", () => {
         firstTerm: [],
         // The words an office, a Vice President and a policy fill are the drawn
         // world's; a disaster's are its own, and are missing without one.
-        fills: { ...fills, ...disasterFills(disaster ? hazard : null) },
+        fills: {
+          ...fills,
+          // The drawn world's President may be in a second term, so has none.
+          former: "Delacroix",
+          ...disasterFills(disaster ? hazard : null),
+        },
         hazard: disaster ? hazard : null,
       } as unknown as InauguralFacts;
       const voices = Object.entries(RULES.voices).filter(([voice]) =>

@@ -44,6 +44,8 @@ import {
   chamberMembers,
   chamberSeats,
   pastIdentityName,
+  centuryPresidentOn,
+  formerPresidentName,
   personName,
   SIGNER_KINDS,
   seatLean,
@@ -635,6 +637,13 @@ export function buildLawHistories(
       const signer = signerOf(level);
       const signedByHolder =
         signer && signer.personId && serviceStart(signer) <= enactedOn;
+      const then =
+        level === "federal" && !signedByHolder
+          ? centuryPresidentOn(town, enactedOn)
+          : undefined;
+      const formerSigner = then
+        ? formerPresidentName(api, town, then.presidentId)
+        : undefined;
       const year = Number(enactedOn.slice(0, 4));
       const session: Record<string, string> =
         level === "federal"
@@ -668,9 +677,11 @@ export function buildLawHistories(
         signedBy: signedByHolder ? signer!.personId : null,
         signerName: signedByHolder
           ? personName(api, signer!.personId!)
-          : SIGNER_KINDS[level]
-            ? pastIdentityName(town, `${id}:signer`, enactedOn)
-            : "",
+          : formerSigner
+            ? `${formerSigner.givenName} ${formerSigner.familyName}`
+            : SIGNER_KINDS[level]
+              ? pastIdentityName(town, `${id}:signer`, enactedOn)
+              : "",
         amends: index ? ids[index - 1]! : null,
         amendedBy: ids[index + 1] ?? null,
         source: {

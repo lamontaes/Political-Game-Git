@@ -17,6 +17,9 @@ import { officialOf, officialStance } from "./modules/officials";
 import type { OfficeInput } from "./modules/offices";
 import type { CoreAPI } from "./types";
 import { pastParameter } from "./past-reads";
+import { centuryRace } from "./modules/elections";
+import { officialsIn } from "./modules/officials";
+import { centuryParameter } from "./electorate-century";
 
 export interface PastTown {
   readonly seed: string;
@@ -151,4 +154,44 @@ export function questionsWithAxis(
   questions: Iterable<string>,
 ): readonly string[] {
   return [...new Set(questions)].filter((q) => questionAxis(q) !== 0);
+}
+
+/**
+ * A President the century counted who has left office: the one name the past
+ * race, the old laws and the opening speech all read. Never the family name of
+ * today's President or Vice President.
+ */
+export function formerPresidentName(
+  api: CoreAPI,
+  town: PastTown,
+  presidentId: string,
+) {
+  // `century:president:<the year they first won>:<side>`
+  const won = Number(presidentId.split(":")[2]);
+  const identity = drawOfficialIdentity({
+    worldSeed: town.seed,
+    seatKey: `past:${presidentId}`,
+    stateUsps: town.usps,
+    role: "campaign-opponent",
+    referenceDate: `${won + 1}-01-20`,
+    avoidFamilyNames: ["US:president", "US:vice-president"].flatMap((seat) =>
+      officialsIn(api, seat).flatMap((row) => {
+        const person = api.state.people.get(row.id);
+        return person ? [person.familyName] : [];
+      }),
+    ),
+  });
+  return identity;
+}
+
+/** The century's President on `date`, where the century ran that term. */
+export function centuryPresidentOn(town: PastTown, date: string) {
+  const term = centuryParameter("presidentialTermYears");
+  const year = Number(date.slice(0, 4));
+  // The election of each of the last term's years: one of them began the term.
+  for (let back = 0; back <= term; back++) {
+    const race = centuryRace(town.seed, town.opening, year - back);
+    if (race && race.termStart <= date && date < race.termEnd) return race;
+  }
+  return undefined;
 }

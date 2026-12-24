@@ -32,6 +32,7 @@ import {
 } from "../english/inaugural-words";
 import { capitalized } from "../english/plain-words.mjs";
 import { pronounSetOfGender, pronounWords } from "../english/pronoun-words";
+import { formerPresidentName, pastTown } from "../core2/past-bodies";
 import { factsMadeWith } from "./life-news";
 import {
   macroHistory,
@@ -200,6 +201,15 @@ export function inauguralFacts(
     hold("close", race.id);
   if (race.noMajority) hold("nomajority", race.id);
   fills.before = words.before[second ? "term2" : "term1"];
+  // A first term began by taking over from somebody, and the speech names them.
+  if (!second) {
+    hold("former", before.id);
+    fills.former = formerPresidentName(
+      api,
+      pastTown(api, core.seed),
+      before.presidentId,
+    ).familyName;
+  }
 
   // Who holds Congress: the President's own party against everyone else.
   const side = partySide(official.party);

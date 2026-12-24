@@ -1,6 +1,6 @@
 /**
  * The opening speech of a President who talks like anyone else: the explainer,
- * the blunt one, the neighbor and the fighter. The kind of speech sets an
+ * the blunt one and the fighter. The kind of speech sets an
  * order of places, and each place takes the part that is truest here and most
  * theirs, never one that says again what the speech has already said.
  */

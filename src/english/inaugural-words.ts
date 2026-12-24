@@ -13,7 +13,6 @@ export type Voice =
   | "orator"
   | "explainer"
   | "blunt one"
-  | "neighbor"
   | "fighter";
 /** What a President means to do about a law: pass it, keep it out, keep it, or end it. */
 export type StandSide = "want" | "wont" | "keep" | "undo";

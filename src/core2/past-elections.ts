@@ -20,6 +20,7 @@
  */
 import countyVotes from "./data/county-presidential-2024.json" with { type: "json" };
 import { centuryRace, centurySeatRace } from "./modules/elections";
+import { centuryParameter } from "./electorate-century";
 import tenure from "./data/offices/tenure.json" with { type: "json" };
 import territoryBallots from "../../data/research/elections/territory-ballots.json" with { type: "json" };
 import { novemberGeneralElectionDay, partySide } from "./modules/offices";
@@ -39,6 +40,7 @@ import { POLICY_QUESTIONS } from "./modules/laws-reads";
 import type { ModuleRow } from "./module-data";
 import {
   pastIdentityName,
+  formerPresidentName,
   personName,
   supportOn,
   townOffices,
@@ -514,9 +516,27 @@ export function buildPriorElections(
         // county after the race keeps the name on it and the pre-start pass
         // writes no lost race on their past (past-module.ts checks residenceOn).
         if (challengerId) named.add(challengerId);
+        // A new President who beat a sitting one ran against the President the
+        // century seated four years before.
+        const year = Number(date.slice(0, 4));
+        const beaten =
+          office.kind === "president" &&
+          centuryRace(town.seed, town.opening, year)?.incumbentRan &&
+          centuryRace(town.seed, town.opening, year)?.personTerms === 1
+            ? centuryRace(
+                town.seed,
+                town.opening,
+                year - centuryParameter("presidentialTermYears"),
+              )
+            : undefined;
+        const former = beaten
+          ? formerPresidentName(api, town, beaten.presidentId)
+          : undefined;
         const challengerName = challengerId
           ? personName(api, challengerId)
-          : pastIdentityName(town, `${key}:challenger`, date);
+          : former
+            ? `${former.givenName} ${former.familyName}`
+            : pastIdentityName(town, `${key}:challenger`, date);
         const promises = strongestQuestions(api, winnerId, perWinner).map(
           (stance): PromiseRow => ({
             id: `promise:past:${seat.id}:${date}:${stance.question}`,

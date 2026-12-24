@@ -80,25 +80,6 @@
         "trouble"
       ]
     },
-    "neighbor": {
-      "formal": false,
-      "facets": [
-        "personality-v1:facet-friendly",
-        "personality-v1:facet-informal",
-        "personality-v1:facet-light-hearted"
-      ],
-      "kinds": [
-        "heal",
-        "hope",
-        "last",
-        "light",
-        "one",
-        "person",
-        "report",
-        "storm",
-        "trouble"
-      ]
-    },
     "fighter": {
       "formal": false,
       "facets": [
