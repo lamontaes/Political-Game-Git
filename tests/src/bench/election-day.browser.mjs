@@ -6,7 +6,8 @@
 // ballot, marked for the first candidate). That night the returns pop-up
 // steps through every place to the call; then the concession or victory
 // scene. Each beat is photographed at 1440x900 into EDAY_SHOTS. EDAY_SEED
-// replays a place; BENCH_PORT picks the server.
+// replays a place; EDAY_OFFICE (words in the race's title) picks the race to
+// enter; BENCH_PORT picks the server.
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { drawPlace } from "../../../scripts/core2-year/place.ts";
@@ -90,16 +91,18 @@ try {
     await devModeOn(page);
     const opened = await devRunUntilMayFile(page);
     assert.equal(opened.reason, "event", "no seat opened its filing window");
-    filed = await page.evaluate(async () => {
+    filed = await page.evaluate(async (office) => {
       const gov = await (await fetch("/api/government")).json();
       // The race with the fewest signatures to gather, the earlier date
       // first; the player gathers them at the doors below, as a player does.
-      const rows = [...(gov.contests ?? [])].sort(
-        (a, b) =>
-          a.signaturesAsked - b.signaturesAsked ||
-          a.contest.electionDate.localeCompare(b.contest.electionDate) ||
-          a.contest.id.localeCompare(b.contest.id),
-      );
+      const rows = (gov.contests ?? [])
+        .filter((row) => row.contest.title.includes(office))
+        .sort(
+          (a, b) =>
+            a.signaturesAsked - b.signaturesAsked ||
+            a.contest.electionDate.localeCompare(b.contest.electionDate) ||
+            a.contest.id.localeCompare(b.contest.id),
+        );
       for (const { contest } of rows) {
         const r = await fetch(
           `/api/file?${new URLSearchParams({ contestId: contest.id })}`,
@@ -113,7 +116,7 @@ try {
           return { contest, filing: body.filing };
       }
       return null;
-    });
+    }, process.env.EDAY_OFFICE ?? "");
   }
   assert.ok(filed, "no race the player could enter");
   const filingRow = filed.filing;

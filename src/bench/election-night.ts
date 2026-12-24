@@ -318,7 +318,12 @@ const NIGHT_ROWS = 7;
  * the night's other races here, the governors elsewhere and who is with them.
  * Null when the newest night is not theirs (they neither ran nor voted).
  */
-export function electionNight(core: CoreState, personId: string) {
+export function electionNight(
+  core: CoreState,
+  personId: string,
+  /** The room of the player's own result, once the director has staged it (`resultsScene`). */
+  roomOf?: (recordId: string) => Parameters<typeof resultsScene>[2],
+) {
   const api = coreAPI(core);
   const races = electionResults(core, personId);
   const night = races.filter((race) => race.date === races[0]?.date);
@@ -383,7 +388,7 @@ export function electionNight(core: CoreState, personId: string) {
       Number(b.id === personId) - Number(a.id === personId) ||
       a.name.localeCompare(b.name),
   );
-  const scene = resultsScene(core, personId);
+  const scene = resultsScene(core, personId, roomOf?.(recordId));
   const reader = readerOf(core, personId, scene?.people ?? []);
   const reads = (move: string, facts: Record<string, DayFact>, step: string) =>
     reader

@@ -604,19 +604,18 @@ ol {
    day, the returns) never covers the people: they stand in the room it leaves,
    smaller, and nobody is cut in half (owner, Nov 11: "it's being covered up by
    the menu"). A bill read there takes the whole frame, and the foot with it,
-   and the ballot stands in front of the room. */
-#game:has(:is(#election-day, #returns, #meeting, #desk):not([hidden])) #here {
+   the ballot stands in front of the room, and election night has its people on
+   the page. */
+#game:has(:is(#election-day, #meeting, #desk):not([hidden])) #here {
   right: calc(
     var(--gutter) + min(560px, calc(var(--vw) - 2 * var(--gutter))) + 16px
   );
 }
-#game:has(:is(#election-day, #returns, #meeting, #desk):not([hidden]))
-  #here
-  .bust-strip {
+#game:has(:is(#election-day, #meeting, #desk):not([hidden])) #here .bust-strip {
   --bust: 96px;
 }
 /* Three stand in the room the panel leaves; the rest are the faces on it. */
-#game:has(:is(#election-day, #returns, #meeting, #desk):not([hidden]))
+#game:has(:is(#election-day, #meeting, #desk):not([hidden]))
   #here
   .busts-person
   ~ .busts-person
@@ -624,7 +623,7 @@ ol {
   ~ .busts-person {
   display: none;
 }
-#game:has(#ballot:not([hidden])) #here,
+#game:has(:is(#ballot, #returns):not([hidden])) #here,
 #game:has(:is(#meeting, #desk) .bill-board) #here {
   display: none;
 }
@@ -5665,6 +5664,20 @@ body:not(.dev) .dev-only {
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
   gap: 8px;
+}
+.night-cols.counting {
+  grid-auto-columns: auto;
+  grid-template-columns: minmax(0, 1fr);
+}
+#returns .night-with .night-who {
+  width: 100%;
+  padding-block: 1px;
+}
+.night-with .crop {
+  width: 42px;
+}
+.night-with .night-count {
+  gap: 0;
 }
 .races .night-row .headshot {
   flex-basis: 32px;

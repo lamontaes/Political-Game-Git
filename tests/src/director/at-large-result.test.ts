@@ -148,9 +148,11 @@ function checkRace(
     // election night as on the results screen; and with more than one name
     // in the race, no seat of it is told as unopposed.
     expect(ownRace(core, id)?.won, `${who} own race`).toBe(seated);
-    for (const row of electionResults(core, id).filter((r) =>
+    const told = electionResults(core, id).filter((r) =>
       race.some((c) => c.id === r.contestId),
-    )) {
+    );
+    expect(told.length, `${who}: one race for its seats, told once`).toBe(1);
+    for (const row of told) {
       expect(row.mine?.won, `${who} on election night, ${row.contestId}`).toBe(
         seated,
       );

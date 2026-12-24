@@ -19,6 +19,8 @@ const PEOPLE = 5;
 const MANY = 6;
 /** The lines of races beside the people there once the race stands on more than that. */
 const TIGHT_LINES = 4.5;
+/** And the people beside its places as they report. */
+const TIGHT_PEOPLE = 3;
 /** A page of races alone: its columns, and the lines each holds. */
 const COLUMNS = 2;
 const COLUMN_LINES = 12;
@@ -35,7 +37,7 @@ const heading = (textContent) => el("h3", { textContent });
 
 /**
  * The pages of a night, in order: one for each look at the places, the call, then the races and
- * states the call has no room for. Each is `{ step }`, `{ step, races, nation, here }`,
+ * states the call has no room for. Each is `{ step, here }`, `{ step, races, nation, here }`,
  * `{ columns }` or `{ nation }`.
  */
 export function nightPages(night) {
@@ -58,7 +60,10 @@ export function nightPages(night) {
     if (column.length) beside.push(column);
   }
   const pages = [
-    ...night.steps.slice(0, -1).map((step) => ({ step })),
+    ...night.steps.slice(0, -1).map((step) => ({
+      step,
+      here: tight ? here.slice(0, TIGHT_PEOPLE) : here,
+    })),
     {
       step: called,
       races: beside,
@@ -255,6 +260,35 @@ export function electionNight({
         ]
       : [];
 
+  // The places as they report, with the people here down the side.
+  const counting = (at) =>
+    el(
+      "div",
+      { className: "night-cols counting" },
+      placesTable(at.step),
+      ...(at.here.length
+        ? [
+            section(
+              "night-with",
+              heading(labels.here),
+              ...at.here.map((row) =>
+                person(
+                  "",
+                  { id: row.personId, name: row.name, face: row.face },
+                  "bust-small",
+                  el(
+                    "span",
+                    { className: "night-count" },
+                    el("b", { textContent: row.name }),
+                    gold(row.role ?? ""),
+                  ),
+                ),
+              ),
+            ),
+          ]
+        : []),
+    );
+
   const called = (at) => {
     const side = [
       ...(at.nation.length
@@ -308,7 +342,7 @@ export function electionNight({
     ),
     ...(page.step ? [titleRace(page.step.totals)] : []),
     ...(moving
-      ? [placesTable(page.step)]
+      ? [counting(page)]
       : page.step
         ? [called(page)]
         : page.columns

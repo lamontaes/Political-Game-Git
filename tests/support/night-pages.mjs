@@ -54,10 +54,13 @@ export const nightFit = (page) =>
 /**
  * Election night, page by page to its end: each page fits with nothing to scroll, no button says
  * Back or Continue (owner, Oct 29), whoever reads the count is a person, and pressing a person
- * opens their card. `onPage(number)` runs on each. Stops on the last page and returns how many.
+ * opens their card. No race is told twice, nobody stands half behind the page, and whoever the last
+ * page offers to talk to is one of the people it said were here. `onPage(number)` runs on each. Stops on the last page and returns how many.
  */
 export async function walkNight(page, onPage = async () => {}) {
   await page.locator("#returns .night-board").waitFor();
+  const here = new Set();
+  const races = [];
   for (let number = 1; ; number += 1) {
     assert.ok(number < 40, "election night never ends");
     assert.deepEqual(
@@ -79,9 +82,45 @@ export async function walkNight(page, onPage = async () => {}) {
       await page.locator("#returns .night-reader").count(),
       `page ${number}: a line nobody is there to say`,
     );
+    assert.equal(
+      await page.locator("#here").isVisible(),
+      false,
+      `page ${number}: the people here stand behind the page`,
+    );
+    const seen = await page.evaluate(() => ({
+      here: [
+        ...document.querySelectorAll(
+          "#returns :is(.night-here, .night-with) .night-who",
+        ),
+      ].map((node) => node.getAttribute("aria-label").split(" ")[0]),
+      races: [
+        ...(document.querySelector("#returns .night-foot .night-said") &&
+        !document.querySelector("#returns .night-places")
+          ? document.querySelectorAll("#returns h2")
+          : []),
+        ...document.querySelectorAll("#returns .night-rows h3"),
+      ].map((node) => node.textContent),
+    }));
+    seen.here.forEach((name) => here.add(name));
+    races.push(...seen.races);
     await onPage(number);
     const next = page.locator("#returns-next");
-    if (!(await next.isVisible())) return number;
+    if (!(await next.isVisible())) {
+      assert.deepEqual(
+        races.filter((race, at) => races.indexOf(race) !== at),
+        [],
+        "a race is told twice on election night",
+      );
+      const talk = page.locator("#returns-talk");
+      if (await talk.isVisible()) {
+        const asked = await talk.textContent();
+        assert.ok(
+          [...here].some((name) => asked.endsWith(name)),
+          `"${asked}", and only ${[...here].join(", ")} here`,
+        );
+      }
+      return number;
+    }
     await next.click();
   }
 }

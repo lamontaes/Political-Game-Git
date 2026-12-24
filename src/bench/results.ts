@@ -24,6 +24,7 @@ import { historyOf } from "../core2/past";
 import { corePlaceStateIdentities } from "../core2/place-lookup";
 import { roleWord } from "./card";
 import { backdropFor, peopleHere } from "./scene";
+import type { storyScene } from "./story";
 import { hasBackdrop } from "./backdrop-places";
 import { districtWords, raceTitle } from "./race-words";
 import scenePlaces from "./data/scene-places.json" with { type: "json" };
@@ -177,7 +178,16 @@ export function electionResults(core: CoreState, playerId: string) {
   // each in the records' order (the sort is stable).
   const rank = (race: { mine: unknown; ballot: unknown }) =>
     race.mine ? 0 : race.ballot ? 1 : 2;
-  return out.sort((a, b) => b.date.localeCompare(a.date) || rank(a) - rank(b));
+  out.sort((a, b) => b.date.localeCompare(a.date) || rank(a) - rank(b));
+  // A race for several seats is one race with one count, so it is told once, as the first of its
+  // seats in that order.
+  const told = new Set<string>();
+  return out.filter((race) => {
+    if (told.has(race.contestId)) return false;
+    for (const seat of atLargeGroup(api, contestOf(api, race.contestId)!))
+      told.add(seat.id);
+    return true;
+  });
 }
 
 /** The record kind of a count that settled a race (src/core2/modules/voting.ts). */
@@ -318,17 +328,22 @@ function campaignOf(
 /**
  * Election night's picture: the returns party if you ran in the newest
  * election, with your household and your campaign's people, or the polling place if you voted in it.
+ * `room` is where the director stages the scene of the player's own result, when there is one: the
+ * night is spent there, with the people that scene has, so whoever comes over is already here.
  */
-export function resultsScene(core: CoreState, playerId: string) {
+export function resultsScene(
+  core: CoreState,
+  playerId: string,
+  room?: Pick<
+    ReturnType<typeof storyScene>,
+    "place" | "backdrop" | "people" | "apart"
+  >,
+) {
   const races = electionResults(core, playerId);
   const newest = races.filter((race) => race.date === races[0]?.date);
   const ran = newest.some((race) => race.mine);
   const voted = newest.some((race) => race.ballot?.voted);
   if (!ran && !voted) return null;
-  const place = ran
-    ? scenePlaces.electionNight.ran
-    : scenePlaces.electionNight.voted;
-  if (!hasBackdrop(place)) return null;
   const player = core.people.get(playerId)!;
   // With a candidate: the household, then whoever works on the campaign or helps it.
   const home = ran
@@ -337,6 +352,36 @@ export function resultsScene(core: CoreState, playerId: string) {
   const campaign = ran
     ? campaignOf(core, newest.find((race) => race.mine)!.contestId, playerId)
     : undefined;
+  const work = (id: string) =>
+    roleWord(core, playerId, id)
+      ? undefined
+      : campaign?.staffIds.includes(id)
+        ? controls.campaignBoard.staff
+        : campaign?.volunteerIds.includes(id)
+          ? controls.campaignBoard.volunteer
+          : undefined;
+  if (room && !room.apart)
+    return {
+      place: room.place,
+      backdrop: room.backdrop,
+      people: room.people.map((row) => {
+        const role = row.role ?? work(row.personId);
+        return {
+          ...row,
+          ...(role ? { role } : {}),
+          ...([
+            ...(campaign?.staffIds ?? []),
+            ...(campaign?.volunteerIds ?? []),
+          ].includes(row.personId)
+            ? { reason: "campaign" as const }
+            : {}),
+        };
+      }),
+    };
+  const place = ran
+    ? scenePlaces.electionNight.ran
+    : scenePlaces.electionNight.voted;
+  if (!hasBackdrop(place)) return null;
   const helpers = [
     ...(campaign?.staffIds ?? []),
     ...(campaign?.volunteerIds ?? []),
@@ -346,11 +391,7 @@ export function resultsScene(core: CoreState, playerId: string) {
   );
   const cast = ids.map((id) => {
     const row = core.people.get(id)!;
-    const helps =
-      !home.includes(id) &&
-      id !== playerId &&
-      !roleWord(core, playerId, id) &&
-      campaign?.volunteerIds.includes(id);
+    const role = home.includes(id) || id === playerId ? undefined : work(id);
     return {
       id,
       name: `${row.givenName} ${row.familyName}`,
@@ -360,7 +401,7 @@ export function resultsScene(core: CoreState, playerId: string) {
           : home.includes(id)
             ? ("household" as const)
             : ("campaign" as const),
-      ...(helps ? { role: controls.campaignBoard.volunteer } : {}),
+      ...(role ? { role } : {}),
     };
   });
   const backdrop = backdropFor(core, place, ran ? 22 * 60 : 18 * 60);

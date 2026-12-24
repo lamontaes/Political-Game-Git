@@ -10,8 +10,12 @@ import {
 } from "../election-night";
 import { campaignDay, outingScene } from "../campaign";
 import { pollingScene } from "../polling";
+import { storyScene } from "../story";
 import type { Route } from "../session-state";
 import { requireCore, state } from "../session-state";
+
+/** The hour election night is spent at: ten in the evening. */
+const NIGHT_MINUTE = 22 * 60;
 
 export const electionsRoutes: readonly Route[] = [
   {
@@ -32,13 +36,20 @@ export const electionsRoutes: readonly Route[] = [
       request.method === "GET" && url.pathname === "/api/election-night",
     run: async ({ url, send }) => {
       const id = url.searchParams.get("id") ?? "";
-      const night = id ? electionNight(requireCore(), id) : null;
+      const { director } = state;
       // The director's scene of the player's own result, staged that night
-      // once the returns close (resultMomentOf).
-      const result =
-        night && state.director
-          ? resultMomentOf(state.director, id, night.recordId)
-          : null;
+      // once the returns close (resultMomentOf). The night is spent in its room.
+      const stagedFor = (recordId: string) =>
+        director ? resultMomentOf(director, id, recordId) : null;
+      const night = id
+        ? electionNight(requireCore(), id, (recordId) => {
+            const staged = stagedFor(recordId);
+            return director && staged
+              ? storyScene(requireCore(), director, id, staged, NIGHT_MINUTE)
+              : undefined;
+          })
+        : null;
+      const result = night && stagedFor(night.recordId);
       send(
         200,
         night && !state.nightsWatched.has(`${id}|${night.contestId}`)
