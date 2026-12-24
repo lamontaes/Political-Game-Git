@@ -20,41 +20,15 @@ import { composeCampaignSpeech } from "../../../src/director/local-speeches";
 import { townSeats } from "../../../src/core2/modules/offices";
 import { headsLocalExecutive } from "../../../src/core2/offices-executives";
 
-// Which kinds' outline banks the test lets say every required section: a
-// kind named here is told as the inaugural's bank tells it, the oath held, so
-// the route is seen without a line written for the kind; a kind in `mute`
-// says nothing, so the fallback is seen whatever its bank holds. Off, the
-// planner reads the banks as they are.
-const banks = vi.hoisted(() => ({
-  say: new Set<string>(),
-  mute: new Set<string>(),
-}));
+// A kind in `mute` says nothing, so the fallback is seen whatever its bank
+// holds. Off, the planner reads the banks as they are.
+const banks = vi.hoisted(() => ({ mute: new Set<string>() }));
 vi.mock("../../../src/english/outline-planner", async (importOriginal) => {
   const real = await importOriginal<typeof OutlinePlanner>();
   return {
     ...real,
     tell: (input: TellingInput) =>
-      banks.mute.has(input.kind)
-        ? null
-        : banks.say.has(input.kind)
-          ? real.tell({
-              ...input,
-              kind: "inaugural",
-              facts: {
-                ...input.facts,
-                "took-oath": {
-                  text: "yes",
-                  sourceRecordIds: input.sourceRecordIds,
-                },
-                // The inaugural's oath pieces say the years left; a mayor with
-                // no term end on the record has none, so the bank stands in.
-                "term-left": input.facts["term-left"] ?? {
-                  text: "two years",
-                  sourceRecordIds: input.sourceRecordIds,
-                },
-              },
-            })
-          : real.tell(input),
+      banks.mute.has(input.kind) ? null : real.tell(input),
   };
 });
 
@@ -111,22 +85,31 @@ function writeTerm(change: Record<string, number>) {
   }
 }
 
+const inauguration = `inauguration:${core.date}`;
+/** The yearly address composed today: the inauguration's record set aside, so the opening is the address to Congress. */
+function stateOfTheUnion() {
+  const held = core.eventIds.delete(inauguration);
+  try {
+    return composeOpeningStory(core, world.playerId!);
+  } finally {
+    if (held) core.eventIds.add(inauguration);
+  }
+}
+
 describe("the address picks its kind and subjects from the world", () => {
   it("tells a bad year in schools and crime as bad news, and a good one as good", () => {
     writeTerm({ "school.": -0.15, "crime.": 0.2, "health.": 0.1 });
-    const bad = composeOpeningStory(core, world.playerId!)!;
+    const bad = stateOfTheUnion()!;
     writeTerm({ "school.": 0.15, "crime.": -0.2, "health.": -0.1 });
-    const good = composeOpeningStory(core, world.playerId!)!;
+    const good = stateOfTheUnion()!;
     process.stdout.write(
       `ADDRESS KINDS ${where}: bad=${bad.addressKind} good=${good.addressKind}\n  BAD: ${bad.address.text}\n  GOOD: ${good.address.text}\n`,
     );
     expect(ADDRESS_KINDS, where).toContain(bad.addressKind);
     expect(ADDRESS_KINDS, where).toContain(good.addressKind);
-    // An inaugural whose plan chose a point says it (the Story lead, Nov 24:
-    // with the old inaugural pieces deleted, the planner dropped every block
-    // the bank held no piece for, and no inaugural said its stand).
+    // An address whose plan chose a point says it.
     for (const story of [bad, good])
-      if (story.speechKind === "inaugural" && story.points.length)
+      if (story.points.length)
         expect(
           story.address.sentences.some((row) => row.stand),
           `${where}: ${story.address.text}`,
@@ -163,8 +146,8 @@ describe("the address picks its kind and subjects from the world", () => {
     if (bad.addressKind !== "policy" || good.addressKind !== "policy")
       expect(bad.addressKind, where).not.toBe(good.addressKind);
   });
-  it("holds an opening and a turn for every story the inaugural orders", () => {
-    // The inaugural (data/english/parts/outline.json): every story the
+  it("holds an opening and a turn for every story a national address orders", () => {
+    // The yearly address: every story the
     // federal level orders has at least three pieces of its own to open and
     // turn on, so a warning and a brag never borrow each other's words.
     const said: Readonly<Record<string, string>> = {
@@ -174,30 +157,19 @@ describe("the address picks its kind and subjects from the world", () => {
       if (row.sections.federal)
         for (const gate of row.gate)
           expect(
-            partsOf("inaugural").filter((part) =>
+            partsOf("state-of-the-union").filter((part) =>
               (part.use.requiresFacts ?? []).includes(said[gate] ?? gate),
             ).length,
-            `${story} inaugural`,
+            `${story} state-of-the-union`,
           ).toBeGreaterThanOrEqual(3);
   });
 });
 
 describe("the State of the Union and the State of the State are told through the one outline planner", () => {
-  const inauguration = `inauguration:${core.date}`;
-  /** The yearly address composed today: the inauguration's record set aside, so the opening is the address to Congress. */
-  function stateOfTheUnion() {
-    const held = core.eventIds.delete(inauguration);
-    try {
-      return composeOpeningStory(core, world.playerId!);
-    } finally {
-      if (held) core.eventIds.add(inauguration);
-    }
-  }
-  const outlinePiece = (piece: string) =>
-    partsOf("inaugural").some((part) => part.key === piece);
+  const pieceOf = (kind: string) => (piece: string) =>
+    partsOf(kind).some((part) => part.key === piece);
 
   it("gives no address while the kind's outline bank cannot say a required section", () => {
-    banks.say.clear();
     // The kinds' banks say nothing here, whatever the writers have filled.
     banks.mute = new Set(["state-of-the-union", "state-of-the-state"]);
     try {
@@ -210,32 +182,28 @@ describe("the State of the Union and the State of the State are told through the
   });
 
   it("says the outline planner's sentences where the kind's bank can say it", () => {
-    banks.mute.clear();
-    banks.say = new Set(["state-of-the-union", "state-of-the-state"]);
-    try {
-      const story = stateOfTheUnion();
-      expect(story?.speechKind, where).toBe("state-of-the-union");
-      const pieces = story!.address.sentences.flatMap((row) => row.pieces);
-      expect(pieces.length, where).toBeGreaterThan(0);
+    const story = stateOfTheUnion();
+    expect(story?.speechKind, where).toBe("state-of-the-union");
+    const pieces = story!.address.sentences.flatMap((row) => row.pieces);
+    expect(pieces.length, where).toBeGreaterThan(0);
+    expect(
+      pieces.every(pieceOf("state-of-the-union")),
+      `${where}: ${story!.address.text}`,
+    ).toBe(true);
+    const local = composeLocalAddress(core, "state");
+    if (local)
       expect(
-        pieces.every(outlinePiece),
-        `${where}: ${story!.address.text}`,
+        local.sentences
+          .flatMap((row) => row.pieces)
+          .every(pieceOf("state-of-the-state")),
+        `${where}: ${local.text}`,
       ).toBe(true);
-      const local = composeLocalAddress(core, "state");
-      if (local)
-        expect(
-          local.sentences.flatMap((row) => row.pieces).every(outlinePiece),
-          `${where}: ${local.text}`,
-        ).toBe(true);
-    } finally {
-      banks.say = new Set();
-    }
   });
 });
 
 describe("the mayor's address and the campaign speech are told through the one outline planner", () => {
-  const outlinePiece = (piece: string) =>
-    partsOf("inaugural").some((part) => part.key === piece);
+  const pieceOf = (kind: string) => (piece: string) =>
+    partsOf(kind).some((part) => part.key === piece);
   const seat = townSeats(coreAPI(core)).find((row) =>
     headsLocalExecutive(row.office.kind),
   );
@@ -246,7 +214,6 @@ describe("the mayor's address and the campaign speech are told through the one o
       : null;
 
   it("gives no address or speech while the kind's outline bank cannot say a required section", () => {
-    banks.say.clear();
     // The kinds' banks say nothing here, whatever the writers have filled.
     banks.mute = new Set(["town-address", "campaign-speech"]);
     try {
@@ -258,20 +225,18 @@ describe("the mayor's address and the campaign speech are told through the one o
   });
 
   it("says the outline planner's sentences where the kind's bank can say it", () => {
-    banks.say = new Set(["town-address", "campaign-speech"]);
-    try {
-      const town = composeLocalAddress(core, "town");
-      const speech = campaign();
-      for (const told of [town, speech])
-        if (told) {
-          expect(told.sentences.length, where).toBeGreaterThan(0);
-          expect(
-            told.sentences.flatMap((row) => row.pieces).every(outlinePiece),
-            `${where}: ${told.sentences.map((row) => row.text).join(" ")}`,
-          ).toBe(true);
-        }
-    } finally {
-      banks.say = new Set();
-    }
+    const town = composeLocalAddress(core, "town");
+    const speech = campaign();
+    for (const [kind, told] of [
+      ["town-address", town],
+      ["campaign-speech", speech],
+    ] as const)
+      if (told) {
+        expect(told.sentences.length, where).toBeGreaterThan(0);
+        expect(
+          told.sentences.flatMap((row) => row.pieces).every(pieceOf(kind)),
+          `${where}: ${told.sentences.map((row) => row.text).join(" ")}`,
+        ).toBe(true);
+      }
   });
 });

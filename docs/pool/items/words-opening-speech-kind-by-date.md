@@ -33,7 +33,7 @@ checked: fable 2026-11-10
 
 **Waits on.** Nothing.
 
-**Files.** src/director/opening-story.ts, src/english/outline-planner.ts, data/english/parts/outline.json, src/core2/office-day-federal-calendar.ts
+**Files.** src/director/opening-story.ts, src/english/outline-planner.ts, data/english/inaugural.json, src/core2/office-day-federal-calendar.ts
 
 **Notes.** TODO
 

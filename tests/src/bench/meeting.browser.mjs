@@ -10,6 +10,7 @@
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
+import { memberInPickList } from "../../support/pick-member.mjs";
 import { finishTalk, toReplies } from "../../support/start-life.mjs";
 import { playThroughOpening } from "./opening.mjs";
 const SHOTS = process.env.SHOTS_DIR;
@@ -48,11 +49,9 @@ try {
   await page.locator("#front-pick:not([hidden])").waitFor();
   const names = await page.locator("#pick-list button").allInnerTexts();
   const mayor = process.env.ROLE === "mayor";
-  const at = names.findIndex((t) =>
-    mayor
-      ? /\bmayor\b/i.test(t)
-      : /council|commissioner|alderm|trustee|supervisor|selectm/i.test(t),
-  );
+  const at = mayor
+    ? names.findIndex((t) => /\bmayor\b/i.test(t))
+    : await memberInPickList(page);
   assert.ok(at >= 0, "nobody with that office to step in as");
   await page.locator("#pick-list button").nth(at).click();
   await page.locator("#pick-play").click();

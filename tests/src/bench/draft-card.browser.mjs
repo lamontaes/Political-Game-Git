@@ -13,6 +13,7 @@
 // the world's build ten).
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+import { memberInPickList } from "../../support/pick-member.mjs";
 import { playThroughOpening } from "./opening.mjs";
 
 const SEED = process.env.BENCH_SEED || "";
@@ -51,9 +52,7 @@ async function run() {
     await built;
     await page.locator("#front-pick:not([hidden])").waitFor();
     const names = await page.locator("#pick-list button").allInnerTexts();
-    const at = names.findIndex((t) =>
-      /council|commissioner|alderm|trustee|supervisor|selectm/i.test(t),
-    );
+    const at = await memberInPickList(page);
     if (at < 0)
       throw new NoCase(`seed ${drawnSeed}: no member of a body to step in as`);
     await page.locator("#pick-list button").nth(at).click();
