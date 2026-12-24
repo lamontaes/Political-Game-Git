@@ -58,8 +58,9 @@ export const nightFit = (page) =>
 /**
  * Election night, page by page to its end: each page fits with nothing to scroll, no button says
  * Back or Continue (owner, Oct 29), whoever reads the count is a person, and pressing a person
- * opens their card. No race is told twice, nobody stands half behind the page, and whoever the last
- * page offers to talk to is one of the people it said were here. `onPage(number)` runs on each. Stops on the last page and returns how many.
+ * opens their card. No race is told twice, nobody stands half behind the page, and whoever
+ * reads the count in the room, or is offered to talk to, is one of the people it says are here.
+ * `onPage(number)` runs on each. Stops on the last page and returns how many.
  */
 export async function walkNight(page, onPage = async () => {}) {
   await page.locator("#returns .night-board").waitFor();
@@ -92,6 +93,17 @@ export async function walkNight(page, onPage = async () => {}) {
       `page ${number}: the people here stand behind the page`,
     );
     const seen = await page.evaluate(() => ({
+      reader: document
+        .querySelector("#returns .night-reader")
+        ?.getAttribute("aria-label"),
+      calls: Boolean(
+        document.querySelector("#returns .night-said .gold")?.textContent,
+      ),
+      people: [
+        ...document.querySelectorAll(
+          "#returns :is(.night-here, .night-with) .night-who",
+        ),
+      ].map((node) => node.getAttribute("aria-label")),
       here: [
         ...document.querySelectorAll(
           "#returns :is(.night-here, .night-with) .night-who",
@@ -106,6 +118,11 @@ export async function walkNight(page, onPage = async () => {}) {
       ].map((node) => node.textContent),
     }));
     seen.here.forEach((name) => here.add(name));
+    if (seen.reader && !seen.calls && seen.here.length)
+      assert.ok(
+        seen.people.includes(seen.reader),
+        `page ${number}: ${seen.reader} reads the count and isn't among ${seen.people.join(", ")}`,
+      );
     races.push(...seen.races);
     await onPage(number);
     const next = page.locator("#returns-next");

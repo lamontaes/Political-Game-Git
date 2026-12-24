@@ -50,16 +50,26 @@ export const electionsRoutes: readonly Route[] = [
           })
         : null;
       const result = night && stagedFor(night.recordId);
+      const asker =
+        result && director
+          ? resultAsker(requireCore(), director, id, result)
+          : null;
       send(
         200,
         night && !state.nightsWatched.has(`${id}|${night.contestId}`)
           ? {
               ...night,
+              // The page has room for a few faces: whoever it offers to talk to is one of them.
+              scene: night.scene && {
+                ...night.scene,
+                people: [...night.scene.people].sort(
+                  (a, b) =>
+                    Number(b.personId === asker?.id) -
+                    Number(a.personId === asker?.id),
+                ),
+              },
               resultMomentId: result,
-              asker:
-                result && state.director
-                  ? resultAsker(requireCore(), state.director, id, result)
-                  : null,
+              asker,
             }
           : null,
       );

@@ -568,7 +568,22 @@ export function electionNight(
           ? Math.round(row.marginPoints * 10) / 10
           : Math.round(row.marginPoints),
     })),
-    scene,
+    /** The room, and who is in it: the reader first, then whoever is closest to the player. */
+    scene: scene && {
+      ...scene,
+      people: scene.people
+        .map((row) => ({
+          row,
+          reads: row.personId === reader?.person.id,
+          near: closenessBetween(
+            core,
+            personId as PersonId,
+            row.personId as PersonId,
+          ),
+        }))
+        .sort((a, b) => Number(b.reads) - Number(a.reads) || b.near - a.near)
+        .map(({ row }) => row),
+    },
     /** Who reads the count to the player, there or by phone. */
     reader: reader && {
       personId: reader.person.id,
