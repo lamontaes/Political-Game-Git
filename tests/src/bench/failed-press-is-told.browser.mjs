@@ -1,14 +1,19 @@
 /* global process, console, document, window, URL */
 // When Day, Week or Continue fails, the player is told beside the buttons, in the game's own words,
 // and the same button works again. A mark or a cast that fails is told on the ballot, which stays up
-// as it was marked, so nobody thinks they voted who did not. The server is made to refuse each press once, with a reason that
-// holds a record id: the reason shows in dev mode only. A drawn place by default; BENCH_SEED replays
-// one (BENCH_PLACE its place, for the ballot), SHOTS_DIR saves the pictures.
+// as it was marked, so nobody thinks they voted who did not. The server is made to refuse each press
+// once, with a reason that holds a record id: the reason shows in dev mode only. A drawn place by
+// default; BENCH_SEED replays one (with BENCH_PLACE, and BENCH_DATE for a place that votes later,
+// for the ballot), SHOTS_DIR saves the pictures.
 // Run against a fresh bench: node --import tsx tests/src/bench/failed-press-is-told.browser.mjs
 import assert from "node:assert/strict";
 import { mkdirSync, readFileSync } from "node:fs";
 import { chromium } from "playwright";
 import { drawPlace } from "../../../scripts/core2-year/place.ts";
+import { electionInYear } from "../../../src/core2/elections-calendar.ts";
+import { gameStartDate } from "../../../src/core2/game-start.ts";
+import { placeStateKey } from "../../../src/core2/place-map.ts";
+import { pageShape } from "../../support/ballot-pages.mjs";
 import { finishTalk, startLife } from "../../support/start-life.mjs";
 import { toElectionDay, toThePolls } from "../../support/to-the-polls.mjs";
 
@@ -22,8 +27,19 @@ const REASON = "No scene on record for person_0123456789abcdef.";
 /** Weeks played looking for a scene that stops the day. */
 const WEEKS = 40;
 const base = `http://localhost:${process.env.BENCH_PORT ?? 3000}`;
-/** Every place votes that day. */
-const GENERAL_ELECTION = "2026-11-03";
+/** The most places drawn for one with a race that day. */
+const DRAWS = 5;
+/** A town that votes in the game's first spring, or null: weeks of play, where most vote years on. */
+const earlyVote = (place) => {
+  const date = electionInYear({
+    office: { level: "municipality", kind: "council", termYears: 4 },
+    stateKey: placeStateKey(place),
+    placeGeoid: place,
+    year: Number(gameStartDate().slice(0, 4)),
+    onDate: gameStartDate(),
+  })?.electionDate;
+  return date && Number(date.slice(5, 7)) <= 6 ? date : null;
+};
 const SHOTS = process.env.SHOTS_DIR;
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 const browser = await chromium.launch({
@@ -112,17 +128,28 @@ async function rest() {
 /** The ballot, each press refused once: it stays up as marked and says so, then the press works. */
 async function ballotFailsThenWorks() {
   const run = process.env.BENCH_SEED ?? `failed-ballot-${Date.now()}`;
-  const drawn = drawPlace(run, "failed-ballot");
-  const place = process.env.BENCH_PLACE ?? drawn.key;
-  console.log(`ballot: ${place} (${drawn.name}), seed ${run}`);
-  const { scene } = await toElectionDay(page, {
-    base,
-    place,
-    seed: run,
-    target: GENERAL_ELECTION,
-  });
-  assert.ok(scene, `no ballot in ${place} on ${GENERAL_ELECTION}`);
+  const passed = [];
+  let scene = null;
+  for (let draw = 0; draw < DRAWS && !scene; draw += 1) {
+    const seed = process.env.BENCH_PLACE ? run : `${run}:${draw}`;
+    const place =
+      process.env.BENCH_PLACE ??
+      drawPlace(seed, "failed-ballot", (key) => Boolean(earlyVote(key))).key;
+    const target = process.env.BENCH_DATE ?? earlyVote(place);
+    assert.ok(target, `${place} does not vote in the first spring: BENCH_DATE`);
+    console.log(`ballot: ${place}, seed ${seed}, voting ${target}`);
+    ({ scene } = await toElectionDay(page, { base, place, seed, target }));
+    if (!scene) passed.push(`${place} (${seed}): no race that day`);
+  }
+  assert.ok(scene, `no ballot to press: ${passed.join("; ")}`);
   await toThePolls(page);
+  await page.locator("#ballot .ballot-know .ballot-person").first().waitFor();
+  assert.deepEqual(await pageShape(page), {
+    lopsided: false,
+    picksUnder: 1,
+    officeSizes: 1,
+    picksFromNobody: 0,
+  });
   const told = page.locator("#ballot-failed");
   const marks = () =>
     page.locator('#ballot .ballot-choice[aria-pressed="true"]').count();

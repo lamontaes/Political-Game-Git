@@ -1909,6 +1909,7 @@ function atThePolls(scene) {
             against: voteWords().against,
             betweenUs: controls.person.betweenUs,
             sharedWords: controls.person.sharedWords,
+            noFilers: controls.localRaces.noFilers,
             failed: controls.time.failed,
           },
           topic: policyLabel,

@@ -63,6 +63,7 @@ try {
     const label = `${drawn ? `${drawn.name} (${place})` : `place ${place}`}, seed ${seed}`;
     const page = await browser.newPage({
       viewport: { width: 1440, height: 900 },
+      deviceScaleFactor: process.env.BALLOT_SHOTS ? 2 : 1,
     });
     page.setDefaultTimeout(120000);
     const errors = [];

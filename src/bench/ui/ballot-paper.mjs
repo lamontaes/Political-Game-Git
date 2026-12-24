@@ -160,10 +160,12 @@ export function ballotPaper({
           { className: "ballot-race-head" },
           el("h3", { textContent: titleOf(contest) }),
           el("span", {
-            textContent: (contest.seats > 1
-              ? labels.voteUpTo
-              : labels.voteFor
-            ).replace("{number}", contest.seatsSaid),
+            textContent: contest.candidates.length
+              ? (contest.seats > 1 ? labels.voteUpTo : labels.voteFor).replace(
+                  "{number}",
+                  contest.seatsSaid,
+                )
+              : labels.noFilers,
           }),
         ),
         el(
