@@ -37,6 +37,9 @@ const shot = async (name) => {
 async function markAndCast() {
   const races = await page.locator("#ballot .ballot-race").count();
   for (let race = 0; race < races; race += 1) {
+    // A race nobody filed for has no name to mark.
+    const names = page.locator("#ballot .ballot-race").nth(race);
+    if (!(await names.locator(".ballot-choice").count())) continue;
     const redrawn = page.waitForResponse(
       (r) => new URL(r.url()).pathname === "/api/polling-place/mark",
     );

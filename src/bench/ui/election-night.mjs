@@ -4,6 +4,7 @@
 // closest to the player reads it out at the foot, and everyone on the page opens their card.
 import { el } from "./dom.mjs";
 import { makeButton } from "./button.mjs";
+import { evenCut } from "./even-cut.mjs";
 import { face as drawFace } from "./face.mjs";
 
 /** The most candidates who each get a big face; a longer race is rows of small ones. */
@@ -11,17 +12,18 @@ const BIG_FACES = 3;
 /** The most candidates with a column of their own in the table of places. */
 const TABLE_NAMES = 5;
 /** What the called page's sections hold; anything longer goes on to the next page. */
-const RACE_ROWS = 4;
+const RACE_LINES = 6;
 const NATION_ROWS = 2;
 const PEOPLE = 5;
 /** The most rows of small faces the race can stand on with a full section under it. */
 const MANY = 6;
-/** The rows of names beside the people there once the race stands on more than that. */
-const TIGHT_ROWS = 3;
-/** A page of races alone: its columns, and the lines each holds (a race's title is one and a half). */
+/** The lines of races beside the people there once the race stands on more than that. */
+const TIGHT_LINES = 4.5;
+/** A page of races alone: its columns, and the lines each holds. */
 const COLUMNS = 2;
 const COLUMN_LINES = 12;
-const TITLE_LINES = 1.5;
+/** A race's title is one line and a half, and each name a line. */
+const linesOf = (race) => race.candidates.length + 1.5;
 
 const said = (n) => n.toLocaleString("en-US");
 const fill = (label, values) =>
@@ -40,23 +42,34 @@ export function nightPages(night) {
   const called = night.steps.at(-1);
   const others = [...night.others];
   const tight = called.totals.length > MANY;
-  const rows = tight ? TIGHT_ROWS : RACE_ROWS;
-  const first = others.findIndex((race) => race.candidates.length <= rows);
-  const beside = first < 0 ? [] : others.splice(first, 1);
   const few = !tight && night.nation.length <= NATION_ROWS;
+  const here = (night.scene?.people ?? []).slice(0, PEOPLE);
+  const nation = few ? night.nation : [];
+  // The races beside the people and the states, or in both columns when neither is there.
+  const beside = [];
+  for (let at = 0; at < (here.length || nation.length ? 1 : COLUMNS); at += 1) {
+    let room = tight ? TIGHT_LINES : RACE_LINES;
+    const column = [];
+    for (const race of [...others]) {
+      if (linesOf(race) > room) continue;
+      room -= linesOf(race);
+      column.push(...others.splice(others.indexOf(race), 1));
+    }
+    if (column.length) beside.push(column);
+  }
   const pages = [
     ...night.steps.slice(0, -1).map((step) => ({ step })),
     {
       step: called,
       races: beside,
-      nation: few ? night.nation : [],
-      here: (night.scene?.people ?? []).slice(0, PEOPLE),
+      nation,
+      here,
     },
   ];
   let columns = [];
   let left = 0;
   for (const race of others) {
-    const lines = race.candidates.length + TITLE_LINES;
+    const lines = linesOf(race);
     if (lines > left) {
       if (columns.length === COLUMNS) columns = [];
       if (!columns.length) pages.push({ columns });
@@ -65,6 +78,11 @@ export function nightPages(night) {
     }
     columns.at(-1).push(race);
     left -= lines;
+  }
+  const last = columns.flat();
+  if (last.length > 1) {
+    const cut = evenCut(last.map(linesOf));
+    columns.splice(0, COLUMNS, last.slice(0, cut), last.slice(cut));
   }
   if (!few && night.nation.length) pages.push({ nation: night.nation });
   return pages;
@@ -247,7 +265,7 @@ export function electionNight({
     return el(
       "div",
       { className: "night-cols" },
-      ...at.races.map((race) => section("", raceRows(race))),
+      ...at.races.map((races) => section("", ...races.map(raceRows))),
       ...(side.length ? [section("night-side", ...side)] : []),
     );
   };

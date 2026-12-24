@@ -4,6 +4,7 @@
 // voter points at, with where they stand and what is between the two. Marks change nothing until
 // the voter casts the ballot, and a race left alone stays blank.
 import { el } from "./dom.mjs";
+import { evenCut } from "./even-cut.mjs";
 import { makeButton } from "./button.mjs";
 import { face as drawFace } from "./face.mjs";
 import { sharedSaid } from "./strips.mjs";
@@ -205,14 +206,8 @@ export function ballotPaper({
       (node) => node.offsetLeft >= start - 1,
     );
     if (races.length < 2) return;
-    const height = (rows) => rows.reduce((sum, n) => sum + n.offsetHeight, 0);
-    const taller = (at) =>
-      Math.max(height(races.slice(0, at)), height(races.slice(at)));
-    const [cut] = races
-      .map((_, at) => at)
-      .slice(1)
-      .sort((a, b) => taller(a) - taller(b) || b - a);
-    races[cut].style.breakBefore = "column";
+    races[evenCut(races.map((node) => node.offsetHeight))].style.breakBefore =
+      "column";
   };
 
   // A ballot too long for the panel flows into columns past its edge, and each panel's width of
