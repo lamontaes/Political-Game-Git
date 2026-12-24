@@ -7,7 +7,7 @@
 // steps through every place to the call; then the concession or victory
 // scene. Each beat is photographed at 1440x900 into EDAY_SHOTS. EDAY_SEED
 // replays a place; EDAY_OFFICE (words in the race's title) picks the race to
-// enter; BENCH_PORT picks the server.
+// enter and EDAY_STATE (a state's code) where; BENCH_PORT picks the server.
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { drawPlace } from "../../../scripts/core2-year/place.ts";
@@ -73,7 +73,9 @@ try {
   let personId = null;
   for (let draw = 0; draw < (drawn ? 6 : 1) && !filed; draw += 1) {
     place = drawn
-      ? drawPlace(`${runSeed}:${draw}`, "election-day")
+      ? drawPlace(`${runSeed}:${draw}`, "election-day", (key) =>
+          key.startsWith(process.env.EDAY_STATE ?? ""),
+        )
       : drawPlace(runSeed, "polling-0");
     const made = await page.request.post(
       `${base}/api/newlife?${new URLSearchParams({ seed: place.seed, placeKey: place.key, person })}`,
@@ -118,7 +120,7 @@ try {
       return null;
     }, process.env.EDAY_OFFICE ?? "");
   }
-  assert.ok(filed, "no race the player could enter");
+  assert.ok(filed, `no race the player could enter, last in ${place.name}`);
   const filingRow = filed.filing;
   filed = filed.contest;
   console.log(
