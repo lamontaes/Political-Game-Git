@@ -153,6 +153,27 @@ try {
         )
       ).json()
     ).packet;
+  // One outing at the doors, then the next day once today's hours are spent.
+  const knock = async () => {
+    const day = await page.request.post(
+      `${base}/api/campaign/day?${new URLSearchParams({ filingId: filingRow.id, kind: "canvass" })}`,
+      { timeout: 600000 },
+    );
+    const body = await day.json().catch(() => ({}));
+    if (day.ok() && body.packet?.kind === "stop") await settle(body.packet);
+    // Out of hours today: the next day, as a player would let it pass.
+    if (!day.ok())
+      await settle(
+        (
+          await (
+            await page.request.post(`${base}/api/advance?mode=day`, {
+              timeout: 600000,
+            })
+          ).json()
+        ).packet,
+      );
+    return day.ok();
+  };
   // A race that asks signatures: the player knocks on doors until the doors
   // ask for the vote instead (the petition's own read), a day at a time.
   if (filingRow.status === "petitioning") {
@@ -170,26 +191,19 @@ try {
         gathered = true;
         break;
       }
-      const day = await page.request.post(
-        `${base}/api/campaign/day?${new URLSearchParams({ filingId: filingRow.id, kind: "canvass" })}`,
-        { timeout: 600000 },
-      );
-      const body = await day.json().catch(() => ({}));
-      if (day.ok() && body.packet?.kind === "stop") await settle(body.packet);
-      // Out of hours today: the next day, as a player would let it pass.
-      if (!day.ok())
-        await settle(
-          (
-            await (
-              await page.request.post(`${base}/api/advance?mode=day`, {
-                timeout: 600000,
-              })
-            ).json()
-          ).packet,
-        );
+      await knock();
     }
     assert.ok(gathered, "the doors never reached the petition's target");
   }
+  // EDAY_DOORS tries that many more days at the doors, as somebody out to win would.
+  let outings = 0;
+  for (let day = 0; day < Number(process.env.EDAY_DOORS ?? 0); day += 1) {
+    await settle(await current());
+    const { life } = await (await page.request.get(`${base}/api/title`)).json();
+    if (life.date >= week) break;
+    if (await knock()) outings += 1;
+  }
+  console.log("Outings at the doors past the petition:", outings);
   for (let step = 0; step < 200; step += 1) {
     await settle(await current());
     const r = await page.request.post(
