@@ -3203,6 +3203,18 @@ body:not(.dev) .dev-only {
   grid-template-rows: minmax(0, 1fr);
   align-items: stretch;
 }
+/* A bill with no estimate and no vote yet gives its third column's room to the bill. */
+#sheet-body
+  .bill-board
+  > .board-cols:not(:has(> .mx3col:nth-child(3) > :not([hidden]))) {
+  grid-template-columns: minmax(280px, 320px) minmax(0, 1fr);
+}
+#sheet-body
+  .bill-board
+  > .board-cols
+  > .mx3col:nth-child(3):not(:has(> :not([hidden]))) {
+  display: none;
+}
 #sheet-body .bill-board > .board-cols > .mx3col {
   min-height: 0;
   overflow-y: auto;
@@ -3405,6 +3417,12 @@ body:not(.dev) .dev-only {
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+.government-screen .split-side {
+  gap: 8px;
+}
+.government-screen .vote-rows .bmsub {
+  margin: 0;
 }
 .split-screen.single .split-body {
   grid-template-columns: minmax(0, 1fr);
@@ -3815,7 +3833,7 @@ body:not(.dev) .dev-only {
   grid-template-columns: minmax(0, 1fr) 286px;
 }
 .many :is(.travel-tiles, .travel-grid) {
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
 }
 #sheet-body .many .travel-tile {
   height: 72px;
@@ -3835,7 +3853,7 @@ body:not(.dev) .dev-only {
    scrolls"; Dec 1, S29: the trail's panel shrank to two columns with a scroll bar). */
 .travel-tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
   column-gap: 10px;
 }
 /* A group of one tile takes one column, so the campaign and the clerk share a row. */
@@ -3847,7 +3865,7 @@ body:not(.dev) .dev-only {
 }
 .travel-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
   gap: 10px;
 }
 #sheet-body .travel-tile {
@@ -4234,7 +4252,7 @@ body:not(.dev) .dev-only {
 .strip-screen .mx3col {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
 }
 /* A section is a filled surface with its name in a darker block: on top inside a column,
    and beside its rows only where the row runs the full width of the panel (a board of one
@@ -4252,12 +4270,12 @@ body:not(.dev) .dev-only {
   color: var(--cream);
 }
 .strip-screen .sec > .sechead {
-  padding: 4px 14px;
+  padding: 0 14px 1px;
   background: var(--section-name-fill);
   border-radius: var(--section-radius);
 }
 .strip-screen .secbody {
-  padding: 8px 14px 6px;
+  padding: 3px 14px;
 }
 .strip-board .board-cols:has(> .mx3col:only-child) {
   grid-template-columns: minmax(0, 1fr);
@@ -4437,7 +4455,7 @@ body:not(.dev) .dev-only {
   display: flex;
   align-items: baseline;
   gap: 8px;
-  font: 400 var(--t-read)/1.7 var(--f-story);
+  font: 400 var(--t-read)/1.45 var(--f-story);
   color: var(--c-efe6d4);
 }
 .strip-screen .dotleader,
@@ -4517,10 +4535,10 @@ body:not(.dev) .dev-only {
 .strip-screen .bsdept {
   display: grid;
   grid-template-columns: 1fr auto;
-  padding: 7px 12px;
+  padding: 3px 12px;
   border-radius: var(--control-radius);
   cursor: pointer;
-  font: 400 var(--t-read) var(--f-ui);
+  font: 400 var(--t-read) / 1.15 var(--f-ui);
   color: var(--cream);
 }
 .strip-screen .bsdept b {
@@ -4805,7 +4823,7 @@ body:not(.dev) .dev-only {
 }
 .calendar-board .board-cols,
 .calendar-board .board-cols.two {
-  grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(300px, 1fr);
 }
 .calendar-board .calendar-day,
 .calendar-board .calendar-side {
@@ -5066,16 +5084,13 @@ body:not(.dev) .dev-only {
 /* The papers' tabs stay on one row however many a place has (owner, Dec 1, S24: "Nation" alone on a
    second line): they give up padding first and then shrink to fit, the full name on hover. */
 .news-board .tab-rail {
-  flex-wrap: nowrap;
+  /* Outlet names are shown whole; a full rail goes on to a second line. */
+  flex-wrap: wrap;
   width: 100%;
 }
 #sheet-body .news-board .tab {
   flex: 0 1 auto;
-  /* Short names (call letters) are cut last; the long ones give way first. */
-  min-width: 4.5em;
   padding-inline: 6px;
-  overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
 }
 .news-masthead {
@@ -5297,6 +5312,9 @@ body:not(.dev) .dev-only {
   flex-direction: column;
   gap: 12px;
 }
+.candidate .dotrow {
+  line-height: 1.7;
+}
 .candidate {
   margin-bottom: 10px;
 }
@@ -5317,7 +5335,7 @@ body:not(.dev) .dev-only {
 }
 .issue-filter-row {
   display: grid;
-  grid-template-columns: 90px minmax(0, 1fr);
+  grid-template-columns: max-content minmax(0, 1fr);
   align-items: center;
   gap: 12px;
 }
@@ -5352,7 +5370,7 @@ body:not(.dev) .dev-only {
 .issues-laws {
   width: auto;
   max-width: 100%;
-  grid-template-columns: 390px minmax(0, 1fr);
+  grid-template-columns: 450px minmax(0, 1fr);
 }
 .issues-laws .roster-row span {
   min-width: 1.5em;
@@ -5951,7 +5969,10 @@ body.color-blind .meeting-member.vote-abstain {
 }
 #sheet-body .metrics-yrow {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) repeat(5, 64px);
+  /* A column for each year the record has, and the name takes the rest. */
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: 64px;
   align-items: baseline;
   gap: 8px;
   width: 100%;
