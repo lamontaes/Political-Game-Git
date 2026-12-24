@@ -147,6 +147,25 @@ it(`a race for several seats names no one rival on election morning and marks ev
         `${where}: "${line.text}" names ${named.length} of ${winners.length} winners`,
       ).toContain(named.length);
     }
+    // Someone who only voted watches at home, with whoever they live with.
+    const voter = residents.find(
+      (p) =>
+        !standing.has(p.id) &&
+        !filers.includes(p.id) &&
+        (core.households.get(p.householdId)?.memberIds.length ?? 0) > 1 &&
+        ballotOf(api, seats[0]!.id, p.id),
+    );
+    expect(voter, `${where}: no neighbor voted`).toBeDefined();
+    const watched = electionNight(core, voter!.id)!.scene!;
+    expect(watched.place, `${where}: where a voter watches`).toBe(
+      homeOf(core, voter!.id, 20 * 60),
+    );
+    const family = core.households.get(voter!.householdId)!.memberIds;
+    expect(watched.people.length, where).toBeGreaterThan(0);
+    for (const row of watched.people)
+      expect(family, `${where}: ${row.personId} isn't home`).toContain(
+        row.personId,
+      );
     process.stdout.write(
       `election-night: ${where}; ${last.totals.map((row) => `${night.people[row.id]!.name} ${row.votes}${row.won ? " won" : ""}`).join(", ")}; lines "${last.lines.map((l) => l.text).join(" / ")}"\n`,
     );

@@ -23,7 +23,7 @@ import type { CoreAPI, CoreState, PersonId } from "../core2/types";
 import { historyOf } from "../core2/past";
 import { corePlaceStateIdentities } from "../core2/place-lookup";
 import { roleWord } from "./card";
-import { backdropFor, peopleHere } from "./scene";
+import { backdropFor, homeOf, peopleHere } from "./scene";
 import type { storyScene } from "./story";
 import { hasBackdrop } from "./backdrop-places";
 import { districtWords, raceTitle } from "./race-words";
@@ -327,7 +327,8 @@ function campaignOf(
 
 /**
  * Election night's picture: the returns party if you ran in the newest
- * election, with your household and your campaign's people, or the polling place if you voted in it.
+ * election, with your household and your campaign's people, or home with your household if you only
+ * voted in it.
  * `room` is where the director stages the scene of the player's own result, when there is one: the
  * night is spent there, with the people that scene has, so whoever comes over is already here.
  */
@@ -345,10 +346,8 @@ export function resultsScene(
   const voted = newest.some((race) => race.ballot?.voted);
   if (!ran && !voted) return null;
   const player = core.people.get(playerId)!;
-  // With a candidate: the household, then whoever works on the campaign or helps it.
-  const home = ran
-    ? [...(core.households.get(player.householdId)?.memberIds ?? [])]
-    : [];
+  // The household, then whoever works on a candidate's campaign or helps it.
+  const home = [...(core.households.get(player.householdId)?.memberIds ?? [])];
   const campaign = ran
     ? campaignOf(core, newest.find((race) => race.mine)!.contestId, playerId)
     : undefined;
@@ -378,9 +377,11 @@ export function resultsScene(
         };
       }),
     };
+  // Someone who only voted watches at home, in the evening.
+  const minute = ran ? 22 * 60 : 20 * 60;
   const place = ran
     ? scenePlaces.electionNight.ran
-    : scenePlaces.electionNight.voted;
+    : homeOf(core, playerId, minute);
   if (!hasBackdrop(place)) return null;
   const helpers = [
     ...(campaign?.staffIds ?? []),
@@ -404,7 +405,7 @@ export function resultsScene(
       ...(role ? { role } : {}),
     };
   });
-  const backdrop = backdropFor(core, place, ran ? 22 * 60 : 18 * 60);
+  const backdrop = backdropFor(core, place, minute, playerId);
   return {
     place,
     backdrop,

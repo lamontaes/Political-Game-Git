@@ -458,8 +458,7 @@
     }
   ],
   "electionNight": {
-    "ran": "election-night-venue",
-    "voted": "polling-place"
+    "ran": "election-night-venue"
   },
   "courthouseByState": {
     "about": "'@courthouse' in any list is the county courthouse in the style its state's courthouses are usually built in (USPS codes); a state in no row gets the classical one. Styles follow the regional courthouse traditions: New England town greens, Midwestern Romanesque Revival, Southwestern adobe and mission, the sparse Plains and Mountain West, and postwar modern on the Pacific and in the territories.",
