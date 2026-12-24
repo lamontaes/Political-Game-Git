@@ -7,7 +7,8 @@ import { URL } from "node:url";
  * (`/api/seat`), never by the words in an office's title. A commissioner of
  * the revenue collects taxes and sits on nothing. A state's chamber, D.C.'s
  * council among them, votes on its floor, so its members are left out.
- * Returns the button's place in the list, or -1 when nobody here fits.
+ * Returns the button's place on the page of the list left showing, or -1 when
+ * nobody here fits.
  */
 export async function memberInPickList(page) {
   const ask = async (path) =>
@@ -15,18 +16,23 @@ export async function memberInPickList(page) {
   const holders = new Map(
     (await ask("/api/advanced/officeholders")).map((row) => [row.termId, row]),
   );
-  const terms = await page
-    .locator("#pick-list button")
-    .evaluateAll((all) => all.map((button) => button.dataset.record));
-  for (const [at, termId] of terms.entries()) {
-    const holder = holders.get(termId);
-    if (!holder || ["state", "federal"].includes(holder.level)) continue;
-    const seat = await ask(
-      `/api/seat?id=${encodeURIComponent(holder.personId)}`,
-    );
-    // An executive who may only send a bill there is not one of its members.
-    if (seat.bodies.some((body) => body.members.some((row) => row.you)))
-      return at;
+  // The list is paged: each page is read, then turned, until one holds a member.
+  for (;;) {
+    const terms = await page
+      .locator("#pick-list button")
+      .evaluateAll((all) => all.map((button) => button.dataset.record));
+    for (const [at, termId] of terms.entries()) {
+      const holder = holders.get(termId);
+      if (!holder || ["state", "federal"].includes(holder.level)) continue;
+      const seat = await ask(
+        `/api/seat?id=${encodeURIComponent(holder.personId)}`,
+      );
+      // An executive who may only send a bill there is not one of its members.
+      if (seat.bodies.some((body) => body.members.some((row) => row.you)))
+        return at;
+    }
+    const more = page.locator("#pick-more");
+    if (!(await more.isVisible())) return -1;
+    await more.click();
   }
-  return -1;
 }

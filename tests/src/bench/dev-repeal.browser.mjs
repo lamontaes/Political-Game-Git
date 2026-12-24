@@ -55,6 +55,7 @@ try {
   await page.locator("#advanced-build").click();
   await built;
   await page.locator("#front-pick:not([hidden])").waitFor();
+  await page.locator("#pick-search").fill("state representative");
   const names = await page.locator("#pick-list button").allInnerTexts();
   const at = names.findIndex((t) => /state representative/i.test(t));
   assert.ok(at >= 0, `seed ${SEED}: no state representative to step in as`);

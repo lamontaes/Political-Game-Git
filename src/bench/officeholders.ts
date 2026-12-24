@@ -11,6 +11,20 @@ import {
 } from "../core2/modules/offices";
 import type { CoreState } from "../core2/types";
 
+/** Nearest first: the town's own government, then the county's, the state's and the nation's. */
+const NEAREST: Readonly<Record<string, number>> = {
+  city: 0,
+  township: 0,
+  county: 1,
+  state: 2,
+  federal: 3,
+};
+function nearness(level: string): number {
+  const rank = NEAREST[level];
+  if (rank === undefined) throw new Error(`No place in the list for ${level}`);
+  return rank;
+}
+
 /** The people holding an office now: who, their office and the body it sits in. */
 export function officeholders(core: CoreState) {
   if (!core.modules.has(OFFICES_MODULE_ID)) return [];
@@ -37,7 +51,7 @@ export function officeholders(core: CoreState) {
           name: `${term.identity.givenName} ${term.identity.familyName}`,
           party: term.party,
           title: office.title,
-          level: office.level ?? "local",
+          level: office.level,
           // The government by its place record's proper name ("City of McCall").
           government: office.governmentName
             ? governmentProperName(
@@ -50,7 +64,7 @@ export function officeholders(core: CoreState) {
     })
     .sort(
       (a, b) =>
-        a.level.localeCompare(b.level) ||
+        nearness(a.level) - nearness(b.level) ||
         a.government.localeCompare(b.government) ||
         a.title.localeCompare(b.title) ||
         a.name.localeCompare(b.name),

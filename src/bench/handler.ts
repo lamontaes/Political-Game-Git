@@ -37,6 +37,7 @@ import {
   buildBenchWorld,
   buildBenchWorldInStages,
   OPENING_WARMUP_DAYS,
+  takeUpPlayer,
 } from "./world";
 import { gameStartDate } from "../core2/game-start";
 import { personCard } from "./card";
@@ -126,6 +127,8 @@ function openTheGame(personId: string) {
     throw new Error("The game has already opened.");
   if (!core.people.get(personId as PersonId)?.alive)
     throw new Error("Select a living resident.");
+  // New game named its player when the world was built; a pick is new to it.
+  if (core.playerId !== personId) takeUpPlayer(core, personId as PersonId);
   const story = recordOpeningStory(core, personId as PersonId);
   director.ledger.opening = story ?? undefined;
   state.player!.select(personId);

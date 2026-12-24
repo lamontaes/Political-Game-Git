@@ -93,20 +93,29 @@ try {
       await page.locator("#advanced-build").click();
       const world = await (await made).json();
       const seed = seedOf(await made);
-      const at = (await (await listed).json()).findIndex(
+      const mayor = (await (await listed).json()).find(
         (holder) => holder.title === "Mayor",
       );
-      if (at < 0) {
+      if (!mayor) {
         const none = `Play as: ${world.placeName}, seed ${seed}, has no mayor`;
         if (pinned) throw new Error(none);
         console.log(`${none}; drawing again`);
         await title();
         continue;
       }
-      const played = answered("/api/play");
-      await page.locator("#pick-list button").nth(at).click();
-      await page.locator("#pick-play").click();
-      const life = await (await played).json();
+      // Said before the clicks, so a click that fails names its town and seed.
+      console.log(
+        `Play as: stepping in as ${mayor.name}, ${world.placeName}, seed ${seed}`,
+      );
+      await page.locator("#pick-search").fill(mayor.name);
+      await page.locator(`#pick-list [data-record="${mayor.termId}"]`).click();
+      // Both are waited for together: a click that fails is the error shown, not
+      // the unanswered wait that follows it when the browser closes.
+      const [played] = await Promise.all([
+        answered("/api/play"),
+        page.locator("#pick-play").click(),
+      ]);
+      const life = await played.json();
       return {
         ...life,
         placeName: world.placeName,

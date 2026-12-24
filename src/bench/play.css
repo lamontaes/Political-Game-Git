@@ -3154,7 +3154,8 @@ body:not(.dev) .dev-only {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  max-height: calc(var(--vh) * 0.62);
+  height: calc(var(--vh) * 0.56);
+  overflow: hidden;
 }
 .pick-row {
   display: flex;

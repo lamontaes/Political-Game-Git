@@ -22,6 +22,29 @@ export function initialFocusPeople(input: CoreInput): Set<PersonId> {
 }
 
 /**
+ * The circle of a person who becomes the player after the world is built: the
+ * same people initialFocusPeople puts around a player named at the start.
+ */
+export function focusAround(core: CoreState, personId: PersonId): void {
+  const person = core.people.get(personId);
+  if (!person) throw new Error(`Absent person: ${personId}`);
+  const job = person.jobId ? core.jobs.get(person.jobId) : undefined;
+  const coworkers = job
+    ? [...core.jobs.values()]
+        .filter((row) => row.organizationId === job.organizationId)
+        .map((row) => row.personId)
+    : [];
+  for (const id of [
+    personId,
+    ...person.familyIds,
+    ...person.knownIds,
+    ...(core.households.get(person.householdId)?.memberIds ?? []),
+    ...coworkers,
+  ])
+    putInFocus(core, id as PersonId);
+}
+
+/**
  * Put a person in the world's focus (the core's own set: each act from now on
  * keeps every option's reasons, and the person has the daily schedule the
  * player's circle has). True when they were not in it. Dev mode's follow

@@ -66,7 +66,7 @@ try {
         (h) => /governor/i.test(h.title) && h.government === state,
       )?.name;
     }, ownState);
-    // The picker lists the first 200 holders; searching for the governor's name finds theirs.
+    // The list is paged; searching for the governor's name finds theirs.
     if (own && !process.env.BENCH_ROLE)
       await page.locator("#pick-search").fill(own);
     names = await page.locator("#pick-list button").allInnerTexts();

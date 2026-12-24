@@ -91,7 +91,12 @@ import { PUBLIC_SAFETY_MODULE } from "../core2/modules/public-safety";
 import { openThePast } from "../core2/past";
 import { peopleData, peopleModules } from "../director/play-modules";
 import { renewalData } from "../core2/modules/coverage";
-import type { CoreInput, CoreModule, CoreState } from "../core2/types";
+import type {
+  CoreInput,
+  CoreModule,
+  CoreState,
+  PersonId,
+} from "../core2/types";
 import { OPENING_KIN } from "../core2/opening-kin";
 import { scaleFirmsToCensus } from "../core2/modules/business";
 import { collapseToTwoLevels, fullPeople } from "../core2/modules/health";
@@ -108,7 +113,7 @@ import { seededUnit } from "../core2/seeded";
 import { withCountySample } from "../core2/opening-county-sample";
 import { withRoles } from "../core2/opening-roles";
 import { withYearsInPlace } from "../core2/opening-tenure";
-import { initialFocusPeople } from "../core2/focus";
+import { focusAround, initialFocusPeople } from "../core2/focus";
 import { selectBenchPlace } from "./place-selection.mjs";
 import { recordOpeningStory } from "../director/opening-story";
 import {
@@ -420,6 +425,22 @@ type BuildOptions = {
   opensLater?: true;
 };
 type Built = BenchWorld & { playerId?: string };
+
+/**
+ * The world learns who the player is, for a pick made after it is built
+ * (Advanced): from here on every engine that spares, tells or stops for the
+ * player does so for this person, and they get what a player named at the
+ * start was given.
+ */
+export function takeUpPlayer(core: CoreState, personId: PersonId): void {
+  const person = core.people.get(personId);
+  if (!person) throw new Error(`Absent person: ${personId}`);
+  core.playerId = personId;
+  focusAround(core, personId);
+  openStartingCircle(core);
+  giveControlledJobFullWeek(coreAPI(core), personId);
+  openHouseholdOutlets(coreAPI(core), person.householdId);
+}
 
 /** The warm-up the New game route and the day-zero check use (owner, Nov 14: the town in motion on day one). */
 export const OPENING_WARMUP_DAYS = 31;

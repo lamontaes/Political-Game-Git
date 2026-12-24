@@ -50,6 +50,9 @@ try {
     await page.locator("#advanced-build").click();
     seed = new URL((await built).url()).searchParams.get("seed");
     await page.locator("#front-pick:not([hidden])").waitFor();
+    await page
+      .locator("#pick-search")
+      .fill(process.env.BENCH_ROLE ?? "president");
     names = await page.locator("#pick-list button").allInnerTexts();
     at = names.findIndex((t) =>
       new RegExp(process.env.BENCH_ROLE ?? "president", "i").test(t),

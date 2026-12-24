@@ -7149,6 +7149,9 @@ $("cr-begin").addEventListener("click", () => {
 });
 const placeControls = ["new-world", "advanced-build", "cr-begin"];
 
+/** More rows than any screen's list box holds. Layout value. */
+const PICK_PAGE_MOST = 60;
+
 /** Advanced start: everyone who holds an office in the built world, to play as. */
 async function offerPlayAs(life) {
   const holders = await api("/api/advanced/officeholders");
@@ -7171,27 +7174,62 @@ async function offerPlayAs(life) {
       }),
     );
   };
+  // The list is paged, never scrolled: each page is as many rows as its box holds.
+  let pages = [0];
+  const turn = makeButton({ id: "pick-more", className: "action" });
+  const back = makeButton({
+    id: "pick-back",
+    className: "action",
+    textContent: labels.back,
+  });
+  $("pick-turn").replaceChildren(back, turn);
   const draw = () => {
     const found = holders.filter((h) =>
       `${h.name} ${h.title} ${h.government}`
         .toLowerCase()
         .includes($("pick-search").value.trim().toLowerCase()),
     );
-    list.replaceChildren(
-      ...playAsList(found.slice(0, 200), {
-        levels: controls.levels,
-        selected: chosen?.personId,
-        onSelect: (holder) => void choose(holder),
-      }),
-      ...(found.length === 0 ? [noteLine(labels.none)] : []),
-    );
+    const start = pages.at(-1);
+    const fill = (count) =>
+      list.replaceChildren(
+        ...playAsList(found.slice(start, start + count), {
+          levels: controls.levels,
+          selected: chosen?.personId,
+          onSelect: (holder) => void choose(holder),
+        }),
+        ...(found.length === 0 ? [noteLine(labels.none)] : []),
+      );
+    let low = Math.min(1, found.length - start);
+    let high = Math.min(PICK_PAGE_MOST, found.length - start);
+    while (low < high) {
+      const middle = Math.ceil((low + high) / 2);
+      fill(middle);
+      if (list.scrollHeight <= list.clientHeight) low = middle;
+      else high = middle - 1;
+    }
+    fill(low);
+    const left = found.length - start - low;
+    back.hidden = pages.length === 1;
+    turn.hidden = left === 0;
+    turn.textContent = labels.more.replace("{count}", String(left));
+    turn.onclick = () => {
+      pages.push(start + low);
+      draw();
+    };
   };
-  $("pick-search").oninput = draw;
+  back.onclick = () => {
+    pages.pop();
+    draw();
+  };
+  $("pick-search").oninput = () => {
+    pages = [0];
+    draw();
+  };
   $("pick-detail").replaceChildren();
-  draw();
   show("front-status", false);
   document.querySelector("#front .progress").hidden = true;
   frontPanel("front-pick");
+  draw();
   for (const id of placeControls) $(id).disabled = false;
 }
 async function enterAs(life, personId) {
