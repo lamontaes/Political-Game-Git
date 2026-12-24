@@ -19,6 +19,10 @@ export const nightFit = (page) =>
     const words = (node) => node.textContent.trim().slice(0, 40);
     return {
       ...(past(panel, window) ? { panel: Math.round(panel.bottom) } : {}),
+      // Taking focus must not slide the whole game sideways and leave the page off center.
+      ...(document.body.scrollWidth > innerWidth + 1
+        ? { slides: document.body.scrollWidth - innerWidth }
+        : {}),
       outside: parts
         .filter((node) => past(node.getBoundingClientRect(), panel))
         .map(words),
