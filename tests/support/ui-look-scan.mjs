@@ -21,6 +21,7 @@ export function scanBoxes(panelSelector) {
   const PICTURE =
     /(^|[-_\s])(face|portrait|bust|avatar|picture|photo|figure|crop|plate-art)([-_\s]|$)/i;
   // Allowed by name: the tab rails he approved on Nov 5 and the portrait's pool of light.
+  const SURFACE = "section.sec.strips, section.sec.strips > .sechead";
   const ALLOWED = ["#sheet-tabs", "#person-tabs", ".tab-rail", ".mxglow"];
   const alpha = (color) => {
     const m = color.match(/rgba?\(([^)]*)\)/);
@@ -47,6 +48,13 @@ export function scanBoxes(panelSelector) {
     const rect = node.getBoundingClientRect();
     if (rect.width < 2 || rect.height < 2) continue;
     if (node.closest(CONTROL)) continue;
+    // The one section surface and its name block are the approved look (ONE-LOOK, Dec 23).
+    // Only themselves, and only where no section holds them: what is inside is still scanned.
+    if (
+      node.matches(SURFACE) &&
+      !node.closest(".sec").parentElement.closest(".sec")
+    )
+      continue;
     if (ALLOWED.some((s) => node.closest(s))) continue;
     // A picture, face or portrait is a control-like part: skip it and what it holds.
     let pictured = false;

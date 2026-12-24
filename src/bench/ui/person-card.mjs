@@ -94,7 +94,7 @@ function leaderCard(person, note) {
   return el(
     "div",
     { className: "leader" },
-    drawFace(person.face, { shape: "bust", alt: person.name, column: 200 }),
+    drawFace(person.face, { shape: "bust", alt: person.name, column: 150 }),
     el(
       "div",
       { className: "leader-text" },
