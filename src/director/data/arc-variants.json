@@ -1,6 +1,21 @@
 {
   "schema": "director-arc-variants/1",
-  "note": "One kind of scene, several arcs (owner, Nov 8, 9:50 voice note: 'they've gotta have like a variance. So even though there's only 5 in corruption scenes right now, you could get, I'm just making a number up, 30 different scenes within there'). A family is a purpose in purpose-arcs.json; its variants are the arcs it can play. src/director/arc-variant.ts scores each variant from the records, as an address's kind is scored (address-kinds.json): a variant's score is its base plus each term's weight times a read between 0 and 1 (`low` reads one minus the read), never below nothing, times one plus the asker's pull toward it (the mean of the personality facets listed). The highest score plays and a tie goes to the name first in the alphabet; no roll, no threshold. A read looks at the records in one of six ways: a number kept on a module's row that the cause record names (`record`), a number the cause record itself carries (`fact`), how close the two people are (`closeness`), how many earlier records of some kinds name both people, optionally only those whose facts match (`history`), the asker's money pressure (`strain`), or where the scene is set (`setting`). A variant holds the arc (state, replies, follow, again, endings: moves only, no sentence) and the purpose id its bank pieces are written under; the family's own pieces serve where it has none of its own. Ending ids the engines read downstream (took-it, put-off, left-there, said-you-would-report) keep their meaning in every variant; a variant's other endings are refusals to the engine. Every weight is TUNABLE and registered as SG-STORY-arc-variant-weights.",
+  "note": "One kind of scene, several arcs (owner, Nov 8, 9:50 voice note: 'they've gotta have like a variance. So even though there's only 5 in corruption scenes right now, you could get, I'm just making a number up, 30 different scenes within there'). A family is a purpose in purpose-arcs.json; its variants are the arcs it can play. src/director/arc-variant.ts scores each variant from the records, as an address's kind is scored (address-kinds.json): a variant's score is its base plus each term's weight times a read between 0 and 1 (`low` reads one minus the read), never below nothing, times one plus the asker's pull toward it (the mean of the personality facets listed). The highest score plays and a tie goes to the name first in the alphabet; no roll, no threshold. A read looks at the records in one of six ways: a number kept on a module's row that the cause record names (`record`), a number the cause record itself carries (`fact`), how close the two people are (`closeness`), how many earlier records of some kinds name both people, optionally only those whose facts match (`history`), the asker's money pressure (`strain`), or where the scene is set (`setting`). A variant holds the arc (state, replies, follow, again, endings: moves only, no sentence) and the purpose id its bank pieces are written under; the family's own pieces serve where it has none of its own. Ending ids the engines read downstream (took-it, put-off, left-there, said-you-would-report) keep their meaning in every variant; a variant's other endings are refusals to the engine. Every weight is TUNABLE and registered as SG-STORY-arc-variant-weights. A variant whose own opening needs something of the scene itself (the player's vote, a relative, an earlier no) names it in `onlyFor` or `forCause` as `has-<fact>`, \"yes\" or \"no\" (purpose-scene.ts sceneFactsNamed), and is closed where the scene does not hold it. A version with no words in the bank for the scene's facts is passed over for the next one down (purpose-scene.ts versionThatOpens).",
+  "wholeScenes": {
+    "about": "A version written whole (`whole`) says the same words whoever comes, so once the player has been told it, it waits its turn: this long before another person may say it, and this long before the same person may come back to it (their return has lines of its own, such as the reporter who was told no comment last time). Until then the next version down plays, and where no other has words the visit is left to the official's own docket, with no scene (purpose-scene.ts versionThatOpens).",
+    "anotherPersonDays": {
+      "value": 365,
+      "tag": "TUNABLE",
+      "spread": [180, 730],
+      "checkedAgainst": "Two people who say one long scene word for word read as one person; four job seekers came to one California office on a single day (Chualar, seed 90eb31f5...). A year apart, a player in a two-year term meets each whole scene twice at most."
+    },
+    "samePersonDays": {
+      "value": 91,
+      "tag": "TUNABLE",
+      "spread": [30, 180],
+      "checkedAgainst": "A reporter who calls after each vote is expected back; a season keeps two of their calls from reading as one."
+    }
+  },
   "reads": {
     "tie": {
       "kind": "record",
@@ -342,6 +357,55 @@
     "household-illness": {
       "kind": "care-need",
       "whose": "household"
+    },
+    "law-less": {
+      "kind": "fact",
+      "fact": "movedMinor"
+    },
+    "law-moved": {
+      "kind": "fact",
+      "fact": "movedMinor",
+      "scale": {
+        "value": 0.5,
+        "tag": "TUNABLE",
+        "spread": [0.25, 2]
+      }
+    },
+    "law-rent-held": {
+      "kind": "fact",
+      "fact": "savedMinor"
+    },
+    "law-estate": {
+      "kind": "fact",
+      "fact": "amountMinor"
+    },
+    "told-no-before": {
+      "kind": "history",
+      "events": ["scene.reply"],
+      "where": {
+        "typeKey": "vote-asked"
+      },
+      "refused": true,
+      "exceptSameFact": "causeId",
+      "scale": {
+        "value": 1,
+        "tag": "TUNABLE",
+        "spread": [0.25, 2]
+      }
+    },
+    "helped-at-office": {
+      "kind": "history",
+      "events": ["scene.reply"],
+      "where": {
+        "typeKey": "office-hours",
+        "settled": "help"
+      },
+      "exceptSameFact": "causeId",
+      "scale": {
+        "value": 1,
+        "tag": "TUNABLE",
+        "spread": [0.25, 2]
+      }
     }
   },
   "families": {
@@ -1602,6 +1666,116 @@
               }
             ]
           }
+        },
+        "dale": {
+          "purpose": "press-comment.dale",
+          "base": 0.35,
+          "onlyFor": {
+            "fact": "has-acted",
+            "is": "yes"
+          },
+          "forCause": {
+            "fact": "has-outlet",
+            "is": "yes"
+          },
+          "terms": [
+            {
+              "read": "answered-before",
+              "weight": 0.4
+            }
+          ],
+          "pull": [
+            "personality-v1:facet-persistent",
+            "personality-v1:facet-analytical"
+          ],
+          "arc": {
+            "state": "ask",
+            "replies": ["answer", "tell", "refuse", "ask"],
+            "follow": {
+              "answer": [
+                "answer",
+                "tell",
+                "plea",
+                "thank",
+                "comfort",
+                "promise",
+                "accept",
+                "apologize",
+                "deflect"
+              ],
+              "tell": ["press", "warn", "thank", "accept", "comfort"],
+              "confess": ["disagree", "bargain", "offer", "accept", "defer"],
+              "request": ["accept"],
+              "disagree": ["accept", "promise"],
+              "apologize": ["thank", "tell", "bargain"],
+              "promise": ["accept", "thank"],
+              "refuse": ["tell", "accept", "bargain", "thank"],
+              "ask": ["bargain", "warn", "accept", "refuse"],
+              "boast": ["warn"],
+              "confront": ["warn"]
+            },
+            "again": {
+              "answer": ["answer", "disagree", "ask", "confront"],
+              "press": ["answer", "confess", "ask"],
+              "tell": ["answer", "tell"],
+              "plea": ["confess", "disagree"],
+              "disagree": ["answer", "request"],
+              "warn": ["answer", "apologize"],
+              "bargain": ["answer", "refuse"],
+              "comfort": ["answer", "confess"],
+              "promise": ["promise", "answer"],
+              "offer": [],
+              "apologize": ["answer", "boast"],
+              "defer": [],
+              "deflect": ["answer", "disagree", "ask"],
+              "refuse": ["ask", "answer"]
+            },
+            "endings": [
+              {
+                "id": "no-comment",
+                "label": "No comment",
+                "keeps": "story-runs",
+                "when": {
+                  "reply": ["refuse"],
+                  "asker": ["thank", "accept"]
+                }
+              },
+              {
+                "id": "sparred",
+                "label": "Sparred with the reporter",
+                "keeps": "relationship-strained",
+                "when": {
+                  "reply": ["answer"],
+                  "anyReply": ["boast"]
+                }
+              },
+              {
+                "id": "on-record",
+                "label": "On the record",
+                "keeps": "story-runs",
+                "when": {}
+              }
+            ],
+            "beats": {
+              "after": {
+                "resolved": [],
+                "refused": [],
+                "open": []
+              },
+              "replies": {}
+            },
+            "auto": [
+              {
+                "after": "offer",
+                "move": "answer"
+              },
+              {
+                "after": "defer",
+                "move": "answer"
+              }
+            ]
+          },
+          "whole": true
         }
       }
     },
@@ -2010,6 +2184,252 @@
               "press": ["accept"]
             }
           }
+        },
+        "andre": {
+          "purpose": "ask-vote.andre",
+          "base": 0,
+          "onlyFor": {
+            "fact": "has-vote-tomorrow",
+            "is": "yes"
+          },
+          "terms": [
+            {
+              "read": "close",
+              "weight": 1.5
+            }
+          ],
+          "pull": [
+            "personality-v1:facet-friendly",
+            "personality-v1:facet-affectionate"
+          ],
+          "arc": {
+            "state": "request",
+            "replies": ["agree", "refuse", "ask", "tell"],
+            "follow": {
+              "ask": ["promise", "thank", "accept", "comfort"],
+              "tell": [
+                "answer",
+                "tell",
+                "press",
+                "thank",
+                "promise",
+                "ask",
+                "accept"
+              ],
+              "answer": ["press", "accept", "thank"],
+              "agree": ["accept", "thank", "plea", "disagree"],
+              "refuse": ["thank", "warn", "disagree"],
+              "request": ["disagree"],
+              "decline": ["accept"],
+              "comfort": ["bargain"],
+              "promise": ["accept"],
+              "disagree": ["promise"]
+            },
+            "again": {
+              "answer": ["answer", "tell", "agree"],
+              "press": ["agree", "refuse"],
+              "tell": ["tell", "refuse"],
+              "plea": ["ask", "request"],
+              "disagree": ["tell", "answer"],
+              "warn": ["tell", "comfort", "ask"],
+              "ask": ["answer", "decline"],
+              "bargain": ["tell", "promise"],
+              "comfort": ["agree", "refuse", "disagree"],
+              "promise": ["agree", "decline"]
+            },
+            "endings": [
+              {
+                "id": "traded",
+                "opens": "meeting",
+                "label": "Vote traded",
+                "keeps": "promise",
+                "firmness": "firm",
+                "when": {
+                  "reply": ["bargain", "answer"],
+                  "anyReply": ["bargain"]
+                }
+              },
+              {
+                "id": "refused",
+                "label": "Refused",
+                "keeps": "relationship-strained",
+                "when": {
+                  "reply": ["refuse", "withdraw"]
+                }
+              },
+              {
+                "id": "vote-given",
+                "opens": "meeting",
+                "label": "Vote given",
+                "keeps": "favor-owed",
+                "when": {
+                  "anyReply": ["agree", "relent"]
+                }
+              },
+              {
+                "id": "refused",
+                "label": "Refused",
+                "keeps": "relationship-strained",
+                "when": {
+                  "anyReply": ["refuse", "withdraw", "decline"]
+                }
+              },
+              {
+                "id": "left-there",
+                "label": "Left it there",
+                "keeps": "none",
+                "when": {}
+              }
+            ],
+            "beats": {
+              "after": {
+                "resolved": [],
+                "refused": [],
+                "open": []
+              },
+              "replies": {}
+            },
+            "auto": [
+              {
+                "after": "state",
+                "move": "ask"
+              },
+              {
+                "after": "warn",
+                "move": "tell"
+              }
+            ]
+          },
+          "whole": true
+        },
+        "hector": {
+          "purpose": "ask-vote.hector",
+          "base": 0,
+          "onlyFor": {
+            "fact": "has-refused-before",
+            "is": "yes"
+          },
+          "terms": [
+            {
+              "read": "told-no-before",
+              "weight": 1.3
+            },
+            {
+              "read": "strain",
+              "weight": 0.3
+            }
+          ],
+          "pull": [
+            "personality-v1:facet-blunt",
+            "personality-v1:facet-persistent"
+          ],
+          "arc": {
+            "state": "request",
+            "replies": ["ask", "refuse"],
+            "follow": {
+              "tell": [
+                "promise",
+                "ask",
+                "comfort",
+                "disagree",
+                "accept",
+                "defer"
+              ],
+              "ask": ["answer", "press", "disagree", "ask", "promise"],
+              "apologize": ["tell"],
+              "disagree": ["plea"],
+              "comfort": ["disagree", "accept", "deflect"],
+              "agree": ["thank", "accept", "bargain", "promise"],
+              "refuse": ["accept", "thank", "offer"],
+              "bargain": ["thank", "refuse"],
+              "answer": ["warn", "apologize", "thank", "accept"],
+              "relent": ["thank"],
+              "confess": ["accept"],
+              "request": ["decline"],
+              "withdraw": ["accept"]
+            },
+            "again": {
+              "answer": ["ask", "agree", "bargain", "tell"],
+              "press": ["apologize", "disagree", "agree"],
+              "tell": ["ask", "agree"],
+              "plea": ["comfort", "ask"],
+              "disagree": ["agree", "refuse"],
+              "warn": ["tell", "bargain", "refuse"],
+              "ask": ["relent", "refuse"],
+              "bargain": ["agree", "confess"],
+              "comfort": ["ask", "agree", "refuse"],
+              "promise": ["tell", "comfort"],
+              "offer": ["answer", "tell"],
+              "apologize": ["answer", "ask"],
+              "defer": ["answer", "comfort"],
+              "deflect": [],
+              "refuse": ["tell", "request"],
+              "decline": ["answer", "withdraw"]
+            },
+            "endings": [
+              {
+                "id": "traded",
+                "opens": "meeting",
+                "label": "Vote traded",
+                "keeps": "promise",
+                "firmness": "firm",
+                "when": {
+                  "reply": ["bargain", "answer"],
+                  "anyReply": ["bargain"]
+                }
+              },
+              {
+                "id": "refused",
+                "label": "Refused",
+                "keeps": "relationship-strained",
+                "when": {
+                  "reply": ["refuse", "withdraw"]
+                }
+              },
+              {
+                "id": "vote-given",
+                "opens": "meeting",
+                "label": "Vote given",
+                "keeps": "favor-owed",
+                "when": {
+                  "anyReply": ["agree", "relent"]
+                }
+              },
+              {
+                "id": "refused",
+                "label": "Refused",
+                "keeps": "relationship-strained",
+                "when": {
+                  "anyReply": ["refuse", "withdraw", "decline"]
+                }
+              },
+              {
+                "id": "left-there",
+                "label": "Left it there",
+                "keeps": "none",
+                "when": {}
+              }
+            ],
+            "beats": {
+              "after": {
+                "resolved": [],
+                "refused": [],
+                "open": []
+              },
+              "replies": {}
+            },
+            "auto": [
+              {
+                "after": "state",
+                "move": "tell"
+              },
+              {
+                "after": "deflect",
+                "move": "answer"
+              }
+            ]
+          },
+          "whole": true
         }
       }
     },
@@ -2656,7 +3076,7 @@
           "base": 0.0,
           "forCause": {
             "fact": "problem",
-            "is": "behind-on-rent"
+            "is": "rent-notice"
           },
           "terms": [
             {
@@ -2844,6 +3264,353 @@
               }
             ]
           }
+        },
+        "marisol": {
+          "purpose": "constituent-help.marisol",
+          "base": 1,
+          "forCause": {
+            "fact": "problem",
+            "is": "rent-notice"
+          },
+          "terms": [
+            {
+              "read": "rent-owed",
+              "weight": 0.4
+            }
+          ],
+          "arc": {
+            "state": "request",
+            "replies": ["promise", "offer", "decline", "ask"],
+            "follow": {
+              "ask": [
+                "answer",
+                "press",
+                "tell",
+                "disagree",
+                "promise",
+                "defer"
+              ],
+              "promise": ["answer", "plea", "thank", "accept", "disagree"],
+              "tell": ["promise", "accept", "warn", "comfort", "offer"],
+              "apologize": ["ask", "plea"],
+              "offer": ["disagree", "thank"],
+              "decline": ["bargain", "accept"],
+              "answer": ["apologize", "accept", "deflect"]
+            },
+            "again": {
+              "answer": ["ask", "promise", "tell"],
+              "press": ["promise", "tell", "decline"],
+              "tell": ["promise", "offer"],
+              "plea": ["promise", "ask"],
+              "disagree": ["tell", "promise"],
+              "warn": ["promise", "apologize"],
+              "ask": ["promise"],
+              "bargain": ["tell", "ask", "apologize"],
+              "comfort": ["tell", "ask"],
+              "promise": ["tell", "offer"],
+              "offer": ["answer", "offer", "promise"],
+              "apologize": [],
+              "defer": ["promise", "answer"],
+              "deflect": []
+            },
+            "endings": [
+              {
+                "id": "cant-help",
+                "settles": "decline",
+                "label": "Can't help",
+                "keeps": "relationship-strained",
+                "when": {
+                  "reply": ["decline"]
+                }
+              },
+              {
+                "id": "caseworker",
+                "settles": "help",
+                "opens": "office",
+                "label": "Handed to a caseworker",
+                "keeps": "meeting-set",
+                "when": {
+                  "anyReply": ["offer"]
+                }
+              },
+              {
+                "id": "will-call",
+                "settles": "help",
+                "opens": "office",
+                "label": "You'll make the call",
+                "keeps": "promise",
+                "when": {
+                  "anyReply": ["promise"]
+                }
+              },
+              {
+                "id": "told",
+                "label": "You told them how it works",
+                "keeps": "none",
+                "when": {
+                  "reply": ["answer"]
+                }
+              },
+              {
+                "id": "cant-help",
+                "settles": "decline",
+                "label": "Can't help",
+                "keeps": "relationship-strained",
+                "when": {
+                  "anyReply": ["decline"]
+                }
+              },
+              {
+                "id": "left-waiting",
+                "label": "Left waiting",
+                "keeps": "none",
+                "when": {}
+              }
+            ],
+            "beats": {
+              "after": {
+                "resolved": [],
+                "refused": [],
+                "open": []
+              },
+              "replies": {}
+            },
+            "auto": [
+              {
+                "after": "open",
+                "move": "ask"
+              },
+              {
+                "after": "answer",
+                "move": "tell"
+              },
+              {
+                "after": "comfort",
+                "move": "tell"
+              },
+              {
+                "after": "apologize",
+                "move": "answer"
+              },
+              {
+                "after": "deflect",
+                "move": "answer"
+              }
+            ]
+          },
+          "whole": true
+        },
+        "gary": {
+          "purpose": "constituent-help.gary",
+          "base": 1,
+          "forCause": {
+            "fact": "problem",
+            "is": "looking-for-work"
+          },
+          "terms": [],
+          "arc": {
+            "state": "request",
+            "replies": ["ask", "tell"],
+            "follow": {
+              "tell": [
+                "answer",
+                "accept",
+                "promise",
+                "apologize",
+                "thank",
+                "decline"
+              ],
+              "ask": ["press", "plea", "ask", "warn", "bargain"],
+              "apologize": ["tell"],
+              "promise": ["disagree", "thank", "accept", "deflect"],
+              "comfort": ["warn"],
+              "answer": ["comfort", "accept"],
+              "confess": ["offer", "thank"],
+              "offer": ["defer"],
+              "decline": ["refuse", "thank"]
+            },
+            "again": {
+              "answer": ["ask", "promise", "apologize", "decline"],
+              "press": ["ask", "offer"],
+              "tell": ["ask", "promise"],
+              "plea": ["promise", "comfort"],
+              "disagree": [],
+              "warn": ["promise"],
+              "ask": ["promise", "ask", "tell"],
+              "bargain": ["answer", "promise"],
+              "comfort": ["promise", "decline"],
+              "promise": ["confess", "tell"],
+              "offer": ["promise", "offer"],
+              "apologize": ["promise", "tell"],
+              "defer": ["answer"],
+              "deflect": ["answer", "tell"],
+              "refuse": ["promise", "tell", "decline"],
+              "decline": ["confess", "promise"]
+            },
+            "endings": [
+              {
+                "id": "cant-help",
+                "settles": "decline",
+                "label": "Can't help",
+                "keeps": "relationship-strained",
+                "when": {
+                  "reply": ["decline"]
+                }
+              },
+              {
+                "id": "caseworker",
+                "settles": "help",
+                "opens": "office",
+                "label": "Handed to a caseworker",
+                "keeps": "meeting-set",
+                "when": {
+                  "anyReply": ["offer"]
+                }
+              },
+              {
+                "id": "will-call",
+                "settles": "help",
+                "opens": "office",
+                "label": "You'll make the call",
+                "keeps": "promise",
+                "when": {
+                  "anyReply": ["promise"]
+                }
+              },
+              {
+                "id": "told",
+                "label": "You told them how it works",
+                "keeps": "none",
+                "when": {
+                  "reply": ["answer"]
+                }
+              },
+              {
+                "id": "cant-help",
+                "settles": "decline",
+                "label": "Can't help",
+                "keeps": "relationship-strained",
+                "when": {
+                  "anyReply": ["decline"]
+                }
+              },
+              {
+                "id": "left-waiting",
+                "label": "Left waiting",
+                "keeps": "none",
+                "when": {}
+              }
+            ],
+            "beats": {
+              "after": {
+                "resolved": [],
+                "refused": [],
+                "open": []
+              },
+              "replies": {}
+            },
+            "auto": [
+              {
+                "after": "disagree",
+                "move": "tell"
+              }
+            ]
+          },
+          "whole": true
+        },
+        "tyrese": {
+          "purpose": "constituent-help.tyrese",
+          "base": 1,
+          "forCause": {
+            "fact": "problem",
+            "is": "paid-under-minimum-wage"
+          },
+          "terms": [],
+          "arc": {
+            "state": "request",
+            "replies": ["ask", "tell"],
+            "follow": {
+              "answer": ["answer", "accept", "thank"],
+              "ask": ["answer", "tell", "plea", "ask", "comfort", "offer"],
+              "promise": ["press", "accept", "warn", "thank"],
+              "tell": ["tell", "thank", "promise"],
+              "confess": ["disagree", "bargain", "accept", "defer"],
+              "offer": ["accept"],
+              "decline": ["apologize"],
+              "apologize": ["accept"]
+            },
+            "again": {
+              "answer": ["promise", "tell", "confess"],
+              "press": [],
+              "tell": ["ask", "promise"],
+              "plea": ["answer", "promise"],
+              "disagree": ["answer", "tell"],
+              "warn": ["tell", "confess"],
+              "ask": ["promise", "tell"],
+              "bargain": ["ask", "promise", "tell"],
+              "comfort": ["promise", "offer"],
+              "promise": ["promise", "ask", "decline"],
+              "offer": ["promise", "confess"],
+              "apologize": ["offer", "confess"],
+              "defer": ["promise", "apologize"]
+            },
+            "endings": [
+              {
+                "id": "caseworker",
+                "settles": "help",
+                "opens": "office",
+                "label": "Handed to the office that handles it",
+                "keeps": "meeting-set",
+                "when": {
+                  "reply": ["offer"]
+                }
+              },
+              {
+                "id": "will-call",
+                "settles": "help",
+                "opens": "office",
+                "label": "You sent it in",
+                "keeps": "promise",
+                "when": {
+                  "reply": ["promise"]
+                }
+              },
+              {
+                "id": "cant-help",
+                "settles": "decline",
+                "label": "Can't help",
+                "keeps": "relationship-strained",
+                "when": {
+                  "reply": ["decline", "apologize"]
+                }
+              },
+              {
+                "id": "left-waiting",
+                "label": "Still deciding",
+                "keeps": "none",
+                "when": {}
+              }
+            ],
+            "beats": {
+              "after": {
+                "resolved": [],
+                "refused": [],
+                "open": []
+              },
+              "replies": {}
+            },
+            "auto": [
+              {
+                "after": "open",
+                "move": "answer"
+              },
+              {
+                "after": "press",
+                "move": "answer"
+              }
+            ]
+          },
+          "whole": true
         }
       }
     },
@@ -4387,6 +5154,842 @@
               }
             ]
           }
+        }
+      }
+    },
+    "desk-visit": {
+      "variants": {
+        "plain": {
+          "purpose": "desk-visit",
+          "base": 0.3
+        },
+        "grant": {
+          "purpose": "desk-visit.grant",
+          "base": 0.3,
+          "onlyFor": {
+            "fact": "has-for",
+            "is": "yes"
+          },
+          "forCause": {
+            "fact": "has-purpose",
+            "is": "yes"
+          },
+          "terms": [],
+          "arc": {
+            "state": "request",
+            "replies": ["ask", "tell", "agree", "refuse"],
+            "follow": {
+              "ask": ["answer", "press", "tell", "plea", "ask"],
+              "disagree": ["disagree", "promise"],
+              "bargain": ["warn", "accept"],
+              "tell": ["press"],
+              "request": ["thank"]
+            },
+            "again": {
+              "answer": ["ask", "bargain", "agree", "refuse"],
+              "press": ["agree", "ask", "refuse"],
+              "tell": ["agree", "refuse", "bargain"],
+              "plea": ["agree", "disagree"],
+              "disagree": ["agree", "refuse"],
+              "warn": ["agree", "refuse", "request"],
+              "ask": ["agree", "refuse", "request"]
+            },
+            "endings": [
+              {
+                "id": "fix-first",
+                "label": "A fix first",
+                "keeps": "promise",
+                "when": {
+                  "anyReply": ["bargain"],
+                  "asker": ["accept"]
+                }
+              },
+              {
+                "id": "their-way",
+                "label": "Their way",
+                "keeps": "none",
+                "when": {
+                  "reply": ["agree", "relent"]
+                }
+              },
+              {
+                "id": "other-way",
+                "label": "The other way",
+                "keeps": "none",
+                "when": {
+                  "reply": ["refuse", "decline"]
+                }
+              },
+              {
+                "id": "until-the-deadline",
+                "label": "Until the deadline",
+                "keeps": "none",
+                "when": {}
+              }
+            ],
+            "beats": {
+              "after": {
+                "resolved": [],
+                "refused": [],
+                "open": []
+              },
+              "replies": {}
+            },
+            "auto": [
+              {
+                "after": "ask",
+                "move": "disagree"
+              }
+            ],
+            "acts": {
+              "sign": [
+                "scene-talk.reply-agree.grant-root-r3",
+                "scene-talk.reply-agree.grant-money-r2",
+                "scene-talk.reply-agree.grant-nocost-r0",
+                "scene-talk.reply-agree.grant-other-r1",
+                "scene-talk.reply-agree.grant-whose-r0",
+                "scene-talk.reply-agree.grant-cut-r0",
+                "scene-talk.reply-agree.grant-skip-r0",
+                "scene-talk.reply-agree.grant-noes-r0",
+                "scene-talk.reply-agree.grant-look-r0",
+                "scene-talk.reply-agree.grant-jobs-r0"
+              ],
+              "veto": [
+                "scene-talk.reply-refuse.grant-root-r4",
+                "scene-talk.reply-refuse.grant-money-r3",
+                "scene-talk.reply-refuse.grant-nocost-r2",
+                "scene-talk.reply-refuse.grant-other-r2",
+                "scene-talk.reply-refuse.grant-whose-r1",
+                "scene-talk.reply-refuse.grant-cut-r1",
+                "scene-talk.reply-refuse.grant-skip-r1",
+                "scene-talk.reply-refuse.grant-noes-r1",
+                "scene-talk.reply-refuse.grant-jobs-r1"
+              ]
+            },
+            "actEnds": ["deadline"]
+          },
+          "whole": true
+        }
+      }
+    },
+    "family-absence": {
+      "variants": {
+        "plain": {
+          "purpose": "family-absence",
+          "base": 0.3
+        },
+        "jo": {
+          "purpose": "family-absence.jo",
+          "base": 0.4,
+          "onlyFor": {
+            "fact": "has-kin",
+            "is": "no"
+          },
+          "terms": [],
+          "arc": {
+            "state": "confront",
+            "replies": ["ask"],
+            "follow": {
+              "ask": ["answer", "press", "warn", "offer", "defer"],
+              "tell": ["promise", "tell", "accept", "apologize"],
+              "promise": ["accept", "plea", "thank", "bargain", "deflect"],
+              "blame": ["accept", "promise"],
+              "confess": ["thank", "accept"],
+              "apologize": ["disagree", "thank", "accept"],
+              "comfort": ["ask"],
+              "thank": ["comfort"],
+              "answer": ["accept", "thank"],
+              "stall": ["accept"]
+            },
+            "again": {
+              "answer": ["promise", "ask", "apologize", "blame"],
+              "press": ["promise", "tell"],
+              "tell": ["promise", "blame"],
+              "plea": ["promise", "confess"],
+              "disagree": ["ask", "promise", "thank"],
+              "warn": ["comfort", "tell"],
+              "ask": ["promise", "apologize"],
+              "bargain": ["apologize", "blame"],
+              "comfort": [],
+              "promise": ["blame", "apologize", "ask", "tell"],
+              "offer": ["confess", "answer"],
+              "apologize": ["ask", "promise"],
+              "defer": ["promise", "confess"],
+              "deflect": ["promise", "stall"]
+            },
+            "endings": [
+              {
+                "id": "weekend-promised",
+                "label": "A night promised",
+                "keeps": "promise",
+                "when": {
+                  "reply": ["promise"]
+                }
+              },
+              {
+                "id": "weekend-promised",
+                "label": "A night promised",
+                "keeps": "promise",
+                "when": {
+                  "reply": ["confess"],
+                  "anyReply": ["promise"]
+                }
+              },
+              {
+                "id": "cold-shoulder",
+                "label": "Cold shoulder",
+                "keeps": "relationship-strained",
+                "when": {
+                  "reply": ["blame"]
+                }
+              },
+              {
+                "id": "left-there",
+                "label": "Left it there",
+                "keeps": "none",
+                "when": {
+                  "reply": ["stall"]
+                }
+              },
+              {
+                "id": "made-up",
+                "label": "Made up",
+                "keeps": "none",
+                "when": {}
+              }
+            ],
+            "beats": {
+              "after": {
+                "resolved": [],
+                "refused": [],
+                "open": []
+              },
+              "replies": {}
+            },
+            "auto": [
+              {
+                "after": "open",
+                "move": "ask"
+              },
+              {
+                "after": "state",
+                "move": "tell"
+              },
+              {
+                "after": "plea",
+                "move": "tell"
+              },
+              {
+                "after": "comfort",
+                "move": "answer"
+              }
+            ]
+          },
+          "whole": true
+        }
+      }
+    },
+    "law-reaches": {
+      "variants": {
+        "plain": {
+          "purpose": "law-reaches",
+          "base": 0.3
+        },
+        "aunt": {
+          "purpose": "law-reaches.aunt",
+          "base": 0,
+          "onlyFor": {
+            "fact": "has-kin",
+            "is": "yes"
+          },
+          "forCause": {
+            "fact": "has-acted",
+            "is": "yes"
+          },
+          "terms": [
+            {
+              "read": "close",
+              "weight": 1.2
+            }
+          ],
+          "arc": {
+            "state": "tell",
+            "replies": ["tell", "ask", "promise", "blame"],
+            "follow": {
+              "tell": [
+                "promise",
+                "answer",
+                "press",
+                "plea",
+                "thank",
+                "warn",
+                "accept"
+              ],
+              "apologize": ["press", "accept", "thank"],
+              "comfort": ["thank"],
+              "ask": ["disagree", "press", "accept", "ask", "bargain"],
+              "confess": ["accept", "thank"],
+              "promise": ["accept", "comfort", "thank"],
+              "thank": ["thank"],
+              "blame": ["promise", "accept"]
+            },
+            "again": {
+              "answer": ["apologize", "tell"],
+              "press": ["ask", "tell"],
+              "plea": ["ask", "comfort"],
+              "disagree": ["tell", "promise"],
+              "warn": ["confess", "tell"],
+              "ask": ["apologize", "ask", "tell"],
+              "bargain": ["tell", "thank"],
+              "comfort": ["ask", "promise"],
+              "promise": ["apologize", "blame"]
+            },
+            "endings": [
+              {
+                "id": "promise-to-fix",
+                "label": "You promised to look at it",
+                "keeps": "promise",
+                "when": {
+                  "reply": ["promise"]
+                }
+              },
+              {
+                "id": "blame-shifted",
+                "label": "You blamed someone else",
+                "keeps": "trust-lost",
+                "when": {
+                  "reply": ["blame"]
+                }
+              },
+              {
+                "id": "explained",
+                "label": "You explained yourself",
+                "keeps": "none",
+                "when": {
+                  "anyReply": [
+                    "tell",
+                    "confess",
+                    "apologize",
+                    "thank",
+                    "answer"
+                  ]
+                }
+              },
+              {
+                "id": "left-there",
+                "label": "Left it there",
+                "keeps": "none",
+                "when": {}
+              }
+            ],
+            "beats": {
+              "after": {
+                "resolved": [],
+                "refused": [],
+                "open": []
+              },
+              "replies": {}
+            },
+            "auto": [
+              {
+                "after": "state",
+                "move": "tell"
+              },
+              {
+                "after": "bargain",
+                "move": "tell"
+              }
+            ]
+          },
+          "whole": true
+        },
+        "stranger": {
+          "purpose": "law-reaches.stranger",
+          "base": 0.1,
+          "onlyFor": {
+            "fact": "has-stranger",
+            "is": "yes"
+          },
+          "forCause": {
+            "fact": "has-in-force",
+            "is": "yes"
+          },
+          "terms": [
+            {
+              "read": "law-moved",
+              "weight": 0.6
+            }
+          ],
+          "arc": {
+            "state": "tell",
+            "replies": ["ask", "tell", "promise", "blame"],
+            "follow": {
+              "answer": ["answer"],
+              "ask": ["answer", "press", "bargain", "thank"],
+              "tell": [
+                "accept",
+                "plea",
+                "disagree",
+                "thank",
+                "warn",
+                "comfort",
+                "promise"
+              ],
+              "promise": ["thank", "accept", "offer"],
+              "apologize": ["press", "promise"],
+              "comfort": ["accept"],
+              "confess": ["accept", "ask", "press", "thank"],
+              "thank": ["thank"],
+              "disagree": ["disagree"],
+              "blame": ["apologize", "accept"]
+            },
+            "again": {
+              "answer": ["ask", "apologize", "tell"],
+              "press": ["tell", "promise"],
+              "plea": ["comfort", "tell"],
+              "disagree": ["tell", "confess"],
+              "warn": ["confess", "apologize"],
+              "ask": ["confess", "tell", "ask"],
+              "bargain": ["tell", "ask"],
+              "comfort": ["promise", "confess"],
+              "promise": ["thank", "promise"],
+              "offer": ["promise", "disagree"],
+              "apologize": ["apologize", "blame"]
+            },
+            "endings": [
+              {
+                "id": "promise-to-fix",
+                "label": "You promised to look at it",
+                "keeps": "promise",
+                "when": {
+                  "reply": ["promise"]
+                }
+              },
+              {
+                "id": "blame-shifted",
+                "label": "You blamed someone else",
+                "keeps": "trust-lost",
+                "when": {
+                  "reply": ["blame"]
+                }
+              },
+              {
+                "id": "explained",
+                "label": "You explained yourself",
+                "keeps": "none",
+                "when": {
+                  "anyReply": [
+                    "tell",
+                    "confess",
+                    "apologize",
+                    "thank",
+                    "answer"
+                  ]
+                }
+              },
+              {
+                "id": "left-there",
+                "label": "Left it there",
+                "keeps": "none",
+                "when": {}
+              }
+            ],
+            "beats": {
+              "after": {
+                "resolved": [],
+                "refused": [],
+                "open": []
+              },
+              "replies": {}
+            },
+            "auto": [
+              {
+                "after": "open",
+                "move": "answer"
+              },
+              {
+                "after": "offer",
+                "move": "tell"
+              }
+            ]
+          },
+          "whole": true
+        },
+        "renewal": {
+          "purpose": "law-reaches.renewal",
+          "base": 0,
+          "onlyFor": {
+            "fact": "has-in-force",
+            "is": "yes"
+          },
+          "terms": [
+            {
+              "read": "law-rent-held",
+              "weight": 1
+            }
+          ],
+          "arc": {
+            "state": "tell",
+            "replies": ["answer", "ask", "confess"],
+            "follow": {
+              "ask": ["answer", "press"],
+              "answer": ["answer", "accept", "promise", "thank"],
+              "comfort": ["plea", "thank"],
+              "tell": ["disagree", "accept", "bargain", "thank", "offer"],
+              "confess": ["thank", "ask", "comfort"],
+              "promise": ["warn", "accept"]
+            },
+            "again": {
+              "answer": ["promise", "confess", "ask"],
+              "press": ["comfort", "tell"],
+              "plea": ["promise", "confess"],
+              "disagree": ["promise", "tell"],
+              "warn": [],
+              "ask": ["tell", "answer"],
+              "bargain": [],
+              "comfort": ["answer", "promise", "tell"],
+              "promise": ["tell", "confess"],
+              "offer": ["answer", "promise"]
+            },
+            "endings": [
+              {
+                "id": "promise-to-fix",
+                "label": "You promised to look at it",
+                "keeps": "promise",
+                "when": {
+                  "reply": ["promise"]
+                }
+              },
+              {
+                "id": "blame-shifted",
+                "label": "You blamed someone else",
+                "keeps": "trust-lost",
+                "when": {
+                  "reply": ["blame"]
+                }
+              },
+              {
+                "id": "explained",
+                "label": "You explained yourself",
+                "keeps": "none",
+                "when": {
+                  "anyReply": [
+                    "tell",
+                    "confess",
+                    "apologize",
+                    "thank",
+                    "answer"
+                  ]
+                }
+              },
+              {
+                "id": "left-there",
+                "label": "Left it there",
+                "keeps": "none",
+                "when": {}
+              }
+            ],
+            "beats": {
+              "after": {
+                "resolved": [],
+                "refused": [],
+                "open": []
+              },
+              "replies": {}
+            },
+            "auto": [
+              {
+                "after": "open",
+                "move": "ask"
+              },
+              {
+                "after": "warn",
+                "move": "answer"
+              },
+              {
+                "after": "bargain",
+                "move": "tell"
+              }
+            ]
+          },
+          "whole": true
+        },
+        "mistake": {
+          "purpose": "law-reaches.mistake",
+          "base": 0,
+          "onlyFor": {
+            "fact": "has-in-force",
+            "is": "yes"
+          },
+          "terms": [
+            {
+              "read": "law-less",
+              "weight": 1
+            }
+          ],
+          "arc": {
+            "state": "tell",
+            "replies": ["tell", "answer", "ask"],
+            "follow": {
+              "ask": ["promise", "answer", "disagree", "accept"],
+              "comfort": ["accept"],
+              "tell": ["press", "thank", "warn", "accept", "ask"],
+              "answer": ["plea", "disagree", "thank"],
+              "promise": ["accept"],
+              "thank": ["accept"],
+              "confess": ["bargain"]
+            },
+            "again": {
+              "answer": ["tell", "confess", "comfort"],
+              "press": ["ask", "thank", "tell"],
+              "plea": ["tell", "comfort"],
+              "disagree": ["promise", "tell"],
+              "warn": ["tell", "answer"],
+              "ask": ["ask", "tell"],
+              "bargain": ["answer", "promise"]
+            },
+            "endings": [
+              {
+                "id": "promise-to-fix",
+                "label": "You promised to look at it",
+                "keeps": "promise",
+                "when": {
+                  "reply": ["promise"]
+                }
+              },
+              {
+                "id": "blame-shifted",
+                "label": "You blamed someone else",
+                "keeps": "trust-lost",
+                "when": {
+                  "reply": ["blame"]
+                }
+              },
+              {
+                "id": "explained",
+                "label": "You explained yourself",
+                "keeps": "none",
+                "when": {
+                  "anyReply": [
+                    "tell",
+                    "confess",
+                    "apologize",
+                    "thank",
+                    "answer"
+                  ]
+                }
+              },
+              {
+                "id": "left-there",
+                "label": "Left it there",
+                "keeps": "none",
+                "when": {}
+              }
+            ],
+            "beats": {
+              "after": {
+                "resolved": [],
+                "refused": [],
+                "open": []
+              },
+              "replies": {}
+            },
+            "auto": [
+              {
+                "after": "state",
+                "move": "ask"
+              }
+            ]
+          },
+          "whole": true
+        },
+        "estate": {
+          "purpose": "law-reaches.estate",
+          "base": 0,
+          "onlyFor": {
+            "fact": "has-in-force",
+            "is": "yes"
+          },
+          "terms": [
+            {
+              "read": "law-estate",
+              "weight": 1
+            }
+          ],
+          "arc": {
+            "state": "tell",
+            "replies": ["comfort", "tell", "promise"],
+            "follow": {
+              "comfort": ["promise", "answer", "press"],
+              "promise": ["thank", "accept", "comfort"],
+              "apologize": ["thank", "accept"],
+              "ask": ["plea", "accept", "ask", "bargain"],
+              "tell": ["disagree", "warn", "accept"],
+              "confess": ["accept", "thank"],
+              "answer": ["thank"]
+            },
+            "again": {
+              "answer": ["comfort", "ask"],
+              "press": ["apologize", "promise", "ask"],
+              "plea": [],
+              "disagree": ["tell", "confess", "ask"],
+              "warn": ["tell", "apologize"],
+              "ask": ["promise", "tell"],
+              "bargain": ["apologize", "promise"],
+              "comfort": ["answer", "confess"]
+            },
+            "endings": [
+              {
+                "id": "promise-to-fix",
+                "label": "You promised to look at it",
+                "keeps": "promise",
+                "when": {
+                  "reply": ["promise"]
+                }
+              },
+              {
+                "id": "blame-shifted",
+                "label": "You blamed someone else",
+                "keeps": "trust-lost",
+                "when": {
+                  "reply": ["blame"]
+                }
+              },
+              {
+                "id": "explained",
+                "label": "You explained yourself",
+                "keeps": "none",
+                "when": {
+                  "anyReply": [
+                    "tell",
+                    "confess",
+                    "apologize",
+                    "thank",
+                    "answer"
+                  ]
+                }
+              },
+              {
+                "id": "left-there",
+                "label": "Left it there",
+                "keeps": "none",
+                "when": {}
+              }
+            ],
+            "beats": {
+              "after": {
+                "resolved": [],
+                "refused": [],
+                "open": []
+              },
+              "replies": {}
+            },
+            "auto": [
+              {
+                "after": "state",
+                "move": "comfort"
+              },
+              {
+                "after": "plea",
+                "move": "ask"
+              }
+            ]
+          },
+          "whole": true
+        },
+        "twice": {
+          "purpose": "law-reaches.twice",
+          "base": 0,
+          "onlyFor": {
+            "fact": "has-helped-before",
+            "is": "yes"
+          },
+          "forCause": {
+            "fact": "has-acted",
+            "is": "yes"
+          },
+          "terms": [
+            {
+              "read": "helped-at-office",
+              "weight": 1.6
+            }
+          ],
+          "arc": {
+            "state": "tell",
+            "replies": ["ask", "tell"],
+            "follow": {
+              "ask": ["answer", "accept", "comfort", "press"],
+              "tell": ["press", "thank", "warn", "bargain", "accept"],
+              "answer": ["plea", "accept", "thank"],
+              "comfort": ["press"],
+              "confess": ["accept", "disagree", "ask"],
+              "apologize": ["ask", "accept"],
+              "promise": ["thank"]
+            },
+            "again": {
+              "answer": ["tell", "ask", "confess", "apologize"],
+              "press": ["answer", "confess"],
+              "plea": ["comfort", "tell"],
+              "disagree": ["ask", "tell"],
+              "warn": [],
+              "ask": ["promise", "answer"],
+              "bargain": ["ask", "apologize"],
+              "comfort": ["promise", "tell"]
+            },
+            "endings": [
+              {
+                "id": "promise-to-fix",
+                "label": "You promised to look at it",
+                "keeps": "promise",
+                "when": {
+                  "reply": ["promise"]
+                }
+              },
+              {
+                "id": "blame-shifted",
+                "label": "You blamed someone else",
+                "keeps": "trust-lost",
+                "when": {
+                  "reply": ["blame"]
+                }
+              },
+              {
+                "id": "explained",
+                "label": "You explained yourself",
+                "keeps": "none",
+                "when": {
+                  "anyReply": [
+                    "tell",
+                    "confess",
+                    "apologize",
+                    "thank",
+                    "answer"
+                  ]
+                }
+              },
+              {
+                "id": "left-there",
+                "label": "Left it there",
+                "keeps": "none",
+                "when": {}
+              }
+            ],
+            "beats": {
+              "after": {
+                "resolved": [],
+                "refused": [],
+                "open": []
+              },
+              "replies": {}
+            },
+            "auto": [
+              {
+                "after": "warn",
+                "move": "confess"
+              }
+            ]
+          },
+          "whole": true
         }
       }
     }

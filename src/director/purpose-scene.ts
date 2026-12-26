@@ -121,6 +121,8 @@ import {
 } from "../core2/modules/jobs";
 import conversationRules from "./data/conversation-rules.json" with { type: "json" };
 import type { Director } from "./ledger";
+import { historyOf } from "../core2/past";
+import { composeScene } from "./scene";
 import { doorReads } from "./door-facts";
 import { knockFacts, petitionAtDoor } from "./doors";
 import { officeSaid, raceMemberTitle } from "./cause-facts";
@@ -151,7 +153,11 @@ import {
   type TreeNode,
   type TreeReply,
 } from "./scene-talk";
-import { factsSetBy, type Fact } from "../english/scene-talk-words";
+import {
+  factsSetBy,
+  sceneMoveFits,
+  type Fact,
+} from "../english/scene-talk-words";
 import { bargainFacts } from "./bargain-facts";
 import bargainReasons from "./data/bargain-reasons.json" with { type: "json" };
 import { voteStandFacts } from "./vote-stand-facts";
@@ -173,6 +179,7 @@ import { rescueFacts } from "./rescue-facts";
 import { birthFacts } from "./birth-facts";
 import { constituentFacts } from "./constituent-help-facts";
 import { CASES_MODULE_ID, handleCase } from "../core2/modules/offices";
+import arcVariants from "./data/arc-variants.json" with { type: "json" };
 import purposeArcs from "./data/purpose-arcs.json" with { type: "json" };
 import {
   OFFICE_DAY_MODULE_ID,
@@ -184,7 +191,9 @@ import {
   chooseVariant,
   favorsGiven,
   hasArcFor,
+  variantArc,
   type VariantChoice,
+  type VariantInput,
 } from "./arc-variant";
 import { promiseReplyFacts } from "./promises";
 
@@ -376,8 +385,20 @@ export function purposeScene(
       ...options,
       stopMinute: entry.stop?.at.minuteOfDay,
     });
-    if (result.kind === "composed")
-      return { kind: "composed", scene: { ...result.scene, unit } };
+    if (result.kind === "composed") {
+      // With no narrator line of its own the scene opens on the situation's
+      // paragraph (story.ts): never on nothing.
+      if (
+        result.scene.talk.narration.length ||
+        composeScene(core, director, personId, entry)?.narration.length
+      )
+        return { kind: "composed", scene: { ...result.scene, unit } };
+      skipped ??= {
+        kind: "skipped",
+        reason: `nothing written opens ${unit}: no narrator line of its own and no paragraph for its setting`,
+      };
+      continue;
+    }
     skipped ??= result;
   }
   return skipped;
@@ -2721,7 +2742,11 @@ function composeBinding(
   // talk about (a layoff, a rent notice, an illness in the house); on a
   // second knock they raise the next record down, so the same door is not
   // the same scene twice.
-  const variantFacts = door ? { ...said, ...door.knock } : said;
+  const variantFacts = {
+    ...said,
+    ...(door ? door.knock : {}),
+    ...sceneFactsNamed(type.purpose, facts),
+  };
   // A cause no variant was written for (a speech heard, for the door
   // families, whose variants are a resident's records at a door) plays the
   // purpose's own arc and its own lines; a purpose with neither is not
@@ -2735,9 +2760,9 @@ function composeBinding(
       kind: "skipped",
       reason: `no ${type.purpose} arc for this cause`,
     };
-  const variant =
+  const asks: VariantInput | null =
     type.purpose && (!type.playerAsks || door)
-      ? chooseVariant(core, {
+      ? {
           family: type.purpose,
           askerId,
           askedId,
@@ -2749,8 +2774,9 @@ function composeBinding(
           setting: binding.setting.kind,
           ...(door?.knock.first === "false" ? { nextDown: true } : {}),
           ...(options.variant ? { play: options.variant } : {}),
-        })
+        }
       : null;
+  let variant = asks ? chooseVariant(core, asks) : null;
   // What the records gave the variant, for the lines that say it: every read
   // that came to more than nothing is a fact of the scene, cited to the records
   // it came from (`read-town-against`, `read-scandal`), so a line about the
@@ -2818,6 +2844,24 @@ function composeBinding(
         text: "yes",
         sourceRecordIds: [backing.voteId, backing.billId],
       };
+  }
+  // The records may lean most toward a version that cannot open here: one the
+  // bank has no words for, or a whole scene the player has just been told. The
+  // next one down plays (`versionThatOpens`).
+  if (asks && variant && !options.variant && !type.playerAsks) {
+    const opens = versionThatOpens(core, variant, type, facts, {
+      askerId,
+      askedId,
+      causeId: moment.causeId,
+      ...(options.includeHeld ? { includeHeld: true } : {}),
+    });
+    if (!opens)
+      return {
+        kind: "skipped",
+        reason: `no version of ${type.purpose} has words for this cause that were not just said`,
+      };
+    if (opens !== variant.variant)
+      variant = chooseVariant(core, { ...asks, play: opens });
   }
   const played =
     variant && variant.purpose !== type.purpose
@@ -3700,6 +3744,127 @@ function doorPiecesEarlierToday(
     for (const part of parts) out.set(part, date);
   }
   return out;
+}
+
+/** How a variant's row names a fact of the scene itself, rather than of its cause's record. */
+const SCENE_FACT = "has-";
+
+/**
+ * What the variants of a purpose ask of the scene itself (arc-variants.json
+ * `onlyFor` and `forCause` on a `has-<fact>`): "yes" where the scene holds
+ * that fact, "no" where it does not. A variant whose own first lines need the
+ * player's vote, or a relative, is closed where the scene has none, so it is
+ * never chosen for a scene it cannot open.
+ */
+function sceneFactsNamed(
+  family: string | undefined,
+  facts: Readonly<Record<string, Fact>>,
+): Record<string, string> {
+  const rows = family
+    ? (
+        arcVariants.families as Record<
+          string,
+          { variants: Record<string, VariantConditions> } | undefined
+        >
+      )[family]
+    : undefined;
+  const named: Record<string, string> = {};
+  for (const row of Object.values(rows?.variants ?? {}))
+    for (const name of [row.onlyFor?.fact, row.forCause?.fact])
+      if (name?.startsWith(SCENE_FACT))
+        named[name] = facts[name.slice(SCENE_FACT.length)] ? "yes" : "no";
+  return named;
+}
+
+interface VariantConditions {
+  readonly purpose: string;
+  readonly onlyFor?: { readonly fact: string };
+  readonly forCause?: { readonly fact: string };
+  /** A scene written whole: the same words whoever says them, so it is spaced. */
+  readonly whole?: boolean;
+}
+
+/**
+ * The version a scene opens with: the first, from the one the records lean
+ * toward most, whose own statement (or the family's) can be worded from the
+ * scene's facts and which, where it was written whole, the player has not been
+ * told lately (arc-variants.json `wholeScenes`: by another person, or by the
+ * same one coming back). Null when all that is left was just told.
+ */
+function versionThatOpens(
+  core: Readonly<CoreState>,
+  choice: VariantChoice,
+  type: PurposeType,
+  facts: Readonly<Record<string, Fact>>,
+  cast: {
+    askerId: PersonId;
+    askedId: PersonId;
+    causeId: string;
+    includeHeld?: boolean;
+  },
+): string | null {
+  const rows = (
+    arcVariants.families as Record<
+      string,
+      { variants: Record<string, VariantConditions> } | undefined
+    >
+  )[choice.family]?.variants;
+  const told = historyOf(
+    core as CoreState,
+    { person: cast.askedId },
+    { kinds: ["scene.reply"], from: "played" },
+  ).flatMap((row) => {
+    const said = core.durableLog.get(row.id);
+    return said?.facts?.typeKey === type.key &&
+      said.facts.variant &&
+      said.facts.causeId !== cast.causeId
+      ? [said]
+      : [];
+  });
+  const lately = (name: string) =>
+    told.some(
+      (said) =>
+        said.facts?.variant === name &&
+        daysBetweenText(said.date, core.date) <
+          (said.personIds.includes(cast.askerId)
+            ? arcVariants.wholeScenes.samePersonDays.value
+            : arcVariants.wholeScenes.anotherPersonDays.value),
+    );
+  const worded = (purpose: string) => {
+    const arc = ((purposeArcs.purposes as Record<string, unknown>)[purpose] ??
+      variantArc(purpose)) as {
+      state: string;
+      stateMoves?: string[];
+    } | null;
+    return (
+      !!arc &&
+      (arc.stateMoves ?? [arc.state]).some((move) =>
+        sceneMoveFits(
+          {
+            step: "state",
+            move,
+            role: "asker",
+            purpose,
+            ...(purpose === choice.family ? {} : { family: choice.family }),
+            key: type.tag?.key ?? type.key,
+          },
+          facts,
+          cast.includeHeld ? { includeHeld: true } : {},
+        ),
+      )
+    );
+  };
+  const toldLately = (name: string) => !!rows?.[name]?.whole && lately(name);
+  const leaned = choice.scores.find((row) => row.variant === choice.variant)!;
+  return (
+    [
+      leaned,
+      ...choice.scores.filter((row) => row !== leaned && row.score > P.zero),
+    ].find((row) => !toldLately(row.variant) && worded(row.purpose))?.variant ??
+    // Nothing else has words: the composer says why the leaned one does not,
+    // unless it is the one just told.
+    (toldLately(leaned.variant) ? null : leaned.variant)
+  );
 }
 
 /** Every sentence the one the scene is with may say in it, whatever the player answers. */
