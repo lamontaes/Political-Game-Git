@@ -5033,6 +5033,14 @@ body:not(.dev) .dev-only {
   align-items: center;
   row-gap: 6px;
 }
+/* The panel ends this column, not a height of its own, so a long log gives rows up instead of being
+   cut off (a debate, the team and a year of volunteers' days, Berry, Kentucky). */
+.strip-board.campaign-board .board-cols > .mx3col:last-child {
+  max-height: none;
+}
+.strip-board.campaign-board .mx3col .row {
+  padding-block: 2px;
+}
 /* A debate's day is read plainly: spaced capitals took the width the acts need. */
 .strip-board.campaign-board .mx3col:nth-child(3) b {
   font: 600 var(--t-ui)/1.3 var(--ui);
@@ -5041,7 +5049,7 @@ body:not(.dev) .dev-only {
 }
 /* A race can have five rivals: the rows sit close enough that the whole board ends inside the panel. */
 #sheet-body .campaign-board .act-button {
-  padding-block: 3px;
+  padding: 3px 12px;
 }
 .strip-board.campaign-board .intro {
   font: 400 var(--t-label)/1.35 var(--f-story);
