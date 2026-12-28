@@ -15,12 +15,12 @@ import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { barredFromVoting } from "../../../src/core2/law-reach/group-a-voting";
 import {
   chargeDecisionDays,
-  dispositionDays,
   incarceratedMayVote,
 } from "../../../src/core2/justice-law";
 import { advanceCore } from "../../../src/core2/life";
 import { considerBribe } from "../../../src/core2/modules/corruption";
 import {
+  courtWaitDays,
   JUSTICE_MODULE_ID,
   type CountedCustodyRow,
   type CustodyRow,
@@ -54,9 +54,7 @@ it("has a sourced or estimated row for all 56 places, and the vote stays only wh
 // Past the hearing of a case opened today: the charge decision, then the
 // state's time to disposition (pleas wait for it as trials do), then a month.
 const pastHearing = (api: CoreAPI) =>
-  chargeDecisionDays(api).days +
-  dispositionDays(api, lawChain(api).stateKey).days +
-  30;
+  chargeDecisionDays(api).days + courtWaitDays(api).days + 30;
 
 it("keeps someone serving a prison term off the roll where the law bars them, and returns the vote on release", () => {
   const ATTEMPTS = 6;

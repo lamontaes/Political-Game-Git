@@ -22,7 +22,6 @@
  * the admissions after the law took effect: the stock falls as the people
  * sentenced under it, not the ones already inside, leave.
  */
-import ussc from "../../../data/research/justice/ussc-federal-sentencing-fy2025.json" with { type: "json" };
 import groups from "../data/justice/federal-groups.json" with { type: "json" };
 import causes from "../data/justice/federal-courts.json" with { type: "json" };
 import { addDays, makeIsoDate } from "../kernel/dates";
@@ -66,32 +65,7 @@ const CAUSES = causes as unknown as {
   goodTimeDaysPerYear: { value: number };
   recordStrength: { value: number };
   groups: Readonly<Record<Group, GroupCause>>;
-};
-
-interface UsscOffense {
-  readonly id: string;
-  readonly sentenced: number;
-}
-/** The Commission's mandatory-minimum table: the strength the reduce law works through. */
-const USSC = ussc as unknown as {
-  offenses: readonly UsscOffense[];
-  mandatoryMinimums: {
-    stillSubjectAtSentencingPct: number;
-    meanMonthsStillSubject: number;
-    meanMonthsRelieved: number;
-    shareOfMandatoryMinimumCasesByOffensePct: Readonly<Record<string, number>>;
-  };
-  individualsSentenced: number;
-};
-
-/** The USSC offense ids behind a group, as the mandatory-minimum table names them. */
-const MM_KEY: Readonly<Record<Group, string>> = {
-  Drug: "drug",
-  Weapons: "firearms",
-  Immigration: "",
-  SexOffenses: "sexual-abuse",
-  Fraud: "fraud",
-  Robbery: "",
+  reduceMinimums: { factorByGroup: Readonly<Record<Group, number>> };
 };
 
 export interface FederalCourtsRow {
@@ -184,33 +158,14 @@ export function federalFlow(
   };
 }
 
-const sum = (ids: readonly string[], pick: (o: UsscOffense) => number) =>
-  USSC.offenses
-    .filter((o) => ids.includes(o.id))
-    .reduce((n, o) => n + pick(o), 0);
-
 /**
  * How far the reduce-mandatory-minimums law takes the group's mean sentence:
- * the share of its cases still subject to a minimum (the Commission's share
- * of all cases still subject, times the group's share of those cases, over
- * the group's own cases) moves from the mean sentence of cases still subject
- * to that of cases relieved of it.
+ * the cited strength in data/justice/federal-courts.json (reduceMinimums),
+ * the share of the group's cases still subject to a minimum moving from the
+ * mean term of cases still subject to that of cases relieved.
  */
 export function reductionFactor(group: Group): number {
-  const mm = USSC.mandatoryMinimums;
-  const share =
-    (mm.shareOfMandatoryMinimumCasesByOffensePct[MM_KEY[group]] ?? 0) / 100;
-  const ids = GROUPS[group].ussc as readonly string[];
-  const cases = sum(ids, (o) => o.sentenced);
-  if (!cases || !share) return 1;
-  const subject = Math.min(
-    1,
-    (USSC.individualsSentenced *
-      (mm.stillSubjectAtSentencingPct / 100) *
-      share) /
-      cases,
-  );
-  return 1 - subject * (1 - mm.meanMonthsRelieved / mm.meanMonthsStillSubject);
+  return CAUSES.reduceMinimums.factorByGroup[group] ?? 1;
 }
 
 /** The latest month's row for a group, or undefined. */

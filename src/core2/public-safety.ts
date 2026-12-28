@@ -49,7 +49,7 @@ import {
   RISK_TRAIT,
 } from "./firearm-ownership";
 import { transfer, transferSplit } from "./budgets-treasury";
-import { dispositionDays, justiceParameter } from "./justice-law";
+import { justiceParameter } from "./justice-law";
 import {
   countedEvidence,
   countedSentence,
@@ -83,9 +83,11 @@ import { patrolToday } from "./modules/police-patrol";
 import {
   countedCases,
   countedCustodyServing,
+  courtWaitDays,
   decideCountedCase,
   escrowOf,
   fileCountedCases,
+  recordDocket,
   type CountedCaseRow,
   type CountedFacility,
 } from "./modules/justice";
@@ -729,6 +731,9 @@ export function runSafetyMonth(api: CoreAPI): void {
     detainerHolds: 0,
   };
   resolveDue(api, month, tally);
+  // The court's docket after this month's decisions sets the wait each case
+  // filed this month faces (src/core2/modules/justice.ts recordDocket).
+  recordDocket(api, month, census.residents);
   arrest(api, census, month, tally);
   serveTerms(api, month, corrections, tally);
   firearms(api, census);
@@ -789,6 +794,7 @@ export function openingSafetyMonth(api: CoreAPI): void {
   const chain = lawChain(api);
   const census = takeCensus(api);
   const month = monthOf(api.state.date);
+  recordDocket(api, month, census.residents);
   const patrol =
     patrolMonth(api, chain.townPlaceId, month) ??
     patrolToday(api, chain.townPlaceId);
@@ -1065,14 +1071,11 @@ function arrest(
   courtCosts(api, cases);
 }
 
-/** Months from filing to disposition: the state's time to disposition, the one the person path reads. */
+/** Months from filing to disposition: the court docket's wait, the one the person path reads. */
 const dueMonths = (api: CoreAPI) =>
   Math.max(
     1,
-    Math.round(
-      dispositionDays(api, lawChain(api).stateKey).days /
-        safetyParameter("daysPerMonth"),
-    ),
+    Math.round(courtWaitDays(api).days / safetyParameter("daysPerMonth")),
   );
 
 /** The middle age of a band, for reading a record by age. */
