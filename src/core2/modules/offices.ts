@@ -2848,7 +2848,20 @@ export function seatWinner(
   },
 ): string {
   const date = api.state.date;
-  endServingTerms(api, winner.seatId, "term ended");
+  const previous = endServingTerms(api, winner.seatId, "term ended");
+  // A new term has its own date even on immediate reelection. Keep the
+  // start of continuous service for this person in this seat only.
+  const returning =
+    winner.personId &&
+    previous.find(
+      (term) =>
+        term.personId === winner.personId &&
+        term.officeId === winner.officeId &&
+        (!term.endDate || term.endDate >= date),
+    );
+  const since =
+    winner.serviceStart ??
+    (returning ? (returning.serviceStart ?? returning.startDate) : undefined);
   const termId = `term:${winner.seatId}:${date}:elected`;
   table(api, "terms").put({
     id: termId,
@@ -2858,7 +2871,7 @@ export function seatWinner(
     identity: winner.identity,
     party: winner.party,
     startDate: date,
-    ...(winner.serviceStart ? { serviceStart: winner.serviceStart } : {}),
+    ...(since ? { serviceStart: since } : {}),
     endDate: winner.endDate,
     endEstimated: false,
     reached: winner.reached,

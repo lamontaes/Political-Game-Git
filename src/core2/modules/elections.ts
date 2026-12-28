@@ -1373,9 +1373,10 @@ interface PlayerSeatOffice {
  * The district of a districted local body the player's home is in: one of
  * its district seats, by the home's household (owner's town council seats
  * ruling, CTO: by district, the player files only for their own district's
- * seat). No district map is read for a town's council or a county's board, so
- * the home's district is drawn from its household over the body's district
- * seats, the same district every day; null with no player.
+ * seat). A town's wards are the voting engine's, the ones that count its
+ * ballots and that the clerk checks a filing against. A county's board has no
+ * such map, so there the home's district is drawn from its household over the
+ * board's district seats, the same district every day; null with no player.
  */
 // stopgapId: SG-GOV-home-local-district
 function homeDistrict(
@@ -1386,6 +1387,9 @@ function homeDistrict(
   const playerId = (api.state as CoreState).playerId;
   const home = playerId ? api.state.people.get(playerId) : undefined;
   if (!home) return null;
+  const family = officeFamily(office as unknown as OfficeInput);
+  const ward = wardResidencyOf(api, { officeId, family, district: "1" }, home);
+  if (ward) return String(ward.homeWard);
   api.stopgap("SG-GOV-home-local-district");
   const districts = Math.max(1, office.wardSeats ?? office.seats ?? 1);
   const draw = parseInt(
@@ -1457,9 +1461,7 @@ export function playerFilingBar(
   const sameDay = seatsUpTogether(api, contest);
   // A district seat: only the home's own district.
   if (seat?.district)
-    return seat.district === homeDistrict(api, contest.officeId, office)
-      ? null
-      : "other-district";
+    return seatIsAnotherDistrict(api, contest.id) ? "other-district" : null;
   // The at-large seats up that day are one race (the voting engine counts
   // them together and seats the top finishers, `atLargeGroup`): the player is
   // offered it once, as the first of those seats' contests whose filing is
@@ -1726,7 +1728,7 @@ export function racesOpenTo(
  */
 function wardResidencyOf(
   api: CoreAPI,
-  contest: ContestRow,
+  contest: Pick<ContestRow, "officeId" | "family" | "district">,
   person: Readonly<PersonState>,
 ): { readonly seatWard: number; readonly homeWard: number } | null {
   const carrier = carriersOf(api.state, "wardResidency")[0];

@@ -41,14 +41,33 @@ export interface CountMargin {
   readonly cast: number;
 }
 
-/** A count's margin between its top two, as the place's rule measures it; null with fewer than two on the count. */
+/**
+ * A count's margin as the place's rule measures it: the last candidate inside
+ * the race's seats against the first one outside them, null when nobody is
+ * outside. `awarded` is who took the seat, for a tie the law has settled.
+ */
 export function countMargin(
   ranked: readonly (readonly [string, number])[],
   rule: Pick<RecountRule, "marginOf">,
+  seats = 1,
+  awarded?: string,
 ): CountMargin | null {
-  if (ranked.length < 2) return null;
-  const [leaderId, first] = ranked[0]!;
-  const [trailingId, second] = ranked[1]!;
+  if (seats < 1 || !Number.isInteger(seats) || ranked.length <= seats)
+    return null;
+  const [lastIn, first] = ranked[seats - 1]!;
+  const [firstOut, second] = ranked[seats]!;
+  // A lawful tie decision can seat a candidate listed later in the tied field.
+  // A winner above the cutoff never displaces the boundary pair.
+  const resolved =
+    seats > 1 &&
+    first === second &&
+    awarded !== undefined &&
+    ranked.some(
+      ([id, votes], index) =>
+        index >= seats && id === awarded && votes === first,
+    );
+  const leaderId = resolved ? awarded : lastIn;
+  const trailingId = resolved ? lastIn : firstOut;
   const cast = ranked.reduce((n, [, votes]) => n + votes, 0);
   if (!first) return null;
   const base =

@@ -3652,7 +3652,13 @@ const precinctFills = new WeakMap<object, number[]>();
  * How many wards a council contest's seat is one of: the seats its office
  * elects by part of town. 0 for an at-large seat or any other office.
  */
-function wardsOf(api: CoreAPI, contest: ContestRow): number {
+type WardSeat = {
+  readonly officeId: string;
+  readonly family: string;
+  readonly district: string | null;
+};
+
+function wardsOf(api: CoreAPI, contest: WardSeat): number {
   if (contest.family !== "municipalOffice" || contest.district === null)
     return 0;
   return (officeSeats(api, contest.officeId) as unknown as SeatInput[]).filter(
@@ -3690,7 +3696,7 @@ function inWard(
  */
 function candidateInWard(
   api: CoreAPI,
-  contest: ContestRow,
+  contest: WardSeat,
   person: Readonly<PersonState>,
 ): { readonly seatWard: number; readonly homeWard: number } | null {
   const wards = wardsOf(api, contest);
@@ -4146,7 +4152,7 @@ export function winningPersonId(api: CoreAPI, candidateId: string): string {
  * Everyone else on the ballot missed the cut. With one seat, the cut is the
  * first finisher, or the names tied for first.
  */
-function atLargeCut(
+export function atLargeCut(
   ranked: readonly (readonly [string, number])[],
   seats: number,
 ): { top: string[]; straddled: string[] } {
@@ -5388,7 +5394,7 @@ function keepCount(
   const recount =
     input.recount === false
       ? null
-      : openRecount(api, result, input.stateKey, input.office);
+      : openRecount(api, result, input.stateKey, input.office, input.seats);
   if (!recount) return result;
   // A recount holds the result until it ends: the winner is seated no
   // earlier than the day it is certified.
@@ -5470,6 +5476,8 @@ function openRecount(
   result: ResultRow,
   stateKey: string,
   office: string,
+  /** The seats the count filled at once. */
+  seats = 1,
 ): RecountRow | null {
   if (!result.winnerCandidateId) return null;
   const rule = recountRuleFor(stateKey);
@@ -5477,7 +5485,12 @@ function openRecount(
   // The state's statewide rule is read for every race in it.
   // stopgapId: SG-GOV-recount-one-rule-per-place
   api.stopgap("SG-GOV-recount-one-rule-per-place");
-  const margin = countMargin(rankTotals(result.totals), rule);
+  const margin = countMargin(
+    rankTotals(result.totals),
+    rule,
+    seats,
+    result.winnerCandidateId,
+  );
   if (!margin || margin.leaderId !== result.winnerCandidateId) return null;
   const automatic = insideRecountMargin(rule.automatic, margin);
   if (!automatic && !insideRecountMargin(rule.request, margin)) return null;
@@ -5863,9 +5876,11 @@ function takeOffice(api: CoreAPI, resultId: string): void {
     .get(result.contestId) as unknown as ContestRow;
   const office = officeById(api, contest.officeId) as unknown as OfficeInput;
   const winner = api.state.people.get(result.winnerId);
-  const filing = ballot(api, contest.id).find(
-    (f) => f.personId === (result.winnerCandidateId ?? result.winnerId),
-  );
+  // An at-large winner may be seated on a different seat from the one
+  // where they filed. Only the winning filing carries the party label.
+  const filing = atLargeGroup(api, contest)
+    .flatMap((seat) => ballot(api, seat.id))
+    .find((f) => f.personId === (result.winnerCandidateId ?? result.winnerId));
   // A named official who isn't a full person yet keeps (or gets) an identity;
   // a person keeps the identity their earlier terms recorded (a drawn
   // official later filled in keeps the gender drawn for them).

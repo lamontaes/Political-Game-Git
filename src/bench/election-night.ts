@@ -386,7 +386,7 @@ export function electionNight(core: CoreState, personId: string) {
       )
     : null;
   if (call) callLines.push(call);
-  if (race.mine) {
+  if (race.mine && !race.mine.undecided) {
     const mine = electionDayLine(
       "returns-mine",
       {

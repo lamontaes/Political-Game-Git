@@ -1900,7 +1900,7 @@
     "kind": "missing-data",
     "file": "src/core2/modules/elections.ts",
     "line": 897,
-    "whatItFakes": "The district of a town council or county board elected by district that the player's home is in is drawn from the home's household id over the body's district seats (homeDistrict), the same district every day, because no district map is read for local bodies; the player is offered only that district's seat. Every resident still votes in every district's race (the seats all cover the town).",
+    "whatItFakes": "The district of a county board elected by district that the player's home is in is drawn from the home's household id over the board's district seats (homeDistrict), the same district every day, because no district map is read for a county; a town's wards come from the ward map its ballots are counted by (SG-GOV-ward-map); the player is offered only that district's seat. Every resident still votes in every county district's race (the seats all cover the town).",
     "why": "Owner, Nov 1 playtest (\"I should only be able to run for one council seat\") under the CTO's town council seats ruling: by district, the player files only for their own district's seat. The repository holds a council's district seat count (council-election-method.ts) but no district boundaries, so which district a home is in cannot be read.",
     "addedBy": "governing lead (campaign-player-files-for-one-council-race)",
     "addedAt": "2026-11-01",

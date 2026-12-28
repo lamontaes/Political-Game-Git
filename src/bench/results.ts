@@ -5,13 +5,14 @@ import {
   placesOf,
   racesOf,
   raceVotes,
+  atLargeCut,
+  rankTotals,
   resultOf,
   worldRacesOpen,
 } from "../core2/modules/voting";
 import {
   atLargeGroup,
   type ContestRow,
-  type FilingRow,
   contestOf,
   filingsInContest,
 } from "../core2/modules/elections";
@@ -65,6 +66,19 @@ const EXIT_POLL_WORDS: Readonly<Record<string, string>> = {
   declined: controls.results.declined,
 };
 
+/** Whether a candidate is tied across the last seat, with a seat still to be given. */
+function stillTied(
+  totals: Readonly<Record<string, number>>,
+  seats: number,
+  seated: number,
+  personId: string,
+): boolean {
+  return (
+    seated < seats &&
+    atLargeCut(rankTotals(totals), seats).straddled.includes(personId)
+  );
+}
+
 /**
  * Election night: every race held so far, newest night first and, within a
  * night, the player's own race first, then the races on their ballot, and
@@ -77,33 +91,34 @@ export function electionResults(core: CoreState, playerId: string) {
     .filter((row) => row.electionDate <= core.date)
     .sort((a, b) => b.electionDate.localeCompare(a.electionDate));
   const out = [];
+  const told = new Set<string>();
   for (const contest of contests) {
+    if (told.has(contest.id)) continue;
     const result = resultOf(api, contest.id);
     if (!result) continue;
-    const filings = filingsInContest(
-      api,
-      contest.id,
-    ) as unknown as (FilingRow & {
-      party?: string | null;
-    })[];
+    // One race, one result: the seats of an at-large race share one count,
+    // told once with everyone who filed for any of them.
+    const group = atLargeGroup(api, contest);
+    for (const seat of group) told.add(seat.id);
+    const filings = group.flatMap((seat) => filingsInContest(api, seat.id));
     const party = new Map(
       filings.map((row) => [row.personId, row.party ?? null]),
     );
     const name = (id: string) => candidateName(api, id);
-    const ballot = ballotOf(api, contest.id, playerId);
+    const ballot = group
+      .map((seat) => ballotOf(api, seat.id, playerId))
+      .find(Boolean);
     const ran = playerId in result.totals;
-    // One race, one result: at large, the player won if the count seated
-    // them in any of the race's seats.
+    // At large, the player won if the count seated them in any of the seats.
     const won =
       ran &&
-      atLargeGroup(api, contest).some(
-        (seat) => resultOf(api, seat.id)?.winnerId === playerId,
-      );
+      group.some((seat) => resultOf(api, seat.id)?.winnerId === playerId);
     // Everyone the count seated in this race, in votes order: one name for one seat, every seat's
     // winner for an at-large race (S50: the call named one of three).
     const seated = new Set(
-      atLargeGroup(api, contest).flatMap((seat) => {
-        const id = resultOf(api, seat.id)?.winnerId;
+      group.flatMap((seat) => {
+        const outcome = resultOf(api, seat.id);
+        const id = outcome?.winnerCandidateId ?? outcome?.winnerId;
         return id ? [id] : [];
       }),
     );
@@ -113,8 +128,18 @@ export function electionResults(core: CoreState, playerId: string) {
       date: contest.electionDate,
       /** The seat's district, for wording the places counted in it. */
       district: contest.district ?? null,
-      /** The player ran in it, and whether they won. */
-      mine: ran ? { won } : null,
+      /** The player ran in it, whether they won, and whether a tie still leaves it open. */
+      mine: ran
+        ? {
+            won,
+            undecided: stillTied(
+              result.totals,
+              group.length,
+              seated.size,
+              playerId,
+            ),
+          }
+        : null,
       candidates: Object.entries(result.totals)
         .map(([id, votes]) => ({
           id,
@@ -230,7 +255,12 @@ export function ownRace(core: CoreState, personId: string) {
       ? { contest: seated.contest, result: seated.result }
       : newest;
   const won = !!seated;
-  const winners = new Set(seats.map((seat) => seat.result?.winnerId));
+  const winners = new Set(
+    seats.flatMap(({ result }) => (result?.winnerId ? [result.winnerId] : [])),
+  );
+  // Still tied for a seat nobody has been given: they have not won or lost.
+  if (stillTied(result.totals, seats.length, winners.size, personId))
+    return null;
   // Who they ran against: the top finisher when they lost; when they won,
   // the first of those who missed the cut (the other winners were seated).
   const rival = Object.entries(result.totals)

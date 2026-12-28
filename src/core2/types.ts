@@ -1453,7 +1453,11 @@ export interface CoreModule {
   closedContestWeighed?(api: CoreAPI, contest: { readonly id: string }): void;
   wardResidency?(
     api: CoreAPI,
-    contest: { readonly id: string },
+    contest: {
+      readonly officeId: string;
+      readonly family: string;
+      readonly district: string | null;
+    },
     person: Readonly<PersonState>,
   ): { readonly seatWard: number; readonly homeWard: number } | null;
   /** Dated institutional work, before day hooks; emits/effects use the canonical API. */
