@@ -6,6 +6,7 @@
 import { el } from "./dom.mjs";
 import { makeButton } from "./button.mjs";
 import { tabBar, chooseTab } from "./tab.mjs";
+import { tabLabels } from "./tab-labels.mjs";
 import { pickRow } from "./list-row.mjs";
 import { dateWords } from "../../english/plain-words.mjs";
 import { editionDate, storyText } from "./newspaper.mjs";
@@ -28,12 +29,18 @@ export function newsBoard({
   let chosen = outlets.has(chosenKey) ? chosenKey : outlets.keys().next().value;
   let opened = chosenStoryId ?? null;
   const holder = el("div", { className: "news-board" });
+  // Each tab names its paper by the words that tell it from the others ("Gazette", not
+  // "Coral Bay Gaz…"); the masthead and the hover keep the full name.
+  const names = [...outlets.values()].map(
+    (outlet) => outlet.name ?? labels.title,
+  );
+  const short = tabLabels(names);
   const tabs = tabBar({
     attr: "outlet",
     active: chosen,
-    tabs: [...outlets.entries()].map(([key, outlet]) => ({
+    tabs: [...outlets.keys()].map((key, index) => ({
       key,
-      label: outlet.name ?? labels.title,
+      label: short[index],
       onSelect: () => {
         chosen = key;
         onChoose?.(key);
@@ -44,7 +51,9 @@ export function newsBoard({
     })),
   });
   // A tab shrunk to fit its row shows the paper's full name on hover.
-  for (const tab of tabs.querySelectorAll(".tab")) tab.title = tab.textContent;
+  tabs.querySelectorAll(".tab").forEach((tab, index) => {
+    tab.title = names[index];
+  });
   // The control reads the record's answer, which the screen refreshes after each press.
   const followControl = (key) => {
     const on = followed.get(key);
