@@ -5,9 +5,8 @@
 // moves by the yeses. Usage: SEED=<seed> node tests/src/bench/endorsement-meeting.browser.mjs [screenshot-dir]
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
-import { chooseTrailAct } from "../../support/trail-act.mjs";
 import { filedInANewLife } from "../../support/start-life.mjs";
-import { openCampaignTrail } from "../../support/campaign-trail.mjs";
+import { boardButton, openCampaign } from "../../support/campaign-board.mjs";
 
 const shots = process.argv[2];
 const base = `http://localhost:${process.env.BENCH_PORT ?? 3000}`;
@@ -31,11 +30,11 @@ try {
   // A town with a race to file for within the two years the check waits. Filing opens on a set day:
   // the weeks go by until a race is open.
   await filedInANewLife(page, base, person);
-  await openCampaignTrail(page);
+  await openCampaign(page);
   const ask = page.waitForResponse(
     (r) => new URL(r.url()).pathname === "/api/campaign/act",
   );
-  await (await chooseTrailAct(page, /^Endorsements$/)).click();
+  await boardButton(page, "endorsement").click();
   const result = await (await ask).json();
   const asked = result.answers;
   console.log(

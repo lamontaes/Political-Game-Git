@@ -16,7 +16,10 @@ function remembered() {
 
 /** Tells the play server whether dev mode is on. A server that cannot be reached just keeps its last word. */
 function tell(on) {
-  fetch(`/api/devmode?on=${on ? 1 : 0}`, { method: "POST" }).catch(() => {});
+  // The answer is read to its end, or the browser counts the request as still open.
+  fetch(`/api/devmode?on=${on ? 1 : 0}`, { method: "POST" })
+    .then((answer) => answer.text())
+    .catch(() => {});
 }
 
 export function devModeOn() {

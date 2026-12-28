@@ -4,9 +4,8 @@
 // on midnight, and a campaign outing moves the card's clock by its hours.
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
-import { chooseTrailAct } from "../../support/trail-act.mjs";
 import { fileWhenFilingOpens } from "../../support/start-life.mjs";
-import { openCampaignTrail } from "../../support/campaign-trail.mjs";
+import { boardButton, openCampaign } from "../../support/campaign-board.mjs";
 const browser = await chromium.launch({
   executablePath: process.env.BENCH_BROWSER ?? "/usr/bin/chromium",
 });
@@ -15,8 +14,9 @@ page.setDefaultTimeout(60000);
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
 const shots = process.env.CLOCK_SHOTS;
+// Read as text, not as drawn: the card stands aside while a menu is open.
 const clock = async () =>
-  (await page.locator("#card-clock").innerText())
+  (await page.locator("#card-clock").textContent())
     .replace(/(\d{4})(\d{1,2}:)/, "$1 $2")
     .replace(/\s+/g, " ")
     .trim();
@@ -110,7 +110,12 @@ try {
   const mornings = [];
   for (let i = 0; i < 2; i++) {
     await page.locator("#day").click();
-    await page.waitForFunction(() => !document.getElementById("day").disabled);
+    // Day stays put until the scene it landed on is over (play.mjs), so a scene is an answer too.
+    await page.waitForFunction(
+      () =>
+        !document.getElementById("day").disabled ||
+        !document.getElementById("talk").hidden,
+    );
     // A stop on the way, or a scene met as Day lands, is lived through.
     await settle();
     mornings.push(await clock());
@@ -136,15 +141,15 @@ try {
   const filed = (await fileWhenFilingOpens(page)).contestId;
   console.log("Filed for:", filed);
   assert.ok(filed, "the player could file for nothing in this town");
-  await openCampaignTrail(page);
-  let doors = await chooseTrailAct(page, "Knock on doors");
+  await openCampaign(page);
+  let doors = boardButton(page, "doors");
   await doors.waitFor();
-  const label = await page.locator(".travel-facts").innerText();
+  const label = await doors.innerText();
   const hours = Number(label.match(/(\d+)\s*hours?/)[1]);
   // Whatever came up while filing is lived through before the outing.
   await settle();
-  await openCampaignTrail(page);
-  doors = await chooseTrailAct(page, "Knock on doors");
+  await openCampaign(page);
+  doors = boardButton(page, "doors");
   await doors.waitFor();
   const before = await clock();
   const day = page.waitForResponse(

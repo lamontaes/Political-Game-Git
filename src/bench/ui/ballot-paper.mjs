@@ -129,9 +129,7 @@ export function ballotPaper({
       }),
       el("span", {
         className: "ballot-aside",
-        textContent: [c.party, c.me ? labels.me : null]
-          .filter(Boolean)
-          .join(" · "),
+        textContent: c.party ?? "",
       }),
     );
     node.dataset.person = c.personId;

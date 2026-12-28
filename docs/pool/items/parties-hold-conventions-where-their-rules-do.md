@@ -32,4 +32,4 @@ root: none
 
 **Waits on.** The speeches thread's change that sets a speech's stage count by occasion (step 4 of the scene build-out plan).
 
-**Files.** src/core2/modules/parties.ts, data/research/elections/party-nomination-rules-2026.json, src/director/speech-builder.ts, src/core2/modules/speech.ts
+**Files.** src/core2/modules/parties.ts, data/research/elections/party-nomination-rules-2026.json, src/core2/modules/speech.ts

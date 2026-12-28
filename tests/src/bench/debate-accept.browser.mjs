@@ -5,7 +5,7 @@
 // On the bench (npm run bench) at 1440x900: a grown resident in a drawn world
 // files for the first office its records allow once filing opens, gathers the
 // petition's signatures at the doors, and the world runs until an outlet
-// invites them to the race's debate. The trail's Debate invitation tile then
+// invites them to the race's debate. The Campaign board's invitation then
 // offers Accept and Decline; Accept, and the next days play the sitting.
 // A draw where no outlet invites the player is passed over by name, six draws
 // at most (skill drawn-place-tests). Screenshots go to the first argument.
@@ -13,7 +13,7 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { finishTalk } from "../../support/start-life.mjs";
-import { openCampaignTrail } from "../../support/campaign-trail.mjs";
+import { openCampaign } from "../../support/campaign-board.mjs";
 
 const base = `http://localhost:${process.env.BENCH_PORT ?? 3000}`;
 const [shots] = process.argv.slice(2);
@@ -186,14 +186,7 @@ try {
   );
   await backToPlay();
   const words = (await (await fetch(`${base}/api/controls`)).json()).debate;
-  const tile = async () => {
-    await openCampaignTrail(page);
-    await page
-      .locator("#sheet-body .travel-tile", { hasText: words.title })
-      .first()
-      .click();
-  };
-  await tile();
+  await openCampaign(page);
   const accept = page.locator('[data-testid="debate-accept"]');
   await accept.waitFor();
   assert.ok(
@@ -203,7 +196,7 @@ try {
   await shot("1-invitation");
   await accept.click();
   await page.waitForTimeout(800);
-  await tile();
+  await openCampaign(page);
   await page
     .locator("#sheet-body .campaign", { hasText: words.accepted })
     .first()
@@ -224,7 +217,10 @@ try {
       const close = page.locator("#sheet-close");
       if (await close.isVisible().catch(() => false)) await close.click();
       // A day at a time, as a player waits for the debate's day.
-      if (await resume.isVisible().catch(() => false)) await resume.click();
+      // Continue can go between the look and the press, when the next scene lands on its own: that
+      // press is let go and the page is read again (the shared board helper does the same).
+      if (await resume.isVisible().catch(() => false))
+        await resume.click({ timeout: 5000 }).catch(() => {});
       else await page.locator("#day").click();
       await page.waitForTimeout(1500);
     }
