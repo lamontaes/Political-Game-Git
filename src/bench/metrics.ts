@@ -28,7 +28,7 @@ const YEARS_SHOWN = 6;
  * Where each registered figure stands on the page: its area, in the page's
  * order, and which way is good news where that is plain ("" colors neither).
  */
-const AREAS: readonly {
+export const METRICS_AREAS: readonly {
   key: string;
   figures: readonly (readonly [string, "up" | "down" | ""])[];
 }[] = [
@@ -139,7 +139,7 @@ export function metricsView(core: CoreState, placeId: string) {
   );
   if (!state) throw new Error(`No state for the place "${place.displayName}".`);
   const reads = outputReads(core, placeId);
-  const better = new Map(AREAS.flatMap((a) => a.figures));
+  const better = new Map(METRICS_AREAS.flatMap((a) => a.figures));
   const rowsByFigure = new Map<string, Row>();
   for (const number of OUTPUT_NUMBERS) {
     const shown = number.metrics;
@@ -170,7 +170,7 @@ export function metricsView(core: CoreState, placeId: string) {
     },
   };
   const levels = (["town", "state", "nation"] as const).flatMap((level) => {
-    const areas = AREAS.flatMap((area) => {
+    const areas = METRICS_AREAS.flatMap((area) => {
       const rows = area.figures.flatMap(([figure]) => {
         if ((LEVEL_OF[figure.split(":")[0]!] ?? "town") !== level) return [];
         return rowsByFigure.get(figure) ?? [];
