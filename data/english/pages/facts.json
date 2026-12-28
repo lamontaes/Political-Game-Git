@@ -47,7 +47,32 @@
     "congress.president-has-both": "officialsIn US:us-house and US:us-senate by partySide, as inaugural-facts.ts counts it.",
     "congress.other-has-both": "The same count, the other side ahead in both.",
     "congress.split": "The same count, one side ahead in each.",
-    "town.has-paper": "A local outlet of kind newspaper in the player's market (src/core2/modules/press.ts)."
+    "town.has-paper": "A local outlet of kind newspaper in the player's market (src/core2/modules/press.ts).",
+    "talk.just-ended": "The talk is on the day of the address record, after it aired (address:airs-at-minute).",
+    "talk.next-morning": "The talk is the morning after the address record's day.",
+    "talk.by-phone": "The other person placed a phone call to the player.",
+    "them.saw-address": "They're a witness on the address record (witnessIds; today the player's own home).",
+    "them.watched-with-you": "They're a witness on the address record and in the player's household.",
+    "them.lives-with": "They're in the player's household.",
+    "them.works-with": "They hold a job with the same employer as the player.",
+    "them.neighbor-or-met": "They have a neighbor tie with the player, or the talk is a chance meeting.",
+    "them.voted-for-president": "Their ballot row for the presidential race chose the President; unknown where the world kept no ballot.",
+    "them.voted-against-president": "Their ballot row chose somebody else.",
+    "them.did-not-vote": "Their ballot row has voted false.",
+    "you.voted-for-president": "The player's own ballot row chose the President.",
+    "president.close-election": "presidencyRaces now.winnerShare is under the speech table's closeShare (inaugural-facts.ts `close`).",
+    "address.spoke-of-prices": "address:said on the address record has a point about prices (addressPoints claim).",
+    "prices.up-over-year": "The price index is above where it stood a year before (macroHistory).",
+    "storm.hit-here": "A storm row of national events reaches the player's county since the year began.",
+    "address.spoke-of-storm": "address:said names the storm and the player's state.",
+    "them.has-little-child": "A child in their family record is under school age.",
+    "them.retirement-age": "Their age is at or past full retirement age (retirement-claims engine).",
+    "them.first-election": "They were under 18 at the presidential election before this one.",
+    "them.works-for-government": "Their employer is a government on record.",
+    "them.lost-job": "Their last job ended by a layoff and they hold none.",
+    "town.one-party": "Every past race on record for a seat covering the town was won by one party.",
+    "town.one-party-is-presidents": "That party is the President's.",
+    "address.before-evening": "address:airs-at-minute on the address record is before six in the evening."
   },
   "fills": {
     "you.name": "The player's name.",
@@ -74,7 +99,11 @@
     "town.name": "The player's place name.",
     "president.first-asked": "The `to` of the first policy point the President was for, read by addressPoints from address:said on that day's address record; unknown with none.",
     "president.said-no-to": "The `about` of the first policy point the President was against, from the same record; unknown with none.",
-    "congress.years-to-election": "Years from today to the next House election."
+    "congress.years-to-election": "Years from today to the next House election.",
+    "president.one-thing-said": "The `about` of a point of address:said on that day's address record.",
+    "president.first-asked-about": "The `about` of the first policy point the President was for, from the same record.",
+    "town.state-name": "The name of the player's state.",
+    "storm.month": "The month of that storm row."
   },
   "subjects": {
     "B008c:44#25e426c4": "budget-line:highways",
@@ -1130,6 +1159,332 @@
       "says": "Or: that more people do, which is so.",
       "at": ["T001:193#77a411e0"],
       "waits": "Which of the two is so (jobs since the term began); the page reader can't split this shape yet."
+    },
+    {
+      "says": "(part)",
+      "at": ["O101:137#b4221f36", "O101:671#a160a209"],
+      "aside": true
+    },
+    {
+      "says": "(part)",
+      "at": ["O101:7#4fbe78b9"],
+      "needs": ["talk.just-ended", "them.watched-with-you"]
+    },
+    {
+      "says": "(part)",
+      "at": ["O101:138#f79c33e2"],
+      "needs": ["them.saw-address"]
+    },
+    {
+      "says": "(part)",
+      "at": ["O101:151#a44837be"],
+      "needs": ["them.saw-address", "them.voted-for-president"]
+    },
+    {
+      "says": "(part)",
+      "at": ["O101:164#76669ef7"],
+      "needs": ["them.saw-address", "them.voted-for-president"]
+    },
+    {
+      "says": "(part)",
+      "at": ["O101:177#65396b93"],
+      "needs": [
+        "them.saw-address",
+        "them.voted-against-president",
+        "!them.watched-with-you"
+      ]
+    },
+    {
+      "says": "(part)",
+      "at": ["O101:190#346d31bb"],
+      "needs": ["them.saw-address", "them.voted-against-president"]
+    },
+    {
+      "says": "(part)",
+      "at": ["O101:203#d53b848a"],
+      "needs": ["them.saw-address", "them.did-not-vote"]
+    },
+    {
+      "says": "(part)",
+      "at": ["O101:216#14008b5b"],
+      "needs": ["them.saw-address", "president.close-election"]
+    },
+    {
+      "says": "(part)",
+      "at": ["O101:229#ffc5306b"],
+      "needs": ["them.saw-address", "!president.won-majority"]
+    },
+    {
+      "says": "(part)",
+      "at": ["O101:242#203c1619"],
+      "needs": ["them.saw-address", "president.second-term"]
+    },
+    {
+      "says": "(part)",
+      "at": ["O101:255#8b234f4d"],
+      "needs": ["them.saw-address", "president.first-term"]
+    },
+    {
+      "says": "(part)",
+      "at": ["O101:281#a58bb3ea"],
+      "needs": [
+        "them.saw-address",
+        "address.spoke-of-prices",
+        "prices.up-over-year"
+      ]
+    },
+    {
+      "says": "(part)",
+      "at": ["O101:294#aa11ebb5"],
+      "needs": [
+        "them.saw-address",
+        "!address.spoke-of-prices",
+        "prices.up-over-year"
+      ]
+    },
+    {
+      "says": "(part)",
+      "at": ["O101:335#ad4bd4fd"],
+      "needs": ["them.saw-address", "storm.hit-here", "address.spoke-of-storm"]
+    },
+    {
+      "says": "(part)",
+      "at": ["O101:348#7a6bfe73"],
+      "needs": ["them.saw-address", "storm.hit-here", "!address.spoke-of-storm"]
+    },
+    {
+      "says": "(part)",
+      "at": ["O101:453#ddc8f568"],
+      "needs": [
+        "them.saw-address",
+        "them.has-little-child",
+        "!them.watched-with-you"
+      ]
+    },
+    {
+      "says": "(part)",
+      "at": ["O101:466#19d8e649"],
+      "needs": ["them.saw-address", "them.retirement-age"]
+    },
+    {
+      "says": "(part)",
+      "at": ["O101:479#b6b8a967"],
+      "needs": ["them.saw-address", "them.first-election"]
+    },
+    {
+      "says": "(part)",
+      "at": ["O101:493#0f9c228d"],
+      "needs": ["them.saw-address", "them.works-for-government"]
+    },
+    {
+      "says": "(part)",
+      "at": ["O101:519#67f9e920"],
+      "needs": ["them.saw-address"]
+    },
+    {
+      "says": "(part)",
+      "at": ["O101:532#02df3079"],
+      "needs": ["them.saw-address", "town.one-party"]
+    },
+    {
+      "says": "(part)",
+      "at": ["O101:672#4c466eff"],
+      "needs": ["them.lives-with", "talk.next-morning"]
+    },
+    {
+      "says": "(part)",
+      "at": ["O101:688#92f9600b"],
+      "needs": ["talk.by-phone"]
+    },
+    {
+      "says": "(part)",
+      "at": ["O101:691#bd30bd47"],
+      "needs": ["them.works-with"]
+    },
+    {
+      "says": "(part)",
+      "at": ["O101:694#e8c55574"],
+      "needs": ["them.neighbor-or-met"]
+    },
+    {
+      "says": "(part)",
+      "at": ["O101:711#faefdc17"],
+      "needs": ["them.lives-with"]
+    },
+    {
+      "says": "(part)",
+      "at": ["O101:268#316dfa30"],
+      "missing": "How many out of work counts as a lot; the game keeps the unemployment rate."
+    },
+    {
+      "says": "(part)",
+      "at": ["O101:307#4c15602c"],
+      "missing": "Whether what was asked for would leave this person better off."
+    },
+    {
+      "says": "(part)",
+      "at": ["O101:322#eddde243"],
+      "missing": "Whether what was asked for would leave this person worse off."
+    },
+    {
+      "says": "(part)",
+      "at": ["O101:361#7dab97d9"],
+      "missing": "A war."
+    },
+    {
+      "says": "(part)",
+      "at": ["O101:375#043a2f88"],
+      "missing": "An illness going round."
+    },
+    {
+      "says": "(part)",
+      "at": ["O101:388#e9f0efa1"],
+      "missing": "How far people trust those in charge; the game keeps approval only."
+    },
+    {
+      "says": "(part)",
+      "at": ["O101:401#3c898599"],
+      "missing": "Whether the last few years were quiet."
+    },
+    {
+      "says": "(part)",
+      "at": ["O101:414#22205849"],
+      "missing": "Whether people love the President; the game keeps the share that approves."
+    },
+    {
+      "says": "(part)",
+      "at": ["O101:427#61df2df4"],
+      "missing": "Whether people can't stand the President; the game keeps the share that disapproves."
+    },
+    {
+      "says": "(part)",
+      "at": ["O101:440#cd60cd6d"],
+      "missing": "A sentence in the address that the records contradict."
+    },
+    {
+      "says": "(part)",
+      "at": ["O101:506#e915fbe5"],
+      "missing": "A birth outside the country."
+    },
+    {
+      "says": "(part)",
+      "at": ["O101:697#ab137947"],
+      "missing": "Whether they know the player well, and whether they only saw a piece of the address."
+    },
+    {
+      "says": "One thing that was really in it.",
+      "at": ["O101:144#981d22e9", "O101:194#cdb2c839"],
+      "fills": "president.one-thing-said"
+    },
+    {
+      "says": "If you didn't, it's a LIE.",
+      "at": ["O101:154#9351def0", "O101:419#faa04656"],
+      "lie": "you.voted-for-president"
+    },
+    {
+      "says": "If they're old",
+      "at": ["O101:272#22f8062f"],
+      "needs": ["them.retirement-age"]
+    },
+    {
+      "says": "Only if they lost theirs.",
+      "at": ["O101:277#513eb0e5"],
+      "needs": ["them.lost-job"]
+    },
+    {
+      "says": "Or however long it was.",
+      "at": ["O101:306#24225f3a"],
+      "missing": "How long the address ran."
+    },
+    {
+      "says": "what they promised",
+      "at": ["O101:309#aef545cc", "O101:324#b573fe19"],
+      "fills": "president.first-asked-about"
+    },
+    {
+      "says": "the state",
+      "at": ["O101:337#2ea72d13"],
+      "fills": "town.state-name"
+    },
+    {
+      "says": "the month",
+      "at": ["O101:339#a83125c9"],
+      "fills": "storm.month"
+    },
+    {
+      "says": "If they do",
+      "at": ["O101:365#c43295de"],
+      "missing": "A war."
+    },
+    {
+      "says": "Who it is.",
+      "at": ["O101:365#c43295de"],
+      "missing": "A war."
+    },
+    {
+      "says": "If they don't",
+      "at": ["O101:366#3213beb8"],
+      "missing": "A war."
+    },
+    {
+      "says": "If it was in the daytime",
+      "at": ["O101:392#f35c60fb"],
+      "needs": ["address.before-evening"]
+    },
+    {
+      "says": "what it was",
+      "at": ["O101:442#ee867e80"],
+      "missing": "A sentence in the address that the records contradict."
+    },
+    {
+      "says": "They tell you. They're right.",
+      "at": ["O101:444#4bcf195b"],
+      "missing": "A sentence in the address that the records contradict."
+    },
+    {
+      "says": "how many",
+      "at": ["O101:468#c891eb7d"],
+      "missing": "How many of these addresses they watched."
+    },
+    {
+      "says": "If they did",
+      "at": ["O101:485#56bc82ef"],
+      "needs": ["!them.did-not-vote"]
+    },
+    {
+      "says": "If they didn't",
+      "at": ["O101:486#9167983f"],
+      "needs": ["them.did-not-vote"]
+    },
+    {
+      "says": "How long.",
+      "at": ["O101:516#6204406b"],
+      "missing": "A move into the country."
+    },
+    {
+      "says": "If it was a short one",
+      "at": ["O101:521#6da054c8"],
+      "missing": "How long the address ran."
+    },
+    {
+      "says": "If it's the President's party that wins there",
+      "at": ["O101:536#08ae70eb"],
+      "needs": ["town.one-party-is-presidents"]
+    },
+    {
+      "says": "If it's the other one",
+      "at": ["O101:537#1c6ffd9e"],
+      "needs": ["!town.one-party-is-presidents"]
+    },
+    {
+      "says": "You tell them, or you say you don't know yet.",
+      "at": ["O101:704#67e51250"],
+      "waits": "Replies the page leaves to what the player has said before."
+    },
+    {
+      "says": "They pick up their phone, or a plate, and that's the end of it.",
+      "at": ["O101:713#b509902a"],
+      "shown": true
     },
     {
       "says": "It's all right to leave. You found out where it is, and that's all.",

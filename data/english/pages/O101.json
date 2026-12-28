@@ -1,0 +1,7486 @@
+{
+  "code": "O101",
+  "text": "0853c0baba92d387",
+  "paragraphs": 714,
+  "left": [1, 2, 3, 4, 5, 714],
+  "parts": [
+    {
+      "id": "HOW IT COMES UP",
+      "at": 6,
+      "level": 1,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "HOW IT COMES UP / A1. IT JUST ENDED, AND YOU WATCHED IT TOGETHER",
+      "at": 7,
+      "level": 2,
+      "notes": [
+        {
+          "at": 8,
+          "text": "Has to be true: It just ended. They watched it with you."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 9,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Well, that's that."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 10,
+              "bits": [
+                {
+                  "say": "\"What did you think?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 11,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I don't know. Let me think about it for a minute."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 12,
+              "bits": [
+                {
+                  "say": "\"It was long.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 13,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "It was. My foot's asleep."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 14,
+              "bits": [
+                {
+                  "say": "\"Is there anything else on?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 15,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I'll look."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 16,
+              "bits": [
+                {
+                  "say": "\"I'm glad that's over.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 17,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Me, too."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 18,
+              "bits": []
+            },
+            {
+              "at": 19,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I'm going to turn it down."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "HOW IT COMES UP / A2. IT JUST ENDED, AND THEY WERE IN THE OTHER ROOM",
+      "at": 20,
+      "level": 2,
+      "notes": [
+        {
+          "at": 21,
+          "text": "Has to be true: It just ended. They live with you. They didn't see it."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 22,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Is it over?"
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 23,
+              "bits": [
+                {
+                  "say": "\"Yeah. It just ended.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 24,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I could hear it a little. I wasn't really listening."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 25,
+              "bits": [
+                {
+                  "say": "\"You missed it.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 26,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I know. I had stuff to do."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 27,
+              "bits": [
+                {
+                  "say": "\"You didn't want to watch it?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 28,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Not really."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 29,
+              "bits": [
+                {
+                  "say": "\"Come sit down.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 30,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Okay. I'm done in here, anyway."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 31,
+              "bits": []
+            },
+            {
+              "at": 32,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I'll take that as a yes."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "HOW IT COMES UP / A3. THE NEXT MORNING, AND YOU WATCHED IT TOGETHER",
+      "at": 33,
+      "level": 2,
+      "notes": [
+        {
+          "at": 34,
+          "text": "Has to be true: It's the next morning. They watched it with you, and neither of you said a word about it last night. If you use this one, nobody else at home brings it up."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 35,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Good morning. So what did you think of it? We never talked about it."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 36,
+              "bits": [
+                {
+                  "say": "\"The speech? It was all right.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 37,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Yeah?"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 38,
+              "bits": [
+                {
+                  "say": "\"I don't know yet.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 39,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Well, I've been thinking about it."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 40,
+              "bits": [
+                {
+                  "say": "\"You first.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 41,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Okay."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 42,
+              "bits": [
+                {
+                  "say": "\"Can I wake up first?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 43,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "There's coffee. I'll talk, and you drink it."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 44,
+              "bits": []
+            },
+            {
+              "at": 45,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I'll go first, then."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "HOW IT COMES UP / A4. THE NEXT MORNING, AND THEY DIDN'T SEE IT",
+      "at": 46,
+      "level": 2,
+      "notes": [
+        {
+          "at": 47,
+          "text": "Has to be true: It's the next morning. They live with you. They didn't see it."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 48,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Hey. How was the speech?"
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 49,
+              "bits": [
+                {
+                  "say": "\"It was okay.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 50,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Just okay?"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 51,
+              "bits": [
+                {
+                  "say": "\"Why didn't you watch it?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 52,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I just didn't get to it."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 53,
+              "bits": [
+                {
+                  "say": "\"I'll tell you about it later.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 54,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Okay. I've got to get ready, anyway."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 55,
+              "bits": [
+                {
+                  "say": "\"I turned it off.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 56,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "That bad?"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 57,
+              "bits": []
+            },
+            {
+              "at": 58,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "You don't have to tell me now."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "HOW IT COMES UP / A5. A FRIEND, OR YOUR FAMILY, CALLS",
+      "at": 59,
+      "level": 2,
+      "notes": [
+        {
+          "at": 60,
+          "text": "Has to be true: They call you. They don't live with you. They saw it."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 61,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Hi. Did you watch it last night?"
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 62,
+              "bits": [
+                {
+                  "say": "\"The speech? Yeah.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 63,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Me, too."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 64,
+              "bits": [
+                {
+                  "say": "\"Watch what?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 65,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "The President. The speech."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 66,
+              "bits": [
+                {
+                  "say": "\"Some of it.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 67,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "That's more than most people."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 68,
+              "bits": [
+                {
+                  "say": "\"No.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 69,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "You didn't? I thought you'd be the one person who did."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 70,
+              "bits": []
+            },
+            {
+              "at": 71,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Are you there? Did I wake you up?"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "HOW IT COMES UP / A6. AT WORK",
+      "at": 72,
+      "level": 2,
+      "notes": [
+        {
+          "at": 73,
+          "text": "Has to be true: You work together. They saw it."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 74,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Hey. Did you see the speech?"
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 75,
+              "bits": [
+                {
+                  "say": "\"Yeah. Did you?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 76,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Yeah. I watched it at home."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 77,
+              "bits": [
+                {
+                  "say": "\"I saw the end of it.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 78,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Well, that's some of it."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 79,
+              "bits": [
+                {
+                  "say": "\"I try not to talk about that at work.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 80,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Okay. I'll say one thing, and then I'll quit."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 81,
+              "bits": [
+                {
+                  "say": "\"No. Was it good?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 82,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I'll tell you what I thought."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 83,
+              "bits": []
+            },
+            {
+              "at": 84,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "You look tired."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "HOW IT COMES UP / A7. A NEIGHBOR",
+      "at": 85,
+      "level": 2,
+      "notes": [
+        {
+          "at": 86,
+          "text": "Has to be true: They live near you. They saw it."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 87,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Morning. Did you see the speech?"
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 88,
+              "bits": [
+                {
+                  "say": "\"I did.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 89,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I thought so. Your light was on."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 90,
+              "bits": [
+                {
+                  "say": "\"No. I missed it.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 91,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Well, I saw it."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 92,
+              "bits": [
+                {
+                  "say": "\"Good morning. How are you?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 93,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I'm all right. I keep thinking about that speech."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 94,
+              "bits": [
+                {
+                  "say": "\"I've got to run.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 95,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Okay. This won't take a minute."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 96,
+              "bits": []
+            },
+            {
+              "at": 97,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "It's cold out here. "
+                },
+                {
+                  "note": "Or whatever it is.",
+                  "mark": "["
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "HOW IT COMES UP / A10. SOMEBODY YOU RAN INTO",
+      "at": 98,
+      "level": 2,
+      "notes": [
+        {
+          "at": 99,
+          "text": "Has to be true: You ran into them. They saw it."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 100,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Did you watch that speech?"
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 101,
+              "bits": [
+                {
+                  "say": "\"I did.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 102,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I did, too."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 103,
+              "bits": [
+                {
+                  "say": "\"Not all of it.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 104,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "No? I saw the whole thing."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 105,
+              "bits": [
+                {
+                  "say": "\"Do I know you?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 106,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "No. I'm just talking. "
+                    },
+                    {
+                      "note": "",
+                      "mark": "[",
+                      "swaps": [
+                        {
+                          "when": "If you've met",
+                          "bits": [
+                            {
+                              "say": "\"We met one time. You wouldn't remember.\""
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 107,
+              "bits": [
+                {
+                  "say": "\"I'm in kind of a hurry.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 108,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Okay. I'll walk with you."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 109,
+              "bits": []
+            },
+            {
+              "at": 110,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Sorry. I've been asking everybody."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "HOW IT COMES UP / A8. SOMEBODY WHO HEARD ABOUT IT",
+      "at": 111,
+      "level": 2,
+      "notes": [
+        {
+          "at": 112,
+          "text": "Has to be true: They only heard about it. They don't live with you."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 113,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I heard the President said something last night. I didn't see it."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 114,
+              "bits": [
+                {
+                  "say": "\"What did you hear?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 115,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Somebody was talking about it at the store. I only got part of it."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 116,
+              "bits": [
+                {
+                  "say": "\"It was a speech. They do one when they start.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 117,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Oh, right."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 118,
+              "bits": [
+                {
+                  "say": "\"I missed some of it, too.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 119,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Okay. So it's not just me."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 120,
+              "bits": [
+                {
+                  "say": "\"It was pretty long.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 121,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "They always are."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 122,
+              "bits": []
+            },
+            {
+              "at": 123,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I don't really keep up with it."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "HOW IT COMES UP / A9. SOMEBODY WHO SAW A PIECE OF IT",
+      "at": 124,
+      "level": 2,
+      "notes": [
+        {
+          "at": 125,
+          "text": "Has to be true: They only saw a video of part of it. They don't live with you."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 126,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Somebody sent me a piece of that speech. Did you see the whole thing?"
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 127,
+              "bits": [
+                {
+                  "say": "\"Yeah.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 128,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I only saw about ten seconds."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 129,
+              "bits": [
+                {
+                  "say": "\"No. What was it?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 130,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "It was the part about "
+                    },
+                    {
+                      "blank": "the part that got sent around"
+                    },
+                    {
+                      "say": "."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 131,
+              "bits": [
+                {
+                  "say": "\"Who sent it to you?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 132,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "My cousin. He sends me one every day."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 133,
+              "bits": [
+                {
+                  "say": "\"The rest of it was better.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 134,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Was it? I'll have to look."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 135,
+              "bits": []
+            },
+            {
+              "at": 136,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I'll find it. Hang on."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY THOUGHT",
+      "at": 137,
+      "level": 1,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY THOUGHT / B1. PLAIN",
+      "at": 138,
+      "level": 2,
+      "notes": [
+        {
+          "at": 139,
+          "text": "Has to be true: They saw it."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 140,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "It was all right, I guess. I don't remember a lot of it."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 141,
+              "bits": [
+                {
+                  "say": "\"Me, neither.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 142,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "There was something in the middle I liked. It's gone now."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 143,
+              "bits": [
+                {
+                  "say": "\"What do you remember?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 144,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "blank": "One thing that was really in it."
+                    },
+                    {
+                      "say": " That's about it."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 145,
+              "bits": [
+                {
+                  "say": "\"It wasn't that long ago.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 146,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I know. I was half asleep."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 147,
+              "bits": [
+                {
+                  "say": "\"I thought it was good.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 148,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "It was fine. I'm not saying it wasn't."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 149,
+              "bits": []
+            },
+            {
+              "at": 150,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "They're all kind of the same to me."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY THOUGHT / B2. THEY VOTED FOR THIS ONE, AND THEY'RE HAPPY",
+      "at": 151,
+      "level": 2,
+      "notes": [
+        {
+          "at": 152,
+          "text": "Has to be true: They saw it. They voted for this President."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 153,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I voted for that one, and I'm glad I did."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 154,
+              "bits": [
+                {
+                  "say": "\"I did, too.\" "
+                },
+                {
+                  "note": "If you didn't, it's a LIE.",
+                  "mark": "["
+                }
+              ],
+              "then": [
+                {
+                  "at": 155,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I thought so."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 156,
+              "bits": [
+                {
+                  "say": "\"I didn't.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 157,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I know. That's okay. You'll see."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 158,
+              "bits": [
+                {
+                  "say": "\"What did you like about it?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 159,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I believed it. I don't believe most of them."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 160,
+              "bits": [
+                {
+                  "say": "\"It was only a speech.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 161,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "You've got to start somewhere."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 162,
+              "bits": []
+            },
+            {
+              "at": 163,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I've got a good feeling about it."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY THOUGHT / B3. THEY VOTED FOR THIS ONE, AND THEY'RE NOT SURE",
+      "at": 164,
+      "level": 2,
+      "notes": [
+        {
+          "at": 165,
+          "text": "Has to be true: They saw it. They voted for this President."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 166,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I voted for that one. I thought I'd feel better about it."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 167,
+              "bits": [
+                {
+                  "say": "\"What's wrong?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 168,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Nothing's wrong. It just didn't sound like the same person."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 169,
+              "bits": [
+                {
+                  "say": "\"Give it some time.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 170,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I will. It's been one day."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 171,
+              "bits": [
+                {
+                  "say": "\"I could've told you that.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 172,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Please don't."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 173,
+              "bits": [
+                {
+                  "say": "\"At least you voted.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 174,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Yeah. I did."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 175,
+              "bits": []
+            },
+            {
+              "at": 176,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Maybe I was just tired."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY THOUGHT / B4. THEY VOTED FOR THE OTHER ONE, AND THEY COULDN'T WATCH",
+      "at": 177,
+      "level": 2,
+      "notes": [
+        {
+          "at": 178,
+          "text": "Has to be true: They saw it. They voted for the other one. Don't use it if: They watched it with you."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 179,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I turned it off twice. Then I turned it back on."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 180,
+              "bits": [
+                {
+                  "say": "\"Why'd you turn it back on?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 181,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I wanted to know what they were going to say about us."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 182,
+              "bits": [
+                {
+                  "say": "\"I would've left it off.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 183,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I should have."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 184,
+              "bits": [
+                {
+                  "say": "\"It wasn't that bad.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 185,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I guess not. I just can't listen to that voice for four years."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 186,
+              "bits": [
+                {
+                  "say": "\"Your side lost. It happens.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 187,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I know we lost. I don't need you to tell me."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 188,
+              "bits": []
+            },
+            {
+              "at": 189,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I'll get used to it, I guess."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY THOUGHT / B5. THEY VOTED FOR THE OTHER ONE, AND THEY LIKED SOME OF IT",
+      "at": 190,
+      "level": 2,
+      "notes": [
+        {
+          "at": 191,
+          "text": "Has to be true: They saw it. They voted for the other one."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 192,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I didn't vote for that one. I didn't hate it, though."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 193,
+              "bits": [
+                {
+                  "say": "\"What did you like?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 194,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "blank": "One thing that was really in it."
+                    },
+                    {
+                      "say": " I'd be for that."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 195,
+              "bits": [
+                {
+                  "say": "\"So you've changed your mind?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 196,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "No. I just said I didn't hate it."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 197,
+              "bits": [
+                {
+                  "say": "\"I won't tell anybody.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 198,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Good."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 199,
+              "bits": [
+                {
+                  "say": "\"Would you vote for them next time?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 200,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Ask me next time."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 201,
+              "bits": []
+            },
+            {
+              "at": 202,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I'm trying to be fair about it."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY THOUGHT / B6. THEY DIDN'T VOTE",
+      "at": 203,
+      "level": 2,
+      "notes": [
+        {
+          "at": 204,
+          "text": "Has to be true: They saw it. They didn't vote."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 205,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I didn't vote for either one. I kind of wish I had, now."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 206,
+              "bits": [
+                {
+                  "say": "\"Which one would you have picked?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 207,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I don't know. That's why I didn't."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 208,
+              "bits": [
+                {
+                  "say": "\"You can do it next time.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 209,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Yeah. Four years. I'll forget by then."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 210,
+              "bits": [
+                {
+                  "say": "\"One vote wouldn't have changed it.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 211,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "That's what I told my sister. She got mad at me."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 212,
+              "bits": [
+                {
+                  "say": "\"Why didn't you?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 213,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I had to work, and then it was over."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 214,
+              "bits": []
+            },
+            {
+              "at": 215,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I just forgot what day it was."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY THOUGHT / B7. IT WAS CLOSE",
+      "at": 216,
+      "level": 2,
+      "notes": [
+        {
+          "at": 217,
+          "text": "Has to be true: It was really close. They saw it."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 218,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "It was so close. I keep thinking about the people who lost."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 219,
+              "bits": [
+                {
+                  "say": "\"What about them?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 220,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "They're all sitting at home, too. Half the country is."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 221,
+              "bits": [
+                {
+                  "say": "\"Somebody's got to lose.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 222,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I know. It just doesn't feel over."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 223,
+              "bits": [
+                {
+                  "say": "\"They should've voted more.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 224,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I think they all voted."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 225,
+              "bits": [
+                {
+                  "say": "\"Did you stay up for it? In November?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 226,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Till three. I was no good the next day."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 227,
+              "bits": []
+            },
+            {
+              "at": 228,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I hope people let it go."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY THOUGHT / B8. MOST PEOPLE VOTED FOR SOMEBODY ELSE",
+      "at": 229,
+      "level": 2,
+      "notes": [
+        {
+          "at": 230,
+          "text": "Has to be true: The President got less than half the votes. They saw it."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 231,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Did you notice they never said how many people voted for somebody else?"
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 232,
+              "bits": [
+                {
+                  "say": "\"How many was it?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 233,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "More than half."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 234,
+              "bits": [
+                {
+                  "say": "\"You wouldn't say it, either.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 235,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "No, I guess I wouldn't."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 236,
+              "bits": [
+                {
+                  "say": "\"They still won.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 237,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I know they did. I'm just saying."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 238,
+              "bits": [
+                {
+                  "say": "\"I didn't notice.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 239,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I did."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 240,
+              "bits": []
+            },
+            {
+              "at": 241,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "It was kind of strange, that's all."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY THOUGHT / B9. IT'S THE SAME ONE AGAIN",
+      "at": 242,
+      "level": 2,
+      "notes": [
+        {
+          "at": 243,
+          "text": "Has to be true: It's the President's second term. They saw it."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 244,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "It's the same one. I don't know why I watched it."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 245,
+              "bits": [
+                {
+                  "say": "\"Was it any different?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 246,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "A little grayer."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 247,
+              "bits": [
+                {
+                  "say": "\"I like that it's the same one.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 248,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I don't mind it. I know what I'm getting."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 249,
+              "bits": [
+                {
+                  "say": "\"I was hoping for somebody new.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 250,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "A lot of people were."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 251,
+              "bits": [
+                {
+                  "say": "\"What do you think they'll do this time?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 252,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Whatever they didn't get to, I guess."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 253,
+              "bits": []
+            },
+            {
+              "at": 254,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Four more years."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY THOUGHT / B10. IT'S A NEW ONE",
+      "at": 255,
+      "level": 2,
+      "notes": [
+        {
+          "at": 256,
+          "text": "Has to be true: It's the President's first term. They saw it."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 257,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "It's going to be strange, saying that name."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 258,
+              "bits": [
+                {
+                  "say": "\"You'll get used to it.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 259,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I still call the last one the President."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 260,
+              "bits": [
+                {
+                  "say": "\"I like the new one.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 261,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I don't know enough yet."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 262,
+              "bits": [
+                {
+                  "say": "\"I miss the old one.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 263,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Do you? I don't know if I do."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 264,
+              "bits": [
+                {
+                  "say": "\"They looked nervous.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 265,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I'd be, too."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 266,
+              "bits": []
+            },
+            {
+              "at": 267,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I guess that's who it is now."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY THOUGHT / B11. JOBS WERE IN IT, AND SOMEBODY'S OUT OF WORK",
+      "at": 268,
+      "level": 2,
+      "notes": [
+        {
+          "at": 269,
+          "text": "Has to be true: The President talked about jobs. A lot of people are out of work. They saw it."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 270,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "They said they're going to bring the jobs back. I've heard that before."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 271,
+              "bits": [
+                {
+                  "say": "\"When?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 272,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Every time. I was in high school the first time I heard it. "
+                    },
+                    {
+                      "note": "",
+                      "mark": "[",
+                      "swaps": [
+                        {
+                          "when": "If they're old",
+                          "bits": [
+                            {
+                              "say": "\"I had brown hair.\""
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 273,
+              "bits": [
+                {
+                  "say": "\"Maybe they will.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 274,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I hope so. I'd be the first one in line."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 275,
+              "bits": [
+                {
+                  "say": "\"Did they say how?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 276,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "No. I was waiting for that part."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 277,
+              "bits": [
+                {
+                  "say": "\"Are you looking?\" "
+                },
+                {
+                  "note": "Only if they lost theirs.",
+                  "mark": "["
+                }
+              ],
+              "then": [
+                {
+                  "at": 278,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I'm always looking."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 279,
+              "bits": []
+            },
+            {
+              "at": 280,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "It'd be nice, though."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY THOUGHT / B12. PRICES WERE IN IT",
+      "at": 281,
+      "level": 2,
+      "notes": [
+        {
+          "at": 282,
+          "text": "Has to be true: The President talked about prices. Prices are up. They saw it."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 283,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "They said prices are too high. I could've told them that."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 284,
+              "bits": [
+                {
+                  "say": "\"Did they say what they'd do about it?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 285,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Not that I heard. I was adding up my receipts."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 286,
+              "bits": [
+                {
+                  "say": "\"At least they know.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 287,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I guess. I'd like them to do something about it."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 288,
+              "bits": [
+                {
+                  "say": "\"It's not something they can fix in a day.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 289,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I know. I'd take a month."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 290,
+              "bits": [
+                {
+                  "say": "\"I thought that part was good.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 291,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "It was. I just want to see it at the store."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 292,
+              "bits": []
+            },
+            {
+              "at": 293,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I've got to go to the store later. I'm not looking forward to it."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY THOUGHT / B13. PRICES ARE UP, AND THEY NEVER SAID IT",
+      "at": 294,
+      "level": 2,
+      "notes": [
+        {
+          "at": 295,
+          "text": "Has to be true: The President didn't talk about prices. Prices are up. They saw it."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 296,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I kept waiting for them to say something about what things cost."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 297,
+              "bits": [
+                {
+                  "say": "\"Me, too.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 298,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Right? It's all anybody talks about."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 299,
+              "bits": [
+                {
+                  "say": "\"Maybe they forgot.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 300,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "How do you forget that?"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 301,
+              "bits": [
+                {
+                  "say": "\"They can't talk about everything.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 302,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "No. That's the one, though."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 303,
+              "bits": [
+                {
+                  "say": "\"They don't buy their own groceries.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 304,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I guess they don't."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 305,
+              "bits": []
+            },
+            {
+              "at": 306,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "It was a whole hour. "
+                },
+                {
+                  "note": "Or however long it was.",
+                  "mark": "["
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY THOUGHT / B14. THEY PROMISED SOMETHING, AND IT'S SOMETHING THIS PERSON WANTS",
+      "at": 307,
+      "level": 2,
+      "notes": [
+        {
+          "at": 308,
+          "text": "Has to be true: The President promised something. This person would be better off with it. They saw it."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 309,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Did you hear the part about "
+                },
+                {
+                  "blank": "what they promised"
+                },
+                {
+                  "say": "? That's me. I'd get that."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 310,
+              "bits": [
+                {
+                  "say": "\"That'd be great.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 311,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I know. I don't want to get my hopes up."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 312,
+              "bits": [
+                {
+                  "say": "\"They'd have to pass it first.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 313,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Who would?"
+                    }
+                  ]
+                },
+                {
+                  "at": 314,
+                  "who": "You",
+                  "bits": [
+                    {
+                      "say": "Congress."
+                    }
+                  ]
+                },
+                {
+                  "at": 315,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Oh. So it's not for sure."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 316,
+              "bits": [
+                {
+                  "say": "\"What would you do with it?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 317,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I'd pay off my card."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 318,
+              "bits": [
+                {
+                  "say": "\"I wouldn't count on it.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 319,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I'm not. I'm just saying it'd be nice."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 320,
+              "bits": []
+            },
+            {
+              "at": 321,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I wrote it down."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY THOUGHT / B15. THEY PROMISED SOMETHING, AND IT'D COST THIS PERSON",
+      "at": 322,
+      "level": 2,
+      "notes": [
+        {
+          "at": 323,
+          "text": "Has to be true: The President promised something. This person would be worse off with it. They saw it."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 324,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "That thing about "
+                },
+                {
+                  "blank": "what they promised"
+                },
+                {
+                  "say": ". Who's going to pay for that? Me."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 325,
+              "bits": [
+                {
+                  "say": "\"How much would it be?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 326,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I don't know. They didn't say that part."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 327,
+              "bits": [
+                {
+                  "say": "\"It'd help a lot of people.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 328,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I know it would. It wouldn't help me."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 329,
+              "bits": [
+                {
+                  "say": "\"It might not pass.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 330,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I hope it doesn't. I feel bad saying that."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 331,
+              "bits": [
+                {
+                  "say": "\"You can afford it.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 332,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "You don't know what I can afford."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 333,
+              "bits": []
+            },
+            {
+              "at": 334,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I'm not mad. I just wish they'd ask first."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY THOUGHT / B16. THE STORM WAS IN IT",
+      "at": 335,
+      "level": 2,
+      "notes": [
+        {
+          "at": 336,
+          "text": "Has to be true: A storm hit here, and the President talked about it. They saw it."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 337,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "They said our name. Did you hear that? They said "
+                },
+                {
+                  "blank": "the state"
+                },
+                {
+                  "say": "."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 338,
+              "bits": [
+                {
+                  "say": "\"What did they say?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 339,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "That they'd help us put it back. My roof's been blue since "
+                    },
+                    {
+                      "blank": "the month"
+                    },
+                    {
+                      "say": "."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 340,
+              "bits": [
+                {
+                  "say": "\"It made me feel better.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 341,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Me, too. I didn't think it would."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 342,
+              "bits": [
+                {
+                  "say": "\"They say that everywhere.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 343,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Maybe. They said it here, though."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 344,
+              "bits": [
+                {
+                  "say": "\"Somebody ought to come and look at it.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 345,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I'd like that. I'd show them all of it."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 346,
+              "bits": []
+            },
+            {
+              "at": 347,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I called my brother. He heard it, too."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY THOUGHT / B17. THE STORM WASN'T IN IT",
+      "at": 348,
+      "level": 2,
+      "notes": [
+        {
+          "at": 349,
+          "text": "Has to be true: A storm hit here, and the President didn't talk about it. They saw it."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 350,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "They didn't say anything about us. The storm. Nothing."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 351,
+              "bits": [
+                {
+                  "say": "\"Maybe they don't know how bad it is.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 352,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "It was on the news for a week."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 353,
+              "bits": [
+                {
+                  "say": "\"There's a lot of country.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 354,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I know. I just thought they'd say it."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 355,
+              "bits": [
+                {
+                  "say": "\"I noticed that, too.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 356,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Okay. I thought maybe I missed it when I got up."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 357,
+              "bits": [
+                {
+                  "say": "\"Would it have helped?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 358,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "No. I'd have liked it, though."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 359,
+              "bits": []
+            },
+            {
+              "at": 360,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I turned it up so I wouldn't miss it."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY THOUGHT / B18. THERE'S A WAR",
+      "at": 361,
+      "level": 2,
+      "notes": [
+        {
+          "at": 362,
+          "text": "Has to be true: There's a war. They saw it."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 363,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "When they got to the war, I had to get up and walk around."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 364,
+              "bits": [
+                {
+                  "say": "\"Do you know somebody over there?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 365,
+                  "who": "Them",
+                  "lead": "If they do",
+                  "bits": [
+                    {
+                      "say": "Yeah. "
+                    },
+                    {
+                      "blank": "Who it is."
+                    },
+                    {
+                      "say": " I don't like to watch it."
+                    }
+                  ]
+                },
+                {
+                  "at": 366,
+                  "who": "Them",
+                  "lead": "If they don't",
+                  "bits": [
+                    {
+                      "say": "No. I don't know why it got to me."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 367,
+              "bits": [
+                {
+                  "say": "\"Did they say when it'd be over?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 368,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "No. I listened for that."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 369,
+              "bits": [
+                {
+                  "say": "\"I didn't like that part, either.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 370,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "No."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 371,
+              "bits": [
+                {
+                  "say": "\"They had to say something about it.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 372,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I know they did."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 373,
+              "bits": []
+            },
+            {
+              "at": 374,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I came back for the end."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY THOUGHT / B19. PEOPLE ARE GETTING SICK",
+      "at": 375,
+      "level": 2,
+      "notes": [
+        {
+          "at": 376,
+          "text": "Has to be true: People are getting sick. They saw it."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 377,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "There was hardly anybody there. Did you see all those empty chairs?"
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 378,
+              "bits": [
+                {
+                  "say": "\"They didn't want people to get sick.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 379,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I know. It just looked sad."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 380,
+              "bits": [
+                {
+                  "say": "\"I'd have stayed home, too.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 381,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I've been trying to."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 382,
+              "bits": [
+                {
+                  "say": "\"It's going to be over soon.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 383,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Did they say that? I didn't hear them say that."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 384,
+              "bits": [
+                {
+                  "say": "\"I didn't notice.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 385,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I couldn't look at anything else."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 386,
+              "bits": []
+            },
+            {
+              "at": 387,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "They had them all spread out."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY THOUGHT / B20. NOBODY TRUSTS ANYBODY IN CHARGE",
+      "at": 388,
+      "level": 2,
+      "notes": [
+        {
+          "at": 389,
+          "text": "Has to be true: Hardly anybody trusts the people in charge. They saw it."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 390,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I listened to the whole thing, and I didn't believe a word of it."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 391,
+              "bits": [
+                {
+                  "say": "\"Not any of it?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 392,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I believed the \"good evening.\" "
+                    },
+                    {
+                      "note": "",
+                      "mark": "[",
+                      "swaps": [
+                        {
+                          "when": "If it was in the daytime",
+                          "bits": [
+                            {
+                              "say": "\"I believed the 'thank you.'\""
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 393,
+              "bits": [
+                {
+                  "say": "\"Then why'd you watch it?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 394,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I don't know. I keep thinking one of them's going to surprise me."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 395,
+              "bits": [
+                {
+                  "say": "\"I believed some of it.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 396,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Good. Somebody should."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 397,
+              "bits": [
+                {
+                  "say": "\"You're not the only one.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 398,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "No. That's what worries me."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 399,
+              "bits": []
+            },
+            {
+              "at": 400,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I used to love those things."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY THOUGHT / B21. A QUIET YEAR",
+      "at": 401,
+      "level": 2,
+      "notes": [
+        {
+          "at": 402,
+          "text": "Has to be true: It's been a quiet few years. They saw it."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 403,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "It was kind of boring, wasn't it?"
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 404,
+              "bits": [
+                {
+                  "say": "\"Boring's good.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 405,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I guess it is."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 406,
+              "bits": [
+                {
+                  "say": "\"I liked it.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 407,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I didn't say I didn't like it."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 408,
+              "bits": [
+                {
+                  "say": "\"What did you want them to say?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 409,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Nothing. I'm happy. I just fell asleep."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 410,
+              "bits": [
+                {
+                  "say": "\"I looked at my phone for most of it.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 411,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "So did I."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 412,
+              "bits": []
+            },
+            {
+              "at": 413,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "My mother used to say, \"No news is good news.\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY THOUGHT / B22. THEY LOVE THIS PRESIDENT, AND SO DOES EVERYBODY",
+      "at": 414,
+      "level": 2,
+      "notes": [
+        {
+          "at": 415,
+          "text": "Has to be true: A lot of people love the President. They voted for this President. They saw it."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 416,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I cried a little. I'm not going to lie."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 417,
+              "bits": [
+                {
+                  "say": "\"At what part?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 418,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "When they brought the family out."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 419,
+              "bits": [
+                {
+                  "say": "\"Me, too.\" "
+                },
+                {
+                  "note": "If you didn't, it's a LIE.",
+                  "mark": "["
+                }
+              ],
+              "then": [
+                {
+                  "at": 420,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I'm glad it wasn't just me."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 421,
+              "bits": [
+                {
+                  "say": "\"Over a speech?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 422,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I know. Don't tell anybody."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 423,
+              "bits": [
+                {
+                  "say": "\"I don't get it.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 424,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "That's okay. You don't have to."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 425,
+              "bits": []
+            },
+            {
+              "at": 426,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I'm going to be a mess for four years."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY THOUGHT / B23. NOBODY CAN STAND THIS PRESIDENT",
+      "at": 427,
+      "level": 2,
+      "notes": [
+        {
+          "at": 428,
+          "text": "Has to be true: A lot of people can't stand the President. It's the President's second term. They saw it."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 429,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Did you hear people yelling during it? On the TV?"
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 430,
+              "bits": [
+                {
+                  "say": "\"What were they yelling?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 431,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I couldn't make it out. They cut away from it."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 432,
+              "bits": [
+                {
+                  "say": "\"Good for them.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 433,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I don't know. It's still the President."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 434,
+              "bits": [
+                {
+                  "say": "\"They shouldn't do that.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 435,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I don't think so, either. I get why they did, though."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 436,
+              "bits": [
+                {
+                  "say": "\"I missed that.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 437,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "It was right at the start."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 438,
+              "bits": []
+            },
+            {
+              "at": 439,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I've never heard that before at one of those."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY THOUGHT / B24. THEY SAID SOMETHING THAT ISN'T TRUE",
+      "at": 440,
+      "level": 2,
+      "notes": [
+        {
+          "at": 441,
+          "text": "Has to be true: The President said something that wasn't so, and somebody could look it up. They saw it."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 442,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "There was one thing in there that wasn't true. About "
+                },
+                {
+                  "blank": "what it was"
+                },
+                {
+                  "say": ". I looked it up."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 443,
+              "bits": [
+                {
+                  "say": "\"What did you find?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 444,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "note": "They tell you. They're right.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 445,
+              "bits": [
+                {
+                  "say": "\"Maybe they made a mistake.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 446,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Maybe. Somebody wrote it down for them, though."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 447,
+              "bits": [
+                {
+                  "say": "\"They all do that.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 448,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I know. I still look it up."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 449,
+              "bits": [
+                {
+                  "say": "\"I believed it.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 450,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "So did I, till I looked."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 451,
+              "bits": []
+            },
+            {
+              "at": 452,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I don't know who you're supposed to tell."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY THOUGHT / B25. THEY'VE GOT A LITTLE KID",
+      "at": 453,
+      "level": 2,
+      "notes": [
+        {
+          "at": 454,
+          "text": "Has to be true: They've got a little kid. They saw it. Don't use it if: They watched it with you."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 455,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "My kid asked me if that was the boss of everybody."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 456,
+              "bits": [
+                {
+                  "say": "\"What did you say?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 457,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I said, \"Kind of.\""
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 458,
+              "bits": [
+                {
+                  "say": "\"That's cute.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 459,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Then I got asked who the boss of the President is. I didn't have anything for that."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 460,
+              "bits": [
+                {
+                  "say": "\"Aren't they a little young for it?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 461,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "It was that or go to bed. You know which one wins."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 462,
+              "bits": [
+                {
+                  "say": "\"I'd like to know, too.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 463,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Me, too."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 464,
+              "bits": []
+            },
+            {
+              "at": 465,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "We only got through half of it."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY THOUGHT / B26. SOMEBODY OLD",
+      "at": 466,
+      "level": 2,
+      "notes": [
+        {
+          "at": 467,
+          "text": "Has to be true: They're old. They saw it."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 468,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "That's "
+                },
+                {
+                  "blank": "how many"
+                },
+                {
+                  "say": " of them I've seen now. I can remember the first one I saw."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 469,
+              "bits": [
+                {
+                  "say": "\"Who was the best one?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 470,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "The one I was twenty-five for."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 471,
+              "bits": [
+                {
+                  "say": "\"How was this one?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 472,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Middle."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 473,
+              "bits": [
+                {
+                  "say": "\"You remember all of them?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 474,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I remember where I was sitting."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 475,
+              "bits": [
+                {
+                  "say": "\"Do they get any better?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 476,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "The TVs do."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 477,
+              "bits": []
+            },
+            {
+              "at": 478,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "My father wouldn't let us talk during it."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY THOUGHT / B27. SOMEBODY YOUNG",
+      "at": 479,
+      "level": 2,
+      "notes": [
+        {
+          "at": 480,
+          "text": "Has to be true: They're young. They saw it."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 481,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "That's the first one I ever watched all the way through."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 482,
+              "bits": [
+                {
+                  "say": "\"What did you think?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 483,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "It was longer than I thought. I kind of liked it."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 484,
+              "bits": [
+                {
+                  "say": "\"Did you vote?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 485,
+                  "who": "Them",
+                  "lead": "If they did",
+                  "bits": [
+                    {
+                      "say": "Yeah. It was my first time."
+                    }
+                  ]
+                },
+                {
+                  "at": 486,
+                  "who": "Them",
+                  "lead": "If they didn't",
+                  "bits": [
+                    {
+                      "say": "No. I'm going to, though."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 487,
+              "bits": [
+                {
+                  "say": "\"Why this one?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 488,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I don't know. It felt like I should."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 489,
+              "bits": [
+                {
+                  "say": "\"I didn't watch one till I was thirty.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 490,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Really? Did you miss anything?"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 491,
+              "bits": []
+            },
+            {
+              "at": 492,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "My friends were all texting about it."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY THOUGHT / B28. SOMEBODY WHO WORKS FOR THE GOVERNMENT",
+      "at": 493,
+      "level": 2,
+      "notes": [
+        {
+          "at": 494,
+          "text": "Has to be true: They work for the government. They saw it."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 495,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I work for them, so I listened pretty close. I still don't know if I've got a job."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 496,
+              "bits": [
+                {
+                  "say": "\"Did they say anything about it?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 497,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Something about \"doing more with less.\" That's never good."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 498,
+              "bits": [
+                {
+                  "say": "\"They can't let everybody go.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 499,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "No. Just the new ones. I'm kind of new."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 500,
+              "bits": [
+                {
+                  "say": "\"What would you do?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 501,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Go back to school, maybe. I don't know."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 502,
+              "bits": [
+                {
+                  "say": "\"I'm sure you're fine.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 503,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Yeah. That's what my boss said, too."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 504,
+              "bits": []
+            },
+            {
+              "at": 505,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I'll find out like everybody else."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY THOUGHT / B29. THEY'RE NOT FROM HERE",
+      "at": 506,
+      "level": 2,
+      "notes": [
+        {
+          "at": 507,
+          "text": "Has to be true: They came here from another country. They saw it."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 508,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "In my country, when there's a new one, you stay inside. Here, they have a parade."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 509,
+              "bits": [
+                {
+                  "say": "\"Is it still like that there?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 510,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I think so. My aunt says so."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 511,
+              "bits": [
+                {
+                  "say": "\"What did you think of it?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 512,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I liked the band."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 513,
+              "bits": [
+                {
+                  "say": "\"I never thought about that.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 514,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I think about it every time."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 515,
+              "bits": [
+                {
+                  "say": "\"How long have you been here?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 516,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "blank": "How long."
+                    },
+                    {
+                      "say": " I still watch all of them."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 517,
+              "bits": []
+            },
+            {
+              "at": 518,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I wouldn't miss it."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY THOUGHT / B30. IT WAS TOO LONG, OR IT WAS SHORT",
+      "at": 519,
+      "level": 2,
+      "notes": [
+        {
+          "at": 520,
+          "text": "Has to be true: They saw it."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 521,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "They could've said that in half the time. "
+                },
+                {
+                  "note": "",
+                  "mark": "[",
+                  "swaps": [
+                    {
+                      "when": "If it was a short one",
+                      "bits": [
+                        {
+                          "say": "\"That was quick. I went to get a snack, and it was over.\""
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 522,
+              "bits": [
+                {
+                  "say": "\"I got up twice.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 523,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I did the dishes. I didn't miss anything."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 524,
+              "bits": [
+                {
+                  "say": "\"I didn't mind it.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 525,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "You're nicer than I am."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 526,
+              "bits": [
+                {
+                  "say": "\"What would you have cut?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 527,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "All the thank-yous."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 528,
+              "bits": [
+                {
+                  "say": "\"Some of it was all right.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 529,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Some of it."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 530,
+              "bits": []
+            },
+            {
+              "at": 531,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I shouldn't complain. Nobody made me watch it."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY THOUGHT / B31. IT'S ONE PARTY, ALL THE TIME, WHERE YOU LIVE",
+      "at": 532,
+      "level": 2,
+      "notes": [
+        {
+          "at": 533,
+          "text": "Has to be true: It's one party, all the time, where you live. They saw it."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 534,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Everybody on my street had it on. I could've turned mine off and not missed a word."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 535,
+              "bits": [
+                {
+                  "say": "\"Were they happy about it?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 536,
+                  "who": "Them",
+                  "lead": "If it's the President's party that wins there",
+                  "bits": [
+                    {
+                      "say": "Oh, yeah. Somebody was honking."
+                    }
+                  ]
+                },
+                {
+                  "at": 537,
+                  "who": "Them",
+                  "lead": "If it's the other one",
+                  "bits": [
+                    {
+                      "say": "No. You could hear that, too."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 538,
+              "bits": [
+                {
+                  "say": "\"What did you think?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 539,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I kept my window shut."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 540,
+              "bits": [
+                {
+                  "say": "\"It's always like that here.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 541,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "It is. You get used to it."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 542,
+              "bits": [
+                {
+                  "say": "\"Somebody on your street must feel different.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 543,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "If they do, they haven't said so."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 544,
+              "bits": []
+            },
+            {
+              "at": 545,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "It's just how it is over there."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY SAY IF THEY DIDN'T SEE IT",
+      "at": 546,
+      "level": 1,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY SAY IF THEY DIDN'T SEE IT / D1. DID I MISS ANYTHING",
+      "at": 547,
+      "level": 2,
+      "notes": [
+        {
+          "at": 548,
+          "text": "Has to be true: They didn't see it, or they only heard about it."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 549,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Did they say anything I need to know?"
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 550,
+              "bits": [
+                {
+                  "note": "Tell them one thing that was really in it.",
+                  "mark": "("
+                }
+              ],
+              "then": [
+                {
+                  "at": 551,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Okay. Is that for sure, or is that just what they want?"
+                    }
+                  ]
+                },
+                {
+                  "at": 552,
+                  "who": "You",
+                  "bits": [
+                    {
+                      "say": "Just what they want. "
+                    },
+                    {
+                      "note": "Or whatever's so.",
+                      "mark": "["
+                    }
+                  ]
+                },
+                {
+                  "at": 553,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Okay."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 554,
+              "bits": [
+                {
+                  "say": "\"Not really.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 555,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Good. That's what I figured."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 556,
+              "bits": [
+                {
+                  "say": "\"You should watch it.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 557,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Maybe this weekend."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 558,
+              "bits": [
+                {
+                  "say": "\"They said everything's going to be fine.\" "
+                },
+                {
+                  "note": "If they didn't, it's a LIE.",
+                  "mark": "["
+                }
+              ],
+              "then": [
+                {
+                  "at": 559,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Did they? Well, good."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 560,
+              "bits": []
+            },
+            {
+              "at": 561,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "You can tell me the short version."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY SAY IF THEY DIDN'T SEE IT / D2. THEY'RE BUSY",
+      "at": 562,
+      "level": 2,
+      "notes": [
+        {
+          "at": 563,
+          "text": "Has to be true: They didn't see it, or they only heard about it."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 564,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I can't keep up with that stuff right now. I've got too much going on."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 565,
+              "bits": [
+                {
+                  "say": "\"What's going on?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 566,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Everything. It's always something."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 567,
+              "bits": [
+                {
+                  "say": "\"It affects you, you know.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 568,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Probably. So does the laundry."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 569,
+              "bits": [
+                {
+                  "say": "\"Me, neither.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 570,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Good. I feel better."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 571,
+              "bits": [
+                {
+                  "say": "\"I'll tell you if anything happens.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 572,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Would you? Thanks."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 573,
+              "bits": []
+            },
+            {
+              "at": 574,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Maybe when things slow down."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY SAY IF THEY DIDN'T SEE IT / D3. THEY DIDN'T WANT TO SEE IT",
+      "at": 575,
+      "level": 2,
+      "notes": [
+        {
+          "at": 576,
+          "text": "Has to be true: They didn't see it, or they only heard about it. They voted for the other one. Don't use it if: It just ended."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 577,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I didn't watch it on purpose. I watched a movie."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 578,
+              "bits": [
+                {
+                  "say": "\"What movie?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 579,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "An old one. I've seen it before. It was great."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 580,
+              "bits": [
+                {
+                  "say": "\"You should know what they said.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 581,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I'll find out. Everybody'll tell me."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 582,
+              "bits": [
+                {
+                  "say": "\"I wish I'd done that.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 583,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Come over next time."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 584,
+              "bits": [
+                {
+                  "say": "\"That's kind of childish.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 585,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Maybe. I slept fine, though."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 586,
+              "bits": []
+            },
+            {
+              "at": 587,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I'm not ready for it yet."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY SAY IF THEY DIDN'T SEE IT / D4. THEY WERE WORKING",
+      "at": 588,
+      "level": 2,
+      "notes": [
+        {
+          "at": 589,
+          "text": "Has to be true: They didn't see it, or they only heard about it. They've got a job. Don't use it if: It just ended."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 590,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I was at work. They had it on in the break room, but nobody turned it up."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 591,
+              "bits": [
+                {
+                  "say": "\"Did anybody watch it?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 592,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "One guy. He read the words at the bottom to us."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 593,
+              "bits": [
+                {
+                  "say": "\"You can still find it.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 594,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I know. I probably won't."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 595,
+              "bits": [
+                {
+                  "say": "\"You didn't miss much.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 596,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "That's what he said."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 597,
+              "bits": [
+                {
+                  "say": "\"Who's working that late?\" "
+                },
+                {
+                  "note": "",
+                  "mark": "[",
+                  "swaps": [
+                    {
+                      "when": "If it was in the daytime",
+                      "bits": [
+                        {
+                          "say": "\"They wouldn't let you stop?\""
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "then": [
+                {
+                  "at": 598,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Me. All week."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 599,
+              "bits": []
+            },
+            {
+              "at": 600,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "So I got about half of it, without the sound."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY SAY IF THEY DIDN'T SEE IT / D5. THEY HEARD IT WRONG",
+      "at": 601,
+      "level": 2,
+      "notes": [
+        {
+          "at": 602,
+          "text": "Has to be true: They only heard about it. (THEY'VE GOT IT WRONG.) The President promised something."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 603,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "So are they really going to "
+                },
+                {
+                  "blank": "what they promised"
+                },
+                {
+                  "say": " by next month?"
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 604,
+              "bits": [
+                {
+                  "say": "\"No. That's not what they said.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 605,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "No? That's what I heard."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 606,
+              "bits": [
+                {
+                  "say": "\"They want to. It has to pass first.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 607,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Oh. So it could be a while."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 608,
+              "bits": [
+                {
+                  "say": "\"I don't know.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 609,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Somebody told me it was already done."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 610,
+              "bits": [
+                {
+                  "say": "\"Yes.\" "
+                },
+                {
+                  "note": "If you know better, it's a LIE.",
+                  "mark": "["
+                }
+              ],
+              "then": [
+                {
+                  "at": 611,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Wow. That was fast."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 612,
+              "bits": []
+            },
+            {
+              "at": 613,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I'll believe it when I see it."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY SAY IF THEY DIDN'T SEE IT / D6. THE PIECE THEY SAW",
+      "at": 614,
+      "level": 2,
+      "notes": [
+        {
+          "at": 615,
+          "text": "Has to be true: They only saw a video of part of it."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 616,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "The way they said it, it sounded like they don't care about people like me. "
+                },
+                {
+                  "note": "If it stops in the middle, THEY'VE GOT IT WRONG.",
+                  "mark": "["
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 617,
+              "bits": [
+                {
+                  "say": "\"It cuts off. There was more after that.\" "
+                },
+                {
+                  "note": "Only if you saw it.",
+                  "mark": "["
+                }
+              ],
+              "then": [
+                {
+                  "at": 618,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Was there? They didn't send me that part."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 619,
+              "bits": [
+                {
+                  "say": "\"Let me see it.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 620,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Here. "
+                    },
+                    {
+                      "note": "It's about ten seconds. It stops in the middle of a sentence.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 621,
+              "bits": [
+                {
+                  "say": "\"That's how I heard it, too.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 622,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I sent it to everybody I know."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 623,
+              "bits": [
+                {
+                  "say": "\"I'd watch the whole thing before I got mad.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 624,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I'm already mad."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 625,
+              "bits": []
+            },
+            {
+              "at": 626,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Maybe I heard it wrong."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY SAY IF THEY DIDN'T SEE IT / D7. THEY DON'T CARE",
+      "at": 627,
+      "level": 2,
+      "notes": [
+        {
+          "at": 628,
+          "text": "Has to be true: They didn't see it, or they only heard about it. They didn't vote."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 629,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "It doesn't matter to me who it is. Nothing changes over here."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 630,
+              "bits": [
+                {
+                  "say": "\"What would you want to change?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 631,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I'd like the bus to come on time. Can the President do that?"
+                    }
+                  ]
+                },
+                {
+                  "at": 632,
+                  "who": "You",
+                  "bits": [
+                    {
+                      "say": "No."
+                    }
+                  ]
+                },
+                {
+                  "at": 633,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "See?"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 634,
+              "bits": [
+                {
+                  "say": "\"It matters.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 635,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I'm glad you think so."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 636,
+              "bits": [
+                {
+                  "say": "\"I used to think that, too.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 637,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "What happened?"
+                    }
+                  ]
+                },
+                {
+                  "at": 638,
+                  "who": "You",
+                  "bits": [
+                    {
+                      "note": "You tell them, or you say you don't know.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 639,
+              "bits": [
+                {
+                  "say": "\"Me, neither.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 640,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Okay. So what are you doing later?"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 641,
+              "bits": []
+            },
+            {
+              "at": 642,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "No offense, if you like that stuff."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY SAY IF THEY DIDN'T SEE IT / D8. A WAR, AND THEY COULDN'T",
+      "at": 643,
+      "level": 2,
+      "notes": [
+        {
+          "at": 644,
+          "text": "Has to be true: They didn't see it, or they only heard about it. There's a war. They've got somebody in it."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 645,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I couldn't watch it. I was afraid they were going to say something about where he is. "
+                },
+                {
+                  "note": "Or she. Whoever it is.",
+                  "mark": "["
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 646,
+              "bits": [
+                {
+                  "say": "\"They didn't say anything new.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 647,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Okay. Thank you."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 648,
+              "bits": [
+                {
+                  "say": "\"Have you heard from him?\" "
+                },
+                {
+                  "note": "Or her.",
+                  "mark": "["
+                }
+              ],
+              "then": [
+                {
+                  "at": 649,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "A few days ago. He asked about the dog. "
+                    },
+                    {
+                      "note": "",
+                      "mark": "[",
+                      "swaps": [
+                        {
+                          "when": "If you live together, and you'd know",
+                          "bits": [
+                            {
+                              "say": "\"Do you think he saw it?\" is what you say, and they say, \"I don't know. I hope not.\""
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 650,
+              "bits": [
+                {
+                  "say": "\"I'm sorry.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 651,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "It's okay. I'm used to it. I'm not, really."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 652,
+              "bits": [
+                {
+                  "say": "\"They said it might be over soon.\" "
+                },
+                {
+                  "note": "Only if they did.",
+                  "mark": "["
+                }
+              ],
+              "then": [
+                {
+                  "at": 653,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Did they? Did they say it like they meant it?"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 654,
+              "bits": []
+            },
+            {
+              "at": 655,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I asked my sister to watch it for me."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY SAY IF THEY DIDN'T SEE IT / D9. PEOPLE ARE GETTING SICK, AND THEY ARE, TOO",
+      "at": 656,
+      "level": 2,
+      "notes": [
+        {
+          "at": 657,
+          "text": "Has to be true: They didn't see it, or they only heard about it. People are getting sick. They're sick, or somebody at home is. Don't use it if: They live with you. You ran into them. You work together."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 658,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "We've all been sick over here. I don't know what day it is."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 659,
+              "bits": [
+                {
+                  "say": "\"Do you need anything?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 660,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "No. Somebody left soup on the steps. I don't even know who."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 661,
+              "bits": [
+                {
+                  "say": "\"It's "
+                },
+                {
+                  "blank": "the day"
+                },
+                {
+                  "say": ".\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 662,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Is it? Okay."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 663,
+              "bits": [
+                {
+                  "say": "\"Don't come over here.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 664,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I'm not. I'm on the porch. "
+                    },
+                    {
+                      "blank": "On the phone: \"I'm not. I'm in bed.\""
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 665,
+              "bits": [
+                {
+                  "say": "\"The President talked about it.\" "
+                },
+                {
+                  "note": "Only if they did.",
+                  "mark": "["
+                }
+              ],
+              "then": [
+                {
+                  "at": 666,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "What'd they say?"
+                    }
+                  ]
+                },
+                {
+                  "at": 667,
+                  "who": "You",
+                  "bits": [
+                    {
+                      "note": "You tell them.",
+                      "mark": "("
+                    }
+                  ]
+                },
+                {
+                  "at": 668,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I'd just like somebody to pick up at the doctor's."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 669,
+              "bits": []
+            },
+            {
+              "at": 670,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I'm going to go lie down again."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "HOW IT'S OVER",
+      "at": 671,
+      "level": 1,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "HOW IT'S OVER / Z1. PLAIN, WHERE YOU LIVE",
+      "at": 672,
+      "level": 2,
+      "notes": [
+        {
+          "at": 673,
+          "text": "Has to be true: They live with you. It's the next morning."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 674,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Okay. I've got to get going."
+                }
+              ]
+            }
+          ],
+          "picks": [],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "HOW IT'S OVER / Z2. IT'S LATE",
+      "at": 675,
+      "level": 2,
+      "notes": [
+        {
+          "at": 676,
+          "text": "Has to be true: They live with you. It just ended."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 677,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I'm going to bed. Will you turn that off?"
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 678,
+              "bits": [
+                {
+                  "say": "\"Yeah. Good night.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 679,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Good night."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 680,
+              "bits": [
+                {
+                  "say": "\"I'm going to watch what they say about it.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 681,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Don't stay up too late."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 682,
+              "bits": [
+                {
+                  "say": "\"Are you okay?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 683,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I'm fine. I'm just tired."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 684,
+              "bits": [
+                {
+                  "say": "\"Wait. Do you think it's going to be okay?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 685,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I think so. It usually is."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 686,
+              "bits": []
+            },
+            {
+              "at": 687,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Okay. Good night."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "HOW IT'S OVER / Z3. ON THE PHONE",
+      "at": 688,
+      "level": 2,
+      "notes": [
+        {
+          "at": 689,
+          "text": "Has to be true: They call you."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 690,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Okay. I just wanted to see if you watched it. I'll talk to you later."
+                }
+              ]
+            }
+          ],
+          "picks": [],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "HOW IT'S OVER / Z4. AT WORK",
+      "at": 691,
+      "level": 2,
+      "notes": [
+        {
+          "at": 692,
+          "text": "Has to be true: You work together."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 693,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Okay. I'd better get to work."
+                }
+              ]
+            }
+          ],
+          "picks": [],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "HOW IT'S OVER / Z5. A NEIGHBOR, OR ANYBODY",
+      "at": 694,
+      "level": 2,
+      "notes": [
+        {
+          "at": 695,
+          "text": "Has to be true: They live near you, or they're somebody you ran into."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 696,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Well, have a good day."
+                }
+              ]
+            }
+          ],
+          "picks": [],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "HOW IT'S OVER / Z6. MAYBE YOU SHOULD",
+      "at": 697,
+      "level": 2,
+      "notes": [
+        {
+          "at": 698,
+          "text": "Don't use it if: They only heard about it. They only saw a video of part of it. They don't know you very well. They know you're running."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 699,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "You ever think about doing that? Not President. Just something."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 700,
+              "bits": [
+                {
+                  "say": "\"Running for something? No.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 701,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I think you'd be okay at it."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 702,
+              "bits": [
+                {
+                  "say": "\"I've thought about it.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 703,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Have you? Like what?"
+                    }
+                  ]
+                },
+                {
+                  "at": 704,
+                  "who": "You",
+                  "bits": [
+                    {
+                      "note": "You tell them, or you say you don't know yet.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 705,
+              "bits": [
+                {
+                  "say": "\"Would you vote for me?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 706,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I'd have to hear the speech first."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 707,
+              "bits": [
+                {
+                  "say": "\"I'd hate it.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 708,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Yeah. I would, too."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 709,
+              "bits": []
+            },
+            {
+              "at": 710,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I'm just asking."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "HOW IT'S OVER / Z7. YOU LIVE TOGETHER, AND IT WAS NOTHING",
+      "at": 711,
+      "level": 2,
+      "notes": [
+        {
+          "at": 712,
+          "text": "Has to be true: They live with you."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 713,
+              "who": "Them",
+              "bits": [
+                {
+                  "note": "They pick up their phone, or a plate, and that's the end of it.",
+                  "mark": "("
+                }
+              ]
+            }
+          ],
+          "picks": [],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    }
+  ],
+  "prints": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    "dc39a235",
+    "4fbe78b9",
+    "c9fdb30e",
+    "8dc2b39a",
+    "f98cc181",
+    "49584eea",
+    "a727c9a9",
+    "b1d94712",
+    "7a61e363",
+    "3ac129f8",
+    "74ab73e9",
+    "bdc3e89a",
+    "8a279f45",
+    "892aeed6",
+    "8c655ed7",
+    "2b890b34",
+    "620b52c3",
+    "8f072f0e",
+    "5d7e8a86",
+    "90afc13a",
+    "b5730217",
+    "dc9f9412",
+    "725a4092",
+    "2a80ecc7",
+    "0f1a9413",
+    "8a279f45",
+    "2b98db6c",
+    "49ef16fa",
+    "0a1d6928",
+    "de070e3e",
+    "01c9bc36",
+    "bcd91966",
+    "1c97c973",
+    "3a482211",
+    "a70171a2",
+    "ff8cc4cd",
+    "2285c9d5",
+    "1ccc7f74",
+    "8a279f45",
+    "693e0fa3",
+    "504a915c",
+    "814a8603",
+    "8390a2f9",
+    "67c9cdc3",
+    "6d812552",
+    "f436bce8",
+    "c4ea9762",
+    "7613f3e7",
+    "bcf7b00d",
+    "da3546cc",
+    "1da5ff67",
+    "8a279f45",
+    "0b3cf110",
+    "cb2b2910",
+    "5bba8fb2",
+    "e7acdc12",
+    "7291a829",
+    "bdc3e89a",
+    "15e8c379",
+    "2bdb8016",
+    "5b2dea71",
+    "c9d1e2aa",
+    "b64c19e1",
+    "a34d4d38",
+    "8a279f45",
+    "f09bcfa5",
+    "6df4a403",
+    "76e78d78",
+    "2e931473",
+    "01854a5a",
+    "d2384414",
+    "20a44bfc",
+    "0d36bb35",
+    "f89eb1a5",
+    "457dc147",
+    "3fbdd79d",
+    "eb9d9e42",
+    "8a279f45",
+    "01081c55",
+    "163f7f6e",
+    "ed827cb9",
+    "c267b7c0",
+    "e9b82f22",
+    "4b4d3ce6",
+    "058875e5",
+    "dbb247dc",
+    "e3e8d99c",
+    "3bc461b8",
+    "3df7be11",
+    "ec3a112e",
+    "8a279f45",
+    "f5dfb440",
+    "ec3cd54d",
+    "8f6459b8",
+    "74332c46",
+    "e9b82f22",
+    "24f029bf",
+    "8ead007d",
+    "514538f6",
+    "1c9d95b6",
+    "2f3f9c4a",
+    "168dcdf3",
+    "8826d5db",
+    "8a279f45",
+    "2741fdb7",
+    "4d99fc11",
+    "83aec56c",
+    "eaee1c89",
+    "777ed12e",
+    "9b42620c",
+    "5b230c40",
+    "09687bb8",
+    "2c2cac1a",
+    "ca396a49",
+    "59fc50bc",
+    "57f14435",
+    "8a279f45",
+    "c77f6b91",
+    "c7636e34",
+    "4df09857",
+    "449a1112",
+    "cde0e505",
+    "7690196c",
+    "cc163b58",
+    "395b425f",
+    "bcf24803",
+    "3b7d3d9d",
+    "4f72f6a3",
+    "1192e0cf",
+    "8a279f45",
+    "92491532",
+    "b4221f36",
+    "f79c33e2",
+    "cd95df00",
+    "42e5ee24",
+    "65c164d2",
+    "1a0c48ae",
+    "87159d41",
+    "981d22e9",
+    "81aa2631",
+    "b09354ce",
+    "745aec50",
+    "e5193e07",
+    "8a279f45",
+    "fcc0d8db",
+    "a44837be",
+    "d6bfa5e8",
+    "11f98242",
+    "9351def0",
+    "d2cae60e",
+    "5bc2fec5",
+    "bce0f477",
+    "67412b4f",
+    "f353b59e",
+    "1404e4bf",
+    "138d72ed",
+    "8a279f45",
+    "a784be1e",
+    "76669ef7",
+    "d6bfa5e8",
+    "20b504ac",
+    "44a66f40",
+    "5ac5caf7",
+    "eb22b430",
+    "3b126c86",
+    "68759782",
+    "dce547be",
+    "b2f8f0d9",
+    "2f0056fc",
+    "8a279f45",
+    "7d91c0a0",
+    "65396b93",
+    "2c7cf172",
+    "5a722530",
+    "29a3a8a8",
+    "65c726b4",
+    "cc308ba9",
+    "5db9cc8f",
+    "f2d154dc",
+    "fe41bc09",
+    "532e8e78",
+    "c6b79c8d",
+    "8a279f45",
+    "00af090a",
+    "346d31bb",
+    "8940233b",
+    "06694e56",
+    "c8034861",
+    "cdb2c839",
+    "b79b8bef",
+    "f3deabf5",
+    "f9d8a086",
+    "d0a62e48",
+    "99f48dff",
+    "ea054647",
+    "8a279f45",
+    "44b2e4ed",
+    "d53b848a",
+    "8bff27f8",
+    "d28c59a5",
+    "ea64077b",
+    "b5f69a1d",
+    "9318d995",
+    "11994978",
+    "43a18211",
+    "43904925",
+    "63e58faa",
+    "0df3f23a",
+    "8a279f45",
+    "7f184da4",
+    "14008b5b",
+    "d36ff785",
+    "60fd62c1",
+    "4ae9b802",
+    "8c4e0176",
+    "c3b0f4af",
+    "edeeebe2",
+    "9c559e1d",
+    "65226213",
+    "f44a9077",
+    "9610d624",
+    "8a279f45",
+    "1141161b",
+    "ffc5306b",
+    "905d69ee",
+    "ab64bf32",
+    "aac7fe4b",
+    "9ca4f7f2",
+    "9a8a8d25",
+    "50d1bb04",
+    "7306bc5e",
+    "a765baaa",
+    "d5ca4509",
+    "3916e48f",
+    "8a279f45",
+    "98f52246",
+    "203c1619",
+    "4334e1f7",
+    "07ad8c89",
+    "0f916b5c",
+    "e94a58bc",
+    "8fd5c89b",
+    "eebbb12d",
+    "8686e9a4",
+    "29a9e852",
+    "0d16b819",
+    "f2f7acda",
+    "8a279f45",
+    "d70a4237",
+    "8b234f4d",
+    "d7a5cd60",
+    "e3a66001",
+    "2618c8d3",
+    "256b1957",
+    "c4b5ed51",
+    "367f6f8e",
+    "a9cd21d0",
+    "2178e419",
+    "2cb35b63",
+    "b5e661cb",
+    "8a279f45",
+    "b75b2336",
+    "316dfa30",
+    "c1c0592b",
+    "f59c9f40",
+    "1ca762eb",
+    "22f8062f",
+    "054370c0",
+    "90738edd",
+    "dabc3888",
+    "16ccd783",
+    "513eb0e5",
+    "61c33456",
+    "8a279f45",
+    "03039a95",
+    "a58bb3ea",
+    "fc2daa6e",
+    "5fc39ffb",
+    "043be4d8",
+    "ff340919",
+    "65e8e016",
+    "bff3e307",
+    "3f4a70af",
+    "3a5da07d",
+    "b82b94fb",
+    "0a77494a",
+    "8a279f45",
+    "787374a9",
+    "aa11ebb5",
+    "1c78a196",
+    "82fbfc14",
+    "62dbfa28",
+    "600a4771",
+    "72352a0d",
+    "709d7257",
+    "564b1a18",
+    "65ab0174",
+    "9ea5118b",
+    "206c9c38",
+    "8a279f45",
+    "24225f3a",
+    "4c15602c",
+    "f0f2aa6f",
+    "aef545cc",
+    "86523a15",
+    "1a562622",
+    "36c4a75c",
+    "15db2582",
+    "7300fd1d",
+    "23b98a6e",
+    "44c08c24",
+    "b3c48163",
+    "ce2edb93",
+    "6f4ca7bb",
+    "8a279f45",
+    "b042f63c",
+    "eddde243",
+    "b5909fba",
+    "b573fe19",
+    "af9e0e9c",
+    "1d5609d5",
+    "6014aad7",
+    "b3669c88",
+    "50524cce",
+    "4666cdd7",
+    "5698e51b",
+    "ee8a65f3",
+    "8a279f45",
+    "9e389e84",
+    "ad4bd4fd",
+    "c806c803",
+    "2ea72d13",
+    "6dc8717a",
+    "a83125c9",
+    "bec00d10",
+    "65184efe",
+    "36c527e9",
+    "1344c0be",
+    "f830e122",
+    "c050a2a0",
+    "8a279f45",
+    "6c419e56",
+    "7a6bfe73",
+    "ccd297ea",
+    "5b95eec6",
+    "5178073d",
+    "cf3f9dff",
+    "17c4bb08",
+    "46f6d1f5",
+    "73690863",
+    "1abc9ade",
+    "8bc641d5",
+    "6176384d",
+    "8a279f45",
+    "7c5637d2",
+    "7dab97d9",
+    "bf7a25c2",
+    "34cf4b86",
+    "5edf78af",
+    "c43295de",
+    "3213beb8",
+    "c5959029",
+    "1e188ac1",
+    "d788425d",
+    "f666d7f4",
+    "d97e9d6c",
+    "8bfe1ce2",
+    "8a279f45",
+    "51a78bf0",
+    "043a2f88",
+    "648b8449",
+    "abd58239",
+    "d36d2358",
+    "2972e8dd",
+    "e9a05cbd",
+    "0148afbb",
+    "bfbb36a8",
+    "18833c9c",
+    "d5ca4509",
+    "c678902d",
+    "8a279f45",
+    "bcb153cb",
+    "e9f0efa1",
+    "65e35366",
+    "8c25a4e4",
+    "bbaa6a5b",
+    "f35c60fb",
+    "873a82c2",
+    "ba52f517",
+    "a4c79188",
+    "80a4cc35",
+    "9a715a54",
+    "4d2f5d50",
+    "8a279f45",
+    "79050ef0",
+    "3c898599",
+    "717cf48d",
+    "89b6db90",
+    "a0f9a784",
+    "9517cfab",
+    "d2713681",
+    "f7bca07b",
+    "0ef12bbe",
+    "f6b9e44a",
+    "df232b0d",
+    "0373c5d5",
+    "8a279f45",
+    "1796f99a",
+    "22205849",
+    "47b65e9f",
+    "46cc6a83",
+    "a3abfe0b",
+    "7329a332",
+    "faa04656",
+    "f1443a30",
+    "c6297325",
+    "c0d911f7",
+    "1e8ba6f1",
+    "d670dfdb",
+    "8a279f45",
+    "da28e85c",
+    "61df2df4",
+    "586f800e",
+    "65b4bc7f",
+    "4c4a374d",
+    "5691f7fe",
+    "b0f155d7",
+    "32cc74d8",
+    "b44da783",
+    "cd8fc815",
+    "c68e9695",
+    "fa6d7b6d",
+    "8a279f45",
+    "0b568580",
+    "cd60cd6d",
+    "2450b4a7",
+    "ee867e80",
+    "55f4048d",
+    "4bcf195b",
+    "68702349",
+    "3c6b66f7",
+    "3c159a8d",
+    "a3614aad",
+    "0616118a",
+    "00c90e0b",
+    "8a279f45",
+    "da88c9f6",
+    "ddc8f568",
+    "0a1a300c",
+    "fa2e5ff7",
+    "20f25ce1",
+    "8a3ce8a6",
+    "68f8df3d",
+    "dadb87ac",
+    "88623059",
+    "fa148051",
+    "b79729cb",
+    "bdc3e89a",
+    "8a279f45",
+    "563c4c60",
+    "19d8e649",
+    "4ea581bf",
+    "c891eb7d",
+    "8527dca4",
+    "158fdb17",
+    "69a3a4cc",
+    "214c60b8",
+    "6c1d2d63",
+    "af94c2e8",
+    "e89816e3",
+    "b11818cf",
+    "8a279f45",
+    "1771aac4",
+    "b6b8a967",
+    "20907f46",
+    "cadff3d9",
+    "f98cc181",
+    "b9e2d3b0",
+    "b28680a9",
+    "56bc82ef",
+    "9167983f",
+    "a1647df4",
+    "b8ca6033",
+    "9a697a77",
+    "63a5bd32",
+    "8a279f45",
+    "6f641902",
+    "0f9c228d",
+    "76c95071",
+    "2857e910",
+    "33d07fb7",
+    "4158129e",
+    "4c099b7e",
+    "234e0d63",
+    "6ec9903a",
+    "edcf6878",
+    "1b5687ae",
+    "566f31b1",
+    "8a279f45",
+    "14aa16a1",
+    "e915fbe5",
+    "209d44f3",
+    "4f66e4de",
+    "a7007f90",
+    "4b55834d",
+    "6eb98d10",
+    "4b998eea",
+    "9c287738",
+    "ffbff013",
+    "45014ec6",
+    "6204406b",
+    "8a279f45",
+    "a68f27f9",
+    "67f9e920",
+    "cd95df00",
+    "6da054c8",
+    "a377dc06",
+    "ebb29972",
+    "fa724b05",
+    "b62367ba",
+    "31e8476c",
+    "5f884bb5",
+    "cfb9c01d",
+    "3ae7277f",
+    "8a279f45",
+    "a922b3ff",
+    "02df3079",
+    "0c769a88",
+    "56a77344",
+    "8553f7e1",
+    "08ae70eb",
+    "1c6ffd9e",
+    "b8dbf136",
+    "eb38d2f8",
+    "b8de7b45",
+    "e256d903",
+    "ff153aac",
+    "4df0ee1b",
+    "8a279f45",
+    "fa843768",
+    "d08150c8",
+    "9afe7341",
+    "ddacf648",
+    "64135bd2",
+    "7761f1ee",
+    "9edd39ae",
+    "71460a84",
+    "ff8cc4cd",
+    "6c1c1bce",
+    "0b81ee02",
+    "3d701454",
+    "12fd4418",
+    "94a00219",
+    "2fb7af7b",
+    "8a279f45",
+    "4f16970d",
+    "12dae56f",
+    "ddacf648",
+    "55c1f156",
+    "bf12237d",
+    "de39647b",
+    "ed3748aa",
+    "8e62f22b",
+    "b5952fc9",
+    "7e73dad6",
+    "59a0ce65",
+    "fa433472",
+    "8a279f45",
+    "dc132758",
+    "e083071b",
+    "290cd634",
+    "d29d5350",
+    "14b07981",
+    "a0853e74",
+    "8772789f",
+    "64c5c955",
+    "46c88cbb",
+    "7fec5b94",
+    "c1391cae",
+    "b0ba0d84",
+    "8a279f45",
+    "332ed313",
+    "f6a1b5e8",
+    "f86b7d05",
+    "0247a1ae",
+    "02756552",
+    "26311d92",
+    "85554b19",
+    "b618c757",
+    "ba7c692e",
+    "3ee70743",
+    "55e8919b",
+    "5142fe43",
+    "8a279f45",
+    "c5963301",
+    "befebd47",
+    "1e74d41f",
+    "59f74494",
+    "0ad1acfb",
+    "49bf1d9f",
+    "2794dafd",
+    "f88db397",
+    "1bcb7a2e",
+    "0d48b3e6",
+    "a071b109",
+    "9cdad3dc",
+    "8a279f45",
+    "a06efc4c",
+    "17ab4038",
+    "9ce81bc0",
+    "7d2dcead",
+    "1afa57d6",
+    "adbe497f",
+    "81d0d8ea",
+    "c891c4e0",
+    "d3e69b07",
+    "56398546",
+    "a7ac2b8d",
+    "5cec2e7a",
+    "8a279f45",
+    "f2746e9c",
+    "28be1938",
+    "cdf393ae",
+    "f32412e6",
+    "20240083",
+    "a5736625",
+    "bfbcb366",
+    "4f1f0b2a",
+    "ff020674",
+    "ca4eedf9",
+    "29e5fd9d",
+    "e7804b0b",
+    "9a5a4f04",
+    "654f1fcb",
+    "06af3a73",
+    "8a279f45",
+    "0691ef59",
+    "9be821a1",
+    "04a430b5",
+    "623aff86",
+    "45295e63",
+    "b2357f1b",
+    "d7f539d3",
+    "e5e10abb",
+    "aae60364",
+    "b216c656",
+    "9f566ca5",
+    "cf08a91f",
+    "8a279f45",
+    "df6fb9e9",
+    "ebebcc53",
+    "b1852779",
+    "80331c8b",
+    "2b76d26f",
+    "ccd6979f",
+    "d4e8923e",
+    "81116f16",
+    "107150fe",
+    "ff18a3bc",
+    "3a1b1963",
+    "99ea363d",
+    "ccd1e0c3",
+    "d2b5c90f",
+    "8a279f45",
+    "f2bfbe9a",
+    "a160a209",
+    "4c466eff",
+    "065d2f5d",
+    "e04cc8c6",
+    "dfe5e662",
+    "617eb0dd",
+    "945533ba",
+    "e64ac4d4",
+    "708b65eb",
+    "642535b8",
+    "aac67037",
+    "05c196d1",
+    "94850c69",
+    "843502d6",
+    "15d51dd0",
+    "8a279f45",
+    "6514fd7f",
+    "92f9600b",
+    "63962493",
+    "0b374635",
+    "bd30bd47",
+    "883d016e",
+    "ae185cee",
+    "e8c55574",
+    "01fadc3e",
+    "3d10f0ff",
+    "ab137947",
+    "7db0a9b0",
+    "d9cc7a10",
+    "2082e07b",
+    "e5374e92",
+    "7049b983",
+    "55807f38",
+    "67e51250",
+    "b50b79b1",
+    "a9ed85ae",
+    "8347d270",
+    "c8a522d9",
+    "8a279f45",
+    "014ee7aa",
+    "faefdc17",
+    "5fde419b",
+    "b509902a",
+    null
+  ]
+}
