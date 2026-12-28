@@ -2,7 +2,10 @@
   "code": "O101",
   "text": "0853c0baba92d387",
   "paragraphs": 714,
-  "left": [1, 2, 3, 4, 5, 714],
+  "left": [
+    1, 2, 3, 4, 5, 676, 677, 678, 679, 680, 681, 682, 683, 684, 685, 686, 687,
+    714
+  ],
   "parts": [
     {
       "id": "HOW IT COMES UP",
@@ -6403,120 +6406,8 @@
       "id": "HOW IT'S OVER / Z2. IT'S LATE",
       "at": 675,
       "level": 2,
-      "notes": [
-        {
-          "at": 676,
-          "text": "Has to be true: They live with you. It just ended."
-        }
-      ],
-      "talks": [
-        {
-          "opens": [
-            {
-              "at": 677,
-              "who": "Them",
-              "bits": [
-                {
-                  "say": "I'm going to bed. Will you turn that off?"
-                }
-              ]
-            }
-          ],
-          "picks": [
-            {
-              "at": 678,
-              "bits": [
-                {
-                  "say": "\"Yeah. Good night.\""
-                }
-              ],
-              "then": [
-                {
-                  "at": 679,
-                  "who": "Them",
-                  "bits": [
-                    {
-                      "say": "Good night."
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "at": 680,
-              "bits": [
-                {
-                  "say": "\"I'm going to watch what they say about it.\""
-                }
-              ],
-              "then": [
-                {
-                  "at": 681,
-                  "who": "Them",
-                  "bits": [
-                    {
-                      "say": "Don't stay up too late."
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "at": 682,
-              "bits": [
-                {
-                  "say": "\"Are you okay?\""
-                }
-              ],
-              "then": [
-                {
-                  "at": 683,
-                  "who": "Them",
-                  "bits": [
-                    {
-                      "say": "I'm fine. I'm just tired."
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "at": 684,
-              "bits": [
-                {
-                  "say": "\"Wait. Do you think it's going to be okay?\""
-                }
-              ],
-              "then": [
-                {
-                  "at": 685,
-                  "who": "Them",
-                  "bits": [
-                    {
-                      "say": "I think so. It usually is."
-                    }
-                  ]
-                }
-              ]
-            }
-          ],
-          "silence": [
-            {
-              "at": 686,
-              "bits": []
-            },
-            {
-              "at": 687,
-              "who": "Them",
-              "bits": [
-                {
-                  "say": "Okay. Good night."
-                }
-              ]
-            }
-          ]
-        }
-      ],
+      "notes": [],
+      "talks": [],
       "pieces": []
     },
     {
@@ -7443,18 +7334,18 @@
     "065d2f5d",
     "e04cc8c6",
     "dfe5e662",
-    "617eb0dd",
-    "945533ba",
-    "e64ac4d4",
-    "708b65eb",
-    "642535b8",
-    "aac67037",
-    "05c196d1",
-    "94850c69",
-    "843502d6",
-    "15d51dd0",
-    "8a279f45",
-    "6514fd7f",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
     "92f9600b",
     "63962493",
     "0b374635",

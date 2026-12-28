@@ -1,0 +1,3650 @@
+{
+  "code": "B014",
+  "text": "65cf3b4e10df0b2f",
+  "paragraphs": 305,
+  "left": [1, 2, 3],
+  "parts": [
+    {
+      "id": "BEFORE YOU USE IT",
+      "at": 4,
+      "level": 1,
+      "notes": [
+        {
+          "at": 5,
+          "text": "What has to be true"
+        },
+        {
+          "at": 6,
+          "text": "- You need signatures to get on the ballot, and you're still getting them. It isn't the same everywhere. In some places, you get the names first, and then you turn everything in at once. There, you've got the papers, and you haven't filed, so nobody says you have. In some places, you file first, and the names come after. Go by what you've really turned in, and nobody says you're on the ballot till somebody takes it. The game knows how many you need, how many you've got, what day they're due, and who's allowed to sign where you live."
+        },
+        {
+          "at": 7,
+          "text": "- In ONE and TWO, \"Them\" is somebody who's really been helping you, and you know their name. If nobody's helping you, ONE is the person who takes the papers, and there isn't a TWO."
+        },
+        {
+          "at": 8,
+          "text": "- In THREE, everybody has to have really done it. They helped, or they signed, or they gave you money, or they're running for it, too. Don't let somebody say they signed if they didn't."
+        },
+        {
+          "at": 9,
+          "text": "- Nobody says how anybody's going to vote."
+        },
+        {
+          "at": 10,
+          "text": "[how many] is a real number the game has. [the day] is when they're due. If it's tomorrow, say \"tomorrow.\""
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "PART ONE: SOMEBODY'S BEEN COUNTING",
+      "at": 11,
+      "level": 1,
+      "notes": [
+        {
+          "at": 12,
+          "text": "There's still time, but not at the speed you're going. It happens one time."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "PART ONE: SOMEBODY'S BEEN COUNTING / IF IT'S SOMEBODY WHO'S HELPING YOU",
+      "at": 13,
+      "level": 2,
+      "notes": [],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 14,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I counted the signatures. Then I counted them again, because I didn't like what I got."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 15,
+              "bits": [
+                {
+                  "say": "\"How many have we got?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 16,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "blank": "How many you've got."
+                    },
+                    {
+                      "say": " It's supposed to be "
+                    },
+                    {
+                      "blank": "how many you need"
+                    },
+                    {
+                      "say": ". "
+                    },
+                    {
+                      "note": "go to HOW FAR OFF",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 17,
+              "bits": [
+                {
+                  "say": "\"I thought we were doing fine.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 18,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I did, too. That's why I counted. "
+                    },
+                    {
+                      "note": "go to HOW FAR OFF",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 19,
+              "bits": [
+                {
+                  "say": "\"Can it wait?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 20,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Till when? They're due "
+                    },
+                    {
+                      "blank": "the day"
+                    },
+                    {
+                      "say": ". "
+                    },
+                    {
+                      "note": "go to HOW FAR OFF",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 21,
+              "bits": [
+                {
+                  "say": "\"Did you count the ones in my car?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 22,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "What ones in your car? "
+                    },
+                    {
+                      "note": "There aren't any in your car. You both know it by the time you've finished saying it.",
+                      "mark": "("
+                    },
+                    {
+                      "say": " "
+                    },
+                    {
+                      "note": "go to HOW FAR OFF",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 23,
+              "bits": []
+            },
+            {
+              "at": 24,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I'm not mad. I just didn't want to be the only one who knew. "
+                },
+                {
+                  "note": "go to HOW FAR OFF",
+                  "mark": "("
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "PART ONE: SOMEBODY'S BEEN COUNTING / HOW FAR OFF",
+      "at": 25,
+      "level": 2,
+      "notes": [],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 26,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "They always throw some out, too. Somebody's moved, or you can't read it. So it's really more than that. If we keep going like this, we don't make it. What do you want to do?"
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 27,
+              "bits": [
+                {
+                  "say": "\"I'll go out today.\" "
+                },
+                {
+                  "note": "It takes your day, the same as if you'd picked it yourself. Go to TODAY",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 28,
+              "bits": [
+                {
+                  "say": "\"What would you do?\" "
+                },
+                {
+                  "note": "go to WHAT I'D DO",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 29,
+              "bits": [
+                {
+                  "say": "\"Could we pay somebody to do it?\" "
+                },
+                {
+                  "note": "go to PAY SOMEBODY",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 30,
+              "bits": [
+                {
+                  "say": "\"Maybe it's not going to happen.\" "
+                },
+                {
+                  "note": "go to MAYBE NOT",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            }
+          ],
+          "silence": [
+            {
+              "at": 31,
+              "bits": []
+            },
+            {
+              "at": 32,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Well, I'm going out after supper. You know where I'll be."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "PART ONE: SOMEBODY'S BEEN COUNTING / TODAY",
+      "at": 33,
+      "level": 2,
+      "notes": [
+        {
+          "at": 34,
+          "text": "Pick the one that's true."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 35,
+              "who": "Them",
+              "lead": "They're free",
+              "bits": [
+                {
+                  "say": "Good. I'll come with you. You take one side of the street, and I'll take the other, and whoever gets done first has to go talk to the guy with the dogs."
+                }
+              ]
+            },
+            {
+              "at": 36,
+              "who": "Them",
+              "lead": "They've got to work",
+              "bits": [
+                {
+                  "say": "I've got work. Go someplace with apartments. It's the same number of people, and you only have to climb the stairs once."
+                }
+              ]
+            },
+            {
+              "at": 37,
+              "who": "Them",
+              "lead": "It's raining, or it's cold",
+              "bits": [
+                {
+                  "say": "In this? "
+                },
+                {
+                  "note": "They look out the window.",
+                  "mark": "("
+                },
+                {
+                  "say": " You know what, that's good. They'll feel bad for you."
+                }
+              ]
+            }
+          ],
+          "picks": [],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "PART ONE: SOMEBODY'S BEEN COUNTING / WHAT I'D DO",
+      "at": 38,
+      "level": 2,
+      "notes": [],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 39,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I'd quit trying to get them to like you. They've got something on the stove. You're only asking for a signature. They can hate you and sign it."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 40,
+              "bits": [
+                {
+                  "say": "\"That's kind of cold.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 41,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "It's a clipboard. "
+                    },
+                    {
+                      "note": "go to TODAY if you go. If you don't, that's the end.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 42,
+              "bits": [
+                {
+                  "say": "\"I don't want them to hate me.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 43,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "They don't. They just want to eat. "
+                    },
+                    {
+                      "note": "Same.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 44,
+              "bits": [
+                {
+                  "say": "\"Okay. I'll go out today.\" "
+                },
+                {
+                  "note": "go to TODAY",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 45,
+              "bits": [
+                {
+                  "say": "\"I can't today.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 46,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Tomorrow, then. I'm going to ask you tomorrow. "
+                    },
+                    {
+                      "note": "They will. Go to THEY ASKED, once, the next day.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 47,
+              "bits": []
+            },
+            {
+              "at": 48,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "That came out meaner than I meant it."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "PART ONE: SOMEBODY'S BEEN COUNTING / THEY ASKED",
+      "at": 49,
+      "level": 2,
+      "notes": [
+        {
+          "at": 50,
+          "text": "It's the next day. You said you couldn't, and they said they'd ask."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 51,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "It's tomorrow."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 52,
+              "bits": [
+                {
+                  "say": "\"I'm going. I'm putting my shoes on.\" "
+                },
+                {
+                  "note": "go to TODAY",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 53,
+              "bits": [
+                {
+                  "say": "\"I can't today, either.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 54,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Okay. "
+                    },
+                    {
+                      "note": "They don't say anything else. They take a clipboard with them when they go.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 55,
+              "bits": [
+                {
+                  "say": "\"Are you going to do this every day?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 56,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "No. I think after today, it's on you."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 57,
+              "bits": []
+            },
+            {
+              "at": 58,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "All right. I asked."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "PART ONE: SOMEBODY'S BEEN COUNTING / PAY SOMEBODY",
+      "at": 59,
+      "level": 2,
+      "notes": [],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 60,
+              "who": "Them",
+              "lead": "The campaign's got the money",
+              "bits": [
+                {
+                  "say": "We could. They'll get us the signatures. They won't know anything about you, though, and somebody's going to ask them. It's your money. "
+                },
+                {
+                  "note": "It opens the page where you hire them.",
+                  "mark": "("
+                }
+              ]
+            },
+            {
+              "at": 61,
+              "who": "Them",
+              "lead": "It doesn't",
+              "bits": [
+                {
+                  "say": "With what?"
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 62,
+              "bits": [
+                {
+                  "say": "\"I was hoping you'd know.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 63,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I'm free. I'm a lot cheaper than you'd think. "
+                    },
+                    {
+                      "note": "go to TODAY if you go.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 64,
+              "bits": [
+                {
+                  "say": "\"I'll put some of my own in.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 65,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Does anybody at home know about that? "
+                    },
+                    {
+                      "note": "",
+                      "mark": "(",
+                      "swaps": [
+                        {
+                          "when": "If nobody lives with you",
+                          "bits": [
+                            {
+                              "say": "\"Don't do that so I'll feel better.\""
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 66,
+              "bits": [
+                {
+                  "say": "\"I could ask people for it.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 67,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Then you're at the door anyway. Just ask them to sign."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 68,
+              "bits": []
+            },
+            {
+              "at": 69,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "That's what I thought."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "PART ONE: SOMEBODY'S BEEN COUNTING / MAYBE NOT",
+      "at": 70,
+      "level": 2,
+      "notes": [],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 71,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Maybe not. I'd like to find that out on "
+                },
+                {
+                  "blank": "the day"
+                },
+                {
+                  "say": ", though, and not today."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 72,
+              "bits": [
+                {
+                  "say": "\"You're right. I'll go.\" "
+                },
+                {
+                  "note": "go to TODAY",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 73,
+              "bits": [
+                {
+                  "say": "\"I'm so tired.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 74,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I know. You look awful. Go to bed. We'll do it tomorrow. "
+                    },
+                    {
+                      "note": "It's still short. They still ask.",
+                      "mark": "("
+                    },
+                    {
+                      "say": " "
+                    },
+                    {
+                      "note": "go to THEY ASKED, once, the next day.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 75,
+              "bits": [
+                {
+                  "say": "\"I mean it. I don't think I want to do this anymore.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 76,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Is it the doors, or is it all of it? "
+                    },
+                    {
+                      "note": "go to ALL OF IT",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 77,
+              "bits": [
+                {
+                  "say": "\"Why do you care so much?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 78,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I told my mother we were going to be on the ballot. "
+                    },
+                    {
+                      "note": "They think about it.",
+                      "mark": "("
+                    },
+                    {
+                      "say": " I said \"we.\" I didn't notice till after. "
+                    },
+                    {
+                      "note": "If their mother isn't living, it's whoever they'd really tell.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 79,
+              "bits": []
+            },
+            {
+              "at": 80,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I'm not going to talk you into it. I'm just going to go do some, and if you're there, you're there."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "PART ONE: SOMEBODY'S BEEN COUNTING / ALL OF IT",
+      "at": 81,
+      "level": 2,
+      "notes": [],
+      "talks": [
+        {
+          "opens": [],
+          "picks": [
+            {
+              "at": 82,
+              "bits": [
+                {
+                  "say": "\"The doors.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 83,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Nobody likes the doors. Okay, I sort of like the doors. Let me do them for a few days. You do the phone."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 84,
+              "bits": [
+                {
+                  "say": "\"All of it.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 85,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Okay. "
+                    },
+                    {
+                      "note": "It takes them a while.",
+                      "mark": "("
+                    },
+                    {
+                      "say": " Then "
+                    },
+                    {
+                      "note": "if you've already filed",
+                      "mark": "("
+                    },
+                    {
+                      "say": " go tell them down there, and take your name off. "
+                    },
+                    {
+                      "note": "If you haven't turned anything in yet, there's nothing to take off:",
+                      "mark": "("
+                    },
+                    {
+                      "say": " Then tell people. "
+                    },
+                    {
+                      "note": "Either one:",
+                      "mark": "("
+                    },
+                    {
+                      "say": " Don't let it just run out. I don't want to be out there Saturday and find out from somebody's cousin. "
+                    },
+                    {
+                      "note": "If you do take your name off, that's the page about getting out. If you hadn't filed, you quit when you tell people. If you don't do either one, they think you're still in it.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 86,
+              "bits": [
+                {
+                  "say": "\"I couldn't tell you.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 87,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Then I'm going to keep going till you do."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 88,
+              "bits": []
+            },
+            {
+              "at": 89,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "You can tell me later. I'm still going to go out tonight."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "PART ONE: SOMEBODY'S BEEN COUNTING / IF NOBODY'S HELPING YOU, IT'S THE PERSON WHO TAKES THE PAPERS",
+      "at": 90,
+      "level": 2,
+      "notes": [
+        {
+          "at": 91,
+          "text": "It's a phone call, or you're at the counter for something else."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 92,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "It's "
+                },
+                {
+                  "blank": "their name"
+                },
+                {
+                  "say": ", at "
+                },
+                {
+                  "blank": "the clerk's office"
+                },
+                {
+                  "say": ". I'm allowed to tell you how many you need, and I'm allowed to tell you when. I'm not allowed to tell you I'm worried about it."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 93,
+              "bits": [
+                {
+                  "say": "\"How many do I need?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 94,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "blank": "How many."
+                    },
+                    {
+                      "say": " And they've got to live in "
+                    },
+                    {
+                      "blank": "the district"
+                    },
+                    {
+                      "say": "."
+                    }
+                  ]
+                },
+                {
+                  "at": 95,
+                  "bits": [
+                    {
+                      "say": "Then it's whichever one is really the rule for this race. They aren't all the same. If the game doesn't know which, leave all three out."
+                    }
+                  ]
+                },
+                {
+                  "at": 96,
+                  "who": "Them",
+                  "lead": "They have to be signed up to vote",
+                  "bits": [
+                    {
+                      "say": "They've got to be signed up to vote, too. Ask them. Everybody thinks they are, and then it turns out they moved."
+                    }
+                  ]
+                },
+                {
+                  "at": 97,
+                  "who": "Them",
+                  "lead": "They only have to be old enough, and live there",
+                  "bits": [
+                    {
+                      "say": "They've got to be old enough to vote, and that's it. They don't have to be signed up for it. Don't send anybody home over that."
+                    }
+                  ]
+                },
+                {
+                  "at": 98,
+                  "who": "Them",
+                  "lead": "It's a party's race, and only people in the party can sign",
+                  "bits": [
+                    {
+                      "say": "They've got to be in your party. Don't go by the sign in the yard. Ask."
+                    }
+                  ]
+                },
+                {
+                  "at": 99,
+                  "who": "Them",
+                  "lead": "Then, whichever it was",
+                  "bits": [
+                    {
+                      "say": "And get more than that. Some of them won't count."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 100,
+              "bits": [
+                {
+                  "say": "\"Are you worried about it?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 101,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "note": "It's quiet on the other end.",
+                      "mark": "("
+                    },
+                    {
+                      "say": " They're due "
+                    },
+                    {
+                      "blank": "the day"
+                    },
+                    {
+                      "say": "."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 102,
+              "bits": [
+                {
+                  "say": "\"Do you call everybody?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 103,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I call the ones who asked me a lot of questions. They're usually the ones who'd want to know. "
+                    },
+                    {
+                      "note": "Only if you did.",
+                      "mark": "(",
+                      "swaps": [
+                        {
+                          "when": "If you didn't",
+                          "bits": [
+                            {
+                              "say": "\"Everybody who hasn't brought me anything.\""
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 104,
+              "bits": [
+                {
+                  "say": "\"Can I have more time?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 105,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "No. I'm sorry. I couldn't give it to my own sister."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 106,
+              "bits": []
+            },
+            {
+              "at": 107,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "That's all I'm allowed to say. Bring them before the last day, if you can. The last day's awful."
+                }
+              ]
+            },
+            {
+              "at": 108,
+              "bits": [
+                {
+                  "say": "Then it's up to you. You can go out today, or you can not."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "PART TWO: THE LAST TIME YOU COUNT THEM",
+      "at": 109,
+      "level": 1,
+      "notes": [
+        {
+          "at": 110,
+          "text": "It's the night before they're due, with whoever's been helping you. Pick the one that's true."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "PART TWO: THE LAST TIME YOU COUNT THEM / YOU'VE GOT PLENTY",
+      "at": 111,
+      "level": 2,
+      "notes": [],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 112,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "That's all of them. You're over. You're over by a lot."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 113,
+              "bits": [
+                {
+                  "say": "\"Count them again.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 114,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "No. "
+                    },
+                    {
+                      "note": "There's already a rubber band around them.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 115,
+              "bits": [
+                {
+                  "say": "\"We did it.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 116,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "We did the part where they let you start."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 117,
+              "bits": [
+                {
+                  "say": "\"Thank you. I mean it.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 118,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I've got a blister. I'd like you to know about the blister."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 119,
+              "bits": [
+                {
+                  "say": "\"Who was the last one?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 120,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I don't know. By then, I was just saying your name and holding out a pen."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 121,
+              "bits": []
+            },
+            {
+              "at": 122,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "You're allowed to smile. Nobody's going to take them back."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "PART TWO: THE LAST TIME YOU COUNT THEM / YOU'VE GOT ENOUGH, AND NOT MUCH MORE",
+      "at": 123,
+      "level": 2,
+      "notes": [],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 124,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "We've got "
+                },
+                {
+                  "blank": "how many"
+                },
+                {
+                  "say": " more than we need. They're going to throw some out."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 125,
+              "bits": [
+                {
+                  "say": "\"Which ones?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 126,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "There's one I can't read. I think it's either a name or they were testing the pen."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 127,
+              "bits": [
+                {
+                  "say": "\"It's enough.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 128,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "It's enough if whoever's counting had a good breakfast."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 129,
+              "bits": [
+                {
+                  "say": "\"I could go out for another hour.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 130,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "note": "It isn't late:",
+                      "mark": "("
+                    },
+                    {
+                      "say": " Then go. I'll stay here and worry. "
+                    },
+                    {
+                      "note": "It takes your evening.",
+                      "mark": "("
+                    },
+                    {
+                      "say": " "
+                    },
+                    {
+                      "note": "It's late:",
+                      "mark": "("
+                    },
+                    {
+                      "say": " It's "
+                    },
+                    {
+                      "blank": "the time"
+                    },
+                    {
+                      "say": ". All you'd get is somebody in a robe."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 131,
+              "bits": [
+                {
+                  "say": "\"What if it isn't enough?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 132,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Then I'm going to be really mad at that pen."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 133,
+              "bits": []
+            },
+            {
+              "at": 134,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Quit looking at them. They don't get any better."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "PART TWO: THE LAST TIME YOU COUNT THEM / YOU HAVEN'T GOT ENOUGH, AND THERE'S STILL TOMORROW",
+      "at": 135,
+      "level": 2,
+      "notes": [],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 136,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "We're "
+                },
+                {
+                  "blank": "how many"
+                },
+                {
+                  "say": " short. And we've got till "
+                },
+                {
+                  "blank": "the time they close"
+                },
+                {
+                  "say": "."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 137,
+              "bits": [
+                {
+                  "say": "\"I can get that many in the morning.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 138,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "note": "It really is only a few:",
+                      "mark": "("
+                    },
+                    {
+                      "say": " You can. I'll drive, so you don't have to park. "
+                    },
+                    {
+                      "note": "It's a lot:",
+                      "mark": "("
+                    },
+                    {
+                      "say": " You'd have to get one every couple of minutes. I'm not saying no. I'm saying wear the other shoes."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 139,
+              "bits": [
+                {
+                  "say": "\"Who haven't we asked?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 140,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "blank": "Somebody you really know, who lives there, and hasn't signed."
+                    },
+                    {
+                      "say": " You never asked them. I looked. "
+                    },
+                    {
+                      "note": "go to YOU NEVER ASKED THEM",
+                      "mark": "("
+                    },
+                    {
+                      "say": " "
+                    },
+                    {
+                      "note": "",
+                      "mark": "(",
+                      "swaps": [
+                        {
+                          "when": "If there isn't anybody",
+                          "bits": [
+                            {
+                              "say": "\"I think we've asked everybody we know. Now it's everybody we don't.\""
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 141,
+              "bits": [
+                {
+                  "say": "\"I'm sorry. I should've started sooner.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 142,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I'd have come sooner if you'd called me sooner. So, yeah."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 143,
+              "bits": [
+                {
+                  "say": "\"I think that's it, then.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 144,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "note": "They start putting the pens back in the box.",
+                      "mark": "("
+                    },
+                    {
+                      "say": " You want to be by yourself, or you want me to stay?"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 145,
+              "bits": []
+            },
+            {
+              "at": 146,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I'm going to make some coffee. I haven't decided anything. I just want some."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "PART TWO: THE LAST TIME YOU COUNT THEM / YOU NEVER ASKED THEM",
+      "at": 147,
+      "level": 2,
+      "notes": [],
+      "talks": [
+        {
+          "opens": [],
+          "picks": [
+            {
+              "at": 148,
+              "bits": [
+                {
+                  "say": "\"I was embarrassed.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 149,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "You've been asking total strangers. You can ask "
+                    },
+                    {
+                      "blank": "that person"
+                    },
+                    {
+                      "say": "."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 150,
+              "bits": [
+                {
+                  "say": "\"I didn't want to put them on the spot.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 151,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "They're going to find out you didn't ask, and that's worse. "
+                    },
+                    {
+                      "note": "They will, if the game ever tells them.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 152,
+              "bits": [
+                {
+                  "say": "\"I'll call right now.\" "
+                },
+                {
+                  "note": "It's a real ask. They sign or they don't.",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 153,
+              "bits": [
+                {
+                  "say": "\"They'd have said no.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 154,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Then at least you'd know."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 155,
+              "bits": []
+            },
+            {
+              "at": 156,
+              "who": "Them",
+              "bits": [
+                {
+                  "note": "They hold out the phone.",
+                  "mark": "("
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "PART THREE: YOU'RE NOT ON IT",
+      "at": 157,
+      "level": 1,
+      "notes": [
+        {
+          "at": 158,
+          "text": "It's over. You came up short, and there isn't any more time. got that night at home. These come after, one at a time, a day or more apart. Use the ones who are real."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "PART THREE: YOU'RE NOT ON IT / THE ONE WHO HELPED YOU",
+      "at": 159,
+      "level": 2,
+      "notes": [],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 160,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I've still got your clipboard. I didn't know if you'd want it."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 161,
+              "bits": [
+                {
+                  "say": "\"Keep it.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 162,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "What am I going to do with a clipboard? "
+                    },
+                    {
+                      "note": "They keep it, though.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 163,
+              "bits": [
+                {
+                  "say": "\"I'm sorry I got you into this.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 164,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "You didn't get me into it. I wasn't busy."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 165,
+              "bits": [
+                {
+                  "say": "\"We were so close.\" "
+                },
+                {
+                  "note": "Only if you were.",
+                  "mark": "("
+                }
+              ],
+              "then": [
+                {
+                  "at": 166,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I know. I keep going down the street in my head. There was one with a porch light on, and I was tired, and I didn't go up."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 167,
+              "bits": [
+                {
+                  "say": "\"I'm going to do it again.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 168,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Then call me before you file. Not after. Before. "
+                    },
+                    {
+                      "note": "The game keeps it. If you run again and you don't call, they noticed.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 169,
+              "bits": []
+            },
+            {
+              "at": 170,
+              "who": "Them",
+              "bits": [
+                {
+                  "note": "They put it down by the door.",
+                  "mark": "("
+                },
+                {
+                  "say": " It's got a good pen on it."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "opens": [
+            {
+              "at": 171,
+              "bits": [
+                {
+                  "say": "Then this, no matter what you said:"
+                }
+              ]
+            },
+            {
+              "at": 172,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "What do I tell people? They keep asking me."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 173,
+              "bits": [
+                {
+                  "say": "\"Tell them the truth. We didn't get enough.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 174,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "That's what I've been saying. I just wanted to make sure it was okay with you."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 175,
+              "bits": [
+                {
+                  "say": "\"Tell them I changed my mind.\" "
+                },
+                {
+                  "note": "LIE",
+                  "mark": "("
+                }
+              ],
+              "then": [
+                {
+                  "at": 176,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I'm not going to say that. I was there. "
+                    },
+                    {
+                      "note": "They won't say it. If you say it to somebody they know, they'll hear about it.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 177,
+              "bits": [
+                {
+                  "say": "\"Tell them to ask me.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 178,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I'd like that better. They look at me like I lost their dog."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 179,
+              "bits": [
+                {
+                  "say": "\"What have you been telling them?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 180,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "That we ran out of time. "
+                    },
+                    {
+                      "note": "They look at you.",
+                      "mark": "("
+                    },
+                    {
+                      "say": " That's nicer than what happened, isn't it?"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 181,
+              "bits": []
+            },
+            {
+              "at": 182,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I'll figure it out."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "PART THREE: YOU'RE NOT ON IT / SOMEBODY WHO SIGNED",
+      "at": 183,
+      "level": 2,
+      "notes": [
+        {
+          "at": 184,
+          "text": "It's a few days later, someplace you'd run into them. They really signed, and nobody's told them."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 185,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Hey! I signed for you! When do I get to vote for you?"
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 186,
+              "bits": [
+                {
+                  "say": "\"You don't. I didn't get enough.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 187,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "But I signed it. "
+                    },
+                    {
+                      "note": "go to BUT I SIGNED IT",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 188,
+              "bits": [
+                {
+                  "say": "\"I'm not on it. I came up short.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 189,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "How short? "
+                    },
+                    {
+                      "note": "You tell them.",
+                      "mark": "("
+                    },
+                    {
+                      "say": " You're kidding. There's more than that on my street. "
+                    },
+                    {
+                      "note": "go to BUT I SIGNED IT",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 190,
+              "bits": [
+                {
+                  "say": "\"I decided not to run.\" "
+                },
+                {
+                  "note": "LIE",
+                  "mark": "("
+                }
+              ],
+              "then": [
+                {
+                  "at": 191,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Oh. "
+                    },
+                    {
+                      "note": "They look a little let down.",
+                      "mark": "("
+                    },
+                    {
+                      "say": " I told my wife about you. "
+                    },
+                    {
+                      "note": "Or whoever they live with, or \"I told everybody at work.\"",
+                      "mark": "("
+                    },
+                    {
+                      "say": " "
+                    },
+                    {
+                      "note": "If they know somebody who helped you, they'll find out it isn't true.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 192,
+              "bits": [
+                {
+                  "say": "\"It's kind of a long story.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 193,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Is it a good one? "
+                    },
+                    {
+                      "note": "You tell them. It isn't that long.",
+                      "mark": "("
+                    },
+                    {
+                      "say": " No. I've heard better. "
+                    },
+                    {
+                      "note": "go to BUT I SIGNED IT",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 194,
+              "bits": []
+            },
+            {
+              "at": 195,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Did I say something wrong?"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "PART THREE: YOU'RE NOT ON IT / BUT I SIGNED IT",
+      "at": 196,
+      "level": 2,
+      "notes": [],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 197,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "So who am I supposed to vote for now?"
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 198,
+              "bits": [
+                {
+                  "say": "\""
+                },
+                {
+                  "blank": "Somebody who's really running for it."
+                },
+                {
+                  "say": "\" "
+                },
+                {
+                  "note": "The game keeps it. You're for them now, and you said it in public.",
+                  "mark": "("
+                }
+              ],
+              "then": [
+                {
+                  "at": 199,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Really? Did they ask you to say that? "
+                    },
+                    {
+                      "note": "If they did, and you say no, that's a LIE.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 200,
+              "bits": [
+                {
+                  "say": "\"I haven't figured that out for me.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 201,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Well, when you do, tell me. I'm not reading all that stuff twice. "
+                    },
+                    {
+                      "note": "If you ever tell them, they remember they asked.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 202,
+              "bits": [
+                {
+                  "say": "\"I'm not going to tell you that.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 203,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Everybody says that. Then everybody tells you."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 204,
+              "bits": [
+                {
+                  "say": "\"Would you sign it again next time?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 205,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Sure. I'll even spell it right. "
+                    },
+                    {
+                      "note": "They really might sign it next time. They aren't promising to vote for you.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 206,
+              "bits": []
+            },
+            {
+              "at": 207,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "That's okay. I usually just pick the one with the shorter name."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "opens": [
+            {
+              "at": 208,
+              "bits": [
+                {
+                  "say": "If this is a place where you're allowed to write somebody in, and only there:"
+                }
+              ]
+            },
+            {
+              "at": 209,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Can't I just write your name on it?"
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 210,
+              "bits": [
+                {
+                  "say": "\"You can. They don't always count it.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 211,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "How do you spell it?"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 212,
+              "bits": [
+                {
+                  "say": "\"I'd like that. Don't tell anybody I said so.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 213,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I'm going to tell everybody."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 214,
+              "bits": [
+                {
+                  "say": "\"Please don't. Pick somebody who can win.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 215,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "You were going to be the one who could win."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 216,
+              "bits": []
+            },
+            {
+              "at": 217,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I might do it anyway."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "PART THREE: YOU'RE NOT ON IT / SOMEBODY WHO GAVE YOU MONEY, AND DOESN'T WANT IT BACK",
+      "at": 218,
+      "level": 2,
+      "notes": [],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 219,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I'm not asking for it back. I'm asking what we bought."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 220,
+              "bits": [
+                {
+                  "say": "\""
+                },
+                {
+                  "blank": "What it really went for."
+                },
+                {
+                  "say": "\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 221,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "note": "They think about that.",
+                      "mark": "("
+                    },
+                    {
+                      "say": " Can I have one of the signs? I paid for it. "
+                    },
+                    {
+                      "note": "",
+                      "mark": "(",
+                      "swaps": [
+                        {
+                          "when": "If there weren't any signs",
+                          "bits": [
+                            {
+                              "say": "\"Huh. That's what it costs?\""
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 222,
+              "bits": [
+                {
+                  "say": "\"I'm sorry. I wasted it.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 223,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I've spent more on worse. I had a boat."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 224,
+              "bits": [
+                {
+                  "say": "\"Most of it's still there.\" "
+                },
+                {
+                  "note": "Only if it is.",
+                  "mark": "("
+                }
+              ],
+              "then": [
+                {
+                  "at": 225,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "So what happens to it? "
+                    },
+                    {
+                      "note": "You tell them what you're really going to do with it. If you don't know, say so. The game keeps whatever you say.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 226,
+              "bits": [
+                {
+                  "say": "\"I'd rather not get into it.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 227,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Okay. Then I'm going to assume it was something dumb."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 228,
+              "bits": []
+            },
+            {
+              "at": 229,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "You can say it. I've been married a long time. I've heard worse about money. "
+                },
+                {
+                  "note": "",
+                  "mark": "(",
+                  "swaps": [
+                    {
+                      "when": "If they aren't",
+                      "bits": [
+                        {
+                          "say": "\"You can say it. I'm not going to yell.\""
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "PART THREE: YOU'RE NOT ON IT / SOMEBODY WHO GAVE YOU MONEY, AND DOES",
+      "at": 230,
+      "level": 2,
+      "notes": [
+        {
+          "at": 231,
+          "text": "Not the same person as the last one. It was a lot, for them."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 232,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "This is hard to ask. Is there any way I can get that back?"
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 233,
+              "bits": [
+                {
+                  "say": "\"Yes. I'll see that you do.\" "
+                },
+                {
+                  "note": "Only if there's money left to do it with. The game keeps it, and somebody has to really pay them.",
+                  "mark": "("
+                }
+              ],
+              "then": [
+                {
+                  "at": 234,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Thank you. I wouldn't ask if I didn't need it. "
+                    },
+                    {
+                      "note": "If you don't do it, they don't ask you again. They ask somebody else what they think of you.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 235,
+              "bits": [
+                {
+                  "say": "\"It's gone. I spent it.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 236,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "All of it? "
+                    },
+                    {
+                      "note": "You say yes.",
+                      "mark": "("
+                    },
+                    {
+                      "say": " Okay. I had to ask. "
+                    },
+                    {
+                      "note": "They stay a minute longer than they need to.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 237,
+              "bits": [
+                {
+                  "say": "\"I don't know if I'm allowed to.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 238,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Could you find out? "
+                    },
+                    {
+                      "note": "The game keeps it. You told them you'd find out.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 239,
+              "bits": [
+                {
+                  "say": "\"Is everything all right?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 240,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "It's all right. It's just a bad month. "
+                    },
+                    {
+                      "note": "Only what's really going on with them, and only if they'd say it.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 241,
+              "bits": []
+            },
+            {
+              "at": 242,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Never mind. Forget I said it. "
+                },
+                {
+                  "note": "You don't, though. Neither do they.",
+                  "mark": "("
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "PART THREE: YOU'RE NOT ON IT / THE ONE YOU WERE RUNNING AGAINST",
+      "at": 243,
+      "level": 2,
+      "notes": [
+        {
+          "at": 244,
+          "text": "Only if somebody else is really in it. They call, or you see them."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 245,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I heard. I'm not going to tell you I'm sorry. I'd be lying, and you'd know it."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 246,
+              "bits": [
+                {
+                  "say": "\"I'd have beaten you.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 247,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Maybe. I'd started having dreams about it."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 248,
+              "bits": [
+                {
+                  "say": "\"Good luck.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 249,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Do you mean that? "
+                    },
+                    {
+                      "note": "You can say yes, or you can not say anything. They take either one.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 250,
+              "bits": [
+                {
+                  "say": "\"So who's going to do "
+                },
+                {
+                  "blank": "the thing you said you'd do"
+                },
+                {
+                  "say": "?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 251,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I hadn't thought about it. "
+                    },
+                    {
+                      "note": "They get a pen.",
+                      "mark": "("
+                    },
+                    {
+                      "say": " Say it again? "
+                    },
+                    {
+                      "note": "",
+                      "mark": "(",
+                      "swaps": [
+                        {
+                          "when": "If it's something they're already against",
+                          "bits": [
+                            {
+                              "say": "\"Not that.\""
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 252,
+              "bits": [
+                {
+                  "say": "\"Did you check my signatures?\" "
+                },
+                {
+                  "note": "Only if the other side can, and the game knows if they did.",
+                  "mark": "("
+                }
+              ],
+              "then": [
+                {
+                  "at": 253,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "note": "They did:",
+                      "mark": "("
+                    },
+                    {
+                      "say": " Yes. You'd have checked mine. "
+                    },
+                    {
+                      "note": "They didn't:",
+                      "mark": "("
+                    },
+                    {
+                      "say": " No. I didn't have to."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 254,
+              "bits": []
+            },
+            {
+              "at": 255,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Anyway. I thought you should hear from me and not just see my signs."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "opens": [
+            {
+              "at": 256,
+              "bits": [
+                {
+                  "say": "Then, only if you agree with them about most things:"
+                }
+              ]
+            },
+            {
+              "at": 257,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "You knocked on a lot of doors. I could use somebody who knows where they are. "
+                },
+                {
+                  "note": "Needs: you did.",
+                  "mark": "("
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 258,
+              "bits": [
+                {
+                  "say": "\"Are you asking me to help you?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 259,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I'm asking you to have lunch."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 260,
+              "bits": [
+                {
+                  "say": "\"No. I'd feel like a traitor.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 261,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "To who? "
+                    },
+                    {
+                      "note": "You don't have anybody to say.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 262,
+              "bits": [
+                {
+                  "say": "\"Let me think about it.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 263,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Don't think too long. You know what it's like out there."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 264,
+              "bits": [
+                {
+                  "say": "\"I'd want something for it.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 265,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I figured. What? "
+                    },
+                    {
+                      "note": "You say it, or you say you'll have to think of it. If you say it, it's a real deal, and they can say no.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 266,
+              "bits": []
+            },
+            {
+              "at": 267,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Okay. Well, you've got my number."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "PART THREE: YOU'RE NOT ON IT / THE NEXT WEEK, WHERE YOU LIVE",
+      "at": 268,
+      "level": 2,
+      "notes": [
+        {
+          "at": 269,
+          "text": "Somebody you live with, and they know. It isn't the same night as The older pages."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 270,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "It says \"doors\" on the calendar every night till "
+                },
+                {
+                  "blank": "the election"
+                },
+                {
+                  "say": ". Do you want me to take them off?"
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 271,
+              "bits": [
+                {
+                  "say": "\"Yeah. Take them off.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 272,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "note": "They start at the top.",
+                      "mark": "("
+                    },
+                    {
+                      "say": " There's a lot of these. "
+                    },
+                    {
+                      "note": "They get to the bottom.",
+                      "mark": "("
+                    },
+                    {
+                      "say": " Okay. You're free."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 273,
+              "bits": [
+                {
+                  "say": "\"Leave it.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 274,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Okay. "
+                    },
+                    {
+                      "note": "It stays up there all month. Every night it says \"doors.\"",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 275,
+              "bits": [
+                {
+                  "say": "\"What do you want to do Thursday?\" "
+                },
+                {
+                  "note": "Use whatever day is really next.",
+                  "mark": "("
+                }
+              ],
+              "then": [
+                {
+                  "at": 276,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I don't know. "
+                    },
+                    {
+                      "note": "They have to think about it.",
+                      "mark": "("
+                    },
+                    {
+                      "say": " What did we used to do?"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 277,
+              "bits": [
+                {
+                  "say": "\"I'll do it.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 278,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "note": "They hand you the pen.",
+                      "mark": "("
+                    },
+                    {
+                      "say": " You don't have to do them all today."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 279,
+              "bits": []
+            },
+            {
+              "at": 280,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I'm going to put \"dinner\" on one. "
+                },
+                {
+                  "note": "They write it right over the top.",
+                  "mark": "("
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "opens": [
+            {
+              "at": 281,
+              "bits": [
+                {
+                  "say": "If it's a kid who's old enough to talk to:"
+                }
+              ]
+            },
+            {
+              "at": 282,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "So are you home now?"
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 283,
+              "bits": [
+                {
+                  "say": "\"I'm home now.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 284,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Every night?"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 285,
+              "bits": [
+                {
+                  "say": "\"For a while.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 286,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "How long's a while?"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 287,
+              "bits": [
+                {
+                  "say": "\"I still have to go to work.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 288,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I know that. I mean after."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 289,
+              "bits": []
+            },
+            {
+              "at": 290,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "You can come see my room. It's different."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THE GAME SHOULD KEEP",
+      "at": 291,
+      "level": 1,
+      "notes": [
+        {
+          "at": 292,
+          "text": "- Who told you that you were behind, and what day. After that, they can say, \"I told you,\" and nobody else can."
+        },
+        {
+          "at": 293,
+          "text": "- If you said you'd go out today, it takes the day, the same as picking it yourself. If you said tomorrow, they ask you one time."
+        },
+        {
+          "at": 294,
+          "text": "- Whoever you never asked. If they find out, that's a talk for later."
+        },
+        {
+          "at": 295,
+          "text": "- What you told people happened. If you said you changed your mind, the one who helped you knows better."
+        },
+        {
+          "at": 296,
+          "text": "- If you said who you're for now, who you said it to, and if you ever tell the one who asked you to."
+        },
+        {
+          "at": 297,
+          "text": "- Any money you said you'd give back. It's owed till somebody pays it."
+        },
+        {
+          "at": 298,
+          "text": "- If you run again, call the one who helped you first. They asked you to."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "WHAT CAN'T GO WITH WHAT",
+      "at": 299,
+      "level": 1,
+      "notes": [
+        {
+          "at": 300,
+          "text": "- If you took your name off, none of PART THREE happens. That's on the other page. If you quit before you ever turned anything in, none of it happens, either."
+        },
+        {
+          "at": 301,
+          "text": "- If you made it onto the ballot, none of PART THREE happens."
+        },
+        {
+          "at": 302,
+          "text": "- The one who wants the money back and the one who doesn't are two different people."
+        },
+        {
+          "at": 303,
+          "text": "- The one who helped you doesn't also turn up as somebody who signed and didn't hear. They heard. They were there."
+        },
+        {
+          "at": 304,
+          "text": "- If the person at the clerk's office is the one who told you, nobody says \"we.\""
+        },
+        {
+          "at": 305,
+          "text": "- In a place where you get the names first, nobody in ONE or TWO says \"filed,\" and nobody says you're on it. In PART THREE, they only know you were running if you told them, or they signed. For governor or president, it's somebody who works for you who counted, and it's one state at a time. Use ONE and TWO. In THREE, use the one who helped you, the one running against you, and home."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    }
+  ],
+  "prints": [
+    null,
+    null,
+    null,
+    "4dcae681",
+    "8baa6141",
+    "7bd53875",
+    "a9d8eb01",
+    "d0b74ce9",
+    "037a49ec",
+    "736150c2",
+    "91867431",
+    "e29744ef",
+    "037cf9b8",
+    "0cb12c8b",
+    "760076dd",
+    "6a1ea8ed",
+    "f06f4018",
+    "6badba9b",
+    "be1fa689",
+    "75083c68",
+    "8f06d99b",
+    "4cc72611",
+    "8a279f45",
+    "51986bbb",
+    "998668d2",
+    "d5571685",
+    "fb6a715b",
+    "6e9b8155",
+    "d1b8532e",
+    "c2823dab",
+    "8a279f45",
+    "24b17666",
+    "cde20781",
+    "e8c258bb",
+    "9dc37969",
+    "03715ffd",
+    "ff6ab96f",
+    "e03c0598",
+    "f8c433cc",
+    "b8cb1939",
+    "6735d63c",
+    "f081f5b6",
+    "ab83b0e8",
+    "aff96b3e",
+    "6c6db8ac",
+    "fbd4da7b",
+    "8a279f45",
+    "aa979fbc",
+    "14b6b372",
+    "22900ca5",
+    "e581b88d",
+    "991a0286",
+    "6e30d528",
+    "2146261b",
+    "04abf75d",
+    "0fee35dd",
+    "8a279f45",
+    "4cb4322a",
+    "1d23b0ec",
+    "65f8cbb4",
+    "265ef463",
+    "71455464",
+    "bfaccfc2",
+    "ef995ffb",
+    "c600dc7b",
+    "90d16107",
+    "3d5d6920",
+    "8a279f45",
+    "09d0d557",
+    "9aa4423b",
+    "5eebaea5",
+    "18855fc7",
+    "d943eb1f",
+    "b48b9ad9",
+    "a7fc1983",
+    "c0b9dd58",
+    "80e8de67",
+    "e08ffaf7",
+    "8a279f45",
+    "883f4790",
+    "07556772",
+    "c3014899",
+    "18087fc3",
+    "c96200b2",
+    "5c813f6b",
+    "c7513d42",
+    "bf9958be",
+    "8a279f45",
+    "9bedc4a5",
+    "922549eb",
+    "b819b8f2",
+    "a3771d6a",
+    "c4f21942",
+    "ab63f511",
+    "90c434d8",
+    "a0c99e64",
+    "417cbd16",
+    "beccd5df",
+    "08038ceb",
+    "66596f23",
+    "8380bdff",
+    "de4a0aed",
+    "a478ac7f",
+    "2b18dd0c",
+    "c76781d0",
+    "8a279f45",
+    "67c0e74c",
+    "18bf8f86",
+    "e864c236",
+    "e5df444a",
+    "9e7765ff",
+    "681f07a3",
+    "0e6c0d39",
+    "033a618a",
+    "1c3d5b22",
+    "9a77d545",
+    "3c1bab19",
+    "7f93bac4",
+    "ca963175",
+    "dfc6182f",
+    "8a279f45",
+    "a91b1b54",
+    "c3d13a8b",
+    "207a8a2c",
+    "a16f3fae",
+    "e3e181c9",
+    "720d0c82",
+    "47ac565b",
+    "c0ab0301",
+    "b8f134b4",
+    "4dd85ce2",
+    "75f9ee04",
+    "8a279f45",
+    "7dafb995",
+    "8f4be0fd",
+    "f5112298",
+    "d313a356",
+    "7d434911",
+    "e67cbf4b",
+    "14dc4416",
+    "de99b231",
+    "20e11bbc",
+    "c2f1853a",
+    "70fee090",
+    "8a279f45",
+    "8e6d8aa7",
+    "9c41782b",
+    "07179ac3",
+    "8a8ba6d4",
+    "3e818336",
+    "a7616098",
+    "cd0e7695",
+    "bba249b9",
+    "9112d3e1",
+    "8a279f45",
+    "5178652b",
+    "6b8132d4",
+    "ec78d9ea",
+    "30988345",
+    "961e6fe6",
+    "b823288f",
+    "49543932",
+    "2890fece",
+    "747bb614",
+    "f3bfbdde",
+    "6db18a79",
+    "5a810ad7",
+    "45f60a96",
+    "8a279f45",
+    "094d2673",
+    "b33749a5",
+    "492409e8",
+    "a2ca97ab",
+    "eaeb253a",
+    "971b8d1d",
+    "a92408fe",
+    "d90569c3",
+    "270272bb",
+    "6dde05f7",
+    "c7907efc",
+    "8a279f45",
+    "6acc5529",
+    "32437be8",
+    "6bce4cb9",
+    "c7c4328e",
+    "57b0d870",
+    "2ed0368d",
+    "bb7b38da",
+    "8148eace",
+    "ef6f6e8c",
+    "6881a7d0",
+    "9c91a0a4",
+    "71d57895",
+    "8a279f45",
+    "9d2f8701",
+    "8b8f0874",
+    "d71353b2",
+    "6490e4d6",
+    "16c11bb9",
+    "e17dcd1f",
+    "a5cb242b",
+    "0d1446b8",
+    "08debf67",
+    "bc73ba69",
+    "a0ad837a",
+    "8a279f45",
+    "b1cabf50",
+    "5d1405c7",
+    "8bc4a68a",
+    "dc60af48",
+    "f17b86fc",
+    "59f04e0d",
+    "3d480660",
+    "26d8a9b9",
+    "b6a1c00d",
+    "8a279f45",
+    "9f740ceb",
+    "4208298c",
+    "1101cc8e",
+    "eab4c72e",
+    "b5605cdc",
+    "de7e2a67",
+    "5005fb6a",
+    "0632b849",
+    "74ec5cbb",
+    "904199df",
+    "317cd51a",
+    "8a279f45",
+    "ae5a95e2",
+    "7c215279",
+    "9227b704",
+    "66a3c041",
+    "55ba539d",
+    "c4d25787",
+    "484228b8",
+    "cb372056",
+    "9cd0a924",
+    "4dfc7d34",
+    "d371c735",
+    "5f713114",
+    "8a279f45",
+    "d7fd47b1",
+    "822af2da",
+    "dcc71b8a",
+    "1690ee56",
+    "6657a87a",
+    "503931ca",
+    "8cf0b36e",
+    "5f2be603",
+    "441f0119",
+    "5e23577e",
+    "a4caba1b",
+    "c618075c",
+    "8a279f45",
+    "7915fcab",
+    "fb5b8aa1",
+    "ea870157",
+    "76e0937a",
+    "8d26bc6b",
+    "31bda461",
+    "a10c2e5a",
+    "5eb6f248",
+    "2b794c56",
+    "a1e23e9c",
+    "c281a3d8",
+    "8a279f45",
+    "e2bf2ae4",
+    "c9a5bb56",
+    "0c073c39",
+    "6d8f20c1",
+    "88e9150c",
+    "e1be8dbc",
+    "e340d70f",
+    "450bf6bf",
+    "34401cb6",
+    "ef597ea8",
+    "13f3a694",
+    "34f23658",
+    "8a279f45",
+    "2d9066bc",
+    "bd1fd49d",
+    "f95192d7",
+    "bde064c9",
+    "db6d92de",
+    "109013bb",
+    "dac3783f",
+    "171a77b4",
+    "460706d7",
+    "8a279f45",
+    "b8cd98bc",
+    "8b946499",
+    "5f5f457d",
+    "38379cc2",
+    "1048cf4d",
+    "cdd94131",
+    "230237fb",
+    "7bdc0454",
+    "bd2dfc4c",
+    "b3c7017e",
+    "de2b6ffc",
+    "d8b1b987",
+    "ebc679a2",
+    "3cf18187",
+    "2bb39d99",
+    "11f4c461"
+  ]
+}
