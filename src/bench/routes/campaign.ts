@@ -7,6 +7,7 @@ import {
   donationAsksView,
   answerAsk,
   campaignAct,
+  campaignQuote,
   setPlatform,
   speechBegin,
   speechView,
@@ -157,6 +158,22 @@ export const campaignRoutes: readonly Route[] = [
   },
   {
     match: ({ request, url }) =>
+      request.method === "GET" && url.pathname === "/api/campaign/quote",
+    run: async ({ url, send }) => {
+      if (!state.player?.personId) throw new Error("Choose a resident first.");
+      send(
+        200,
+        campaignQuote(
+          requireCore(),
+          state.player.personId,
+          url.searchParams.get("filingId") ?? "",
+          url.searchParams.get("kind") ?? "",
+        ),
+      );
+    },
+  },
+  {
+    match: ({ request, url }) =>
       request.method === "POST" && url.pathname === "/api/campaign/act",
     run: async ({ url, send }) => {
       if (!state.player?.personId) throw new Error("Choose a resident first.");
@@ -169,6 +186,7 @@ export const campaignRoutes: readonly Route[] = [
           kind: url.searchParams.get("kind") ?? "",
           amountMinor: number("amountMinor"),
           sampleSize: number("sampleSize"),
+          quote: url.searchParams.get("quote") ?? undefined,
         }),
       );
       return;
@@ -234,7 +252,46 @@ export const campaignRoutes: readonly Route[] = [
         url.searchParams.get("filingId") ?? "",
         url.searchParams.get("kind") ?? "",
       );
-      const began = hours ? state.player.beginDay(hours) : undefined;
+      const oneCall =
+        url.searchParams.get("kind") === "raise-money" &&
+        url.searchParams.get("oneCall") === "1";
+      if (
+        oneCall &&
+        (!hours ||
+          (state.player.packet && state.player.packet.kind !== "complete") ||
+          state.player.pollingPlace)
+      ) {
+        send(200, { paused: true, packet: state.player.packet });
+        return;
+      }
+      const began = hours
+        ? state.player.beginDay(oneCall ? 0 : hours)
+        : undefined;
+      if (oneCall && began?.packet && began.packet.kind !== "complete") {
+        send(200, {
+          paused: true,
+          packet: began.packet,
+          names: namesFor(began.packet),
+        });
+        return;
+      }
+      if (
+        oneCall &&
+        began &&
+        !campaignDayHours(
+          requireCore(),
+          state.player.personId,
+          url.searchParams.get("filingId") ?? "",
+          "raise-money",
+        )
+      ) {
+        send(200, {
+          paused: true,
+          packet: began.packet,
+          names: namesFor(began.packet),
+        });
+        return;
+      }
       const today = state.player.packet?.at.date;
       if (hours && today !== requireCore().date)
         throw new Error("The day this is done on has not begun.");
@@ -250,6 +307,7 @@ export const campaignRoutes: readonly Route[] = [
           filingId: url.searchParams.get("filingId") ?? "",
           kind: url.searchParams.get("kind") ?? "",
           outletId: url.searchParams.get("outletId") ?? undefined,
+          oneCall,
         },
       );
       // The doors that opened and the donors on the phone have their scenes

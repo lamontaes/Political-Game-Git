@@ -1349,6 +1349,55 @@
     "none": "No life is saved yet.",
     "load": "Load"
   },
+  "campaignBuy": {
+    "checking": "Checking…",
+    "cancel": "Cancel",
+    "back": "Campaign",
+    "office": "Office",
+    "date": "Date",
+    "funds": "Funds",
+    "confirm": "Confirm {price}",
+    "paid": "Paid",
+    "unconfirmed": "Unconfirmed",
+    "receipts": "Receipts",
+    "reachedOne": "1 person reached",
+    "reached": "{n} people reached",
+    "interviewsOne": "1 interview",
+    "interviews": "{n} interviews",
+    "answers": {
+      "undecided": "Undecided",
+      "no-opinion": "Unsure",
+      "other": "Other"
+    }
+  },
+  "campaignContact": {
+    "interview": "Interview",
+    "published": "Published",
+    "invited": "Offered",
+    "declined": "Declined",
+    "why": {
+      "no-room": "No room",
+      "not-newsworthy": "Not news",
+      "not-interested": "Declined",
+      "already-interviewed": "Already interviewed",
+      "race-over": "Race over",
+      "no-standing": "Declined",
+      "candidate-declined": "Declined"
+    },
+    "gift": {
+      "not-warm": "Declined",
+      "no-spare": "Broke",
+      "at-limit": "Maxed",
+      "small": "Declined"
+    },
+    "callsOne": "1 call",
+    "calls": "{n} calls",
+    "start": "Start",
+    "stop": "Stop",
+    "minutesPerCall": "{n} min per call",
+    "progress": "{n} of {limit} calls",
+    "raised": "{amount} raised"
+  },
   "campaignActs": {
     "volunteer": "Volunteers",
     "endorsement": "Endorsements",
