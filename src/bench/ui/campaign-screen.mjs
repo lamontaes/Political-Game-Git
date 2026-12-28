@@ -53,7 +53,7 @@ export function namesOpening(text, candidates, open) {
 /** What the Ad button spends. */
 const AD_MINOR = 5000;
 /** The player's own stands the board lists at once; the rest are on Where I stand. */
-const STANDS_ON_BOARD = 5;
+const STANDS_ON_BOARD = 3;
 
 export async function campaignParts(ctx) {
   const v = await ctx.api(`/api/campaign?id=${encodeURIComponent(ctx.me.id)}`);
@@ -338,46 +338,6 @@ export async function campaignParts(ctx) {
                 }),
               ),
             ),
-          ),
-          stripSection(
-            2,
-            ctx.controls.whereIStand.title,
-            ...(stood.length
-              ? stood
-                  .slice(0, STANDS_ON_BOARD)
-                  .map(({ stand, position }) =>
-                    line(standWords(ctx, stand, position)),
-                  )
-              : [line(ctx.controls.whereIStand.none)]),
-            ...(stood.length > STANDS_ON_BOARD
-              ? [
-                  line(
-                    ctx.controls.whereIStand.more.replace(
-                      "{n}",
-                      String(stood.length - STANDS_ON_BOARD),
-                    ),
-                  ),
-                ]
-              : []),
-            buttonRow(change),
-          ),
-          ...(runningMate ? [ctx.ticketSection(filing, runningMate)] : []),
-        ],
-        [
-          ...(did.length
-            ? [stripSectionBare(1, ...did.map((text) => line(text)))]
-            : []),
-          stripSection(1, T.groupOut, buttonRow(...outButtons, speech)),
-          stripSection(
-            2,
-            T.groupAsk,
-            buttonRow(...askButtons),
-            // A poll's price is said where it is bought, not among where the race stands.
-            line(pollPrice),
-          ),
-          stripSection(
-            2,
-            T.money,
             dotRows([
               // Raised stands in the header strip, large.
               { label: T.spent, value: moneyWords(campaign.spentMinor) },
@@ -418,8 +378,44 @@ export async function campaignParts(ctx) {
                   ]
                 : []),
             ]),
-            ...sums,
           ),
+          stripSection(
+            2,
+            ctx.controls.whereIStand.title,
+            ...(stood.length
+              ? stood
+                  .slice(0, STANDS_ON_BOARD)
+                  .map(({ stand, position }) =>
+                    line(standWords(ctx, stand, position)),
+                  )
+              : [line(ctx.controls.whereIStand.none)]),
+            ...(stood.length > STANDS_ON_BOARD
+              ? [
+                  line(
+                    ctx.controls.whereIStand.more.replace(
+                      "{n}",
+                      String(stood.length - STANDS_ON_BOARD),
+                    ),
+                  ),
+                ]
+              : []),
+            buttonRow(change),
+          ),
+        ],
+        [
+          ...(did.length
+            ? [stripSectionBare(1, ...did.map((text) => line(text)))]
+            : []),
+          stripSection(1, T.groupOut, buttonRow(...outButtons, speech)),
+          stripSection(
+            2,
+            T.groupAsk,
+            buttonRow(...askButtons),
+            // A poll's price is said where it is bought, not among where the race stands.
+            line(pollPrice),
+          ),
+          stripSection(2, T.money, ...sums),
+          ...(runningMate ? [ctx.ticketSection(filing, runningMate)] : []),
         ],
         [
           // The inbox: only requests a record holds (a debate the outlet invited you to),

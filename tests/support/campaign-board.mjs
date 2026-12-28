@@ -1,6 +1,7 @@
 // The Campaign board in a real browser: the one place every campaign act is pressed. Shared by the
 // browser checks that run one.
 
+/* global document */
 import { finishTalk } from "./start-life.mjs";
 
 /**
@@ -33,6 +34,30 @@ export async function openCampaign(page) {
     .getByRole("button", { name: "Campaign", exact: true })
     .click();
   await page.locator(".campaign-board").first().waitFor();
+  await boardWhole(page);
+}
+
+/**
+ * The whole board is in view: a button below the panel's edge can't be pressed (a run for Congress
+ * with signatures to gather once cut off "Put in your own money"). The log's rows scroll in their
+ * own box, so the box is what counts.
+ */
+async function boardWhole(page) {
+  await page.waitForTimeout(500);
+  const cut = await page.evaluate(() => {
+    const foot = document
+      .getElementById("sheet-body")
+      .getBoundingClientRect().bottom;
+    return [...document.querySelectorAll(".campaign-board *")]
+      .filter(
+        (node) =>
+          !node.closest(".pager-grid") &&
+          node.getBoundingClientRect().bottom > foot + 1,
+      )
+      .map((node) => node.textContent);
+  });
+  if (cut.length)
+    throw new Error(`The Campaign board is cut off at: ${cut.join(" | ")}`);
 }
 
 /** An act's button on the board: `doors`, `calls`, `event`, `forum`, `interview`, `party`, `volunteer`, `endorsement`, `ad`, `poll`, `speech` or `where-i-stand`. */

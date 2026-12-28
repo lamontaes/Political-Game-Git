@@ -106,7 +106,9 @@ try {
     await page.waitForTimeout(800);
     assert.deepEqual(await scrollers(), [], `${what} scrolls`);
     const cut = await page.evaluate(() => {
-      const sheet = document.getElementById("sheet").getBoundingClientRect();
+      const sheet = document
+        .getElementById("sheet-body")
+        .getBoundingClientRect();
       return [...document.querySelectorAll("#sheet-body button")]
         .filter((b) => {
           const r = b.getBoundingClientRect();
