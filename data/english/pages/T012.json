@@ -1,0 +1,1906 @@
+{
+  "code": "T012",
+  "text": "eb544b6920f5f12f",
+  "paragraphs": 339,
+  "left": [2],
+  "parts": [
+    {
+      "id": "What the paper prints on a regular day • Part one: the government's news, and what was in the paper before you got there",
+      "at": 1,
+      "level": 1,
+      "notes": [
+        {
+          "at": 4,
+          "text": "How to use it. Find the kind. Read \"Has to be true.\" Use one version. If a blank can't be filled, leave out that sentence. If the headline or the first sentence can't be filled, don't run the story, and tell me what the game did know, so I can write one for that. Nothing on this page is a spare. Each one's for the spot that it names, and a date is never a story."
+        },
+        {
+          "at": 5,
+          "text": "[What it does] is always the plain thing, starting with a verb, like \"raise the lowest pay to $9.25 an hour.\" It never has the bill's number in it. [The thing] is the same idea as a name, like \"the limit on rent.\""
+        },
+        {
+          "at": 6,
+          "text": "Say the day the way people do. \"On Friday\" if it's this week or last week. \"In November\" if it's older. The full date is only for something that's still coming."
+        }
+      ],
+      "talks": [],
+      "pieces": [
+        {
+          "at": 3,
+          "name": "READY",
+          "bits": [
+            {
+              "say": "Nobody's seen any of it on a screen."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHO'S TALKING",
+      "at": 7,
+      "level": 1,
+      "notes": [
+        {
+          "at": 8,
+          "text": "This is how you tell a town paper from a national one before you see the name on it."
+        },
+        {
+          "at": 9,
+          "text": "THE TOWN'S PAPER talks to people who live there. It can say \"here.\" It doesn't explain who the mayor is. When there's something that you can go to, sign up for or ask about, it says so."
+        },
+        {
+          "at": 10,
+          "text": "THE NATIONAL PAPER talks to people who've never been there. It never says \"here,\" and it never tells you to come to the meeting. It says what state it's in and who each person is. It cares about what happens after this."
+        },
+        {
+          "at": 11,
+          "text": "THE TWO CABLE CHANNELS say it out loud, one or two sentences at a time. They've got the same facts, and they start in different places. One starts with who gets something. The other starts with who pays for it or who has to follow it. Neither one gets a fact that the other one doesn't have."
+        },
+        {
+          "at": 12,
+          "text": "THE TOWN'S RADIO is short, and sounds like somebody you might know."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "ONE: WHAT HAPPENED BEFORE YOU GOT HERE",
+      "at": 13,
+      "level": 1,
+      "notes": [
+        {
+          "at": 14,
+          "text": "This is the first news page anybody sees, so it matters the most. The game already keeps all of these for the year before day one. Run three or four, all different kinds. Don't start every one with the town's name."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "ONE: WHAT HAPPENED BEFORE YOU GOT HERE / A new law just started, and it's about pay",
+      "at": 15,
+      "level": 2,
+      "notes": [
+        {
+          "at": 16,
+          "text": "Has to be true: it's started, it sets the lowest pay, and the game has the old number and the new one."
+        },
+        {
+          "at": 17,
+          "text": "The town's paper, 1. The lowest pay goes up to [$9.25]"
+        },
+        {
+          "at": 18,
+          "text": "Most jobs in [the state] can't pay less than [$9.25] an hour anymore. It was [$8.60] until [the day it started]. On a forty-hour week, that's [$26] more, before anything's taken out. (Do the math from the two real numbers.)"
+        },
+        {
+          "at": 19,
+          "text": "The town's paper, 2. Look at your next check"
+        },
+        {
+          "at": 20,
+          "text": "If you make the least that a job in [the state] is allowed to pay, you got a raise on [the day], and nobody had to ask for it. It went from [$8.60] an hour to [$9.25]."
+        },
+        {
+          "at": 21,
+          "text": "The national paper. [The state] raises its lowest pay"
+        },
+        {
+          "at": 22,
+          "text": "Workers at the bottom of the pay scale in [the state] are making [65 cents] more an hour. The state's minimum wage went from [$8.60] to [$9.25] on [the day], under a law that was passed in [the month]."
+        },
+        {
+          "at": 23,
+          "text": "The two channels."
+        },
+        {
+          "at": 24,
+          "text": "- \"If you work for the minimum in [the state], you got a raise this month.\""
+        },
+        {
+          "at": 25,
+          "text": "- \"It costs more to hire somebody in [the state] than it did last month.\""
+        },
+        {
+          "at": 26,
+          "text": "The radio. \"The minimum's [nine twenty-five] now, at most jobs. If your check says [eight sixty], say something.\""
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "ONE: WHAT HAPPENED BEFORE YOU GOT HERE / A new law just started, and it's a tax",
+      "at": 27,
+      "level": 2,
+      "notes": [
+        {
+          "at": 28,
+          "text": "Has to be true: the rate really changed, and the game has both. If it's the same number, there's no story."
+        },
+        {
+          "at": 29,
+          "text": "The town's paper, it went up. You'll pay a little more at the register"
+        },
+        {
+          "at": 30,
+          "text": "The sales tax in [the town] went from [7] percent to [7.5] on [the day]. If you buy something for [$100], that's another [50 cents]. (Only for a sales tax.)"
+        },
+        {
+          "at": 31,
+          "text": "The town's paper, it went down. [The state] is keeping less of your pay"
+        },
+        {
+          "at": 32,
+          "text": "The state income tax dropped to [4] percent on [the day]. It was [4.5]. On [$1,000] of pay that the state taxes, that's [$5] you hold on to. (Only for an income tax.)"
+        },
+        {
+          "at": 33,
+          "text": "The town's paper, a property tax. What it costs to own a house here"
+        },
+        {
+          "at": 34,
+          "text": "The property tax in [the town] is [the new rate] for every [$1,000] that a place is worth. Last year, it was [the old rate]. If you rent, you don't get the bill. (Leave out the last sentence if there's any chance that it reads like a promise.)"
+        },
+        {
+          "at": 35,
+          "text": "The national paper. [The state] cuts its income tax"
+        },
+        {
+          "at": 36,
+          "text": "People who work in [the state] will keep more of their pay this year. The income tax went from [4.5] percent to [4] on [the day]. The state is planning to spend [the amount] this year, and to take in [the amount]. (The last sentence only if both are in the state's budget.)"
+        },
+        {
+          "at": 37,
+          "text": "The two channels."
+        },
+        {
+          "at": 38,
+          "text": "- \"[The state] cut its income tax, so there's less coming in this year to pay for things.\" (Only if the budget really shows less coming in.)"
+        },
+        {
+          "at": 39,
+          "text": "- \"If you've got a job in [the state], you're keeping more of your own money.\""
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "ONE: WHAT HAPPENED BEFORE YOU GOT HERE / A new law just started, and it tells somebody they can't",
+      "at": 40,
+      "level": 2,
+      "notes": [
+        {
+          "at": 41,
+          "text": "Has to be true: it's a limit, like on rent, and it's started."
+        },
+        {
+          "at": 42,
+          "text": "The town's paper, 1. There's a limit on rent now"
+        },
+        {
+          "at": 43,
+          "text": "A landlord in [the town] can't raise the rent more than [7] percent in a year. That started on [the day]. Before that, there wasn't any limit. (Last sentence only if it's so.)"
+        },
+        {
+          "at": 44,
+          "text": "The town's paper, 2. What your landlord can't do anymore"
+        },
+        {
+          "at": 45,
+          "text": "Say you pay [$800] a month. The most it can go up this year is [$56], to [$856]. The [council] passed the limit in [the month], and it started on [the day]. (Do the math from the real percent.)"
+        },
+        {
+          "at": 46,
+          "text": "The national paper. [The town] limits what landlords can charge"
+        },
+        {
+          "at": 47,
+          "text": "[The town], a [city] of about [the number of people] in [the state], has started to limit how much the rent can go up. A landlord there can raise it by [7] percent in a year, and no more."
+        },
+        {
+          "at": 48,
+          "text": "(For any other limit: \"[Who has to follow it] can't [the thing] in [the town] anymore.\" Then, when it started. Then, who voted for it, if it was close.)"
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "ONE: WHAT HAPPENED BEFORE YOU GOT HERE / A new law just started, and there's something you can ask for",
+      "at": 49,
+      "level": 2,
+      "notes": [
+        {
+          "at": 50,
+          "text": "Has to be true: it's a real program, it's started, and the game knows who it's for."
+        },
+        {
+          "at": 51,
+          "text": "The town's paper, 1. You can ask for it now"
+        },
+        {
+          "at": 52,
+          "text": "[The town] will [what it does] for [who it's for]. If that's you, it started on [the day], and it doesn't matter who you voted for."
+        },
+        {
+          "at": 53,
+          "text": "The town's paper, 2. It's open"
+        },
+        {
+          "at": 54,
+          "text": "The [council] argued about [the thing] in [the month]. As of [the day], it's real, and it's for [who it's for]."
+        },
+        {
+          "at": 55,
+          "text": "The national paper. [The state] will now [what it does]"
+        },
+        {
+          "at": 56,
+          "text": "[Who it's for] in [the state] can now [what they get]. It's a new law there, and it took effect on [the day]."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "ONE: WHAT HAPPENED BEFORE YOU GOT HERE / A new law just started, and it ended something",
+      "at": 57,
+      "level": 2,
+      "notes": [
+        {
+          "at": 58,
+          "text": "Has to be true: something that was law isn't anymore."
+        },
+        {
+          "at": 59,
+          "text": "The town's paper. [The thing] is over"
+        },
+        {
+          "at": 60,
+          "text": "[The town] doesn't [what it used to do] anymore. The [council] voted to end it in [the month], and [the day] was the last day. (Only if the day before it started is the last day it was in force.)"
+        },
+        {
+          "at": 61,
+          "text": "The national paper. [The state] ends [the thing]"
+        },
+        {
+          "at": 62,
+          "text": "[The state] used to [what it used to do]. It stopped on [the day]. The vote to end it was [81 to 69]. (Last sentence only if the game has it.)"
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "ONE: WHAT HAPPENED BEFORE YOU GOT HERE / They passed it, and it hasn't started yet",
+      "at": 63,
+      "level": 2,
+      "notes": [
+        {
+          "at": 64,
+          "text": "Has to be true: it's passed, and the day it starts is still ahead."
+        },
+        {
+          "at": 65,
+          "text": "The town's paper, 1. It's coming in [July]"
+        },
+        {
+          "at": 66,
+          "text": "Nothing's different yet. On [July 1], [the town] is going to [what it does]. The [council] settled that back in [the month]."
+        },
+        {
+          "at": 67,
+          "text": "The town's paper, 2. You've got until [July 1]"
+        },
+        {
+          "at": 68,
+          "text": "After that, [what won't be allowed, or what changes]. The [council] passed it in [the month], and gave everybody [six] months to get ready. (Count the real months.)"
+        },
+        {
+          "at": 69,
+          "text": "The national paper. New law in [the state] is still [five] months off"
+        },
+        {
+          "at": 70,
+          "text": "[The state] has passed a law to [what it does]. It takes effect on [July 1]. Until then, [the way it works now] is still the rule."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "ONE: WHAT HAPPENED BEFORE YOU GOT HERE / They voted, in the state capital or in Washington",
+      "at": 71,
+      "level": 2,
+      "notes": [
+        {
+          "at": 72,
+          "text": "Has to be true: a real vote before you started. The game has which house it was, what it was about, and the count. It usually doesn't have who wrote it, so don't say \"a lawmaker.\""
+        },
+        {
+          "at": 73,
+          "text": "The town's paper, it lost. The [state House] says no to [the thing]"
+        },
+        {
+          "at": 74,
+          "text": "It wasn't close. [61] of them voted for it, and [89] voted against it, so [the way it works now] stays the way it is. (\"It wasn't close\" only if it wasn't. If it was close, \"It almost passed.\")"
+        },
+        {
+          "at": 75,
+          "text": "The town's paper, one vote. One person"
+        },
+        {
+          "at": 76,
+          "text": "If one person in the [state Senate] had voted the other way on [Thursday], [the state] would be on its way to [what it does, with \"ing\"]. It lost, [24 to 25]. (Check that one person changing sides would really have passed it.)"
+        },
+        {
+          "at": 77,
+          "text": "The town's paper, it passed. [The thing] gets through the [House]"
+        },
+        {
+          "at": 78,
+          "text": "The [state House] voted for it on [Thursday], [92 to 58]. It isn't a law yet. The [Senate] has to vote for it, too. (Only if it hasn't.)"
+        },
+        {
+          "at": 79,
+          "text": "The national paper, it passed. [House] votes to [what it does]"
+        },
+        {
+          "at": 80,
+          "text": "The [U.S. House of Representatives] passed a bill on [Thursday] that would [what it does]. The vote was [221 to 210]. It goes to the [Senate] next. (Only if that's where it goes.)"
+        },
+        {
+          "at": 81,
+          "text": "The national paper, it lost. Bill to [what it does] fails in the [Senate]"
+        },
+        {
+          "at": 82,
+          "text": "A plan to [what it does] is dead, for now. The [Senate] voted it down on [Thursday], [47 to 52]. The [House] doesn't get a turn. (Last sentence only if the House hadn't voted yet.)"
+        },
+        {
+          "at": 83,
+          "text": "The two channels."
+        },
+        {
+          "at": 84,
+          "text": "- \"The [House] said yes today. If the [Senate] does, too, [who it's for] will [what they get].\""
+        },
+        {
+          "at": 85,
+          "text": "- \"[210] members of the [House] voted against it today. If it gets through the [Senate], [who has to pay for it or follow it] will have to [what they'd have to do].\""
+        },
+        {
+          "at": 86,
+          "text": "- (Those two are for a bill that passed one house. If the game doesn't know who'd get it or who'd pay for it, the channels don't talk about this one.)"
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "ONE: WHAT HAPPENED BEFORE YOU GOT HERE / The budget",
+      "at": 87,
+      "level": 2,
+      "notes": [
+        {
+          "at": 88,
+          "text": "Has to be true: it's this year's, and the numbers are from it. Never print the year by itself."
+        },
+        {
+          "at": 89,
+          "text": "The town's paper, 1. Where your money goes"
+        },
+        {
+          "at": 90,
+          "text": "Out of every dollar [the town] spends this year, about [32] cents goes to [police]. Nothing else gets as much. The whole thing comes to [$4.1 million]. (Do the math from the budget.)"
+        },
+        {
+          "at": 91,
+          "text": "The town's paper, 2. [The town] plans to spend more than it's got coming"
+        },
+        {
+          "at": 92,
+          "text": "[$4.1 million] is supposed to go out this year. [$3.9 million] is supposed to come in. The [council] passed it anyway. (Only if it's true. If more comes in than goes out: \"It's supposed to have [$200,000] left over.\")"
+        },
+        {
+          "at": 93,
+          "text": "The national paper. [The state] settles on a [$38 billion] budget"
+        },
+        {
+          "at": 94,
+          "text": "The biggest share of it, [$11 billion], goes to [schools]. The state expects to take in [$38.4 billion] this year."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "ONE: WHAT HAPPENED BEFORE YOU GOT HERE / The election you missed",
+      "at": 95,
+      "level": 2,
+      "notes": [
+        {
+          "at": 96,
+          "text": "Has to be true: it was in the last year. The game has who won, the office, and usually the count. Mine in 06 are for the next morning. These are for weeks later."
+        },
+        {
+          "at": 97,
+          "text": "The town's paper, 1. [Name] starts out with [58] percent"
+        },
+        {
+          "at": 98,
+          "text": "[Name] is the new [office]. In November, [58] percent of the people who voted picked [last name]. The other [42] percent live here, too."
+        },
+        {
+          "at": 99,
+          "text": "The town's paper, 2, nobody ran against them. One name on the ballot"
+        },
+        {
+          "at": 100,
+          "text": "[Name] is the [office], and it wasn't much of a race. You could vote for [last name], or you could skip that one. (Only if there was one name.)"
+        },
+        {
+          "at": 101,
+          "text": "The town's paper, 3, they had it already. [Name] again"
+        },
+        {
+          "at": 102,
+          "text": "[Name] has been the [office] since [2017]. That didn't change in November."
+        },
+        {
+          "at": 103,
+          "text": "The national paper. [Name] is [the state]'s new [governor]"
+        },
+        {
+          "at": 104,
+          "text": "[Name], a [party], won in November with [52] percent of the vote. [Last name] takes over from [name], who [had the job for eight years]. (Only the parts the game has. Use the party only if it's on the record.)"
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "ONE: WHAT HAPPENED BEFORE YOU GOT HERE / Who you'd call",
+      "at": 105,
+      "level": 2,
+      "notes": [
+        {
+          "at": 106,
+          "text": "For the first day or the second. Has to be true: these are the people in office today. Run it once. It's a story about the people the player's going to be asking for things."
+        },
+        {
+          "at": 107,
+          "text": "The town's paper, 1. Who's in charge of what"
+        },
+        {
+          "at": 108,
+          "text": "If it's a pothole or the police, start with the [council]. The people on it are [the names]. If it's the schools, it's the [school board]. If it's your taxes, that depends on which one, and you may be on the phone for a while. The mayor is [name]. (Only the bodies that are really there, and only the jobs that are really theirs.)"
+        },
+        {
+          "at": 109,
+          "text": "The town's paper, 2. [Seven] people"
+        },
+        {
+          "at": 110,
+          "text": "That's how many it takes to run [the town]. There's the mayor, [name]. There are [six] on the [council], and [name] has been there the longest, since [2009]. The next election is [the date]. (Count them.)"
+        },
+        {
+          "at": 111,
+          "text": "The national paper. Who runs Washington now"
+        },
+        {
+          "at": 112,
+          "text": "[The President], a [party], is in the White House. The [party] has [220] seats in the [House] and [47] in the [Senate]. To get anything through the [Senate], [last name] will need votes from the other side. (Last sentence only if the count really makes that so.)"
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "TWO: A BILL, ON ITS WAY SOMEWHERE",
+      "at": 113,
+      "level": 1,
+      "notes": [
+        {
+          "at": 114,
+          "text": "For a legislature, for Congress, or for a council that uses committees. The committee is the small group that looks at it first. Say that, once, because nobody's born knowing it."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "TWO: A BILL, ON ITS WAY SOMEWHERE / Somebody turns one in",
+      "at": 115,
+      "level": 2,
+      "notes": [
+        {
+          "at": 116,
+          "text": "Has to be true: it's been turned in, and the game has whose it is."
+        },
+        {
+          "at": 117,
+          "text": "The town's paper, 1, it's somebody from here. [Last name] wants to [what it does]"
+        },
+        {
+          "at": 118,
+          "text": "[Name], who represents [the town] in the [state House], turned in a bill on [Tuesday] to [what it does]. A committee looks at it first. Most of them never get past that. (Last sentence only if it's really so in this game.)"
+        },
+        {
+          "at": 119,
+          "text": "The town's paper, 2. What [last name] is asking for"
+        },
+        {
+          "at": 120,
+          "text": "Right now, [the way it works now]. [Name] thinks that [the state] should [what it does], and wrote it down and turned it in on [Tuesday]."
+        },
+        {
+          "at": 121,
+          "text": "The national paper. Bill would [what it does]"
+        },
+        {
+          "at": 122,
+          "text": "[Name], a [party] from [the state], has introduced a bill in the [Senate] to [what it does]. It needs [51] votes there, and then the [House]. (Only the real number.)"
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "TWO: A BILL, ON ITS WAY SOMEWHERE / Nobody would even talk about it",
+      "at": 123,
+      "level": 2,
+      "notes": [
+        {
+          "at": 124,
+          "text": "This is \"bill held in committee,\". Has to be true: the person who runs the committee didn't give it a hearing, so there wasn't a vote. The game knows who that is, and whose bill it was. Don't say why."
+        },
+        {
+          "at": 125,
+          "text": "The town's paper, 1. [Last name]'s bill doesn't get a hearing"
+        },
+        {
+          "at": 126,
+          "text": "[Name] wanted [the state] to [what it does]. [Name] runs the committee that had to look at it first, and decided not to. So nobody voted on it. (Say the full name each time. They're two different people.)"
+        },
+        {
+          "at": 127,
+          "text": "The town's paper, 2. It stopped at one desk"
+        },
+        {
+          "at": 128,
+          "text": "A bill to [what it does] won't get a vote this time. It had to go through the [committee] committee, and [name], who's in charge of it, didn't put it on the list. [Name] wrote the bill, and can go and ask. (Only if asking is still allowed.)"
+        },
+        {
+          "at": 129,
+          "text": "The town's paper, 3, it's somebody from here. No hearing for [last name]"
+        },
+        {
+          "at": 130,
+          "text": "[Name] has been trying to [what it does]. In the [state House], a bill needs a hearing before anybody can vote on it. This one didn't get a hearing."
+        },
+        {
+          "at": 131,
+          "text": "The national paper. [Senate] panel won't take up bill to [what it does]"
+        },
+        {
+          "at": 132,
+          "text": "The [committee] committee isn't going to consider a bill from [name], a [party] from [the state], that would [what it does]. [Name], who leads the committee, decides what it hears."
+        },
+        {
+          "at": 133,
+          "text": "The two channels."
+        },
+        {
+          "at": 134,
+          "text": "- \"They didn't vote it down. They just didn't bring it up.\""
+        },
+        {
+          "at": 135,
+          "text": "- \"There are a lot of bills, and the committee doesn't have to hear all of them. It isn't hearing this one.\""
+        },
+        {
+          "at": 136,
+          "text": "The radio. \"[Last name]'s bill to [what it does]? It's not going anywhere for now. They wouldn't give it a hearing.\""
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "TWO: A BILL, ON ITS WAY SOMEWHERE / People showed up to talk about it",
+      "at": 137,
+      "level": 2,
+      "notes": [
+        {
+          "at": 138,
+          "text": "Has to be true: there was a hearing, and the counts are who really spoke. Mine in 07 are for your bill. These are for somebody else's."
+        },
+        {
+          "at": 139,
+          "text": "The town's paper, 1, most were on one side. [Nine] people came, and [eight] were against it"
+        },
+        {
+          "at": 140,
+          "text": "They'd come to the [council] to talk about [name]'s plan to [what it does]. One person was for it. The committee votes [next / on the date]."
+        },
+        {
+          "at": 141,
+          "text": "The town's paper, 2, it was split. Half and half"
+        },
+        {
+          "at": 142,
+          "text": "[Five] people told the committee on [Tuesday] that [the state] ought to [what it does]. [Five] told it not to."
+        },
+        {
+          "at": 143,
+          "text": "The town's paper, 3, one person came. One person had something to say"
+        },
+        {
+          "at": 144,
+          "text": "[Name], of [the town], was the only one who got up on [Tuesday], and was [for / against] it."
+        },
+        {
+          "at": 145,
+          "text": "The national paper. Senators hear from [nine] people on [the thing]"
+        },
+        {
+          "at": 146,
+          "text": "A [Senate] committee spent [Tuesday] on a bill that would [what it does]. Of the [nine] people who spoke, [six] asked the committee to pass it."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "TWO: A BILL, ON ITS WAY SOMEWHERE / The committee says yes",
+      "at": 147,
+      "level": 2,
+      "notes": [
+        {
+          "at": 148,
+          "text": "Has to be true: they voted, and it goes on from there. It isn't a law."
+        },
+        {
+          "at": 149,
+          "text": "The town's paper, 1. That's one vote. There are more"
+        },
+        {
+          "at": 150,
+          "text": "A committee in [the state capital] voted on [Tuesday] to let [name]'s bill keep going, [6 to 3]. It would [what it does]. Now the whole [House] gets to vote on it."
+        },
+        {
+          "at": 151,
+          "text": "The town's paper, 2, barely. [Five to four]"
+        },
+        {
+          "at": 152,
+          "text": "[Name]'s bill to [what it does] is still alive, because of one person on the [committee] committee. The whole [House] is next."
+        },
+        {
+          "at": 153,
+          "text": "The national paper. Bill to [what it does] clears its first vote"
+        },
+        {
+          "at": 154,
+          "text": "The [House] will decide whether to [what it does], now that a committee has approved it, [22 to 17]."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "TWO: A BILL, ON ITS WAY SOMEWHERE / The committee says no",
+      "at": 155,
+      "level": 2,
+      "notes": [
+        {
+          "at": 156,
+          "text": "Has to be true: they voted, and it lost there. If they can force it out anyway, and somebody's trying, use the last one."
+        },
+        {
+          "at": 157,
+          "text": "The town's paper, 1. [Nine] people decide it"
+        },
+        {
+          "at": 158,
+          "text": "The whole [House] won't be voting on [name]'s bill to [what it does]. A committee did that for them on [Tuesday], [3 to 6]."
+        },
+        {
+          "at": 159,
+          "text": "The town's paper, 2, it's somebody from here. [Last name] loses in committee"
+        },
+        {
+          "at": 160,
+          "text": "[Name] needed [five] votes to get a bill out of the [committee] committee. [Last name] got [three]. The bill would have [what it does, in the past]."
+        },
+        {
+          "at": 161,
+          "text": "The national paper. [Senate] panel rejects bill to [what it does]"
+        },
+        {
+          "at": 162,
+          "text": "The bill failed in committee on [Tuesday], [9 to 12], so the full [Senate] won't vote on it. [Name], a [party] from [the state], wrote it."
+        },
+        {
+          "at": 163,
+          "text": "They're trying to get it out anyway. They're going around the committee"
+        },
+        {
+          "at": 164,
+          "text": "The committee said no. If [218] members of the [House] sign their names, it has to be voted on anyway. So far, [140] have. (Only the real counts.)"
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "TWO: A BILL, ON ITS WAY SOMEWHERE / Somebody changes it",
+      "at": 165,
+      "level": 2,
+      "notes": [
+        {
+          "at": 166,
+          "text": "Has to be true: a change was offered, and it's known whether it went in."
+        },
+        {
+          "at": 167,
+          "text": "The town's paper, it went in. It isn't the same bill"
+        },
+        {
+          "at": 168,
+          "text": "[Name] turned in a bill to [what it did]. Now it would [what it does now]. That was [name]'s idea, and [enough of them / everybody on the committee] went along with it."
+        },
+        {
+          "at": 169,
+          "text": "The town's paper, it didn't. They left it alone"
+        },
+        {
+          "at": 170,
+          "text": "[Name] wanted to change [name]'s bill so that it would [the change]. The [council] said no, so they'll vote on it the way it was written."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "TWO: A BILL, ON ITS WAY SOMEWHERE / The whole House votes, and there's another one after that",
+      "at": 171,
+      "level": 2,
+      "notes": [
+        {
+          "at": 172,
+          "text": "Has to be true: it passed one house, and the other one still has to vote."
+        },
+        {
+          "at": 173,
+          "text": "The town's paper, 1. Halfway"
+        },
+        {
+          "at": 174,
+          "text": "The [state House] passed a bill on [Tuesday] to [what it does], [92 to 58]. The [Senate] has to pass it, too, and then the governor has to sign it. (Only the steps that are left.)"
+        },
+        {
+          "at": 175,
+          "text": "The town's paper, 2, only one person was against it. Everybody but [last name]"
+        },
+        {
+          "at": 176,
+          "text": "[Name] was the only one in the [state House] to vote against a bill to [what it does]. It goes to the [Senate] now."
+        },
+        {
+          "at": 177,
+          "text": "The town's paper, 3, how ours voted. How [last name] voted"
+        },
+        {
+          "at": 178,
+          "text": "[Name], who represents [the town], voted [no] on [Tuesday] on a bill to [what it does]. It passed without [last name], [92 to 58]. (If they voted with the side that won: \"It passed, [92 to 58].\")"
+        },
+        {
+          "at": 179,
+          "text": "The national paper, one party was against it. [House] passes it without a single [party] vote"
+        },
+        {
+          "at": 180,
+          "text": "Every [party] in the [House] voted against a bill to [what it does]. It passed, [221 to 210], and goes to the [Senate], where [the other party] has [53] seats. (Only if every one of them really did.)"
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "TWO: A BILL, ON ITS WAY SOMEWHERE / It's on somebody's desk",
+      "at": 181,
+      "level": 2,
+      "notes": [
+        {
+          "at": 182,
+          "text": "Has to be true: both houses passed it, and the governor or the President hasn't done anything yet."
+        },
+        {
+          "at": 183,
+          "text": "The town's paper. Now it's up to one person"
+        },
+        {
+          "at": 184,
+          "text": "Governor [last name] has until [the date] to decide about [the thing]. It would [what it does]. Both houses have already passed it."
+        },
+        {
+          "at": 185,
+          "text": "The national paper. Bill to [what it does] goes to the President"
+        },
+        {
+          "at": 186,
+          "text": "President [last name] has until [the date] to sign it or send it back. (Then, only if it's on the record: \"[Last name] has said that [what the President said about it].\")"
+        },
+        {
+          "at": 187,
+          "text": "The town's paper, what happens if they do nothing. [Last name] can just wait"
+        },
+        {
+          "at": 188,
+          "text": "If Governor [last name] doesn't sign it and doesn't veto it, then on [the date], [it's a law anyway]. (Only if that's the rule in this state. In some places, it's the other way around.)"
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "TWO: A BILL, ON ITS WAY SOMEWHERE / They signed it",
+      "at": 189,
+      "level": 2,
+      "notes": [
+        {
+          "at": 190,
+          "text": "Has to be true: it's signed. 02 and 07 have the mayor. This is the governor and the President."
+        },
+        {
+          "at": 191,
+          "text": "The town's paper, 1. It's a law"
+        },
+        {
+          "at": 192,
+          "text": "Governor [last name] signed it on [Friday]. Starting [the date], [the state] will [what it does]."
+        },
+        {
+          "at": 193,
+          "text": "The town's paper, 2, it matters to somebody. If you rent, read this one"
+        },
+        {
+          "at": 194,
+          "text": "Governor [last name] signed a law on [Friday] to [what it does]. It starts on [the date]. (The headline's the group it's really for: \"If you rent,\" \"If you drive for a living,\" \"If you've got a kid in school.\")"
+        },
+        {
+          "at": 195,
+          "text": "The national paper. President signs [the thing] into law"
+        },
+        {
+          "at": 196,
+          "text": "President [last name] signed a bill on [Friday] that will [what it does]. The [House] passed it [221 to 210], and the [Senate], [52 to 47]. It takes effect on [the date]."
+        },
+        {
+          "at": 197,
+          "text": "The two channels."
+        },
+        {
+          "at": 198,
+          "text": "- \"It's done. Starting [the date], [who gets it] will [what they get].\""
+        },
+        {
+          "at": 199,
+          "text": "- \"It's done. Starting [the date], [who has to] will [what they have to do].\""
+        },
+        {
+          "at": 200,
+          "text": "Nobody signed it. It's a law, and nobody signed it"
+        },
+        {
+          "at": 201,
+          "text": "Governor [last name] had until [Friday] to sign the bill to [what it does] or veto it, and didn't do either one. In [the state], that makes it a law."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "TWO: A BILL, ON ITS WAY SOMEWHERE / They sent it back",
+      "at": 202,
+      "level": 2,
+      "notes": [
+        {
+          "at": 203,
+          "text": "Has to be true: vetoed. Say why only if the reason's on the record."
+        },
+        {
+          "at": 204,
+          "text": "The town's paper, 1. The governor says no"
+        },
+        {
+          "at": 205,
+          "text": "Both houses in [the state capital] voted to [what it does]. Governor [last name] vetoed it on [Friday]. They'd need [100] votes in the [House] to pass it anyway. The first time, it got [92]."
+        },
+        {
+          "at": 206,
+          "text": "The town's paper, 2, part of it. Governor signs it, except for [three] lines"
+        },
+        {
+          "at": 207,
+          "text": "Governor [last name] signed [the thing] on [Friday], but crossed out [three] pieces of it first. In [the state], a governor's allowed to do that. (Then name one of the pieces, if the game knows which.)"
+        },
+        {
+          "at": 208,
+          "text": "The national paper. President vetoes bill to [what it does]"
+        },
+        {
+          "at": 209,
+          "text": "President [last name] turned down a bill on [Friday] that had passed both houses of Congress. Two thirds of each house would have to vote for it again to make it a law without the President. It got [51] percent in the [House]. (Do the math.)"
+        },
+        {
+          "at": 210,
+          "text": "The national paper, they did it anyway. Congress overrides the President"
+        },
+        {
+          "at": 211,
+          "text": "For the [first] time since President [last name] took office, Congress has passed a law over a veto. The new law will [what it does]. (Count them. If it isn't the first, leave the count out.)"
+        },
+        {
+          "at": 212,
+          "text": "The national paper, they tried. Veto stands"
+        },
+        {
+          "at": 213,
+          "text": "The [House] voted on [Friday] to override President [last name] on [the thing], and didn't have enough. It was [240 to 190], and it needed two thirds."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "TWO: A BILL, ON ITS WAY SOMEWHERE / They'd rather study it",
+      "at": 214,
+      "level": 2,
+      "notes": [
+        {
+          "at": 215,
+          "text": "Has to be true: a group was picked to look into it, and it's known who runs it and when they report."
+        },
+        {
+          "at": 216,
+          "text": "The town's paper, 1. Ask again in [June]"
+        },
+        {
+          "at": 217,
+          "text": "The [council] couldn't agree on whether to [what it does]. So [five] of them are going to look into it, and [name] is in charge. They have to say what they found by [June 1]."
+        },
+        {
+          "at": 218,
+          "text": "The town's paper, they're back. They looked into it"
+        },
+        {
+          "at": 219,
+          "text": "In [January], the [council] picked [five] people to find out whether it should [what it does]. They're back, and most of them are [for / against] it. (If they changed their minds: \"Most of them were against it when they started. They aren't now.\")"
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "THREE: WHO'S RUNNING, WHO'S IN, AND WHO ISN'T ANYMORE",
+      "at": 220,
+      "level": 1,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "THREE: WHO'S RUNNING, WHO'S IN, AND WHO ISN'T ANYMORE / Somebody files",
+      "at": 221,
+      "level": 2,
+      "notes": [
+        {
+          "at": 222,
+          "text": "Has to be true: their name's on the list for that office. 06 has your own."
+        },
+        {
+          "at": 223,
+          "text": "The town's paper, 1. [Name] is in"
+        },
+        {
+          "at": 224,
+          "text": "There's another name on the ballot for [office]. [Name], who [their job, like \"teaches at the high school\"], signed up on [Tuesday]. That makes [three] of them. (Count them.)"
+        },
+        {
+          "at": 225,
+          "text": "The town's paper, 2, the first one. Somebody finally signed up"
+        },
+        {
+          "at": 226,
+          "text": "Until [Tuesday], nobody was running for [office]. Now [name] is. If that's all there is by [the last day to sign up], there won't be much to vote on."
+        },
+        {
+          "at": 227,
+          "text": "The town's paper, 3, against somebody who's in. [Last name] won't be running alone"
+        },
+        {
+          "at": 228,
+          "text": "[Name] has been the [office] since [2017]. [Name] would like the job. You'll pick between them on [the date]."
+        },
+        {
+          "at": 229,
+          "text": "The town's paper, 4, it's a job people don't know. What does a [county coroner] do, anyway?"
+        },
+        {
+          "at": 230,
+          "text": "[Name] signed up to run for it on [Tuesday]. [One plain sentence about the job, from the office's own record.] The election's on [the date]."
+        },
+        {
+          "at": 231,
+          "text": "The national paper. [Name] files to run for [the Senate] in [the state]"
+        },
+        {
+          "at": 232,
+          "text": "[Name], a [party], will try to take the seat that belongs to [name], a [party], in [November]. (If it's open: \"The seat's open. [Name] isn't running again.\")"
+        },
+        {
+          "at": 233,
+          "text": "The radio. \"[Name] signed up to run for [office]. If you've been thinking about it, you've got until [the day] at [five].\""
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "THREE: WHO'S RUNNING, WHO'S IN, AND WHO ISN'T ANYMORE / They say they're going to, and it's too early to sign up",
+      "at": 234,
+      "level": 2,
+      "notes": [
+        {
+          "at": 235,
+          "text": "Has to be true: they've said so out loud, and signing up hasn't opened."
+        },
+        {
+          "at": 236,
+          "text": "The town's paper. [Name] doesn't want to wait"
+        },
+        {
+          "at": 237,
+          "text": "You can't sign up to run for [office] until [the date]. [Name] told people on [Tuesday], anyway."
+        },
+        {
+          "at": 238,
+          "text": "The national paper. [Name] says there'll be a run for [the Senate]"
+        },
+        {
+          "at": 239,
+          "text": "[Name], [who they are, in a few words], plans to run in [the state] in [2026]. The election is [ten] months away."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "THREE: WHO'S RUNNING, WHO'S IN, AND WHO ISN'T ANYMORE / Time's up, and nobody signed up",
+      "at": 240,
+      "level": 2,
+      "notes": [
+        {
+          "at": 241,
+          "text": "Has to be true: the last day's passed, and the list is empty."
+        },
+        {
+          "at": 242,
+          "text": "The town's paper, 1. Nobody wants to be on the [school board]"
+        },
+        {
+          "at": 243,
+          "text": "At least, nobody said so by [Friday], and that was the last day. There are [two] seats, and there are no names. (Then what the rules say happens next, only if the game has it: \"The rest of the board will have to find somebody.\")"
+        },
+        {
+          "at": 244,
+          "text": "The town's paper, 2. There's a job open"
+        },
+        {
+          "at": 245,
+          "text": "It's [office]. It pays [the amount]. The last day to sign up to run for it was [Friday], and nobody did. (The pay only if it's in the record.)"
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "THREE: WHO'S RUNNING, WHO'S IN, AND WHO ISN'T ANYMORE / The clerk counted the names",
+      "at": 246,
+      "level": 2,
+      "notes": [
+        {
+          "at": 247,
+          "text": "Has to be true: they turned in names to get on the ballot, and somebody checked them. The team doesn't want this told as a number, so the number is only there if it's how close they came."
+        },
+        {
+          "at": 248,
+          "text": "On the ballot. [Name] makes it"
+        },
+        {
+          "at": 249,
+          "text": "The clerk went through [name]'s petition, and there were enough good names on it. [Last name] will be on the ballot for [office]."
+        },
+        {
+          "at": 250,
+          "text": "Not on the ballot. Close, and it doesn't count"
+        },
+        {
+          "at": 251,
+          "text": "[Name] won't be on the ballot for [office]. Some of the names on [last name]'s petition weren't any good, and that left it [11] short. (If they were way short, leave out the number, and the word \"close.\")"
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "THREE: WHO'S RUNNING, WHO'S IN, AND WHO ISN'T ANYMORE / Somebody gets picked for a job",
+      "at": 252,
+      "level": 2,
+      "notes": [
+        {
+          "at": 253,
+          "text": "Has to be true: it's an appointment. Nobody voted on it, unless the game says that they did. Say who picked them."
+        },
+        {
+          "at": 254,
+          "text": "The town's paper, 1. Mayor picks a new [police chief]"
+        },
+        {
+          "at": 255,
+          "text": "It's [name]. Mayor [last name] chose [name] on [Tuesday] from [five] people. (Only if the game has how many were looked at. If not: \"Mayor [last name] chose [name] on [Tuesday].\")"
+        },
+        {
+          "at": 256,
+          "text": "The town's paper, 2. You didn't vote for this one"
+        },
+        {
+          "at": 257,
+          "text": "[Name] is the new [town clerk]. The [council] picks that one, and it picked [last name] on [Tuesday]."
+        },
+        {
+          "at": 258,
+          "text": "The town's paper, 3, they've been around. [Name] gets the job"
+        },
+        {
+          "at": 259,
+          "text": "[Last name] has worked for [the town] for [nine years], and now runs the [department]. Mayor [last name] made the choice on [Tuesday]. (Only if the work record says so.)"
+        },
+        {
+          "at": 260,
+          "text": "The town's paper, 4, somebody had to say yes to it. [Council] goes along with the mayor"
+        },
+        {
+          "at": 261,
+          "text": "Mayor [last name] wanted [name] to be the [police chief]. The [council] had to agree, and on [Tuesday], it did, [4 to 1]."
+        },
+        {
+          "at": 262,
+          "text": "The national paper, for the cabinet. President picks [name] to run [the department]"
+        },
+        {
+          "at": 263,
+          "text": "[Name] would be in charge of [what the department does, in a few plain words]. The [Senate] has to vote on it first. (Only until they have.)"
+        },
+        {
+          "at": 264,
+          "text": "The national paper, the Senate said yes. [Senate] confirms [name], [54 to 45]"
+        },
+        {
+          "at": 265,
+          "text": "[Name] is the new [secretary of labor]. President [last name] picked [last name] in [January]."
+        },
+        {
+          "at": 266,
+          "text": "The national paper, the Senate said no. [Senate] turns down the President's pick"
+        },
+        {
+          "at": 267,
+          "text": "[Name] won't be the [secretary of labor]. The vote was [48 to 51]. President [last name] will have to choose somebody else."
+        },
+        {
+          "at": 268,
+          "text": "The two channels."
+        },
+        {
+          "at": 269,
+          "text": "- \"The President wanted [name]. The [Senate] said no.\""
+        },
+        {
+          "at": 270,
+          "text": "- \"The [Senate] did its job today. It looked at [name], and it said no.\""
+        },
+        {
+          "at": 271,
+          "text": "- (Same fact. One channel likes this President, and one doesn't.)"
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "THREE: WHO'S RUNNING, WHO'S IN, AND WHO ISN'T ANYMORE / The first day",
+      "at": 272,
+      "level": 2,
+      "notes": [
+        {
+          "at": 273,
+          "text": "Has to be true: they've taken the oath."
+        },
+        {
+          "at": 274,
+          "text": "The town's paper, 1. [Name] starts today"
+        },
+        {
+          "at": 275,
+          "text": "[Name] took the oath on [Monday] and is the [office] now. [Name] had it before that, for [eight years]. (Only if the game has who did.)"
+        },
+        {
+          "at": 276,
+          "text": "The town's paper, 2, two or more at once. [Three] new people at the table"
+        },
+        {
+          "at": 277,
+          "text": "[Name], [name] and [name] took the oath on [Monday]. That's [three] out of [five], so it's going to be a different [council]. (Only if it's more than half. If it isn't, stop at \"Monday.\")"
+        },
+        {
+          "at": 278,
+          "text": "The town's paper, 3, they were picked, not elected. Somebody's in [last name]'s seat"
+        },
+        {
+          "at": 279,
+          "text": "[Name] died in [October], and that left an empty chair on the [council]. [Name] sits there now. The [council] picked [last name], who'll have to run for it if [last name] wants to stay. (Only if those are the rules.)"
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "THREE: WHO'S RUNNING, WHO'S IN, AND WHO ISN'T ANYMORE / Somebody's gone, and the seat's empty",
+      "at": 280,
+      "level": 2,
+      "notes": [
+        {
+          "at": 281,
+          "text": "Has to be true: it's empty, and the game has why. Say it plainly."
+        },
+        {
+          "at": 282,
+          "text": "The town's paper, they died. [Name], who was the [office], has died"
+        },
+        {
+          "at": 283,
+          "text": "[Name] was [age]. [Last name] had been the [office] since [2013]. (Then, at the end, and never first: who fills the seat, and when.)"
+        },
+        {
+          "at": 284,
+          "text": "The town's paper, they left. [Last name] is leaving the [council]"
+        },
+        {
+          "at": 285,
+          "text": "[Name] has moved away, and you can't be on the [council] if you don't live here. [The mayor] gets to pick somebody to finish the job. (Only if that's the reason, and those are the rules.)"
+        },
+        {
+          "at": 286,
+          "text": "The town's paper, there's going to be an election. You get to vote on it"
+        },
+        {
+          "at": 287,
+          "text": "[Name]'s seat on the [council] is empty. Nobody's going to be picked for it. There'll be an election on [the date], and you can sign up until [the date]."
+        },
+        {
+          "at": 288,
+          "text": "The town's paper, it just stays empty. There are [four] of them now"
+        },
+        {
+          "at": 289,
+          "text": "[Name] is gone, and nobody's taking [last name]'s place until [November]. If the [council] splits [2 to 2], whatever it is doesn't pass. (Only if that's how a tie works there.)"
+        },
+        {
+          "at": 290,
+          "text": "The national paper. [The state] loses a senator"
+        },
+        {
+          "at": 291,
+          "text": "[Name], a [party] who'd been in the [Senate] since [2009], has [died / resigned]. The governor, [name], will choose somebody to serve until [the date]."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "THREE: WHO'S RUNNING, WHO'S IN, AND WHO ISN'T ANYMORE / Whoever was next in line",
+      "at": 292,
+      "level": 2,
+      "notes": [
+        {
+          "at": 293,
+          "text": "Has to be true: the rules moved somebody up."
+        },
+        {
+          "at": 294,
+          "text": "The town's paper. [Name] is the mayor now"
+        },
+        {
+          "at": 295,
+          "text": "Nobody voted, and nobody had to. When [name] [died / left], the job went to [name], who was [the job they had]. That's the rule here."
+        },
+        {
+          "at": 296,
+          "text": "The national paper. [Name] becomes governor of [the state]"
+        },
+        {
+          "at": 297,
+          "text": "[Name] had been the state's [lieutenant governor]. [Last name] took the oath on [Friday], after [name] [died / resigned]."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "THREE: WHO'S RUNNING, WHO'S IN, AND WHO ISN'T ANYMORE / They pick who runs the place",
+      "at": 298,
+      "level": 2,
+      "notes": [
+        {
+          "at": 299,
+          "text": "Has to be true: a legislature, or a council, chose its own leader."
+        },
+        {
+          "at": 300,
+          "text": "The town's paper. They picked [last name]"
+        },
+        {
+          "at": 301,
+          "text": "The [council] voted on who gets to run its meetings this year. It's [name]. (If the game has it: \"It was [name] last year.\")"
+        },
+        {
+          "at": 302,
+          "text": "The national paper. [Name] will lead the [House]"
+        },
+        {
+          "at": 303,
+          "text": "Members chose [name], a [party] from [the state], to be speaker on [Friday]. The speaker decides which bills get a vote. The [party] will be led by [name]."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "THREE: WHO'S RUNNING, WHO'S IN, AND WHO ISN'T ANYMORE / Somebody's for somebody",
+      "at": 304,
+      "level": 2,
+      "notes": [
+        {
+          "at": 305,
+          "text": "Has to be true: it's on the record. 06 has your own."
+        },
+        {
+          "at": 306,
+          "text": "The town's paper, a group. [The teachers] pick [last name]"
+        },
+        {
+          "at": 307,
+          "text": "The [group] is for [name] for [office]. It works for [what the group works for]. (If the group doesn't have a name, say what it wants: \"A group that wants to [what it wants].\")"
+        },
+        {
+          "at": 308,
+          "text": "The town's paper, a person. [Name] says who [last name] is voting for"
+        },
+        {
+          "at": 309,
+          "text": "It's [name], for [office]. (Only if they said so out loud, in public.)"
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "THREE: WHO'S RUNNING, WHO'S IN, AND WHO ISN'T ANYMORE / Somebody gave them money",
+      "at": 310,
+      "level": 2,
+      "notes": [
+        {
+          "at": 311,
+          "text": "Has to be true: it's public. Never more than one of these in a paper."
+        },
+        {
+          "at": 312,
+          "text": "The town's paper, 1. Who's paying for it"
+        },
+        {
+          "at": 313,
+          "text": "The most that anybody's given [name]'s campaign for [office] is [$500]. It came from [name]. So far, the whole campaign has [$3,140]. (Only if it's really the most.)"
+        },
+        {
+          "at": 314,
+          "text": "The town's paper, 2. [Name] gives again"
+        },
+        {
+          "at": 315,
+          "text": "That's [$750] now from [name] to [name], who's running for [office]."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "HOW IT READS, FILLED IN",
+      "at": 316,
+      "level": 1,
+      "notes": [
+        {
+          "at": 317,
+          "text": "The names and numbers here are made up, so you can hear it. Everything else is above."
+        },
+        {
+          "at": 318,
+          "text": "THE TOWN'S PAPER"
+        },
+        {
+          "at": 319,
+          "text": "Rivas's bill doesn't get a hearing"
+        },
+        {
+          "at": 320,
+          "text": "Dana Rivas wanted Kentucky to make sure that nobody pays more than $35 a month for insulin. Paul Emmert runs the committee that had to look at it first, and decided not to. So nobody voted on it."
+        },
+        {
+          "at": 321,
+          "text": "Nobody wants to be on the school board"
+        },
+        {
+          "at": 322,
+          "text": "At least, nobody said so by Friday, and that was the last day. There are two seats, and there are no names."
+        },
+        {
+          "at": 323,
+          "text": "It's coming in July"
+        },
+        {
+          "at": 324,
+          "text": "Nothing's different yet. On July 1, the county is going to start charging $4 to drop off a mattress. The county settled that back in October."
+        },
+        {
+          "at": 325,
+          "text": "THE NATIONAL PAPER, the same Rivas bill"
+        },
+        {
+          "at": 326,
+          "text": "Kentucky House panel won't take up bill to limit what insulin costs"
+        },
+        {
+          "at": 327,
+          "text": "The health committee isn't going to consider a bill from Dana Rivas, a Democrat from Marion County, that would keep anybody in the state from paying more than $35 a month for insulin. Paul Emmert, who leads the committee, decides what it hears."
+        },
+        {
+          "at": 328,
+          "text": "THE RADIO"
+        },
+        {
+          "at": 329,
+          "text": "\"Rivas's bill about insulin? It's not going anywhere for now. They wouldn't give it a hearing.\""
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THE GAME HAS TO KEEP",
+      "at": 330,
+      "level": 1,
+      "notes": [
+        {
+          "at": 331,
+          "text": "- Who runs the committee, and whose bill it is, when a bill's held. Both are in the hearing record already."
+        },
+        {
+          "at": 332,
+          "text": "- The old number and the new number, for any law that sets an amount."
+        },
+        {
+          "at": 333,
+          "text": "- Whether each story's been run. The same bill shouldn't get the same story from the same paper twice."
+        },
+        {
+          "at": 334,
+          "text": "- Which version each paper used last, so that two bills that die on the same day don't get the same headline."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "WHAT I DIDN'T DO",
+      "at": 335,
+      "level": 1,
+      "notes": [
+        {
+          "at": 336,
+          "text": "- Your council's vote, your bill, your race, your interview and your ad are on my other pages, so they aren't here."
+        },
+        {
+          "at": 337,
+          "text": "- I read the list of story kinds and what each one knows from the copy of the game I can see, which is older than J38. If a kind has more facts now, tell me, and I'll use them."
+        },
+        {
+          "at": 338,
+          "text": "- I took out the lines I'd started for when the game only knows a little. A line like that ends up getting used for everything. If a spot's missing something, tell me what it does know, and I'll write it for that."
+        },
+        {
+          "at": 339,
+          "text": "- A recall, a ballot question, a strike, somebody in court, and a reporter catching somebody are on the next page. Visits, debates, primaries, town halls and other people's ads are on another page."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    }
+  ],
+  "prints": [
+    "b0d239f0",
+    null,
+    "f1977268",
+    "6ff7bb7b",
+    "a959ee60",
+    "a791c2c9",
+    "df78103f",
+    "87ffe657",
+    "b4708406",
+    "73cdba57",
+    "e7c64e8d",
+    "fba29e4a",
+    "4f1fabb4",
+    "6f1e6bb3",
+    "b76dd3ec",
+    "3ac6c424",
+    "462bbd1c",
+    "4352a679",
+    "511d9187",
+    "a7924ff1",
+    "15d33a46",
+    "b0212ab7",
+    "cedca152",
+    "3a3ea33a",
+    "f476e3cc",
+    "01fa8d42",
+    "a004228e",
+    "8b5375b8",
+    "8f905c4f",
+    "49a2abd5",
+    "fba6d081",
+    "4a0bdaf5",
+    "9aa9b457",
+    "a1d4f3d9",
+    "8b937848",
+    "46aaa50d",
+    "cedca152",
+    "baa31583",
+    "8fcc42e2",
+    "dc3eb56b",
+    "c82cd4a5",
+    "5ef78554",
+    "6032e3f5",
+    "2d7c351a",
+    "47635cc6",
+    "4a21159e",
+    "b49a5872",
+    "fd58aa52",
+    "0aa9bbf5",
+    "48982565",
+    "4c08ba04",
+    "91f30a88",
+    "a8d1de78",
+    "7d906618",
+    "088142cc",
+    "08b82ad2",
+    "c2e3149c",
+    "97f75d38",
+    "79a97f6b",
+    "74485024",
+    "0736f64e",
+    "e11a8f09",
+    "ece18985",
+    "9037f22f",
+    "8068ae74",
+    "a18cfb84",
+    "dc36eb3a",
+    "751b6453",
+    "96473c95",
+    "1badcdb2",
+    "d8f63c20",
+    "2305b8b7",
+    "a3812b47",
+    "300331eb",
+    "7e1d4033",
+    "b2d1c5c7",
+    "a77cf7d7",
+    "e866d34c",
+    "80aed820",
+    "00d8d91e",
+    "bb81c771",
+    "2cf4eccb",
+    "cedca152",
+    "ab01acb7",
+    "682422bf",
+    "3d05cd0b",
+    "7609d909",
+    "30bb320c",
+    "2b74e27b",
+    "8dab3593",
+    "9ff6ad8b",
+    "14bf536d",
+    "1faf0f52",
+    "61c1771c",
+    "7970ccaa",
+    "181cd4c0",
+    "6bcb8b31",
+    "0a2f7094",
+    "a94ba51b",
+    "1c2a9ed2",
+    "8db6eb06",
+    "aa85d143",
+    "d5aa3dc9",
+    "568b17ce",
+    "17dec9f4",
+    "52fe0900",
+    "07ff65a6",
+    "befb7ac5",
+    "35e1a36d",
+    "db683f0e",
+    "438baf34",
+    "189139b4",
+    "610b87e5",
+    "97deb343",
+    "f5a92356",
+    "8f307854",
+    "550d7408",
+    "74d7155d",
+    "27549a2a",
+    "a8d79fc1",
+    "2debda4e",
+    "440ca186",
+    "69a9e5ba",
+    "aba737c5",
+    "d30b036a",
+    "8095310a",
+    "b2a2e8ad",
+    "92962f16",
+    "fb4bea60",
+    "02c29e26",
+    "b9bd7916",
+    "63b7599a",
+    "cedca152",
+    "c330ffd3",
+    "39124008",
+    "7d5eac66",
+    "1bb405ff",
+    "5856f9dd",
+    "6a7c6d43",
+    "17799765",
+    "42a60545",
+    "3a602653",
+    "0a65b375",
+    "4c100a3f",
+    "9037801f",
+    "3d3db79c",
+    "73fcfa53",
+    "d58832e7",
+    "fbc6fcb5",
+    "bc023aae",
+    "9267f2dd",
+    "ef834095",
+    "3936c7d2",
+    "fbd10e31",
+    "f9ff7321",
+    "be6a2b6f",
+    "e90cd860",
+    "be74cde2",
+    "a72e0ec0",
+    "e7765aff",
+    "9f958d42",
+    "e2bd8b92",
+    "daeaba1e",
+    "22f78739",
+    "3d3d2688",
+    "4eb632b9",
+    "8801de74",
+    "dbefd3fe",
+    "9558b662",
+    "69adff08",
+    "5017d038",
+    "2bf17766",
+    "6a43bf30",
+    "de215463",
+    "4c81a77f",
+    "5c3afc68",
+    "992c988f",
+    "0861b3eb",
+    "c04cb781",
+    "ccb7f2bd",
+    "a6358a9f",
+    "dc9cb09a",
+    "bfcac157",
+    "500f55f7",
+    "8edcc2fd",
+    "f188362c",
+    "07d14a0d",
+    "58841075",
+    "762d854f",
+    "71d16c0e",
+    "3afc600f",
+    "6a7a3dd1",
+    "2b3dafd0",
+    "741495d5",
+    "b4c030b2",
+    "782bd3e5",
+    "cedca152",
+    "9850343f",
+    "31074e18",
+    "a1d1c7d0",
+    "78794ac5",
+    "939b7592",
+    "166ff3d5",
+    "4b052d1d",
+    "cac6ed1c",
+    "1883b6e2",
+    "b4b67b48",
+    "c5c424cc",
+    "7ad760f5",
+    "18ef8766",
+    "d229fd69",
+    "f0833e86",
+    "2a007628",
+    "a8faec40",
+    "9474d647",
+    "556a603c",
+    "2ad56c1c",
+    "ac2ccbe6",
+    "c01a2c20",
+    "5749109f",
+    "b3b76d6f",
+    "dbc5a72e",
+    "ae88a265",
+    "2c7d3455",
+    "b302bd96",
+    "d672b2b8",
+    "480ff1c3",
+    "bd3cb578",
+    "9763c13e",
+    "b823daa1",
+    "5f6ba7ce",
+    "0b479311",
+    "766388fb",
+    "870fb94c",
+    "58327ffa",
+    "70c8dfd8",
+    "c7185c60",
+    "e7c74c17",
+    "9c4c6686",
+    "faa452cc",
+    "ac68bad8",
+    "8b1e9546",
+    "e3c15ee5",
+    "d8066e6a",
+    "69b890a0",
+    "b99ab1db",
+    "a0b44f36",
+    "e17ed2d6",
+    "aaa9dcdd",
+    "838143ac",
+    "2d1dd823",
+    "9b9c8139",
+    "81c9c3a6",
+    "4374ba5a",
+    "6f464fea",
+    "0586b279",
+    "f82052e2",
+    "56cd594b",
+    "b0cdef9b",
+    "519d1b5e",
+    "7bde96a1",
+    "3a51ddd0",
+    "cf479760",
+    "fe2e54c0",
+    "1c8240fb",
+    "0326eb4a",
+    "764ffa30",
+    "cedca152",
+    "2154cd71",
+    "46f844f4",
+    "4dd65f1c",
+    "1b90ef07",
+    "f6d47a63",
+    "218dddef",
+    "8110a955",
+    "f380c0b9",
+    "bfd0f581",
+    "2875c092",
+    "764be285",
+    "18352e60",
+    "4e2faa20",
+    "5060036d",
+    "de9a23c3",
+    "06b7dee4",
+    "43d13c51",
+    "7453662a",
+    "ad8842f3",
+    "45e3382e",
+    "bbf67796",
+    "121bac94",
+    "cd437aa9",
+    "efd87332",
+    "9c2d0978",
+    "40dd08bf",
+    "08c6876a",
+    "2db8a3e5",
+    "30c37d8f",
+    "190d178d",
+    "241b846a",
+    "abc102d2",
+    "d7d180b9",
+    "859b9a12",
+    "ed11d2ec",
+    "556774c7",
+    "fc335da6",
+    "e9367c3f",
+    "062001fc",
+    "c82fcd9b",
+    "f4e13f7b",
+    "690bc272",
+    "91b4f1ce",
+    "dded60ff",
+    "8d8b6041",
+    "b79049c2",
+    "c2aa8231",
+    "1e36bdf6",
+    "1bf98e30",
+    "3b37a312",
+    "3436a6ad",
+    "79a5d498",
+    "f0bf0cd7",
+    "aaa4e351",
+    "e67dfd8e",
+    "2d366192",
+    "1d34614d",
+    "6e3b3fd3",
+    "12518d42",
+    "2f2c8e2b",
+    "c5456eae",
+    "5352b70b",
+    "456412d6",
+    "5393df17",
+    "bff7f392",
+    "7d8ec8b6",
+    "8940fa14",
+    "8666c7d7",
+    "09026bfa",
+    "326cc78e",
+    "b85aec77"
+  ]
+}

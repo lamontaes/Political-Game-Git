@@ -1,0 +1,3081 @@
+{
+  "code": "O080",
+  "text": "0a144f6841b4b968",
+  "paragraphs": 233,
+  "left": [1, 2, 3, 4, 5, 231, 232, 233],
+  "parts": [
+    {
+      "id": "WHO OPENS THE DOOR",
+      "at": 6,
+      "level": 1,
+      "notes": [
+        {
+          "at": 7,
+          "text": "Each one has a first line, what they say if they sign, and what they say if they don't."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [],
+          "picks": [
+            {
+              "at": 8,
+              "bits": [
+                {
+                  "say": "He works nights. Daytime, and he's got a job. SHORT. \"Sorry. I was asleep. What is it?\" Signs: \"Where do I sign?\" Doesn't: \"No, thanks. I'm going back to bed.\""
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 9,
+              "bits": [
+                {
+                  "say": "She's got a baby with her. There's a baby in the house. SHORT. \"Hi. I've only got a minute.\" Signs: \"Can you hold it still for me?\" Doesn't: \"I can't right now. Sorry.\""
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 10,
+              "bits": [
+                {
+                  "say": "He's out in the yard. He's got a yard, and it isn't winter. TALKS A LOT. \"Hey, there. What have you got?\" Signs: \"Sure, I'll sign it. Do you have a pen?\" Doesn't: \"I want to think about it. Come back sometime.\""
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 11,
+              "bits": [
+                {
+                  "say": "She only opens it a little. SHORT. \"Yes?\" Signs: \"Hand it here.\" Doesn't: \"No, thank you.\""
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 12,
+              "bits": [
+                {
+                  "say": "He's on his way out. SHORT. Skip WHAT'S GOING ON. \"I'm just leaving. What do you need?\" Signs: \"Give it here. Quick.\" Doesn't: \"I've got to go. Sorry.\""
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 13,
+              "bits": [
+                {
+                  "say": "She follows all of it. She votes, and she's strong for one party. MAD, but not at you. \"Is this about the election?\" Signs: \"I'll sign it. I might not vote for you, though.\" Doesn't: \"No. I don't want you on there.\""
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 14,
+              "bits": [
+                {
+                  "say": "He knows everybody. He's lived there a long time. TALKS A LOT. \"Hi. My neighbor said somebody was coming around.\" Signs: \"Let me see who else signed. Okay. Put me down.\" Doesn't: \"I'd better not. My wife doesn't like me signing things.\" "
+                },
+                {
+                  "note": "",
+                  "mark": "[",
+                  "swaps": [
+                    {
+                      "when": "If he's got one. If not",
+                      "bits": [
+                        {
+                          "say": "\"I'd better not. I don't sign things.\""
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 15,
+              "bits": [
+                {
+                  "say": "They just moved in. The last few weeks. TALKS A LOT. \"Hi! Are you a neighbor? We just moved in.\" Signs, if they're signed up to vote here: \"Sure. Is that all?\" They can't: \"I don't think I can yet. We just got here.\" If you tell them how to sign up, they do. Doesn't: \"I don't really know anything about it yet.\""
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 16,
+              "bits": [
+                {
+                  "say": "He doesn't vote. SHORT. \"Hey. What's up?\" Signs, if he's on the list: \"I don't vote. I'll sign it, though.\" Doesn't: \"I don't really vote. Sorry.\""
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 17,
+              "bits": [
+                {
+                  "say": "She can't hear very well. She's old. TALKS A LOT. \"You'll have to talk louder, honey.\" Signs: \"All right. Show me where.\" Doesn't: \"My son told me not to sign anything.\""
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 18,
+              "bits": [
+                {
+                  "say": "There are two of them. Two grown people live there. One TALKS A LOT, and one's SHORT, in the other room. \"Hi. Honey, somebody's here.\" \"Who is it?\" \"I don't know yet.\" Sign: \"We'll both sign.\" Don't: \"Let us talk about it.\""
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 19,
+              "bits": [
+                {
+                  "say": "It's a bad day. Something in WHAT'S GOING ON is bad for him. MAD. \"What?\" Signs: \"Fine. Give it to me.\" Doesn't: \"Not today.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 20,
+                  "bits": [
+                    {
+                      "say": "When you come back later, they're the same person. \"You were here before.\" If they signed: \"I already signed that thing for you.\""
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "YOU SAY WHO YOU ARE",
+      "at": 21,
+      "level": 1,
+      "notes": [],
+      "talks": [
+        {
+          "opens": [],
+          "picks": [
+            {
+              "at": 22,
+              "bits": [
+                {
+                  "say": "\"I'm "
+                },
+                {
+                  "blank": "your name"
+                },
+                {
+                  "say": ". I'm running for "
+                },
+                {
+                  "blank": "the office"
+                },
+                {
+                  "say": ", and I need signatures to get on the ballot.\""
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 23,
+              "bits": [
+                {
+                  "say": "\"Hi. Would you sign to help me get on the ballot? I'm running for "
+                },
+                {
+                  "blank": "the office"
+                },
+                {
+                  "say": ".\""
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 24,
+              "bits": [
+                {
+                  "say": "\"I'm "
+                },
+                {
+                  "blank": "your name"
+                },
+                {
+                  "say": ". I live over on "
+                },
+                {
+                  "blank": "your street"
+                },
+                {
+                  "say": ". I'm running for "
+                },
+                {
+                  "blank": "the office"
+                },
+                {
+                  "say": ".\""
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 25,
+              "bits": [
+                {
+                  "say": "\"How are you doing today?\" They say how. Then you've still got to say who you are."
+                }
+              ],
+              "then": []
+            }
+          ],
+          "silence": [
+            {
+              "at": 26,
+              "bits": [
+                {
+                  "say": "\"Can I help you?\""
+                }
+              ]
+            },
+            {
+              "at": 27,
+              "who": "How they answer number four",
+              "bits": [
+                {
+                  "say": "SHORT: \"Fine. What is it?\" MAD: \"I've been better.\" TALKS A LOT: \"Pretty good. How are you?\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT'S GOING ON WITH THEM",
+      "at": 28,
+      "level": 1,
+      "notes": [
+        {
+          "at": 29,
+          "text": "Use what's true in this person's house. The first line is what they say after you've said who you are. If nothing's going on, skip to WHAT THEY ASK."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "WHAT'S GOING ON WITH THEM / A. Everything costs more",
+      "at": 30,
+      "level": 2,
+      "notes": [
+        {
+          "at": 31,
+          "text": "Has to be true: prices are up, and their pay isn't."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 32,
+              "who": "SHORT",
+              "bits": [
+                {
+                  "say": "\"Can you do anything about prices?\" MAD: \"Everything costs too much. Are you going to do something about that?\" TALKS A LOT: \"I just got back from the store. I can't believe what I spent.\""
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 33,
+              "bits": [
+                {
+                  "say": "\"What costs the most for you?\" → SHORT: \"Food.\" MAD: \"All of it. Food. Gas. The electric.\" TALKS A LOT: \"The groceries, mostly. I used to get a whole cart for that.\" "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 34,
+              "bits": [
+                {
+                  "say": "\"I'll bring them down.\" → SHORT: \"Okay.\" He doesn't believe you. MAD: \"How?\" TALKS A LOT: \"I hope so. Everybody says that.\" "
+                },
+                {
+                  "note": "cooler, unless you can say how",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 35,
+              "bits": [
+                {
+                  "say": "\"I don't think I can fix that from "
+                },
+                {
+                  "blank": "the office"
+                },
+                {
+                  "say": ".\" → SHORT: \"Yeah. I figured.\" MAD: \"Then who can?\" TALKS A LOT: \"No, I guess not.\" "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 36,
+              "bits": [
+                {
+                  "say": "\"It's bad for me, too.\" "
+                },
+                {
+                  "note": "If it isn't, that's a LIE*.",
+                  "mark": "("
+                },
+                {
+                  "say": "* → SHORT: \"Yeah.\" MAD: \"Then you know.\" TALKS A LOT: \"It's bad for everybody, isn't it?\" "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            }
+          ],
+          "silence": [
+            {
+              "at": 37,
+              "bits": [
+                {
+                  "say": "\"Anyway.\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT'S GOING ON WITH THEM / B. Somebody lost work",
+      "at": 38,
+      "level": 2,
+      "notes": [
+        {
+          "at": 39,
+          "text": "Has to be true: somebody in the house lost a job, or knows they're about to."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 40,
+              "who": "SHORT",
+              "bits": [
+                {
+                  "say": "\"I just lost my job. I've got other things to think about.\" MAD: \"They let me go last month. Is somebody going to do something about that?\" TALKS A LOT: \"I'm home a lot now. They let me go last month.\" "
+                },
+                {
+                  "note": "",
+                  "mark": "[",
+                  "swaps": [
+                    {
+                      "when": "If it's their husband or wife",
+                      "bits": [
+                        {
+                          "say": "\"They let my husband go last month.\""
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 41,
+              "bits": [
+                {
+                  "say": "\"I'm sorry.\" → SHORT: \"Thanks.\" MAD: \"Yeah. Me, too.\" TALKS A LOT: \"Thank you. It's been hard.\" "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 42,
+              "bits": [
+                {
+                  "say": "\"What did you do there?\" → SHORT: \"Warehouse.\" "
+                },
+                {
+                  "blank": "Whatever it was."
+                },
+                {
+                  "say": " MAD: \"I ran a whole shift.\" TALKS A LOT: They tell you about it. \"I liked it, too.\" "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 43,
+              "bits": [
+                {
+                  "say": "\"I'll bring the jobs back.\" → SHORT: \"Okay.\" MAD: \"How are you going to do that?\" TALKS A LOT: \"I hope you can.\" "
+                },
+                {
+                  "note": "cooler, unless you can say how",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 44,
+              "bits": [
+                {
+                  "say": "\""
+                },
+                {
+                  "blank": "A place"
+                },
+                {
+                  "say": " is hiring.\" "
+                },
+                {
+                  "note": "Only if it is.",
+                  "mark": "["
+                },
+                {
+                  "say": " → SHORT: \"I'll look.\" MAD: \"For half of what I made.\" TALKS A LOT: \"Are they? I'll call them.\" "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            }
+          ],
+          "silence": [
+            {
+              "at": 45,
+              "bits": [
+                {
+                  "say": "\"It's okay. I'm looking.\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT'S GOING ON WITH THEM / C. Work picked up",
+      "at": 46,
+      "level": 2,
+      "notes": [
+        {
+          "at": 47,
+          "text": "Has to be true: a place opened, or it's hiring, and somebody in the house got on."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 48,
+              "who": "SHORT",
+              "bits": [
+                {
+                  "say": "\"I just started a new job, so make it quick.\" MAD: \"There's so much traffic from that new place that I can't get out of my driveway.\" TALKS A LOT: \"I just got hired at "
+                },
+                {
+                  "blank": "the place"
+                },
+                {
+                  "say": ". I'd been looking for a long time.\""
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 49,
+              "bits": [
+                {
+                  "say": "\"That's great.\" "
+                },
+                {
+                  "blank": "MAD: \"How bad is it?\""
+                },
+                {
+                  "say": " → SHORT: \"Yeah. Thanks.\" MAD: \"It's every afternoon. It backs up to the corner.\" TALKS A LOT: \"I know. I'm so happy about it.\" "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 50,
+              "bits": [
+                {
+                  "say": "\"What'll you be doing?\" "
+                },
+                {
+                  "note": "Or, \"What'll she be doing?\" if it's somebody else who got hired.",
+                  "mark": "["
+                },
+                {
+                  "say": " "
+                },
+                {
+                  "blank": "MAD: \"At least people are working.\""
+                },
+                {
+                  "say": " → SHORT: \"Loading trucks.\" MAD: \"I know. I'm glad they are. I still can't get out.\" TALKS A LOT: \"Driving, mostly. They're training me.\" "
+                },
+                {
+                  "note": "same",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 51,
+              "bits": [
+                {
+                  "say": "\"I helped get them here.\" "
+                },
+                {
+                  "note": "If you didn't, that's a LIE*.",
+                  "mark": "("
+                },
+                {
+                  "say": "* → SHORT: \"Did you? Thanks.\" MAD: \"Then can you do something about the traffic?\" TALKS A LOT: \"Really? Thank you!\" "
+                },
+                {
+                  "note": "warmer, till they find out",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 52,
+              "bits": [
+                {
+                  "say": "\"I hope it lasts.\" → SHORT: \"Me, too.\" MAD: \"It probably will.\" TALKS A LOT: \"So do I. I don't want to do that again.\" "
+                },
+                {
+                  "note": "same",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            }
+          ],
+          "silence": [
+            {
+              "at": 53,
+              "bits": [
+                {
+                  "say": "\"So what do you need?\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT'S GOING ON WITH THEM / D. Somebody's at war",
+      "at": 54,
+      "level": 2,
+      "notes": [
+        {
+          "at": 55,
+          "text": "Has to be true: somebody they love is over there. This goes ahead of everything else. No jokes. The MAD one isn't loud. For this one, what they say comes first, before you say who you are."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 56,
+              "who": "SHORT",
+              "bits": [
+                {
+                  "say": "\"Oh. I thought you were from the Army.\" MAD: \"You scared me. My son's over there.\" TALKS A LOT: \"I'm sorry. I saw somebody coming up with papers, and I got scared. My son's over there.\" "
+                },
+                {
+                  "blank": "Whoever it is, and whichever one they're in."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 57,
+              "bits": [
+                {
+                  "say": "\"I'm so sorry. I'm just getting signatures.\" → SHORT: \"It's okay.\" MAD: \"All right.\" TALKS A LOT: \"It's all right. It isn't your fault.\" "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 58,
+              "bits": [
+                {
+                  "say": "\"How's he doing?\" "
+                },
+                {
+                  "blank": "SHORT: \"Is somebody over there?\""
+                },
+                {
+                  "say": " → SHORT: \"My son.\" MAD: \"We don't hear much.\" TALKS A LOT: \"He called a few days ago. He sounded tired.\" "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 59,
+              "bits": [
+                {
+                  "say": "\"I want to bring them home.\" → SHORT: \"I hope so.\" MAD: \"Don't say that unless you can do it.\" TALKS A LOT: \"I'd like that.\" "
+                },
+                {
+                  "note": "same. If you've told other people something else, they'll hear about it.",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 60,
+              "bits": [
+                {
+                  "say": "\"I can come back another time.\" → SHORT: \"No. Go ahead.\" MAD: \"It's fine. What is it?\" TALKS A LOT: \"No, stay. What is it?\" "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            }
+          ],
+          "silence": [
+            {
+              "at": 61,
+              "bits": [
+                {
+                  "say": "\"What did you need?\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT'S GOING ON WITH THEM / E. The storm",
+      "at": 62,
+      "level": 2,
+      "notes": [
+        {
+          "at": 63,
+          "text": "Has to be true: there was one here, and it isn't all fixed."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 64,
+              "who": "SHORT",
+              "bits": [
+                {
+                  "say": "\"Watch the step. It's still broken from the storm.\" MAD: \"Are you here about my roof? Somebody was supposed to come.\" TALKS A LOT: \"Excuse the mess. We still don't have the back half fixed from the storm.\""
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 65,
+              "bits": [
+                {
+                  "say": "\"I'm not here about that. I wish I was.\" "
+                },
+                {
+                  "note": "Not if you've got the job. Then it's the other page.",
+                  "mark": "["
+                },
+                {
+                  "say": " → SHORT: \"Okay.\" MAD: \"Well, somebody should be.\" TALKS A LOT: \"That's all right.\" "
+                },
+                {
+                  "note": "same",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 66,
+              "bits": [
+                {
+                  "say": "\"What are they waiting on?\" → SHORT: \"The insurance.\" MAD: \"I don't know! Nobody'll tell me.\" TALKS A LOT: \"They want more pictures. We already sent them.\" "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 67,
+              "bits": [
+                {
+                  "say": "\"Who have you called?\" → SHORT: \"Everybody.\" MAD: \"Everybody. The insurance, the town, the state.\" TALKS A LOT: \"I've got a whole list. I could show you.\" "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 68,
+              "bits": [
+                {
+                  "say": "\"Do you need a hand with anything?\" → SHORT: \"No. Thanks.\" MAD: \"Do you know how to fix a roof?\" TALKS A LOT: \"Could you help me move this?\" "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            }
+          ],
+          "silence": [
+            {
+              "at": 69,
+              "bits": [
+                {
+                  "say": "\"It's fine. We're used to it.\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT'S GOING ON WITH THEM / F. The medicine",
+      "at": 70,
+      "level": 2,
+      "notes": [
+        {
+          "at": 71,
+          "text": "Has to be true: somebody in the house needs it every month, and what it costs changed."
+        },
+        {
+          "at": 72,
+          "text": "It went up. SHORT: \"My medicine went up again. Can you do anything about that?\" MAD: \"I'm paying twice what I used to for my medicine. Somebody ought to do something.\" TALKS A LOT: \"I was just at the drugstore. My medicine went up again. I don't know how I'm going to do it.\""
+        },
+        {
+          "at": 73,
+          "text": "It came down. SHORT: \"My medicine came down. That helped.\" MAD: \"They finally got my medicine down. It took them long enough.\" TALKS A LOT: \"My medicine came down. I couldn't believe it. I asked her to check it again.\""
+        }
+      ],
+      "talks": [
+        {
+          "opens": [],
+          "picks": [
+            {
+              "at": 74,
+              "bits": [
+                {
+                  "say": "Up: \"What do you do when you can't pay for it?\" → SHORT: \"Skip it.\" MAD: \"I take half. I'm not supposed to.\" TALKS A LOT: \"I take it every other day. Don't tell my daughter.\" "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                },
+                {
+                  "say": " Down: \"How much was it before?\" → SHORT: \"A lot.\" MAD: \"Too much.\" TALKS A LOT: \"More than my electric bill.\" "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 75,
+              "bits": [
+                {
+                  "say": "\"I'd want to get it down.\" "
+                },
+                {
+                  "blank": "Down: \"I'd want to keep it that way.\""
+                },
+                {
+                  "say": " → SHORT: \"Good.\" MAD: \"Okay. I'll hold you to that.\" TALKS A LOT: \"That'd be a big help.\" "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 76,
+              "bits": [
+                {
+                  "say": "\"Is it for you?\" → SHORT: \"My wife.\" "
+                },
+                {
+                  "blank": "Whoever it is."
+                },
+                {
+                  "say": " MAD: \"Yeah. It's for my heart.\" TALKS A LOT: \"It's for my heart. I've been on it for years.\" "
+                },
+                {
+                  "note": "same",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 77,
+              "bits": [
+                {
+                  "say": "Up: \"I don't think "
+                },
+                {
+                  "blank": "the office"
+                },
+                {
+                  "say": " does that.\" → SHORT: \"Okay.\" MAD: \"Nobody ever does.\" TALKS A LOT: \"No. I didn't think so.\" "
+                },
+                {
+                  "note": "same",
+                  "mark": "("
+                },
+                {
+                  "say": " Down: \"I'm glad.\" → SHORT: \"Me, too.\" MAD: \"So am I.\" TALKS A LOT: \"Thank you. It's been a big help.\" "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            }
+          ],
+          "silence": [
+            {
+              "at": 78,
+              "bits": [
+                {
+                  "say": "\"Anyway. What's this for?\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT'S GOING ON WITH THEM / G. They don't believe any of it",
+      "at": 79,
+      "level": 2,
+      "notes": [
+        {
+          "at": 80,
+          "text": "Has to be true: somebody big got caught at something, or a lot of people don't believe the count."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 81,
+              "who": "SHORT",
+              "bits": [
+                {
+                  "say": "\"I don't really trust any of you. No offense.\" MAD: \"They're all crooks. Why should I sign for another one?\" TALKS A LOT: \"I used to follow all of it. I quit, after what happened.\""
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 82,
+              "bits": [
+                {
+                  "say": "\"I've never held an office.\" "
+                },
+                {
+                  "note": "Only if you haven't.",
+                  "mark": "["
+                },
+                {
+                  "say": " → SHORT: \"Okay.\" MAD: \"They all start out that way.\" TALKS A LOT: \"Well, that might be good.\" "
+                },
+                {
+                  "note": "warmer with SHORT and TALKS A LOT",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 83,
+              "bits": [
+                {
+                  "say": "\"I don't blame you.\" → SHORT: \"Yeah.\" MAD: \"Well, good.\" TALKS A LOT: \"It makes me sad, honestly.\" "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 84,
+              "bits": [
+                {
+                  "say": "\"They're not all like that.\" → SHORT: \"Maybe not.\" MAD: \"Name one.\" TALKS A LOT: \"I'd like to think so.\" "
+                },
+                {
+                  "note": "same",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 85,
+              "bits": [
+                {
+                  "say": "\"What would it take for you to trust somebody?\" → SHORT: \"I don't know.\" MAD: \"If they did what they said. Just once.\" TALKS A LOT: \"I'd like it if somebody came back after they won.\" "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            }
+          ],
+          "silence": [
+            {
+              "at": 86,
+              "bits": [
+                {
+                  "say": "\"Nothing against you.\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT'S GOING ON WITH THEM / H. They like the President, and it's costing them",
+      "at": 87,
+      "level": 2,
+      "notes": [
+        {
+          "at": 88,
+          "text": "Has to be true: they voted for this President, they still like them, and something they did cost this person money."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 89,
+              "who": "SHORT",
+              "bits": [
+                {
+                  "say": "\"Are you for the President?\" MAD: \"If you're against the President, I don't want to hear it.\" TALKS A LOT: \"I like the President. It's costing me, but I still do.\""
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 90,
+              "bits": [
+                {
+                  "say": "\"I'm not here about that. It's for "
+                },
+                {
+                  "blank": "the office"
+                },
+                {
+                  "say": ".\" → SHORT: \"Okay.\" MAD: \"Okay. Good.\" TALKS A LOT: \"Oh, good. I get tired of arguing about it.\" "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 91,
+              "bits": [
+                {
+                  "say": "\"Yes.\" "
+                },
+                {
+                  "blank": "MAD: \"I'm not against the President.\" TALKS A LOT: \"Me, too.\""
+                },
+                {
+                  "say": " "
+                },
+                {
+                  "note": "If you aren't, that's a LIE*.",
+                  "mark": "("
+                },
+                {
+                  "say": "* → SHORT: \"Good.\" MAD: \"All right, then.\" TALKS A LOT: \"My son can't stand it. It's nice to talk to somebody.\" "
+                },
+                {
+                  "note": "warmer, till they find out",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 92,
+              "bits": [
+                {
+                  "say": "\"No. I'm not.\" "
+                },
+                {
+                  "blank": "MAD: \"I am, though.\" TALKS A LOT: \"I don't, myself.\""
+                },
+                {
+                  "say": " → SHORT: \"Okay. I am.\" MAD: \"Then I'm not signing it.\" TALKS A LOT: \"That's okay. My son doesn't, either.\" "
+                },
+                {
+                  "note": "cooler with SHORT and MAD",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 93,
+              "bits": [
+                {
+                  "say": "\"Is it costing you anything?\" "
+                },
+                {
+                  "blank": "TALKS A LOT: \"What's it costing you?\""
+                },
+                {
+                  "say": " → SHORT: \"Some. It's worth it.\" MAD: \"Yeah, it is. I'd still do it.\" TALKS A LOT: \"Parts for my truck, mostly. It'll come down.\" "
+                },
+                {
+                  "note": "same",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            }
+          ],
+          "silence": [
+            {
+              "at": 94,
+              "who": "SHORT",
+              "bits": [
+                {
+                  "say": "\"I'm just asking.\" MAD: \"Well?\" TALKS A LOT: \"Anyway.\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT'S GOING ON WITH THEM / I. People are getting sick",
+      "at": 95,
+      "level": 2,
+      "notes": [
+        {
+          "at": 96,
+          "text": "Has to be true: something's going around, and somebody in the house has it, or they're scared of it."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 97,
+              "who": "SHORT",
+              "bits": [
+                {
+                  "say": "\"Can you step back a little? There's somebody sick in here.\" MAD: \"You shouldn't be going door to door with this going around.\" TALKS A LOT: \"I'll come out there. I don't want to give you anything. My husband's got it.\" "
+                },
+                {
+                  "blank": "Whoever it is."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 98,
+              "bits": [
+                {
+                  "say": "\"Is everybody okay?\" → SHORT: \"They're getting better.\" MAD: \"My mother isn't.\" TALKS A LOT: \"He ate something this morning. That's good, isn't it?\" "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 99,
+              "bits": [
+                {
+                  "say": "\"I'll stay back here. You can keep the pen.\" → SHORT: \"Okay. Good.\" MAD: \"All right.\" TALKS A LOT: \"Oh, thank you. I didn't even think of the pen.\" "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 100,
+              "bits": [
+                {
+                  "say": "\"I can come back when it's over.\" → SHORT: \"Okay.\" MAD: \"Good.\" TALKS A LOT: \"No, it's fine. I'll stand over here.\" "
+                },
+                {
+                  "note": "same. SHORT and MAD are done, and it isn't a no.",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 101,
+              "bits": [
+                {
+                  "say": "\"It isn't that bad out here.\" → SHORT: \"It is in here.\" MAD: \"Go tell that to the hospital.\" TALKS A LOT: \"I hope you're right.\" "
+                },
+                {
+                  "note": "cooler",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            }
+          ],
+          "silence": [
+            {
+              "at": 102,
+              "bits": [
+                {
+                  "say": "\"You can leave it on the step.\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT'S GOING ON WITH THEM / J. One party always wins here, and you're the other one",
+      "at": 103,
+      "level": 2,
+      "notes": [
+        {
+          "at": 104,
+          "text": "Has to be true: it says which party on your paper, and hardly anybody around here is that one. Skip Q2 after this."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 105,
+              "who": "SHORT",
+              "bits": [
+                {
+                  "say": "\"You're a "
+                },
+                {
+                  "blank": "Republican"
+                },
+                {
+                  "say": "? Here?\" MAD: \"We don't vote for that around here.\" TALKS A LOT: \"You're a "
+                },
+                {
+                  "blank": "Republican"
+                },
+                {
+                  "say": "? I don't think I've ever met one who was running.\""
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 106,
+              "bits": [
+                {
+                  "say": "\"There are a few of us.\" → SHORT: \"Okay.\" MAD: \"I know. I can count them.\" TALKS A LOT: \"My brother-in-law is. We don't talk about it.\" "
+                },
+                {
+                  "note": "same",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 107,
+              "bits": [
+                {
+                  "say": "\"I just think people should have two to pick from.\" → SHORT: \"I guess so.\" MAD: \"I've already picked.\" TALKS A LOT: \"That's true. There's usually only the one name.\" "
+                },
+                {
+                  "note": "warmer with SHORT and TALKS A LOT",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 108,
+              "bits": [
+                {
+                  "say": "\"I know. I probably won't win.\" → SHORT: \"Then why are you doing it?\" MAD: \"At least you know.\" TALKS A LOT: \"Oh, don't say that.\" "
+                },
+                {
+                  "note": "warmer with TALKS A LOT, same with the others",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 109,
+              "bits": [
+                {
+                  "say": "\"What don't you like about it?\" → SHORT: \"I don't know.\" MAD: They tell you. It takes a while. TALKS A LOT: \"I don't really know. It's just how I grew up.\" "
+                },
+                {
+                  "note": "same",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            }
+          ],
+          "silence": [
+            {
+              "at": 110,
+              "bits": [
+                {
+                  "say": "\"I'm just surprised. That's all.\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT'S GOING ON WITH THEM / K. There's plenty of work",
+      "at": 111,
+      "level": 2,
+      "notes": [
+        {
+          "at": 112,
+          "text": "Has to be true: there are more jobs than people around here, and they've got a job. For MAD, they've got a business."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 113,
+              "who": "SHORT",
+              "bits": [
+                {
+                  "say": "\"I've got to go in soon. They've got me working doubles.\" MAD: \"I can't keep anybody at my shop. If you want to help me, find me somebody who'll show up.\" TALKS A LOT: \"I've had two people offer me a job this month, and I've already got one.\""
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 114,
+              "bits": [
+                {
+                  "say": "\"Does it pay okay?\" → SHORT: \"Better than it used to.\" MAD: \"I'm paying more than I ever have.\" TALKS A LOT: \"It does, now. They gave everybody a raise so we wouldn't leave.\" "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 115,
+              "bits": [
+                {
+                  "say": "\"That's a good problem to have.\" → SHORT: \"I guess. I'm tired.\" MAD: \"It's still a problem.\" TALKS A LOT: \"It is. I don't want to complain.\" "
+                },
+                {
+                  "note": "same",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 116,
+              "bits": [
+                {
+                  "say": "\"Is there anyplace for them to live?\" → SHORT: \"No.\" MAD: \"No. That's the other thing. Nobody can find a place.\" TALKS A LOT: \"That's what everybody says. There's nothing to rent.\" "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 117,
+              "bits": [
+                {
+                  "say": "\"I could use some help, too.\" → SHORT: \"Everybody could.\" MAD: \"You'll have to wait.\" TALKS A LOT: \"I wish I had the time.\" "
+                },
+                {
+                  "note": "same",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            }
+          ],
+          "silence": [
+            {
+              "at": 118,
+              "bits": [
+                {
+                  "say": "\"Anyway.\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT'S GOING ON WITH THEM / L. It's a quiet year",
+      "at": 119,
+      "level": 2,
+      "notes": [
+        {
+          "at": 120,
+          "text": "Has to be true: nothing big's happened in a while, and people aren't paying attention."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 121,
+              "who": "SHORT",
+              "bits": [
+                {
+                  "say": "\"Is there an election?\" MAD: \"Is it that time already?\" TALKS A LOT: \"I didn't even know there was an election. When is it?\""
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 122,
+              "bits": [
+                {
+                  "say": "\"It's on "
+                },
+                {
+                  "blank": "the date"
+                },
+                {
+                  "say": ".\" → SHORT: \"Okay.\" MAD: \"All right. I'll try to remember.\" TALKS A LOT: \"I'd better write it down, or I'll forget.\" "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 123,
+              "bits": [
+                {
+                  "say": "\"You're not the only one who didn't know.\" → SHORT: \"Good.\" MAD: \"Nobody told me.\" TALKS A LOT: \"I usually hear something. It's been so quiet.\" "
+                },
+                {
+                  "note": "same",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 124,
+              "bits": [
+                {
+                  "say": "\"Is there anything around here you'd want fixed?\" → SHORT: \"Not really.\" MAD: \"The light down at the corner. It takes forever.\" TALKS A LOT: \"I can't think of anything. I should, shouldn't I?\" "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 125,
+              "bits": [
+                {
+                  "say": "\"You should pay more attention.\" → SHORT: \"Maybe.\" MAD: \"Have a good day.\" TALKS A LOT: \"I know. I know I should.\" "
+                },
+                {
+                  "note": "cooler",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            }
+          ],
+          "silence": [
+            {
+              "at": 126,
+              "bits": [
+                {
+                  "say": "\"Nobody ever comes to the door.\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT'S GOING ON WITH THEM / M. Things from other countries cost more",
+      "at": 127,
+      "level": 2,
+      "notes": [
+        {
+          "at": 128,
+          "text": "Has to be true: they got taxed, and this person had to buy one, or a part for one."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 129,
+              "who": "SHORT",
+              "bits": [
+                {
+                  "say": "\"I'm waiting on a part for my car. It's been a month.\" MAD: \"I just paid "
+                },
+                {
+                  "blank": "the amount"
+                },
+                {
+                  "say": " for tires. They said it's the tax.\" TALKS A LOT: \"Do you know anything about washers? Mine broke, and I can't believe what they want for one.\""
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 130,
+              "bits": [
+                {
+                  "say": "\"What did it used to cost?\" → SHORT: \"About half.\" MAD: \"Not that.\" TALKS A LOT: \"I don't remember, but it wasn't that much.\" "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 131,
+              "bits": [
+                {
+                  "say": "\"I can't do anything about that from "
+                },
+                {
+                  "blank": "the office"
+                },
+                {
+                  "say": ".\" → SHORT: \"I know.\" MAD: \"Who can?\" TALKS A LOT: \"No. I didn't think so.\" "
+                },
+                {
+                  "note": "same",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 132,
+              "bits": [
+                {
+                  "say": "\"It's supposed to help people who make them here.\" → SHORT: \"Maybe.\" MAD: \"Nobody here makes tires.\" "
+                },
+                {
+                  "note": "",
+                  "mark": "[",
+                  "swaps": [
+                    {
+                      "when": "If somebody does",
+                      "bits": [
+                        {
+                          "say": "\"I know. My cousin works there. I still had to pay for them.\""
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "say": " TALKS A LOT: \"Well, I hope it helps somebody.\" "
+                },
+                {
+                  "note": "same",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 133,
+              "bits": [
+                {
+                  "say": "\"Could you get a used one?\" → SHORT: \"I'm looking.\" MAD: \"I don't want used tires.\" TALKS A LOT: \"My son's looking for me.\" "
+                },
+                {
+                  "note": "same",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            }
+          ],
+          "silence": [
+            {
+              "at": 134,
+              "bits": [
+                {
+                  "say": "\"Anyway.\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT'S GOING ON WITH THEM / N. The biggest place to work closed, and the street's emptying out",
+      "at": 135,
+      "level": 2,
+      "notes": [
+        {
+          "at": 136,
+          "text": "Has to be true: it closed, and people really left. If this person's the one who lost the job, use B."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 137,
+              "who": "SHORT",
+              "bits": [
+                {
+                  "say": "\"You can skip next door. They moved.\" MAD: \"There's nobody left on this street to sign it.\" TALKS A LOT: \"You're the first person who's knocked in weeks. Half the street's gone.\""
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 138,
+              "bits": [
+                {
+                  "say": "\"When did they leave?\" → SHORT: \""
+                },
+                {
+                  "blank": "The month."
+                },
+                {
+                  "say": "\" MAD: \"Right after it closed.\" TALKS A LOT: \"The ones on the left went in "
+                },
+                {
+                  "blank": "the month"
+                },
+                {
+                  "say": ". I've still got their key.\" "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 139,
+              "bits": [
+                {
+                  "say": "\"Are you going to stay?\" → SHORT: \"For now.\" MAD: \"Where would I go? Nobody'd buy this house.\" TALKS A LOT: \"I think so. My mother's here.\" "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 140,
+              "bits": [
+                {
+                  "say": "\"Somebody'll open it back up.\" → SHORT: \"Maybe.\" MAD: \"They've been saying that since it closed.\" TALKS A LOT: \"That's what they keep telling us.\" "
+                },
+                {
+                  "note": "cooler, unless you can say who",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 141,
+              "bits": [
+                {
+                  "say": "\"I'm sorry.\" → SHORT: \"Yeah.\" MAD: \"Me, too.\" TALKS A LOT: \"Thank you. It's really quiet now.\" "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            }
+          ],
+          "silence": [
+            {
+              "at": 142,
+              "bits": [
+                {
+                  "say": "\"Anyway. It's just us now.\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY ASK",
+      "at": 143,
+      "level": 1,
+      "notes": [
+        {
+          "at": 144,
+          "text": "Pick one. It doesn't have to be about what they just told you."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY ASK / Q1. What does it do?",
+      "at": 145,
+      "level": 2,
+      "notes": [],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 146,
+              "who": "SHORT",
+              "bits": [
+                {
+                  "say": "\"So what am I signing?\" MAD: \"What happens to my name?\" TALKS A LOT: \"What is it, exactly? Am I voting for you?\""
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 147,
+              "bits": [
+                {
+                  "say": "\"It just gets me on the ballot. You don't have to vote for me.\" → SHORT: \"Okay.\" MAD: \"That's it?\" TALKS A LOT: \"Oh. That's fine.\" "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 148,
+              "bits": [
+                {
+                  "say": "\"It means you're for me.\" "
+                },
+                {
+                  "note": "LIE",
+                  "mark": "("
+                },
+                {
+                  "say": " → SHORT: \"Then I'd better not.\" MAD: \"I don't even know you.\" TALKS A LOT: \"Oh. I don't know if I am.\" "
+                },
+                {
+                  "note": "cooler",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 149,
+              "bits": [
+                {
+                  "say": "\"There's only one name on there now. This gives people a choice.\" "
+                },
+                {
+                  "note": "Only if there is.",
+                  "mark": "["
+                },
+                {
+                  "say": " → SHORT: \"Really? Okay.\" MAD: \"Nobody else is running? Give it here.\" TALKS A LOT: \"I didn't know that. That doesn't seem right.\" "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 150,
+              "bits": [
+                {
+                  "say": "\"It's to get on the ballot. I need "
+                },
+                {
+                  "blank": "how many"
+                },
+                {
+                  "say": " of them.\" → SHORT: \"How many have you got?\" "
+                },
+                {
+                  "note": "That's right under here.",
+                  "mark": "("
+                },
+                {
+                  "say": " MAD: \"That's a lot.\" TALKS A LOT: \"That's a lot of doors.\" "
+                },
+                {
+                  "note": "same",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            }
+          ],
+          "silence": [
+            {
+              "at": 151,
+              "bits": [
+                {
+                  "say": "\"Can I read it?\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY ASK / Q1, when they ask how many you've got",
+      "at": 152,
+      "level": 2,
+      "notes": [
+        {
+          "at": 153,
+          "text": "SHORT asks it, after number four. Your first pick is the one that's true right now, and the numbers are the real ones."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [],
+          "picks": [
+            {
+              "at": 154,
+              "bits": [
+                {
+                  "say": "None yet: \"You'd be the first.\" → \"The very first?\" "
+                },
+                {
+                  "note": "They look at the blank page.",
+                  "mark": "("
+                },
+                {
+                  "say": " \"Huh.\" "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            }
+          ],
+          "silence": null
+        },
+        {
+          "opens": [],
+          "picks": [
+            {
+              "at": 155,
+              "bits": [
+                {
+                  "say": "You've got one: \"One.\" → \"Is it your mother?\" "
+                },
+                {
+                  "note": "You can say who it is.",
+                  "mark": "("
+                },
+                {
+                  "say": " "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            }
+          ],
+          "silence": null
+        },
+        {
+          "opens": [],
+          "picks": [
+            {
+              "at": 156,
+              "bits": [
+                {
+                  "say": "You've got a few: \""
+                },
+                {
+                  "blank": "Four"
+                },
+                {
+                  "say": ". I need "
+                },
+                {
+                  "blank": "six"
+                },
+                {
+                  "say": " more.\" → \"So I'd make it "
+                },
+                {
+                  "blank": "five"
+                },
+                {
+                  "say": ".\" "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            }
+          ],
+          "silence": null
+        },
+        {
+          "opens": [],
+          "picks": [
+            {
+              "at": 157,
+              "bits": [
+                {
+                  "say": "You've got enough: \"I've got enough. I'm getting extra, in case they throw some out.\" → \"They throw them out?\" You: \"If they can't read it, or if you're not signed up to vote.\" → \"I'll print.\" "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 158,
+              "bits": [
+                {
+                  "say": "\"Not enough.\" "
+                },
+                {
+                  "note": "Not if you've got enough.",
+                  "mark": "["
+                },
+                {
+                  "say": " → \"Nobody walks out here if they've got enough.\" "
+                },
+                {
+                  "note": "same",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 159,
+              "bits": [
+                {
+                  "say": "\"Almost all of them.\" "
+                },
+                {
+                  "note": "Not if you've got enough.",
+                  "mark": "["
+                },
+                {
+                  "say": " "
+                },
+                {
+                  "note": "If you don't, that's a LIE.",
+                  "mark": "("
+                },
+                {
+                  "say": " → If it's so: \"Then you don't need mine.\" "
+                },
+                {
+                  "note": "same",
+                  "mark": "("
+                },
+                {
+                  "say": " If it isn't: \"I can see it from here. It's "
+                },
+                {
+                  "blank": "four"
+                },
+                {
+                  "say": ".\" "
+                },
+                {
+                  "note": "If it's none, \"I can see it from here. There's nobody on there.\"",
+                  "mark": "["
+                },
+                {
+                  "say": " "
+                },
+                {
+                  "note": "cooler",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 160,
+              "bits": [
+                {
+                  "say": "\"Do you want to look?\" → "
+                },
+                {
+                  "note": "They read all of it.",
+                  "mark": "("
+                },
+                {
+                  "say": " \"I know that one.\" "
+                },
+                {
+                  "note": "Only if they do. If not, \"I don't know any of them.\" If it's blank, \"There's nothing on it.\"",
+                  "mark": "["
+                },
+                {
+                  "say": " "
+                },
+                {
+                  "note": "same",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            }
+          ],
+          "silence": [
+            {
+              "at": 161,
+              "bits": [
+                {
+                  "say": "\"You don't know?\" "
+                },
+                {
+                  "note": "same",
+                  "mark": "("
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY ASK / Q2. Which one are you?",
+      "at": 162,
+      "level": 2,
+      "notes": [
+        {
+          "at": 163,
+          "text": "Not if you've already said, not if you've got the job and they know you, and not for the one who doesn't vote."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 164,
+              "who": "SHORT",
+              "bits": [
+                {
+                  "say": "\"Republican or Democrat?\" MAD: \"Which one are you, Republican or Democrat?\" TALKS A LOT: \"Can I ask which party you're in?\""
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 165,
+              "bits": [
+                {
+                  "note": "Tell them.",
+                  "mark": "("
+                },
+                {
+                  "say": " → Theirs: SHORT: \"Okay. Good.\" MAD: \"Good. We need somebody.\" TALKS A LOT: \"Oh, good. Me, too.\" "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                },
+                {
+                  "say": " Not theirs: SHORT: \"Oh.\" MAD: \"I don't think so, then.\" TALKS A LOT: \"Well, that's okay. I'm the other one.\" "
+                },
+                {
+                  "note": "cooler with SHORT and MAD",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 166,
+              "bits": [
+                {
+                  "note": "Say whichever one you think they are.",
+                  "mark": "("
+                },
+                {
+                  "say": " "
+                },
+                {
+                  "note": "If it isn't yours, that's a LIE*.",
+                  "mark": "("
+                },
+                {
+                  "say": "* → \"Okay. Good.\" It's printed on the ballot. "
+                },
+                {
+                  "note": "warmer, till they see it",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 167,
+              "bits": [
+                {
+                  "say": "\"I'm not in either one.\" "
+                },
+                {
+                  "note": "Only if it's so.",
+                  "mark": "["
+                },
+                {
+                  "say": " → SHORT: \"Okay.\" MAD: \"Then who's behind you?\" TALKS A LOT: \"Really? Good for you.\" "
+                },
+                {
+                  "note": "warmer with SHORT and TALKS A LOT",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 168,
+              "bits": [
+                {
+                  "say": "\"It doesn't really matter for "
+                },
+                {
+                  "blank": "the office"
+                },
+                {
+                  "say": ".\" → SHORT: \"I'd still like to know.\" MAD: \"It matters to me.\" TALKS A LOT: \"I guess it doesn't, does it?\" "
+                },
+                {
+                  "note": "cooler with SHORT and MAD",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            }
+          ],
+          "silence": [
+            {
+              "at": 169,
+              "bits": [
+                {
+                  "say": "\"You don't have to say.\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY ASK / Q3. Who else signed?",
+      "at": 170,
+      "level": 2,
+      "notes": [
+        {
+          "at": 171,
+          "text": "Only if somebody around there has."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 172,
+              "who": "SHORT",
+              "bits": [
+                {
+                  "say": "\"Who else signed?\" MAD: \"Did the people next door sign it?\" TALKS A LOT: \"Who else has signed? Anybody I know?\""
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 173,
+              "bits": [
+                {
+                  "note": "Let them look.",
+                  "mark": "("
+                },
+                {
+                  "say": " → They see somebody they like, or somebody they don't. "
+                },
+                {
+                  "note": "warmer or cooler",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 174,
+              "bits": [
+                {
+                  "say": "\"I'd rather not say.\" → SHORT: \"That's fair.\" MAD: \"Why not?\" TALKS A LOT: \"Okay. I was just curious.\" "
+                },
+                {
+                  "note": "same",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 175,
+              "bits": [
+                {
+                  "say": "\"Almost everybody.\" "
+                },
+                {
+                  "note": "If they didn't, that's a LIE*.",
+                  "mark": "("
+                },
+                {
+                  "say": "* → SHORT: \"Okay.\" MAD: \"I bet they didn't.\" TALKS A LOT: \"Did they? I'll have to ask them.\" "
+                },
+                {
+                  "note": "cooler with MAD. The one who talks a lot does ask.",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 176,
+              "bits": [
+                {
+                  "say": "\"You'd be the first one on this street.\" "
+                },
+                {
+                  "note": "Only if they are.",
+                  "mark": "["
+                },
+                {
+                  "say": " → SHORT: \"Okay.\" MAD: \"I don't want to be the first one.\" TALKS A LOT: \"Really? Okay. I'll start it for you.\" "
+                },
+                {
+                  "note": "depends who",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            }
+          ],
+          "silence": [
+            {
+              "at": 177,
+              "bits": [
+                {
+                  "say": "\"Can I see it?\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY ASK / Q4. What would you do?",
+      "at": 178,
+      "level": 2,
+      "notes": [],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 179,
+              "who": "SHORT",
+              "bits": [
+                {
+                  "say": "\"What would you do if you got in?\" MAD: \"So what are you going to do that's any different?\" TALKS A LOT: \"What do you want to do, if you win?\" "
+                },
+                {
+                  "note": "",
+                  "mark": "[",
+                  "swaps": [
+                    {
+                      "when": "If they told you something",
+                      "bits": [
+                        {
+                          "say": "\"What would you do about that?\""
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 180,
+              "bits": [
+                {
+                  "note": "Say one thing the office really does.",
+                  "mark": "("
+                },
+                {
+                  "say": " → SHORT: \"Okay. That's good.\" MAD: \"Well, that'd be something.\" TALKS A LOT: \"I didn't know that's what they did.\" "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 181,
+              "bits": [
+                {
+                  "note": "Promise a lot.",
+                  "mark": "("
+                },
+                {
+                  "say": " → SHORT: \"That's a lot.\" MAD: \"You can't do all that.\" TALKS A LOT: \"Can you really do all that?\" "
+                },
+                {
+                  "note": "cooler",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 182,
+              "bits": [
+                {
+                  "say": "\"I'm still figuring that out.\" → SHORT: \"Okay.\" MAD: \"Then why are you here?\" TALKS A LOT: \"Well, that's honest.\" "
+                },
+                {
+                  "note": "MAD cooler, others same",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 183,
+              "bits": [
+                {
+                  "say": "\"What would you want me to do?\" → SHORT: \"Fix the roads.\" MAD: They tell you. They've thought about it. TALKS A LOT: They tell you a few things. "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            }
+          ],
+          "silence": [
+            {
+              "at": 184,
+              "bits": [
+                {
+                  "say": "\"You must have some idea.\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY ASK / Q5. Are you from here?",
+      "at": 185,
+      "level": 2,
+      "notes": [
+        {
+          "at": 186,
+          "text": "Not for the ones who just moved in. If you've already got the job, it's on the other page. If you already said which street, skip it."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 187,
+              "who": "SHORT",
+              "bits": [
+                {
+                  "say": "\"Are you from around here?\" MAD: \"I've never seen you before. Do you live here?\" TALKS A LOT: \"Do you live around here? You look familiar.\""
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 188,
+              "bits": [
+                {
+                  "say": "\"I grew up here.\" "
+                },
+                {
+                  "note": "Only if you did.",
+                  "mark": "["
+                },
+                {
+                  "say": " → SHORT: \"Me, too.\" MAD: \"Okay. Good.\" TALKS A LOT: \"Did you? What's your last name?\" "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 189,
+              "bits": [
+                {
+                  "say": "\"I moved here a while ago.\" → SHORT: \"From where?\" MAD: \"And you want to run it?\" TALKS A LOT: \"How do you like it?\" "
+                },
+                {
+                  "note": "MAD cooler, others same",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 190,
+              "bits": [
+                {
+                  "say": "\"My whole life.\" "
+                },
+                {
+                  "note": "If it isn't so, that's a LIE*.",
+                  "mark": "("
+                },
+                {
+                  "say": "* → SHORT: \"Which school?\" MAD: \"I've never seen you.\" TALKS A LOT: \"Then you must know my sister.\" "
+                },
+                {
+                  "note": "warmer, unless you can't answer",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 191,
+              "bits": [
+                {
+                  "say": "\"I live over on "
+                },
+                {
+                  "blank": "your street"
+                },
+                {
+                  "say": ".\" → SHORT: \"Okay.\" MAD: \"Oh. That's close.\" TALKS A LOT: \"Oh, I know somebody over there.\" "
+                },
+                {
+                  "note": "warmer",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            }
+          ],
+          "silence": [
+            {
+              "at": 192,
+              "bits": [
+                {
+                  "say": "\"I was just wondering.\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THEY ASK / Q6. Who's going to see my name?",
+      "at": 193,
+      "level": 2,
+      "notes": [
+        {
+          "at": 194,
+          "text": "For somebody who might worry about it: they rent, they work for the town, or there's somebody in the family who could get in trouble."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 195,
+              "who": "SHORT",
+              "bits": [
+                {
+                  "say": "\"Who sees this?\" MAD: \"Who gets this list?\" TALKS A LOT: \"Does anybody see this? I don't want any trouble at work.\""
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 196,
+              "bits": [
+                {
+                  "say": "\"It goes to the election office. People can look at it if they ask.\" → SHORT: \"Then I'd better not. Sorry.\" MAD: \"Then no. Thanks for telling me.\" TALKS A LOT: \"Oh. I'd better not, then. I'd vote for you, though.\" "
+                },
+                {
+                  "note": "warmer, and they don't sign",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 197,
+              "bits": [
+                {
+                  "say": "\"Nobody.\" "
+                },
+                {
+                  "note": "LIE",
+                  "mark": "("
+                },
+                {
+                  "say": " → \"Okay.\" They sign. If it causes them trouble, they know who told them."
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 198,
+              "bits": [
+                {
+                  "say": "\"You don't have to sign it.\" → SHORT: \"Okay. Thanks.\" MAD: \"Okay. I appreciate that.\" TALKS A LOT: \"I'm sorry. I'd like to.\" "
+                },
+                {
+                  "note": "warmer, and they don't sign",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 199,
+              "bits": [
+                {
+                  "say": "\"Is somebody going to be mad at you?\" → SHORT: \"Maybe.\" MAD: \"That's my business.\" TALKS A LOT: \"My boss might be.\" "
+                },
+                {
+                  "note": "same",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            }
+          ],
+          "silence": [
+            {
+              "at": 200,
+              "bits": [
+                {
+                  "say": "\"I think I'd better not.\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "HOW IT ENDS",
+      "at": 201,
+      "level": 1,
+      "notes": [
+        {
+          "at": 202,
+          "text": "Go by how they feel about you now. Say the line that goes with WHO, up at the top. The last thing they said and how it ends are one turn, so nobody says it twice. If the last thing they said was already a no, like \"Then I'd better not,\" that's the whole ending, and you don't get the line."
+        },
+        {
+          "at": 204,
+          "text": "Warmer, but they can't: \"I'm not signed up to vote here.\" You can tell them how."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 203,
+              "who": "Warmer",
+              "bits": [
+                {
+                  "say": "they sign. The line, and that's all."
+                }
+              ]
+            },
+            {
+              "at": 205,
+              "who": "The same",
+              "bits": [
+                {
+                  "say": "some sign and some don't. MAD: about half. SHORT: most of them sign, to be done with it. TALKS A LOT: they sign."
+                }
+              ]
+            },
+            {
+              "at": 206,
+              "who": "Cooler",
+              "bits": [
+                {
+                  "say": "most of them don't. One in a while signs anyway: \"You should still get to run.\""
+                }
+              ]
+            },
+            {
+              "at": 207,
+              "who": "You got caught in a lie",
+              "bits": [
+                {
+                  "say": "SHORT: \"That's not true, though.\" MAD: \"I know that's not true.\" TALKS A LOT: \"Oh. That's not what I heard.\" They don't sign."
+                }
+              ]
+            },
+            {
+              "at": 208,
+              "who": "Something interrupts",
+              "bits": [
+                {
+                  "say": "a phone, a kid, somebody in the back. \"Hold on.\" If they're warmer, they come back. If they aren't, they say, \"I've got to go.\""
+                }
+              ]
+            },
+            {
+              "at": 209,
+              "who": "They write it wrong",
+              "bits": [
+                {
+                  "say": "a nickname, or an old address. If you look at it before you go, you can ask: \"Could you put your whole name?\" \"Oh, sure.\""
+                }
+              ]
+            }
+          ],
+          "picks": [],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT CAN'T GO WITH WHAT",
+      "at": 210,
+      "level": 1,
+      "notes": [
+        {
+          "at": 211,
+          "text": "J and then no Q2. They already know which one you are. If you're the party that always wins, leave J out."
+        },
+        {
+          "at": 212,
+          "text": "L doesn't go with 6, because she knows there's an election, or 8, because they just got here. After L, skip Q1 if they've asked you when it is."
+        },
+        {
+          "at": 213,
+          "text": "K doesn't go with 9, 10 or 12, and the MAD one has to have a business."
+        },
+        {
+          "at": 214,
+          "text": "N doesn't go with 8, because they just moved in."
+        },
+        {
+          "at": 215,
+          "text": "I goes ahead of everything but D. After I, don't ask them to come closer or hold anything."
+        },
+        {
+          "at": 216,
+          "text": "When one of these is true all over town, use it at about one door in three, and not at every one."
+        },
+        {
+          "at": 217,
+          "text": "5 (on his way out) never gets to WHAT'S GOING ON."
+        },
+        {
+          "at": 218,
+          "text": "9 (doesn't vote) doesn't get Q2 or H."
+        },
+        {
+          "at": 219,
+          "text": "Nobody gets H and then Q2. You've already talked about which side you're on."
+        },
+        {
+          "at": 220,
+          "text": "After Q6, if they've said \"I'd better not\" or \"I'd like to,\" that's the end. Don't use the line from the top on top of it."
+        },
+        {
+          "at": 221,
+          "text": "1 (works nights) has a job already, so he can't have B or C."
+        },
+        {
+          "at": 222,
+          "text": "8 (just moved in) doesn't get Q3, Q5 or the storm, unless they've been through it."
+        },
+        {
+          "at": 223,
+          "text": "12 (a bad day) has to have something bad: A, B, E, F going up, or G. He can't have C, H, or the medicine coming down."
+        },
+        {
+          "at": 224,
+          "text": "6 (follows all of it) already knows what it is. Skip Q1. Skip G."
+        },
+        {
+          "at": 225,
+          "text": "10 (can't hear well): keep whatever you say short. She isn't the one who got hired or let go. If it's B or C, it's her son or her daughter, and she says so: \"My daughter just got hired at [the place].\""
+        },
+        {
+          "at": 226,
+          "text": "D goes ahead of everything. After D, don't ask Q2 or Q3. Leave off the WHO line for 6, 7, 11 and 12. They saw you coming. When you do say who you are, it's number one, two or three. Nobody says, \"How are you doing today?\" after that."
+        },
+        {
+          "at": 227,
+          "text": "If they've asked what it is already (\"What's this for?\"), skip Q1."
+        },
+        {
+          "at": 228,
+          "text": "If they already told you what's going on, they don't tell you again. They say \"that.\""
+        },
+        {
+          "at": 229,
+          "text": "Don't use the same WHO twice in a day. Don't use the same WHAT'S GOING ON at two doors in a row, unless it's that kind of a town right now."
+        },
+        {
+          "at": 230,
+          "text": "This works for a vote, too, or a sign in the yard, with different questions at the end."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    }
+  ],
+  "prints": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    "d72ee20c",
+    "d988388a",
+    "9b0a48e6",
+    "9a00f796",
+    "c1a26050",
+    "f82a20b3",
+    "6793a389",
+    "a9486c35",
+    "65f31bd3",
+    "9f4a70f8",
+    "6dad6f0c",
+    "3202b5c3",
+    "bede6b40",
+    "a1904017",
+    "fd5c0e6d",
+    "77a1ed6f",
+    "6f3dfc80",
+    "79018ced",
+    "26e5ee82",
+    "a3e70564",
+    "f6b64f8f",
+    "b8ab7220",
+    "d205ddf2",
+    "a5fdb40c",
+    "2b3cfc43",
+    "96b56c5a",
+    "d9f3ac69",
+    "8d809283",
+    "49ca9a4d",
+    "8b5999e5",
+    "8954fbdf",
+    "a422ded8",
+    "e6be2743",
+    "118210cd",
+    "06fcc14e",
+    "fa1c4172",
+    "cdb2cbc6",
+    "927a5cc2",
+    "0861f437",
+    "c9bfb9d3",
+    "ec4aa179",
+    "bce0af4c",
+    "d54b4bff",
+    "fc68f6d5",
+    "c064e57a",
+    "f997524f",
+    "8c86831d",
+    "6a9ae623",
+    "1f693547",
+    "311ee0ca",
+    "3fdab018",
+    "11801b12",
+    "879b9730",
+    "7c80947f",
+    "30d837cf",
+    "fd4776c4",
+    "7f844d29",
+    "c1cbee58",
+    "b0892064",
+    "4ed9c5d9",
+    "4d876661",
+    "90e007b0",
+    "76978fc3",
+    "12b835a3",
+    "3a11bea0",
+    "bc3a1320",
+    "d5d16800",
+    "d237c117",
+    "ee6a9541",
+    "15f7561d",
+    "be4907ca",
+    "e59c23d1",
+    "5d05ae2a",
+    "68a0d6b3",
+    "74db4c80",
+    "d91dc7b3",
+    "26aca388",
+    "5ced428a",
+    "ea6a9219",
+    "7aa77318",
+    "8b9a5258",
+    "424dbd7a",
+    "f94ae917",
+    "39799e1c",
+    "00b085fa",
+    "2fb503aa",
+    "5a20d0a9",
+    "07df8ecb",
+    "a9295a22",
+    "bd620be3",
+    "512061e8",
+    "32375d6d",
+    "bba49c84",
+    "d37bc588",
+    "39ac4e47",
+    "29cbf1ad",
+    "b3a6a5f3",
+    "da5019b5",
+    "b279293d",
+    "1733ecae",
+    "4c1158e3",
+    "818c874b",
+    "fdb3923b",
+    "6e8ac4a9",
+    "1e6760f6",
+    "feff5594",
+    "d8dc663c",
+    "978e8f00",
+    "0e6ca719",
+    "b4988701",
+    "6302bdf8",
+    "c90f79b2",
+    "a422ded8",
+    "925a711d",
+    "8485e0fb",
+    "684ef34c",
+    "a84fa165",
+    "41832277",
+    "11b0267b",
+    "ccd3a2ac",
+    "6749f004",
+    "2366085f",
+    "fb75631b",
+    "c7f0aa8d",
+    "73170b23",
+    "6c2edd5e",
+    "05836b37",
+    "7ca2c4c2",
+    "a422ded8",
+    "a7508962",
+    "66e76405",
+    "674c2edf",
+    "583c4921",
+    "9139aef8",
+    "1512a7d7",
+    "aa6e3d46",
+    "4d391ae0",
+    "3f66022e",
+    "593f7098",
+    "ac2eebd9",
+    "239a1077",
+    "4287d00b",
+    "f681cb4f",
+    "a35b4c37",
+    "80f2111f",
+    "81ff31f3",
+    "3f2fb556",
+    "b1119061",
+    "f96ec414",
+    "1fcac3f5",
+    "f384ee99",
+    "eb268124",
+    "bc18f0fa",
+    "2b2f56c7",
+    "81084d5f",
+    "28408bd5",
+    "de650a09",
+    "466f1bde",
+    "46eab09b",
+    "694b3d09",
+    "03ce644e",
+    "069fdc72",
+    "66efa1f5",
+    "ad6f637f",
+    "bb1d6777",
+    "6ee5d3c6",
+    "cc9fa2d6",
+    "156ce993",
+    "14083e23",
+    "03aeb0b7",
+    "50aeea93",
+    "59f55fd1",
+    "ceab9f07",
+    "d22b5cd7",
+    "d69e6bdd",
+    "2346a8a5",
+    "68c0f259",
+    "9a652197",
+    "8121f9ec",
+    "f1dd4ffe",
+    "5258de39",
+    "2b6c681e",
+    "b81c3682",
+    "773cb2bd",
+    "be7b501b",
+    "11d707e5",
+    "bde0693d",
+    "d24544b9",
+    "bfd86768",
+    "90dd66b7",
+    "a6af6fd3",
+    "1f10d6a5",
+    "f475276c",
+    "ec558c23",
+    "f50c80a9",
+    "9360f675",
+    "2061628d",
+    "73c13dbd",
+    "80804d5b",
+    "e7f473f3",
+    "4e2cb122",
+    "4687946b",
+    "46a05b04",
+    "bcead393",
+    "b3c7017e",
+    "276c9bf3",
+    "2ff50ce5",
+    "92219c0d",
+    "3df53f95",
+    "7e11967d",
+    "32a2aa68",
+    "3159e103",
+    "ea129d9d",
+    "2b6d8d86",
+    "53a0ac06",
+    "98569083",
+    "d771c560",
+    "4adca1e9",
+    "664634d7",
+    "2bc4ef02",
+    "e6a5d0f7",
+    "7efa46eb",
+    "2f06cf2c",
+    "3d166bd2",
+    "3c1cf7ce",
+    null,
+    null,
+    null
+  ]
+}

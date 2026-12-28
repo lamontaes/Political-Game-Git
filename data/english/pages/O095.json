@@ -1,0 +1,1964 @@
+{
+  "code": "O095",
+  "text": "49aa4d9e3710d210",
+  "paragraphs": 185,
+  "left": [1, 2],
+  "parts": [
+    {
+      "id": "GETTING IN",
+      "at": 3,
+      "level": 1,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "GETTING IN / ONE: SHE'S READY FOR IT, 4 clicks",
+      "at": 4,
+      "level": 2,
+      "notes": [],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 5,
+              "who": "Who",
+              "bits": [
+                {
+                  "say": "prepared, serious, has wanted this for a while."
+                }
+              ]
+            }
+          ],
+          "picks": [],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "GETTING IN / ONE: SHE'S READY FOR IT, 4 clicks / 1",
+      "at": 6,
+      "level": 3,
+      "notes": [
+        {
+          "at": 7,
+          "text": "Thank you for coming. I'm running for [the office]. I grew up here, and I've lived here most of my life, and I've been thinking about doing this for a long time."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "GETTING IN / ONE: SHE'S READY FOR IT, 4 clicks / 2",
+      "at": 8,
+      "level": 3,
+      "notes": [
+        {
+          "at": 9,
+          "text": "I've been going to the meetings for a couple of years. People come and ask for help, and a lot of the time they don't get an answer. I don't think it's because nobody cares. I think it's because nobody follows up."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "GETTING IN / ONE: SHE'S READY FOR IT, 4 clicks / 3",
+      "at": 10,
+      "level": 3,
+      "notes": [
+        {
+          "at": 11,
+          "text": "I'm going to start with [the issue]. I've written down what I'd do about it, and what it would cost, and I've got copies here if you'd like one."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "GETTING IN / ONE: SHE'S READY FOR IT, 4 clicks / 4",
+      "at": 12,
+      "level": 3,
+      "notes": [
+        {
+          "at": 13,
+          "text": "I'm going to try to knock on every door in [the town] before the election. If I haven't gotten to you yet, I will. I'd like to have your vote. Thank you."
+        },
+        {
+          "at": 14,
+          "text": "Your turn. You're there, or you hear about it from somebody who was."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [],
+          "picks": [
+            {
+              "at": 15,
+              "bits": [
+                {
+                  "note": "Go over and say hello.",
+                  "mark": "("
+                },
+                {
+                  "say": " Her: Hi! Thank you for coming over."
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 16,
+              "bits": [
+                {
+                  "note": "Take a copy and read it.",
+                  "mark": "("
+                },
+                {
+                  "say": " "
+                },
+                {
+                  "note": "Some of it's good. You don't agree with all of it.",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 17,
+              "bits": [
+                {
+                  "note": "Ask somebody what they thought.",
+                  "mark": "("
+                },
+                {
+                  "say": " Them: I liked her. I don't know much about her yet."
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 18,
+              "bits": [
+                {
+                  "note": "Go home and get back to work.",
+                  "mark": "("
+                },
+                {
+                  "say": " "
+                },
+                {
+                  "note": "A few people ask you about her that week.",
+                  "mark": "("
+                }
+              ],
+              "then": [
+                {
+                  "at": 19,
+                  "lead": "If you do nothing",
+                  "bits": [
+                    {
+                      "note": "Same as 4.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "GETTING IN / TWO: SOMEBODY TALKED HIM INTO IT, 3 clicks",
+      "at": 20,
+      "level": 2,
+      "notes": [],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 21,
+              "who": "Who",
+              "bits": [
+                {
+                  "say": "quiet, well liked. He didn't plan on it."
+                }
+              ]
+            }
+          ],
+          "picks": [],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "GETTING IN / TWO: SOMEBODY TALKED HIM INTO IT, 3 clicks / 1",
+      "at": 22,
+      "level": 3,
+      "notes": [
+        {
+          "at": 23,
+          "text": "Hello, everybody. I wasn't planning on running for anything. Some people asked me to, and I said no a couple of times. Then I went to a meeting, and I didn't like what I saw, and I changed my mind."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "GETTING IN / TWO: SOMEBODY TALKED HIM INTO IT, 3 clicks / 2",
+      "at": 24,
+      "level": 3,
+      "notes": [
+        {
+          "at": 25,
+          "text": "I've had a store here for a long time, so I know a lot of you. I don't have a big plan. I'd like to listen to people first and find out what they need."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "GETTING IN / TWO: SOMEBODY TALKED HIM INTO IT, 3 clicks / 3",
+      "at": 26,
+      "level": 3,
+      "notes": [
+        {
+          "at": 27,
+          "text": "If I win, I'll do the best I can. If I don't, I'll still be at the store. Thank you for coming."
+        },
+        {
+          "at": 28,
+          "text": "Your turn."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [],
+          "picks": [
+            {
+              "at": 29,
+              "bits": [
+                {
+                  "say": "\"What made you change your mind?\" Him: They wouldn't let a man finish what he was saying. It bothered me."
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 30,
+              "bits": [
+                {
+                  "say": "\"What would you do first?\" Him: I don't know yet. I want to ask around. "
+                },
+                {
+                  "note": "People don't seem to mind that.",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 31,
+              "bits": [
+                {
+                  "say": "\"Good luck.\" Him: You, too. "
+                },
+                {
+                  "note": "He means it.",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 32,
+              "bits": [
+                {
+                  "say": "\"It isn't like running a store.\" Him: I know it isn't."
+                }
+              ],
+              "then": []
+            }
+          ],
+          "silence": [
+            {
+              "at": 33,
+              "bits": [
+                {
+                  "note": "He shakes your hand.",
+                  "mark": "("
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "DROPPING OUT",
+      "at": 34,
+      "level": 1,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "DROPPING OUT / THREE: SHE'S OUT, AND SHE'S FOR YOU, 4 clicks",
+      "at": 35,
+      "level": 2,
+      "notes": [],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 36,
+              "who": "Who",
+              "bits": [
+                {
+                  "say": "she didn't have enough people. "
+                },
+                {
+                  "note": "Needs: that she's out, and that she's for the player.",
+                  "mark": "["
+                }
+              ]
+            }
+          ],
+          "picks": [],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "DROPPING OUT / THREE: SHE'S OUT, AND SHE'S FOR YOU, 4 clicks / 1",
+      "at": 37,
+      "level": 3,
+      "notes": [
+        {
+          "at": 38,
+          "text": "I'm getting out of the race today. We worked very hard, and I'm proud of it, but we don't have enough support to win. I don't want to pretend that we do."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "DROPPING OUT / THREE: SHE'S OUT, AND SHE'S FOR YOU, 4 clicks / 2",
+      "at": 39,
+      "level": 3,
+      "notes": [
+        {
+          "at": 40,
+          "text": "I'm going to vote for [your name], and I'd like you to think about doing the same. We've disagreed about some things this year, and we still do. I think [your name] would do a good job."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "DROPPING OUT / THREE: SHE'S OUT, AND SHE'S FOR YOU, 4 clicks / 3",
+      "at": 41,
+      "level": 3,
+      "notes": [
+        {
+          "at": 42,
+          "text": "[Only if you really said yes to it:] I asked [your name] to work on [the issue], and [your name] said yes. That means a lot to me."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "DROPPING OUT / THREE: SHE'S OUT, AND SHE'S FOR YOU, 4 clicks / 4",
+      "at": 43,
+      "level": 3,
+      "notes": [
+        {
+          "at": 44,
+          "text": "To everybody who helped me, thank you. You gave up your weekends for this. I won't forget it."
+        },
+        {
+          "at": 45,
+          "text": "Your turn. People are looking at you."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [],
+          "picks": [
+            {
+              "at": 46,
+              "bits": [
+                {
+                  "say": "\"Thank you. I know this was hard.\" Her: It was. Thank you for saying that."
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 47,
+              "bits": [
+                {
+                  "say": "\"She ran a good race, and I want to thank everybody who worked for her.\" "
+                },
+                {
+                  "note": "Her people clap for that.",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 48,
+              "bits": [
+                {
+                  "say": "\"I'd like her people to come and work with us.\" "
+                },
+                {
+                  "note": "Some of them do. Some of them need a few days.",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 49,
+              "bits": [
+                {
+                  "note": "If you said yes to [the issue].",
+                  "mark": "["
+                },
+                {
+                  "say": " \"I meant what I said about "
+                },
+                {
+                  "blank": "the issue"
+                },
+                {
+                  "say": ".\" Her: Good. I'm counting on it."
+                }
+              ],
+              "then": []
+            }
+          ],
+          "silence": [
+            {
+              "at": 50,
+              "bits": [
+                {
+                  "note": "It gets a little awkward. Somebody thanks everybody for coming.",
+                  "mark": "("
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "DROPPING OUT / FOUR: HE'S OUT, AND HE'S NOT FOR ANYBODY, 3 clicks",
+      "at": 51,
+      "level": 2,
+      "notes": [],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 52,
+              "who": "Who",
+              "bits": [
+                {
+                  "say": "he's disappointed, and he doesn't hide it."
+                }
+              ]
+            }
+          ],
+          "picks": [],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "DROPPING OUT / FOUR: HE'S OUT, AND HE'S NOT FOR ANYBODY, 3 clicks / 1",
+      "at": 53,
+      "level": 3,
+      "notes": [
+        {
+          "at": 54,
+          "text": "I'm getting out of the race. We don't have the money to keep going, and we don't have the votes."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "DROPPING OUT / FOUR: HE'S OUT, AND HE'S NOT FOR ANYBODY, 3 clicks / 2",
+      "at": 55,
+      "level": 3,
+      "notes": [
+        {
+          "at": 56,
+          "text": "People have asked me which one of the others I'm for. I'm not for either of them. [If there's only one other, or more than two: \"I'm not for anybody.\"] I'll vote, but I'm not going to tell anybody else how to."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "DROPPING OUT / FOUR: HE'S OUT, AND HE'S NOT FOR ANYBODY, 3 clicks / 3",
+      "at": 57,
+      "level": 3,
+      "notes": [
+        {
+          "at": 58,
+          "text": "I want to thank my family, and everybody who helped. I'm sorry that it didn't work out. That's all I've got to say."
+        },
+        {
+          "at": 59,
+          "text": "Your turn."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [],
+          "picks": [
+            {
+              "at": 60,
+              "bits": [
+                {
+                  "note": "Go see him in a few days.",
+                  "mark": "("
+                },
+                {
+                  "say": " Him: I'm not going to tell people to vote for you. You: I know. I just wanted to see how you were doing. Him: I'm okay. Thanks for coming by."
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 61,
+              "bits": [
+                {
+                  "note": "Call his people right away.",
+                  "mark": "("
+                },
+                {
+                  "say": " "
+                },
+                {
+                  "note": "Some of them come over to you. One of them says it's kind of soon.",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 62,
+              "bits": [
+                {
+                  "note": "Say something nice about him.",
+                  "mark": "("
+                },
+                {
+                  "say": " "
+                },
+                {
+                  "note": "He hears about it.",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 63,
+              "bits": [
+                {
+                  "note": "Leave it alone.",
+                  "mark": "("
+                },
+                {
+                  "say": " "
+                },
+                {
+                  "note": "Some of his people pick you. Some of them pick the other one. A lot of them don't vote.",
+                  "mark": "("
+                }
+              ],
+              "then": [
+                {
+                  "at": 64,
+                  "lead": "If you do nothing",
+                  "bits": [
+                    {
+                      "note": "Same as 4.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "DROPPING OUT / FIVE: HER HUSBAND'S SICK, 2 clicks",
+      "at": 65,
+      "level": 2,
+      "notes": [
+        {
+          "at": 66,
+          "text": "[Needs: that this is why. If the game doesn't know why, use three or four.] Serious."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "DROPPING OUT / FIVE: HER HUSBAND'S SICK, 2 clicks / 1",
+      "at": 67,
+      "level": 3,
+      "notes": [
+        {
+          "at": 68,
+          "text": "I'm getting out of the race. My husband is sick. We found out last week. Some people can do both, and I've thought about it, and I don't want to. I want to be home with him."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "DROPPING OUT / FIVE: HER HUSBAND'S SICK, 2 clicks / 2",
+      "at": 69,
+      "level": 3,
+      "notes": [
+        {
+          "at": 70,
+          "text": "I'd ask you not to call the house right now. You can write to us, if you'd like. Thank you to everybody who helped me. I'm sorry that I have to stop."
+        },
+        {
+          "at": 71,
+          "text": "Your turn."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [],
+          "picks": [
+            {
+              "at": 72,
+              "bits": [
+                {
+                  "note": "Stop campaigning for a day.",
+                  "mark": "("
+                },
+                {
+                  "say": " "
+                },
+                {
+                  "note": "Some people notice, and they think it was right.",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 73,
+              "bits": [
+                {
+                  "note": "Write to her.",
+                  "mark": "("
+                },
+                {
+                  "say": " "
+                },
+                {
+                  "note": "She writes back later on. She says thank you.",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 74,
+              "bits": [
+                {
+                  "note": "Say something kind about her in public.",
+                  "mark": "("
+                },
+                {
+                  "say": " "
+                },
+                {
+                  "note": "People are glad you did.",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 75,
+              "bits": [
+                {
+                  "note": "Call the house.",
+                  "mark": "("
+                },
+                {
+                  "say": " "
+                },
+                {
+                  "note": "Somebody in the family answers. \"She asked people not to call,\" he says.",
+                  "mark": "("
+                }
+              ],
+              "then": [
+                {
+                  "at": 76,
+                  "lead": "If you do nothing",
+                  "bits": [
+                    {
+                      "note": "Somebody asks you if you heard about her husband.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "LOSING TO YOU",
+      "at": 77,
+      "level": 1,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "LOSING TO YOU / SIX: HE CALLED YOU FIRST, 4 clicks",
+      "at": 78,
+      "level": 2,
+      "notes": [],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 79,
+              "who": "Who",
+              "bits": [
+                {
+                  "say": "decent. It fits almost anybody."
+                }
+              ]
+            }
+          ],
+          "picks": [],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "LOSING TO YOU / SIX: HE CALLED YOU FIRST, 4 clicks / 1",
+      "at": 80,
+      "level": 3,
+      "notes": [
+        {
+          "at": 81,
+          "text": "I called [your name] a few minutes ago and said congratulations. Please don't boo. [your name] won, and I meant what I said."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "LOSING TO YOU / SIX: HE CALLED YOU FIRST, 4 clicks / 2",
+      "at": 82,
+      "level": 3,
+      "notes": [
+        {
+          "at": 83,
+          "text": "I wanted to win this. You know that. I'm sorry that I couldn't do it for you. You worked so hard, and I'm never going to forget it."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "LOSING TO YOU / SIX: HE CALLED YOU FIRST, 4 clicks / 3",
+      "at": 84,
+      "level": 3,
+      "notes": [
+        {
+          "at": 85,
+          "text": "I still don't agree with [your name] about [the issue], and I'm going to keep saying so. But I hope that [your name] does well. I live here, too."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "LOSING TO YOU / SIX: HE CALLED YOU FIRST, 4 clicks / 4",
+      "at": 86,
+      "level": 3,
+      "notes": [
+        {
+          "at": 87,
+          "text": "Go home and get some sleep. Thank you for everything. Good night."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 88,
+              "who": "Him",
+              "lead": "Your turn. He called you before the speech",
+              "bits": [
+                {
+                  "say": "Congratulations. I wanted to be the one to call you."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 89,
+              "bits": [
+                {
+                  "say": "\"Thank you. You ran a good race.\" Him: Thank you. So did you."
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 90,
+              "bits": [
+                {
+                  "say": "\"I'd like to talk to you about "
+                },
+                {
+                  "blank": "the issue"
+                },
+                {
+                  "say": " sometime.\" Him: Okay. Give me a few days."
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 91,
+              "bits": [
+                {
+                  "say": "\"I'm sorry. I know this is hard.\" Him: It is. I'll be all right, though."
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 92,
+              "bits": [
+                {
+                  "say": "\"I knew I'd win.\" Him: "
+                },
+                {
+                  "note": "He doesn't say anything for a second.",
+                  "mark": "("
+                },
+                {
+                  "say": " Well. Good night."
+                }
+              ],
+              "then": []
+            }
+          ],
+          "silence": [
+            {
+              "at": 93,
+              "who": "Him",
+              "bits": [
+                {
+                  "say": "I'll let you go. You've probably got a lot of people there."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "LOSING TO YOU / SEVEN: SHE'S BITTER ABOUT IT, 3 clicks",
+      "at": 94,
+      "level": 2,
+      "notes": [],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 95,
+              "who": "Who",
+              "bits": [
+                {
+                  "say": "hurt and angry. She hasn't called you."
+                }
+              ]
+            }
+          ],
+          "picks": [],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "LOSING TO YOU / SEVEN: SHE'S BITTER ABOUT IT, 3 clicks / 1",
+      "at": 96,
+      "level": 3,
+      "notes": [
+        {
+          "at": 97,
+          "text": "I guess it's over. I'm not going to stand up here and say that I'm happy for [your name], because I'm not."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "LOSING TO YOU / SEVEN: SHE'S BITTER ABOUT IT, 3 clicks / 2",
+      "at": 98,
+      "level": 3,
+      "notes": [
+        {
+          "at": 99,
+          "text": "I think that people made a mistake. I think they're going to be sorry about it. I hope that I'm wrong."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "LOSING TO YOU / SEVEN: SHE'S BITTER ABOUT IT, 3 clicks / 3",
+      "at": 100,
+      "level": 3,
+      "notes": [
+        {
+          "at": 101,
+          "text": "I'm not mad at any of you. You were great. I just want to go home. Thank you, and good night."
+        },
+        {
+          "at": 102,
+          "text": "Your turn. Somebody plays it for you on their phone."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [],
+          "picks": [
+            {
+              "at": 103,
+              "bits": [
+                {
+                  "note": "Call her.",
+                  "mark": "("
+                },
+                {
+                  "say": " Her: What do you want? You: I just wanted to say you worked hard. Her: Okay. "
+                },
+                {
+                  "note": "She hangs up.",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 104,
+              "bits": [
+                {
+                  "say": "\"She's upset. I would be, too.\" "
+                },
+                {
+                  "note": "Nobody says anything else about it.",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 105,
+              "bits": [
+                {
+                  "say": "\"She's a sore loser.\" "
+                },
+                {
+                  "note": "People laugh. Somebody repeats it.",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 106,
+              "bits": [
+                {
+                  "note": "When you get up to speak, thank her.",
+                  "mark": "("
+                },
+                {
+                  "say": " "
+                },
+                {
+                  "note": "Some of your own people don't like it. A lot of people do.",
+                  "mark": "("
+                }
+              ],
+              "then": [
+                {
+                  "at": 107,
+                  "lead": "If you do nothing",
+                  "bits": [
+                    {
+                      "note": "Somebody asks you the next day if she ever called.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "LOSING TO YOU / EIGHT: SHORT, 2 clicks",
+      "at": 108,
+      "level": 2,
+      "notes": [
+        {
+          "at": 109,
+          "text": "The plain one. A small place, a first-timer, any race."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "LOSING TO YOU / EIGHT: SHORT, 2 clicks / 1",
+      "at": 110,
+      "level": 3,
+      "notes": [
+        {
+          "at": 111,
+          "text": "I lost. I'm sad about it, but I'm glad I tried. A lot of people voted for me who don't even know me, and I want to thank them."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "LOSING TO YOU / EIGHT: SHORT, 2 clicks / 2",
+      "at": 112,
+      "level": 3,
+      "notes": [
+        {
+          "at": 113,
+          "text": "[your name] was nice to me the whole time. I just wanted to say that. Thank you for coming."
+        },
+        {
+          "at": 114,
+          "text": "Your turn."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [],
+          "picks": [
+            {
+              "at": 115,
+              "bits": [
+                {
+                  "note": "Call them.",
+                  "mark": "("
+                },
+                {
+                  "say": " Them: Hi! I didn't think you'd call. Congratulations."
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 116,
+              "bits": [
+                {
+                  "note": "Go over and see them.",
+                  "mark": "("
+                },
+                {
+                  "say": " Them: You came over here? Thank you. That's really nice."
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 117,
+              "bits": [
+                {
+                  "note": "Send a note.",
+                  "mark": "("
+                },
+                {
+                  "say": " "
+                },
+                {
+                  "note": "They tell somebody about it.",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 118,
+              "bits": [
+                {
+                  "note": "Say something the next time you see them.",
+                  "mark": "("
+                },
+                {
+                  "say": " Them: Thanks. I might try again sometime."
+                }
+              ],
+              "then": [
+                {
+                  "at": 119,
+                  "lead": "If you do nothing",
+                  "bits": [
+                    {
+                      "note": "Nobody minds.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "LOSING TO YOU / NINE: HE SAYS YOU STOLE IT, 4 clicks",
+      "at": 120,
+      "level": 2,
+      "notes": [],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 121,
+              "who": "Who",
+              "bits": [
+                {
+                  "say": "a man who won't admit that he lost. "
+                },
+                {
+                  "note": "HE'S LYING",
+                  "mark": "("
+                },
+                {
+                  "say": " He's been told that the count was right. "
+                },
+                {
+                  "note": "Needs: that the count was right.",
+                  "mark": "["
+                }
+              ]
+            }
+          ],
+          "picks": [],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "LOSING TO YOU / NINE: HE SAYS YOU STOLE IT, 4 clicks / 1",
+      "at": 122,
+      "level": 3,
+      "notes": [
+        {
+          "at": 123,
+          "text": "I'm not going to say congratulations to anybody tonight. I don't think that this count was right."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "LOSING TO YOU / NINE: HE SAYS YOU STOLE IT, 4 clicks / 2",
+      "at": 124,
+      "level": 3,
+      "notes": [
+        {
+          "at": 125,
+          "text": "We were ahead at nine o'clock. You all saw it. Then more votes came in, and we weren't. I want to know where those came from."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "LOSING TO YOU / NINE: HE SAYS YOU STOLE IT, 4 clicks / 3",
+      "at": 126,
+      "level": 3,
+      "notes": [
+        {
+          "at": 127,
+          "text": "I'm not saying who did it. I'm saying that somebody needs to look into it. I want you to call that office tomorrow and ask them."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "LOSING TO YOU / NINE: HE SAYS YOU STOLE IT, 4 clicks / 4",
+      "at": 128,
+      "level": 3,
+      "notes": [
+        {
+          "at": 129,
+          "text": "I think that we won this. I'm not going to stop saying so. Thank you."
+        },
+        {
+          "at": 130,
+          "text": "What's true. He was ahead at nine because his side of town got counted first. The woman who runs the count told him that before he went on."
+        },
+        {
+          "at": 131,
+          "text": "Your turn."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [],
+          "picks": [
+            {
+              "at": 132,
+              "bits": [
+                {
+                  "say": "\"Let's count it again, with his people there.\" "
+                },
+                {
+                  "note": "It comes out the same. Some of his people believe it, and some of them don't.",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 133,
+              "bits": [
+                {
+                  "say": "\"He knows that isn't true.\" "
+                },
+                {
+                  "note": "It's true that he knows. His people get angrier.",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 134,
+              "bits": [
+                {
+                  "note": "Go and see the woman who runs the count.",
+                  "mark": "("
+                },
+                {
+                  "say": " Her: The phone's been ringing all morning. You: Is there anything I can do? Her: You could tell people that it was right. "
+                },
+                {
+                  "note": "You can say yes or no.",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 135,
+              "bits": [
+                {
+                  "say": "\"I'm not going to answer that.\" "
+                },
+                {
+                  "note": "He says it again the next day.",
+                  "mark": "("
+                }
+              ],
+              "then": [
+                {
+                  "at": 136,
+                  "lead": "If you do nothing",
+                  "bits": [
+                    {
+                      "note": "People ask you if it's true.",
+                      "mark": "("
+                    }
+                  ]
+                },
+                {
+                  "at": 137,
+                  "bits": [
+                    {
+                      "say": "*"
+                    },
+                    {
+                      "note": "*If something really was wrong with the count: he isn't lying, and he says, \"There are ballots from [the place] that didn't get counted. I don't know if it changes anything. I think we should find out.\" Then number 1 is the right thing to say, and you might turn out to have lost.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "BEATING YOU",
+      "at": 138,
+      "level": 1,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "BEATING YOU / TEN: HE'S NICE ABOUT IT, 4 clicks",
+      "at": 139,
+      "level": 2,
+      "notes": [],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 140,
+              "who": "Who",
+              "bits": [
+                {
+                  "say": "he won, and he's a good person."
+                }
+              ]
+            }
+          ],
+          "picks": [],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "BEATING YOU / TEN: HE'S NICE ABOUT IT, 4 clicks / 1",
+      "at": 141,
+      "level": 3,
+      "notes": [
+        {
+          "at": 142,
+          "text": "Thank you. Thank you, everybody. I just talked to [your name]. [your name] was very kind to me, and I'd like to thank [your name] for a good race."
+        },
+        {
+          "at": 143,
+          "text": "([If you didn't call:] \"I haven't talked to [your name] yet, but I'd like to say that it was a good race.\")"
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "BEATING YOU / TEN: HE'S NICE ABOUT IT, 4 clicks / 2",
+      "at": 144,
+      "level": 3,
+      "notes": [
+        {
+          "at": 145,
+          "text": "I learned some things from [your name] this year. I changed my mind about a couple of them. I should have said so before now."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "BEATING YOU / TEN: HE'S NICE ABOUT IT, 4 clicks / 3",
+      "at": 146,
+      "level": 3,
+      "notes": [
+        {
+          "at": 147,
+          "text": "I'm going to get to work on [the issue]. That's what I told you I'd do, and that's what I'm going to do."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "BEATING YOU / TEN: HE'S NICE ABOUT IT, 4 clicks / 4",
+      "at": 148,
+      "level": 3,
+      "notes": [
+        {
+          "at": 149,
+          "text": "If you didn't vote for me, I'd still like to hear from you. I want to do a good job for everybody. Thank you, and good night."
+        },
+        {
+          "at": 150,
+          "text": "Your turn. You're watching it with your own people."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [],
+          "picks": [
+            {
+              "at": 151,
+              "bits": [
+                {
+                  "note": "Turn it off.",
+                  "mark": "("
+                },
+                {
+                  "say": " "
+                },
+                {
+                  "note": "Nobody minds.",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 152,
+              "bits": [
+                {
+                  "say": "\"That was nice of him.\" Somebody: It was. I still wish it was you."
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 153,
+              "bits": [
+                {
+                  "say": "\"What did he change his mind about?\" Somebody: He didn't say. You could ask him."
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 154,
+              "bits": [
+                {
+                  "say": "\"I wish he'd been mean about it.\" Somebody: Me, too."
+                }
+              ],
+              "then": []
+            }
+          ],
+          "silence": [
+            {
+              "at": 155,
+              "who": "Somebody",
+              "bits": [
+                {
+                  "say": "Are you okay?"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "BEATING YOU / ELEVEN: SHE'S LOUD ABOUT IT, 3 clicks",
+      "at": 156,
+      "level": 2,
+      "notes": [],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 157,
+              "who": "Who",
+              "bits": [
+                {
+                  "say": "the winner. She's been called a lot of things this year, and tonight she's happy."
+                }
+              ]
+            }
+          ],
+          "picks": [],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "BEATING YOU / ELEVEN: SHE'S LOUD ABOUT IT, 3 clicks / 1",
+      "at": 158,
+      "level": 3,
+      "notes": [
+        {
+          "at": 159,
+          "text": "We did it! They said that we couldn't, and we did it! Thank you! Thank you so much!"
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "BEATING YOU / ELEVEN: SHE'S LOUD ABOUT IT, 3 clicks / 2",
+      "at": 160,
+      "level": 3,
+      "notes": [
+        {
+          "at": 161,
+          "text": "[your name] spent a lot of money telling you that I wasn't ready for this. Well, you didn't believe it, and here we are."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "BEATING YOU / ELEVEN: SHE'S LOUD ABOUT IT, 3 clicks / 3",
+      "at": 162,
+      "level": 3,
+      "notes": [
+        {
+          "at": 163,
+          "text": "I'm going to make some changes, and I'm going to start on the first day. But tonight we're going to have a good time. I love you all! Good night!"
+        },
+        {
+          "at": 164,
+          "text": "Your turn."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [],
+          "picks": [
+            {
+              "at": 165,
+              "bits": [
+                {
+                  "note": "Call and say congratulations.",
+                  "mark": "("
+                },
+                {
+                  "say": " Her: Oh! Hi. Hold on, it's loud in here. "
+                },
+                {
+                  "note": "It gets quieter.",
+                  "mark": "("
+                },
+                {
+                  "say": " Thank you. I didn't think you'd call."
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 166,
+              "bits": [
+                {
+                  "note": "Don't call.",
+                  "mark": "("
+                },
+                {
+                  "say": " "
+                },
+                {
+                  "note": "She notices.",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 167,
+              "bits": [
+                {
+                  "say": "\"She earned it.\" Somebody: I guess so."
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 168,
+              "bits": [
+                {
+                  "say": "\"She isn't going to be any good at this.\" "
+                },
+                {
+                  "note": "Somebody repeats it.",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            }
+          ],
+          "silence": [
+            {
+              "at": 169,
+              "bits": [
+                {
+                  "note": "Somebody turns it off.",
+                  "mark": "("
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "BEATING YOU / TWELVE: YOU BEAT THEM LAST TIME, 3 clicks",
+      "at": 170,
+      "level": 2,
+      "notes": [
+        {
+          "at": 171,
+          "text": "[Needs: that you've run against each other before, and you won that one.]"
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "BEATING YOU / TWELVE: YOU BEAT THEM LAST TIME, 3 clicks / 1",
+      "at": 172,
+      "level": 3,
+      "notes": [
+        {
+          "at": 173,
+          "text": "Last time I did this, I lost. A lot of you were there, and you were very kind to me. I didn't know if I'd ever try it again."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "BEATING YOU / TWELVE: YOU BEAT THEM LAST TIME, 3 clicks / 2",
+      "at": 174,
+      "level": 3,
+      "notes": [
+        {
+          "at": 175,
+          "text": "[your name] beat me, and I wanted to know why. So I went back and talked to people who didn't vote for me. Some of it was hard to hear. It helped, though."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "BEATING YOU / TWELVE: YOU BEAT THEM LAST TIME, 3 clicks / 3",
+      "at": 176,
+      "level": 3,
+      "notes": [
+        {
+          "at": 177,
+          "text": "I know how [your name] feels tonight, because I've been there. I hope that [your name] doesn't quit. Thank you, everybody."
+        },
+        {
+          "at": 178,
+          "text": "Your turn."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [],
+          "picks": [
+            {
+              "at": 179,
+              "bits": [
+                {
+                  "note": "Call them.",
+                  "mark": "("
+                },
+                {
+                  "say": " Them: How are you? You: I've been better. Them: I know. It took me a while."
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 180,
+              "bits": [
+                {
+                  "note": "Go and talk to people who didn't vote for you.",
+                  "mark": "("
+                },
+                {
+                  "say": " "
+                },
+                {
+                  "note": "Somebody tells you why.",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 181,
+              "bits": [
+                {
+                  "say": "\"That was nice.\" Somebody: It was. Do you think you'll run again?"
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 182,
+              "bits": [
+                {
+                  "say": "\"I'm never doing this again.\" Somebody: You don't have to decide that tonight."
+                }
+              ],
+              "then": []
+            }
+          ],
+          "silence": [
+            {
+              "at": 183,
+              "who": "Somebody",
+              "bits": [
+                {
+                  "say": "Do you want to go home?"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHO IT FITS",
+      "at": 184,
+      "level": 1,
+      "notes": [
+        {
+          "at": 185,
+          "text": "ONE and TWO fit any office. THREE and FOUR need more than two people in the race. SIX fits anybody decent. NINE should be rare. TEN and ELEVEN need you to have lost. A Republican or a Democrat could give any of these."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    }
+  ],
+  "prints": [
+    null,
+    null,
+    "3da2fb5f",
+    "e43ab459",
+    "ef7d0efa",
+    "e485fcf6",
+    "792ae4cc",
+    "7319b479",
+    "74f4e6b1",
+    "df67e067",
+    "ef255825",
+    "d0c00283",
+    "26bcc158",
+    "f79a0847",
+    "891245d9",
+    "943fc428",
+    "30d445c3",
+    "ab309c26",
+    "eb0ebb77",
+    "efbc46dc",
+    "98f43fe9",
+    "e485fcf6",
+    "a6801eb0",
+    "7319b479",
+    "4d3de7f9",
+    "df67e067",
+    "762944ee",
+    "ec2b73de",
+    "64b1c156",
+    "1215a430",
+    "6d537a9b",
+    "8fb5bceb",
+    "f5e9bf45",
+    "d1ed532c",
+    "87f2afbc",
+    "ff0fdd2c",
+    "e485fcf6",
+    "a681ed90",
+    "7319b479",
+    "02e31fec",
+    "df67e067",
+    "6eb4c534",
+    "d0c00283",
+    "6587c22d",
+    "06833008",
+    "6faa39ae",
+    "ef9f216b",
+    "0d866e6d",
+    "d83a36bd",
+    "1756e0c6",
+    "8759f05a",
+    "567cb00c",
+    "e485fcf6",
+    "f62be0ec",
+    "7319b479",
+    "a0f8db88",
+    "df67e067",
+    "5926a9d1",
+    "ec2b73de",
+    "2752efe1",
+    "903de1d0",
+    "809d43e5",
+    "87fbb05b",
+    "eb0ebb77",
+    "43abc9bc",
+    "346db94b",
+    "e485fcf6",
+    "79ffe180",
+    "7319b479",
+    "05676ad4",
+    "ec2b73de",
+    "36952501",
+    "e6870109",
+    "5ae0f6b9",
+    "bd5c21aa",
+    "a297232f",
+    "470d43ac",
+    "aef6182d",
+    "0516dc3d",
+    "e485fcf6",
+    "d074d100",
+    "7319b479",
+    "3a60ba9a",
+    "df67e067",
+    "c3127304",
+    "d0c00283",
+    "61b3a305",
+    "2845f556",
+    "35465abe",
+    "edb16ba5",
+    "ee5e0aab",
+    "06b863f9",
+    "937dfb4d",
+    "af754174",
+    "3bf5a354",
+    "e485fcf6",
+    "2f7bd509",
+    "7319b479",
+    "060c4e09",
+    "df67e067",
+    "0dee6192",
+    "3fc60b4c",
+    "214e5f82",
+    "ec995d89",
+    "571cd164",
+    "12537252",
+    "a8cd0cbc",
+    "5ff88bec",
+    "52e0aad3",
+    "e485fcf6",
+    "2da73f30",
+    "7319b479",
+    "511eaff0",
+    "ec2b73de",
+    "3b9279bd",
+    "c3eaf8cf",
+    "97f145df",
+    "c5870467",
+    "8fbf392f",
+    "30170de7",
+    "ad20b4b4",
+    "e485fcf6",
+    "0e9cb3fc",
+    "7319b479",
+    "8d26519b",
+    "df67e067",
+    "4a04b35c",
+    "d0c00283",
+    "3a2f55a7",
+    "1c1986c8",
+    "ec2b73de",
+    "5fc33bb3",
+    "d091a3a6",
+    "f1e843d1",
+    "7519176f",
+    "420d0b06",
+    "ccba18ae",
+    "73caecee",
+    "e1af96e3",
+    "e7594a11",
+    "e485fcf6",
+    "1d11f888",
+    "dc1681d2",
+    "7319b479",
+    "e10acffd",
+    "df67e067",
+    "f6e919a1",
+    "d0c00283",
+    "55d9297f",
+    "e8874281",
+    "cc50e706",
+    "a0640b33",
+    "baf5842e",
+    "74582dad",
+    "b5f92dca",
+    "8e65afae",
+    "77b2626a",
+    "e485fcf6",
+    "cb46ecee",
+    "7319b479",
+    "4aa4a7cd",
+    "df67e067",
+    "995905a2",
+    "ec2b73de",
+    "c8fa849c",
+    "84ae80bd",
+    "2b832f1e",
+    "37e061d5",
+    "aae56f0f",
+    "1dbc142a",
+    "be0ecdbf",
+    "e485fcf6",
+    "5d0945a6",
+    "7319b479",
+    "2ad2d0b2",
+    "df67e067",
+    "59bc68ab",
+    "ec2b73de",
+    "5deea51b",
+    "cd245343",
+    "addeb4e4",
+    "f847b99c",
+    "bbcbe7e0",
+    "b15abd7d",
+    "c49e74dc"
+  ]
+}

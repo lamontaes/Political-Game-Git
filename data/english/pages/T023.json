@@ -1,0 +1,2287 @@
+{
+  "code": "T023",
+  "text": "1f5ab9a781f614b6",
+  "paragraphs": 300,
+  "left": [2, 4, 8, 10, 13, 283, 298],
+  "parts": [
+    {
+      "id": "You're running for something bigger than your own town • The paper, and your Journal",
+      "at": 1,
+      "level": 1,
+      "notes": [
+        {
+          "at": 3,
+          "text": "READY to try. Nobody's seen it on a screen."
+        },
+        {
+          "at": 5,
+          "text": "Has to be true for all of it: the number's real, it's been counted, and the paper or you could know it. One story and one Journal piece for each thing that happens. (Only if …) means that if it isn't so, the line stays out, and nothing goes in for it."
+        },
+        {
+          "at": 6,
+          "text": "[Your name] is the player, and [your last name] is what the paper says after that. [The other one] is who you're running against. [The town] is where you live. [The rest of the district] is everybody else who gets to vote in it."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "WHICH OF MY PAGES WORK, AND WHICH ONES DON'T",
+      "at": 7,
+      "level": 1,
+      "notes": [
+        {
+          "at": 9,
+          "text": "- 06 is for a job in your town. For anything bigger, you can still use A POLL, SOMEBODY'S FOR YOU, THE WEEK OF, IT'S A TIE, IT'S OFFICIAL, and the one about running for something bigger and keeping what you've got. Everything else on 06 for your own race comes from here."
+        },
+        {
+          "at": 11,
+          "text": "- Winning again is 19, EIGHT, if you had the same job already. Use the county or the district stories on here with it, if they're so."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THE GAME REALLY KNOWS",
+      "at": 12,
+      "level": 1,
+      "notes": [
+        {
+          "at": 14,
+          "text": "- Governor, or the Senate: every county in the state, by its real name, with everybody's votes in it. Your own town's count is separate, too."
+        },
+        {
+          "at": 15,
+          "text": "- A statehouse, or the House: only two pieces. There's your town, and there's everybody else in the district, in one lump. So never name another town in it, and never say how a county in it went."
+        },
+        {
+          "at": 16,
+          "text": "- President: every state, and who won it."
+        },
+        {
+          "at": 17,
+          "text": "- They come in smallest first, one at a time, and it keeps who was ahead after each one. So it's fair to say who was ahead, and which county changed it."
+        },
+        {
+          "at": 18,
+          "text": "- Money from outside your town has a place, how much, and how many people. It doesn't have names."
+        },
+        {
+          "at": 19,
+          "text": "- Polls only call people in your town. Whatever you're running for."
+        },
+        {
+          "at": 20,
+          "text": "- Why anybody voted for anybody: no. Nothing on here says."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "ONE: YOU SIGN UP FOR A STATEHOUSE",
+      "at": 21,
+      "level": 1,
+      "notes": [
+        {
+          "at": 22,
+          "text": "Has to be true: you've signed up, or said it out loud. One of these. Call the job what your state calls it."
+        },
+        {
+          "at": 23,
+          "text": "The town's paper, 1, what is it? There's a [House] in [the capital], and [your last name] wants to be in it"
+        },
+        {
+          "at": 24,
+          "text": "[Your name], [your work], signed up on [Tuesday] to run for the state [House of Representatives]. It's [120] people who decide what's against the law in [the state], and what gets paid for. One of them is ours. Right now, that's [name]."
+        },
+        {
+          "at": 25,
+          "text": "2, how much of it is us. [The town] gets some of the say"
+        },
+        {
+          "at": 26,
+          "text": "[Your name] is from [the town], and so are about [one in five] of the people who can vote for [District 106]. The rest of them live somewhere else. [Your last name] has till [November 7] to get to them. (Do the arithmetic from who can vote. If [the town] is more than half: \"[The town] gets most of the say,\" and \"so are more than half of the people who can vote.\")"
+        },
+        {
+          "at": 27,
+          "text": "3, there's somebody in it. [The other one] has company"
+        },
+        {
+          "at": 28,
+          "text": "Nobody ran against [the other one] in [2026]. Somebody is now. [Your name] signed up on [Tuesday], and it'll be the two of them on the ballot in [November]. (First sentence only if so. If somebody did run, start at \"[Your name]\" and make the headline \"Two people want [District 106].\")"
+        },
+        {
+          "at": 29,
+          "text": "4, nobody's in it. [Name] is leaving, and [your last name] wants the seat"
+        },
+        {
+          "at": 30,
+          "text": "After [eight] years, [name] isn't running again. The last day to sign up is [the date]. So far, it's only [your name]."
+        },
+        {
+          "at": 31,
+          "text": "5, you've already got a job. [Your last name] has a seat, and wants a different one"
+        },
+        {
+          "at": 32,
+          "text": "[Your name] is on the [council] until [the date], win or lose, and would like to go to [the capital] after that. If that happens, the [council] will need somebody. (Only if the rules there let you keep the one while you run for the other. \"Will need somebody\" only if your time on the council wouldn't be up already.)"
+        },
+        {
+          "at": 33,
+          "text": "The radio. \"[Your name] is running for the state [House]. That's the one in [the capital], not the one in Washington.\""
+        },
+        {
+          "at": 34,
+          "text": "Nebraska. [Your last name] wants to be a senator, the [Lincoln] kind"
+        },
+        {
+          "at": 35,
+          "text": "In Nebraska, everybody in the Legislature is a senator, and there are [49] of them. [Your name] signed up on [Tuesday] to be one. The ballot won't say which party anybody's in."
+        },
+        {
+          "at": 36,
+          "text": "Your Journal. Take one."
+        },
+        {
+          "at": 37,
+          "text": "- I'm on the list for [District 106]. I looked at where it goes. It starts here, and then it goes a long way without me. (Only if you looked. If there's nothing in the game to look at, leave this one out.)"
+        },
+        {
+          "at": 38,
+          "text": "- There are [21,000] people who can vote in this. [Four thousand] of them live in [the town]."
+        },
+        {
+          "at": 39,
+          "text": "- I put \"[District 106]\" on a form today. Till now, I'd only ever voted in it. (Only if you have, and you've never run for it.)"
+        },
+        {
+          "at": 40,
+          "text": "- If I win, [name] has to find somebody else to work [Tuesdays]. I haven't brought it up. (Only if you've got a job, they'd have to, and you haven't.)"
+        },
+        {
+          "at": 41,
+          "text": "- [The other one] has had it for [three] terms. I've never seen [the other one] at anything here. (Second part only if the game knows that you haven't.)"
+        },
+        {
+          "at": 42,
+          "text": "- It costs [$100] to sign up. That's gone, whatever happens. (Only the real price, and only if they don't give it back.)"
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "TWO: YOU'RE RUNNING, AND NOBODY'S NOTICED",
+      "at": 43,
+      "level": 1,
+      "notes": [
+        {
+          "at": 44,
+          "text": "Has to be true: a statehouse, it's been a few weeks at least, and there's been no story about it since you signed up. One, one time."
+        },
+        {
+          "at": 45,
+          "text": "The town's paper, 1. Do you know who your [representative] is?"
+        },
+        {
+          "at": 46,
+          "text": "It's [name]. [Last name] has been in the state [House] since [2019], and voted on [212] bills this year. [Your name] would like it to be [your name]. There's a vote on [November 7]. (Bills only if the game has the count.)"
+        }
+      ],
+      "talks": [
+        {
+          "opens": [],
+          "picks": [
+            {
+              "at": 47,
+              "bits": [
+                {
+                  "say": "It's further down"
+                }
+              ],
+              "then": [
+                {
+                  "at": 48,
+                  "bits": [
+                    {
+                      "say": "When you vote on "
+                    },
+                    {
+                      "blank": "November 7"
+                    },
+                    {
+                      "say": ", there'll be "
+                    },
+                    {
+                      "blank": "nine"
+                    },
+                    {
+                      "say": " races on your ballot. The one for the state "
+                    },
+                    {
+                      "blank": "House"
+                    },
+                    {
+                      "say": " is "
+                    },
+                    {
+                      "blank": "seventh"
+                    },
+                    {
+                      "say": ". It's "
+                    },
+                    {
+                      "blank": "the other one"
+                    },
+                    {
+                      "say": " and "
+                    },
+                    {
+                      "blank": "your name"
+                    },
+                    {
+                      "say": ". "
+                    },
+                    {
+                      "note": "Only if the game knows the order there.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 49,
+              "bits": [
+                {
+                  "say": "We asked both of them the same thing"
+                }
+              ],
+              "then": [
+                {
+                  "at": 50,
+                  "bits": [
+                    {
+                      "say": "Should "
+                    },
+                    {
+                      "blank": "the state"
+                    },
+                    {
+                      "say": " "
+                    },
+                    {
+                      "blank": "the thing"
+                    },
+                    {
+                      "say": "? "
+                    },
+                    {
+                      "blank": "The other one"
+                    },
+                    {
+                      "say": ": yes. "
+                    },
+                    {
+                      "blank": "Your name"
+                    },
+                    {
+                      "say": ": no. That's the race for the "
+                    },
+                    {
+                      "blank": "House"
+                    },
+                    {
+                      "say": ". "
+                    },
+                    {
+                      "note": "Only from what each of you has really said in public.",
+                      "mark": "(",
+                      "swaps": [
+                        {
+                          "when": "If one of you hasn't",
+                          "bits": [
+                            {
+                              "say": "\""
+                            },
+                            {
+                              "blank": "The other one"
+                            },
+                            {
+                              "say": ": hasn't said.\""
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "at": 51,
+                  "bits": [
+                    {
+                      "say": "4, it's all of them this year. All "
+                    },
+                    {
+                      "blank": "120"
+                    },
+                    {
+                      "say": " seats are up"
+                    }
+                  ]
+                },
+                {
+                  "at": 52,
+                  "bits": [
+                    {
+                      "say": "Everybody in the state "
+                    },
+                    {
+                      "blank": "House"
+                    },
+                    {
+                      "say": " has to run this "
+                    },
+                    {
+                      "blank": "November"
+                    },
+                    {
+                      "say": ", if they want to stay. "
+                    },
+                    {
+                      "blank": "Thirty-one"
+                    },
+                    {
+                      "say": " of them don't have anybody running against them. Ours does. "
+                    },
+                    {
+                      "note": "Only if they're all up, and only with the real count. A senate usually does half at a time: \"[Twenty] of the [forty] seats are up.\"",
+                      "mark": "("
+                    }
+                  ]
+                },
+                {
+                  "at": 53,
+                  "bits": [
+                    {
+                      "say": "Your Journal."
+                    }
+                  ]
+                },
+                {
+                  "at": 54,
+                  "bits": [
+                    {
+                      "say": "- The paper hasn't said a word about it since "
+                    },
+                    {
+                      "blank": "August"
+                    },
+                    {
+                      "say": ". "
+                    },
+                    {
+                      "note": "Only if it hasn't.",
+                      "mark": "("
+                    }
+                  ]
+                },
+                {
+                  "at": 55,
+                  "bits": [
+                    {
+                      "say": "- I've spent "
+                    },
+                    {
+                      "blank": "$210"
+                    },
+                    {
+                      "say": " on this so far, and nobody's brought it up with me. "
+                    },
+                    {
+                      "note": "Only if nobody has.",
+                      "mark": "("
+                    }
+                  ]
+                },
+                {
+                  "at": 56,
+                  "bits": [
+                    {
+                      "say": "- There was a story about the race for "
+                    },
+                    {
+                      "blank": "governor"
+                    },
+                    {
+                      "say": " today, and it was half a page. Mine was one line, at the end of something else. "
+                    },
+                    {
+                      "note": "Only if both really ran, and yours really was.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "THREE: THE POLL ONLY ASKED PEOPLE HERE",
+      "at": 57,
+      "level": 1,
+      "notes": [
+        {
+          "at": 58,
+          "text": "Has to be true: there's a real poll, and it's for something bigger than [the town]. The game only ever calls people in your town, so it can only say how it's going in your town. The paper never says that you're winning."
+        },
+        {
+          "at": 59,
+          "text": "The town's paper, it got out. Here, it's [your last name]. We don't know about anywhere else"
+        },
+        {
+          "at": 60,
+          "text": "[Fifty] people in [the town] were asked who they want for [the office]. [Twenty-six] of them said [your last name], and [eleven] said [the other one]. Nobody asked the other [98] counties. (For a statehouse or the House: \"Nobody asked the rest of the district.\")"
+        },
+        {
+          "at": 61,
+          "text": "It got out, and you're behind at home. It's [the other one], even in [the town]"
+        },
+        {
+          "at": 62,
+          "text": "[Your name] lives here. [Fourteen] out of [fifty] people here say that's who they'll vote for, and [twenty-two] picked [the other one]. (Then:) The other [fourteen] don't know yet."
+        },
+        {
+          "at": 63,
+          "text": "Your Journal, you paid for it."
+        },
+        {
+          "at": 64,
+          "text": "- I paid [$900] to find out how I'm doing. I'm doing fine, as long as nobody votes but [the town]."
+        },
+        {
+          "at": 65,
+          "text": "- [Fifty] people got called. I'd bet I could tell you what street they're on. None of them live in [the biggest county]. That's where [one in six] of the votes are. (Governor or Senate only. The share is the real one, from who can vote. If you live in the biggest one, leave this out.)"
+        },
+        {
+          "at": 66,
+          "text": "- I'm behind by [eight], and that's where people know me."
+        },
+        {
+          "at": 67,
+          "text": "- It says [forty] out of [fifty] haven't picked. That's only here. I don't have a number for anywhere else, and I'm not going to guess at one."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "FOUR: MONEY FROM PEOPLE YOU'VE NEVER MET",
+      "at": 68,
+      "level": 1,
+      "notes": [
+        {
+          "at": 69,
+          "text": "Has to be true: people outside [the town] have given to your campaign. The game has how many, how much, and where. It's got no names for them, so nobody makes one up. If somebody you know gave, that's 12, THREE."
+        },
+        {
+          "at": 70,
+          "text": "The town's paper, 1, mostly from here. Who's paying for it?"
+        },
+        {
+          "at": 71,
+          "text": "[Your name] has [$14,200] to run for [the office] with. [$9,000] of that came from people in [the town]. The other [$5,200] came from [the rest of the district]."
+        },
+        {
+          "at": 72,
+          "text": "2, mostly from somewhere else. It's [your last name]'s race, and it's mostly not our money"
+        },
+        {
+          "at": 73,
+          "text": "For every [$10] that [your name] has raised, [$8] came from outside of [the town]. The most came from [Polk County], where [410] people gave [$31,000]. (The county's only for governor or Senate. For a statehouse or the House, stop after the first sentence, and add how many people gave.)"
+        },
+        {
+          "at": 74,
+          "text": "3, you against them. [Your last name] has [$14,200]. [The other one] has [$61,000]"
+        },
+        {
+          "at": 75,
+          "text": "Those are the numbers they had to turn in on [the date]. (Then one true thing about it. \"[Your last name]'s came from [212] people.\" Or \"[$4,000] of [your last name]'s is [your last name]'s own.\" If the game doesn't have a day when they turn it in, it's \"That's as of [the date].\")"
+        },
+        {
+          "at": 76,
+          "text": "4, it's yours. Most of it is [your last name]'s own money"
+        },
+        {
+          "at": 77,
+          "text": "[Your name] has put [$6,000] into the race for [the office]. Everybody else put in [$1,150]."
+        },
+        {
+          "at": 78,
+          "text": "The national paper, for the Senate or the House. [Last name] and [last name] raise [$2 million] in [the state]"
+        },
+        {
+          "at": 79,
+          "text": "There are [ten] weeks left in [the state]'s race for the [Senate]. [Your last name] has raised [$810,000], and [the other one] has [$1.2 million]."
+        },
+        {
+          "at": 80,
+          "text": "Your Journal."
+        },
+        {
+          "at": 81,
+          "text": "- [410] people in [Polk County] gave me money. I don't know one of them. (Only if you don't know anybody who lives there.)"
+        },
+        {
+          "at": 82,
+          "text": "- Somebody in [Clay County] gave me [$25]. That's the only money I've got from there. (Only if it's one person.)"
+        },
+        {
+          "at": 83,
+          "text": "- There's nothing from [Lyon County]. There's [$40] from the one next to it. (Only if they're really next to each other, and the game knows it.)"
+        },
+        {
+          "at": 84,
+          "text": "- I've got more from people who don't live here than from people who do. (Only if so.)"
+        },
+        {
+          "at": 85,
+          "text": "- I looked at the list from this week. It says how much and it says which county, and that's all it says."
+        },
+        {
+          "at": 86,
+          "text": "- [212] people. I could thank ten of them a day and get done about [the date]. (Do the arithmetic. If it's past the election: \"I could thank ten of them a day, and I still wouldn't be done when they vote.\")"
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "FIVE: THE PLACES YOU HAVEN'T BEEN",
+      "at": 87,
+      "level": 1,
+      "notes": [
+        {
+          "at": 88,
+          "text": "Has to be true: governor or Senate, and the game keeps where you've campaigned. In the December code you can't go anywhere but your own town, so most of these would be true for everybody. Use one, one time, till you can."
+        },
+        {
+          "at": 89,
+          "text": "The town's paper. There are [99] counties, and [your last name] lives in one"
+        },
+        {
+          "at": 90,
+          "text": "[Your name] is running for [governor]. We looked at where [your last name] has had something people could come to since [June]. It's been [the town], every time. We asked about the rest of [the state]. (And what you said. If they asked and you didn't say: \"[Your last name] hasn't said.\" If nobody asked you, stop at \"every time.\")"
+        },
+        {
+          "at": 91,
+          "text": "The town's paper, about both of you. Neither one of them lives in [Polk County]"
+        },
+        {
+          "at": 92,
+          "text": "That's where [one in six] of [the state]'s voters are. [Your name] is from [the town]. [The other one] is from [the other town]. (Only if the game has where they're from.)"
+        },
+        {
+          "at": 93,
+          "text": "Your Journal."
+        },
+        {
+          "at": 94,
+          "text": "- [99] counties. I've asked people to vote for me in one of them."
+        },
+        {
+          "at": 95,
+          "text": "- [Polk County] has more voters in it than the [forty] smallest ones put together. (Do the arithmetic.)"
+        },
+        {
+          "at": 96,
+          "text": "- I can't get to all of them. I can be on TV in all of them, for [$38,000]. (Only if the game really sells one that reaches the state, and that's what it costs. Then what you did about it, if you did: \"I bought a week.\")"
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "SIX: YOU'RE ON THERE UNDER SOMEBODY RUNNING FOR PRESIDENT",
+      "at": 97,
+      "level": 1,
+      "notes": [
+        {
+          "at": 98,
+          "text": "Has to be true: it's a year for President, and you're on the same ballot. It never says that somebody voted for you because of it, or didn't. Nobody knows that. It can say who's at the top, what you've said about them, and both numbers once they're counted."
+        },
+        {
+          "at": 99,
+          "text": "Before. The town's paper, 1. You've got [nine] things to vote on, not one"
+        },
+        {
+          "at": 100,
+          "text": "President's at the top. Under that, there's [the Senate], [governor], and [seven] more. [Your name], from here, is running for [the office], and that's one of the [seven]. (Read it off the real ballot.)"
+        }
+      ],
+      "talks": [
+        {
+          "opens": [],
+          "picks": [
+            {
+              "at": 101,
+              "bits": [
+                {
+                  "say": "Is "
+                },
+                {
+                  "blank": "your last name"
+                },
+                {
+                  "say": " for "
+                },
+                {
+                  "blank": "the one running for President"
+                },
+                {
+                  "say": "?"
+                }
+              ],
+              "then": [
+                {
+                  "at": 102,
+                  "bits": [
+                    {
+                      "say": "They're both "
+                    },
+                    {
+                      "blank": "party"
+                    },
+                    {
+                      "say": "s, and they'll both be on your ballot on "
+                    },
+                    {
+                      "blank": "November 7"
+                    },
+                    {
+                      "say": ". We asked. "
+                    },
+                    {
+                      "blank": "Your last name"
+                    },
+                    {
+                      "say": " said "
+                    },
+                    {
+                      "blank": "yes / no / the real answer"
+                    },
+                    {
+                      "say": ". "
+                    },
+                    {
+                      "note": "Only if they asked.",
+                      "mark": "(",
+                      "swaps": [
+                        {
+                          "when": "If you've said it some other time in public",
+                          "bits": [
+                            {
+                              "say": "\"At "
+                            },
+                            {
+                              "blank": "the place"
+                            },
+                            {
+                              "say": " in "
+                            },
+                            {
+                              "blank": "September"
+                            },
+                            {
+                              "say": ", "
+                            },
+                            {
+                              "blank": "your last name"
+                            },
+                            {
+                              "say": " said yes.\""
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "at": 103,
+                  "bits": [
+                    {
+                      "say": "3, you aren't with them. Same party, different answer"
+                    }
+                  ]
+                },
+                {
+                  "at": 104,
+                  "bits": [
+                    {
+                      "blank": "The one running for President"
+                    },
+                    {
+                      "say": " wants to "
+                    },
+                    {
+                      "blank": "the thing"
+                    },
+                    {
+                      "say": ". "
+                    },
+                    {
+                      "blank": "Your name"
+                    },
+                    {
+                      "say": " is a "
+                    },
+                    {
+                      "blank": "party"
+                    },
+                    {
+                      "say": ", too, and doesn't. "
+                    },
+                    {
+                      "note": "Both on the record.",
+                      "mark": "("
+                    }
+                  ]
+                },
+                {
+                  "at": 105,
+                  "bits": [
+                    {
+                      "say": "After. The town's paper, 1, you did better here. "
+                    },
+                    {
+                      "blank": "Your last name"
+                    },
+                    {
+                      "say": " got more votes here than "
+                    },
+                    {
+                      "blank": "the one running for President"
+                    },
+                    {
+                      "say": " did"
+                    }
+                  ]
+                },
+                {
+                  "at": 106,
+                  "bits": [
+                    {
+                      "say": "It's "
+                    },
+                    {
+                      "blank": "1,311"
+                    },
+                    {
+                      "say": " to "
+                    },
+                    {
+                      "blank": "1,240"
+                    },
+                    {
+                      "say": ", and they're in the same party. So at least "
+                    },
+                    {
+                      "blank": "seventy-one"
+                    },
+                    {
+                      "say": " people in "
+                    },
+                    {
+                      "blank": "the town"
+                    },
+                    {
+                      "say": " voted for "
+                    },
+                    {
+                      "blank": "your last name"
+                    },
+                    {
+                      "say": ", and didn't vote for "
+                    },
+                    {
+                      "blank": "the one running for President"
+                    },
+                    {
+                      "say": ". "
+                    },
+                    {
+                      "note": "Keep \"at least.\" It could be more.",
+                      "mark": "("
+                    }
+                  ]
+                },
+                {
+                  "at": 107,
+                  "bits": [
+                    {
+                      "say": "2, you did worse here. "
+                    },
+                    {
+                      "blank": "1,402"
+                    },
+                    {
+                      "say": " for one of them, and "
+                    },
+                    {
+                      "blank": "1,311"
+                    },
+                    {
+                      "say": " for the other"
+                    }
+                  ]
+                },
+                {
+                  "at": 108,
+                  "bits": [
+                    {
+                      "say": "They're both "
+                    },
+                    {
+                      "blank": "party"
+                    },
+                    {
+                      "say": "s, and they both won "
+                    },
+                    {
+                      "blank": "the town"
+                    },
+                    {
+                      "say": ". "
+                    },
+                    {
+                      "blank": "The one running for President"
+                    },
+                    {
+                      "say": " got the "
+                    },
+                    {
+                      "blank": "1,402"
+                    },
+                    {
+                      "say": ". "
+                    },
+                    {
+                      "blank": "Your last name"
+                    },
+                    {
+                      "say": ", who lives here, got the "
+                    },
+                    {
+                      "blank": "1,311"
+                    },
+                    {
+                      "say": ". "
+                    },
+                    {
+                      "note": "Only if you both won it.",
+                      "mark": "("
+                    }
+                  ]
+                },
+                {
+                  "at": 109,
+                  "bits": [
+                    {
+                      "say": "3, they went one way and then the other. "
+                    },
+                    {
+                      "blank": "The town"
+                    },
+                    {
+                      "say": " picked a "
+                    },
+                    {
+                      "blank": "party"
+                    },
+                    {
+                      "say": " for President, and a "
+                    },
+                    {
+                      "blank": "party"
+                    },
+                    {
+                      "say": " for "
+                    },
+                    {
+                      "blank": "the statehouse"
+                    }
+                  ]
+                },
+                {
+                  "at": 110,
+                  "bits": [
+                    {
+                      "blank": "The one running for President"
+                    },
+                    {
+                      "say": " got "
+                    },
+                    {
+                      "blank": "1,402"
+                    },
+                    {
+                      "say": " votes here. A little further down the page, "
+                    },
+                    {
+                      "blank": "your name"
+                    },
+                    {
+                      "say": ", from the other party, got "
+                    },
+                    {
+                      "blank": "1,290"
+                    },
+                    {
+                      "say": ". Both of them won here."
+                    }
+                  ]
+                },
+                {
+                  "at": 111,
+                  "bits": [
+                    {
+                      "say": "4, some people stopped. "
+                    },
+                    {
+                      "blank": "180"
+                    },
+                    {
+                      "say": " people didn't get to the bottom"
+                    }
+                  ]
+                },
+                {
+                  "at": 112,
+                  "bits": [
+                    {
+                      "blank": "2,095"
+                    },
+                    {
+                      "say": " people in "
+                    },
+                    {
+                      "blank": "the town"
+                    },
+                    {
+                      "say": " voted for President. "
+                    },
+                    {
+                      "blank": "1,915"
+                    },
+                    {
+                      "say": " voted for the state "
+                    },
+                    {
+                      "blank": "House"
+                    },
+                    {
+                      "say": ". "
+                    },
+                    {
+                      "note": "Only if the game has two different counts.",
+                      "mark": "("
+                    }
+                  ]
+                },
+                {
+                  "at": 113,
+                  "bits": [
+                    {
+                      "say": "The national paper, the morning after, if you won something big. "
+                    },
+                    {
+                      "blank": "The state"
+                    },
+                    {
+                      "say": " splits it"
+                    }
+                  ]
+                },
+                {
+                  "at": 114,
+                  "bits": [
+                    {
+                      "blank": "The state"
+                    },
+                    {
+                      "say": " went for "
+                    },
+                    {
+                      "blank": "name"
+                    },
+                    {
+                      "say": " for President, and sent "
+                    },
+                    {
+                      "blank": "your name"
+                    },
+                    {
+                      "say": ", a "
+                    },
+                    {
+                      "blank": "party"
+                    },
+                    {
+                      "say": ", to the "
+                    },
+                    {
+                      "blank": "Senate"
+                    },
+                    {
+                      "say": ". "
+                    },
+                    {
+                      "note": "Only if they're in different parties.",
+                      "mark": "("
+                    }
+                  ]
+                },
+                {
+                  "at": 115,
+                  "bits": [
+                    {
+                      "say": "Your Journal, before."
+                    }
+                  ]
+                },
+                {
+                  "at": 116,
+                  "bits": [
+                    {
+                      "say": "- "
+                    },
+                    {
+                      "blank": "Name"
+                    },
+                    {
+                      "say": " asked me about "
+                    },
+                    {
+                      "blank": "the one running for President"
+                    },
+                    {
+                      "say": ", and then asked me what I was running for. That's the order it went in. "
+                    },
+                    {
+                      "note": "Only if they really did, and in that order.",
+                      "mark": "("
+                    }
+                  ]
+                },
+                {
+                  "at": 117,
+                  "bits": [
+                    {
+                      "say": "- We're in the same party, and we've never met. "
+                    },
+                    {
+                      "note": "Only if so.",
+                      "mark": "("
+                    }
+                  ]
+                },
+                {
+                  "at": 118,
+                  "bits": [
+                    {
+                      "say": "- I've said I'm for "
+                    },
+                    {
+                      "blank": "the one running for President"
+                    },
+                    {
+                      "say": ". It was in the paper, so now everybody knows. "
+                    },
+                    {
+                      "note": "Only if you did, and it was.",
+                      "mark": "("
+                    }
+                  ]
+                },
+                {
+                  "at": 119,
+                  "bits": [
+                    {
+                      "say": "- "
+                    },
+                    {
+                      "blank": "Two"
+                    },
+                    {
+                      "say": " people today didn't want to talk about anything but "
+                    },
+                    {
+                      "blank": "the one running for President"
+                    },
+                    {
+                      "say": ". I'm not running with them. I'm just on there under them. "
+                    },
+                    {
+                      "note": "Only if that's what they brought up, and you're in the same party.",
+                      "mark": "("
+                    }
+                  ]
+                },
+                {
+                  "at": 120,
+                  "bits": [
+                    {
+                      "say": "Your Journal, after."
+                    }
+                  ]
+                },
+                {
+                  "at": 121,
+                  "bits": [
+                    {
+                      "say": "- I got more votes here than the one running for President. It's by "
+                    },
+                    {
+                      "blank": "seventy-one"
+                    },
+                    {
+                      "say": ". "
+                    },
+                    {
+                      "note": "Only if you did.",
+                      "mark": "("
+                    }
+                  ]
+                },
+                {
+                  "at": 122,
+                  "bits": [
+                    {
+                      "say": "- "
+                    },
+                    {
+                      "blank": "The one running for President"
+                    },
+                    {
+                      "say": " won "
+                    },
+                    {
+                      "blank": "the state"
+                    },
+                    {
+                      "say": ", and I didn't. We're in the same party."
+                    }
+                  ]
+                },
+                {
+                  "at": 123,
+                  "bits": [
+                    {
+                      "say": "- We both lost. There was a whole page on that, and one line on me. "
+                    },
+                    {
+                      "note": "Only if that's how the paper really had it.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "SEVEN: WHILE THEY COUNT",
+      "at": 124,
+      "level": 1,
+      "notes": [
+        {
+          "at": 125,
+          "text": "Has to be true: that's really what the count did. The game keeps who was ahead after each place came in. These are for the paper the next day, or for the Journal that night. The night itself is on other pages."
+        },
+        {
+          "at": 126,
+          "text": "The town's paper, 1, you were ahead till one county. It was [your last name], and then it was [Polk County]"
+        },
+        {
+          "at": 127,
+          "text": "With [98] of the [99] counties in, [your name] was ahead by [9,212]. The last one was [Polk], and it's the biggest. When it was done, [the other one] had won by [11,888]. (Has to add up.)"
+        },
+        {
+          "at": 128,
+          "text": "2, the other way around. [Your last name] was behind until almost the end"
+        },
+        {
+          "at": 129,
+          "text": "[Your name] was losing with [40] counties in, and losing with [90] in. [The other one] was still ahead when it got down to [three]. [Scott], [Linn] and [Polk] were the ones left."
+        },
+        {
+          "at": 130,
+          "text": "3, it went back and forth. They took turns"
+        },
+        {
+          "at": 131,
+          "text": "[Your name] was ahead. Then [the other one] was. That happened [six] times. The last time was when [Linn County] came in. (The real number of times.)"
+        },
+        {
+          "at": 132,
+          "text": "4, for a statehouse or the House, two numbers. [The town] was done first"
+        },
+        {
+          "at": 133,
+          "text": "We knew by [nine] how [the town] voted. It was [1,311] to [604], for [your last name]. Then there was everybody else. (Only if ours came in first. The time only if the game has one. If it doesn't: \"We knew how [the town] voted before anybody knew about the rest.\")"
+        },
+        {
+          "at": 134,
+          "text": "Your Journal, that night."
+        },
+        {
+          "at": 135,
+          "text": "- I was ahead with [98] counties in. There are [99]."
+        },
+        {
+          "at": 136,
+          "text": "- I was behind all night, and I quit looking. Then [name] said to look. (Only if you turned it off, and they really did.)"
+        },
+        {
+          "at": 137,
+          "text": "- [Osceola County] was first. [611] votes, and [402] of them were for me. That was as good as it got. (Only if you were never ahead by a bigger share after that.)"
+        },
+        {
+          "at": 138,
+          "text": "- They did [the town] first, and I won it. Then they did everybody else."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "EIGHT: THE NEXT MORNING, FOR A STATEHOUSE OR THE HOUSE",
+      "at": 139,
+      "level": 1,
+      "notes": [
+        {
+          "at": 140,
+          "text": "Has to be true: it's been called, or it's final, and there are two numbers, ours and everybody else's. Pick the one that fits. It's the same four for both. For the House, it's \"Congress,\" and the paper says when you go to Washington."
+        },
+        {
+          "at": 141,
+          "text": "You won both. [Your last name] is going to [the capital]"
+        },
+        {
+          "at": 142,
+          "text": "[Your name] won [the town], [1,311] to [604], and won the rest of the district, too, [4,655] to [4,102]. [Your last name] takes over from [name] on [January 13]."
+        },
+        {
+          "at": 143,
+          "text": "You lost here, and you won. [The town] said no. Everybody else said yes"
+        },
+        {
+          "at": 144,
+          "text": "[Your name], who lives here, lost here. It was [780] to [1,135]. The rest of the district went for [your last name] by [2,040], and that was more than enough. [Your last name] will be [the town]'s [representative] either way, starting on [January 13]. (The district's margin has to be bigger than ours.)"
+        },
+        {
+          "at": 145,
+          "text": "You won here, and you lost. [1,311] of us weren't enough"
+        },
+        {
+          "at": 146,
+          "text": "That's how many people in [the town] voted for [your name] for the state [House]. [604] voted for [the other one]. If it had only been up to [the town], we'd be writing something different. The rest of the district picked [the other one] by [1,260]."
+        },
+        {
+          "at": 147,
+          "text": "You lost both. [The other one] stays in [the capital]"
+        },
+        {
+          "at": 148,
+          "text": "[The other one] won [the town], and the rest of the district, too. It was [5,820] to [3,410] when it was all added up. The [House] starts on [January 13], and it'll be [the other one]'s [fourth] time. (Last part only if they had it already, with the real number. If they didn't, the headline is \"[The other one] will go to [the capital].\")"
+        },
+        {
+          "at": 149,
+          "text": "By a little, for either one of you. [154] votes, out of [10,672]"
+        },
+        {
+          "at": 150,
+          "text": "Here's how it comes out that close. [The town] went for [your last name] by [707]. The rest of the district went for [the other one] by [553]. (It has to add up: 707 take away 553 is 154. If they were both the same way, use one of the others.)"
+        },
+        {
+          "at": 151,
+          "text": "Nobody ran against you. [Your last name] wins. There wasn't anybody else"
+        },
+        {
+          "at": 152,
+          "text": "[8,900] people voted for [your name] for the state [House] anyway. [1,700] left it blank. (Second part only if the game has it.)"
+        },
+        {
+          "at": 153,
+          "text": "You beat somebody who'd been there a long time. After [fourteen] years, it's somebody else"
+        },
+        {
+          "at": 154,
+          "text": "[The other one] went to [the capital] in [2015], and won [six] more times after that. [Your name] is the first one to beat [last name]. (Only if the record goes back that far.)"
+        },
+        {
+          "at": 155,
+          "text": "One more line, if it's true"
+        },
+        {
+          "at": 156,
+          "text": "- [Your last name] is the only one in the [House] from [the town]. (Only if the game has where they all live.)"
+        },
+        {
+          "at": 157,
+          "text": "- The [party]s will have [63] of the [120] seats. They had [65]. (Real count, after everybody's is in.)"
+        },
+        {
+          "at": 158,
+          "text": "- That's one more seat for the [party]s than they had. (Only if yours is the one that changed, and nothing changed back.)"
+        },
+        {
+          "at": 159,
+          "text": "- [Your last name] will have to leave the [council]. (Only if the rules there say so.)"
+        },
+        {
+          "at": 160,
+          "text": "The national paper, for the House only. A [party] takes [the state]'s [Eighth District]"
+        },
+        {
+          "at": 161,
+          "text": "[Your name], a [party], beat [the other one], a [party] who'd had the seat since [2023]. (Only if it went from one party to the other. If it didn't, they don't have a story, and that's right.)"
+        },
+        {
+          "at": 162,
+          "text": "Your Journal, you won. Take one or two."
+        },
+        {
+          "at": 163,
+          "text": "- I won here by [707], and I lost everywhere else by [553]. So I won. (It has to be the real ones.)"
+        },
+        {
+          "at": 164,
+          "text": "- [The town] didn't vote for me. The rest of them did, and I've got to go home to [the town]."
+        },
+        {
+          "at": 165,
+          "text": "- [5,413] people voted for me. If they all moved here, we'd need a bigger school. (Only if it's more people than live in [the town].)"
+        },
+        {
+          "at": 166,
+          "text": "- It starts on [January 13]. It's [two hundred] miles. I looked it up. (Only if you did, and the game has how far. Or: \"It starts on [January 13], in [the capital].\")"
+        },
+        {
+          "at": 167,
+          "text": "- I still have the [council] on [Tuesday]. Then I have to tell them. (Only if you're on it, there's a meeting, and you'd have to leave.)"
+        },
+        {
+          "at": 168,
+          "text": "- There are [435] of us, and I'm one. (The House.)"
+        },
+        {
+          "at": 169,
+          "text": "Your Journal, you lost."
+        },
+        {
+          "at": 170,
+          "text": "- I won [the town]. That's [1,311] people, and it isn't a job."
+        },
+        {
+          "at": 171,
+          "text": "- I lost here. I lost over there by more, so here isn't why. (Second sentence only if so.)"
+        },
+        {
+          "at": 172,
+          "text": "- It was [154] votes. That's [seventy-eight] people picking me and not [the other one]. (Half of it, plus one. If it's an odd number, half of it, and round up.)"
+        },
+        {
+          "at": 173,
+          "text": "- [The other one] is going back for a [fourth] time. I'm going to work. (Only if both.)"
+        },
+        {
+          "at": 174,
+          "text": "- [3,410] people voted for me, and I've been in a room with maybe a hundred of them. (Only if the game's count is about that. If not, leave out everything after \"me.\")"
+        },
+        {
+          "at": 175,
+          "text": "- Nobody at [work] knew I was on there till they saw it on the ballot. (Only if you never told anybody there, and one of them said so.)"
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "NINE: THE NEXT MORNING, FOR GOVERNOR OR THE SENATE",
+      "at": 176,
+      "level": 1,
+      "notes": [
+        {
+          "at": 177,
+          "text": "Has to be true: it's called, or it's final. It's got every county by name, so use them. Two or three counties in a story, and never the whole list. \"Voted for\" is about the county's count, not about anybody in it."
+        },
+        {
+          "at": 178,
+          "text": "The town's paper, you won. The next governor lives on [the east side of town]"
+        },
+        {
+          "at": 179,
+          "text": "[Your name] beat [the other one] by [41,000] votes, and won [58] of the [99] counties. One of the [58] is ours, [3 to 1]. (Where you live only as close as the paper would really print it: a part of town, never an address. If the game doesn't have that, it's \"The next governor is from [the town].\")"
+        },
+        {
+          "at": 180,
+          "text": "You won, and not here. [The state] picks [your last name]. [Wapello County] didn't"
+        },
+        {
+          "at": 181,
+          "text": "We voted for [the other one], [7,204] to [6,118]. It didn't matter. [Your name] won [the state] by [41,000], and will be governor on [January 17]. [Your last name] will still get [the town]'s mail about it."
+        },
+        {
+          "at": 182,
+          "text": "You won with hardly any counties. [Eleven] counties out of [99]"
+        },
+        {
+          "at": 183,
+          "text": "That's all [your name] won, and it was enough. More than half of [the state]'s votes come from those [eleven]. (Only if that's really so.)"
+        },
+        {
+          "at": 184,
+          "text": "You lost, and won most of the counties. [88] counties weren't enough"
+        },
+        {
+          "at": 185,
+          "text": "On a map, it looks like [your name] won. [Your last name] got [88] of them. [The other one] got the [eleven] with the most people in them. (Only if they're really the biggest ones. If not: \"[The other one] got [eleven], and more votes.\")"
+        },
+        {
+          "at": 186,
+          "text": "You lost. [The other one] wins it by [11,888]"
+        },
+        {
+          "at": 187,
+          "text": "[Wapello County] voted for [your name], [9,410] to [3,322]. That's the most anybody's gotten here for governor since [2002]. (Second sentence only if the record has it.) It went the other way in [Polk], [Linn] and [Johnson], and that's a lot more people."
+        },
+        {
+          "at": 188,
+          "text": "The capital's paper, if the game's got one, or the national paper. [The state] elects [your last name]"
+        },
+        {
+          "at": 189,
+          "text": "[Your name], who [your work, or the last job you were elected to], will be [the state]'s next [governor]. ([The number], and who you beat. If you've never been elected to anything: \"[Your last name] has never held an office before.\")"
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "NINE: THE NEXT MORNING, FOR GOVERNOR OR THE SENATE / A county that went the other way",
+      "at": 190,
+      "level": 2,
+      "notes": [
+        {
+          "at": 191,
+          "text": "Has to be true: it's one of these, from the real counts. One, and it's a story by itself, a day or two later."
+        },
+        {
+          "at": 192,
+          "text": "1, by hardly anything. [Four] votes, in [Lucas County]"
+        },
+        {
+          "at": 193,
+          "text": "[Lucas County] had the closest count for [governor] in [the state]. [Your last name] got [1,802], and [the other one] got [1,806]. [The other one] didn't need them, and neither did [your last name]. (Only if the whole state wasn't close.)"
+        },
+        {
+          "at": 194,
+          "text": "2, all by itself. They're all for [the other one], except one"
+        },
+        {
+          "at": 195,
+          "text": "Every county that touches [Ringgold] voted for [the other one]. [Ringgold] voted for [your last name], by [212]. (Only if the game knows which ones touch.)"
+        },
+        {
+          "at": 196,
+          "text": "3, the most. The best [your last name] did, outside of here"
+        },
+        {
+          "at": 197,
+          "text": "It was [Osceola County]. [Two] out of every [three] votes there were for [your last name], who's from [the town], clear across [the state]. (The last part only if the game has it.)"
+        },
+        {
+          "at": 198,
+          "text": "4, the least. In [Sioux County], it was [five] to one"
+        },
+        {
+          "at": 199,
+          "text": "[Your name] is going to be governor of [Sioux County], too. [9,900] people there voted for somebody else."
+        },
+        {
+          "at": 200,
+          "text": "5, next door. We voted for [your last name]. [Davis County] didn't"
+        },
+        {
+          "at": 201,
+          "text": "It's the next one over. [Your last name] got [seventy] percent here and [forty-one] there. (Only if they touch.)"
+        },
+        {
+          "at": 202,
+          "text": "Your Journal, you won."
+        },
+        {
+          "at": 203,
+          "text": "- [58] counties. I've been to one. (In the December code. If you can travel, and you did, use the real number.)"
+        },
+        {
+          "at": 204,
+          "text": "- [Sioux County] was [five] to one against me. I'm going to be their governor on [January 17]."
+        },
+        {
+          "at": 205,
+          "text": "- I lost here. I won [the state], and I lost [Wapello County]. Somebody's going to bring that up for [four] years."
+        },
+        {
+          "at": 206,
+          "text": "- [614,000] people. Two of them live here. (Only if there are two of you, you both voted, and you both said it was for you.)"
+        },
+        {
+          "at": 207,
+          "text": "Your Journal, you lost."
+        },
+        {
+          "at": 208,
+          "text": "- It was [Polk County]. I was ahead till then. (Only if.)"
+        },
+        {
+          "at": 209,
+          "text": "- I won [88] counties. I'd trade [three] of them for [Polk]. (Do the arithmetic. It has to be a trade that would've won it. The small ones can be named.)"
+        },
+        {
+          "at": 210,
+          "text": "- [Four] votes in [Lucas County]. It wouldn't have changed anything. I'm writing it down anyway."
+        },
+        {
+          "at": 211,
+          "text": "- [588,000] people voted for me. I went to the store, and one of them said so. (Only if somebody did.)"
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "TEN: PRESIDENT",
+      "at": 212,
+      "level": 1,
+      "notes": [
+        {
+          "at": 213,
+          "text": "Has to be true: you're the one on there. It goes by states. You need [270], and it isn't about who got the most votes in the whole country. The game keeps who won each state. It doesn't split Maine and Nebraska up the way they really do, so never print half of either one."
+        },
+        {
+          "at": 214,
+          "text": "You sign up. The town's paper. [Your last name] is running for President. Of the country"
+        },
+        {
+          "at": 215,
+          "text": "[Your name], who lives here, told people on [Tuesday]. There'll be other names. As of [Friday], there are [seven]. (Count them.)"
+        },
+        {
+          "at": 216,
+          "text": "You sign up. The national paper. Who is [your name]?"
+        },
+        {
+          "at": 217,
+          "text": "[Your last name] is [age], from [the town], [the state], and [your work, or the last job you were elected to]. As of [Tuesday], [your last name] is also running for President. (Only if you've never been in the national paper before. If you have: \"[Your last name] is in.\")"
+        },
+        {
+          "at": 218,
+          "text": "The town's paper, the morning after, you won. It's somebody from here"
+        },
+        {
+          "at": 219,
+          "text": "On [January 20], [your name], of [the town], will be President of the United States. Every state counts for so many points, and the big ones count for more. It takes [270] points to win. [Your last name] won [28] states, and they came to [283]."
+        },
+        {
+          "at": 220,
+          "text": "You won, and lost your own state. America says yes. [Nevada] says no"
+        },
+        {
+          "at": 221,
+          "text": "[Your name] is going to be President without [the state] where [your last name] lives. It went to [the other one] by [4,118] votes. [The town] voted for [your last name], if anybody asks. (Last part only if it did.)"
+        },
+        {
+          "at": 222,
+          "text": "You lost. The town's paper. It won't be somebody from here"
+        },
+        {
+          "at": 223,
+          "text": "[Your name] won [22] states, and [the other one] won [28]. In [the town], it was [2,204] to [910], for [your last name]."
+        },
+        {
+          "at": 224,
+          "text": "You lost, and one state would've done it. It was [Wisconsin]"
+        },
+        {
+          "at": 225,
+          "text": "[Your name] lost it by [9,400] votes. If they'd gone the other way, [your last name] would be President. (Has to be true: that state alone gets you to [270].)"
+        },
+        {
+          "at": 226,
+          "text": "The national paper, you won. [Your last name] wins"
+        },
+        {
+          "at": 227,
+          "text": "[Your name], [age], beat [name] last night, [283] to [255]."
+        },
+        {
+          "at": 228,
+          "text": "Your Journal."
+        },
+        {
+          "at": 229,
+          "text": "- [28] states. I've been asked how to say the name of this town [in all of them / all day]. (Only if somebody really asked you.)"
+        },
+        {
+          "at": 230,
+          "text": "- I lost [Nevada]. I still have to go to the store here."
+        },
+        {
+          "at": 231,
+          "text": "- I needed [270], and I got [255]. That's [fifteen]. [Michigan]'s got [fifteen]. (Only if you lost it, and it's really what it counts for.)"
+        },
+        {
+          "at": 232,
+          "text": "- The other one called at [eleven]. (Only if they did, and only if the game has when.)"
+        },
+        {
+          "at": 233,
+          "text": "- [71 million] people voted for me, and I lost. (Only if so. If you got more votes than the other one did, and lost: \"More people voted for me, and I lost. It goes by states.\")"
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "ELEVEN: YOUR PARTY PICKED YOU, AND NOW IT'S THE REAL ONE",
+      "at": 234,
+      "level": 1,
+      "notes": [
+        {
+          "at": 235,
+          "text": "Has to be true: there was a vote for who your party runs, and you won it. The paper's part is on 16, THE PARTIES PICK. This is the Journal."
+        },
+        {
+          "at": 236,
+          "text": "- I won, and I haven't won anything yet. It's me and [the other one] on [November 7]."
+        },
+        {
+          "at": 237,
+          "text": "- [Name] and I both wanted it, and I got it. We're supposed to be on the same side by [Friday]. (Only if there's something on [Friday] that you're both at. If not, stop at \"I got it.\")"
+        },
+        {
+          "at": 238,
+          "text": "- I won it with [2,900] votes. There are [21,000] people who get to vote in the next one."
+        },
+        {
+          "at": 239,
+          "text": "- Nobody else in the party wanted it. (Only if it was only you.)"
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "FOUR OF THEM, FILLED IN",
+      "at": 240,
+      "level": 1,
+      "notes": [],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 241,
+              "who": "All made up",
+              "bits": [
+                {
+                  "say": "the people, the votes, all of it. The places are real."
+                }
+              ]
+            }
+          ],
+          "picks": [],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "FOUR OF THEM, FILLED IN / Vernon Stade, of Concordia, Kansas, for the state House. He won by a little.",
+      "at": 242,
+      "level": 2,
+      "notes": [
+        {
+          "at": 243,
+          "text": "(The record says he.)"
+        },
+        {
+          "at": 244,
+          "text": "THE PAPER, May. There's a House in Topeka, and Stade wants to be in it"
+        },
+        {
+          "at": 245,
+          "text": "Vernon Stade, who fixes tractors, signed up on Tuesday to run for the state House of Representatives. It's 125 people who decide what's against the law in Kansas, and what gets paid for. One of them is ours. Right now, that's Ellen Marsh."
+        },
+        {
+          "at": 246,
+          "text": "VERNON'S JOURNAL, September."
+        },
+        {
+          "at": 247,
+          "text": "I paid $900 to find out how I'm doing. I'm doing fine, as long as nobody votes but Concordia."
+        },
+        {
+          "at": 248,
+          "text": "THE PAPER, the morning after. 154 votes, out of 10,672"
+        },
+        {
+          "at": 249,
+          "text": "Vernon Stade is going to Topeka. Here's how it comes out that close. Concordia went for Stade by 707. The rest of the district went for Ellen Marsh by 553."
+        },
+        {
+          "at": 250,
+          "text": "VERNON'S JOURNAL."
+        },
+        {
+          "at": 251,
+          "text": "I won here by 707, and I lost everywhere else by 553. So I won."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "FOUR OF THEM, FILLED IN / Loretta Fain, of Paris, Tennessee, for Congress. Her own town was for her.",
+      "at": 252,
+      "level": 2,
+      "notes": [
+        {
+          "at": 253,
+          "text": "(The record says she.)"
+        },
+        {
+          "at": 254,
+          "text": "THE PAPER, October. You've got eight things to vote on, not one"
+        },
+        {
+          "at": 255,
+          "text": "President's at the top. Under that, there's the U.S. Senate, and six more. Loretta Fain, from here, is running for Congress, and that's one of the six."
+        },
+        {
+          "at": 256,
+          "text": "LORETTA'S JOURNAL, October."
+        },
+        {
+          "at": 257,
+          "text": "I've got more from people who don't live here than from people who do. 640 of them. I could thank ten of them a day, and I still wouldn't be done when they vote."
+        },
+        {
+          "at": 258,
+          "text": "THE PAPER, the morning after. 2,904 of us weren't enough"
+        },
+        {
+          "at": 259,
+          "text": "That's how many people in Paris voted for Loretta Fain for Congress. 1,377 voted for Bill Tarrant. If it had only been up to Paris, we'd be writing something different. The rest of the district picked Tarrant by 12,844."
+        },
+        {
+          "at": 260,
+          "text": "LORETTA'S JOURNAL."
+        },
+        {
+          "at": 261,
+          "text": "I won Paris. That's 2,904 people, and it isn't a job."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "FOUR OF THEM, FILLED IN / Teresa Overholt, of Ottumwa, Iowa, for governor. She was ahead till one county.",
+      "at": 262,
+      "level": 2,
+      "notes": [
+        {
+          "at": 263,
+          "text": "(The record says she.)"
+        },
+        {
+          "at": 264,
+          "text": "THE PAPER, August. It's Overholt's race, and it's mostly not our money"
+        },
+        {
+          "at": 265,
+          "text": "For every $10 that Teresa Overholt has raised, $8 came from outside of Ottumwa. The most came from Polk County, where 410 people gave $31,000."
+        },
+        {
+          "at": 266,
+          "text": "TERESA'S JOURNAL, August."
+        },
+        {
+          "at": 267,
+          "text": "410 people in Polk County gave me money. I don't know one of them."
+        },
+        {
+          "at": 268,
+          "text": "THE PAPER, the morning after. It was Overholt, and then it was Polk County"
+        },
+        {
+          "at": 269,
+          "text": "With 98 of the 99 counties in, Teresa Overholt was ahead by 9,212. The last one was Polk, and it's the biggest. When it was done, Craig Dorsey had won by 11,888."
+        },
+        {
+          "at": 270,
+          "text": "TERESA'S JOURNAL."
+        },
+        {
+          "at": 271,
+          "text": "I was ahead with 98 counties in. There are 99."
+        },
+        {
+          "at": 272,
+          "text": "THE PAPER, two days later. Four votes, in Lucas County"
+        },
+        {
+          "at": 273,
+          "text": "Lucas County had the closest count for governor in Iowa. Overholt got 1,802, and Dorsey got 1,806."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "FOUR OF THEM, FILLED IN / Ruthanne Sikes, of Elko, Nevada, for President. She won, and not at home.",
+      "at": 274,
+      "level": 2,
+      "notes": [
+        {
+          "at": 275,
+          "text": "(The record says she.)"
+        },
+        {
+          "at": 276,
+          "text": "THE NATIONAL PAPER, the spring before. Who is Ruthanne Sikes?"
+        },
+        {
+          "at": 277,
+          "text": "Sikes is 58, from Elko, Nevada, and used to be a state senator. As of Tuesday, Sikes is also running for President."
+        },
+        {
+          "at": 278,
+          "text": "THE ELKO PAPER, the morning after. America says yes. Nevada says no"
+        },
+        {
+          "at": 279,
+          "text": "Ruthanne Sikes is going to be President without the state where Sikes lives. It went to Paul Hendry by 4,118 votes. Elko voted for Sikes, if anybody asks."
+        },
+        {
+          "at": 280,
+          "text": "RUTHANNE'S JOURNAL."
+        },
+        {
+          "at": 281,
+          "text": "I lost Nevada. I still have to go to the store here."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "WHAT I FOUND",
+      "at": 282,
+      "level": 1,
+      "notes": [
+        {
+          "at": 284,
+          "text": "- The money's kept, and nobody's told. When somebody in town gives you money, it goes on the public record with their name. When 410 people in another county do, the game keeps the county, the count and the amount, but it doesn't put anything on the public record. So the paper can't know yet. FOUR needs that. Your own Journal could already have it."
+        },
+        {
+          "at": 285,
+          "text": "- A statehouse district has no towns in it, only yours and a lump. That's why every story here is \"[the town]\" and \"the rest of the district.\" If somebody ever splits it up, there are more stories to be had."
+        },
+        {
+          "at": 286,
+          "text": "- The poll only calls people in town, even for governor. The page says so out loud, so it's fine as it is. If the poll ever calls the whole state, THREE comes out."
+        },
+        {
+          "at": 287,
+          "text": "- Your town's count isn't on the results screen by itself when the race is bigger. It can be worked out: take the whole count, and take away every place outside of town. EIGHT and NINE need it."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THE GAME HAS TO KEEP",
+      "at": 288,
+      "level": 1,
+      "notes": [
+        {
+          "at": 289,
+          "text": "- Your town's count, and everybody else's, apart from each other."
+        },
+        {
+          "at": 290,
+          "text": "- For a state: every county's count, the order they came in, and who was ahead after each one."
+        },
+        {
+          "at": 291,
+          "text": "- Money by place: how much, and how many people. And if the paper's told about it yet."
+        },
+        {
+          "at": 292,
+          "text": "- Who's at the top of the ballot, what party they're in, and anything you've said about them in public."
+        },
+        {
+          "at": 293,
+          "text": "- Where you've had something people could come to."
+        },
+        {
+          "at": 294,
+          "text": "- Who had the job before, since when, and if anybody ran against them last time."
+        },
+        {
+          "at": 295,
+          "text": "- Which of these stories the paper has already run. It doesn't get to run \"Who's paying for it?\" twice."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "WHAT I DIDN'T DO",
+      "at": 296,
+      "level": 1,
+      "notes": [
+        {
+          "at": 297,
+          "text": "- D.C. and the territories, for the big ones. D.C. doesn't have counties, a governor or a statehouse. The game can't split a territory up into places yet. The money and poll parts still work there, for whatever you can really run for."
+        },
+        {
+          "at": 299,
+          "text": "- The wait between winning and starting, for governor, Congress or President. Nobody has the paper for that yet."
+        },
+        {
+          "at": 300,
+          "text": "- Nobody but me has read this, and nobody's played it."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    }
+  ],
+  "prints": [
+    "cbf66d14",
+    null,
+    "da366f82",
+    null,
+    "4b8feda3",
+    "6d0a35b1",
+    "84b028d1",
+    null,
+    "56438ae6",
+    null,
+    "64546b70",
+    "b66d2afb",
+    null,
+    "c0f5d66f",
+    "4acf390f",
+    "4c63609b",
+    "695beab7",
+    "28eb3bc3",
+    "00581813",
+    "d7278432",
+    "52c96334",
+    "f046a8fc",
+    "dac827da",
+    "f6f6a5b1",
+    "e196309b",
+    "d0a24abe",
+    "70659f5d",
+    "026626c7",
+    "a0af8ce2",
+    "ce73c800",
+    "fc0be0bc",
+    "2464d437",
+    "91fb4f74",
+    "7f7c4f1d",
+    "7e3786ee",
+    "a6615979",
+    "0cb06f75",
+    "61b7b9e8",
+    "37f96cc6",
+    "416e9108",
+    "c74c478e",
+    "f1602982",
+    "ecabe3b6",
+    "b0f69471",
+    "e26da28a",
+    "86ff8657",
+    "09ff37d3",
+    "b991c0c8",
+    "54575158",
+    "34033c93",
+    "19e11912",
+    "688dea13",
+    "c5c783cb",
+    "f9776422",
+    "964440eb",
+    "3fb5fc83",
+    "91985e07",
+    "ac8e0641",
+    "4d497132",
+    "e3177a2e",
+    "ec7683e3",
+    "dc722765",
+    "03811205",
+    "8f6745c4",
+    "ca6734e6",
+    "7f0803db",
+    "16c2a837",
+    "40611fa3",
+    "d629b652",
+    "c9cda88c",
+    "cb5c66af",
+    "42acc30e",
+    "56f245ed",
+    "02d71adb",
+    "9d849906",
+    "280d4bf4",
+    "340c3fbc",
+    "90ab31fc",
+    "083aab0a",
+    "c5c783cb",
+    "617f8910",
+    "ab01b552",
+    "a13f1667",
+    "67660da9",
+    "0bd92d0d",
+    "a77b714a",
+    "ce79fc1e",
+    "bca9e0bc",
+    "f7a23789",
+    "920ec949",
+    "3553fb38",
+    "99fa3ba9",
+    "c5c783cb",
+    "a8348440",
+    "f52ea879",
+    "54541e28",
+    "7867fa56",
+    "7389c65b",
+    "1b0ba77b",
+    "eda1f1d5",
+    "beb328e4",
+    "efe3ca5f",
+    "93f86555",
+    "10d96ea5",
+    "bb596476",
+    "3c9f61a5",
+    "449c6880",
+    "19385cc9",
+    "febd3134",
+    "f556d494",
+    "46bfb816",
+    "45cae6ef",
+    "3c2cc168",
+    "3fbe72e9",
+    "e3a83eaf",
+    "fae8bd20",
+    "17801abf",
+    "c65aeb9c",
+    "5fa200bd",
+    "8b814df7",
+    "85355ff3",
+    "7ddbb39f",
+    "a551901e",
+    "81c50719",
+    "9b7a0dd3",
+    "31b60af5",
+    "30587e53",
+    "5aaf2187",
+    "7eb6c96a",
+    "4d5d0b03",
+    "3ef78c57",
+    "7698fdb3",
+    "9c373969",
+    "5b058cd7",
+    "c988219c",
+    "0fec90ec",
+    "601a9b57",
+    "7efaf3a8",
+    "a34d0ecf",
+    "15615017",
+    "95cad961",
+    "c488b6db",
+    "542db789",
+    "0f7dd0f6",
+    "ba0210f5",
+    "186d6122",
+    "400662eb",
+    "8c4a2dc0",
+    "cf371405",
+    "dfbeca05",
+    "70afcbe4",
+    "56e2f195",
+    "cc7a50d4",
+    "dc1cc03e",
+    "f6c5aecd",
+    "40146bba",
+    "76c330fc",
+    "1e4052ac",
+    "897ac0ba",
+    "dc5bd8a7",
+    "e3aa93dd",
+    "6ac5d8e7",
+    "d2e086e1",
+    "9262b7f1",
+    "f5fcf2d3",
+    "1b46e27f",
+    "cb261899",
+    "52ac7336",
+    "b4d22b08",
+    "80fa225f",
+    "47ffa00b",
+    "0c01c898",
+    "3132a0aa",
+    "30bb22cc",
+    "a7ddc21e",
+    "69735c8b",
+    "bfdee776",
+    "062881ea",
+    "60fd6e98",
+    "58176014",
+    "337cc255",
+    "5d8478fe",
+    "ce2cef4a",
+    "3ec44679",
+    "51d6cfa6",
+    "c1e638f2",
+    "312c9ef9",
+    "f43c3fef",
+    "bbf3cd36",
+    "07585d7f",
+    "ca7809ad",
+    "33551d1c",
+    "f0e0f52e",
+    "ef91a5d7",
+    "b3eeefad",
+    "2f164865",
+    "be26a395",
+    "18164361",
+    "d5696b7b",
+    "5ed00554",
+    "5132431a",
+    "b2101e65",
+    "2befaa16",
+    "c7b017f2",
+    "9c9336ee",
+    "68047d6f",
+    "b4d22b08",
+    "d0b9e18e",
+    "76a61c28",
+    "f662ba3e",
+    "cbc99bc6",
+    "3674c32c",
+    "8e4e5117",
+    "3b34796f",
+    "da3cd8a2",
+    "a900120a",
+    "025a587a",
+    "f7472233",
+    "5301eb90",
+    "08217b3a",
+    "f62dddc5",
+    "81df4cfa",
+    "d891f192",
+    "a981d65e",
+    "65a34942",
+    "abd95258",
+    "97953284",
+    "c5c783cb",
+    "7943b799",
+    "9c05bda1",
+    "c7643cf6",
+    "f5420685",
+    "4fb186b1",
+    "e88cdb4b",
+    "9a0a7832",
+    "af910917",
+    "4bfb39d4",
+    "104b9150",
+    "61946875",
+    "263f7003",
+    "1200357c",
+    "bf73e38c",
+    "31986049",
+    "fe04aed3",
+    "27f7d286",
+    "01f0728a",
+    "5c7a2561",
+    "9f668be8",
+    "38bdd6d9",
+    "64522cf8",
+    "231976cd",
+    "f1471ef8",
+    "070c4bf6",
+    "23c2a5ca",
+    "e0c902a1",
+    "1703f960",
+    "2c2ac8e3",
+    "1c734806",
+    "8472fe87",
+    "712b374a",
+    "5b8432f5",
+    "b2656059",
+    "070c4bf6",
+    "f9feca66",
+    "3119bb0c",
+    "8d6e6fdc",
+    "5d5accda",
+    "12863932",
+    "65351615",
+    "bda0ec42",
+    "3e8a454a",
+    "9010e329",
+    "d52b83d4",
+    "d6caf47e",
+    "070c4bf6",
+    "df515736",
+    "5646fbfc",
+    "df9add0d",
+    "dbe5ba79",
+    "65120716",
+    "59fae333",
+    "a0d5c148",
+    null,
+    "f3b4bb97",
+    "55a13e9e",
+    "af010984",
+    "63f1547e",
+    "5352b70b",
+    "0af64a6c",
+    "6e2fd593",
+    "d1be20f2",
+    "6af1225c",
+    "4347741f",
+    "a9d9cd41",
+    "217c7748",
+    "8940fa14",
+    "48849f72",
+    null,
+    "38236f5f",
+    "79567e65"
+  ]
+}
