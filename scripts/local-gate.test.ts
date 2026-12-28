@@ -79,6 +79,7 @@ describe("what a finished step means", () => {
       expect(gate.readResult({}, code, signal, null).status).toBe(
         "DID NOT RUN",
       );
+    expect(gate.readResult({}, 0, null, null, true).status).toBe("DID NOT RUN");
     expect(gate.readResult({}, 1, null, null).status).toBe("FAILED");
     expect(gate.readResult({}, 0, null, null).status).toBe("PASSED");
   });
@@ -97,8 +98,14 @@ describe("what a finished step means", () => {
   });
 });
 
-describe("the last line", () => {
-  const facts = { head: "f".repeat(40), main: "m", seconds: 9, replay: "" };
+describe("the answer", () => {
+  const facts = {
+    head: "f".repeat(40),
+    main: "m",
+    behind: 0,
+    seconds: 9,
+    replay: "",
+  };
   const passed = { name: "lint", status: "PASSED" };
 
   it("says yes only when every step passed, with the whole commit", () => {
@@ -106,6 +113,12 @@ describe("the last line", () => {
     expect(line).toContain(`GATE YES ${"f".repeat(40)}`);
     expect(line).toContain("1 of 1 steps passed");
     expect(gate.exitCode([passed])).toBe(0);
+  });
+
+  it("says how far the branch is behind main", () => {
+    expect(gate.verdict([passed], { ...facts, behind: 3 })).toContain(
+      "3 commit(s) behind main m",
+    );
   });
 
   it("says no and names the step that failed or did not run", () => {

@@ -1,11 +1,11 @@
-/* global console, process */
+/* global clearTimeout, console, process, setTimeout */
 /**
  * `npm run gate`: the one command a builder runs before pushing. It judges the
  * commit you are on, in your own session, by the files it changes against main:
  * formatting, lint, the release note, types, the guards and the changed tests.
  * A change to the game also opens a new life in a town drawn at random.
  *
- * The last line is the answer: GATE YES or GATE NO, the full commit, what ran,
+ * The GATE line at the end is the answer: GATE YES or GATE NO, the full commit, what ran,
  * how many passed and how long it took. A step that could not run makes the
  * answer no, and the line names it. Exit 0 is yes, 1 is a failed step, 3 is a
  * step that did not run.
@@ -31,6 +31,8 @@ import { performance } from "node:perf_hooks";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const GIB = 1024 ** 3;
+/** A step still running after this has hung, so it did not run. */
+const STEP_MINUTES = 45;
 
 /** Test files Vitest does not run (vite.config.ts); the same list validate.yml leaves out. */
 const NOT_VITEST =
@@ -209,7 +211,12 @@ export function planSteps(changes, at) {
  * What a finished command means. A kill, a crash with no exit code, or a test
  * file with no result is a step that did not run, never a pass.
  */
-export function readResult(step, code, signal, report) {
+export function readResult(step, code, signal, report, hung = false) {
+  if (hung)
+    return {
+      status: "DID NOT RUN",
+      note: `still going after ${STEP_MINUTES} minutes, so it was stopped`,
+    };
   if (code === null || signal || code === 137 || code === 127)
     return { status: "DID NOT RUN", note: `stopped (${signal ?? code})` };
   if (step.files) {
@@ -243,8 +250,8 @@ export function readResult(step, code, signal, report) {
     : { status: "FAILED", note: `exit ${code}` };
 }
 
-/** The last line. Yes only when every planned step passed. */
-export function verdict(results, { head, main, seconds, replay }) {
+/** The answer. Yes only when every planned step passed. */
+export function verdict(results, { head, main, behind, seconds, replay }) {
   const bad = results.filter((row) => row.status !== "PASSED");
   const passed = results.length - bad.length;
   const parts = [
@@ -252,7 +259,7 @@ export function verdict(results, { head, main, seconds, replay }) {
     `${passed} of ${results.length} steps passed`,
     results.map((row) => row.name).join(", ") || "nothing",
     `${seconds} s`,
-    `main ${main}`,
+    behind ? `${behind} commit(s) behind main ${main}` : `main ${main}`,
   ];
   if (replay) parts.push(`new life ${replay}`);
   if (bad.length)
@@ -268,13 +275,13 @@ export const exitCode = (results) =>
       : 0;
 
 const running = new Set();
-function stopAll() {
-  for (const child of running)
-    try {
-      process.kill(-child.pid, "SIGKILL");
-    } catch {
-      child.kill("SIGKILL");
-    }
+/** Stops a step and everything it started. */
+function stop(child) {
+  try {
+    process.kill(-child.pid, "SIGKILL");
+  } catch {
+    child.kill("SIGKILL");
+  }
 }
 
 function execute(step, out) {
@@ -293,10 +300,16 @@ function execute(step, out) {
       },
     });
     running.add(child);
+    let hung = false;
+    const timer = setTimeout(() => {
+      hung = true;
+      stop(child);
+    }, STEP_MINUTES * 60_000);
     let output = "";
     child.stdout.on("data", (part) => (output += part));
     child.stderr.on("data", (part) => (output += part));
     const finish = (code, signal) => {
+      clearTimeout(timer);
       running.delete(child);
       const log = join(out, `${step.id}.log`);
       writeFileSync(log, output);
@@ -304,7 +317,7 @@ function execute(step, out) {
         step.report && existsSync(step.report)
           ? JSON.parse(readFileSync(step.report, "utf8"))
           : null;
-      done({ ...readResult(step, code, signal, report), output, log });
+      done({ ...readResult(step, code, signal, report, hung), output, log });
     };
     child.on("error", (error) => {
       output += String(error);
@@ -422,11 +435,11 @@ async function main() {
       `Main has ${behind} commit(s) this branch lacks, so this judges the branch as it stands and not as merged.`,
     );
   process.on("SIGINT", () => {
-    stopAll();
+    running.forEach(stop);
     process.exit(130);
   });
   process.on("SIGTERM", () => {
-    stopAll();
+    running.forEach(stop);
     process.exit(143);
   });
   const results = await runAll(steps, out, (row) => {
@@ -449,10 +462,16 @@ async function main() {
   const line = verdict(results, {
     head,
     main: mainSha,
+    behind,
     seconds: Math.round((performance.now() - began) / 1000),
     replay: life ? `${town ?? "no town"}, replay ${replay}` : "",
   });
   console.log(line);
+  // The pull request's own line, so nobody types a commit or a town by hand.
+  if (exitCode(results) === 0)
+    console.log(
+      `For the pull request:\nChecked in my session at ${head}: ${line.split(" | ").slice(1).join("; ")}`,
+    );
   process.exit(exitCode(results));
 }
 
