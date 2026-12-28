@@ -5193,7 +5193,6 @@ const sheets = {
         : [dateList([], labels.noVotes)];
     // The party split, largest first, as big numbers in the party's color; a nonpartisan body as one.
     const splitBar = (body) => {
-      const total = fill(labels.seatsTotal, { n: body.seats });
       const held = body.members.length;
       const parts = body.parties.length
         ? body.parties.map((p) => ({
@@ -5208,12 +5207,19 @@ const sheets = {
       const unlisted = held - parts.reduce((sum, p) => sum + p.seats, 0);
       return seatNumbers(
         unlisted > 0 && body.parties.length
-          ? [...parts, { party: null, seats: unlisted, label: total }]
+          ? [
+              ...parts,
+              {
+                party: null,
+                seats: unlisted,
+                label: controls.billPage.noParty,
+              },
+            ]
           : parts,
         body.vacant
           ? {
               count: body.vacant,
-              label: fill(labels.vacantCount, { n: body.vacant }),
+              label: labels.vacant,
             }
           : null,
       );

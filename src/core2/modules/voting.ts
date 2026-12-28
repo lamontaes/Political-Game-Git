@@ -4114,7 +4114,7 @@ export function winningPersonId(api: CoreAPI, candidateId: string): string {
  * Everyone else on the ballot missed the cut. With one seat, the cut is the
  * first finisher, or the names tied for first.
  */
-function atLargeCut(
+export function atLargeCut(
   ranked: readonly (readonly [string, number])[],
   seats: number,
 ): { top: string[]; straddled: string[] } {

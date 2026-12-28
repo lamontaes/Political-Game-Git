@@ -1,17 +1,18 @@
 import { coreAPI } from "../core2/state";
 import {
+  atLargeCut,
   ballotOf,
   candidateIdentity,
   placesOf,
   racesOf,
   raceVotes,
+  rankTotals,
   resultOf,
   worldRacesOpen,
 } from "../core2/modules/voting";
 import {
   atLargeGroup,
   type ContestRow,
-  type FilingRow,
   contestOf,
   filingsInContest,
 } from "../core2/modules/elections";
@@ -71,6 +72,15 @@ const EXIT_POLL_WORDS: Readonly<Record<string, string>> = {
   declined: controls.results.declined,
 };
 
+/** The names tied for a race's last seat while that seat has no winner; none once it is settled. */
+function tiedStill(
+  totals: Readonly<Record<string, number>>,
+  seats: number,
+  filled: number,
+): string[] {
+  return filled < seats ? atLargeCut(rankTotals(totals), seats).straddled : [];
+}
+
 /**
  * Election night: every race held so far, newest night first and, within a
  * night, the player's own race first, then the races on their ballot, and
@@ -83,36 +93,39 @@ export function electionResults(core: CoreState, playerId: string) {
     .filter((row) => row.electionDate <= core.date)
     .sort((a, b) => b.electionDate.localeCompare(a.electionDate));
   const out = [];
+  const told = new Set<string>();
   for (const contest of contests) {
+    // A race for several seats is one race with one count, told once: its filings and the player's
+    // ballot sit on whichever of its seats they were kept for.
+    if (told.has(contest.id)) continue;
     const result = resultOf(api, contest.id);
     if (!result) continue;
-    const filings = filingsInContest(
-      api,
-      contest.id,
-    ) as unknown as (FilingRow & {
-      party?: string | null;
-    })[];
+    const seats = atLargeGroup(api, contest);
+    for (const seat of seats) told.add(seat.id);
+    const filings = seats.flatMap((seat) => filingsInContest(api, seat.id));
     const party = new Map(
       filings.map((row) => [row.personId, row.party ?? null]),
     );
     const name = (id: string) => candidateName(api, id);
-    const ballot = ballotOf(api, contest.id, playerId);
+    const ballot = seats
+      .map((seat) => ballotOf(api, seat.id, playerId))
+      .find((row) => row);
     const ran = playerId in result.totals;
     // One race, one result: at large, the player won if the count seated
     // them in any of the race's seats.
     const won =
       ran &&
-      atLargeGroup(api, contest).some(
-        (seat) => resultOf(api, seat.id)?.winnerId === playerId,
-      );
+      seats.some((seat) => resultOf(api, seat.id)?.winnerId === playerId);
     // Everyone the count seated in this race, in votes order: one name for one seat, every seat's
     // winner for an at-large race (S50: the call named one of three).
     const seated = new Set(
-      atLargeGroup(api, contest).flatMap((seat) => {
-        const id = resultOf(api, seat.id)?.winnerId;
+      seats.flatMap((seat) => {
+        const id = resultOf(api, seat.id)?.winnerCandidateId;
         return id ? [id] : [];
       }),
     );
+    // Tied for the last seat, with nobody seated in it yet: a second election decides it.
+    const tied = tiedStill(result.totals, seats.length, seated.size);
     out.push({
       contestId: contest.id,
       title: raceTitle(contest.title, contest.district),
@@ -120,7 +133,9 @@ export function electionResults(core: CoreState, playerId: string) {
       /** The seat's district, for wording the places counted in it. */
       district: contest.district ?? null,
       /** The player ran in it, and whether they won. */
-      mine: ran ? { won } : null,
+      mine: ran ? { won, tied: tied.includes(playerId) } : null,
+      /** Who the count left tied for a seat nobody has yet. */
+      tied,
       candidates: Object.entries(result.totals)
         .map(([id, votes]) => ({
           id,
@@ -179,15 +194,7 @@ export function electionResults(core: CoreState, playerId: string) {
   const rank = (race: { mine: unknown; ballot: unknown }) =>
     race.mine ? 0 : race.ballot ? 1 : 2;
   out.sort((a, b) => b.date.localeCompare(a.date) || rank(a) - rank(b));
-  // A race for several seats is one race with one count, so it is told once, as the first of its
-  // seats in that order.
-  const told = new Set<string>();
-  return out.filter((race) => {
-    if (told.has(race.contestId)) return false;
-    for (const seat of atLargeGroup(api, contestOf(api, race.contestId)!))
-      told.add(seat.id);
-    return true;
-  });
+  return out;
 }
 
 /** The record kind of a count that settled a race (src/core2/modules/voting.ts). */
@@ -245,7 +252,12 @@ export function ownRace(core: CoreState, personId: string) {
       ? { contest: seated.contest, result: seated.result }
       : newest;
   const won = !!seated;
-  const winners = new Set(seats.map((seat) => seat.result?.winnerId));
+  const winners = new Set(
+    seats.flatMap((seat) => seat.result?.winnerCandidateId ?? []),
+  );
+  // Tied for the last seat with a second election to come: nobody has beaten them yet.
+  if (tiedStill(result.totals, seats.length, winners.size).includes(personId))
+    return null;
   // Who they ran against: the top finisher when they lost; when they won,
   // the first of those who missed the cut (the other winners were seated).
   const rival = Object.entries(result.totals)

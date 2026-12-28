@@ -15,7 +15,15 @@ import {
   fileCandidacy,
   type ContestRow,
 } from "../../../src/core2/modules/elections";
-import { candidateIdentity, resultOf } from "../../../src/core2/modules/voting";
+import {
+  ballotOf,
+  candidateIdentity,
+  rankTotals,
+  resultOf,
+  VOTING_MODULE_ID,
+} from "../../../src/core2/modules/voting";
+import { ownRace } from "../../../src/bench/results";
+import { homeOf } from "../../../src/bench/scene";
 import { coreAPI } from "../../../src/core2/state";
 import type { PersonId } from "../../../src/core2/types";
 import { gatherSignatures } from "../../support/campaign-petition-kit";
@@ -103,9 +111,9 @@ it(`a race for several seats names no one rival on election morning and marks ev
       for (const id of onBallot) standing.add(id);
       if (!me && onBallot.length > 1) me = onBallot[0];
     }
-    if (standing.size < 3 || !me) {
+    if (standing.size < 3 || standing.size <= seats.length || !me) {
       passedOver.push(
-        `${where} (${standing.size} names on the ballot, none sharing a seat's ballot)`,
+        `${where} (${standing.size} names on the ballot for ${seats.length} seats, or none sharing a seat's ballot)`,
       );
       continue;
     }
@@ -135,7 +143,8 @@ it(`a race for several seats names no one rival on election morning and marks ev
     const last = night.steps.at(-1)!;
     expect(
       last.totals
-        .filter((row) => row.won)
+        // A seat whose recount is still open has someone ahead, not a winner.
+        .filter((row) => row.won || row.ahead)
         .map((row) => night.people[row.id]!.name)
         .sort(),
       `${where}: the board marks everyone the count seated`,
@@ -153,7 +162,7 @@ it(`a race for several seats names no one rival on election morning and marks ev
         !standing.has(p.id) &&
         !filers.includes(p.id) &&
         (core.households.get(p.householdId)?.memberIds.length ?? 0) > 1 &&
-        ballotOf(api, seats[0]!.id, p.id),
+        ballotOf(api, seats[0]!.id, p.id)?.voted,
     );
     expect(voter, `${where}: no neighbor voted`).toBeDefined();
     const watched = electionNight(core, voter!.id)!.scene!;
@@ -166,6 +175,33 @@ it(`a race for several seats names no one rival on election morning and marks ev
       expect(family, `${where}: ${row.personId} isn't home`).toContain(
         row.personId,
       );
+    // A tie for the last seat that a second election still has to settle: the kept count is set
+    // level here, since a drawn town seldom ties (election-ties.test.ts plays the engine's own).
+    // The board marks both names, and neither is told as beaten.
+    const ranked = rankTotals(resultOf(api, seats[0]!.id)!.totals);
+    const cut = [ranked[seats.length - 1]![0], ranked[seats.length]![0]];
+    const results = api.moduleState(VOTING_MODULE_ID).table("results");
+    for (const seat of seats) {
+      const kept = resultOf(api, seat.id)!;
+      const open = cut.includes(kept.winnerCandidateId ?? "");
+      results.put({
+        ...kept,
+        totals: { ...kept.totals, [cut[1]!]: kept.totals[cut[0]!]! },
+        ...(open ? { winnerId: null, winnerCandidateId: null } : {}),
+      } as unknown as Parameters<typeof results.put>[0]);
+    }
+    for (const id of cut) {
+      const board = electionNight(core, id!)!.steps.at(-1)!;
+      expect(
+        board.totals.filter((row) => row.tied).map((row) => row.id),
+        `${where}: the board marks both tied names`,
+      ).toEqual(expect.arrayContaining(cut));
+      expect(
+        board.totals.some((row) => cut.includes(row.id) && row.won),
+        `${where}: a tied name won`,
+      ).toBe(false);
+      expect(ownRace(core, id!), `${where}: a tie told as a loss`).toBeNull();
+    }
     process.stdout.write(
       `election-night: ${where}; ${last.totals.map((row) => `${night.people[row.id]!.name} ${row.votes}${row.won ? " won" : ""}`).join(", ")}; lines "${last.lines.map((l) => l.text).join(" / ")}"\n`,
     );

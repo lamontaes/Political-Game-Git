@@ -1129,7 +1129,6 @@
       "executive": "Executive"
     },
     "nextMeeting": "next meeting {date}",
-    "seatsTotal": "{n} seats",
     "recentVotes": "Recent votes",
     "noVotes": "No roll calls on record yet",
     "nothingComing": "Nothing on the calendar yet",
@@ -1148,7 +1147,6 @@
     },
     "partyCount": "{n} {party}",
     "nonpartisan": "Nonpartisan",
-    "vacantCount": "{n} vacant",
     "officers": "Officers",
     "district": "District {n}",
     "atLarge": "At large",
@@ -1212,6 +1210,7 @@
   "returns": {
     "wonBy": "Won by {number}",
     "aheadBy": "Ahead by {number}",
+    "tied": "Tied",
     "partyBy": "{party} by {number}",
     "peopleVoted": "{number} people voted",
     "placesIn": "{number} of {all} places are in",

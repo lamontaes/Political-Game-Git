@@ -127,7 +127,9 @@ export function electionNight({
         : labels.won
       : row.ahead
         ? fill(labels.aheadBy, { number: said(row.ahead) })
-        : "";
+        : row.tied
+          ? labels.tied
+          : "";
 
   const titleRace = (totals) =>
     section(

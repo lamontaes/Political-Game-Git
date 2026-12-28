@@ -329,6 +329,8 @@ export function electionNight(
   const night = races.filter((race) => race.date === races[0]?.date);
   const race =
     night.find((row) => row.mine) ??
+    // The race they marked, before one they left blank.
+    night.find((row) => row.ballot?.voted && row.ballot.choices.length) ??
     night.find((row) => row.ballot?.voted) ??
     null;
   if (!race) return null;
@@ -509,17 +511,18 @@ export function electionNight(
       )
     : null;
   const margin = marginOf(race);
-  const mine = race.mine
-    ? reads(
-        "returns-mine",
-        {
-          [race.mine.won ? "won" : "lost"]: fact("yes", recordId),
-          ...(won ?? {}),
-          ...(margin > 0 ? { by: fact(count(margin), recordId) } : {}),
-        },
-        "mine",
-      )
-    : null;
+  const mine =
+    race.mine && !race.mine.tied
+      ? reads(
+          "returns-mine",
+          {
+            [race.mine.won ? "won" : "lost"]: fact("yes", recordId),
+            ...(won ?? {}),
+            ...(margin > 0 ? { by: fact(count(margin), recordId) } : {}),
+          },
+          "mine",
+        )
+      : null;
   if (mine ?? call) callLines.push((mine ?? call)!);
   steps.push({
     lines: callLines,
@@ -604,6 +607,7 @@ interface NightStep {
     ahead?: number;
     won?: boolean;
     by?: number;
+    tied?: boolean;
   }[];
   places: {
     name: string;
@@ -621,22 +625,30 @@ const marginOf = (race: ReturnType<typeof electionResults>[number]) =>
 
 /**
  * How a race came out: each candidate's votes, who won, and by how many over
- * the next in a race for one seat. A recount still open has nobody winning yet, only ahead.
+ * the next in a race for one seat. While a recount is open between someone inside the seats and
+ * someone outside them, that one is only ahead; the race's other winners have won.
  */
 function outcomeOf(
   api: CoreAPI,
   race: ReturnType<typeof electionResults>[number],
 ): NightStep["totals"] {
-  const open = recountOf(api, race.contestId)?.status === "open";
+  const winners = new Set(race.winners.map((winner) => winner.id));
+  const recount = atLargeGroup(api, contestOf(api, race.contestId)!)
+    .map((seat) => recountOf(api, seat.id))
+    .find((row) => row?.status === "open" && !winners.has(row.trailingId));
   const by = marginOf(race);
   return race.candidates.map((row) => ({
     id: row.id,
     votes: row.votes,
-    ...(race.winners.some((winner) => winner.id === row.id)
-      ? open
-        ? { ahead: by }
-        : { won: true, ...(by > 0 ? { by } : {}) }
-      : {}),
+    ...(race.tied.includes(row.id)
+      ? { tied: true }
+      : recount?.leaderId === row.id
+        ? recount.margin
+          ? { ahead: recount.margin }
+          : { tied: true }
+        : winners.has(row.id)
+          ? { won: true, ...(by > 0 ? { by } : {}) }
+          : {}),
   }));
 }
 
