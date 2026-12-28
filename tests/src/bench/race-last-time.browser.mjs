@@ -1,8 +1,8 @@
 /* global process, console, document, getComputedStyle */
-// The race page's "Last time" rows keep the date and the winner's name whole (CTO line on issue
+// The race page's "Last election results" rows keep the date and the winner's name whole (CTO line on issue
 // #9995, from the Player's shot of #10099: "November 2, / 2021", "Reese / Warner" wrapped). Every
 // race on Politics, Elections of a drawn place is opened at 1440x900 and each label and figure in
-// a "Last time" row must sit on one line.
+// a "Last election results" row must sit on one line.
 // Run against a fresh bench: node tests/src/bench/race-last-time.browser.mjs [screenshot-dir]
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
@@ -61,7 +61,7 @@ try {
   console.log(
     `race-last-time: ${checked} rows on ${count} races, none wrapped`,
   );
-  assert.ok(checked > 0, "no race showed a Last time section");
+  assert.ok(checked > 0, "no race showed a Last election results section");
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();

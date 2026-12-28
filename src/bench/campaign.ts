@@ -169,6 +169,7 @@ function standsView(
     filingId: string;
     candidateId: string;
     name: string;
+    firstName: string;
     hasCard: boolean;
   }[],
 ) {
@@ -181,6 +182,7 @@ function standsView(
       return { question, said, family: familyOf(question) };
     }),
     you: {
+      firstName: core.people.get(personId)!.givenName,
       name: personName(core, personId),
       face: place ? faceOf(core, personId, place) : null,
     },
@@ -189,6 +191,7 @@ function standsView(
       .map((who) => ({
         personId: who.candidateId,
         name: who.name,
+        firstName: who.firstName,
         hasCard: who.hasCard,
         face: place ? faceOf(core, who.candidateId, place) : null,
         positions: Object.fromEntries(
@@ -229,6 +232,7 @@ export function campaignView(core: CoreState, personId: string) {
           return {
             ...who,
             name: fullName(known),
+            firstName: known.givenName,
             hasCard: known.kind !== "drawn",
           };
         },

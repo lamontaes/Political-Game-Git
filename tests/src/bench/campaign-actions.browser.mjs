@@ -66,13 +66,12 @@ try {
     );
     assert.ok(await boardButton(page, "speech").getAttribute("data-reason"));
     await boardButton(page, "where-i-stand").click();
-    // The player's column is headed by their own name, as every rival's is by theirs.
+    // The player's column is headed by their own first name, as every rival's is by theirs.
     await page.locator(".stand-table").waitFor();
-    const me = await page.locator("#card-name").textContent();
-    assert.ok(me, "the player's card has no name");
-    assert.ok(
-      (await page.locator(".stand-table").innerText()).includes(me),
-      `Where I stand doesn't name ${me}`,
+    assert.equal(
+      await page.locator(".stand-table .head-card b").first().textContent(),
+      JSON.parse(person).givenName,
+      `Where I stand doesn't head the player's column with their first name`,
     );
     const question = await page
       .locator(".stand-question")

@@ -1896,7 +1896,6 @@ function atThePolls(scene) {
           view,
           labels: {
             ...controls.polling,
-            me: controls.party.me,
             for: voteWords().for,
             against: voteWords().against,
             betweenUs: controls.person.betweenUs,
