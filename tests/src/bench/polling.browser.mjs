@@ -206,7 +206,7 @@ try {
   assert.equal(opened.reason, "event", "no seat opened its filing window");
   console.log(
     "Filing open:",
-    (await page.locator("#card-clock").innerText()).replace(/\s+/g, " "),
+    (await page.locator("#card-clock").textContent()).replace(/\s+/g, " "),
   );
   // The town's filing office, from Travel, during its hours.
   let filed = "";
@@ -309,7 +309,7 @@ try {
       "Dev run:",
       daysAway - 7,
       "days to",
-      (await page.locator("#card-clock").innerText()).replace(/\s+/g, " "),
+      (await page.locator("#card-clock").textContent()).replace(/\s+/g, " "),
     );
   }
   // Run the clock to election day with the calendar's skip-forward.
@@ -350,7 +350,7 @@ try {
     "Clock:",
     await page
       .locator("#card-clock")
-      .innerText()
+      .textContent()
       .catch(() => "?"),
   );
   await page.screenshot({
@@ -371,7 +371,7 @@ try {
     if (await page.locator("#ballot:not([hidden])").count()) {
       const clock = await page
         .locator("#card-clock")
-        .innerText()
+        .textContent()
         .catch(() => "?");
       if (clock.includes(String(ty))) break;
       // An earlier election's ballot: leave it honestly and keep skipping.
@@ -383,7 +383,7 @@ try {
       (
         await page
           .locator("#card-clock")
-          .innerText()
+          .textContent()
           .catch(() => "?")
       ).includes(targetClock)
     )
@@ -498,7 +498,7 @@ try {
     }
     const legClock = await page
       .locator("#card-clock")
-      .innerText()
+      .textContent()
       .catch(() => "?");
     console.log("Leg clock:", legClock);
     // A clock that does not move over three legs is named, not walked 100 times:
@@ -516,7 +516,7 @@ try {
     "Clock:",
     await page
       .locator("#card-clock")
-      .innerText()
+      .textContent()
       .catch(() => "?"),
   );
   // Election day arrived at midnight: play the day out until the polls stop
@@ -530,7 +530,7 @@ try {
   const arrived = (
     await page
       .locator("#card-clock")
-      .innerText()
+      .textContent()
       .catch(() => "?")
   ).includes(targetClock);
   assert.ok(arrived, `legs never reached ${targetClock}`);
@@ -542,7 +542,7 @@ try {
       round,
       await page
         .locator("#card-clock")
-        .innerText()
+        .textContent()
         .catch(() => "?"),
     );
     if (await page.locator("#talk:not([hidden])").count()) {

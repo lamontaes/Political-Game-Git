@@ -2211,8 +2211,14 @@ export class DevMode {
       officialId: input.officialId,
       stakeMinor: input.stakeMinor,
       subjectId: input.subjectId,
-      ...(input.answer
-        ? { pick: { offer: true, take: input.answer === "takes" } }
+      // The engine never offers in the player's name, so asking for one here is the player's pick.
+      ...(input.answer || input.offererId === this.player?.personId
+        ? {
+            pick: {
+              offer: true,
+              ...(input.answer ? { take: input.answer === "takes" } : {}),
+            },
+          }
         : {}),
     });
     if (!record) {

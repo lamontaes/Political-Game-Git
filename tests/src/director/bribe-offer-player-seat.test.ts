@@ -8,6 +8,7 @@ import { advanceCore } from "../../../src/core2/life";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import {
   BRIBE_OFFERED,
+  CORRUPTION_MODULE_ID,
   considerBribe,
   crimeRecord,
 } from "../../../src/core2/modules/corruption";
@@ -221,5 +222,48 @@ describe("a bribe offered to the player's seat", () => {
       return;
     }
     throw new Error(`${where}: no resident offered`);
+  }, 240_000);
+
+  it("is never offered in the player's name: the same person offers until they are the player", () => {
+    const official = members(api, seat.office.id).find(
+      (row) => row.personId && row.personId !== playerId,
+    )?.personId;
+    expect(official, `${where}: no other member holds a seat`).toBeTruthy();
+    const ask = (offererId: string, line: string) =>
+      considerBribe(api, {
+        offererId,
+        officialId: official!,
+        stakeMinor: core.people.get(offererId)!.liquidMinor * 1000,
+        subjectId: `contract:${official}:${line}:2025-01-01`,
+      });
+    const offerer = townResidentsByCash(core, coreAPI(core))
+      .filter(
+        (row) =>
+          row.alive &&
+          row.id !== playerId &&
+          row.id !== official &&
+          row.liquidMinor > 0,
+      )
+      .slice(0, 40)
+      .find((row) => ask(row.id, "highways")?.offered);
+    expect(offerer, `${where}: no resident offered`).toBeTruthy();
+    const crimes = () =>
+      coreAPI(core)
+        .moduleState(CORRUPTION_MODULE_ID)
+        .table("crimes")
+        .query("byOfferer", [offerer!.id]).length;
+    const was = core.playerId;
+    core.playerId = offerer!.id as typeof core.playerId;
+    try {
+      const before = { held: offerer!.liquidMinor, crimes: crimes() };
+      expect(ask(offerer!.id, "parks"), where).toBeNull();
+      expect(crimes(), where).toBe(before.crimes);
+      expect(core.people.get(offerer!.id)!.liquidMinor, where).toBe(
+        before.held,
+      );
+    } finally {
+      core.playerId = was;
+    }
+    process.stdout.write(`NO BRIBE IN THE PLAYER'S NAME ${where}\n`);
   }, 240_000);
 });

@@ -311,6 +311,10 @@ export function considerBribe(api: CoreAPI, ask: BribeAsk): CrimeRecord | null {
   const offerer = api.state.people.get(ask.offererId);
   const official = api.state.people.get(ask.officialId);
   if (!offerer?.alive || !official?.alive) return null;
+  // Traits decide only for people the player isn't, as with the answer to an offer below: no bribe
+  // is offered in the player's name unless the offer itself was picked (`pick.offer`).
+  if (isPlayerSeat(api, ask.offererId) && ask.pick?.offer === undefined)
+    return null;
   // An official with no say over the subject cannot sell it: no offer, no record, no money.
   if (bribeRefusal(api, ask)) return null;
   const tie = closeness(api, ask.offererId, ask.officialId);
