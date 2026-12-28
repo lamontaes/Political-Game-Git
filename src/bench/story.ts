@@ -1,9 +1,9 @@
 import { ageOnDate } from "../core2/kernel/dates";
 import { composeScene } from "../director/scene";
-import { SITUATION_LIBRARY } from "../director/scheduling";
 import {
   purposeScene,
   readAtDoor,
+  passScene,
   replyInScene,
 } from "../director/purpose-scene";
 import {
@@ -260,11 +260,6 @@ export function storyScene(
           typeKey: purpose.scene.unit ?? purpose.scene.typeKey,
           purpose: purpose.scene.purpose,
           askerId: purpose.scene.askerId,
-          // A decision that stays open until it is answered or its window closes can be left for later.
-          mayLeave: SITUATION_LIBRARY.types.some(
-            (type) =>
-              type.key === purpose.scene.typeKey && type.openDecision === true,
-          ),
           // A floor speech the scene plays is the speaker's opening line,
           // so the exchange after it opens on the player's reply.
           opening: [
@@ -360,6 +355,20 @@ export function storyScene(
       ...(scene.speech && speaker ? [[speaker.id, speakerName]] : []),
     ]),
   };
+}
+
+/** The player let a scene go by without a reply (Say nothing, Leave conversation). */
+export function storyPass(
+  director: Director,
+  personId: string,
+  momentId: string,
+  typeKey: string,
+) {
+  const entry = director.ledger.people
+    .get(personId)
+    ?.schedule.find((row) => row.momentId === momentId);
+  if (!entry) throw new Error("No scheduled moment with that id.");
+  passScene(entry, typeKey);
 }
 
 /**

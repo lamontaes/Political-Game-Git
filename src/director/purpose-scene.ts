@@ -364,11 +364,14 @@ export function purposeScene(
     return [{ unit: binding.typeKey, moment, binding }];
   });
   // Named, that scene; as the moment's next, the first the player has not
-  // answered, so a record that stages several plays each in turn.
+  // answered or passed over, so a record that stages several plays each in turn.
   const chosen = units.filter((row) =>
     options.typeKey
       ? row.unit === options.typeKey
-      : !options.next || !entry.answered?.includes(row.unit),
+      : !options.next ||
+        !(
+          entry.answered?.includes(row.unit) || entry.passed?.includes(row.unit)
+        ),
   );
   let skipped: PurposeSceneResult | null = null;
   for (const { unit, moment: about, binding } of chosen) {
@@ -3818,6 +3821,18 @@ export function endingStrainHours(
     ? parameter(row.parameter, core.data.parameters) *
         tieHoursBetween(core, a, b)
     : row.value;
+}
+
+/**
+ * The player said nothing in a scene with a purpose, or walked out of it: the
+ * scene is over for its moment, with no reply on record. A decision that
+ * stays open until it is answered stays open.
+ */
+export function passScene(entry: ScheduleEntry, unit: string): void {
+  if (!entry.bindings.some((binding) => binding.typeKey === unit))
+    throw new Error(`The moment staged no ${unit}.`);
+  if (TYPES.get(unit)?.openDecision || entry.passed?.includes(unit)) return;
+  entry.passed = [...(entry.passed ?? []), unit];
 }
 
 /**

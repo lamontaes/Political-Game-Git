@@ -13,7 +13,7 @@ import headlines from "../../../data/english/parts/headlines.json" with { type: 
 import news from "../../../data/english/parts/news.json" with { type: "json" };
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
-import { storyScene } from "../../../src/bench/story";
+import { storyPass, storyScene } from "../../../src/bench/story";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import {
   appointmentsIn,
@@ -305,12 +305,13 @@ describe(`the governor's briefing room (seed ${seed})`, () => {
       if (scene?.kind !== "composed") return false;
       const replies = scene.scene.talk.tree.replies;
       left.add(entry.momentId);
-      // The player's own way out of any of them: the talk box offers Leave.
+      // Walking out of it, or saying nothing, leaves the decision open: the moment still stages it.
+      storyPass(world.director, playerId, entry.momentId, "emergency-briefing");
       expect(
         storyScene(core, world.director, playerId, entry.momentId, 540).talk
-          ?.mayLeave,
-        `${where}: no way to leave it undecided`,
-      ).toBe(true);
+          ?.typeKey,
+        `${where}: leaving it undecided closed it`,
+      ).toBe("emergency-briefing");
       const ask = replies.findIndex((reply) => reply.line.move === "ask");
       // A return meeting has no question to ask (it was answered the first time).
       expect(

@@ -3,7 +3,9 @@
 // NARRATOR REMOVE THE LEAVE/SAY NOTHING ... CONTINUE ON THE BOTTOM LEFT"): in a
 // drawn place played week by week, the first beat with nothing to answer shows
 // one Continue at the bottom left of the talk box and no other control, and
-// Continue moves the game on. A conversation shows its replies and no Continue.
+// Continue moves the game on. A conversation shows its replies and no Continue, with Say nothing and
+// Leave conversation side by side in the bottom right corner (owner, Dec 28: "Those should be two
+// buttons. Those should be two distinct things"): the first keeps the talk open, the second ends it.
 // Run against a fresh bench: node tests/src/bench/talk-box.browser.mjs [screenshot-dir]
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
@@ -56,13 +58,46 @@ try {
       assert.equal(await shown(id), false, `${id} beside Continue ${where}`);
   };
   let narration = false;
-  let conversation = false;
+  // The two ways out of picking a reply, each pressed once in play.
+  let silent = false;
+  let left = false;
+  const words = () =>
+    page
+      .locator("#talk-choices .reply")
+      .allInnerTexts()
+      .then((all) => all.join("|"));
+  /** Both ways out, in the corner, whenever there is a reply to pick. */
+  const twoWaysOut = async () => {
+    const at = async (id) => {
+      assert.ok(await shown(id), `no ${id} beside the replies`);
+      return page.locator(`#${id}`).boundingBox();
+    };
+    const [say, leave, box] = [
+      await at("talk-silent"),
+      await at("talk-leave"),
+      await page.locator("#talk").boundingBox(),
+    ];
+    assert.deepEqual(
+      (await page.locator("#talk-silent, #talk-leave").allInnerTexts()).map(
+        (text) => text.trim(),
+      ),
+      ["Say nothing", "Leave conversation"],
+    );
+    assert.equal(Math.round(say.y), Math.round(leave.y), "not side by side");
+    assert.ok(say.x + say.width < leave.x, "Say nothing is not first");
+    assert.ok(
+      box.x + box.width - (leave.x + leave.width) < 40 &&
+        box.y + box.height - (leave.y + leave.height) < 40,
+      "the two are not in the bottom right corner",
+    );
+    assert.deepEqual([say.height, leave.height].map(Math.round), [34, 34]);
+  };
   // The narrator speaks first and alone; Continue, then the person (owner,
   // Oct 28 sitting, 36).
   let narratorFirst = false;
   for (
     let turn = 0;
-    turn < WEEKS * 4 && !(narration && narratorFirst);
+    turn < WEEKS * 4 && !(narration && narratorFirst && silent && left);
     turn++
   ) {
     if (await shown("talk")) {
@@ -120,9 +155,29 @@ try {
       }
       // A beat with replies: no Continue in the box.
       assert.equal(await shown("talk-next"), false, "Continue beside replies");
-      conversation = true;
-      if (shots && turn < 40)
-        await page.screenshot({ path: `${shots}/talk-replies.png` });
+      await twoWaysOut();
+      const before = await words();
+      if (!silent) {
+        silent = true;
+        if (shots) await page.screenshot({ path: `${shots}/talk-replies.png` });
+        await page.locator("#talk-silent").click();
+        await page.waitForTimeout(1500);
+        assert.ok(await shown("talk"), "saying nothing closed the talk");
+        assert.notEqual(await words(), before, "saying nothing did nothing");
+        if (shots)
+          await page.screenshot({ path: `${shots}/talk-said-nothing.png` });
+        continue;
+      }
+      if (!left) {
+        left = true;
+        await page.locator("#talk-leave").click();
+        await page.waitForTimeout(1500);
+        assert.ok(
+          !(await shown("talk")) || (await words()) !== before,
+          "leaving did not end the talk",
+        );
+        continue;
+      }
       await page.locator("#talk-choices .reply").first().click();
       await page.waitForTimeout(1500);
       continue;
@@ -134,6 +189,14 @@ try {
     }
     if (await page.locator("#job-offer-turn").isVisible()) {
       await page.locator("#job-offer-turn").click();
+      continue;
+    }
+    // Someone in the room is talked to, so both ways out are met in a talk the player opened.
+    const someone = page.locator("#here .busts-person.talkable").first();
+    if (!(silent && left) && (await someone.isVisible())) {
+      await someone.click();
+      await page.locator("#talk").waitFor({ state: "visible" });
+      await page.waitForTimeout(1500);
       continue;
     }
     const moved = page.waitForResponse(
@@ -150,9 +213,10 @@ try {
   console.log("Clock:", await page.locator("#card-clock").innerText());
   assert.ok(narration, `no narration beat in ${WEEKS} weeks`);
   assert.ok(narratorFirst, `no narrator-then-person beat in ${WEEKS} weeks`);
+  assert.ok(silent && left, `no talk with two replies beats in ${WEEKS} weeks`);
   assert.deepEqual(errors, []);
   console.log(
-    `PASS narration shows Continue alone, bottom left; the narrator speaks first, then the person${conversation ? "; replies showed no Continue" : ""}`,
+    `PASS narration shows Continue alone, bottom left; the narrator speaks first, then the person; Say nothing keeps the talk, Leave conversation ends it`,
   );
 } finally {
   await browser.close();

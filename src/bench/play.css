@@ -2118,16 +2118,20 @@ body:not(.dev) .dev-only {
   margin-top: 8px;
 }
 /* The talk box's controls (owner, Oct 27, 6:20 PM): with nothing to answer, one
-   Continue at the bottom left and nothing else; in a conversation, the replies
-   with Say nothing and Leave only where each is a real choice. */
+   Continue at the bottom left and nothing else; with a reply to pick, Say nothing and
+   Leave conversation side by side in the bottom right corner (owner, Dec 28). */
 #talk.narration #talk-silent,
 #talk.narration #talk-leave,
 #talk.narration #talk-lie,
 #talk:not(.narration) #talk-next,
-#talk:not(.narration) #talk-skip,
-#talk.no-silent #talk-silent,
-#talk.no-leave #talk-leave {
+#talk:not(.narration) #talk-skip {
   display: none;
+}
+#talk:not(.narration) .acts {
+  justify-content: flex-end;
+}
+#talk-leave {
+  margin-right: 0;
 }
 /* A journal line, bottom right. */
 .journal {
