@@ -4467,10 +4467,16 @@ body:not(.dev) .dev-only {
   border-bottom: 2px dotted rgba(226, 191, 110, 0.4);
   transform: translateY(-4px);
 }
-/* A date and a name on one row never break ("November 2, / 2021", "Reese / Warner"). */
-.strip-screen .dotrows.one-line .dotlabel,
-.strip-screen .dotrows.one-line .dotvalue {
+/* A date and a name on one row never break ("November 2, / 2021", "Reese / Warner"): a name too
+   long to share the date's row takes the row under it, whole. */
+.strip-screen .dotrows.one-line .dotrow {
+  flex-wrap: wrap;
+}
+.strip-screen .dotrows.one-line .dotlabel {
   white-space: nowrap;
+}
+.strip-screen .dotrows.one-line .dotvalue {
+  margin-left: auto;
 }
 .strip-screen .dotvalue,
 .candidate .dotvalue {
@@ -5025,6 +5031,20 @@ body:not(.dev) .dev-only {
 }
 .strip-board.campaign-board .acts {
   align-items: center;
+  row-gap: 6px;
+}
+/* A debate's day is read plainly: spaced capitals took the width the acts need. */
+.strip-board.campaign-board .mx3col:nth-child(3) b {
+  font: 600 var(--t-ui)/1.3 var(--ui);
+  letter-spacing: normal;
+  text-transform: none;
+}
+/* A race can have five rivals: the rows sit close enough that the whole board ends inside the panel. */
+#sheet-body .campaign-board .act-button {
+  padding-block: 3px;
+}
+.strip-board.campaign-board .intro {
+  font: 400 var(--t-label)/1.35 var(--f-story);
 }
 /* An act's button: what it does over what it takes (its hours, its price). */
 #sheet-body .act-button {
@@ -5426,7 +5446,7 @@ body:not(.dev) .dev-only {
   gap: 18px;
   align-items: start;
 }
-/* Last time's date and winner stay on one line beside the candidates. */
+/* The last election's rows sit beside the candidates. */
 .roster-cols .roster-side .dotrow {
   font-size: var(--t-label);
 }
