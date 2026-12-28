@@ -72,6 +72,8 @@
     "congress.own-chamber": "The chamber the President's party holds; unknown unless the two are split.",
     "congress.other-chamber": "A chamber the other party holds, the House first; unknown when it holds neither.",
     "town.name": "The player's place name.",
+    "president.first-asked": "The `to` of the first policy point the President was for, read by addressPoints from address:said on that day's address record; unknown with none.",
+    "president.said-no-to": "The `about` of the first policy point the President was against, from the same record; unknown with none.",
     "congress.years-to-election": "Years from today to the next House election."
   },
   "subjects": {
@@ -1053,12 +1055,12 @@
     {
       "says": "the first thing from part 5",
       "at": ["T001:185#47eb2337", "T001:186#b57e8282", "T001:191#9d4ba6ac"],
-      "missing": "Which of parts 5 and 6 the President actually said: the pick has to be kept."
+      "fills": "president.first-asked"
     },
     {
       "says": "the thing from part 6",
       "at": ["T001:192#ae790290"],
-      "missing": "Which of parts 5 and 6 the President actually said: the pick has to be kept."
+      "fills": "president.said-no-to"
     },
     {
       "says": "how long",
