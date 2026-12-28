@@ -4,9 +4,8 @@
 // Usage: BENCH_PORT=3121 BENCH_BROWSER=... node tests/src/bench/donors.browser.mjs <before|after>
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
-import { chooseTrailAct } from "../../support/trail-act.mjs";
 import { fileWhenFilingOpens } from "../../support/start-life.mjs";
-import { openCampaignTrail } from "../../support/campaign-trail.mjs";
+import { boardButton, openCampaign } from "../../support/campaign-board.mjs";
 const mode = process.argv[2] ?? "after";
 const base = `http://localhost:${process.env.BENCH_PORT ?? 3000}`;
 const out = "docs/reports/donors-2026-10-25";
@@ -17,8 +16,10 @@ const page = await browser.newPage({ viewport: { width: 1672, height: 941 } });
 page.setDefaultTimeout(30000);
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
-// The campaign board's money is the large figure: what the campaign has raised.
+// What the campaign has raised stands under Ask, For money.
 const dollarsIn = (text) => Number(text.replace(/[^0-9.]/g, ""));
+const raised = async () =>
+  dollarsIn(await boardButton(page, "calls").innerText());
 try {
   const ready = page.waitForResponse((r) => r.url().endsWith("/api/title"));
   await page.goto(`${base}/play`);
@@ -59,17 +60,15 @@ try {
     .getByRole("button", { name: "Campaign", exact: true })
     .click();
   await page.locator(".campaign-board").first().waitFor();
-  const raisedBefore = dollarsIn(
-    await page.locator(".campaign-head .money-figure").first().innerText(),
-  );
+  const raisedBefore = await raised();
   console.log("Raised before:", raisedBefore);
   await page.screenshot({ path: `${out}/${mode}-1-campaigns.png` });
-  await openCampaignTrail(page);
-  const calls = await chooseTrailAct(page, "Call donors");
-  if (!(await calls.count())) {
+  await openCampaign(page);
+  const calls = boardButton(page, "calls");
+  if (await calls.isDisabled()) {
     console.log(
       "Call donors is out of reach; the page says:",
-      await page.locator(".travel-detail").innerText(),
+      await calls.getAttribute("data-reason"),
     );
     await page.screenshot({ path: `${out}/${mode}-2-grayed.png` });
   } else {
@@ -110,9 +109,7 @@ try {
       .getByRole("button", { name: "Campaign", exact: true })
       .click();
     await page.locator(".campaign-board").first().waitFor();
-    const raisedAfter = dollarsIn(
-      await page.locator(".campaign-head .money-figure").first().innerText(),
-    );
+    const raisedAfter = await raised();
     if (Number.isNaN(raisedAfter))
       console.log(
         "Sheet body:",
@@ -133,9 +130,7 @@ try {
     } else {
       console.log(
         "Before: the screen after the call reads:",
-        (
-          await page.locator(".campaign-head .money-figure").first().innerText()
-        ).slice(0, 300),
+        (await boardButton(page, "calls").innerText()).slice(0, 300),
       );
     }
   }

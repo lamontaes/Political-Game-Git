@@ -689,7 +689,7 @@ export async function playLife(
         ((await racesNow()).find((row) => row.contestId === race.contestId)
           ?.filers ?? []) as Json[]
       ).find((filer) => filer.personId === me && !filer.announced)?.filingId;
-    /** The petition a filing carries on the campaign trail's own read, or null when none is out. */
+    /** The petition a filing carries on the Campaign board's own read, or null when none is out. */
     const petitionOf = async (filingId: string): Promise<Json | null> => {
       const campaigns = ((
         await ask("GET", `/api/campaign?${new URLSearchParams({ id: me })}`)

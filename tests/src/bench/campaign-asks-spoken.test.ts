@@ -85,10 +85,15 @@ it("campaign asks are answered in the speaker's own words on the bench", () => {
     }
     core.playerId = candidate;
     for (const kind of ["volunteer", "endorsement"]) {
-      const result = campaignAct(core, candidate, {
-        filingId: filing.id,
-        kind,
-      }) as { answers: { personId: string; name: string; line: string }[] };
+      const result = campaignAct(
+        core,
+        candidate,
+        {
+          filingId: filing.id,
+          kind,
+        },
+        12 * 60,
+      ) as { answers: { personId: string; name: string; line: string }[] };
       expect(result.answers.length, `${where}: nobody asked`).toBeGreaterThan(
         0,
       );

@@ -2038,7 +2038,7 @@ export class DevMode {
       title: row.contest?.title ?? "",
       raisedMinor: row.campaign.raisedMinor,
       spentMinor: row.campaign.spentMinor,
-      volunteers: row.campaign.volunteers,
+      volunteers: row.campaign.volunteerIds.length,
       people: [...(player?.knownIds ?? [])].sort().flatMap((id) => {
         const person = this.core.people.get(id);
         return person?.alive

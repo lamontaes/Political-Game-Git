@@ -56,8 +56,10 @@ function stripPerson(person, { speakingId, onClick, onCard }) {
  * makes each person with something to say a button; `onCard` is what a click
  * does for the rest, opening that person's card. `speakingId: null` is a talk
  * where nobody on the strip speaks (the narrator does): everyone stands small.
+ * `count` is { label, n }, what the player's act there came to, over the busts.
  */
 export function bustStrip({
+  count,
   people,
   more = 0,
   words = {},
@@ -72,6 +74,15 @@ export function bustStrip({
   strip.dataset.count = String(Math.min(people.length, 4));
   // Someone speaks: the rest stand back, small and dimmed (play.css).
   strip.dataset.speaker = speakingId ? "1" : "0";
+  if (count)
+    strip.append(
+      el(
+        "div",
+        { className: "busts-count" },
+        el("span", { textContent: count.label }),
+        el("b", { textContent: count.n.toLocaleString("en-US") }),
+      ),
+    );
   strip.append(
     el(
       "div",

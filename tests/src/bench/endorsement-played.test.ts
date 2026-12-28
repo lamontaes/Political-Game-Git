@@ -56,7 +56,12 @@ const played = (placeKey: string, seed: string, ready: string) => {
   const filingId = `filing:${contest!.id}:${playerId}`;
   gatherSignatures(core, filingId);
   advanceCore(core, addDays(makeIsoDate(core.date), 3));
-  campaignAct(core, playerId!, { filingId, kind: "endorsement" } as never);
+  campaignAct(
+    core,
+    playerId!,
+    { filingId, kind: "endorsement" } as never,
+    12 * 60,
+  );
   const end = addDays(makeIsoDate(contest!.electionDate), -1);
   while (core.date < end)
     advanceCore(core, [addDays(makeIsoDate(core.date), 14), end].sort()[0]!);

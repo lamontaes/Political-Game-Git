@@ -99,7 +99,7 @@ import { travelScreen } from "./ui/travel-screen.mjs";
 
 import { meetingItem } from "./ui/meeting-item.mjs";
 
-import { prose, heading, smallText } from "./ui/text.mjs";
+import { line, prose, heading, smallText } from "./ui/text.mjs";
 import { show, mountCloseButtons, mountPanelHeads } from "./ui/panel.mjs";
 import {
   stripScreen,
@@ -180,6 +180,8 @@ let openTab;
 let sheetLoads = 0;
 // The tab whose screen the sheet body holds now (undefined while the sheet is closed or empty).
 let sheetBodyTab;
+// Where x goes from a page opened inside a menu; unset on the menu itself.
+let sheetBack;
 // The press the page is working on, from the click until what it led to is on the screen; none at
 // rest. A press owns its mark, so one that ends late never frees the buttons of the one after it.
 let busy;
@@ -214,17 +216,14 @@ const screenContext = {
   get billEstimate() {
     return billEstimate;
   },
-  get campaignLines() {
-    return campaignLines;
+  get backToCampaign() {
+    return backToCampaign;
   },
-  set campaignLines(value) {
-    campaignLines = value;
+  get campaignFrom() {
+    return campaignFrom;
   },
-  get campaignResult() {
-    return campaignResult;
-  },
-  set campaignResult(value) {
-    campaignResult = value;
+  set campaignFrom(value) {
+    campaignFrom = value;
   },
   get closeSheet() {
     return closeSheet;
@@ -286,11 +285,11 @@ const screenContext = {
   get refresh() {
     return refresh;
   },
+  get openInsidePage() {
+    return openInsidePage;
+  },
   get renderPacket() {
     return renderPacket;
-  },
-  get reopenTrail() {
-    return reopenTrail;
   },
   get roundedMoney() {
     return roundedMoney;
@@ -319,12 +318,6 @@ const screenContext = {
   get showStory() {
     return showStory;
   },
-  get speechState() {
-    return speechState;
-  },
-  set speechState(value) {
-    speechState = value;
-  },
   get storyStop() {
     return storyStop;
   },
@@ -336,9 +329,6 @@ const screenContext = {
   },
   get today() {
     return today;
-  },
-  get trailView() {
-    return trailView;
   },
   get volunteerCount() {
     return volunteerCount;
@@ -458,12 +448,15 @@ let hereClick;
  * something to say a way into a talk, until a talk is open: then a click opens a card.
  */
 function drawHere(scene, onClick) {
+  // `count` is what an act there came to, a label and its number ("Stopped to listen", 14).
+  const count = scene?.count;
   here = { people: scene?.people ?? [], more: scene?.more ?? 0 };
   hereClick = onClick;
   $("here").replaceChildren(
-    ...(here.people.length
+    ...(here.people.length || count
       ? [
           bustStrip({
+            count,
             people: here.people,
             more: here.more,
             words: { more: controls.here.more },
@@ -664,8 +657,8 @@ document.addEventListener("keydown", (event) => {
   if (openTab) {
     // Focus goes back to the rail button that opened the menu.
     const opener = document.querySelector("#rings [data-tab].active");
-    closeSheet();
-    opener?.focus();
+    leaveSheet();
+    if (!openTab) opener?.focus();
     return;
   }
   if ($("front").hidden) openSheet("options");
@@ -1894,7 +1887,6 @@ function atThePolls(scene) {
           view,
           labels: {
             ...controls.polling,
-            me: controls.party.me,
             for: voteWords().for,
             against: voteWords().against,
             betweenUs: controls.person.betweenUs,
@@ -2399,11 +2391,8 @@ function volunteerCount(n) {
 }
 
 // ---- Campaigning (step 4): each act answered by the people it reaches ----
-let campaignResult = "";
-// Each person the last call reached, in the English engine's words.
-let campaignLines = [];
-// The speech being built: the parts said and the four on offer, from the server.
-let speechState = null;
+// The filing the last campaign act was for: Campaign opens on that race.
+let campaignFrom;
 /**
  * The town's next local ballot: every city, township and county seat on it
  * with each filer by name, from the filing records, marked unopposed or
@@ -2539,22 +2528,10 @@ function ticketSection(filing, ticket) {
 async function campaignParts(...args) {
   return campaignPartsIn(screenContext, ...args);
 }
-/**
- * The campaign trail: where the acts are (owner, Oct 20: "campaign acts are
- * scenes you go to"). One card in Travel per filed campaign; its doors, event,
- * interview, forum, calls, donor meeting, speech and debate start their scenes.
- */
-function trailView(part) {
-  $("sheet-body").replaceChildren(...part.trail);
-  $("sheet-body").classList.add("place-view");
-}
-/** Back to the trail after an act that stays on the screen (a poll, an ad, a speech's next step), on the act's own card (`title`). */
-async function reopenTrail(filingId, title) {
-  await openSheet("travel");
-  const part = (await campaignParts({ filingId, title })).find(
-    (p) => p.filing.id === filingId,
-  );
-  if (part) trailView(part);
+/** Back to the campaign's own board: from a page inside it, or after an act that stays on the screen (a poll, a mailing). */
+async function backToCampaign(filingId) {
+  campaignFrom = filingId;
+  await openSheet("campaign");
 }
 
 // ---- A big moment, staged when it stops the clock ----
@@ -4344,20 +4321,10 @@ const sheets = {
         },
       })),
     );
-    // The campaign trail: one card per filed campaign, where its acts wait.
-    const trails = (await campaignParts()).map((part) => ({
-      name: labels.trail,
-      trail: part,
-      presentation: { imageUrl: part.picture },
-      presentCount: 0,
-      present: [],
-      reasons: [],
-      organizationId: part.filing.id,
-    }));
-    const destinations = [...trails, ...counters, ...places];
+    const destinations = [...counters, ...places];
     // What you can do at a place is the core's own offers for it: bare action names.
     const doHere = (p) =>
-      p.trail || p.filing
+      p.filing
         ? []
         : [
             // Why you may go: your party's office.
@@ -4369,8 +4336,7 @@ const sheets = {
               .map((r) => controls.actions?.[r.recordId] ?? ""),
           ].filter(Boolean);
     const town = me.placeName.split(",")[0];
-    const groupOf = (p) =>
-      p.trail ? labels.groupTrail : p.filing ? labels.groupFiling : town;
+    const groupOf = (p) => (p.filing ? labels.groupFiling : town);
     // A place's detail loads when it is chosen: an office keeps its clerk's hours.
     const detailOf = (p) => async () => {
       const hours = p.filing
@@ -4443,18 +4409,12 @@ const sheets = {
           title: p.name,
           filing: Boolean(p.filing),
           picture: p.presentation?.imageUrl,
-          ...(p.trail
-            ? { onOpen: () => trailView(p.trail) }
-            : {
-                load: detailOf(p),
-                go: {
-                  label: `${labels.go} ${p.name}`,
-                  onClick: () =>
-                    p.filing
-                      ? openFiling(p.filedWith)
-                      : visit(p.organizationId),
-                },
-              }),
+          load: detailOf(p),
+          go: {
+            label: `${labels.go} ${p.name}`,
+            onClick: () =>
+              p.filing ? openFiling(p.filedWith) : visit(p.organizationId),
+          },
         })),
       ],
     });
@@ -4480,6 +4440,7 @@ const sheets = {
     return rosterScreen({
       title: controls.campaignBoard.title,
       className: "campaign-screen",
+      chosenKey: campaignFrom,
       groups: [
         {
           entries: parts.map((part) => ({
@@ -6057,6 +6018,7 @@ async function openSheet(tab) {
   if (fromRail)
     tab = (politicsLast.for === me?.id && politicsLast.tab) || "government";
   openTab = tab;
+  sheetBack = undefined;
   const load = (sheetLoads += 1);
   // A tab switched to shows nothing of the tab it left while it loads: what stayed on the page would
   // still be clickable under the new tab's name. The panel keeps its size, so it does not jump.
@@ -6169,7 +6131,7 @@ async function openSheet(tab) {
   );
   $("sheet-body").replaceChildren(...body);
   sheetBodyTab = tab;
-  $("sheet-body").classList.remove("place-view", "compact", "tight");
+  $("sheet-body").classList.remove("compact", "tight");
   $("sheet-body").classList.toggle(
     "cols",
     tab !== "who" && tab !== "calendar" && body.length > 12,
@@ -6352,6 +6314,7 @@ void controlsReady.then(() => {
 });
 function closeSheet() {
   openTab = undefined;
+  sheetBack = undefined;
   sheetBodyTab = undefined;
   newsShowing = null;
   show("tip", false);
@@ -6360,7 +6323,31 @@ function closeSheet() {
   show("sheet", false);
   $("game").classList.remove("sheet-open");
 }
-$("sheet-close").addEventListener("click", closeSheet);
+/** x and Escape: a page opened inside a menu (Where I stand, inside Campaign) goes back to it; a menu closes. */
+function leaveSheet() {
+  if (sheetBack) sheetBack();
+  else closeSheet();
+}
+/**
+ * A page inside the open menu (Where I stand and Give a speech, inside
+ * Campaign): its own title in the head, its own `tabs` or an `aside` beside it in place of the
+ * menu's tabs, and `back` where x and Escape go. `build` gives the page's nodes.
+ */
+async function openInsidePage({ title, aside = "", tabs, back, build }) {
+  const tab = openTab;
+  const load = (sheetLoads += 1);
+  const body = await build();
+  // The menu was closed or another opened while this loaded.
+  if (openTab !== tab || sheetLoads !== load) return;
+  sheetBack = back;
+  $("sheet-title").textContent = title;
+  $("sheet-tabs").replaceChildren(
+    ...(tabs ? [tabs] : aside ? [line(aside, "sheet-aside")] : []),
+  );
+  $("sheet-body").replaceChildren(...body);
+  fitPagers($("sheet-body"));
+}
+$("sheet-close").addEventListener("click", leaveSheet);
 // A roster screen's next page is fitted like a sheet just opened (its lists, the panel's height).
 $("sheet-body").addEventListener("roster-page", (event) => {
   fitPagers(event.target);

@@ -70,7 +70,6 @@
 :root {
   /* The campaign board's header strip and the space around it. */
   --campaign-gap: 14px;
-  --campaign-head-pad: 0 4px 12px;
   /* The creator keeps one size: the portrait's room and the look rows' room are reserved, so the panel never moves as rows come and go. */
   --creator-portrait: 196px;
   --creator-rows: 412px;
@@ -471,6 +470,19 @@ ol {
 }
 .bust-strip .busts-person:has(.busts-role) .busts-name {
   padding-bottom: 0;
+}
+/* What an act came to, a label and its number, over whoever it reached. */
+.bust-strip .busts-count {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 8px var(--gutter);
+  font: 500 var(--t-ui)/1.3 var(--ui);
+  color: var(--cream);
+}
+.bust-strip .busts-count b {
+  font-weight: 600;
+  color: var(--gold);
 }
 .bust-strip .busts-more {
   font: 400 var(--t-ui) var(--ui);
@@ -2208,6 +2220,10 @@ body:not(.dev) .dev-only {
   align-items: baseline;
   gap: 24px;
 }
+/* A page's name is a few words on one line. */
+#sheet-title {
+  white-space: nowrap;
+}
 .sheet-head .acts {
   flex: none;
 }
@@ -3125,10 +3141,6 @@ body:not(.dev) .dev-only {
 #game:has(#talk:not([hidden])) .me .time {
   display: none;
 }
-/* The speech's lines and replies inside a screen read as the talk box's do. */
-.talk-sheet .reply {
-  text-align: left;
-}
 /* A list of races shares one button height whatever its names' length. */
 #talk-choices:has(.reply-facts) {
   grid-auto-rows: 1fr;
@@ -3366,12 +3378,6 @@ body:not(.dev) .dev-only {
 .party-green {
   --party: var(--party-green);
 }
-/* A place in its own view (owner, Oct 28, point 28): the picture large across
-   the top, what you do there and who works there under it, then Go. */
-.place-view .acts {
-  margin: 0 0 6px;
-}
-
 /* ---- Politics → Government, the framed-plate look (owner, Oct 29: "a real game
    menu"). One fixed panel:
    the screen fits the sheet, and what does not fit pages inside its box
@@ -3855,15 +3861,15 @@ body:not(.dev) .dev-only {
   text-transform: uppercase;
   color: var(--gold);
 }
-/* Tiles flow into as many columns as the panel holds and are short, so Travel and the campaign
-   trail (fifteen or so tiles) fit their panel and nothing scrolls (owner, Nov 23, C14: "the panel
-   scrolls"; Dec 1, S29: the trail's panel shrank to two columns with a scroll bar). */
+/* Tiles flow into as many columns as the panel holds and are short, so Travel fits its panel
+   and nothing scrolls (owner, Nov 23, C14: "the panel
+   scrolls"). */
 .travel-tiles {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
   column-gap: 10px;
 }
-/* A group of one tile takes one column, so the campaign and the clerk share a row. */
+/* A group of one tile takes one column, so two such groups share a row. */
 .travel-block {
   grid-column: 1 / -1;
 }
@@ -4473,10 +4479,16 @@ body:not(.dev) .dev-only {
   border-bottom: 2px dotted rgba(226, 191, 110, 0.4);
   transform: translateY(-4px);
 }
-/* A date and a name on one row never break ("November 2, / 2021", "Reese / Warner"). */
-.strip-screen .dotrows.one-line .dotlabel,
-.strip-screen .dotrows.one-line .dotvalue {
+/* A date and a name on one row never break ("November 2, / 2021", "Reese / Warner"): a name too
+   long to share the date's row takes the row under it, whole. */
+.strip-screen .dotrows.one-line .dotrow {
+  flex-wrap: wrap;
+}
+.strip-screen .dotrows.one-line .dotlabel {
   white-space: nowrap;
+}
+.strip-screen .dotrows.one-line .dotvalue {
+  margin-left: auto;
 }
 .strip-screen .dotvalue,
 .candidate .dotvalue {
@@ -4998,68 +5010,346 @@ body:not(.dev) .dev-only {
   color: var(--cream);
 }
 
-/* The campaign board: where the race stands, the money, and the trail button.
-   The money column keeps room for its figures, so a row such as "Signatures
-   0 of 21, due May 1, 2026" sits on one line, and the button keeps its words
-   on one line; when the sheet is narrow (the roster of several races beside
-   it, or a 1024-wide window) the button moves under the two columns instead
-   of squeezing them. */
-.strip-board.campaign-board .board-cols {
+/* The Campaign page (the Dec 28 drawing) is one column, a row of the page for each thing. */
+.strip-board.campaign-board .mx3col {
+  gap: 10px;
+}
+/* One column, so the panel is what ends it. */
+.strip-board:is(.campaign-board, .campaign-inside)
+  .board-cols
+  > .mx3col:only-child {
+  max-height: none;
+}
+.strip-board:is(.campaign-board, .campaign-inside) .secbody {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+/* A short window sets the rows closer, so the whole race still fits. */
+@media (max-height: 780px) {
+  .sheet-head:has(+ #sheet-body > .campaign-board) {
+    margin-bottom: 0;
+  }
+  .strip-board.campaign-board .mx3col {
+    gap: 5px;
+  }
+  .strip-board.campaign-board .secbody {
+    padding-block: 4px;
+  }
+  #sheet-body .campaign-board .act-row .action {
+    padding-block: 3px;
+  }
+  .campaign-board .crop {
+    width: 56px;
+  }
+}
+/* A page's own tabs (the months) stand at the right of its head. */
+#sheet-tabs > .tab-rail:only-child {
+  margin-left: auto;
+}
+#sheet-body:has(.campaign-board, .campaign-done, .campaign-inside) {
+  max-width: none;
+}
+/* A short fact under a section's name: the day, or what is left to spend. */
+.sechead .sec-note {
+  display: block;
+  font: 500 var(--t-ui)/1.3 var(--ui);
+  color: var(--gold);
+}
+/* The bust to the chest with the name beside it, and the figure large under the name. */
+#sheet-body .beside-card {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+  text-align: left;
+  color: var(--cream);
 }
-.strip-board.campaign-board .board-cols > .mx3col:nth-child(1) {
-  flex: 1 1 200px;
-  min-width: 200px;
+.beside-card .crop {
+  flex: none;
+  width: 64px;
 }
-.strip-board.campaign-board .board-cols > .mx3col:nth-child(2) {
-  flex: 1.6 1 310px;
-  min-width: 310px;
-}
-.strip-board.campaign-board .board-cols > .mx3col:nth-child(3) {
-  flex: 0 0 auto;
-}
-.strip-board.campaign-board .board-cols button,
-.strip-board.campaign-board .dotlabel,
-.strip-board.campaign-board .dotvalue {
+.beside-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
   white-space: nowrap;
 }
-
-/* The race across the top (2026-11-04 mock): the office and its day at the
-   left, the money raised at the right, on one strip over the columns. */
-.campaign-page {
-  display: flex;
-  flex-direction: column;
-  gap: var(--campaign-gap);
+.beside-text b {
+  font: 600 var(--t-read)/1.25 var(--ui);
 }
-.campaign-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--campaign-gap);
-  padding: var(--campaign-head-pad);
-  border-bottom: 1px solid var(--brass-lo);
-}
-.campaign-head h2 {
-  margin: 0 0 4px;
-  font:
-    600 var(--t-h2)/1.32 "Playfair Display",
-    Georgia,
-    serif;
-  color: var(--cream);
-}
-.campaign-raised {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  color: var(--gold);
-  font: 600 var(--t-label) var(--ui);
-}
-#sheet-body .campaign-raised .money-figure {
-  margin: 0;
-  font: 600 var(--t-h2)/1.32 var(--ui);
+.beside-figure {
+  font: 600 var(--t-h1)/1.1 var(--ui);
   font-variant-numeric: lining-nums tabular-nums;
+}
+.beside-line {
+  font: 500 var(--t-label)/1.25 var(--ui);
+  color: var(--gold);
+}
+.beside-note {
+  font: 400 var(--t-label)/1.25 var(--ui);
+  color: var(--muted);
+}
+#sheet-body button.beside-card:hover b {
+  color: var(--gold);
+}
+.race-row,
+.people-row {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+/* A long name takes a second line; no card runs over the next, and "All 6" stays on one line. */
+:is(.race-row, .people-row) .beside-card,
+:is(.race-row, .people-row) .beside-text {
+  min-width: min-content;
+}
+:is(.race-row, .people-row) .beside-text b {
+  white-space: normal;
+}
+:is(.race-row, .people-row) .beside-line {
+  white-space: nowrap;
+}
+:is(.race-row, .people-row) > .action {
+  flex: none;
+  white-space: nowrap;
+}
+.poll-note {
+  display: flex;
+  flex-direction: column;
+  margin-left: auto;
+  text-align: right;
+  white-space: nowrap;
+  font: 500 var(--t-label)/1.35 var(--ui);
   color: var(--cream);
+}
+.poll-note b {
+  color: var(--gold);
+}
+.poll-note .soft {
+  color: var(--muted);
+}
+/* Acts side by side, each as wide as the next. */
+#sheet-body .act-row .action,
+#sheet-body .stands-row .action,
+#sheet-body .dated-rows .action {
+  margin: 0;
+}
+.act-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.stands-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.stands-row > .action,
+.ahead-row .action {
+  flex: none;
+}
+.stands-set {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 24px;
+  font: 400 var(--t-ui)/1.3 var(--ui);
+  color: var(--cream);
+}
+.stands-set span::first-letter {
+  text-transform: uppercase;
+}
+/* What is ahead, and beside it what is done. */
+.ahead-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: start;
+}
+.dated-rows {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 2px 16px;
+  align-items: center;
+  font: 400 var(--t-ui)/1.4 var(--ui);
+  color: var(--cream);
+}
+.done-part {
+  padding: 4px 14px 6px;
+  background: var(--section-fill);
+  border-radius: var(--section-radius);
+}
+.done-head,
+.done-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 600 var(--t-read)/1.3 var(--ui);
+  color: var(--cream);
+}
+/* What I've done: the chosen act's people, two to a row. */
+.people-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 24px;
+}
+.people-grid.many {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.campaign-done .roster-screen {
+  width: 100%;
+  grid-template-columns: 380px minmax(0, 1fr);
+}
+#sheet-body .done-title {
+  margin: 0;
+  font: 700 var(--t-h2)/1.32 var(--ui);
+  text-transform: none;
+  color: var(--cream);
+}
+#sheet-body .done-day {
+  margin: 0;
+  margin-bottom: 8px;
+  font: 500 var(--t-ui)/1.3 var(--ui);
+  color: var(--gold);
+}
+.done-group {
+  margin-top: 10px;
+}
+#sheet-body .done-group h3 {
+  margin: 0;
+  font: 700 var(--t-read)/1.3 var(--ui);
+}
+.pick-list .pick .pick-ends {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* An act's button: what it does over what it takes (its hours, its price). */
+#sheet-body .act-button {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+.act-button b {
+  font: 600 var(--t-ui)/1.25 var(--ui);
+}
+.act-button b,
+.act-button span {
+  white-space: nowrap;
+}
+.act-button span {
+  font: 400 var(--t-label)/1.2 var(--ui);
+  color: var(--gold);
+}
+/* Why it can't be pressed stays easy to read while the button is dim. */
+#sheet-body .act-button:disabled {
+  opacity: 1;
+}
+.act-button:disabled b {
+  opacity: 0.45;
+}
+.act-button span.closed {
+  color: var(--short);
+}
+/* The race and its day, in the head of a page opened from the board. */
+.sheet-aside {
+  margin: 0;
+  text-align: right;
+  font: 500 var(--t-ui)/1.3 var(--ui);
+  color: var(--gold);
+}
+
+/* Where I stand (the Dec 23 drawing): the areas at the left; the chosen area's
+   questions at the right, the player's two buttons and each rival's own word beside them. */
+.where-i-stand {
+  width: 100%;
+}
+.where-i-stand .roster-screen {
+  width: 100%;
+}
+.stand-table {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto repeat(var(--rivals), 100px);
+  column-gap: 14px;
+  row-gap: 8px;
+  align-items: center;
+}
+/* Nobody else has filed: the player's own column only. */
+.stand-table.alone {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.head-card .crop {
+  width: 72px;
+}
+#sheet-body .stand-area {
+  margin: 0;
+  align-self: end;
+  font: 600 var(--t-h2)/1.34 var(--f-title);
+  color: var(--gold);
+}
+#sheet-body .head-card {
+  display: flex;
+  /* Faces share one line when a longer name takes two. */
+  align-self: start;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+  text-align: center;
+  white-space: normal;
+  font: 500 var(--t-label)/1.2 var(--ui);
+  color: var(--cream);
+}
+#sheet-body button.head-card:hover {
+  color: var(--gold);
+}
+.stand-question {
+  font: 400 var(--t-ui)/1.3 var(--ui);
+  color: var(--cream);
+}
+.stand-question::first-letter {
+  text-transform: uppercase;
+}
+#sheet-body .stand-table .acts {
+  margin: 0;
+  flex-wrap: nowrap;
+}
+#sheet-body .stand-said {
+  white-space: nowrap;
+  text-align: center;
+  font: 500 var(--t-label)/1.2 var(--ui);
+  color: var(--cream);
+}
+#sheet-body .stand-said.silent {
+  color: var(--text-3);
+}
+
+/* Give a speech: the stand it is about beside where it is given. */
+.give-speech {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 18px;
+}
+#sheet-body:has(.give-speech),
+#sheet-body:has(.where-i-stand) {
+  max-width: none;
+}
+.give-speech > .acts {
+  grid-column: 1 / -1;
+  justify-self: end;
 }
 
 /* Money (Nov 8 play mock, pl-money): the cash in large type over typed rows. */
@@ -5323,7 +5613,7 @@ body:not(.dev) .dev-only {
   gap: 18px;
   align-items: start;
 }
-/* Last time's date and winner stay on one line beside the candidates. */
+/* The last election's rows sit beside the candidates. */
 .roster-cols .roster-side .dotrow {
   font-size: var(--t-label);
 }

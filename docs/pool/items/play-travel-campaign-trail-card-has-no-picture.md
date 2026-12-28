@@ -34,4 +34,4 @@ merged-at: 2026-11-15T22:43:44.445Z
 
 **Waits on.** Nothing.
 
-**Files.** src/bench/play.mjs, tests/support/campaign-trail.mjs, src/bench/ui/travel-screen.mjs
+**Files.** src/bench/play.mjs, src/bench/ui/travel-screen.mjs

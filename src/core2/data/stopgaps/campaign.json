@@ -50,5 +50,17 @@
     "addedAt": "2026-11-11",
     "replacement": "The director's listener scene reading the join record by id (scene-listener-offers-to-work) and a journal line for the lapse record, both Words-session work.",
     "status": "open"
+  },
+  {
+    "id": "SG-CAMPAIGN-refused-gifts-unnamed",
+    "kind": "partial-model",
+    "file": "src/bench/campaign-page.ts",
+    "line": 241,
+    "whatItFakes": "A day of donor calls on What I've done names the people who gave and what each gave; the people who said no are left off, with nothing in their place.",
+    "why": "A gift is an event with its donor and amount, but a donor call that ends in no writes no record of who was asked.",
+    "addedBy": "campaign-page-drawn",
+    "addedAt": "2026-12-28",
+    "replacement": "A record of each donor call and its answer, read by campaignDone as a door's yes and no already are.",
+    "status": "open"
   }
 ]

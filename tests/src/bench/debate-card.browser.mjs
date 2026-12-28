@@ -1,14 +1,14 @@
 /* global console, document, process, URLSearchParams, fetch */
-// The debate invitation and the speech panel on the campaign trail are built from the shared
+// The debate invitation on the Campaign board, Where I stand and Give a speech are built from the shared
 // parts in src/bench/ui/ (owner, Oct 26: one UI); moved here from four-screens.browser.mjs,
 // whose campaign step now ends at the filing. Run against the bench (npm run bench) at
 // 1440x900: a grown resident files for the first office the records allow once its filing
-// opens, then opens the trail, where the debate below is added to the campaign view.
+// opens, then opens Campaign, where the debate below is added to the campaign view.
 // Screenshots go to DEBATE_SHOTS (default docs/reports/four-screens-2026-10-27).
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { finishTalk } from "../../support/start-life.mjs";
-import { openCampaignTrail } from "../../support/campaign-trail.mjs";
+import { boardButton, openCampaign } from "../../support/campaign-board.mjs";
 const base = `http://localhost:${process.env.BENCH_PORT ?? 3000}`;
 const shots =
   process.env.DEBATE_SHOTS ?? "docs/reports/four-screens-2026-10-27";
@@ -28,21 +28,19 @@ const settle = async () => {
 };
 try {
   // The debate the outlet would invite the player to: added to the campaign view, since
-  // invitations depend on the season. Its questions are two of the game's own policy names.
+  // invitations depend on the season. Its questions are two the seat decides.
   await page.route("**/api/campaign?*", async (route) => {
     const response = await route.fetch();
     const view = await response.json();
-    const names = Object.keys(
-      (await (await fetch(`${base}/api/controls`)).json()).policyNames ?? {},
-    );
     for (const c of view.campaigns ?? [])
-      c.debates = [
-        {
-          id: "debate-check",
-          date: "2026-10-20",
-          questions: names.slice(0, 2),
-        },
-      ];
+      c.comingUp.unshift({
+        kind: "debate",
+        id: "debate-check",
+        date: "2026-10-20",
+        outlet: null,
+        questions: c.stands.slice(0, 2).map((stand) => stand.question),
+        accepted: false,
+      });
     await route.fulfill({ response, json: view });
   });
   const ready = page.waitForResponse((r) => r.url().endsWith("/api/title"));
@@ -158,18 +156,11 @@ try {
     process.exit(0);
   }
   console.log("Filed:", filed.id, "election", filed.electionDate);
-  await openCampaignTrail(page);
+  await openCampaign(page);
 
-  // The debate is one of the trail's tiles (its own words, from the controls file); choosing
-  // it draws the debate card beside the tiles.
-  const debateTitle = (await (await fetch(`${base}/api/controls`)).json())
-    .debate.title;
-  await page
-    .locator("#sheet-body .travel-tile", { hasText: debateTitle })
-    .first()
-    .click();
   // The debate's invitation: Accept or Decline (the questions are answered in the sitting,
   // a scene of its own), and nothing else to choose on the card.
+  await page.locator('[data-testid="debate-answer"]').click();
   await page.locator('[data-testid="debate-accept"]').waitFor();
   assert.ok(
     await page.locator('[data-testid="debate-decline"]').isVisible(),
@@ -182,48 +173,28 @@ try {
   );
   await settle();
   await page.screenshot({ path: `${shots}/debate.png` });
+  await page.locator('[data-testid="sheet-close"]').click();
+  await page.locator(".campaign-board").first().waitFor();
 
-  // The speech: parts said are talk lines, the four on offer are numbered replies.
-  // The speech is a trail tile too, and its card begins with a button of the same words.
-  // Each step redraws the trail on its first tile, so the speech tile is chosen again,
-  // as a player would.
-  const speechTile = async () => {
-    await page
-      .locator("#sheet-body .travel-tile", { hasText: "Give a speech" })
-      .first()
-      .click();
-    await page.locator("#sheet-body .travel-detail").waitFor();
-  };
-  await speechTile();
+  // The speech: a stand set on Where I stand, then the one stand and the place it is given.
+  await boardButton(page, "where-i-stand").click();
+  await page.locator('[data-testid="stand-for"]').first().click();
   await page
-    .locator("#sheet-body .travel-detail")
-    .getByRole("button", { name: "Give a speech", exact: true })
-    .click();
-  await page.waitForTimeout(800);
-  await speechTile();
-  await page.locator(".talk-sheet .replies .reply").first().waitFor();
-  assert.equal(await page.locator(".talk-sheet .replies .reply").count(), 4);
+    .locator('[data-testid="stand-for"][aria-pressed="true"]')
+    .waitFor();
   await settle();
-  await page.screenshot({ path: `${shots}/speech-begin.png` });
-  for (let part = 0; part < 4; part += 1) {
-    const said = await page.locator(".talk-sheet .talk-lines li").count();
-    await page.locator(".talk-sheet .replies .reply").first().click();
-    await page.waitForTimeout(800);
-    await speechTile();
-    await page.waitForFunction(
-      (n) => document.querySelectorAll(".talk-sheet .talk-lines li").length > n,
-      said,
-    );
-    if (!(await page.locator(".talk-sheet .replies .reply").count())) break;
-  }
-  const give = page.locator("#sheet-body button", {
-    hasText: /^Give the speech$/,
-  });
-  await give.waitFor({ state: "attached" });
-  await give.scrollIntoViewIfNeeded();
-  await give.waitFor();
+  await page.screenshot({ path: `${shots}/where-i-stand.png` });
+  await page.locator('[data-testid="sheet-close"]').click();
+  await page.locator(".campaign-board").first().waitFor();
+  await boardButton(page, "speech").click();
+  await page.locator(".speech-about .pick").first().waitFor();
+  assert.equal(
+    await page.locator("#sheet-body select").count(),
+    0,
+    "no select in the speech",
+  );
   await settle();
-  await page.screenshot({ path: `${shots}/speech-built.png` });
+  await page.screenshot({ path: `${shots}/speech.png` });
   assert.deepEqual(errors, []);
   console.log("PASS debate and speech panels from the shared parts");
 } catch (error) {

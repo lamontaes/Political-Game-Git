@@ -1,4 +1,3 @@
-import { spokenDate } from "../core2/kernel/dates";
 import { coreAPI, personOrFillIn } from "../core2/state";
 import {
   answerDonationAsk,
@@ -20,19 +19,16 @@ import {
   hireCirculators,
   circulatorsCanWork,
   reachablePeople,
-  statementSpeechId,
+  parsePlatform,
   type CauseRow,
 } from "../core2/modules/campaigns";
-import type { Stance } from "../core2/campaign-data";
 import {
   campaignDayChoices,
   campaignDayOpen,
   raceLive,
-  campaignLog,
   contestStanding,
   takeCampaignDayChoice,
   whyNotToday,
-  type CandidateStanding,
   type CampaignDayKind,
 } from "../core2/campaign-day";
 import {
@@ -51,12 +47,10 @@ import {
   LEGISLATURE_MODULE_ID,
   sponsoredBills,
 } from "../core2/modules/legislature";
-import { retellingsOf } from "../core2/modules/health";
 import {
   acceptDebate,
   answerDebate,
   DEBATE_ACCEPTED_EVENT,
-  debatesIn,
   type DebateRow,
 } from "../core2/modules/meetings";
 import {
@@ -64,17 +58,22 @@ import {
   outletsHere,
   type InterviewAnswer,
 } from "../core2/modules/press";
-import {
-  beginSpeech,
-  chooseSpeechPart,
-  speechText,
-  type SpeechBuild,
-} from "../director/speech-builder";
 import { campaignParameter } from "../core2/campaign-data";
-import { backdropFor, homeOf, peopleHere } from "./scene";
+import {
+  campaignDone,
+  campaignPrices,
+  comingUp,
+  lastPollOf,
+  speechHour,
+  withMe,
+} from "./campaign-page";
+import { backdropFor, faceOf, homeOf, peopleHere } from "./scene";
+import { facePlace } from "./government";
+import { questionAbout } from "../english/question-names";
+import { fullName } from "../english/said-as";
 import { doorPlaceFor } from "./scene-picture-steps";
 import { hasBackdrop } from "./backdrop-places";
-import { dollarsOf, nameList, standingLine, raceTitle } from "./race-words";
+import { dollarsOf, standingLine, raceTitle } from "./race-words";
 import { personName } from "./legislature";
 import { campaignAnswer } from "../director/campaign-answer";
 import {
@@ -82,15 +81,14 @@ import {
   spokenDate as dateSaid,
   stateInSentence,
 } from "../director/words";
-import { seatSaid } from "../english/journal-words";
 import { officeById, seatById } from "../core2/modules/offices";
 import { officeInSentence, personWorkOf, workHeld } from "../core2/person-work";
 import {
   corePlaceByJurisdictionId,
   corePlaceStateIdentities,
 } from "../core2/place-lookup";
-import { filingDeadlineFor, ticketStageOf } from "../core2/modules/elections";
-import { votersWhoHeardOf } from "../core2/modules/voting";
+import { ticketStageOf } from "../core2/modules/elections";
+import { candidateIdentity } from "../core2/modules/voting";
 import { billById } from "../core2/modules/bodies-reads";
 import {
   askToServe,
@@ -154,6 +152,60 @@ function townFirst(api: CoreAPI, outletIds: readonly string[]) {
 /** Whether a filing's race is live: ahead and not yet counted (the screens' one reading of it). */
 export { raceLive };
 
+/** A policy question's family: its catalog's own domain ("us-policy-positions:fiscal.adopt-income-tax"), or `budget-line`. */
+const familyOf = (question: string) =>
+  question.startsWith("budget-line:")
+    ? "budget-line"
+    : question.slice(question.indexOf(":") + 1).split(".")[0]!;
+
+/**
+ * Where I stand: each question the seat takes up in the English engine's own
+ * words with the family it belongs to, and each rival in the race with what
+ * their filing says on it. Both sides are read from the filings.
+ */
+function standsView(
+  core: CoreState,
+  personId: string,
+  filing: FilingRow,
+  contest: ContestRow,
+  candidates: readonly {
+    filingId: string;
+    candidateId: string;
+    name: string;
+    firstName: string;
+    hasCard: boolean;
+  }[],
+) {
+  const api = coreAPI(core);
+  const place = facePlace(core, personId);
+  return {
+    stands: contestPositions(api, contest).map((question) => {
+      const said = questionAbout(question);
+      if (!said) throw new Error(`No spoken name for ${question}.`);
+      return { question, said, family: familyOf(question) };
+    }),
+    you: {
+      firstName: core.people.get(personId)!.givenName,
+      name: personName(core, personId),
+      face: place ? faceOf(core, personId, place) : null,
+    },
+    rivals: candidates
+      .filter((who) => who.filingId !== filing.id)
+      .map((who) => ({
+        personId: who.candidateId,
+        name: who.name,
+        firstName: who.firstName,
+        hasCard: who.hasCard,
+        face: place ? faceOf(core, who.candidateId, place) : null,
+        positions: Object.fromEntries(
+          parsePlatform(
+            (filingOf(api, who.filingId) as unknown as FilingRow).platform,
+          ).map((stand) => [stand.question, stand.position]),
+        ),
+      })),
+  };
+}
+
 /** The player's campaigns: one for each filing on the ballot. */
 export function campaignView(core: CoreState, personId: string) {
   if (!core.modules.has(CAMPAIGNS)) return { campaigns: [], venues: [] };
@@ -161,74 +213,61 @@ export function campaignView(core: CoreState, personId: string) {
   const filings = (
     filingsOfPerson(api, personId) as unknown as FilingRow[]
   ).filter((row) => raceLive(api, row));
-  const pictures = filings.length ? trailPictures(core, personId) : {};
   return {
     venues: scenePlaces.speechPlaces,
     campaigns: filings.map((filing) => {
       const campaign = campaignFor(api, filing.id);
-      const polls = api
-        .moduleState(CAMPAIGNS)
-        .table("polls")
-        .query("byContest", [filing.contestId]) as unknown as {
-        date: string;
-        contacted: number;
-        answers: Record<string, number>;
-      }[];
-      const causes = contestStanding(api, filing.contestId, personId);
+      // Everyone on the contest, by the name their record gives: a party's nominee from elsewhere
+      // is kept as an identity, not as a full person.
+      const causes = contestStanding(api, filing.contestId, personId).map(
+        (who) => {
+          const known = candidateIdentity(api, who.candidateId);
+          if (!known)
+            throw new Error(`No one is on file as ${who.candidateId}.`);
+          return {
+            ...who,
+            name: fullName(known),
+            firstName: known.givenName,
+            hasCard: known.kind !== "drawn",
+          };
+        },
+      );
       // The race by its own record: the office and the day it is decided.
       const contest = contestOf(api, filing.contestId) as unknown as
         ContestRow | undefined;
       return {
         filing,
-        // The other candidates on the contest's filings, by name: what the
-        // standing's opponents sentence names.
-        opponents: causes.filter((who) => !who.you).map((who) => who.name),
         contest: contest
           ? {
               title: raceTitle(contest.title, contest.district),
               electionDate: contest.electionDate,
             }
           : null,
-        // The questions this seat takes up: the Platform page's rows.
-        stands: contest ? contestPositions(api, contest) : [],
+        // The questions this seat takes up, and what each rival's filing says on them: Where I stand.
+        ...(contest
+          ? standsView(core, personId, filing, contest, causes)
+          : { stands: [], rivals: [], you: null }),
         campaign: {
           ...campaign,
-          volunteers: volunteersApart(campaign).length,
-          doors: campaign.doorsKnockedCount ?? 0,
           // The people and groups who said yes, from the endorsement records.
           endorsements: endorsementsOf(api, filing.id).filter(
             (row) => row.answer === "yes",
           ).length,
+          interviews: interviewsFor(api, personId, filing.id).filter(
+            (row) => row.status === "published",
+          ).length,
         },
-        // The people on the campaign's own record: who runs it and helps, by name, so the board reads the one source.
-        team: {
-          staff: campaign.staffIds.map((id) => ({
-            id,
-            name: personName(core, id),
-          })),
-          volunteers: volunteersApart(campaign).map((id) => ({
-            id,
-            name: personName(core, id),
-          })),
-        },
-        polls: polls.slice(-3),
-        // Each day's acts and what they did, read from the campaign's cause rows.
-        log: campaignLog(api, filing.id),
-        petition: petitionView(api, filing.id),
-        // What the contest turns on: each candidate's acts and how the people they reached came to feel.
-        causes,
-        // The sample a poll asks, so the screen's Poll act and its price agree.
-        pollSample: POLL_SAMPLE,
-        pollPrice: pollPrice(core, filing),
-        // Where the race stands, in the English engine's words, from the contest's records.
-        standing: raceStanding(
-          core,
+        // What each buy costs and the money there is, in cents.
+        ...campaignPrices(core, api, filing),
+        poll: lastPollOf(
+          api,
           filing,
-          polls.at(-1),
-          causes,
-          contest ? raceSaid(api, contest) : undefined,
-          votersWhoHeardOf(api, personId),
+          causes.map((who) => who.candidateId),
         ),
+        withMe: withMe(core, api, filing),
+        comingUp: contest ? comingUp(core, api, filing, contest) : [],
+        done: campaignDone(core, api, filing),
+        petition: petitionView(api, filing.id),
         // Where the player can go out and meet people today: a street of doors, the phone bank.
         outings: campaignDayChoices(api, filing.id).flatMap((choice) => {
           const outing = OUTINGS[choice.kind];
@@ -248,7 +287,6 @@ export function campaignView(core: CoreState, personId: string) {
           return [
             {
               outing,
-              picture: pictures[outing],
               hours: choice.hours,
               available: choice.available,
               ...(outletId ? { outletId } : {}),
@@ -261,21 +299,8 @@ export function campaignView(core: CoreState, personId: string) {
             },
           ];
         }),
-        // The picture on each of the trail's other tiles (the asks, the money, the speech, a debate).
-        pictures,
         // A governor's race that carries the office the law elects on its ticket: who runs with them.
         runningMate: ticketView(api, core, filing.id),
-        // Debates the outlet has invited the candidates to, waiting for their
-        // answer; one the player accepted waits for its sitting.
-        debates: debatesIn(api, filing.contestId)
-          .filter((row) => row.status === "invited")
-          .map((row) => ({
-            id: row.id,
-            date: row.date,
-            outletId: row.outletId,
-            questions: row.questions,
-            accepted: core.durableLog.has(`${DEBATE_ACCEPTED_EVENT}:${row.id}`),
-          })),
       };
     }),
   };
@@ -441,62 +466,6 @@ function ticketView(api: CoreAPI, core: CoreState, filingId: string) {
   };
 }
 
-/** What the standing says about the race itself, each from the contest's own records. */
-export interface RaceSaid {
-  /** The seat as people say it ("a seat on the Mutual Village Council", "mayor"). */
-  readonly office: string;
-  /**
-   * The next day voters decide it, by which vote it is: the primary while it
-   * is ahead (`primary`), else the general (`general`). One of the two is set.
-   */
-  readonly when: { readonly primary: string } | { readonly general: string };
-  /** The day filing closes, while it is still ahead. */
-  readonly closes?: string;
-  /** The records these facts come from: the contest and its office. */
-  readonly recordIds: readonly string[];
-}
-
-/**
- * The race as the standing says it: the seat through the one seat reader
- * (`seatSaid`), the next vote and the filing deadline as dates people say,
- * all read from the contest and office records.
- */
-export function raceSaid(api: CoreAPI, contest: ContestRow): RaceSaid {
-  const office = officeById(api, contest.officeId) as unknown as
-    { seats?: number; bodyName?: string | null } | undefined;
-  const today = api.state.date;
-  const primaryAhead = !!contest.primaryDate && contest.primaryDate >= today;
-  const deadline = filingDeadlineFor(api, contest);
-  return {
-    office: seatSaid({
-      title: contest.title,
-      seats: office?.seats ?? 1,
-      bodyName: (office?.seats ?? 1) > 1 ? (office?.bodyName ?? null) : null,
-      district: contest.district,
-      level: contest.level,
-    }),
-    when: primaryAhead
-      ? { primary: dateSaid(contest.primaryDate!, today) }
-      : { general: dateSaid(contest.electionDate, today) },
-    ...(deadline >= today ? { closes: dateSaid(deadline, today) } : {}),
-    recordIds: [contest.id, contest.officeId],
-  };
-}
-
-/**
- * A candidate already named in full on this screen, said again: by first
- * name, unless another candidate shares it.
- */
-function saidAgain(
-  name: string,
-  all: readonly { readonly name: string }[],
-): string {
-  const first = name.split(" ")[0] ?? name;
-  return all.filter((who) => who.name.split(" ")[0] === first).length > 1
-    ? name
-    : first;
-}
-
 /**
  * The volunteers who are not on the staff: the one read behind the board's
  * count, the team list beside it and the shift's count, so the three agree.
@@ -508,150 +477,12 @@ function volunteersApart(campaign: {
   return campaign.volunteerIds.filter((id) => !campaign.staffIds.includes(id));
 }
 
-/**
- * Where the race stands, as sentences from the English engine's
- * campaign-standing bank: the voters the player reached and how many moved,
- * the opponents on the contest's filings and how many voters each reached,
- * the last poll's answers, and what a poll would cost (the Poll action's
- * sample at the campaign engine's price per interview).
- */
-export function raceStanding(
-  core: CoreState,
-  filing: FilingRow,
-  lastPoll:
-    | { date: string; contacted: number; answers: Record<string, number> }
-    | undefined,
-  causes: readonly CandidateStanding[],
-  race?: RaceSaid,
-  // How many voters other than the candidate have heard of them (votersWhoHeardOf).
-  heardOf = 0,
-): string[] {
-  const mine = causes.find((who) => who.you);
-  const others = causes.filter((who) => !who.you);
-  const id = filing.id;
-  const line = (
-    move: string,
-    recordId: string,
-    slots: Readonly<Record<string, string | number>>,
-  ) => standingLine(core.seed, filing.personId, move, recordId, slots);
-  return [
-    ...(mine && mine.reached > 0
-      ? [
-          line(
-            mine.reached > 1
-              ? "reached"
-              : mine.warmer + mine.cooler > 0
-                ? "reached-one"
-                : "reached-one-unmoved",
-            id,
-            {
-              reached: mine.reached,
-              ...race?.when,
-            },
-          ),
-        ]
-      : // "No one has heard from you" only while the voting record says so:
-        // a player people in town know is not said to be unknown.
-        heardOf > 0
-        ? []
-        : [line("reached-none", id, { ...race?.when })]),
-    // One voter reached who did not move is said in the reached line itself.
-    ...(mine && (mine.reached > 1 || mine.warmer + mine.cooler > 0)
-      ? [
-          line(
-            mine.warmer > 0 && mine.cooler > 0
-              ? "moved-both"
-              : mine.warmer > 0
-                ? // Everyone reached moved the same way: said once, without the figure twice.
-                  mine.warmer >= mine.reached
-                  ? "moved-all-warmer"
-                  : "moved-warmer"
-                : mine.cooler > 0
-                  ? mine.cooler >= mine.reached
-                    ? "moved-all-cooler"
-                    : "moved-cooler"
-                  : "moved-none",
-            id,
-            {
-              // A side no one moved to is not a fact: the lines that need it say so.
-              ...(mine.warmer > 0 ? { warmer: mine.warmer } : {}),
-              ...(mine.cooler > 0 ? { cooler: mine.cooler } : {}),
-              reached: mine.reached,
-            },
-          ),
-        ]
-      : []),
-    others.length
-      ? line(others.length === 1 ? "opponent-one" : "opponents", id, {
-          opponents: nameList(others.map((who) => who.name)),
-        })
-      : line(
-          race?.closes ? "opponents-none" : "opponents-none-closed",
-          id,
-          race
-            ? {
-                office: race.office,
-                ...(race.closes ? { closes: race.closes } : {}),
-              }
-            : {},
-        ),
-    ...others
-      .filter((who) => who.reached > 0)
-      .map((who) =>
-        line(
-          who.reached === 1 ? "opponent-reached-one" : "opponent-reached",
-          `${id}|${who.candidateId}`,
-          // Named in full in the line before, then by first name (said-as).
-          { name: saidAgain(who.name, others), reached: who.reached },
-        ),
-      ),
-    ...(lastPoll
-      ? [
-          line(
-            lastPoll.contacted === 1 ? "poll-result-one" : "poll-result",
-            id,
-            {
-              date: spokenDate(lastPoll.date),
-              contacted: lastPoll.contacted,
-              // The candidates' answers, by name; the bank has no words for
-              // the undecided yet, so they are left out of the tally.
-              tally: Object.entries(lastPoll.answers)
-                .flatMap(([who, n]) => {
-                  const name = causes.find((c) => c.candidateId === who)?.name;
-                  return name ? [[name, n] as const] : [];
-                })
-                .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-                .map(([name, n]) => `${name} ${n}`)
-                .join(", "),
-            },
-          ),
-        ]
-      : []),
-  ];
-}
-
-/**
- * What a poll costs, said on the Poll act where it is bought (playtest
- * sitting C13: the price read as the race's summary when it closed the
- * standing lines). The sample is the one the Poll act asks.
- */
-export function pollPrice(core: CoreState, filing: FilingRow): string {
-  return standingLine(core.seed, filing.personId, "poll-cost", filing.id, {
-    sample: POLL_SAMPLE,
-    cost: dollarsOf(
-      POLL_SAMPLE * campaignParameter("pollCostPerInterviewMinor"),
-    ),
-  });
-}
-
 const summary = (causes: readonly CauseRow[]) => ({
   reached: causes.length,
-  warmer: causes.filter((row) => row.warmthAfter > row.warmthBefore).length,
-  cooler: causes.filter((row) => row.warmthAfter < row.warmthBefore).length,
   causes: causes.slice(0, 20),
 });
 
-/** The player sets or takes off one stand on their platform (the Platform page): 1 for, -1 against, 0 none. */
+/** The player sets or takes off one stand on their platform (Where I stand): 1 for, -1 against, 0 none. */
 export function setPlatform(
   core: CoreState,
   personId: string,
@@ -680,6 +511,8 @@ export function campaignAct(
     amountMinor?: number;
     sampleSize?: number;
   },
+  /** The hour on the player's clock, which is the light the act is seen in. */
+  minuteOfDay: number,
 ) {
   const api = coreAPI(core);
   const campaign = campaignFor(api, input.filingId);
@@ -736,7 +569,7 @@ export function campaignAct(
         answers,
         volunteers: volunteersApart(campaignFor(api, input.filingId)).length,
         // The shift is at the campaign office, the player at it.
-        scene: askScene(core, personId, TRAIL_PLACES.volunteer!),
+        scene: askScene(core, personId, OUTING_PLACES.volunteer!, minuteOfDay),
       };
     }
     case "contribute":
@@ -788,7 +621,12 @@ export function campaignAct(
         endorsements: endorsementsOf(api, input.filingId).filter(
           (row) => row.answer === "yes",
         ).length,
-        scene: askScene(core, personId, TRAIL_PLACES.endorsement!),
+        scene: askScene(
+          core,
+          personId,
+          OUTING_PLACES.endorsement!,
+          minuteOfDay,
+        ),
       };
     case "ad": {
       // The ad is bought at the outlet; the player stands at the buy.
@@ -802,8 +640,6 @@ export function campaignAct(
       const after = campaignFor(api, input.filingId);
       const spentMinor = after.spentMinor - before;
       const cashMinor = freeMinor(after);
-      // When nothing was bought, the line says why from the campaign's own
-      // books: nothing raised since filing, all of it spent, or money left.
       const filedOn = (
         filingOf(api, input.filingId) as { filedOn?: string } | undefined
       )?.filedOn;
@@ -813,13 +649,7 @@ export function campaignAct(
         line: standingLine(
           core.seed,
           personId,
-          spentMinor > 0
-            ? "ad-bought"
-            : after.raisedMinor <= 0
-              ? "ad-none-unraised"
-              : cashMinor <= 0
-                ? "ad-none-spent"
-                : "ad-none-unsold",
+          spentMinor > 0 ? "ad-bought" : "ad-none-unsold",
           `${input.filingId}|ad|${before}`,
           {
             cost: dollarsOf(spentMinor),
@@ -829,7 +659,7 @@ export function campaignAct(
             ...(filedOn ? { filed: dateSaid(filedOn, core.date) } : {}),
           },
         ),
-        scene: askScene(core, personId, TRAIL_PLACES.ad!),
+        scene: askScene(core, personId, OUTING_PLACES.ad!, minuteOfDay),
       };
     }
     case "mail": {
@@ -881,66 +711,37 @@ export function campaignAct(
 }
 
 /**
- * Where each act on the campaign trail happens before anyone is met: the
+ * Where each campaign act happens before anyone is met: the
  * street of doors, the hall, the outlet's newsroom, the campaign office. One
- * list, read by the act's scene and by the trail's tile, so the tile shows
- * the place the act opens in (owner, Oct 20: "campaign acts are scenes you go
- * to"), and each act shows a place of its own. The acts' places are
- * `trailPlaces` in scene-places.json: the first painted name of each act's
+ * list, read by the act's scene (owner, Oct 20: "campaign acts are scenes you
+ * go to"), and each act shows a place of its own. The acts' places are
+ * `outingPlaces` in scene-places.json: the first painted name of each act's
  * list, a wanted picture first and its stand-in after. An act with no place
  * of its own is not listed: a house party is the host's living room, and the
  * player's own money is given from home.
  */
-const TRAIL_LISTS = Object.fromEntries(
-  Object.entries(scenePlaces.trailPlaces).filter(([act]) => act !== "about"),
+const OUTING_LISTS = Object.fromEntries(
+  Object.entries(scenePlaces.outingPlaces).filter(([act]) => act !== "about"),
 ) as Record<string, readonly string[]>;
-const TRAIL_PLACES: Readonly<Record<string, string>> = {
+const OUTING_PLACES: Readonly<Record<string, string>> = {
   doors: scenePlaces.doorKnockingPlaces.house,
   forum: scenePlaces.sceneSettings.venue[0]!,
-  speech: scenePlaces.speechPlaces[0]!,
   ...Object.fromEntries(
-    Object.entries(TRAIL_LISTS).map(([act, names]) => [
+    Object.entries(OUTING_LISTS).map(([act, names]) => [
       act,
       names.find((name) => hasBackdrop(name)) ?? names[names.length - 1]!,
     ]),
   ),
 };
 
-/** The hour a trail act is pictured at: the afternoon, a house party and the player's own money in the evening at home. */
-const TRAIL_HOUR = 16 * 60;
-const TRAIL_EVENING = 20 * 60;
-
-/**
- * The picture on each trail tile, by the name the screen's control carries:
- * the place the act opens in, in this town's light and season. A house party
- * and the player's own money show the player's living room in the evening,
- * since the host's home is not known until the party is held.
- */
-function trailPictures(
+/** A place where the player asks people for something (the campaign office, the phone bank), the player at it; each person asked is heard by name. */
+function askScene(
   core: CoreState,
   personId: string,
-): Record<string, string> {
-  const home = backdropFor(
-    core,
-    homeOf(core, personId, TRAIL_EVENING),
-    TRAIL_EVENING,
-    personId,
-  ).url;
-  return {
-    ...Object.fromEntries(
-      Object.entries(TRAIL_PLACES).map(([act, place]) => [
-        act,
-        backdropFor(core, place, TRAIL_HOUR).url,
-      ]),
-    ),
-    party: home,
-    contribute: home,
-  };
-}
-
-/** A place where the player asks people for something (the campaign office, the phone bank), the player at it; each person asked is heard by name. */
-function askScene(core: CoreState, personId: string, place: string) {
-  const backdrop = backdropFor(core, place, 18 * 60);
+  place: string,
+  minuteOfDay: number,
+) {
+  const backdrop = backdropFor(core, place, minuteOfDay);
   const row = core.people.get(personId);
   return {
     place,
@@ -959,16 +760,14 @@ function askScene(core: CoreState, personId: string, place: string) {
 function speechScene(
   core: CoreState,
   personId: string,
-  venue: string | undefined,
+  place: string,
   causes: readonly CauseRow[],
+  minuteOfDay: number,
 ) {
-  const place = scenePlaces.speechPlaces.includes(venue ?? "")
-    ? venue!
-    : scenePlaces.speechPlaces[0]!;
   const ids = [personId, ...new Set(causes.map((row) => row.voterId))].filter(
     (id) => core.people.get(id)?.alive,
   );
-  const backdrop = backdropFor(core, place, 18 * 60);
+  const backdrop = backdropFor(core, place, minuteOfDay);
   return {
     place,
     backdrop,
@@ -1038,7 +837,7 @@ export interface CampaignOuting {
 /**
  * Doors and calls where they happen: the street the first household that answered
  * lives on (by its kind of dwelling) or the phone bank, the candidate up front;
- * a donor meeting in the host's (the first person met's) living room, in the evening.
+ * a donor meeting in the host's (the first person met's) home. The light is the hour on the clock.
  */
 export function outingScene(
   core: CoreState,
@@ -1046,19 +845,23 @@ export function outingScene(
   { kind, met }: Omit<CampaignOuting, "date">,
   /** Those of them with something to say to the player, who come first. */
   speaking: ReadonlySet<string>,
+  minuteOfDay: number,
 ) {
   const first = core.people.get(met[0] ?? "")?.householdId ?? "";
   const dwelling = (first && dwellingKind(coreAPI(core), first)) || "house";
   const party = kind === "donor-meeting" && !!met[0];
-  // A house party is an evening in the living room (homeRoomByHour).
-  const minute = party ? 20 * 60 : 16 * 60;
   const place = party
-    ? homeOf(core, met[0]!, minute)
+    ? homeOf(core, met[0]!, minuteOfDay)
     : kind === "canvass"
       ? doorPlaceFor(dwelling)
-      : TRAIL_PLACES[OUTINGS[kind] ?? "calls"]!;
+      : OUTING_PLACES[OUTINGS[kind] ?? "calls"]!;
   const ids = [personId, ...met].filter((id) => core.people.get(id)?.alive);
-  const backdrop = backdropFor(core, place, minute, party ? met[0] : undefined);
+  const backdrop = backdropFor(
+    core,
+    place,
+    minuteOfDay,
+    party ? met[0] : undefined,
+  );
   return {
     place,
     backdrop,
@@ -1091,7 +894,7 @@ export function debateAnswer(
 ): DebateRow {
   const api = coreAPI(core);
   const waiting = campaignView(core, personId).campaigns.some((c) =>
-    c.debates.some((d) => d.id === debateId),
+    c.comingUp.some((row) => row.kind === "debate" && row.id === debateId),
   );
   if (!waiting) throw new Error("No debate is waiting for your answers.");
   return answerDebate(api, debateId, answers);
@@ -1110,7 +913,9 @@ export function debateAccept(
 ): { readonly accepted: boolean } {
   // The campaign the invitation waits on; its filing is the choice's record.
   const waiting = campaignView(core, personId).campaigns.find((c) =>
-    c.debates.some((d) => d.id === debateId && !d.accepted),
+    c.comingUp.some(
+      (row) => row.kind === "debate" && row.id === debateId && !row.accepted,
+    ),
   );
   if (!waiting) throw new Error("No debate is waiting for your answer.");
   acceptDebate(coreAPI(core), debateId, personId, waiting.filing.id);
@@ -1248,80 +1053,37 @@ export function campaignDay(
   };
 }
 
-/** What the speech screen shows: the parts said so far and the four to pick from, never the engine's internals. */
-export function speechView(build: SpeechBuild) {
-  const part = (row: { key: string; stage: string; text: string }) => ({
-    key: row.key,
-    stage: row.stage,
-    text: row.text,
-  });
-  return {
-    picked: build.picked.map(part),
-    choices: build.choices.map(part),
-    done: build.done,
-  };
-}
-
-/** The player starts a speech: the opener's choices, from their own records. */
-export function speechBegin(core: CoreState, personId: string): SpeechBuild {
-  const build = beginSpeech(core, personId);
-  if (!build) throw new Error("Only a living person can give a speech.");
-  return build;
-}
-
-/** The player says one of the four parts offered; the next stage's follow. */
-export function speechPick(
-  core: CoreState,
-  build: SpeechBuild,
-  key: string,
-): SpeechBuild {
-  if (build.done) throw new Error("The speech is finished.");
-  if (!build.choices.some((row) => row.key === key))
-    throw new Error("That part is not on offer.");
-  return chooseSpeechPart(core, build, key);
-}
-
 /**
- * The finished speech is given through the campaign engine like any speech:
- * each stand in it is a statement, the people who come hear it, and the speech
- * engine moves their views and lets them retell it.
+ * The player gives a speech on one stand they have set ("Where I stand"),
+ * through the campaign engine like any speech: the people who come hear it,
+ * and the speech engine moves their views and lets them retell it.
  */
 export function speechGive(
   core: CoreState,
   personId: string,
-  build: SpeechBuild,
-  input: { filingId: string; venue: string },
+  input: { filingId: string; question: string; venue: string },
+  minuteOfDay: number,
 ) {
   const api = coreAPI(core);
   const campaign = campaignFor(api, input.filingId);
-  if (campaign.candidateId !== personId || build.speakerId !== personId)
+  if (campaign.candidateId !== personId)
     throw new Error("That is not your campaign.");
-  if (!build.done) throw new Error("Finish the speech first.");
-  const stands = new Map<string, Stance>();
-  for (const part of build.picked)
-    if (part.stand && !stands.has(part.stand.question))
-      stands.set(part.stand.question, {
-        question: part.stand.question,
-        position: part.stand.desiredChange === "enact" ? 1 : -1,
-      });
-  const venue = scenePlaces.speechPlaces.includes(input.venue)
-    ? input.venue
-    : scenePlaces.speechPlaces[0]!;
+  const stand = campaign.platform.find(
+    (row) => row.question === input.question,
+  );
+  if (!stand) throw new Error("You have taken no stand on that.");
+  const closed = speechHour(core, minuteOfDay);
+  if (closed) throw new Error(`It is too ${closed} in the day for a speech.`);
+  if (!scenePlaces.speechPlaces.includes(input.venue))
+    throw new Error(`No speech is given at ${input.venue}.`);
   const causes = giveSpeech(api, {
     filingId: input.filingId,
-    venue,
-    statements: [...stands.values()],
+    venue: input.venue,
+    statements: [stand],
   });
-  // Those it reached heard it as a speech and each decided whether to retell it.
-  const retold = retellingsOf(
-    api,
-    statementSpeechId(personId, core.date, { act: "speech", venue }),
-  ).filter((row) => row.retold).length;
   return {
     ...summary(causes),
-    text: speechText(build),
-    retold,
-    scene: speechScene(core, personId, venue, causes),
+    scene: speechScene(core, personId, input.venue, causes, minuteOfDay),
   };
 }
 

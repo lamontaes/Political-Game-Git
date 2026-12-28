@@ -35,7 +35,7 @@ export function noteLine(text) {
 /**
  * The one row a player picks in a list that sits beside its page (People, the
  * Guide, Elections, Parties, Issues, Bills): the name, and a short aside at
- * the right when there is one. Its look is `.pick` in play.css; `className`
+ * the right when there is one (an array of two sits at the line's two ends). Its look is `.pick` in play.css; `className`
  * is the screen's own hook for its checks, never a second look.
  */
 export function pickRow({ label, aside, className = "" }) {
@@ -43,7 +43,16 @@ export function pickRow({ label, aside, className = "" }) {
     { className: className ? `pick ${className}` : "pick" },
     el("b", { textContent: label }),
   );
-  if (aside) row.append(el("span", { textContent: aside }));
+  // Two short facts share the line under the name, one at each end.
+  if (Array.isArray(aside))
+    row.append(
+      el(
+        "span",
+        { className: "pick-ends" },
+        ...aside.map((text) => el("span", { textContent: text })),
+      ),
+    );
+  else if (aside) row.append(el("span", { textContent: aside }));
   row.setAttribute("aria-pressed", "false");
   return row;
 }

@@ -379,6 +379,11 @@ export interface CauseRow {
   readonly shownIds?: readonly string[];
   /** The record that made the touch, where one did (a scene's reply). */
   readonly sourceId?: string;
+  /** What a door asked them for, and their answer; absent for an act that asked nothing. */
+  readonly asked?: {
+    readonly for: "vote" | "signature";
+    readonly yes: boolean;
+  };
 }
 
 /**
@@ -1105,7 +1110,7 @@ function answerAtDoor(
   warmth: number,
   causeId: string | null,
   visit?: DoorVisit,
-): void {
+): boolean {
   const id = `${voterId}|${campaign.contestId}|${campaign.candidateId}`;
   const pledges = table(api, "pledges");
   // "You've got my vote" is said to the candidate the resident would vote
@@ -1115,7 +1120,7 @@ function answerAtDoor(
   const choice = doorChoiceOf(api, voterId, campaign.contestId, visit);
   const yes =
     choice === undefined ? warmth > 0 : choice === campaign.candidateId;
-  if (!yes) return;
+  if (!yes) return false;
   // A new word replaces an earlier one to a rival in the same contest.
   for (const earlier of pledgesOf(api, voterId))
     if (
@@ -1135,6 +1140,18 @@ function answerAtDoor(
     causeId,
     firmness: Math.max(0, Math.min(1, warmth)),
   } as unknown as ModuleRow);
+  return true;
+}
+
+/** Keeps a door's answer on the visit's own cause, where that cause is kept (`keepCause`). */
+function keepAnswer(
+  api: CoreAPI,
+  cause: CauseRow,
+  asked: NonNullable<CauseRow["asked"]>,
+): void {
+  const causes = table(api, "causes");
+  if (causes.get(cause.id))
+    causes.put({ ...cause, asked } as unknown as ModuleRow);
 }
 
 /**
@@ -1774,16 +1791,22 @@ function walkWith(
     // for the vote, and the answer is how warm the visit left them.
     if (petitionAsksAtDoors(api, walk.filingId)) {
       walk.asked += 1;
-      askToSign(api, walk.filingId, answers, "door");
+      keepAnswer(api, cause, {
+        for: "signature",
+        yes: askToSign(api, walk.filingId, answers, "door"),
+      });
     } else
-      answerAtDoor(
-        api,
-        campaign,
-        answers.id,
-        canvasserId,
-        cause.warmthAfter,
-        cause.id,
-      );
+      keepAnswer(api, cause, {
+        for: "vote",
+        yes: answerAtDoor(
+          api,
+          campaign,
+          answers.id,
+          canvasserId,
+          cause.warmthAfter,
+          cause.id,
+        ),
+      });
     toldAtDoor(api, walk, campaign, home, answers.id);
   }
   return met;

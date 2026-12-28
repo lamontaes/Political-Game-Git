@@ -9,9 +9,7 @@
  * and keeps, through the game's own composers:
  * - the President's opening address as its parts (`ledger.opening`);
  * - the governor's and the local head's address (`composeLocalAddress`);
- * - a town member's campaign speech (`composeCampaignSpeech`);
- * - the speech the player builds in steps (`beginSpeech`, `chooseSpeechPart`),
- *   twice, with every stage's four choices and the one taken.
+ * - a town member's campaign speech (`composeCampaignSpeech`).
  * A speech's id is a hash of its words, so the same speech keeps its id.
  * With no place given it reads three pinned places.
  */
@@ -22,27 +20,17 @@ import { setBookkeeping } from "../../src/core2/bookkeeping";
 import { gameStartDate } from "../../src/core2/game-start";
 import { townSeats } from "../../src/core2/modules/offices";
 import { coreAPI } from "../../src/core2/state";
-import type { CoreState, PersonId } from "../../src/core2/types";
+import type { PersonId } from "../../src/core2/types";
 import { composeLocalAddress } from "../../src/director/local-address";
 import { composeCampaignSpeech } from "../../src/director/local-speeches";
-import {
-  beginSpeech,
-  chooseSpeechPart,
-  type SpeechBuild,
-} from "../../src/director/speech-builder";
 import { hash53 } from "../../src/english/judged";
 
-/** One speech on a sheet: its parts as given, or the stages the player stepped through. */
+/** One speech on a sheet: its parts as given. */
 export interface SpeechEntry {
   readonly id: string;
   readonly kind: string;
   readonly place: string;
-  readonly parts?: readonly string[];
-  readonly stages?: readonly {
-    readonly stage: string;
-    readonly offered: readonly string[];
-    readonly chosen: string;
-  }[];
+  readonly parts: readonly string[];
 }
 
 /** Three pinned places (seed and place key), the ones the party-ask proof used. */
@@ -62,28 +50,6 @@ const entry = (
   place,
   ...body,
 });
-
-/** The player's speech, stepped through taking the n-th choice (wrapping) at each stage. */
-function steppedSpeech(
-  core: CoreState,
-  speakerId: PersonId,
-  walk: number,
-): SpeechEntry["stages"] | null {
-  let build: SpeechBuild | null = beginSpeech(core, speakerId);
-  if (!build?.choices.length) return null;
-  const stages: NonNullable<SpeechEntry["stages"]>[number][] = [];
-  while (build && !build.done && build.choices.length) {
-    const offered = build.choices;
-    const pick = offered[(walk + stages.length) % offered.length]!;
-    stages.push({
-      stage: pick.stage,
-      offered: offered.map((choice) => choice.text),
-      chosen: pick.text,
-    });
-    build = chooseSpeechPart(core, build, pick.key);
-  }
-  return stages;
-}
 
 export function speechesOf(placeKey: string, seed: string): SpeechEntry[] {
   const world = buildBenchWorld(seed, gameStartDate(), {
@@ -131,14 +97,6 @@ export function speechesOf(placeKey: string, seed: string): SpeechEntry[] {
         }),
       );
   }
-  if (world.playerId)
-    for (const walk of [0, 1]) {
-      const stages = steppedSpeech(core, world.playerId as PersonId, walk);
-      if (stages?.length)
-        out.push(
-          entry("the speech the player builds in steps", place, { stages }),
-        );
-    }
   return out;
 }
 

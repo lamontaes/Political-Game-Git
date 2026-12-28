@@ -39,9 +39,6 @@
     "decline": "Decline",
     "accepted": "Accepted"
   },
-  "raceStanding": {
-    "title": "Where the race stands"
-  },
   "campaignAsks": {
     "title": "Asking you for money",
     "race": "Running for",
@@ -54,10 +51,73 @@
     "notGiven": "You can't give that much."
   },
   "speech": {
-    "begin": "Give a speech",
+    "about": "What it's about",
     "give": "Give the speech",
     "venue": "Where",
-    "retold": "retold"
+    "heard": "Stopped to listen"
+  },
+  "whereIStand": {
+    "title": "Where I stand",
+    "change": "Change it",
+    "none": "Nothing yet",
+    "picked": "{n} picked",
+    "silent": "Hasn't said",
+    "areas": [
+      {
+        "label": "Taxes and money",
+        "families": ["fiscal", "tax", "budget", "monetary-financial"]
+      },
+      {
+        "label": "The budget",
+        "families": ["budget-line"]
+      },
+      {
+        "label": "Work and business",
+        "families": ["labor-workforce", "labor-commerce", "business-commerce"]
+      },
+      {
+        "label": "Health and welfare",
+        "families": ["health", "health-human-services", "social-insurance"]
+      },
+      {
+        "label": "Rights and safety",
+        "families": ["justice-public-safety", "justice-rights", "immigration"]
+      },
+      {
+        "label": "Schools and families",
+        "families": ["education", "civil-family-community"]
+      },
+      {
+        "label": "Housing and land",
+        "families": [
+          "housing",
+          "housing-land-use",
+          "agriculture-natural-resources"
+        ]
+      },
+      {
+        "label": "Environment and energy",
+        "families": ["environment-energy", "energy-environment"]
+      },
+      {
+        "label": "Roads and transit",
+        "families": ["transportation-infrastructure", "transport-water"]
+      },
+      {
+        "label": "Defense and trade",
+        "families": ["defense", "foreign-affairs", "trade"]
+      },
+      {
+        "label": "Government",
+        "families": [
+          "government",
+          "government-operations",
+          "technology-privacy",
+          "territories-culture"
+        ]
+      }
+    ],
+    "more": "And {n} more"
   },
   "campaignGatherers": {
     "hired": "{cost} set aside to pay people to gather signatures until {due}.",
@@ -74,30 +134,31 @@
   },
   "campaignOutings": {
     "doors": "Knock on doors",
-    "calls": "Call donors",
-    "event": "Hold an event",
-    "forum": "Host a forum",
-    "interview": "Ask for an interview",
-    "party": "Meet donors at a supporter's home",
-    "hours": "hours"
+    "calls": "For money",
+    "event": "Hold a rally",
+    "forum": "Take questions",
+    "interview": "For an interview",
+    "party": "Big donors",
+    "hours": "{n} hours",
+    "hour": "1 hour"
   },
   "campaignUnavailable": {
-    "noHouseholds": "No households in town",
-    "noPlatform": "Choose your platform first",
-    "eventMoney": "The hall costs {price}. The campaign has {cash}.",
-    "forumHeld": "You hosted a forum today",
+    "noHouseholds": "No homes here",
+    "noPlatform": "Take a stand first",
+    "eventMoney": "{price}, I have {cash}",
+    "forumHeld": "Once a day",
     "noMeetings": "No public meetings here",
-    "noOutlet": "No paper or station here",
-    "interviewed": "Every outlet here has interviewed you",
-    "outletsFull": "No outlet has room this week",
-    "notKnown": "Not known enough for television yet",
-    "nobodyReached": "Nobody you can reach yet",
-    "allGave": "Everyone you can reach has given",
-    "noHost": "Nobody close to you would host yet"
-  },
-  "campaignContribute": {
-    "give": "Put in your own money",
-    "dollars": "dollars"
+    "noOutlet": "No paper here",
+    "interviewed": "Everyone has asked me",
+    "outletsFull": "No room this week",
+    "notKnown": "Not well known yet",
+    "nobodyReached": "Nobody to ask yet",
+    "allGave": "Everyone has given",
+    "noHost": "No host yet",
+    "notToday": "Not today",
+    "early": "Too early today",
+    "late": "Too late today",
+    "morning": "After I vote"
   },
   "venues": {
     "rally-courthouse-square": "Courthouse square",
@@ -798,9 +859,7 @@
     "closed": "Closed now",
     "opensAt": "Closed now. Opens {day} at {time}.",
     "counterTitle": "{office}, {town}",
-    "trail": "The campaign trail",
     "groupFiling": "Where you file",
-    "groupTrail": "Campaign",
     "openLabel": "Open",
     "peopleOfInterest": "People of interest",
     "whatICanDo": "What I can do there"
@@ -1299,7 +1358,7 @@
     "whoIsRunning": "Who's running",
     "seats": "Seats",
     "seatsToFill": "Seats to fill",
-    "lastTime": "Last time",
+    "lastTime": "Last election results",
     "share": "Share of the vote",
     "percent": "percent"
   },
@@ -1350,19 +1409,13 @@
     "load": "Load"
   },
   "campaignActs": {
-    "volunteer": "Volunteers",
-    "endorsement": "Endorsements",
-    "ad": "Ad",
-    "mail": "Mail",
-    "poll": "Poll",
-    "circulators": "Pay people to gather signatures"
-  },
-  "campaignResults": {
-    "doors": "{n} doors",
-    "reached": "{n} reached",
-    "answered": "{n} answered",
-    "raised": "{amount} raised",
-    "spent": "{amount} spent"
+    "volunteer": "For help",
+    "endorsement": "For support",
+    "ad": "An ad",
+    "mail": "Mailers",
+    "poll": "A poll",
+    "contribute": "Put in my money",
+    "circulators": "Pay for signatures"
   },
   "handoff": {
     "play": "Play"
@@ -1590,63 +1643,50 @@
     "front-pick": "Play as",
     "cr-screen": "Start a life"
   },
-  "campaignLog": {
-    "title": "Log",
-    "reached": "{n} reached",
-    "asked": "{n} asked",
-    "yes": "{n} said yes",
-    "warmer": "+{n}",
-    "cooler": "−{n}",
-    "acts": {
-      "door": "Doors",
-      "volunteer-door": "Volunteers",
-      "speech": "Speech",
-      "interview": "Interview",
-      "town-hall": "Forum",
-      "debate": "Debate",
-      "ad": "Ad",
-      "attack-ad": "Attack",
-      "donation-ask": "Calls",
-      "constituent-case": "Casework",
-      "mail": "Mail",
-      "event": "Event",
-      "endorsement-ask": "Endorsements",
-      "poll": "Poll"
-    }
-  },
   "campaignBoard": {
     "title": "Campaign",
-    "money": "The money",
-    "trail": "More",
-    "raised": "Raised",
-    "spent": "Spent",
-    "volunteers": "Volunteers",
+    "meet": "Meet people",
+    "ask": "Ask",
+    "buy": "Buy",
+    "withMe": "With me",
+    "comingUp": "Coming up",
+    "speech": "Give a speech",
+    "left": "{amount} left",
+    "free": "Free",
+    "forVotes": "{hours}, for votes",
+    "forSignatures": "{hours}, for signatures",
+    "tooDear": "{price}, I have {cash}",
+    "soFar": "{amount} so far",
+    "nobodyYet": "Nobody yet",
+    "noneYet": "None yet",
+    "saidYes": "{n} said yes",
+    "hosted": "{n} so far",
+    "have": "I have {amount}",
+    "each": "{price} each",
+    "myPoll": "My poll in {month}",
+    "people": "{n} people",
+    "notSure": "{n} not sure yet",
+    "manager": "My manager",
     "volunteer": "Volunteer",
-    "team": "Your team",
-    "staff": "On your staff",
-    "inbox": "Waiting for your answer",
-    "inboxOpen": "Answer",
-    "doors": "Doors knocked",
-    "signatures": "Signatures",
-    "signaturesHeld": "Due {date}",
-    "signaturesEnough": "Enough for the ballot",
-    "asking": "Asking for",
-    "askingSignatures": "Signatures",
-    "askingVotes": "Votes",
-    "askingWhySignatures": "Your petition is short of what the clerk asks for. You keep asking for signatures until it holds enough. After that you ask for the vote.",
-    "askingWhyVotes": "Your petition holds what the clerk asks for. From here you ask for the vote.",
-    "endorsements": "Endorsements",
-    "go": "Go",
-    "howLong": "How long",
-    "hall": "Hall",
-    "notToday": "Not today",
-    "groupOut": "Out and about",
-    "groupAsk": "Ask",
-    "groupMoney": "Money",
-    "groupSpeak": "Speak",
-    "platform": "Platform",
-    "debate": "Debate",
-    "speech": "Give a speech"
+    "supports": "Supports me",
+    "all": "All {n}",
+    "running": "Who's running",
+    "ballot": {
+      "announced": "Not filed yet",
+      "petitioning": "Not on the ballot yet",
+      "on-ballot": "On the ballot",
+      "short": "Too few signatures"
+    },
+    "electionDay": "Election Day",
+    "primary": "Primary",
+    "petition": "My signatures are due",
+    "debate": "{outlet} wants a debate",
+    "debateOn": "My debate with {outlet}",
+    "answer": "Answer them",
+    "howMuch": "How much",
+    "dollars": "dollars",
+    "debateNoOutlet": "I'm asked to debate",
+    "debateOnNoOutlet": "My debate"
   },
   "runningMate": {
     "title": "Your running mate",
@@ -1920,5 +1960,50 @@
     "ties": "Also fit",
     "nothing": "nothing",
     "unplaced": "No use recorded"
+  },
+  "campaignDone": {
+    "title": "What I've done",
+    "all": "All of it",
+    "earlier": "Earlier in {month}",
+    "later": "Later in {month}",
+    "acts": {
+      "door": ["Knocked on doors", "Doors"],
+      "volunteer-door": ["{name} knocked on doors", "{name}'s doors"],
+      "speech": ["Gave a speech", "Speech"],
+      "interview": ["Gave an interview", "Interview"],
+      "interview-no": ["Asked for an interview", "Interview"],
+      "town-hall": ["Took questions", "Questions"],
+      "debate": ["Debated", "Debate"],
+      "ad": ["Ran an ad", "Ad"],
+      "attack-ad": ["Ran an ad against a rival", "Ad"],
+      "donation-ask": ["Asked for money", "Money"],
+      "gifts": ["Money came in", "Money"],
+      "constituent-case": ["Helped someone", "Help"],
+      "mail": ["Sent mailers", "Mailers"],
+      "event": ["Held a rally", "Rally"],
+      "endorsement-ask": ["Asked for support", "Support"],
+      "poll": ["Took a poll", "Poll"]
+    },
+    "yesNo": "{yes} yes, {no} no",
+    "met": "{n} talked to me",
+    "liked": "{n} liked it",
+    "heard": "{n} heard it",
+    "of": "{yes} of {n}",
+    "from": "{amount} from {n}",
+    "groups": {
+      "yes": "Said yes",
+      "no": "Said no",
+      "gave": "Gave",
+      "met": "Who I met"
+    },
+    "why": {
+      "no-room": "No room",
+      "not-newsworthy": "Not news to them",
+      "not-interested": "Not interested",
+      "already-interviewed": "They already had me",
+      "race-over": "The race is over",
+      "no-standing": "I'm not in the race",
+      "candidate-declined": "I said no"
+    }
   }
 }

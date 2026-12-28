@@ -127,21 +127,17 @@ it(`the campaign board's team lists the manager and the volunteers from the camp
     ).toBeTruthy();
     const named = (id: string) =>
       `${core.people.get(id as PersonId)!.givenName} ${core.people.get(id as PersonId)!.familyName}`;
-    // The manager is on the staff and not among the volunteers; every name is the person's own.
+    // The manager comes first and is named once; every name is the person's own.
+    const shown = view!.withMe;
+    expect(shown[0]?.as, `${where}: ${offer.id}`).toBe("manager");
     expect(
-      view!.team.staff.map((p) => p.id),
+      shown.filter((p) => p.personId === offer.helper).map((p) => p.as),
       `${where}: ${offer.id}`,
-    ).toContain(offer.helper);
-    expect(
-      view!.team.volunteers.map((p) => p.id),
-      `${where}: ${offer.id}`,
-    ).not.toContain(offer.helper);
-    for (const p of [...view!.team.staff, ...view!.team.volunteers])
-      expect(p.name, `${where}: ${p.id}`).toBe(named(p.id));
-    // The board's money panel counts the same volunteers the team list shows.
-    expect(view!.campaign.volunteers, where).toBe(view!.team.volunteers.length);
-    // One source: the lists are the campaign row's, nothing kept on the screen's side.
-    expect(view!.team.staff.length + view!.team.volunteers.length, where).toBe(
+    ).toEqual(["manager"]);
+    for (const p of shown)
+      expect(p.name, `${where}: ${p.personId}`).toBe(named(p.personId));
+    // One source: the people helping are the campaign row's, nothing kept on the screen's side.
+    expect(shown.filter((p) => p.as !== "supports").length, where).toBe(
       new Set([...campaign.staffIds, ...campaign.volunteerIds]).size,
     );
     return;

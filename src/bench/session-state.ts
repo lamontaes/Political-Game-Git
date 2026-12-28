@@ -6,7 +6,6 @@ import type { Director } from "../director/ledger";
 import type { BenchPlayer } from "./player";
 import { type Conversation, openConversation } from "../director/conversation";
 import { type BenchFilingVisit } from "./filing";
-import type { SpeechBuild } from "../director/speech-builder";
 import { type LoadingStory } from "./loading";
 import type { openingFrames } from "./opening";
 import { openingArrivalMinute } from "../director/opening-evening";
@@ -53,8 +52,6 @@ export interface ServerState {
   /** The election nights each player has watched, and the mornings they canvassed. */
   nightsWatched: Set<string>;
   canvassedOn: Set<string>;
-  /** The speech the player is building, one part at a time. */
-  speechBuild: SpeechBuild | undefined;
   /** What the loading screen plays, from the world being built (loading.ts). */
   loadingPeek: LoadingStory | null;
   /** The loading card's dry lines for the build in progress, with its place said in them. */
@@ -86,7 +83,6 @@ export const state: ServerState = {
   tapped: undefined,
   nightsWatched: new Set<string>(),
   canvassedOn: new Set<string>(),
-  speechBuild: undefined,
   loadingPeek: null,
   loadingLines: null,
   buildProgress: { stage: "done", done: 0, total: 0 },
@@ -256,7 +252,11 @@ function outingNow(current: CoreState, id: PersonId) {
     state.outing = undefined;
     return undefined;
   }
-  return withTalkable(current, id, outingScene(current, id, outing, waiting));
+  return withTalkable(
+    current,
+    id,
+    outingScene(current, id, outing, waiting, at.minuteOfDay),
+  );
 }
 
 /** The people a campaign day met, as the screen shows them right after it: whoever has something to say can be talked to. */
@@ -266,10 +266,11 @@ export function goOutWith(
   outing: Omit<CampaignOuting, "date">,
 ) {
   state.visit = undefined;
-  state.outing = { ...outing, date: playerNowV1(current, id).date };
+  const { date, minuteOfDay } = playerNowV1(current, id);
+  state.outing = { ...outing, date };
   const open = outingNow(current, id);
   if (open) return open;
-  const scene = outingScene(current, id, outing, new Set());
+  const scene = outingScene(current, id, outing, new Set(), minuteOfDay);
   return {
     ...scene,
     people: scene.people.map((person) => ({ ...person, talkable: false })),

@@ -663,6 +663,10 @@ export interface CampaignLogEntry {
   readonly yes?: number;
   readonly warmer: number;
   readonly cooler: number;
+  /** Who went, for a volunteer's day of doors. */
+  readonly actorId?: string;
+  /** The people it reached or asked, each once, with the answer they gave where one was asked for and kept. */
+  readonly people: readonly { readonly id: string; readonly yes?: boolean }[];
 }
 
 /**
@@ -706,19 +710,30 @@ export function campaignLog(
     date >= from && (!electionDate || date <= electionDate);
   const days = new Map<
     string,
-    { date: string; act: string; voters: Map<string, number> }
+    {
+      date: string;
+      act: string;
+      actorId?: string;
+      voters: Map<string, number>;
+      answers: Map<string, boolean>;
+    }
   >();
   for (const row of api
     .moduleState(CAMPAIGNS_MODULE_ID)
     .table("causes")
     .query("byCandidate", [filing.personId]) as unknown as CauseRow[]) {
     if (!inWindow(row.date) || NOT_THE_CAMPAIGNS_OWN.has(row.act)) continue;
-    const key = `${row.date}:${row.act}`;
+    // Each volunteer's day of doors is their own.
+    const actorId = row.act === "volunteer-door" ? row.actorId : undefined;
+    const key = `${row.date}:${row.act}:${actorId ?? ""}`;
     const day = days.get(key) ?? {
       date: row.date,
       act: row.act,
+      ...(actorId ? { actorId } : {}),
       voters: new Map<string, number>(),
+      answers: new Map<string, boolean>(),
     };
+    if (row.asked) day.answers.set(row.voterId, row.asked.yes);
     day.voters.set(
       row.voterId,
       (day.voters.get(row.voterId) ?? 0) + (row.warmthAfter - row.warmthBefore),
@@ -726,21 +741,34 @@ export function campaignLog(
     days.set(key, day);
   }
   const entries: CampaignLogEntry[] = [...days.values()].map(
-    ({ date, act, voters }) => ({
+    ({ date, act, actorId, voters, answers }) => ({
       date,
       act,
+      ...(actorId ? { actorId } : {}),
+      people: [...voters.keys()].map((id) => {
+        const yes = answers.get(id);
+        return { id, ...(yes === undefined ? {} : { yes }) };
+      }),
       reached: voters.size,
       warmer: [...voters.values()].filter((d) => d > 0).length,
       cooler: [...voters.values()].filter((d) => d < 0).length,
     }),
   );
   // The endorsement asks the candidate made: each person asked, and who said yes.
-  const asks = new Map<string, { asked: number; yes: number }>();
+  const asks = new Map<
+    string,
+    { asked: number; yes: number; people: { id: string; yes?: boolean }[] }
+  >();
   for (const row of endorsementsOf(api, filingId)) {
     if (row.askerId !== filing.personId || !inWindow(row.date)) continue;
-    const day = asks.get(row.date) ?? { asked: 0, yes: 0 };
+    const day = asks.get(row.date) ?? { asked: 0, yes: 0, people: [] };
     day.asked += 1;
-    if (row.answer === "yes" || row.answer === "withdrawn") day.yes += 1;
+    const yes = row.answer === "yes" || row.answer === "withdrawn";
+    if (yes) day.yes += 1;
+    day.people.push({
+      id: row.speakerId,
+      ...(row.answer === "asked" ? {} : { yes }),
+    });
     asks.set(row.date, day);
   }
   for (const [date, day] of asks)
@@ -751,6 +779,7 @@ export function campaignLog(
       yes: day.yes,
       warmer: 0,
       cooler: 0,
+      people: day.people,
     });
   // The polls the campaign paid for: the people the poll reached.
   const campaignId = campaignFor(api, filingId).id;
@@ -763,8 +792,11 @@ export function campaignLog(
         date: poll.date,
         act: "poll",
         reached: poll.contacted,
+        // How many of them named this candidate.
+        yes: poll.answers[filing.personId] ?? 0,
         warmer: 0,
         cooler: 0,
+        people: [],
       });
   return entries.sort(
     (a, b) => b.date.localeCompare(a.date) || a.act.localeCompare(b.act),

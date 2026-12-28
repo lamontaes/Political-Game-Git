@@ -96,16 +96,18 @@ describe("the campaign board's log", () => {
         campaignView(core, playerId).campaigns.find(
           (c) => c.filing.id === filingId,
         ) as unknown as {
-          log: {
+          done: {
             date: string;
             act: string;
             yes?: number;
             reached: number;
             warmer: number;
             cooler: number;
+            no?: number;
+            people: { personId: string; yes?: boolean }[];
           }[];
         }
-      ).log;
+      ).done;
     // Nothing done yet: nothing on the log.
     expect(log(), where).toEqual([]);
 
@@ -129,8 +131,26 @@ describe("the campaign board's log", () => {
       new Set(rows.filter((r) => r.act === "door").map((r) => r.voterId)).size,
     );
 
+    // Each person met is named once with the answer they gave the player, and the two counts are
+    // those answers. Someone who gave none is in neither.
+    const answered = doors!.people.filter((p) => p.yes !== undefined);
+    expect(
+      doors!.people.map((p) => p.personId).sort(),
+      `${where}: ${JSON.stringify(doors)}`,
+    ).toEqual(
+      [
+        ...new Set(rows.filter((r) => r.act === "door").map((r) => r.voterId)),
+      ].sort(),
+    );
+    expect(
+      answered.length,
+      `${where}: no door's answer was kept`,
+    ).toBeGreaterThan(0);
+    expect(doors!.yes, where).toBe(answered.filter((p) => p.yes).length);
+    expect(doors!.no, where).toBe(answered.filter((p) => !p.yes).length);
+
     // An endorsement ask is a line too: who was asked and how many said yes, from the endorsement rows.
-    campaignAct(core, playerId, { filingId, kind: "endorsement" });
+    campaignAct(core, playerId, { filingId, kind: "endorsement" }, 12 * 60);
     const asks = endorsementsOf(api, filingId).filter(
       (r) => r.askerId === playerId && r.date === first,
     );

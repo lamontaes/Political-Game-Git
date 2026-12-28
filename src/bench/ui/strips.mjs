@@ -17,13 +17,24 @@ const JOURNAL_DROP_CAP = 120;
 
 /**
  * A section: its header strip (`depth` 1 to 5 sets how deep the strip's
- * bronze runs, lit first and deeper down the screen) over `nodes`.
+ * bronze runs, lit first and deeper down the screen) over `nodes`. `title` is
+ * its name, or `{ name, note }` with a short fact under the name (a day, what is left).
  */
 export function stripSection(depth, title, ...nodes) {
+  const { name, note } = typeof title === "string" ? { name: title } : title;
   return el(
     "section",
     { className: `sec strips dp${depth}` },
-    el("h3", { className: "sechead", textContent: title }),
+    el(
+      "h3",
+      { className: "sechead" },
+      name,
+      ...[note ?? []]
+        .flat()
+        .map((text) =>
+          el("span", { className: "sec-note", textContent: text }),
+        ),
+    ),
     el("div", { className: "secbody" }, ...nodes),
   );
 }
@@ -217,7 +228,7 @@ export function peopleSentence(people) {
   return line;
 }
 
-/** Typed rows with a dot leader from the label to the figure: `rows` are { label, value }; a value may be a node (a name that opens its card). `oneLine` keeps each label and figure whole on its row, for a date and a name that must not break. */
+/** Typed rows with a dot leader from the label to the figure: `rows` are { label, value }; a value may be a node (a name that opens its card). `oneLine` keeps each label and figure whole, for a date and a name that must not break: one too long to share the row takes the next. */
 export function dotRows(rows, { oneLine = false } = {}) {
   return el(
     "div",

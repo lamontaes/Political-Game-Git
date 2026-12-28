@@ -5,7 +5,7 @@
 // On the bench (npm run bench) at 1440x900: a grown resident in a drawn world
 // files for the first office its records allow once filing opens, gathers the
 // petition's signatures at the doors, and the world runs until an outlet
-// invites them to the race's debate. The trail's Debate invitation tile then
+// invites them to the race's debate. The Campaign board's invitation then
 // offers Accept and Decline; Accept, and the next days play the sitting.
 // A draw where no outlet invites the player is passed over by name, six draws
 // at most (skill drawn-place-tests). Screenshots go to the first argument.
@@ -13,7 +13,7 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { finishTalk } from "../../support/start-life.mjs";
-import { openCampaignTrail } from "../../support/campaign-trail.mjs";
+import { openCampaign } from "../../support/campaign-board.mjs";
 
 const base = `http://localhost:${process.env.BENCH_PORT ?? 3000}`;
 const [shots] = process.argv.slice(2);
@@ -164,7 +164,9 @@ try {
           cap: toElection,
         },
       });
-    const invited = (await campaign())?.debates?.[0];
+    const invited = (await campaign())?.comingUp.find(
+      (row) => row.kind === "debate",
+    );
     if (!invited) {
       const c = await campaign();
       passedOver.push(
@@ -185,16 +187,10 @@ try {
     `${where}: invited to ${invited.id} on ${invited.date}; passed over: ${passedOver.join("; ") || "none"}`,
   );
   await backToPlay();
-  const words = (await (await fetch(`${base}/api/controls`)).json()).debate;
-  const tile = async () => {
-    await openCampaignTrail(page);
-    await page
-      .locator("#sheet-body .travel-tile", { hasText: words.title })
-      .first()
-      .click();
-  };
-  await tile();
+  await openCampaign(page);
   const accept = page.locator('[data-testid="debate-accept"]');
+  const answer = page.locator('[data-testid="debate-answer"]');
+  await answer.first().click();
   await accept.waitFor();
   assert.ok(
     await page.locator('[data-testid="debate-decline"]').isVisible(),
@@ -203,12 +199,8 @@ try {
   await shot("1-invitation");
   await accept.click();
   await page.waitForTimeout(800);
-  await tile();
-  await page
-    .locator("#sheet-body .campaign", { hasText: words.accepted })
-    .first()
-    .waitFor();
-  assert.equal(await accept.count(), 0, `${where}: Accept still offered`);
+  await openCampaign(page);
+  assert.equal(await answer.count(), 0, `${where}: Answer them still offered`);
   await shot("2-accepted");
   // The days go on: the director stages the sitting from the accepted record.
   let sat = false;
@@ -224,7 +216,10 @@ try {
       const close = page.locator("#sheet-close");
       if (await close.isVisible().catch(() => false)) await close.click();
       // A day at a time, as a player waits for the debate's day.
-      if (await resume.isVisible().catch(() => false)) await resume.click();
+      // Continue can go between the look and the press, when the next scene lands on its own: that
+      // press is let go and the page is read again (the shared board helper does the same).
+      if (await resume.isVisible().catch(() => false))
+        await resume.click({ timeout: 5000 }).catch(() => {});
       else await page.locator("#day").click();
       await page.waitForTimeout(1500);
     }
@@ -232,7 +227,7 @@ try {
     const left = (
       await json(`/api/campaign?id=${encodeURIComponent(life.personId)}`)
     ).campaigns
-      .flatMap((c) => c.debates ?? [])
+      .flatMap((c) => c.comingUp)
       .some((d) => d.id === invited.id);
     sat = !left;
     if (sat) log(`the debate was held by ${life.date}`);

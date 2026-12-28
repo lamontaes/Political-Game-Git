@@ -604,10 +604,10 @@
     "title": "Speech built four parts at a time",
     "date": "Oct 14",
     "quote": "the player composes a speech by picking one of four parts at a time, as Suzerain does.",
-    "source": "OD:192",
+    "source": "OD:2882",
     "kind": "screen",
     "types": [],
-    "why": "speech builder control"
+    "why": "the player picks each part from the writers' pages"
   },
   {
     "section": "Campaign season",

@@ -35,6 +35,11 @@ import {
 } from "../../../src/bench/campaign";
 import { townResidentsByCash } from "../../support/resident-adults-test-kit";
 
+/** The debates waiting under Coming up. */
+const debatesOf = (
+  view: ReturnType<typeof campaignView>["campaigns"][number],
+) => view.comingUp.flatMap((row) => (row.kind === "debate" ? [row] : []));
+
 const runSeed =
   process.env.GOLDEN_PATH_SEED ??
   createHash("sha256").update(`debate-answer:${Date.now()}`).digest("hex");
@@ -147,7 +152,7 @@ it("lists the invited debate for the player, who answers it, and it is held with
     const view = campaignView(core, pair.you.personId).campaigns.find(
       (c) => c.filing.id === pair!.you.id,
     );
-    const invited = view?.debates[0];
+    const invited = view && debatesOf(view)[0];
     if (!invited || !invited.questions.length) {
       tried.push(
         `${where}: ${contest.id} on the ballot after ${weeksWaited} weeks, but no outlet invited the player to a debate by ${core.date}`,
@@ -178,9 +183,11 @@ it("lists the invited debate for the player, who answers it, and it is held with
       invitation?.facts?.reporterId ?? sitting?.personIds[1],
     );
     expect(debatesIn(api, contest.id)[0]!.status, where).toBe("invited");
-    const page = campaignView(core, pair.you.personId)
-      .campaigns.find((c) => c.filing.id === pair!.you.id)!
-      .debates.find((d) => d.id === invited.id);
+    const page = debatesOf(
+      campaignView(core, pair.you.personId).campaigns.find(
+        (c) => c.filing.id === pair!.you.id,
+      )!,
+    ).find((d) => d.id === invited.id);
     expect(page?.accepted, where).toBe(true);
     // Said once: a second press finds nothing waiting.
     expect(() => debateAccept(core, pair!.you.personId, invited.id)).toThrow(
@@ -217,9 +224,11 @@ it("lists the invited debate for the player, who answers it, and it is held with
     ).toEqual(answers.map((a) => a.position));
     // It is no longer waiting on the player's sheet.
     expect(
-      campaignView(core, pair.you.personId)
-        .campaigns.find((c) => c.filing.id === pair!.you.id)!
-        .debates.some((d) => d.id === invited.id),
+      debatesOf(
+        campaignView(core, pair.you.personId).campaigns.find(
+          (c) => c.filing.id === pair!.you.id,
+        )!,
+      ).some((d) => d.id === invited.id),
       where,
     ).toBe(false);
     // Someone else cannot answer it.

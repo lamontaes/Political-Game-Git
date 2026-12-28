@@ -11,6 +11,8 @@ import { campaignDay, outingScene } from "../campaign";
 import { pollingScene } from "../polling";
 import type { Route } from "../session-state";
 import { requireCore, state } from "../session-state";
+import { playerNowV1 } from "../../core2/player-stops-v1";
+import type { PersonId } from "../../core2/types";
 
 export const electionsRoutes: readonly Route[] = [
   {
@@ -138,6 +140,8 @@ export const electionsRoutes: readonly Route[] = [
               state.player.personId,
               { kind: "canvass", met: result.met },
               new Set(),
+              playerNowV1(requireCore(), state.player.personId as PersonId)
+                .minuteOfDay,
             )
           : null,
       });

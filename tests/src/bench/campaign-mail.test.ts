@@ -163,11 +163,16 @@ it("mail spends what the player set on mailers and reaches the households it buy
   const perPiece = unitPrice(api, "mailer-print") + unitPrice(api, "postage");
 
   // With nothing raised, mail buys nothing.
-  const empty = campaignAct(core, personId, {
-    filingId: id,
-    kind: "mail",
-    amountMinor: 50 * perPiece,
-  }) as { reached: number; spentMinor: number };
+  const empty = campaignAct(
+    core,
+    personId,
+    {
+      filingId: id,
+      kind: "mail",
+      amountMinor: 50 * perPiece,
+    },
+    12 * 60,
+  ) as { reached: number; spentMinor: number };
   expect(empty.spentMinor, where).toBe(0);
   expect(empty.reached, where).toBe(0);
 
@@ -178,11 +183,16 @@ it("mail spends what the player set on mailers and reaches the households it buy
     Math.floor((core.people.get(personId)?.liquidMinor ?? 0) / 2),
   );
   const [, gifts] = campaignPayments(() =>
-    campaignAct(core, personId, {
-      filingId: id,
-      kind: "contribute",
-      amountMinor: put,
-    }),
+    campaignAct(
+      core,
+      personId,
+      {
+        filingId: id,
+        kind: "contribute",
+        amountMinor: put,
+      },
+      12 * 60,
+    ),
   );
   // The player's own gift is one journal entry; its money record was let go
   // once it posted, and dev mode's trace from the player's receipt says so in
@@ -214,11 +224,16 @@ it("mail spends what the player set on mailers and reaches the households it buy
   const before = campaignFor(api, id);
   const [sent, payments] = campaignPayments(
     () =>
-      campaignAct(core, personId, {
-        filingId: id,
-        kind: "mail",
-        amountMinor: amount,
-      }) as { reached: number; spentMinor: number; causes: CauseRow[] },
+      campaignAct(
+        core,
+        personId,
+        {
+          filingId: id,
+          kind: "mail",
+          amountMinor: amount,
+        },
+        12 * 60,
+      ) as { reached: number; spentMinor: number; causes: CauseRow[] },
   );
   const after = campaignFor(api, id);
   // Whole mailers, as many as the town's share of the amount buys: never more.
@@ -260,11 +275,16 @@ it("mail spends what the player set on mailers and reaches the households it buy
 
   // Asking for more than the campaign holds spends no more than it holds.
   const left = after.raisedMinor - after.spentMinor;
-  const big = campaignAct(core, personId, {
-    filingId: id,
-    kind: "mail",
-    amountMinor: left * 10 + perPiece,
-  }) as { spentMinor: number };
+  const big = campaignAct(
+    core,
+    personId,
+    {
+      filingId: id,
+      kind: "mail",
+      amountMinor: left * 10 + perPiece,
+    },
+    12 * 60,
+  ) as { spentMinor: number };
   expect(big.spentMinor, where).toBeLessThanOrEqual(left);
   const end = campaignFor(api, id);
   expect(end.raisedMinor - end.spentMinor, where).toBeGreaterThanOrEqual(0);
@@ -308,6 +328,6 @@ it("offers the house party by its control word and runs the engine's donor meeti
     out.calls.reduce((t, c) => t + c.givenMinor, 0),
   );
   // Seen in the host's home, the people in the room around the candidate.
-  const scene = outingScene(core, personId, out, new Set());
+  const scene = outingScene(core, personId, out, new Set(), 16 * 60);
   expect(scene.people.length + scene.more, where).toBeGreaterThan(0);
 });

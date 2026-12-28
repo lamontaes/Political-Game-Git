@@ -80,7 +80,7 @@
     },
     "conversation.reply-reach": {
       "class": "no trigger (player only)",
-      "why": "Read only to rank the replies offered to the player in a conversation the player opens (src/director/conversation.ts:2003, :2036) and in the player's speech builder (src/director/speech-builder.ts:281, from src/bench/campaign.ts).",
+      "why": "Read only to rank the replies offered to the player in a conversation the player opens (src/director/conversation.ts:2003, :2036).",
       "fix": "Player-only by design; covered by the player's conversations."
     },
     "scene-talk.move": {

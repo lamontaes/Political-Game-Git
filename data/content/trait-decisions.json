@@ -2058,10 +2058,6 @@
       "why": "The officeholder's own-choice desk rule: a registered copy (SG-OFFICE-desk-rule-copy) of the legislature.sign-or-veto decision listed above, scored through the same table."
     },
     {
-      "site": "src/director/speech-builder.ts",
-      "why": "Reads the listed decision conversation.reply-reach to order a speech's choices longer or shorter by the speaker's own bent; it adds no decision of its own."
-    },
-    {
       "site": "src/core2/past-work.ts",
       "why": "The pre-start run of a person's working life (history from the birth year) reads the leans of the jobs engine's own decisions (jobs.value-worker and the worker's chooser kinds) at a coarse quarterly step; those decisions are the rows, and the run decides no choice of its own."
     }

@@ -27,6 +27,10 @@ import { stripSection, nameLink } from "./strips.mjs";
  *   `more` and `actions` as a row of buttons (Play as).
  * - `saved`: a saved life, its own strip screen: the name over a bust,
  *   `note` (the game's date) and `actions` (Load).
+ * - `head`: the head over the name, at the top of a column of what they say
+ *   (Where I stand); a button when `onOpen` is given.
+ * - `beside`: the bust to the chest with the name beside it, then `figure` large, or `line` and
+ *   `note` under the name (the Campaign page); a button when `onOpen` is given.
  */
 export function personCard(
   person,
@@ -42,6 +46,8 @@ export function personCard(
   if (layout === "leader") return leaderCard(person, note);
   if (layout === "section")
     return sectionCard(person, { heading, actions, column });
+  if (layout === "head") return headCard(person);
+  if (layout === "beside") return besideCard(person, note);
   if (layout === "saved")
     return el(
       "div",
@@ -116,6 +122,42 @@ function leaderCard(person, note) {
       ...(note ? [el("p", { className: "intro", textContent: note })] : []),
     ),
   );
+}
+
+function headCard(person) {
+  const parts = [
+    drawFace(person.face, { shape: "head" }),
+    el("b", { textContent: person.name }),
+  ];
+  if (!person.onOpen) return el("div", { className: "head-card" }, ...parts);
+  const card = makeButton({ className: "head-card" }, ...parts);
+  card.addEventListener("click", person.onOpen);
+  return card;
+}
+
+function besideCard(person, note) {
+  const parts = [
+    drawFace(person.face, { shape: "bust-small", alt: person.name }),
+    el(
+      "span",
+      { className: "beside-text" },
+      el("b", { textContent: person.name }),
+      ...(person.figure === undefined
+        ? []
+        : [
+            el("span", {
+              className: "beside-figure",
+              textContent: String(person.figure),
+            }),
+          ]),
+      ...lineNode(person.line, "beside-line"),
+      ...lineNode(note, "beside-note"),
+    ),
+  ];
+  if (!person.onOpen) return el("div", { className: "beside-card" }, ...parts);
+  const card = makeButton({ className: "beside-card" }, ...parts);
+  card.addEventListener("click", person.onOpen);
+  return card;
 }
 
 function sectionCard(person, { heading, actions, column }) {

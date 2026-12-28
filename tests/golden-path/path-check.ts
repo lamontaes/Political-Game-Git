@@ -277,7 +277,7 @@ const lives = new Set<string>();
 const stillMe = () => lives.add(player.personId ?? me);
 
 /**
- * One outing on the campaign trail, where the records offer it, its hours off
+ * One outing on the campaign, where the records offer it, its hours off
  * the same clock the play screen spends them from. Null where it is not offered.
  */
 function outing(filingId: string, kind: string) {
@@ -618,11 +618,16 @@ function stand(enterable: Enterable): {
       go("donor-meeting");
       const free = freeMinor(campaignFor(api, filing.id));
       if (free > 0 && petitionCirculating(api, filing.id))
-        campaignAct(w.core, me, {
-          filingId: filing.id,
-          kind: "circulators",
-          amountMinor: free,
-        });
+        campaignAct(
+          w.core,
+          me,
+          {
+            filingId: filing.id,
+            kind: "circulators",
+            amountMinor: free,
+          },
+          12 * 60,
+        );
     }
     if (w.core.date >= due) {
       liveUntil(addDays(makeIsoDate(due), 1));

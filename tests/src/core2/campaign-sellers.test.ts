@@ -168,11 +168,16 @@ for (const place of [
       if (filingId) break;
     }
     expect(filingId, `${place.name}: nobody could file`).not.toBeNull();
-    campaignAct(core, candidate.id, {
-      filingId: filingId!,
-      kind: "contribute",
-      amountMinor: Math.floor(candidate.liquidMinor / 2),
-    });
+    campaignAct(
+      core,
+      candidate.id,
+      {
+        filingId: filingId!,
+        kind: "contribute",
+        amountMinor: Math.floor(candidate.liquidMinor / 2),
+      },
+      12 * 60,
+    );
     // First, a hall bought from a business in town: its cash rises through the
     // journal and the sale is noticed as any customer's is (sales tax reads it).
     const sales: { sellerId: string; paidMinor: number; kind: string }[] = [];

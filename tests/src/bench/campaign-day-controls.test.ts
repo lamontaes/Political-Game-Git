@@ -33,6 +33,7 @@ import {
   campaignView,
   outingScene,
 } from "../../../src/bench/campaign";
+import { campaignParameter } from "../../../src/core2/campaign-data";
 import controls from "../../../src/bench/data/controls.json" with { type: "json" };
 import { townResidentsByCash } from "../../support/resident-adults-test-kit";
 
@@ -157,9 +158,10 @@ function checkCanvass(
   );
   if (voters.size > 0) {
     expect(new Set(taken.met), where).toEqual(voters);
-    expect(outingScene(core, personId, taken, new Set()).place, where).toMatch(
-      /^door-knocking-/,
-    );
+    expect(
+      outingScene(core, personId, taken, new Set(), 16 * 60).place,
+      where,
+    ).toMatch(/^door-knocking-/);
   } else {
     expect(taken.met, `no one met when nobody answered: ${where}`).toEqual([]);
     expect(taken.households, where).toEqual([]);
@@ -208,6 +210,10 @@ function play(
   expect(view.outings.find((c) => c.outing === "doors")!.available, where).toBe(
     true,
   );
+  // A poll's price is a number in cents beside the people it asks, never a sentence.
+  expect(view.pollMinor, where).toBe(
+    view.pollSample * campaignParameter("pollCostPerInterviewMinor"),
+  );
   // Each outing is a button on the campaign board (one click, owner Dec 1, P47 and P51): one that
   // is out of reach today carries the reason the board words on hover.
   for (const choice of view.outings)
@@ -238,15 +244,20 @@ function play(
   const after = campaignView(core, personId).campaigns.find(
     (c) => c.filing.id === filing.id,
   )!;
-  expect(after.campaign.doors, where).toBe(taken.doorsKnocked);
-  // Where the race stands says how many voters the doors reached, in the engine's words.
-  const saidReached = Number(
-    /(\d+) voters/.exec(after.standing[0] ?? "")?.[1] ?? Number.NaN,
-  );
+  // What I've done keeps the day: everyone the doors reached, and a yes or a no from each one asked.
+  const kept = after.done.find((row) => row.act === "door");
   expect(
-    saidReached,
-    `the voters reached, in the standing "${after.standing[0]}": ${where}`,
-  ).toBeGreaterThanOrEqual(taken.reached);
+    kept?.reached ?? 0,
+    `voters reached, in What I've done: ${where}`,
+  ).toBe(taken.met.length);
+  if (kept) {
+    const answers = kept.people.filter((p) => "yes" in p);
+    expect(
+      answers.map((p) => p.personId).sort(),
+      `who answered the ask, in What I've done: ${where}`,
+    ).toEqual([...taken.met].sort());
+    expect((kept.yes ?? 0) + (kept.no ?? 0), where).toBe(answers.length);
+  }
 
   // An interview asked of an outlet that covers the race writes the engine's own interview row.
   const interview = view.outings.find((c) => c.outing === "interview")!;
@@ -310,11 +321,16 @@ function play(
     )!;
     if (short.kind === "event") {
       const need = short.facts.venuePriceMinor - short.facts.cashMinor;
-      const given = campaignAct(core, personId, {
-        filingId: filing.id,
-        kind: "contribute",
-        amountMinor: need,
-      }).answers[0]!.givenMinor;
+      const given = campaignAct(
+        core,
+        personId,
+        {
+          filingId: filing.id,
+          kind: "contribute",
+          amountMinor: need,
+        },
+        12 * 60,
+      ).answers[0]!.givenMinor;
       expect(given, `own money in: ${where}`).toBeLessThanOrEqual(need);
       if (given === need)
         expect(

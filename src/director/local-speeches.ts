@@ -36,7 +36,6 @@ import {
   planSpeech,
   type OutlineSpeaker,
   type PlannedPoint,
-  type SpeechPlan,
 } from "./speech-outline";
 import {
   tellingOfPlan,
@@ -180,8 +179,6 @@ export function campaignSpeechTelling(
   candidateId: PersonId,
   officeId: string,
   party: string | null,
-  /** A speech the player builds part by part: the questions it leads on, and which of its draws to tell. */
-  draft?: { readonly lead?: readonly string[]; readonly draw?: number },
 ): AddressTelling | null {
   const api = coreAPI(core);
   const office = officeOf(core, officeId);
@@ -192,7 +189,7 @@ export function campaignSpeechTelling(
   // takes them from there. Only a candidate with no filing for the seat (an
   // official speaking on the stump) has them chosen from their views.
   const filed = standingFiling(core, candidateId);
-  const filedOn =
+  const platform =
     filed && filed.contest.officeId === officeId && filed.filing.platform.length
       ? filed.filing.platform.map((entry) =>
           entry.slice(P.zero, entry.lastIndexOf("=")),
@@ -203,11 +200,6 @@ export function campaignSpeechTelling(
           party,
           contestPositions(api, { officeId }),
         ).map((row) => row.question);
-  const lead = draft?.lead ?? [];
-  const platform = [
-    ...lead,
-    ...filedOn.filter((question) => !lead.includes(question)),
-  ];
   const speaker: OutlineSpeaker = {
     person,
     jurisdiction: office.jurisdiction,
@@ -224,9 +216,6 @@ export function campaignSpeechTelling(
     planSpeech(core, "campaign-speech", speaker),
     `campaign-speech:${core.date}:${candidateId}`,
   );
-  const momentKey = draft
-    ? `${telling.input.momentKey}:${lead.join("+")}:${draft.draw ?? P.zero}`
-    : telling.input.momentKey;
   // Whether the candidate holds the seat they run for, from the seat's
   // serving term: an incumbent runs on the record, a challenger against it.
   const held = townSeats(api).find(
@@ -237,7 +226,6 @@ export function campaignSpeechTelling(
     ...telling,
     input: {
       ...telling.input,
-      momentKey,
       facts: {
         ...telling.input.facts,
         [side]: {
@@ -276,31 +264,6 @@ export interface HeardSpeech {
   readonly sourceRecordIds: readonly string[];
   /** The speech is the scene's opening line itself (a floor speech is what the member rose to say), so the scene's own opening is not said too. */
   readonly opens: boolean;
-}
-
-/**
- * One draw of a candidate's stump speech for the race they are running in,
- * told by the one outline planner, leading on the questions given: the
- * player's speech offers its parts from these (src/director/speech-builder.ts).
- * Null where they run in no race or a required section cannot be said.
- */
-export function stumpDraft(
-  core: CoreState,
-  candidateId: PersonId,
-  lead: readonly string[],
-  draw: number,
-): { sentences: OpeningSentence[]; plan: SpeechPlan } | null {
-  const race = standingFiling(core, candidateId);
-  if (!race) return null;
-  const telling = campaignSpeechTelling(
-    core,
-    candidateId,
-    race.contest.officeId,
-    race.filing.party ?? null,
-    { lead, draw },
-  );
-  const sentences = telling ? toldSentences(telling) : null;
-  return telling && sentences ? { sentences, plan: telling.plan } : null;
 }
 
 /** The race a candidate is running in on this day: their latest filing still standing, and its contest. */

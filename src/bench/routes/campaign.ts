@@ -8,15 +8,13 @@ import {
   answerAsk,
   campaignAct,
   setPlatform,
-  speechBegin,
-  speechView,
-  speechPick,
   speechGive,
   campaignDay,
   campaignDayHours,
   debateAnswer,
   debateAccept,
 } from "../campaign";
+import { speechHour } from "../campaign-page";
 import type { PersonId } from "../../core2/types";
 import {
   counterOpening,
@@ -38,6 +36,9 @@ import {
   state,
 } from "../session-state";
 
+/** The minute on the player's clock: before the day's first act, the minute that day starts. */
+const clockNow = () => shownMinute() ?? state.player!.dayStartMinute();
+
 export const campaignRoutes: readonly Route[] = [
   {
     match: ({ request, url }) =>
@@ -49,11 +50,16 @@ export const campaignRoutes: readonly Route[] = [
       // morning's own screen has the last doors to knock on.
       const held =
         state.player?.personId === id && state.player.electionMorningOpen;
+      // Why no speech can be given at this hour, when none can.
+      const speechHeld = state.player
+        ? (speechHour(requireCore(), clockNow()) ?? null)
+        : null;
       send(
         200,
         held
           ? {
               ...view,
+              speechHeld,
               campaigns: view.campaigns.map((row) => ({
                 ...row,
                 outings: row.outings.map((outing) => ({
@@ -62,7 +68,7 @@ export const campaignRoutes: readonly Route[] = [
                 })),
               })),
             }
-          : view,
+          : { ...view, speechHeld },
       );
       return;
     },
@@ -138,7 +144,7 @@ export const campaignRoutes: readonly Route[] = [
       return;
     },
   },
-  // One stand on the player's platform, set or taken off (the Platform page).
+  // One stand on the player's platform, set or taken off (Where I stand).
   {
     match: ({ request, url }) =>
       request.method === "POST" && url.pathname === "/api/campaign/platform",
@@ -164,58 +170,49 @@ export const campaignRoutes: readonly Route[] = [
         Number(url.searchParams.get(key)) || undefined;
       send(
         200,
-        campaignAct(requireCore(), state.player.personId, {
-          filingId: url.searchParams.get("filingId") ?? "",
-          kind: url.searchParams.get("kind") ?? "",
-          amountMinor: number("amountMinor"),
-          sampleSize: number("sampleSize"),
-        }),
+        campaignAct(
+          requireCore(),
+          state.player.personId,
+          {
+            filingId: url.searchParams.get("filingId") ?? "",
+            kind: url.searchParams.get("kind") ?? "",
+            amountMinor: number("amountMinor"),
+            sampleSize: number("sampleSize"),
+          },
+          clockNow(),
+        ),
       );
       return;
     },
   },
   {
     match: ({ request, url }) =>
-      request.method === "POST" &&
-      url.pathname === "/api/campaign/speech/begin",
-    run: async ({ send }) => {
-      if (!state.player?.personId) throw new Error("Choose a resident first.");
-      state.speechBuild = speechBegin(requireCore(), state.player.personId);
-      send(200, speechView(state.speechBuild));
-      return;
-    },
-  },
-  {
-    match: ({ request, url }) =>
-      request.method === "POST" && url.pathname === "/api/campaign/speech/pick",
-    run: async ({ url, send }) => {
-      if (!state.speechBuild) throw new Error("No speech is being built.");
-      state.speechBuild = speechPick(
-        requireCore(),
-        state.speechBuild,
-        url.searchParams.get("key") ?? "",
-      );
-      send(200, speechView(state.speechBuild));
-      return;
-    },
-  },
-  {
-    match: ({ request, url }) =>
-      request.method === "POST" && url.pathname === "/api/campaign/speech/give",
+      request.method === "POST" && url.pathname === "/api/campaign/speech",
     run: async ({ url, send }) => {
       if (!state.player?.personId) throw new Error("Choose a resident first.");
-      if (!state.speechBuild) throw new Error("No speech is being built.");
-      const given = speechGive(
-        requireCore(),
-        state.player.personId,
-        state.speechBuild,
-        {
-          filingId: url.searchParams.get("filingId") ?? "",
-          venue: url.searchParams.get("venue") ?? "",
-        },
-      );
-      state.speechBuild = undefined;
-      send(200, given);
+      // A fresh clock lives to its morning first, so the speech is kept under the day it is given.
+      const began = state.player.beginDay(0);
+      const day = began
+        ? { packet: began.packet, names: namesFor(began.packet) }
+        : {};
+      // The night came first: someone who died in it speaks to nobody.
+      if (!requireCore().people.get(state.player.personId)?.alive) {
+        send(200, day);
+        return;
+      }
+      send(200, {
+        ...day,
+        ...speechGive(
+          requireCore(),
+          state.player.personId,
+          {
+            filingId: url.searchParams.get("filingId") ?? "",
+            question: url.searchParams.get("question") ?? "",
+            venue: url.searchParams.get("venue") ?? "",
+          },
+          clockNow(),
+        ),
+      });
       return;
     },
   },

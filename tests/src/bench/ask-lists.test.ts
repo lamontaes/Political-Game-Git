@@ -131,7 +131,12 @@ describe("the ask lists", () => {
 
     // The endorsement ask the player makes reads the same list.
     const endorsed = (
-      campaignAct(core, playerId, { filingId, kind: "endorsement" }) as {
+      campaignAct(
+        core,
+        playerId,
+        { filingId, kind: "endorsement" },
+        12 * 60,
+      ) as {
         answers: { personId: string }[];
       }
     ).answers.map((a) => a.personId);

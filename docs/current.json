@@ -396,7 +396,7 @@
     },
     {
       "old": "src/english/speech-stage-words.ts",
-      "now": "src/director/speech-builder.ts, which reads the campaign-speech telling through stumpDraft",
+      "now": "nothing builds a speech from parts any more: the player gives a speech on one stand they set (speechGive in src/bench/campaign.ts, src/bench/ui/give-speech-screen.mjs); a rival's campaign speech is told by src/director/local-speeches.ts",
       "when": "2026-12-07",
       "why": "Slim-down: read only the deleted speech-stages bank."
     },
@@ -408,7 +408,7 @@
     },
     {
       "old": "data/english/parts/speech-stages.json",
-      "now": "the outline banks data/english/parts/outline*.json, through stumpDraft in src/director/local-speeches.ts",
+      "now": "the outline banks data/english/parts/outline*.json, read by src/director/local-speeches.ts for the speeches other people give",
       "when": "2026-12-07",
       "why": "Slim-down: the player's stump speech is drawn from the campaign-speech outline row; nothing else read this bank."
     },
@@ -1377,6 +1377,24 @@
       "now": "deleted with the bank lines it asserted (owner, Nov 17: delete everything the engine did not write); restore it from commit b9f4d4a247b8189dd4c97a2935ae002f9c0da5ab",
       "when": "2026-11-18",
       "why": "Both cases read the first speech part the planner offers from the opening-speech bank; with that bank cut to its post-Nov-15 lines the planner offers nothing for the town's worst area or its good news, and the test threw on the missing part."
+    },
+    {
+      "old": "src/director/speech-builder.ts",
+      "now": "nothing builds a speech from parts any more: the player gives a speech on one stand they set (speechGive in src/bench/campaign.ts, src/bench/ui/give-speech-screen.mjs); a rival's campaign speech is told by src/director/local-speeches.ts",
+      "when": "2026-12-28",
+      "why": "The speech was built from composed parts, four at a time; the owner wants one subject a speech and no words a writer has not written."
+    },
+    {
+      "old": "tests/support/campaign-trail.mjs",
+      "now": "tests/support/campaign-board.mjs",
+      "when": "2026-12-28",
+      "why": "The campaign's card in Travel is gone; every campaign act is a button on the Campaign board."
+    },
+    {
+      "old": "tests/support/trail-act.mjs",
+      "now": "tests/support/campaign-board.mjs",
+      "when": "2026-12-28",
+      "why": "The acts are no longer tiles in Travel; a check presses the board's own button."
     },
     {
       "old": "src/director/speech-builder.test.ts",
@@ -5691,6 +5709,42 @@
       "now": "data/english/inaugural.json",
       "when": "2026-12-23",
       "why": "The President's opening speech is written whole; its one-line pieces are gone."
+    },
+    {
+      "old": "src/bench/ui/campaign-head.mjs",
+      "now": "src/bench/ui/campaign-screen.mjs",
+      "when": "2026-12-28",
+      "why": "The Campaign page is one page in the approved drawing; its old heading and written standing are gone."
+    },
+    {
+      "old": "tests/src/bench/campaign-board-head.browser.mjs",
+      "now": "tests/src/bench/campaign.browser.mjs",
+      "when": "2026-12-28",
+      "why": "The Campaign page is one page in the approved drawing; its old heading and written standing are gone."
+    },
+    {
+      "old": "tests/src/bench/campaign-names.browser.mjs",
+      "now": "tests/src/bench/campaign.browser.mjs",
+      "when": "2026-12-28",
+      "why": "The Campaign page is one page in the approved drawing; its old heading and written standing are gone."
+    },
+    {
+      "old": "tests/src/bench/race-line.browser.mjs",
+      "now": "nothing stands in its place: the line it read is gone",
+      "when": "2026-12-28",
+      "why": "The Campaign page is one page in the approved drawing; its old heading and written standing are gone."
+    },
+    {
+      "old": "tests/src/bench/race-standing-record.test.ts",
+      "now": "tests/src/bench/campaign-log.test.ts",
+      "when": "2026-12-28",
+      "why": "The Campaign page is one page in the approved drawing; its old heading and written standing are gone."
+    },
+    {
+      "old": "tests/src/bench/race-words.test.ts",
+      "now": "nothing stands in its place: the sentences it read are gone",
+      "when": "2026-12-28",
+      "why": "The Campaign page is one page in the approved drawing; its old heading and written standing are gone."
     }
   ]
 }
