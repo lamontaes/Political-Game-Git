@@ -15,6 +15,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { metricsView } from "../../../src/bench/metrics";
+import { metricsRows } from "../../support/metrics-rows";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { advanceCore } from "../../../src/core2/life";
@@ -35,7 +36,7 @@ describe("the state's figures have one owner", () => {
     const where = `${world.place.displayName} (seed ${SEED})`;
     // Day one reads the opening the tier is about to keep.
     const stateRows = (view: ReturnType<typeof metricsView>) =>
-      view.sections.find((s) => s.key === "state")!.rows;
+      metricsRows(view, "state");
     const dayOne = stateRows(metricsView(world.core, world.placeId)).map(
       (r) => [r.key, r.now] as const,
     );

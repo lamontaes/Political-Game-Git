@@ -12,6 +12,7 @@ import { BenchPlayer } from "../../../src/bench/player";
 import { DevMode, devModeMarks } from "../../../src/bench/dev-mode";
 import { recordProof, compareProofs } from "../../../src/bench/dev-proof";
 import { metricsView } from "../../../src/bench/metrics";
+import { metricsRows } from "../../support/metrics-rows";
 
 const seed = process.env.DEV_MODE_SEED ?? randomBytes(8).toString("hex");
 const world = buildBenchWorld(seed, gameStartDate(), { twoLevel: true });
@@ -74,9 +75,9 @@ describe(`the country in 20 years: ${where}`, () => {
     expect(first.state, where).toBeTruthy();
     expect(Object.keys(first.states), where).toContain(first.state);
     const view = metricsView(core, dev.placeId);
-    const row = view.sections
-      .find((section) => section.key === "state")
-      ?.rows.find((r) => r.key === "unemployment");
+    const row = metricsRows(view, "state").find(
+      (r) => r.key === "unemployment",
+    );
     expect(row, where).toBeTruthy();
     // The brief asked for equality to one decimal. The country tier's state figure and the
     // regional engine's (the Metrics row) are two measures of the same month and differ by

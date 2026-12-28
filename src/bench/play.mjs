@@ -3669,9 +3669,8 @@ const sheets = {
   async metrics() {
     const view = await api("/api/metrics");
     const screen = metricsScreen({
-      sections: view.sections,
+      levels: view.levels,
       words: controls.metrics,
-      title: controls.titles.metrics,
     });
     // Views registered from their own files (ui/dev-views.mjs, slot "metrics"), under the board.
     const devViews = devModeOn()
