@@ -53,7 +53,7 @@ export function namesOpening(text, candidates, open) {
 /** What the Ad button spends. */
 const AD_MINOR = 5000;
 /** The player's own stands the board lists at once; the rest are on Where I stand. */
-const STANDS_ON_BOARD = 3;
+const STANDS_ON_BOARD = 2;
 
 export async function campaignParts(ctx) {
   const v = await ctx.api(`/api/campaign?id=${encodeURIComponent(ctx.me.id)}`);
