@@ -651,6 +651,24 @@ const summary = (causes: readonly CauseRow[]) => ({
   causes: causes.slice(0, 20),
 });
 
+/**
+ * What an ad or a mailing did: the people by name and the counted residents it
+ * reached are one number, since both saw it.
+ */
+function paidReach(
+  api: CoreAPI,
+  filingId: string,
+  buy: () => readonly CauseRow[],
+) {
+  const before = campaignFor(api, filingId).countedReached ?? 0;
+  const seen = summary(buy());
+  return {
+    ...seen,
+    reached:
+      seen.reached + (campaignFor(api, filingId).countedReached ?? 0) - before,
+  };
+}
+
 /** The player sets or takes off one stand on their platform (the Platform page): 1 for, -1 against, 0 none. */
 export function setPlatform(
   core: CoreState,
@@ -793,7 +811,7 @@ export function campaignAct(
     case "ad": {
       // The ad is bought at the outlet; the player stands at the buy.
       const before = campaign.spentMinor;
-      const rows = summary(
+      const rows = paidReach(api, input.filingId, () =>
         runAd(api, {
           filingId: input.filingId,
           amountMinor: input.amountMinor ?? 0,
@@ -836,9 +854,11 @@ export function campaignAct(
       // Mailers to the town's next households, as many as the amount the
       // player chose buys (never past what the campaign holds).
       const before = campaign.spentMinor;
-      const read = sendMail(api, input.filingId, input.amountMinor ?? 0);
+      const read = paidReach(api, input.filingId, () =>
+        sendMail(api, input.filingId, input.amountMinor ?? 0),
+      );
       return {
-        ...summary(read),
+        ...read,
         spentMinor: campaignFor(api, input.filingId).spentMinor - before,
       };
     }

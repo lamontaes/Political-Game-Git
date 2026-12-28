@@ -5588,7 +5588,8 @@ function adOutlet(api: CoreAPI) {
 /**
  * Whom ad time reaches and who sells it: the town's outlet and its
  * followers. Where no press is open there is no outlet to sell ad time and
- * no audience to reach, so nothing is bought.
+ * no audience to reach, so nothing is bought; nor is it with too little money
+ * to reach one person, so nobody pays for an ad nobody sees.
  */
 export function adAudience(
   api: CoreAPI,
@@ -5615,11 +5616,10 @@ export function adAudience(
   const viewers = full
     .slice(0, Math.round(share * full.length))
     .map((p) => ({ p }));
-  return {
-    media: outlet.organizationId,
-    viewers,
-    countedViewers: Math.round(share * outlet.countedFollowers),
-  };
+  const countedViewers = Math.round(share * outlet.countedFollowers);
+  // Too little to put the ad in front of anyone buys no time.
+  if (viewers.length + countedViewers === 0) return null;
+  return { media: outlet.organizationId, viewers, countedViewers };
 }
 
 /** Whether this world sells ad time: the campaigns engine is installed and open. */
@@ -5686,12 +5686,7 @@ export function runAd(
   )
     ? freeMinor(campaign)
     : 0;
-  // A campaign for an office the town is only part of spreads its ad money
-  // over the whole district, so this town's outlet sells it the town's share.
-  const amount = Math.floor(
-    Math.min(input.amountMinor, available) *
-      townShareOfRace(api, campaign.contestId),
-  );
+  const amount = Math.floor(Math.min(input.amountMinor, available));
   void account;
   if (amount <= 0) return [];
   const sold = adAudience(api, amount);
@@ -7462,15 +7457,9 @@ export function sendMail(
   )
     ? freeMinor(campaign)
     : 0;
-  // The mail a district campaign sends is spread over the district: the
-  // town gets its share of the pieces.
   const pieces = Math.min(
     list.length,
-    Math.floor(
-      (Math.min(amountMinor, available) *
-        townShareOfRace(api, campaign.contestId)) /
-        perPiece,
-    ),
+    Math.floor(Math.min(amountMinor, available) / perPiece),
   );
   if (pieces <= 0) return [];
   // The printer is paid for the print and the Postal Service, never in town,
@@ -8435,6 +8424,11 @@ export function campaignTurn(
   const total = shares.ad + shares.mail + shares.event + shares.poll || 1;
   const part = (k: keyof typeof shares) =>
     Math.floor((budget * shares[k]) / total);
+  // A campaign for an office the town is only part of spreads its ads and
+  // mail over the whole district, so the turn spends the town's share here.
+  const here = townShareOfRace(api, campaign.contestId);
+  const adMinor = Math.floor(part("ad") * here);
+  const mailMinor = Math.floor(part("mail") * here);
   let adReached = 0;
   let mailReached = 0;
   let eventAudience = 0;
@@ -8442,7 +8436,7 @@ export function campaignTurn(
   // What the turn bought reaches its audiences as one message, which the
   // views engine reads once for each person it reached.
   const told: string[] = [];
-  if (part("ad") > 0) {
+  if (adMinor > 0) {
     // A challenger facing a rival with a record in office (their votes, the
     // promises they made) puts part of the ad money on showing it, by their
     // own temperament (rival-ad-quotes-a-real-vote; register D-2 and D-5:
@@ -8458,7 +8452,7 @@ export function campaignTurn(
           ),
         )
       : 0;
-    const attackMinor = Math.floor(part("ad") * attackShare);
+    const attackMinor = Math.floor(adMinor * attackShare);
     if (target && attackMinor > 0) {
       const shown = runAd(api, {
         filingId,
@@ -8471,14 +8465,14 @@ export function campaignTurn(
     }
     const seen = runAd(api, {
       filingId,
-      amountMinor: part("ad") - attackMinor,
+      amountMinor: adMinor - attackMinor,
       quiet: true,
     });
     adReached += seen.length;
     for (const c of seen) told.push(c.voterId);
   }
-  if (part("mail") > 0) {
-    const read = sendMail(api, filingId, part("mail"), true);
+  if (mailMinor > 0) {
+    const read = sendMail(api, filingId, mailMinor, true);
     mailReached = read.length;
     for (const c of read) told.push(c.voterId);
   }

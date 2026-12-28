@@ -172,9 +172,8 @@ it("mail spends what the player set on mailers and reaches the households it buy
   expect(empty.reached, where).toBe(0);
 
   // The player puts in their own money, then sends mail with part of it.
-  const share = townShareOfRace(api, filing!.contestId);
   const put = Math.min(
-    Math.ceil((100 * perPiece) / share),
+    100 * perPiece,
     Math.floor((core.people.get(personId)?.liquidMinor ?? 0) / 2),
   );
   const [, gifts] = campaignPayments(() =>
@@ -207,10 +206,7 @@ it("mail spends what the player set on mailers and reaches the households it buy
   expect(held, `the candidate's own money is in: ${where}`).toBeGreaterThan(
     perPiece,
   );
-  const amount = Math.min(
-    held,
-    Math.ceil((20 * perPiece) / share) + perPiece - 1,
-  );
+  const amount = Math.min(held, 20 * perPiece + perPiece - 1);
   const before = campaignFor(api, id);
   const [sent, payments] = campaignPayments(
     () =>
@@ -221,11 +217,11 @@ it("mail spends what the player set on mailers and reaches the households it buy
       }) as { reached: number; spentMinor: number; causes: CauseRow[] },
   );
   const after = campaignFor(api, id);
-  // Whole mailers, as many as the town's share of the amount buys: never more.
+  // Whole mailers, as many as the amount buys: never more.
   expect(sent.spentMinor, where).toBeGreaterThan(0);
   expect(sent.spentMinor % perPiece, where).toBe(0);
-  expect(sent.spentMinor, where).toBeLessThanOrEqual(amount * share);
-  expect(amount * share - sent.spentMinor, where).toBeLessThan(perPiece);
+  expect(sent.spentMinor, where).toBeLessThanOrEqual(amount);
+  expect(amount - sent.spentMinor, where).toBeLessThan(perPiece);
   expect(after.spentMinor - before.spentMinor, where).toBe(sent.spentMinor);
   expect(
     (after.spentByKind?.mail ?? 0) - (before.spentByKind?.mail ?? 0),
@@ -247,12 +243,12 @@ it("mail spends what the player set on mailers and reaches the households it buy
   expect(sent.spentMinor - printed, `postage: ${where}`).toBe(
     (sent.spentMinor / perPiece) * unitPrice(api, "postage"),
   );
-  // Each full adult it reached is a recorded mail cause; counted households
-  // are counted as reached.
-  expect(
-    sent.reached + (after.countedReached ?? 0) - (before.countedReached ?? 0),
-    `mail reached someone: ${where}`,
-  ).toBeGreaterThan(0);
+  // The player is told everyone it reached: the people by name and the
+  // counted residents.
+  expect(sent.reached, `mail reached someone: ${where}`).toBeGreaterThan(0);
+  expect(sent.reached, where).toBeGreaterThanOrEqual(
+    (after.countedReached ?? 0) - (before.countedReached ?? 0),
+  );
   for (const cause of sent.causes) {
     expect(cause.act, where).toBe("mail");
     expect(cause.candidateId, where).toBe(personId);
