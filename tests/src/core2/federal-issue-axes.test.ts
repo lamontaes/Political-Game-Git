@@ -16,7 +16,6 @@ import { coreAPI } from "../../../src/core2/state";
 // so the President, Congress and the voters take sides on them.
 interface Row {
   readonly axis: number;
-  readonly yesShare: number;
   readonly tag: string;
   readonly spread?: number;
   readonly source: string;
@@ -34,8 +33,8 @@ describe("the federal questions' directions", () => {
       expect(Object.hasOwn(state.axes, question), question).toBe(false);
       expect(Math.abs(row.axis), question).toBeLessThanOrEqual(1);
       expect(row.axis, question).not.toBe(0);
-      expect(row.yesShare, question).toBeGreaterThanOrEqual(0);
-      expect(row.yesShare, question).toBeLessThanOrEqual(1);
+      // Only the axis (a strength) is kept; no real yes share is stored.
+      expect(Object.hasOwn(row, "yesShare"), question).toBe(false);
       expect(["SOURCED", "ESTIMATED"], question).toContain(row.tag);
       if (row.tag === "ESTIMATED")
         expect(row.spread, question).toBeGreaterThan(0);

@@ -17,7 +17,7 @@ import officialsData from "./data/officials/officials.json" with { type: "json" 
 import { stableHash } from "./kernel/ids";
 import { partySide } from "./party-sides";
 import { personStance, publicOffset } from "./campaign-views";
-import { axisOf, PLATFORM_QUESTIONS } from "./campaign-data";
+import { PLATFORM_QUESTIONS } from "./campaign-data";
 import type { PartyPositions, PartyStand } from "./modules/elections";
 import centuryData from "./data/history/century.json" with { type: "json" };
 
@@ -299,20 +299,14 @@ export function supportAt(
 }
 
 /**
- * How strongly a member at a lean supports a question's "yes": their lean
- * along the question's axis plus how widely legislatures have already made
- * it law (the share of states with it, `issue-axes-2026.json`; for a
- * question only federal law answers, the share of members who voted its yes
- * on the roll call `federal-issue-axes-2026.json` cites), the elite consensus
- * members answer to, where voters answer to the polls
- * (`supportAt`). A budget line has no such record and reads by lean alone.
+ * How strongly a member at a lean supports a question's "yes": their lean along the question's
+ * axis, the same stance a voter at that lean holds (`personStance`). The real share of states
+ * with the law, and the real roll call's yes share, no longer center it (owner, Dec 7, 2026: "No
+ * real figures in my game"); what the world's own legislatures have already made law does not
+ * move a member yet (gap posted on #10703, Dec 11, 2026). A budget line reads by lean alone.
  */
 export function memberSupportAt(lean: number, question: string): number {
-  const row = axisOf[question];
-  return (
-    personStance(lean, question) +
-    (row ? Math.abs(row.axis) * (2 * row.yesShare - 1) : 0)
-  );
+  return personStance(lean, question);
 }
 
 /** A body's party mean when the party stands at `position` in Congress: a legislature's is scaled to the states'. */

@@ -36,10 +36,9 @@ export function campaignParameter(key: string): number {
   return row.value;
 }
 
-/** A question's measured direction and how widely its "yes" is already backed. */
+/** A question's measured direction: how strongly lean moves support for its "yes". */
 export interface QuestionAxis {
   readonly axis: number;
-  readonly yesShare: number;
 }
 
 type AxisFile = { axes: Record<string, QuestionAxis> };
