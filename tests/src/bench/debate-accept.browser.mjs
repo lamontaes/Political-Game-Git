@@ -217,7 +217,10 @@ try {
       const close = page.locator("#sheet-close");
       if (await close.isVisible().catch(() => false)) await close.click();
       // A day at a time, as a player waits for the debate's day.
-      if (await resume.isVisible().catch(() => false)) await resume.click();
+      // Continue can go between the look and the press, when the next scene lands on its own: that
+      // press is let go and the page is read again (the shared board helper does the same).
+      if (await resume.isVisible().catch(() => false))
+        await resume.click({ timeout: 5000 }).catch(() => {});
       else await page.locator("#day").click();
       await page.waitForTimeout(1500);
     }
