@@ -126,3 +126,32 @@ describe("a written page, played", () => {
     ]);
   });
 });
+
+it("keeps nothing from an answer that another one replaced", () => {
+  const swapped = readPage("X002", [
+    "# AT THE FENCE",
+    "Them: Hi.",
+    '1. "I fixed your fence."',
+    "Them: You did? [Keep that they thanked you.] (go to LATER)",
+    "Or, if it's not their fence: Them: That's not mine.",
+    '2. "Nice day."',
+    "Them: It is.",
+    "If you say nothing:",
+    "Them: Well, bye.",
+    "## LATER",
+    "Them: You were here.",
+  ]);
+  const read = meaningsFor("X002", [
+    { says: "Keep that they thanked you.", keeps: "thanked" },
+    { says: "Or, if it's not their fence", needs: ["!theirs"] },
+  ]);
+  const there = swapped.parts[0]!.talks[0]!;
+  const said = (theirs: boolean) =>
+    answerTalk(there, there.picks[0]!.at, read, world({ theirs }))!;
+  expect(said(true)).toMatchObject({ keeps: ["thanked"], goes: "LATER" });
+  expect(said(false).lines.map((row) => row.text)).toEqual([
+    "That's not mine.",
+  ]);
+  expect(said(false).keeps).toEqual([]);
+  expect(said(false).goes).toBeUndefined();
+});

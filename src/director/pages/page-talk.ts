@@ -242,8 +242,13 @@ function run(
           skipping = true;
           continue;
         }
-        // "Or, if it isn't about money:" is said in place of the line before.
-        if (/^or\b/i.test(line.lead)) out.length = 0;
+        // "Or, if it isn't about money:" is said in place of the line before,
+        // and what that line kept and where it went go with it.
+        if (/^or\b/i.test(line.lead)) {
+          out.length = 0;
+          keeps.length = 0;
+          goes = undefined;
+        }
       }
     }
     const said = sayable(line.bits, line.at, meanings, world);
