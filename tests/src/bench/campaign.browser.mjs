@@ -83,18 +83,30 @@ try {
       `the board has exactly one "${act}" button`,
     );
   await page.screenshot({ path: `${shots}/campaign.png` });
-  // Travel holds places to go and nothing of the campaign.
+  // Travel holds places to go and nothing of the campaign: the offices that take filings, and
+  // the places the town's own records give (one can be a business with "Campaign" in its name).
+  const served = page.waitForResponse(
+    (r) => new URL(r.url()).pathname === "/api/goto",
+  );
   await page.locator("#sheet-close").click();
   await page.locator('.ring[data-tab="travel"]').click();
   await page.locator(".travel-tile").first().waitFor();
-  const travel = await page
-    .locator("#sheet-body .travel-group, #sheet-body .travel-tile")
-    .evaluateAll((nodes) => nodes.map((n) => n.textContent.trim()));
-  console.log("Travel:", travel.join(" | "));
+  const places = (await (await served).json()).map((place) => place.name);
+  const tiles = await page
+    .locator("#sheet-body .travel-tile")
+    .evaluateAll((nodes) =>
+      nodes.map((n) => ({
+        title: n.dataset.place,
+        filing: Boolean(n.dataset.filing),
+      })),
+    );
+  console.log("Travel:", tiles.map((tile) => tile.title).join(" | "));
   assert.deepEqual(
-    travel.filter((text) => /campaign|speech|trail/i.test(text)),
+    tiles
+      .filter((tile) => !tile.filing && !places.includes(tile.title))
+      .map((tile) => tile.title),
     [],
-    "Travel still has something of the campaign",
+    "Travel shows something that is no place to go",
   );
   await page.screenshot({ path: `${shots}/travel.png` });
   await openCampaign(page);
