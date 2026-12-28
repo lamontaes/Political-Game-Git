@@ -1,0 +1,733 @@
+{
+  "about": "What the writers' pages ask of the game, in their words, and what each asking is in the game. `facts` can be true, false or not known; `fills` are words for a blank. A row with `missing` is something the game has no record of, and `waits` is something it has that nothing reads for the pages yet: the line that asks for it is never said, and nothing is said in its place. tests/guards/written-pages.test.ts checks every row.",
+  "facts": {
+    "race.running": "The player's filing in a contest that hasn't been decided.",
+    "race.one-rival": "Exactly one other person still in the race.",
+    "race.sets-this": "The office in this race decides the question the speech is on.",
+    "speech.kept": "The delivery record holds the lines the player gave.",
+    "speech.under-way": "The speech has started and hasn't ended.",
+    "speech.interrupted": "Somebody spoke up during it, from the talk's own record.",
+    "speech.both-more": "Both things picked ask for more spending.",
+    "speech.both-less": "Both things picked ask for less spending.",
+    "speech.one-more-one-less": "One asks for more spending and one for less.",
+    "speech.rule-is-cheap": "The rule is one of the `cheapRules` below.",
+    "speech.one-money-one-rule": "One is about spending and one is a rule.",
+    "speech.costs-money": "The part just said asks for more spending.",
+    "speech.less-on-this": "The player's stand on this question is for less, or against.",
+    "speech.more-on-this": "The player's stand on this question is for more, or for.",
+    "audience.any": "Somebody stopped to hear it.",
+    "audience.more-than-one": "More than one did, and everybody there could be named.",
+    "audience.two": "Exactly two people did.",
+    "audience.others": "Somebody stopped besides the one talking.",
+    "audience.others-against": "Somebody else who stopped is against what was said.",
+    "them.waiting": "This person is one who comes to hear it.",
+    "them.heard": "This person has the speech in what they know, from hearing it.",
+    "them.warmer": "They like the player more than before the speech.",
+    "them.cooler": "They like the player less than before the speech.",
+    "them.against": "Their own view is against what the player said.",
+    "them.would-leave-it-alone": "What the player wants is a new rule, there's none now, and they're against it.",
+    "them.has-sister": "A living sister on their family record.",
+    "them.heard-another-speech": "They've heard somebody else running in this race give a speech.",
+    "you.gave-speech-before": "The player has given a speech in a campaign.",
+    "you.hold-office": "The player holds the office they're running for.",
+    "law.groceries-taxed": "Groceries are taxed here now."
+  },
+  "fills": {
+    "you.name": "The player's name.",
+    "race.member-said": "What somebody who holds the office is called: a council member, the mayor.",
+    "race.office-said": "The office, the way a person says it.",
+    "race.day-said": "The day people vote.",
+    "speech.said": "The first sentence of the part they liked most, from the delivery record.",
+    "speech.said-they-oppose": "The first sentence of the part they're against, from the delivery record."
+  },
+  "subjects": {
+    "B008c:44#25e426c4": "budget-line:highways",
+    "B008c:51#c7359fb5": "budget-line:police",
+    "B008c:58#56ea2464": "budget-line:fire",
+    "B008c:65#3d73cde9": "budget-line:parks",
+    "B008c:72#e916272e": "budget-line:schools",
+    "B008c:80#dd8004b6": "budget-line:housing",
+    "B008c:87#cfa7bd1e": "budget-line:naturalResources",
+    "B008c:94#209ced49": "budget-line:localAid",
+    "B008c:103#ff9cabcb": "budget-line:healthAndHospitals",
+    "B008c:110#c0623cc4": "budget-line:welfareAndMedicaid",
+    "B008c:117#4f80d18f": "budget-line:corrections",
+    "B008c:124#d916d641": "budget-line:higherEducation",
+    "B008c:131#bff7bd76": "budget-line:administration",
+    "B008c:140#1bab2f73": "us-policy-positions:fiscal.balanced-operating-budget",
+    "B008c:143#00c8e829": "us-policy-positions:fiscal.cap-property-tax-growth",
+    "B008c:146#2546a61c": "us-policy-positions:fiscal.exempt-groceries-from-sales-tax",
+    "B008c:149#f37f7636": "us-policy-positions:housing-land-use.rent-stabilization",
+    "B008c:152#3444bb54": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+    "B008c:155#d01394c9": "us-policy-positions:labor-workforce.raise-minimum-wage",
+    "B013:31#2e6d5f75": "budget-line:otherPrograms",
+    "B013:62#ad023b54": "us-policy-positions:housing-land-use.inclusionary-requirement",
+    "B013:72#cff507d4": "us-policy-positions:justice-public-safety.civilian-oversight-of-police",
+    "B013:82#9cd6d498": "us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+    "B013:92#b6b04618": "us-policy-positions:fiscal.fund-pensions-to-schedule",
+    "B013:102#e5798668": "us-policy-positions:fiscal.minimum-reserve-balance",
+    "B013:112#f090038a": "us-policy-positions:housing-land-use.right-to-counsel-in-eviction",
+    "B013:123#aa162d13": "us-policy-positions:civil-family-community.dedicated-parks-funding",
+    "B013:133#0f8c3bac": "us-policy-positions:environment-energy.ban-new-gas-hookups",
+    "B013:143#51213452": "us-policy-positions:environment-energy.bottle-deposit",
+    "B013:153#3bf5b671": "us-policy-positions:health-human-services.work-requirement-for-assistance",
+    "B013:163#b3195db0": "us-policy-positions:transportation-infrastructure.fare-free-transit",
+    "B013:173#f16c115c": "us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit"
+  },
+  "rows": [
+    {
+      "says": "your name",
+      "fills": "you.name"
+    },
+    {
+      "says": "the job",
+      "fills": "race.office-said"
+    },
+    {
+      "says": "the office",
+      "fills": "race.office-said"
+    },
+    {
+      "says": "the day people vote",
+      "fills": "race.day-said"
+    },
+    {
+      "says": "what it was",
+      "waits": "The player's lost races, by office."
+    },
+    {
+      "says": "how long",
+      "at": ["B008c:42#4583438e"],
+      "waits": "When the player moved here."
+    },
+    {
+      "says": "your street, or your part of town",
+      "waits": "The street the player lives on."
+    },
+    {
+      "says": "how many days, the way you'd say it: \"a week from Tuesday\"",
+      "waits": "The day people vote, said the way you'd say it close to the day."
+    },
+    {
+      "says": "something you really said",
+      "fills": "speech.said"
+    },
+    {
+      "says": "what bothered them",
+      "fills": "speech.said-they-oppose"
+    },
+    {
+      "says": "the issue",
+      "missing": "What the speech was about, in a word or two."
+    },
+    {
+      "says": "what you'd do",
+      "missing": "The player's own plain sentence, short enough for somebody else to say back."
+    },
+    {
+      "says": "what's really going on with them",
+      "missing": "What in this person's life the subject of the speech touches."
+    },
+    {
+      "says": "How. One or two sentences.",
+      "missing": "How the player would do what they said, in plain words."
+    },
+    {
+      "says": "What's true. Or \"I don't know yet.\"",
+      "missing": "How long the thing would take."
+    },
+    {
+      "says": "Who'd pay, or who asked.",
+      "missing": "Who would pay for what the player said, in words."
+    },
+    {
+      "says": "What they'd really do.",
+      "missing": "What somebody against it would do about it."
+    },
+    {
+      "says": "their problem",
+      "missing": "A problem of this person's that the office can't do anything about."
+    },
+    {
+      "says": "Who really does. If the game doesn't know, this pick isn't there.",
+      "missing": "Which office or agency does handle a person's problem."
+    },
+    {
+      "says": "You tell them.",
+      "shown": true
+    },
+    {
+      "says": "They stay for SOME of it, or all of it. The game knows.",
+      "aside": true
+    },
+    {
+      "says": "They move over about a foot, so they can see.",
+      "shown": true
+    },
+    {
+      "says": "Needs: you've got one.",
+      "at": ["B006b:31#1f37e427"],
+      "missing": "Whether the candidate has a sign with them."
+    },
+    {
+      "says": "They go back to what they were doing.",
+      "shown": true
+    },
+    {
+      "says": "(told)",
+      "at": ["B006b:36#c0fa11d6"],
+      "aside": true
+    },
+    {
+      "says": "Not yelling, but everybody can hear.",
+      "shown": true
+    },
+    {
+      "says": "Or, if it isn't about money",
+      "needs": ["!speech.costs-money"]
+    },
+    {
+      "says": "Tell them the truth about it.",
+      "missing": "Who would pay for what the player said, in words."
+    },
+    {
+      "says": "They stay, though.",
+      "shown": true
+    },
+    {
+      "says": "People laugh. It's a friendly laugh.",
+      "shown": true,
+      "needs": ["audience.others"]
+    },
+    {
+      "says": "They say it. It takes them a minute, and some people nod.",
+      "shown": true,
+      "needs": ["audience.others-against"]
+    },
+    {
+      "says": "Use why they're really against it.",
+      "aside": true
+    },
+    {
+      "says": "You can hear somebody say \"ooh.\" It's not a good one.",
+      "shown": true,
+      "needs": ["audience.others", "race.one-rival"]
+    },
+    {
+      "says": "They go. A couple of the others go, too.",
+      "shown": "They go.",
+      "keeps": "left-early"
+    },
+    {
+      "says": "If they'd do something else",
+      "missing": "What somebody against it would do about it."
+    },
+    {
+      "says": "If they'd leave it alone",
+      "needs": ["them.would-leave-it-alone"]
+    },
+    {
+      "says": "They look a little surprised to still be talking to you.",
+      "shown": true
+    },
+    {
+      "says": "You can go on with it. They stay with their arms folded.",
+      "shown": "They stay with their arms folded."
+    },
+    {
+      "says": "(part)",
+      "at": ["B006b:56#1cee12d9"],
+      "needs": ["them.against", "speech.under-way"]
+    },
+    {
+      "says": "(part)",
+      "at": ["B006b:19#a1962eb9"],
+      "needs": ["them.waiting", "!speech.under-way"]
+    },
+    {
+      "says": "(part)",
+      "at": ["B006b:39#9f861402"],
+      "missing": "What in this person's life the subject of the speech touches."
+    },
+    {
+      "says": "(part)",
+      "at": ["B006b:76#25eabedd"],
+      "missing": "A problem of this person's that the office can't do anything about."
+    },
+    {
+      "says": "(part)",
+      "at": ["B006b:91#292bed7c"],
+      "missing": "Who walked by a speech and didn't stop to hear it."
+    },
+    {
+      "says": "(part)",
+      "at": ["B006b:104#dfeefaed"],
+      "missing": "A child at the speech, and who's looking after them."
+    },
+    {
+      "says": "(part)",
+      "at": ["B006b:121#a783c290"],
+      "needs": ["them.heard", "them.warmer"]
+    },
+    {
+      "says": "(part)",
+      "at": ["B006b:133#259faecc"],
+      "needs": ["them.heard", "them.cooler", "them.against"]
+    },
+    {
+      "says": "(part)",
+      "at": ["B006b:151#77afcab8"],
+      "needs": ["them.heard", "!them.warmer", "!them.cooler"]
+    },
+    {
+      "says": "If the game didn't keep what you said, this pick isn't there.",
+      "needs": ["speech.kept"]
+    },
+    {
+      "says": "They're smiling. It isn't a no. It isn't a yes, either.",
+      "shown": "They're smiling."
+    },
+    {
+      "says": "Needs: they've got one.",
+      "at": ["B006b:130#d24f1329"],
+      "needs": ["them.has-sister"]
+    },
+    {
+      "says": "They shake your hand and go.",
+      "shown": true
+    },
+    {
+      "says": "If the game doesn't know what, don't use THEY LIKE YOU LESS.",
+      "needs": ["speech.kept"]
+    },
+    {
+      "says": "It doesn't fix it.",
+      "aside": true
+    },
+    {
+      "says": "They go.",
+      "shown": true
+    },
+    {
+      "says": "They look at their phone.",
+      "shown": true
+    },
+    {
+      "says": "You say it again, better. They're still shaking their head, but they stay.",
+      "shown": true
+    },
+    {
+      "says": "Needs: they've heard another one. If not, stop at \"I could hear you.\"",
+      "needs": ["them.heard-another-speech"],
+      "otherwise": "I could hear you."
+    },
+    {
+      "says": "If it isn't sunny",
+      "missing": "The weather on the day."
+    },
+    {
+      "says": "If it's neither one",
+      "missing": "The weather on the day."
+    },
+    {
+      "says": "They pick up your water bottle and hand it to you, and they go.",
+      "shown": true
+    },
+    {
+      "says": "(part)",
+      "at": ["B006b:163#60f608dd"],
+      "missing": "Whether the player told somebody they'd talk after, and that the person waited."
+    },
+    {
+      "says": "(part)",
+      "at": ["B006b:176#6d8ae5c6"],
+      "missing": "Who came to the speech with the player."
+    },
+    {
+      "says": "(part)",
+      "at": ["B006b:194#ba9ecc39"],
+      "missing": "These come in the days after, and aren't in yet."
+    },
+    {
+      "says": "(part)",
+      "at": ["B006b:223#8ed66123"],
+      "missing": "These come in the days after, and aren't in yet."
+    },
+    {
+      "says": "(part)",
+      "at": ["B006b:235#6b2f5af4"],
+      "missing": "These come in the days after, and aren't in yet."
+    },
+    {
+      "says": "(part)",
+      "at": ["B006b:249#d9cb3ded"],
+      "missing": "These come in the days after, and aren't in yet."
+    },
+    {
+      "says": "(part)",
+      "at": ["B006b:268#20da6bdd"],
+      "missing": "These come in the days after, and aren't in yet."
+    },
+    {
+      "says": "(part)",
+      "at": ["B008c:33#d2be2eb7"],
+      "needs": ["race.running"]
+    },
+    {
+      "says": "1. NOBODY'S STOPPED",
+      "at": ["B008c:35#b80fcc48"],
+      "needs": ["!audience.any"]
+    },
+    {
+      "says": "2. A FEW",
+      "at": ["B008c:36#4c385b47"],
+      "needs": ["audience.more-than-one"]
+    },
+    {
+      "says": "4. IT'S YOUR FIRST ONE",
+      "at": ["B008c:38#5569f951"],
+      "needs": ["!you.gave-speech-before"]
+    },
+    {
+      "says": "6. YOU'VE GOT THE JOB NOW",
+      "at": ["B008c:40#f82376f0"],
+      "needs": ["you.hold-office"]
+    },
+    {
+      "says": "7. THEY LIVE HERE, AND SO DO YOU",
+      "at": ["B008c:41#fc732544"],
+      "needs": ["audience.any"]
+    },
+    {
+      "says": "3. A LOT",
+      "at": ["B008c:37#f9d04672"],
+      "missing": "How many people are too many to talk to without raising your voice."
+    },
+    {
+      "says": "5. YOU'VE RUN BEFORE, AND LOST",
+      "at": ["B008c:39#da7d5c3a"],
+      "waits": "The player's lost races, by office."
+    },
+    {
+      "says": "8. YOU HAVEN'T BEEN HERE LONG",
+      "at": ["B008c:42#4583438e"],
+      "waits": "When the player moved here."
+    },
+    {
+      "says": "1. PLAIN",
+      "at": ["B008c:167#90e90745"],
+      "needs": ["race.running"]
+    },
+    {
+      "says": "2. ASK THEM SOMETHING",
+      "at": ["B008c:168#c7159eb7"],
+      "needs": ["audience.any"]
+    },
+    {
+      "says": "3. YOU DON'T AGREE WITH ME",
+      "at": ["B008c:169#70765295"],
+      "needs": ["audience.others-against"]
+    },
+    {
+      "says": "6. NOBODY STAYED",
+      "at": ["B008c:172#1534ce92"],
+      "needs": ["!audience.any"]
+    },
+    {
+      "says": "4. IT'S CLOSE TO THE DAY",
+      "at": ["B008c:170#886ee42a"],
+      "waits": "The day people vote, said the way you'd say it close to the day."
+    },
+    {
+      "says": "8. YOU'VE SAID IT A LOT OF TIMES",
+      "at": ["B008c:174#0133377d"],
+      "waits": "How often each listener has heard the player say it."
+    },
+    {
+      "says": "5. IT'S HOT, IT'S COLD, IT'S RAINING",
+      "at": ["B008c:171#c63baa7b"],
+      "missing": "The weather on the day."
+    },
+    {
+      "says": "7. YOU FORGOT THE END",
+      "at": ["B008c:173#bd6c0977"],
+      "missing": "Whether the player lost their place in the speech."
+    },
+    {
+      "says": "If it's really two. If it's more",
+      "at": ["B008c:36#4c385b47"],
+      "needs": ["!audience.two"]
+    },
+    {
+      "says": "Somebody waves.",
+      "shown": true
+    },
+    {
+      "says": "Only if you've been here a long time, and the game doesn't have you wanting some bigger job.",
+      "waits": "How long the player has lived here."
+    },
+    {
+      "says": "Only if it's really one of the biggest.",
+      "waits": "Which lines are the largest in this government's budget."
+    },
+    {
+      "says": "If it isn't",
+      "at": ["B008c:48#9bc98143"],
+      "waits": "Which lines are the largest in this government's budget."
+    },
+    {
+      "says": "If there aren't other towns close by, leave this one out.",
+      "waits": "The other towns near this one."
+    },
+    {
+      "says": "If they haven't been getting more",
+      "waits": "How this government's schools line has moved."
+    },
+    {
+      "says": "Leave out \"Some of it's got to go\" if the game doesn't know that.",
+      "missing": "Whether the law says some of this money has to go to other governments."
+    },
+    {
+      "says": "If there's one close by, leave out \"someplace to go that isn't an hour off, and.\"",
+      "missing": "How far the nearest hospital is."
+    },
+    {
+      "says": "For a state job, leave out \"and the state.\"",
+      "at": ["B008c:129#4bc79714"],
+      "missing": "Words for this line in a race for a state office."
+    },
+    {
+      "says": "Use something they've really got here. If the game doesn't know what they've got, leave this one out.",
+      "missing": "What the town's budget pays for that a person would notice losing."
+    },
+    {
+      "says": "If there isn't a pool, something they've really got.",
+      "missing": "Whether the town has a pool."
+    },
+    {
+      "says": "Needs: there's one now.",
+      "at": ["B008c:147#c811dca9", "B008c:148#05ef0d8a"],
+      "needs": ["law.groceries-taxed"]
+    },
+    {
+      "says": "If the game knows you've worked in one or owned one",
+      "waits": "The kind of place the player has worked in."
+    },
+    {
+      "says": "Somebody tells you.",
+      "shown": true
+    },
+    {
+      "says": "Only if somebody really did. That's B006b, TWO.",
+      "needs": ["speech.interrupted"]
+    },
+    {
+      "says": "You fold up the paper.",
+      "shown": true
+    },
+    {
+      "says": "You look for it.",
+      "shown": true
+    },
+    {
+      "says": "Only if you've got a grandmother you'd talk about.",
+      "missing": "A grandmother the player would talk about."
+    },
+    {
+      "says": "(part)",
+      "at": ["B008c:72#e916272e"],
+      "needs": ["race.sets-this"]
+    },
+    {
+      "says": "BOTH ARE MORE",
+      "at": [
+        "B008c:160#6380f995",
+        "B008c:161#42ea7284",
+        "B008c:162#b747882f",
+        "B008c:163#c88653d1",
+        "B008c:164#7c8e05f2",
+        "B008c:165#658560b6"
+      ],
+      "needs": ["speech.both-more"]
+    },
+    {
+      "says": "BOTH ARE LESS",
+      "at": [
+        "B008c:160#6380f995",
+        "B008c:161#42ea7284",
+        "B008c:162#b747882f",
+        "B008c:163#c88653d1",
+        "B008c:164#7c8e05f2",
+        "B008c:165#658560b6"
+      ],
+      "needs": ["speech.both-less"]
+    },
+    {
+      "says": "ONE'S MORE AND ONE'S LESS",
+      "at": [
+        "B008c:160#6380f995",
+        "B008c:161#42ea7284",
+        "B008c:162#b747882f",
+        "B008c:163#c88653d1",
+        "B008c:164#7c8e05f2",
+        "B008c:165#658560b6"
+      ],
+      "needs": ["speech.one-more-one-less"]
+    },
+    {
+      "says": "ONE'S MONEY AND ONE'S A RULE",
+      "at": [
+        "B008c:160#6380f995",
+        "B008c:161#42ea7284",
+        "B008c:162#b747882f",
+        "B008c:163#c88653d1",
+        "B008c:164#7c8e05f2",
+        "B008c:165#658560b6"
+      ],
+      "needs": ["speech.one-money-one-rule", "speech.rule-is-cheap"]
+    },
+    {
+      "says": "SOMEBODY INTERRUPTED YOU",
+      "at": [
+        "B008c:160#6380f995",
+        "B008c:161#42ea7284",
+        "B008c:162#b747882f",
+        "B008c:163#c88653d1",
+        "B008c:164#7c8e05f2",
+        "B008c:165#658560b6"
+      ],
+      "needs": ["speech.interrupted"]
+    },
+    {
+      "says": "NOBODY'S LEFT",
+      "at": [
+        "B008c:160#6380f995",
+        "B008c:161#42ea7284",
+        "B008c:162#b747882f",
+        "B008c:163#c88653d1",
+        "B008c:164#7c8e05f2",
+        "B008c:165#658560b6"
+      ],
+      "needs": ["!audience.any"]
+    },
+    {
+      "says": "If they like you, or they'd do that for anybody",
+      "missing": "Whether the candidate has a sign with them."
+    },
+    {
+      "says": "They hold it. People look at them more than they look at you.",
+      "shown": true
+    },
+    {
+      "says": "If they wouldn't",
+      "at": ["B006b:33#4694763a"],
+      "missing": "Whether the candidate has a sign with them."
+    },
+    {
+      "says": "This one's going to happen. If it isn't somebody who'd yell, they come up after.",
+      "aside": true
+    },
+    {
+      "says": "the job",
+      "at": ["B008c:36#4c385b47"],
+      "fills": "race.member-said"
+    },
+    {
+      "says": "(part)",
+      "at": ["B013:31#2e6d5f75"],
+      "needs": ["race.sets-this"]
+    },
+    {
+      "says": "(part)",
+      "at": ["B013:46#bf5084fd"],
+      "needs": ["them.heard"]
+    },
+    {
+      "says": "(part)",
+      "at": ["B013:51#cf8cb259"],
+      "needs": ["them.heard"]
+    },
+    {
+      "says": "(part)",
+      "at": ["B013:53#f9dcdb34"],
+      "needs": ["them.heard"]
+    },
+    {
+      "says": "LESS only. Go to SAID SO",
+      "needs": ["speech.less-on-this"],
+      "goes": "SAID SO"
+    },
+    {
+      "says": "MORE only. Go to SAID SO",
+      "needs": ["speech.more-on-this"],
+      "goes": "SAID SO"
+    },
+    {
+      "says": "go to LOOK IT UP. The game keeps it: you told [them] you'd find out.",
+      "goes": "LOOK IT UP",
+      "keeps": "told-them-youd-look-it-up"
+    },
+    {
+      "says": "They wait. Then they look at whoever's next to them.",
+      "shown": true
+    },
+    {
+      "says": "or",
+      "at": ["B013:49#8c4742f0", "B013:50#bb14cb22"],
+      "aside": true
+    },
+    {
+      "says": "LESS",
+      "at": ["B013:49#8c4742f0"],
+      "needs": ["speech.less-on-this"]
+    },
+    {
+      "says": "MORE",
+      "at": ["B013:50#bb14cb22"],
+      "needs": ["speech.more-on-this"]
+    },
+    {
+      "says": "They think about that. They don't say if they like it.",
+      "shown": true
+    },
+    {
+      "says": "They aren't being mean about it. They just don't think you will.",
+      "aside": true
+    },
+    {
+      "says": "to 1",
+      "at": ["B013:58#4f8b7d92"],
+      "aside": true
+    },
+    {
+      "says": "to 2",
+      "at": ["B013:59#63a822c5"],
+      "aside": true
+    },
+    {
+      "says": "to 3",
+      "at": ["B013:60#64bda0d1"],
+      "aside": true
+    },
+    {
+      "says": "You can't.",
+      "shown": true
+    },
+    {
+      "says": "Take out \"Nearly everybody here uses one, every day, and\" and say \"All of us use them, and\" if this is a place where most people take the train.",
+      "missing": "How most people here get to work, as one plain fact."
+    },
+    {
+      "says": "For a county or a town, only if some of its road money really comes from the gas tax. If it doesn't, start at \"If we want more buses.\"",
+      "missing": "Whether this government's road money comes from the gas tax."
+    }
+  ],
+  "cheapRules": [
+    "us-policy-positions:housing-land-use.rent-stabilization",
+    "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+    "us-policy-positions:housing-land-use.inclusionary-requirement",
+    "us-policy-positions:labor-workforce.raise-minimum-wage",
+    "us-policy-positions:environment-energy.ban-new-gas-hookups",
+    "us-policy-positions:environment-energy.bottle-deposit"
+  ]
+}
