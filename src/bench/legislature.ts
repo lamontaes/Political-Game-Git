@@ -1,6 +1,13 @@
+import { lawRowById } from "../core2/modules/laws-reads";
 import { coreAPI } from "../core2/state";
+import { parameter } from "../core2/parameters";
 import { makeIsoDate } from "../core2/kernel/dates";
-import { AMOUNT_SERIES, lawChain, lawHere } from "../core2/modules/laws";
+import {
+  AMOUNT_SERIES,
+  lawChain,
+  lawHere,
+  questionSettled,
+} from "../core2/modules/laws";
 import { composeBill } from "../english/bill-sections";
 import {
   billTitleOf,
@@ -12,9 +19,11 @@ import { screenLine } from "../english/screen-words";
 import { questionReasons } from "../english/question-names";
 import { pronounSetOfGender, pronounWords } from "../english/pronoun-words";
 import { budgetLineNames, policyNames } from "./words";
+import { homeStateOf } from "./government";
 import { FEE_LEVEL_BASELINE, isFeeLevelSeries } from "../core2/fee-levels";
 import {
   billForm,
+  bodyJurisdiction,
   bodyOf,
   bodyRow,
   currentAmount,
@@ -251,6 +260,7 @@ export function seatView(core: CoreState, personId: string) {
       bodies: [],
       bills: [],
       amounts: [],
+      draftLimits: draftLimits(core),
       questions: [],
       incompatibilities: [],
     };
@@ -298,6 +308,17 @@ export function seatView(core: CoreState, personId: string) {
       ),
     ],
     bills,
+    draftLimits: draftLimits(core),
+    // What this place calls its state-level law (a state's, a territory's, the District's).
+    stateWord: homeStateOf(api).levelWord,
+  };
+}
+
+/** The drafting screen's tunable limits, from the parameter table. */
+function draftLimits(core: CoreState) {
+  return {
+    previewDelayMs: parameter("billPreviewDelayMs", core.data.parameters),
+    riseYearsMax: parameter("billRiseYearsMax", core.data.parameters),
   };
 }
 
@@ -332,7 +353,9 @@ export function seatAct(
      * before it raised by the percent. It is drafted as the same dated steps, one section a year.
      */
     risePerYear?: { percent: number; years: number; firstDate: string };
+    checkChange?: boolean;
   },
+  preview = false,
 ) {
   const api = coreAPI(core);
   if (input.kind !== "draft") throw new Error("Unknown act from your seat.");
@@ -345,6 +368,13 @@ export function seatAct(
   // An executive's bill goes through a member (`seatAsk`), never drafted in their name.
   if ("byRequest" in body && body.byRequest)
     throw new Error("An executive asks a member (seatAsk).");
+  if (input.question && (preview || input.checkChange)) {
+    const option = menusFor(api, body.level, input.officeId!)
+      .flatMap((m) => m.items)
+      .find((i) => i.question === input.question);
+    if (!option?.allowed || input.value !== option.nextAnswer)
+      throw new Error("The proposed policy is unavailable.");
+  }
   // A budget line's amount in force today, as the writing screen shows it
   // beside the box: the player types the line's new amount, and a budget-line
   // section records the change to the line (`value`) on that amount (`of`),
@@ -440,11 +470,15 @@ export function seatAct(
         effectiveDate: makeIsoDate(step.effectiveDate),
       }))
     : [sectionOf(input.value)];
-  const bill = draftBill(api, {
-    bodyOfficeId: input.officeId!,
-    sponsorId: personId,
-    provisions,
-  });
+  const bill = draftBill(
+    api,
+    {
+      bodyOfficeId: input.officeId!,
+      sponsorId: personId,
+      provisions,
+    },
+    preview,
+  );
   // The bill on paper, worded from its record: title, sections with the old
   // and new values and the statute amended, and the effective date.
   const form = billForm(api, bill);
@@ -453,10 +487,26 @@ export function seatAct(
       ...bill,
       effective: form.effectiveSection,
       before: form.sections.map((section) => section.before),
-    })?.text ?? [];
-  const floor = floorOf(core, bill);
+    })?.text ??
+    (input.line
+      ? [
+          budgetSectionSaid(
+            budgetLineNames()[`budget-line:${input.line}`] ?? input.line,
+            moneySaid(lineSets(bill.provisions[0]!, form.sections[0] ?? null)),
+          ),
+        ]
+      : []);
+  const floor = preview
+    ? { agendaDate: null, floorDate: null, whip: null }
+    : floorOf(core, bill);
   return {
     ...bill,
+    ...(preview
+      ? {
+          amounts: form.sections.map((s) => s.after),
+          before: form.sections.map((s) => s.before.value),
+        }
+      : {}),
     // The bill said with its form's word ("Ordinance 2025-8"), never bare.
     spoken: spokenDesignation(bill.number, bill.form.kind),
     text,
@@ -668,7 +718,10 @@ export function billPaper(core: CoreState, billId: string) {
           provision.kind === "budget-line"
             ? lineSets(provision, section)
             : null,
-        ofMinor: provision.of ?? null,
+        ofMinor:
+          provision.kind === "budget-line"
+            ? (section?.before.value ?? provision.of ?? null)
+            : null,
       },
     };
   });
@@ -677,6 +730,7 @@ export function billPaper(core: CoreState, billId: string) {
     id: bill.id,
     number: bill.number,
     spoken: spokenDesignation(bill.number, bill.form.kind),
+    lineDate: bill.lineRecord?.on ?? core.date,
     title:
       composed?.title ??
       titled?.title ??
@@ -845,7 +899,36 @@ function menusFor(
           (row.kind === "budget-line" &&
             lineNames[`budget-line:${row.line}`]) ||
           row.name,
-        ...(row.question ? { question: row.question } : {}),
+        ...(row.question
+          ? {
+              question: row.question,
+              lawLevel: row.inForceRecordId
+                ? lawRowById(api, row.inForceRecordId)?.level
+                : undefined,
+              lawSince: row.inForceRecordId
+                ? lawRowById(api, row.inForceRecordId)?.effectiveDate
+                : undefined,
+              // A higher government's answer is not a local rule this body can repeal.
+              nextAnswer:
+                row.inForce === 1
+                  ? questionSettled(
+                      api,
+                      bodyJurisdiction(api, officeId),
+                      row.question,
+                      1,
+                    )?.why === "restates-in-force"
+                    ? 0
+                    : null
+                  : questionSettled(
+                        api,
+                        bodyJurisdiction(api, officeId),
+                        row.question,
+                        1,
+                      )
+                    ? null
+                    : 1,
+            }
+          : {}),
         ...(row.line ? { line: row.line } : {}),
         ...(row.series ? { series: row.series } : {}),
         ...(row.unit ? { unit: row.unit } : {}),

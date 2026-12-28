@@ -35,9 +35,15 @@ export function metricsView(core: CoreState, placeId: string) {
         const kept = number.kept
           ? keptOutputHistory(reads.core, reads.api, number.id, placeId)
           : [];
-        const thisYear = Number(reads.core.date.slice(0, 4));
+        // A town plan belongs to its fiscal year. December observations
+        // otherwise label the same plan with different calendar years.
+        const fiscal =
+          typeof read.inputs.fiscalYear === "number" && key === "budget"
+            ? read.inputs.fiscalYear
+            : null;
+        const thisYear = fiscal ?? Number(reads.core.date.slice(0, 4));
         const history =
-          kept.length > 1
+          fiscal === null && kept.length > 1
             ? kept
             : read.before === null
               ? []
@@ -49,6 +55,7 @@ export function metricsView(core: CoreState, placeId: string) {
           {
             key: shown.key,
             history,
+            ...(fiscal !== null ? { fiscalYear: fiscal } : {}),
             unit: shown.unit,
             now: read.now,
             before: read.before,

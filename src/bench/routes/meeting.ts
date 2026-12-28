@@ -247,11 +247,16 @@ export const meetingRoutes: readonly Route[] = [
   },
   {
     match: ({ request, url }) =>
-      request.method === "POST" && url.pathname === "/api/seat/act",
+      (request.method === "POST" && url.pathname === "/api/seat/act") ||
+      (request.method === "GET" && url.pathname === "/api/seat/preview"),
     run: async ({ url, send }) => {
       if (!state.player?.personId) throw new Error("Choose a resident first.");
       const q = (key: string) => url.searchParams.get(key) ?? undefined;
-      if (isByRequest(requireCore(), state.player.personId, q("officeId"))) {
+      const preview = url.pathname === "/api/seat/preview";
+      if (
+        !preview &&
+        isByRequest(requireCore(), state.player.personId, q("officeId"))
+      ) {
         send(
           200,
           seatAsk(requireCore(), state.player.personId, {
@@ -267,38 +272,44 @@ export const meetingRoutes: readonly Route[] = [
       }
       send(
         200,
-        seatAct(requireCore(), state.player.personId, {
-          kind: q("kind") ?? "",
-          officeId: q("officeId"),
-          series: q("series"),
-          question: q("question"),
-          line: q("line"),
-          value: q("value") === undefined ? undefined : Number(q("value")),
-          // A phase-in: each step's amount and the day it takes effect.
-          ...(q("steps")
-            ? {
-                steps: (
-                  JSON.parse(q("steps")!) as {
-                    value: number;
-                    effectiveDate: string;
-                  }[]
-                ).map((step) => ({
-                  value: Number(step.value),
-                  effectiveDate: String(step.effectiveDate),
-                })),
-              }
-            : {}),
-          // A phase-in by a percent a year.
-          ...(q("risePercent")
-            ? {
-                risePerYear: {
-                  percent: Number(q("risePercent")),
-                  years: Number(q("riseYears")),
-                  firstDate: String(q("riseFirstDate")),
-                },
-              }
-            : {}),
-        }),
+        seatAct(
+          requireCore(),
+          state.player.personId,
+          {
+            kind: q("kind") ?? "",
+            checkChange: q("checkChange") === "1",
+            officeId: q("officeId"),
+            series: q("series"),
+            question: q("question"),
+            line: q("line"),
+            value: q("value") === undefined ? undefined : Number(q("value")),
+            // A phase-in: each step's amount and the day it takes effect.
+            ...(q("steps")
+              ? {
+                  steps: (
+                    JSON.parse(q("steps")!) as {
+                      value: number;
+                      effectiveDate: string;
+                    }[]
+                  ).map((step) => ({
+                    value: Number(step.value),
+                    effectiveDate: String(step.effectiveDate),
+                  })),
+                }
+              : {}),
+            // A phase-in by a percent a year.
+            ...(q("risePercent")
+              ? {
+                  risePerYear: {
+                    percent: Number(q("risePercent")),
+                    years: Number(q("riseYears")),
+                    firstDate: String(q("riseFirstDate")),
+                  },
+                }
+              : {}),
+          },
+          preview,
+        ),
       );
       return;
     },

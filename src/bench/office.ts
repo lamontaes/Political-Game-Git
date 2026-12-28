@@ -127,10 +127,11 @@ import {
 } from "./office-duties";
 import { actTold, letGoBy, oneForEachTalk } from "./office-told";
 import { headsExecutive } from "../core2/offices-executives";
+import { reasonsOf } from "./bill-stage";
 import { allBills } from "../core2/modules/bodies-reads";
 
 /** A bill as the meeting and the desk show it: its real name, number, sponsor, remarks and votes; its sections are on the paper (Read the bill). */
-export function billItem(core: CoreState, bill: BillRow) {
+export function billItem(core: CoreState, bill: BillRow, chamber?: string) {
   const api = coreAPI(core);
   return {
     billId: bill.id,
@@ -151,11 +152,17 @@ export function billItem(core: CoreState, bill: BillRow) {
       position: r.position,
       kind: r.kind,
     })),
-    votes: votesOn(api, bill.id).map((v) => ({
-      memberKey: v.memberId,
-      name: personName(core, v.memberId),
-      vote: v.vote,
-    })),
+    votes: votesOn(api, bill.id)
+      .filter((v) => {
+        const roll = v as { chamber?: string; override?: boolean };
+        return !chamber || (roll.chamber === chamber && !roll.override);
+      })
+      .map((v) => ({
+        ...(chamber ? { reasons: reasonsOf(v.position) } : {}),
+        memberKey: v.memberId,
+        name: personName(core, v.memberId),
+        vote: v.vote,
+      })),
   };
 }
 
@@ -268,7 +275,7 @@ export function meetingSceneView(
     startMinute: meeting.startMinute,
     citation: meeting.citation,
     items: meeting.agenda.map((billId) => ({
-      ...billItem(core, billOf(api, billId)),
+      ...billItem(core, billOf(api, billId), meeting.officeId),
       takenUp: meeting.takenUp.includes(billId),
     })),
     ...(() => {

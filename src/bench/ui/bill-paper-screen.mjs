@@ -172,13 +172,21 @@ export async function openBillPaper(ctx, billId, show, back, backLabel) {
       extra: billFigures({
         view,
         textOf: (index) => paper.sections[index]?.text ?? paper.title,
-        money: ctx.roundedMoney,
+        money: moneyWords,
         percent: (value) =>
           new Intl.NumberFormat("en-US", {
             style: "percent",
             maximumFractionDigits: 1,
           }).format(value / 100),
-        words,
+        words: view.annualBudget
+          ? words
+          : {
+              ...words,
+              thisYear: words.proposed,
+              lastYear: words.before,
+              sinceLastYear: words.totalChange,
+              figures: [words.figures, dateWords(view.lineDate)].join(" · "),
+            },
       }),
       // Where it is: the committee or body that has it, who filed it and the days, from the page view.
       where: {

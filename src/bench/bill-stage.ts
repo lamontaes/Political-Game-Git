@@ -97,7 +97,7 @@ const REASON_KEYS = [
   "bribe",
   "reply",
 ] as const;
-function reasonsOf(
+export function reasonsOf(
   position: object | undefined,
 ): NonNullable<NamedVote["reasons"]> {
   const kept = position as
@@ -790,16 +790,16 @@ export function billPageView(core: CoreState, billId: string, asId?: string) {
     const budgetLine = provision.kind === "budget-line";
     const amountMinor =
       budgetLine || minorUnit(provision.unit)
-        ? budgetLine && provision.of !== undefined
-          ? provision.of + provision.value
+        ? budgetLine
+          ? (form.sections[index]?.after.value ?? null)
           : provision.value
         : null;
     const inForceMinor =
       before && minorUnit(before.unit) && typeof before.value === "number"
         ? before.value
         : null;
-    const lastYearMinor = budgetLine ? (provision.of ?? null) : null;
-    // The change the section makes: a budget line against last year's amount, a rate against the law in force.
+    const lastYearMinor = budgetLine ? (before?.value ?? null) : null;
+    // Annual budgets compare years. Amendments compare the line before and after.
     const base = budgetLine ? lastYearMinor : inForceMinor;
     const changeMinor =
       amountMinor !== null && base !== null ? amountMinor - base : null;
@@ -941,6 +941,8 @@ export function billPageView(core: CoreState, billId: string, asId?: string) {
     id: bill.id,
     number: spokenDesignation(bill.number, bill.form.kind),
     name: paper.title,
+    annualBudget: Boolean(bill.budgetFor),
+    lineDate: bill.lineRecord?.on ?? core.date,
     level: reach.level,
     stage: stage.stage,
     // The day of the stage the bill is at: the day it was decided, else the day the floor takes it up.

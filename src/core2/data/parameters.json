@@ -8536,5 +8536,45 @@
       "ref": "P9-OUTCOME-WHOLE-LIFE"
     },
     "stopgapId": "SG-TRAITS-act-length-weight"
+  },
+  "billPreviewDelayMs": {
+    "value": 150,
+    "tag": "TUNABLE",
+    "role": "level",
+    "citation": "Chosen by the game for its screens, not read from a source: how long the writing screen waits after the last keystroke before it asks for a preview of the bill.",
+    "spread": {
+      "status": "unmeasured",
+      "reason": "A screen limit; there is nothing in the world to measure it against."
+    }
+  },
+  "billRiseYearsMax": {
+    "value": 30,
+    "tag": "TUNABLE",
+    "role": "level",
+    "citation": "Chosen by the game for its screens, not read from a source: the most years the writing screen takes for a yearly raise.",
+    "spread": {
+      "status": "unmeasured",
+      "reason": "A screen limit; there is nothing in the world to measure it against."
+    }
+  },
+  "cashReceiptsShown": {
+    "value": 20,
+    "tag": "TUNABLE",
+    "role": "level",
+    "citation": "Chosen by the game for its screens, not read from a source: how many of a person's newest cash receipts the money screen lists.",
+    "spread": {
+      "status": "unmeasured",
+      "reason": "A screen limit; there is nothing in the world to measure it against."
+    }
+  },
+  "budgetMonthsShown": {
+    "value": 12,
+    "tag": "TUNABLE",
+    "role": "level",
+    "citation": "Chosen by the game for its screens, not read from a source: how many monthly payment records the budget screen lists for a government.",
+    "spread": {
+      "status": "unmeasured",
+      "reason": "A screen limit; there is nothing in the world to measure it against."
+    }
   }
 }

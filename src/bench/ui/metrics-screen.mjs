@@ -35,6 +35,10 @@ export function metricsScreen({ sections, words, title }) {
       let chosen =
         section.rows.find((row) => row.history.length > 1) ?? section.rows[0];
       const draw = () => {
+        const yearLabel = (y) =>
+          chosen?.fiscalYear != null
+            ? [words.fiscalYear, y].join(" ")
+            : String(y);
         const measures = section.rows.map((row) => {
           const change = metricsChange(row, words.points);
           const direction =
@@ -53,7 +57,7 @@ export function metricsScreen({ sections, words, title }) {
           if (row.before !== null)
             button.append(
               el("small", {
-                textContent: `${words.lastYear} ${figure(row, row.before)} · ${[direction, change.size, words.since].filter(Boolean).join(" ")}`,
+                textContent: `${row.fiscalYear != null ? yearLabel(row.fiscalYear - 1) : words.lastYear} ${figure(row, row.before)} · ${[direction, change.size, words.since].filter(Boolean).join(" ")}`,
               }),
             );
           button.addEventListener("click", () => {
@@ -69,7 +73,8 @@ export function metricsScreen({ sections, words, title }) {
               amountOf: (point) => point.value,
               labels: {
                 value: (point) => figure(chosen, point.value),
-                year: (point) => String(point.year),
+                year: (point) => yearLabel(point.year),
+                wide: chosen.fiscalYear != null,
               },
             })
           : null;
@@ -91,7 +96,7 @@ export function metricsScreen({ sections, words, title }) {
             "div",
             { className: "metrics-yrow metrics-yhead" },
             el("span", { className: "metrics-ylabel" }),
-            ...years.map((year, at) => cell(String(year), at)),
+            ...years.map((year, at) => cell(yearLabel(year), at)),
           ),
           ...section.rows.map((row) => {
             const byYear = new Map(row.history.map((h) => [h.year, h.value]));

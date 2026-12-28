@@ -14,10 +14,17 @@ import { moneySaid } from "../../../src/english/count-words";
 import { gameStartDate } from "../../../src/core2/game-start";
 import {
   billForm,
+  castMemberVote,
+  holdVote,
   memberKey,
   members,
   type BillRow,
 } from "../../../src/core2/modules/legislature";
+import {
+  amendBudget,
+  governments,
+  budgetsOf,
+} from "../../../src/core2/modules/budgets";
 import { coreAPI } from "../../../src/core2/state";
 import { billPageView } from "../../../src/bench/bill-stage";
 import { billPaper, seatAct, seatView } from "../../../src/bench/legislature";
@@ -70,7 +77,9 @@ describe(`a budget line's new amount (seed ${seed})`, () => {
         .find(
           (row: { kind: string; inForce: number | null; allowed: boolean }) =>
             row.kind === "budget-line" && row.inForce && row.allowed !== false,
-        ) as { line: string; inForce: number } | undefined;
+        ) as
+        | { line: string; inForce: number; today: { recordId: string } }
+        | undefined;
       if (!item) {
         passed.push(`${where}: no budget line this body may set`);
         continue;
@@ -108,6 +117,41 @@ describe(`a budget line's new amount (seed ${seed})`, () => {
       expect(page.sections[0]!.amountMinor, where).toBe(typed);
       expect(page.sections[0]!.lastYearMinor, where).toBe(item.inForce);
       expect(page.sections[0]!.changeMinor, where).toBe(typed - item.inForce);
+      // A separate carried change before the vote moves both comparisons. Defeat
+      // neither books the proposal nor lets a future change rewrite this roll.
+      const governmentId = governments(api).find((g) =>
+        budgetsOf(api, g.id).some((b) => b.id === item.today.recordId),
+      )!.id;
+      const change = (deltaMinor: number) =>
+        amendBudget(api, {
+          governmentId,
+          line: item.line,
+          deltaMinor,
+          measureId: "fixture-" + deltaMinor,
+          carry: true,
+        });
+      change(4500000);
+      const check = () => {
+        const estimate = billPaper(world.core, drafted.id).sections[0]!
+          .estimate;
+        expect(estimate.beforeValue).toBe(item.inForce + 4500000);
+        expect(estimate.lineNewMinor).toBe(typed + 4500000);
+        const view = billPageView(
+          world.core,
+          drafted.id,
+          sponsor,
+        ) as typeof page;
+        expect(view.sections[0]!.amountMinor).toBe(estimate.lineNewMinor);
+        expect(view.sections[0]!.lastYearMinor).toBe(estimate.beforeValue);
+      };
+      check();
+      for (const m of seated)
+        castMemberVote(api, drafted.id, memberKey(m), "no");
+      expect(holdVote(api, drafted.id, { anyDay: true }).status).toBe("failed");
+      expect(change(123)!.spendingMinor[item.line]).toBe(
+        item.inForce + 4500123,
+      );
+      check();
       seen.push(`${where}: ${item.line} ${item.inForce} → ${typed}`);
     }
     console.log(

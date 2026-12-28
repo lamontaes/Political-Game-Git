@@ -1,6 +1,7 @@
 /** The Money screen reads the bank's published books and the household's claim. */
 import { bankDeposit, personOutflowsForMonth } from "../core2/budgets-treasury";
 import { addDays, makeIsoDate } from "../core2/kernel/dates";
+import { parameter } from "../core2/parameters";
 import { HOUSING_MODULE_ID } from "../core2/modules/housing";
 import {
   bankBookRows,
@@ -28,6 +29,39 @@ interface SpendingLine {
   requestedMinor: number;
   paidMinor: number;
   ids: string[];
+}
+
+/** Focused receipts only. A balance difference alone is not a transaction. */
+export function cashReceipts(core: CoreState, personId: string) {
+  const journal = core.cashJournal;
+  const ids = journal.detailedByOwner.get(personId);
+  if (!ids) return [];
+  const rows = [];
+  for (const id of ids) {
+    const entry = journal.detailedReceipts.get(id);
+    const change = entry?.owners.get(personId);
+    if (!entry || !change)
+      throw new Error(
+        `Cash receipt ${id} is listed for ${personId} and missing.`,
+      );
+    if (change.beforeMinor === change.afterMinor) continue;
+    const { kind, id: sourceId } = entry.sourceRef;
+    const reason =
+      kind === "accounts.transfer" ? sourceId.split(":")[0]! : kind;
+    rows.push({
+      id,
+      date: entry.date,
+      sequence: entry.sequence,
+      reason,
+      sourceId,
+      beforeMinor: change.beforeMinor,
+      afterMinor: change.afterMinor,
+      deltaMinor: change.afterMinor - change.beforeMinor,
+    });
+  }
+  return rows
+    .sort((a, b) => b.sequence - a.sequence)
+    .slice(0, parameter("cashReceiptsShown", core.data.parameters));
 }
 
 export function bankView(core: CoreState, personId: string) {
@@ -188,6 +222,8 @@ export function bankView(core: CoreState, personId: string) {
     id: bankId,
     name: organization.name,
     cash,
+    receipts: cashReceipts(core, personId),
+    closedMonth,
     spending: [...spending.values()],
     assets,
     debts,

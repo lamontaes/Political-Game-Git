@@ -5913,6 +5913,12 @@ body.color-blind .meeting-member.vote-abstain {
 .trend-year {
   fill: var(--text-2);
 }
+/* Figures at a line's two ends stay legible where the line crosses them. */
+.trend-line.ends text {
+  paint-order: stroke;
+  stroke: var(--solid-bottom);
+  stroke-width: 3px;
+}
 .metric-timeline .trend-line {
   max-width: none;
   margin: 14px 0 0;

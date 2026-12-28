@@ -97,6 +97,7 @@ import { rosterScreen } from "./ui/roster-screen.mjs";
 import { guideScreen } from "./ui/guide-screen.mjs";
 import { travelScreen } from "./ui/travel-screen.mjs";
 
+import { paymentHistory } from "./ui/payment-history.mjs";
 import { meetingItem } from "./ui/meeting-item.mjs";
 
 import { prose, heading, smallText } from "./ui/text.mjs";
@@ -1268,7 +1269,11 @@ function billBlock(item, members, rows, onPaper) {
   return meetingItem({
     item,
     members,
-    words: voteWords(),
+    words: {
+      ...voteWords(),
+      yourVote: controls.billStage.yourVote,
+      reasons: controls.billStage.reasons,
+    },
     floor: controls.floor ?? {},
     rows: [
       [...(onPaper ? [paperButton()] : []), ...(rows[0] ?? [])],
@@ -3041,7 +3046,9 @@ async function officeParts(...args) {
 function billEstimate(paper, section, law = false) {
   const words = controls.bill ?? {};
   // Law in force: the left cell is what stood before it, the right what stands now.
-  const todayLabel = (law ? words.before : words.today) ?? "";
+  const todayLabel = section.estimate.line
+    ? [words.before, dateWords(paper.lineDate)].join(" · ")
+    : ((law ? words.before : words.today) ?? "");
   const newLabel = (law ? words.afterLaw : words.proposed) ?? "";
   const est = section.estimate;
   const lines = [];
@@ -3051,11 +3058,15 @@ function billEstimate(paper, section, law = false) {
   const scaled = est.beforeUnit != null || est.afterUnit != null;
   const before =
     scaled && est.beforeValue != null
-      ? amount(est.beforeValue, est.beforeUnit)
+      ? est.line
+        ? moneyWords(est.beforeValue)
+        : amount(est.beforeValue, est.beforeUnit)
       : null;
   const after =
     scaled && est.afterValue != null
-      ? amount(est.afterValue, est.afterUnit)
+      ? est.line
+        ? moneyWords(est.afterValue)
+        : amount(est.afterValue, est.afterUnit)
       : null;
   // Today's amount beside the new one, as two cells: the law in force, and what the bill makes it.
   let compare = null;
@@ -3085,9 +3096,9 @@ function billEstimate(paper, section, law = false) {
   else if (est.line && est.ofMinor != null && est.lineNewMinor != null)
     compare = {
       todayLabel,
-      today: roundedMoney(est.ofMinor),
+      today: moneyWords(est.ofMinor),
       newLabel,
-      proposed: roundedMoney(est.lineNewMinor),
+      proposed: moneyWords(est.lineNewMinor),
     };
   else if (after) lines.push(`${words.to ?? ""} ${after}`);
   // A phase-in's step names the day it takes effect.
@@ -3099,10 +3110,10 @@ function billEstimate(paper, section, law = false) {
       [
         `${words.line ?? ""}: ${policyLabel(`budget-line:${est.line}`)}`,
         !compare && est.lineNewMinor != null
-          ? roundedMoney(est.lineNewMinor)
+          ? moneyWords(est.lineNewMinor)
           : null,
         !compare && est.ofMinor != null
-          ? `${words.from ?? ""} ${roundedMoney(est.ofMinor)}`
+          ? `${words.from ?? ""} ${moneyWords(est.ofMinor)}`
           : null,
       ]
         .filter(Boolean)
@@ -3351,6 +3362,9 @@ const sheets = {
     ]);
     const labels = controls.money;
     const dwelling = me.card.dwelling;
+    const monthDeductions = Object.entries(
+      budget.withholding?.monthByLine ?? {},
+    );
     const deductions = Object.entries(budget.withholding?.byLine ?? {});
     // Cash, spending, assets and debts: the ledger's, the credit engine's and
     // the housing engine's records for the household, served by /api/bank.
@@ -3366,7 +3380,10 @@ const sheets = {
     // is a record's own; a ledger line per day and the campaign's money (in the mock) wait on
     // records the bank does not serve yet.
     const shortMonth = (date) =>
-      (MONTH_NAMES[Number(String(date).slice(5, 7)) - 1] ?? "").slice(0, 3);
+      [
+        (MONTH_NAMES[Number(String(date).slice(5, 7)) - 1] ?? "").slice(0, 3),
+        String(date).slice(0, 4),
+      ].join(" ");
     const months = [...(bank?.cash?.months ?? [])].reverse();
     const spent = [
       ...(bank?.spending ?? []).map((line) => ({
@@ -3374,11 +3391,13 @@ const sheets = {
         value: line.paidMinor,
         unpaid: line.requestedMinor - line.paidMinor,
       })),
-      ...(bank?.loanPayments ?? []).map((payment) => ({
-        label: labels.loanPayments,
-        value: payment.paidMinor,
-        unpaid: payment.dueMinor - payment.paidMinor,
-      })),
+      ...(bank?.loanPayments ?? [])
+        .filter((p) => p.date.slice(0, 7) === bank.closedMonth)
+        .map((payment) => ({
+          label: labels.loanPayments,
+          value: payment.paidMinor,
+          unpaid: payment.dueMinor - payment.paidMinor,
+        })),
     ]
       .filter((part) => part.value > 0 || part.unpaid > 0)
       .sort((a, b) => b.value - a.value);
@@ -3423,24 +3442,70 @@ const sheets = {
               title: bank?.name ? `${labels.cash} · ${bank.name}` : labels.cash,
               // The household's cash now, the same count as each month's row
               // under it (the bank's figures are the household's).
-              figure: roundedMoney(bank?.cash?.nowMinor ?? me.card.liquidMinor),
-              rows: months.map((m) => ({
-                label: shortMonth(m.date),
-                value: roundedMoney(m.cashMinor),
-              })),
+              figure: moneyWords(bank?.cash?.nowMinor ?? me.card.liquidMinor),
+              rows: [],
             },
+            ...(months.length
+              ? [
+                  {
+                    title: labels.cashMonths,
+                    rows: months.map((m) => ({
+                      label: shortMonth(m.date),
+                      value: moneyWords(m.cashMinor),
+                    })),
+                  },
+                ]
+              : []),
+            ...(bank?.receipts?.length
+              ? [
+                  {
+                    title: labels.recentCash,
+                    rows: bank.receipts.flatMap((r) => [
+                      {
+                        label: [
+                          dateWords(r.date),
+                          named(labels.reasons, r.reason),
+                        ].join(" · "),
+                        value:
+                          (r.deltaMinor > 0 ? "+" : "") +
+                          moneyWords(r.deltaMinor),
+                      },
+                      {
+                        label: moneyWords(r.beforeMinor),
+                        value: "→ " + moneyWords(r.afterMinor),
+                      },
+                    ]),
+                  },
+                ]
+              : []),
           ],
           [
             ...(spent.length
               ? [
                   {
-                    title: `${shared ? labels.householdLastMonth : labels.lastMonth} · ${roundedMoney(spentTotal)}`,
+                    title: `${shared ? labels.householdLastMonth : labels.lastMonth} · ${shortMonth(bank.closedMonth)} · ${moneyWords(spentTotal)}`,
                     rows: spent.map((part) => ({
                       label: part.label,
                       value:
                         part.unpaid > 0
-                          ? owedWords(part.value, part.value + part.unpaid)
-                          : roundedMoney(part.value),
+                          ? [
+                              moneyWords(part.value + part.unpaid),
+                              labels.requested,
+                              "·",
+                              owedWords(part.value, part.value + part.unpaid),
+                            ].join(" ")
+                          : moneyWords(part.value),
+                    })),
+                  },
+                ]
+              : []),
+            ...(monthDeductions.length
+              ? [
+                  {
+                    title: [labels.deductions, shortMonth(today())].join(" · "),
+                    rows: monthDeductions.map(([name, value]) => ({
+                      label: words(name),
+                      value: moneyWords(value),
                     })),
                   },
                 ]
@@ -3448,7 +3513,7 @@ const sheets = {
             ...(deductions.length
               ? [
                   {
-                    title: labels.deductions,
+                    title: [labels.deductions, labels.total].join(" · "),
                     rows: deductions.map(([name, value]) => ({
                       label: words(name),
                       value: moneyWords(value),
@@ -3768,7 +3833,7 @@ const sheets = {
               ? controls.bill.increased
               : controls.bill.decreased
             )
-              .replace("{amount}", roundedMoney(Math.abs(record.changeMinor)))
+              .replace("{amount}", moneyWords(Math.abs(record.changeMinor)))
               // A total's row is the amount alone; a line's carries its share too.
               .replace(
                 short ? " ({pct})" : "{pct}",
@@ -3782,12 +3847,12 @@ const sheets = {
     const changeWords = (minor) =>
       minor === 0
         ? controls.bill.unchanged
-        : `${minor > 0 ? "+" : "−"}${roundedMoney(Math.abs(minor))}`;
+        : `${minor > 0 ? "+" : "−"}${moneyWords(Math.abs(minor))}`;
     // Last year is a row of its own with the figure on the same line, never a note under.
     const lastYear = (minor) =>
       minor === undefined
         ? []
-        : [typedRow(controls.bill.lastYear, roundedMoney(minor))];
+        : [typedRow(controls.bill.lastYear, moneyWords(minor))];
     // A government whose books list no spending line has no department to open (opened is undefined).
     const stepButtons = (opened ? steps(opened) : []).map((step) => {
       const button = makeButton({
@@ -3820,7 +3885,7 @@ const sheets = {
                 items: spending.map((r) =>
                   departmentRow({
                     name: r.name ?? r.line,
-                    amount: roundedMoney(r.minor),
+                    amount: moneyWords(r.minor),
                     head: r.head,
                     selected: r.line === opened?.line,
                     onSelect: () => {
@@ -3846,14 +3911,20 @@ const sheets = {
                   stripSection(
                     2,
                     opened.name ?? opened.line,
-                    typedRow(
-                      opened.name ?? opened.line,
-                      roundedMoney(opened.minor),
-                    ),
+                    typedRow(words.authorized, moneyWords(opened.minor)),
                     ...lastYear(lastOf(prior?.spending, opened.line)),
                     ...sinceLast(opened),
                     ...(opened.askedMinor !== undefined
-                      ? [typedRow(words.asked, roundedMoney(opened.askedMinor))]
+                      ? [
+                          typedRow(
+                            words.opening,
+                            moneyWords(opened.askedMinor),
+                          ),
+                          typedRow(
+                            words.amended,
+                            changeWords(opened.minor - opened.askedMinor),
+                          ),
+                        ]
                       : []),
                     ...(gov.youAreExecutive
                       ? [
@@ -3865,6 +3936,7 @@ const sheets = {
                           ),
                         ]
                       : []),
+                    paymentHistory(gov.monthly ?? [], opened.line, words),
                     ...(stepButtons.length ? [buttonRow(...stepButtons)] : []),
                   ),
                 ],
@@ -3877,19 +3949,19 @@ const sheets = {
               // The one who wrote it stands beside the town's money, unless that is the player, whose page this is to set.
               rowsBeside(
                 [
-                  typedRow(words.comingIn, roundedMoney(latest.revenueMinor)),
+                  typedRow(words.comingIn, moneyWords(latest.revenueMinor)),
                   ...lastYear(prior?.revenueMinor),
                   ...sinceLast(latest.totals?.revenue, { short: true }),
-                  typedRow(words.goingOut, roundedMoney(latest.spendingMinor)),
+                  typedRow(words.goingOut, moneyWords(latest.spendingMinor)),
                   ...lastYear(prior?.spendingMinor),
                   ...sinceLast(latest.totals?.spending, { short: true }),
                   typedRow(
                     words.balance,
-                    `${roundedMoney(Math.abs(balance))} ${balance < 0 ? words.short : words.ahead}`,
+                    `${moneyWords(Math.abs(balance))} ${balance < 0 ? words.short : words.ahead}`,
                   ),
                   ...sinceLast(latest.totals?.balance, { short: true }),
                   ...(books
-                    ? [typedRow(words.savings, roundedMoney(books.cashMinor))]
+                    ? [typedRow(words.savings, moneyWords(books.cashMinor))]
                     : []),
                 ],
                 gov.executive?.title && !gov.youAreExecutive

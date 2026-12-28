@@ -498,6 +498,8 @@
     "iBack": "Has my support"
   },
   "meeting": {
+    "roll": "Votes",
+    "absent": "Absent",
     "yes": "Yes",
     "no": "No",
     "abstain": "Abstain",
@@ -1227,6 +1229,9 @@
   },
   "money": {
     "cash": "Cash available",
+    "recentCash": "Transactions",
+    "cashMonths": "History",
+    "requested": "requested",
     "home": "Home",
     "householdHome": "Your household’s home",
     "tenure": "Tenure",
@@ -1235,6 +1240,7 @@
     "rent": "Rent",
     "monthly": "per month",
     "deductions": "Paycheck deductions",
+    "total": "total",
     "lastMonth": "Last month",
     "loanPayments": "Loan payments",
     "loanPaid": "paid",
@@ -1256,7 +1262,10 @@
       "household.rent": "Rent",
       "household.mortgage": "Mortgage payment",
       "household.everyday-living": "Everyday living",
-      "household-purchase": "Purchases"
+      "household-purchase": "Purchases",
+      "price": "Adjustment",
+      "bank-deposit": "Deposit",
+      "bank-withdrawal": "Withdrawal"
     },
     "householdLastMonth": "Your household’s last month",
     "worth": "Worth"
@@ -1332,6 +1341,13 @@
     "builds": "Builds"
   },
   "budgetStrips": {
+    "authorized": "Authorized",
+    "opening": "Original",
+    "amended": "Amendments",
+    "closes": "Payments",
+    "due": "Due",
+    "paid": "Paid",
+    "unpaid": "Unpaid",
     "departments": "Departments",
     "comingIn": "Coming in",
     "goingOut": "Going out",
@@ -1342,7 +1358,6 @@
     "whoWrote": "Who wrote it",
     "adoptedBy": "Adopted by",
     "fiscalYear": "Fiscal year",
-    "asked": "Asked",
     "myChange": "My change"
   },
   "saves": {
@@ -1391,13 +1406,17 @@
     "issue": "What it is about",
     "addStep": "Add a step",
     "firstStep": "Takes effect when it becomes law",
-    "risePerYear": "Raise it by a percent a year",
+    "risePerYear": "Raise",
+    "byAmount": "Amount",
+    "byPercent": "Percentage",
+    "raiseBy": "By",
+    "yearly": "yearly",
     "risePercent": "Percent a year",
     "riseYears": "Years it runs",
     "riseFirstDate": "First increase on",
     "riseBack": "Back to one amount",
-    "risePercentNeeded": "Enter a percent above zero to draft this.",
-    "riseYearsNeeded": "Enter two years or more to draft this.",
+    "risePercentNeeded": "Enter a value above zero to draft this.",
+    "riseYearsNeeded": "Enter 2 to {max} years to draft this.",
     "riseDateNeeded": "Pick a day after today for every date, in order, to draft this.",
     "riseNeedsAmount": "Nothing is in force today, so there is no amount to increase by a percent.",
     "askedCarried": "{name} agreed to carry your bill.",
@@ -1434,6 +1453,7 @@
     "empty": "Nothing is written here yet."
   },
   "metrics": {
+    "fiscalYear": "FY",
     "state": "Your state",
     "jobs": "Residents with jobs",
     "city": "Your town",

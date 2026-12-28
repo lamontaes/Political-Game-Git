@@ -70,6 +70,29 @@ function spokeLines(remarks, words) {
 export function meetingItem({ item, members = [], words, floor, rows = [] }) {
   const counts = tallyOf(item.votes);
   const voted = item.votes.length > 0;
+  const self = members.find((m) => m.you);
+  const mine = self && item.votes.find((v) => v.memberKey === self.key);
+  const recorded = voted && item.takenUp;
+  const roll = () =>
+    el(
+      "details",
+      { className: "meeting-roll" },
+      el("summary", { textContent: words.roll }),
+      ...item.votes.map((v) => {
+        const member = members.find((m) => m.key === v.memberKey);
+        const reasons = member?.you
+          ? []
+          : (v.reasons ?? [])
+              .filter((r) => words.reasons?.[r.reason])
+              .map((r) => [words.reasons[r.reason], words[r.side]].join(" · "));
+        return el("p", {
+          className: "meeting-note",
+          textContent: [member?.name ?? v.name, words[v.vote], ...reasons]
+            .filter(Boolean)
+            .join(" · "),
+        });
+      }),
+    );
   return el(
     "article",
     { className: "meeting-item" },
@@ -94,6 +117,19 @@ export function meetingItem({ item, members = [], words, floor, rows = [] }) {
           }),
         )
       : "",
+    ...(recorded
+      ? [
+          ...(mine
+            ? [
+                el("p", {
+                  className: "meeting-note",
+                  textContent: [words.yourVote, words[mine.vote]].join(" · "),
+                }),
+              ]
+            : []),
+          roll(),
+        ]
+      : []),
     ...spokeLines(item.remarks, words),
     ...rows
       .filter((row) => row.length)

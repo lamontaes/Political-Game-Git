@@ -1,3 +1,5 @@
+import { treasuryMonthsOf } from "../core2/budgets-treasury";
+import { parameter } from "../core2/parameters";
 import { governmentProperName } from "../core2/government-proper-name";
 import { townGovernment } from "../core2/output-number-readers";
 import { coreAPI } from "../core2/state";
@@ -67,7 +69,10 @@ const HISTORY_YEARS = 10;
 function trendOf(history: readonly { fiscalYear: number; minor: number }[]) {
   const latest = history[history.length - 1];
   const prior = history.length > 1 ? history[history.length - 2] : undefined;
-  const changeMinor = latest && prior ? latest.minor - prior.minor : null;
+  const changeMinor =
+    latest && prior && latest.fiscalYear === prior.fiscalYear + 1
+      ? latest.minor - prior.minor
+      : null;
   const changePct =
     changeMinor !== null && prior && prior.minor !== 0
       ? Math.round((changeMinor / Math.abs(prior.minor)) * 1000) / 10
@@ -244,10 +249,13 @@ export function budgetView(core: CoreState, personId: string) {
   const executive = executiveOf(core, personId);
   const withheld = withholdingOf(api, personId);
   const byLine: Record<string, number> = {};
+  const monthByLine: Record<string, number> = {};
   for (const row of withheld)
     for (const line of row.lines) {
       const key = `${line.level} ${line.tax}`;
       byLine[key] = (byLine[key] ?? 0) + line.minor;
+      if (row.date.slice(0, 7) === core.date.slice(0, 7))
+        monthByLine[key] = (monthByLine[key] ?? 0) + line.minor;
     }
   const home = core.people.get(personId as never)?.placeId;
   return {
@@ -260,7 +268,33 @@ export function budgetView(core: CoreState, personId: string) {
       );
       const latest = years[0];
       // The year before, when the government kept one: "Last year" beside each line.
-      const prior = years[1];
+      const prior =
+        latest && years[1]?.fiscalYear === latest.fiscalYear - 1
+          ? years[1]
+          : undefined;
+      const monthly = treasuryMonthsOf(api, gov.id)
+        .slice()
+        .sort((a, b) => a.date.localeCompare(b.date))
+        .slice(-parameter("budgetMonthsShown", core.data.parameters))
+        .map((month) => ({
+          date: month.date,
+          budgetId: month.budgetId,
+          lines: Object.fromEntries(
+            Object.entries(month.lines).map(([line, t]) => [
+              line,
+              {
+                dueMinor: t.dueMinor,
+                // chargedMinor is included in inTownMinor already.
+                paidMinor:
+                  t.inTownMinor +
+                  t.providersMinor +
+                  t.outsideMinor +
+                  t.aidMinor,
+                shortMinor: t.shortMinor,
+              },
+            ]),
+          ),
+        }));
       const heads = headsOf(core, gov.jurisdictionId, gov.level);
       return {
         ...gov,
@@ -270,6 +304,7 @@ export function budgetView(core: CoreState, personId: string) {
         name: governmentProperName(gov.name, gov.id),
         youAreExecutive: executive.has(gov.id),
         priorities: budgetPriorities(api, gov.id),
+        monthly,
         books: booksOf(core, gov.organizationId),
         latest:
           latest &&
@@ -284,6 +319,7 @@ export function budgetView(core: CoreState, personId: string) {
     }),
     withholding: {
       paychecks: withheld.length,
+      monthByLine,
       byLine,
     },
   };

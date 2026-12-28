@@ -270,6 +270,11 @@ export interface BillRow {
   readonly passedOn?: string;
   /** The day a vote or a committee ended the bill (status "failed"). */
   readonly failedOn?: string;
+  /** Dated line amounts at the roll, replaced by the actual ledger amounts at enactment. */
+  readonly lineRecord?: {
+    on: string;
+    lines: Record<number, { before: number; after: number; budgetId: string }>;
+  };
   /** The committee record that reported the bill to the floor of its first chamber, where its body has committees. */
   readonly committeeId?: string;
   /** The pre-vote hooks that already ran on the bill's committee day; the floor day does not run them again. */
@@ -567,6 +572,7 @@ function table(api: CoreAPI, name: string) {
 
 /** A reply said in a scene about a member's vote, as `keepReply` keeps it. */
 interface ReplyRow {
+  readonly askId?: string;
   readonly id: string;
   /**
    * "sponsor": read on every bill of the sponsor's; "bill": read on that bill alone; "hearing": a
@@ -655,8 +661,18 @@ function keepReply(api: CoreAPI, event: CoreEventInput): void {
     )
       return;
     if (!sign) return;
+    // A resumed conversation can deliver another event id for the same acceptance.
+    const commitment = ask.askedId === player && sign > 0;
+    if (
+      commitment &&
+      table(api, "replies")
+        .query("byBill", [ask.askedId, bill.id])
+        .some((r) => r.askId === causeId)
+    )
+      return;
     table(api, "replies").put({
       id: event.id,
+      ...(commitment ? { askId: causeId } : {}),
       scope: "bill",
       memberId: ask.askedId,
       askerId: ask.askerId,
@@ -688,15 +704,7 @@ function keepReply(api: CoreAPI, event: CoreEventInput): void {
         settled: false,
         replyId: event.id,
       } as unknown as ModuleRow);
-    // The player is never voted for: their own word is their vote. Agreeing
-    // is choosing the side asked for, until they choose otherwise; a refusal
-    // leaves the vote theirs to cast.
-    if (
-      sign > 0 &&
-      ask.askedId === player &&
-      !table(api, "choices").get(`${bill.id}|${ask.askedId}`)
-    )
-      castMemberVote(api, bill.id, ask.askedId, ask.side > 0 ? "yes" : "no");
+    // The reply is a commitment. Only an explicit vote writes a floor choice.
     return;
   }
   if (!sign) return;
@@ -2250,6 +2258,7 @@ export function billSession(
 function numberAndForm(
   api: CoreAPI,
   officeId: string,
+  preview = false,
 ): Pick<BillRow, "number" | "form"> {
   const body = bodyOf(api, officeId)!;
   const numbering = bodyNumbering(
@@ -2260,10 +2269,11 @@ function numberAndForm(
   const counter = table(api, "counters").get(numbering.runKey) as unknown as
     { n: number } | undefined;
   const n = counter ? counter.n + 1 : numbering.firstNumber;
-  table(api, "counters").put({
-    id: numbering.runKey,
-    n,
-  } as unknown as ModuleRow);
+  if (!preview)
+    table(api, "counters").put({
+      id: numbering.runKey,
+      n,
+    } as unknown as ModuleRow);
   return {
     number: designation(numbering, n),
     form: {
@@ -2638,10 +2648,16 @@ export function billSections(
       typeof row?.terms?.cite === "string" && row.terms.cite
         ? row.terms.cite
         : null;
+    const record = bill.lineRecord?.lines[index];
+    const lineBase =
+      record?.before ??
+      (bill.budgetFor ? p.of : undefined) ??
+      inForce.value ??
+      p.of;
     const before: BillSection["before"] =
       p.kind === "budget-line"
         ? {
-            value: inForce.value,
+            value: lineBase ?? null,
             unit: "minor",
             shape: null,
             lawId: null,
@@ -2657,7 +2673,10 @@ export function billSections(
             statuteForm: enacting?.number ? enacting.form.kind : null,
           };
     const after: BillSection["after"] = {
-      value: p.kind === "budget-line" ? (before.value ?? 0) + p.value : p.value,
+      value:
+        p.kind === "budget-line"
+          ? (record?.after ?? Math.max(0, (before.value ?? 0) + p.value))
+          : p.value,
       // A bill sets the law's amount, never its unit: a section that amends a law says it in the law's own.
       unit: before.unit ?? p.unit ?? null,
       shape: p.shape ?? before.shape,
@@ -3006,17 +3025,19 @@ export function draftBill(
     readonly sponsorId: string;
     readonly provisions: readonly Provision[];
   },
+  preview = false,
 ): BillRow {
   requireSection(input.provisions);
   const bill: BillRow = {
     id: `bill:${input.bodyOfficeId}:${api.state.date}:${input.sponsorId}:${table(api, "bills").size}`,
-    ...numberAndForm(api, input.bodyOfficeId),
+    ...numberAndForm(api, input.bodyOfficeId, preview),
     bodyOfficeId: input.bodyOfficeId,
     sponsorId: input.sponsorId,
     introduced: api.state.date,
     deals: [],
-    ...checkedText(api, input.bodyOfficeId, input.provisions),
+    ...checkedText(api, input.bodyOfficeId, input.provisions, preview),
   };
+  if (preview) return { ...bill, title: billTitle(bill) };
   let titled = { ...bill, title: billTitle(bill) };
   table(api, "bills").put(titled as unknown as ModuleRow);
   const playerId =
@@ -3273,6 +3294,7 @@ function checkedText(
   api: CoreAPI,
   bodyOfficeId: string,
   drafted: readonly Provision[],
+  preview = false,
 ): Pick<BillRow, "provisions" | "costEstimate" | "authority" | "status"> {
   if (!drafted.length)
     throw new Error("A bill must have at least one provision.");
@@ -3296,7 +3318,7 @@ function checkedText(
   );
   // The state's grant (or refusal) of local income-tax authority was read for
   // this body: it is the body the law lets tax, or keeps from taxing.
-  if (!stateBody)
+  if (!preview && !stateBody)
     for (const [index, p] of provisions.entries()) {
       const read = authority[index]!;
       if (p.kind === "law-amount" && p.series === "income-tax" && read.source)
@@ -3312,29 +3334,30 @@ function checkedText(
   // A local minimum wage drafted under the state's grant (or refused by
   // its preemption) reaches the body that drafted it, on the law that
   // decided it: the state's authority answer or the question that enacted it.
-  for (const [i, p] of provisions.entries()) {
-    const a = authority[i]!;
-    const decidedBy = a.source ? lawRowById(api, a.source) : undefined;
-    // A question answered no is no law to apply; the state's preemption is
-    // the grant series' own row.
-    if (
-      !stateBody &&
-      p.kind === "law-amount" &&
-      p.series === "minimum-wage" &&
-      decidedBy &&
-      (!decidedBy.series.includes(":") || decidedBy.value === 1)
-    )
-      lawApplied(api, {
-        key: decidedBy.series,
-        lawId: decidedBy.id,
-        targetId: bodyOfficeId,
-        target: "government",
-        engine: LEGISLATURE_MODULE_ID,
-        what: a.allowed
-          ? "local-minimum-wage-bill-allowed"
-          : "local-minimum-wage-bill-preempted",
-      });
-  }
+  if (!preview)
+    for (const [i, p] of provisions.entries()) {
+      const a = authority[i]!;
+      const decidedBy = a.source ? lawRowById(api, a.source) : undefined;
+      // A question answered no is no law to apply; the state's preemption is
+      // the grant series' own row.
+      if (
+        !stateBody &&
+        p.kind === "law-amount" &&
+        p.series === "minimum-wage" &&
+        decidedBy &&
+        (!decidedBy.series.includes(":") || decidedBy.value === 1)
+      )
+        lawApplied(api, {
+          key: decidedBy.series,
+          lawId: decidedBy.id,
+          targetId: bodyOfficeId,
+          target: "government",
+          engine: LEGISLATURE_MODULE_ID,
+          what: a.allowed
+            ? "local-minimum-wage-bill-allowed"
+            : "local-minimum-wage-bill-preempted",
+        });
+    }
   return {
     provisions,
     costEstimate: costOf(api, provisions),
@@ -6659,6 +6682,27 @@ function countVote(api: CoreAPI, billId: string, anyDay: boolean): BillRow {
   }
   recordPromises(api, bill, chamber);
   bill = floorAmendments(api, bill, chamber);
+  if (
+    !bill.budgetFor &&
+    bill.provisions.some((p) => p.kind === "budget-line")
+  ) {
+    const lines: NonNullable<BillRow["lineRecord"]>["lines"] = {};
+    for (const [index, p] of bill.provisions.entries()) {
+      if (p.kind !== "budget-line") continue;
+      const { value, recordId } = billValueInForce(
+        api,
+        p,
+        billJurisdiction(api, bill),
+      );
+      if (value !== null && recordId)
+        lines[index] = {
+          before: value,
+          after: Math.max(0, value + p.value),
+          budgetId: recordId,
+        };
+    }
+    bill = { ...bill, lineRecord: { on: api.state.date, lines } };
+  }
   const counted = chamberVote(api, bill, chamber);
   // A tie: the presiding officer who may break one does (the Vice President
   // in the U.S. Senate, a lieutenant governor where the state's law says);
@@ -7785,6 +7829,7 @@ function enact(
     defaultDate,
     itemVeto?.struck,
   );
+  const applied: NonNullable<BillRow["lineRecord"]>["lines"] = {};
   for (const [index, provision] of bill.provisions.entries()) {
     if (itemVeto?.struck.includes(index)) continue;
     const itemDecision = itemVeto?.decisions.find(
@@ -7846,13 +7891,20 @@ function enact(
       // stopgapId: SG-LEGISLATURE-dated-budget-line-amended-on-enactment
       // A budget section's own date is not read yet: the line is amended
       // the day the bill becomes law, whatever date the section names.
-      amendBudget(api, {
+      const prior = billValueInForce(api, provision, jurisdiction);
+      const changed = amendBudget(api, {
         governmentId: jurisdiction,
         line: provision.line,
         deltaMinor: enactedValue,
         measureId: bill.number,
         carry: true,
       });
+      if (changed && prior.value !== null && !bill.budgetFor)
+        applied[index] = {
+          before: prior.value,
+          after: changed.spendingMinor[provision.line] ?? 0,
+          budgetId: changed.id,
+        };
       if (provision.requestId && provision.recipientId)
         payProjectGrant(api, {
           requestId: provision.requestId,
@@ -7912,6 +7964,9 @@ function enact(
   const next: BillRow = {
     ...bill,
     status: bill.status === "overridden" ? "overridden" : "enacted",
+    ...(Object.keys(applied).length
+      ? { lineRecord: { on: api.state.date, lines: applied } }
+      : {}),
     ...(repeats.length ? { repeats } : {}),
   };
   table(api, "bills").put(next as unknown as ModuleRow);

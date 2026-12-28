@@ -16,7 +16,7 @@ import { viewOn } from "../core2/modules/views";
 import { P } from "../core2/parameters";
 import { coreAPI } from "../core2/state";
 import type { CoreState, PersonId, PersonState } from "../core2/types";
-import { questionAbout } from "../english/question-names";
+import { questionAbout, questionSaid } from "../english/question-names";
 
 /** How far left or right a person leans (the campaign views' `personLean`, handed in so this file reaches no other engine's insides). */
 export type LeanOf = (
@@ -54,7 +54,11 @@ export function billQuestionRead(
   const bill = billOf(api, billId);
   const provision = bill?.provisions[P.zero];
   const stance = provision ? provisionStance(api, provision) : null;
-  const about = stance ? questionAbout(stance.question) : null;
+  const about = stance
+    ? (provision?.kind === "budget-line" && provision.value < P.zero
+        ? questionSaid
+        : questionAbout)(stance.question)
+    : null;
   if (!person || !stance || !about) return null;
   const view = viewOn(
     api,

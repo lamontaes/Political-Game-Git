@@ -23,6 +23,7 @@ export function shownValue(row, value) {
 
 /** A row's figure as the screen says it. */
 export function metricsFigure(row, value, percentWord) {
+  if (row.fiscalYear != null && row.unit === "money") return moneyWords(value);
   if (row.unit === "dollars")
     return moneyWords(Math.round(value * 100), { rounded: true });
   if (row.unit === "money")
@@ -38,6 +39,13 @@ export function metricsFigure(row, value, percentWord) {
 export function metricsChange(row, pointsWord) {
   if (row.before === null || row.before === undefined)
     return { direction: null, size: "" };
+  if (row.fiscalYear != null && row.unit === "money") {
+    const delta = row.now - row.before;
+    return {
+      direction: delta === 0 ? "same" : delta > 0 ? "up" : "down",
+      size: delta === 0 ? "" : moneyWords(Math.abs(delta)),
+    };
+  }
   const moved = shownValue(row, row.now) - shownValue(row, row.before);
   if (moved === 0 || Math.abs(moved) < 0.05)
     return { direction: "same", size: "" };
