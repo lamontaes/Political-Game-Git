@@ -6163,7 +6163,7 @@ body.color-blind .meeting-member.vote-abstain {
   background: none;
   box-shadow: none;
   text-align: left;
-  font: 400 var(--t-row) / 1.947 var(--ui);
+  font: 400 var(--t-row) / 1.89 var(--ui);
   color: var(--text);
   white-space: nowrap;
 }

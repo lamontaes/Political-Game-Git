@@ -117,7 +117,12 @@ function rowOf(
   if (!read || (number.metrics.absentWhenZero && !(read.now > 0))) return;
   // The people behind a small town's count ("13 of 86 looking for work").
   const of = number.metrics.of ? read.inputs[number.metrics.of] : undefined;
-  const history = readOutputHistory(reads, number.id, YEARS_SHOWN);
+  // A share is kept as part of one; the page says it as a percent.
+  const scale =
+    number.unit === "share" && number.metrics.unit === "percent" ? 100 : 1;
+  const history = readOutputHistory(reads, number.id, YEARS_SHOWN).map(
+    (point) => ({ year: point.year, value: point.value * scale }),
+  );
   const latest = history.at(-1);
   if (!latest)
     throw new Error(`"${number.id}" reads ${read.now} with no year.`);
