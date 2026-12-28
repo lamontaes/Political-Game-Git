@@ -306,7 +306,14 @@ describe(`the governor's briefing room (seed ${seed})`, () => {
       const replies = scene.scene.talk.tree.replies;
       left.add(entry.momentId);
       // Walking out of it, or saying nothing, leaves the decision open: the moment still stages it.
-      storyPass(world.director, playerId, entry.momentId, "emergency-briefing");
+      for (const by of ["silence", "leaving"])
+        storyPass(
+          world.director,
+          playerId,
+          entry.momentId,
+          "emergency-briefing",
+          by,
+        );
       expect(
         storyScene(core, world.director, playerId, entry.momentId, 540).talk
           ?.typeKey,
