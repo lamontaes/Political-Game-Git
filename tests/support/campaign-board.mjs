@@ -13,11 +13,15 @@ async function settle(page) {
   for (let i = 0; i < 16; i += 1) {
     await finishTalk(page);
     const on = page.locator("#continue:visible");
-    if (!(await on.count())) return;
-    await on.click({ timeout: 5000 }).catch(() => {});
+    if (await on.count()) await on.click({ timeout: 5000 }).catch(() => {});
+    // The rail is back once nothing holds the screen; a scene still on its way hides it.
+    else if (await page.locator('#rings [data-tab="politics"]:visible').count())
+      return;
     await page.waitForTimeout(400);
   }
-  throw new Error("What came up after the act did not end in 16 presses.");
+  throw new Error(
+    `What came up after the act did not end: ${await page.locator("body").innerText()}`,
+  );
 }
 
 /** Open Politics, then its Campaign tab, afresh. */

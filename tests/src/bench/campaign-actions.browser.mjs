@@ -31,7 +31,9 @@ try {
     birthDay: 15,
   });
   // A seed the game draws, a date a grown resident can file from (as campaign.browser.mjs does).
-  const seed = (await (await page.request.get(`${base}/api/seed`)).json()).seed;
+  const seed =
+    process.env.GOLDEN_PATH_SEED ??
+    (await (await page.request.get(`${base}/api/seed`)).json()).seed;
   const made = await page.request.post(
     `${base}/api/newlife?${new URLSearchParams({ seed, date: "2026-10-12", person })}`,
     { timeout: 300000 },
