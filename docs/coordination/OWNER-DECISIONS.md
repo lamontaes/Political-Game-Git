@@ -24,6 +24,17 @@ The CTO's only writer. When two rulings conflict, the most recent wins unless th
 - **Checks run in our own cloud sessions, on what changed** (about 10:50 a.m., in the CTO's thread): "There's supposed to be cloud sessions that are running these checks, so we don't have to rely on GitHub and only checking the things that change, etc."
   - It restates Oct 14 and replaces waiting on GitHub's checks. CTO's reading, not the owner's words: the builder checks the changed files in its own session, a second session checks the same commit joined with main, and the CTO reads the whole change before merging it.
 
+## Dec 26, 2026: a student sees the bill for college, student debt can be forgiven, and a Senate debate runs long only on purpose (owner, verbatim, each an answer to a question in another project chat; passed on to the CTO word for word on Dec 28 by the lead who asked)
+
+Each question asked about a private test, so each answer is a yes to that test. None of the three is in the game yet.
+
+- **A student sees what college costs and chooses how to pay** (6:57 p.m.): "Yes, test the college bill and let the player choose"
+  - The question, shortened by the CTO: the game had real college prices but never charged a student, so forgiving student debt helped nobody. Should a student see the cost before enrolling, and then pay cash, take a federal loan for what is left, or decline? Only a new enrollment would create a charge. Lives already lived and ordinary loans stay as they are.
+- **Forgiving federal student debt** (a separate answer the same day): "Yes, test outstanding federal student debt and record the loss once"
+  - The question, shortened by the CTO: on the day the law takes effect, what the borrower owes and what the government is owed go down together, by the same amount. Payments already made, new borrowing and ordinary loans stay as they are.
+- **A Senate debate runs long only when a senator makes it** (7:33 p.m.): "Yes, require a deliberate move to prolong debate"
+  - The question, shortened by the CTO: a bill died in the Senate with 55 votes for it and 45 against, because the game used one vote both to end debate and to pass. Should those be two decisions? Only a senator who is trying to delay the vote starts a fight. Then it takes 60 of 100 to end debate, and a separate majority to pass. Losing an amendment doesn't start one by itself.
+
 ## Dec 23, 2026, after 1 p.m.: one voice for the opening speech goes, and the team keeps its own rules current (owner, in another Claude session; recorded by the CTO)
 
 - **On the opening speech in a neighbor's voice** (passed on by the writing lead at 5:52 p.m., with these words in quotation marks): "too much like a chat and not all of it makes sense."
