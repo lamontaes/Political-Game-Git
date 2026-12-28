@@ -113,6 +113,19 @@ export function planSteps(changes, at) {
     gib: 0.2,
     cores: 1,
   });
+  // The longest step starts first, so the others finish beside it.
+  steps.push({
+    id: "guards",
+    name: "guards",
+    command: ["npm", "run", "-s", "guards"],
+    env: {
+      CHANGED_FILES: kept
+        .filter((file) => file.startsWith("docs/pool/items/"))
+        .join("\n"),
+    },
+    gib: 5,
+    cores: 2,
+  });
   if (changes.some((c) => !/^docs\/|^[^/]*\.md$/.test(c.path))) {
     steps.push({
       id: "types",
@@ -144,18 +157,6 @@ export function planSteps(changes, at) {
       gib: 3.5,
       cores: 1,
     });
-  steps.push({
-    id: "guards",
-    name: "guards",
-    command: ["npm", "run", "-s", "guards"],
-    env: {
-      CHANGED_FILES: kept
-        .filter((file) => file.startsWith("docs/pool/items/"))
-        .join("\n"),
-    },
-    gib: 5,
-    cores: 2,
-  });
   if (tests.length)
     steps.push({
       id: "changed-tests",
