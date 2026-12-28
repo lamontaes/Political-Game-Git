@@ -814,7 +814,7 @@ export function announceForOffice(
     personId,
     contestId,
     // Announcing sets no stands: the player's platform is their own to set
-    // (the Platform page, `setPlatformStand`).
+    // (Where I stand, `setPlatformStand`).
     platform: [],
     party,
     ...(how.way ? { way: how.way } : {}),
@@ -839,7 +839,7 @@ export function fileForOffice(
     );
   // Stands handed in are the filing's; none handed in, the announced filing's
   // own stay and a first filing starts with none. The player's platform is
-  // their own to set (the Platform page), never read off their views here.
+  // their own to set (Where I stand), never read off their views here.
   return fileCandidacy(api, {
     personId,
     contestId,

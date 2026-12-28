@@ -135,7 +135,7 @@ export const campaignRoutes: readonly Route[] = [
       return;
     },
   },
-  // One stand on the player's platform, set or taken off (the Platform page).
+  // One stand on the player's platform, set or taken off (Where I stand).
   {
     match: ({ request, url }) =>
       request.method === "POST" && url.pathname === "/api/campaign/platform",

@@ -1,3 +1,4 @@
+import { candidateIdentity } from "../core2/candidate-identity";
 import { spokenDate } from "../core2/kernel/dates";
 import { coreAPI, personOrFillIn } from "../core2/state";
 import {
@@ -168,6 +169,7 @@ function standsView(
     filingId: string;
     candidateId: string;
     name: string;
+    hasCard: boolean;
   }[],
 ) {
   const api = coreAPI(core);
@@ -184,6 +186,7 @@ function standsView(
       .map((who) => ({
         personId: who.candidateId,
         name: who.name,
+        hasCard: who.hasCard,
         face: place ? faceOf(core, who.candidateId, place) : null,
         positions: Object.fromEntries(
           parsePlatform(
@@ -213,7 +216,20 @@ export function campaignView(core: CoreState, personId: string) {
         contacted: number;
         answers: Record<string, number>;
       }[];
-      const causes = contestStanding(api, filing.contestId, personId);
+      // Everyone on the contest, by the name their record gives: a party's nominee from elsewhere
+      // is kept as an identity, not as a full person.
+      const causes = contestStanding(api, filing.contestId, personId).map(
+        (who) => {
+          const known = candidateIdentity(api, who.candidateId);
+          if (!known)
+            throw new Error(`No one is on file as ${who.candidateId}.`);
+          return {
+            ...who,
+            name: `${known.givenName} ${known.familyName}`,
+            hasCard: known.kind !== "drawn",
+          };
+        },
+      );
       // The race by its own record: the office and the day it is decided.
       const contest = contestOf(api, filing.contestId) as unknown as
         ContestRow | undefined;
@@ -684,8 +700,6 @@ export function pollPrice(core: CoreState, filing: FilingRow): string {
 
 const summary = (causes: readonly CauseRow[]) => ({
   reached: causes.length,
-  warmer: causes.filter((row) => row.warmthAfter > row.warmthBefore).length,
-  cooler: causes.filter((row) => row.warmthAfter < row.warmthBefore).length,
   causes: causes.slice(0, 20),
 });
 
@@ -774,7 +788,7 @@ export function campaignAct(
         answers,
         volunteers: volunteersApart(campaignFor(api, input.filingId)).length,
         // The shift is at the campaign office, the player at it.
-        scene: askScene(core, personId, TRAIL_PLACES.volunteer!),
+        scene: askScene(core, personId, OUTING_PLACES.volunteer!),
       };
     }
     case "contribute":
@@ -826,7 +840,7 @@ export function campaignAct(
         endorsements: endorsementsOf(api, input.filingId).filter(
           (row) => row.answer === "yes",
         ).length,
-        scene: askScene(core, personId, TRAIL_PLACES.endorsement!),
+        scene: askScene(core, personId, OUTING_PLACES.endorsement!),
       };
     case "ad": {
       // The ad is bought at the outlet; the player stands at the buy.
@@ -867,7 +881,7 @@ export function campaignAct(
             ...(filedOn ? { filed: dateSaid(filedOn, core.date) } : {}),
           },
         ),
-        scene: askScene(core, personId, TRAIL_PLACES.ad!),
+        scene: askScene(core, personId, OUTING_PLACES.ad!),
       };
     }
     case "mail": {
@@ -921,22 +935,21 @@ export function campaignAct(
 /**
  * Where each campaign act happens before anyone is met: the
  * street of doors, the hall, the outlet's newsroom, the campaign office. One
- * list, read by the act's scene and by the trail's tile, so the tile shows
- * the place the act opens in (owner, Oct 20: "campaign acts are scenes you go
- * to"), and each act shows a place of its own. The acts' places are
- * `trailPlaces` in scene-places.json: the first painted name of each act's
+ * list, read by the act's scene (owner, Oct 20: "campaign acts are scenes you
+ * go to"), and each act shows a place of its own. The acts' places are
+ * `outingPlaces` in scene-places.json: the first painted name of each act's
  * list, a wanted picture first and its stand-in after. An act with no place
  * of its own is not listed: a house party is the host's living room, and the
  * player's own money is given from home.
  */
-const TRAIL_LISTS = Object.fromEntries(
-  Object.entries(scenePlaces.trailPlaces).filter(([act]) => act !== "about"),
+const OUTING_LISTS = Object.fromEntries(
+  Object.entries(scenePlaces.outingPlaces).filter(([act]) => act !== "about"),
 ) as Record<string, readonly string[]>;
-const TRAIL_PLACES: Readonly<Record<string, string>> = {
+const OUTING_PLACES: Readonly<Record<string, string>> = {
   doors: scenePlaces.doorKnockingPlaces.house,
   forum: scenePlaces.sceneSettings.venue[0]!,
   ...Object.fromEntries(
-    Object.entries(TRAIL_LISTS).map(([act, names]) => [
+    Object.entries(OUTING_LISTS).map(([act, names]) => [
       act,
       names.find((name) => hasBackdrop(name)) ?? names[names.length - 1]!,
     ]),
@@ -1058,7 +1071,7 @@ export function outingScene(
     ? homeOf(core, met[0]!, minute)
     : kind === "canvass"
       ? doorPlaceFor(dwelling)
-      : TRAIL_PLACES[OUTINGS[kind] ?? "calls"]!;
+      : OUTING_PLACES[OUTINGS[kind] ?? "calls"]!;
   const ids = [personId, ...met].filter((id) => core.people.get(id)?.alive);
   const backdrop = backdropFor(core, place, minute, party ? met[0] : undefined);
   return {

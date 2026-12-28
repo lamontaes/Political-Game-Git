@@ -3,15 +3,20 @@
 
 import { finishTalk } from "./start-life.mjs";
 
-/** Live through whatever an act left on screen (a scene's talk, a stop) so the menus can open. */
+/**
+ * Live through whatever an act left on screen (a scene's talk, a stop) so the menus can open.
+ * Continue can go between the look and the press, when the next scene lands on its own: that press
+ * is let go and the page is read again.
+ */
 async function settle(page) {
   for (let i = 0; i < 16; i += 1) {
     await finishTalk(page);
     const on = page.locator("#continue:visible");
     if (!(await on.count())) return;
-    await on.click();
+    await on.click({ timeout: 5000 }).catch(() => {});
     await page.waitForTimeout(400);
   }
+  throw new Error("What came up after the act did not end in 16 presses.");
 }
 
 /** Open Politics, then its Campaign tab, afresh. */

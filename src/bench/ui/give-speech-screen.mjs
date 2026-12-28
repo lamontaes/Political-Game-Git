@@ -55,9 +55,14 @@ export async function giveSpeechPage(ctx, { race, venues, aside }) {
   give.dataset.testid = "speech-give";
   give.addEventListener("click", async () => {
     give.disabled = true;
-    const result = await ctx.post(
-      `/api/campaign/speech?${new URLSearchParams({ filingId, question: about.chosen(), venue: where.chosen() })}`,
-    );
+    let result;
+    try {
+      result = await ctx.post(
+        `/api/campaign/speech?${new URLSearchParams({ filingId, question: about.chosen(), venue: where.chosen() })}`,
+      );
+    } finally {
+      give.disabled = false;
+    }
     ctx.campaignFrom = filingId;
     ctx.campaignResult = [
       ctx.controls.campaignBoard.speech,

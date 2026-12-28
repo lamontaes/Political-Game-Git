@@ -224,7 +224,7 @@
     "mobile-home": ["door-knocking-mobile-home"],
     "farmhouse": ["door-knocking-farmhouse"]
   },
-  "trailPlaces": {
+  "outingPlaces": {
     "about": "Where each campaign act with a scene happens before anyone is met, read by the act's scene (owner, Oct 20: campaign acts are scenes you go to). Names are tried in order and the first painted wins: a wanted picture first, a painted stand-in after it. The doors, the speech and the forum read doorKnockingPlaces, speechPlaces and sceneSettings.venue.",
     "calls": ["phone-bank-room"],
     "event": ["lodge-hall"],

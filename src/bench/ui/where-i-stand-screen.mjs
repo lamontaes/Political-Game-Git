@@ -5,7 +5,7 @@
 // side already taken takes the stand off. Every stand here is the filing's own record.
 import { el } from "./dom.mjs";
 import { makeButton, buttonRow } from "./button.mjs";
-import { face } from "./face.mjs";
+import { personCard } from "./person-card.mjs";
 import { rosterScreen } from "./roster-screen.mjs";
 
 /** The rivals an area's page has columns for; past this, those whose filings say something on the area come first. */
@@ -55,24 +55,20 @@ export async function whereIStandPage(ctx, { race, aside }) {
     return n ? words.picked.replace("{n}", String(n)) : words.none;
   };
   const areas = areasOf(ctx, race.stands);
-  const head = (name, record, personId) => {
-    const parts = [
-      face(record, { shape: "head" }),
-      el("b", { textContent: name }),
-    ];
-    return personId
-      ? makeButton(
-          {
-            className: "stand-person",
-            onclick: () => {
+  const head = (name, face, personId) =>
+    personCard(
+      {
+        name,
+        face,
+        onOpen: personId
+          ? () => {
               ctx.closeSheet();
               ctx.showPerson({ personId });
-            },
-          },
-          ...parts,
-        )
-      : el("div", { className: "stand-person" }, ...parts);
-  };
+            }
+          : undefined,
+      },
+      { layout: "head" },
+    );
   const rivalsFor = (area) => {
     const says = (rival) =>
       area.questions.filter((q) => rival.positions[q.question]).length;
@@ -89,7 +85,7 @@ export async function whereIStandPage(ctx, { race, aside }) {
     table.append(
       el("h3", { className: "stand-area", textContent: area.label }),
       head(words.me, race.you.face),
-      ...rivals.map((r) => head(r.name, r.face, r.personId)),
+      ...rivals.map((r) => head(r.name, r.face, r.hasCard && r.personId)),
     );
     for (const stand of area.questions) {
       const buttons = [
