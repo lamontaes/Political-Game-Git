@@ -749,7 +749,6 @@ export const corruptionModule: CoreModule = {
     else if (facts.ending !== "left-there") refusePendingBribe(api, crimeId);
   },
   relationshipKinds: ["*"],
-  // stopgapId: SG-P15-bribe-falling-out-rare
   onRelationshipChange(api, notice) {
     // Most ties have no crime behind them: skip them without a table read.
     const parties = partiesOf(api);

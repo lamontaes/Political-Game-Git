@@ -136,8 +136,7 @@ check(senate.length >= 30, `${where}: ${senate.length} Senate races in 2026`);
 // town). Every legislative seat up in 2026 is accounted for one way or the
 // other: a world race, or a winner serving from after election day.
 // A seat in a place the voting engine counts no electorate for (a territory)
-// is not raced, by the same rule the engine reads
-// (SG-GOV-territory-legislature-race).
+// is not raced, by the same rule the engine reads.
 const outsideTown = seats2026.filter(
   (s) =>
     !s.coversTown &&

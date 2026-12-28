@@ -1,6 +1,6 @@
 /**
  * An island area's state government carries its residents from the Census
- * figures in public-budget-bases.json (SG-GOV-REACH-B-territory-residents),
+ * figures in public-budget-bases.json,
  * and group B shares a budget line's change to the town by them. Played
  * world, an island place drawn from the five by a seed nobody chose.
  */

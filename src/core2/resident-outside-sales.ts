@@ -5,7 +5,6 @@ import { countedJobsOf, countedJobHeads } from "./counted-job-heads";
 import { type Flow, addResidentFlow } from "./resident-flows";
 import type { OutsideSectorFactor } from "./residents-economy";
 import { residentsRuntime } from "./residents-reads";
-import { stopgap } from "./stopgaps";
 import type { CoreState } from "./types";
 
 /**
@@ -280,23 +279,21 @@ export function scaleOutsideSales(
       kinds.set(book.kindId, group);
     }
   }
-  if (kinds) divideOutsideSales(core, kinds, shares);
+  if (kinds) divideOutsideSales(kinds, shares);
   return changed;
 }
 
 /**
  * Buyers outside the town divide their spending among the sellers of one kind
- * by how much of it each can serve (SG-CORE-outside-share-service-level): a
+ * by how much of it each can serve: a
  * seller whose staff falls short of what its demand needs serves that share of
  * its customers, and the rest go to its rivals. The kind's total is unchanged,
  * so one seller's loss is its rivals' gain; a lone seller keeps all of it.
  */
 function divideOutsideSales(
-  core: CoreState,
   kinds: ReadonlyMap<string, { flow: Flow; raw: number; level: number }[]>,
   shares: Map<string, number>,
 ): void {
-  stopgap("SG-CORE-outside-share-service-level", core);
   for (const group of kinds.values()) {
     const total = group.reduce((n, row) => n + row.raw, 0);
     const served = group.reduce((n, row) => n + row.raw * row.level, 0);

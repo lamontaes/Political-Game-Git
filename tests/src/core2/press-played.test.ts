@@ -50,7 +50,7 @@ describe("the press in the played world", () => {
       expect(outlet.ownerId, where).toBeTruthy();
       expect(outlet.headId, where).toBeTruthy();
       // A national outlet's people are named but live and work outside the
-      // town (registered stopgap SG-PEOPLE-press-national-payroll).
+      // town.
       if (outlet.tier === "national") continue;
       expect(outlet.reporterIds.length, where).toBeGreaterThan(0);
       // A station's news director works at the station, outside the town;

@@ -61,7 +61,6 @@ export function buildNewsArchive(
   // The press engine writes each story; with no press installed there is
   // no paper to carry the past, and the archive is empty.
   // A resident's parent who died is archived for full residents only.
-  api.stopgap("SG-CORE-past-counted-parents-deaths");
   const stories: Story[] = [];
   const add = (
     kind: string,

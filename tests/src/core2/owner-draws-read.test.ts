@@ -11,8 +11,7 @@ import { coreAPI } from "../../../src/core2/state";
 import type { CoreState } from "../../../src/core2/types";
 
 // Owners draw from their firm through the business engine, within the firm's
-// cash; the core keeps no stand-in payout of its own (SG-CORE-owner-distributions
-// is resolved). The played bench world, a place drawn from all 56 on a seed
+// cash; the core keeps no stand-in payout of its own. The played bench world, a place drawn from all 56 on a seed
 // nobody chose, 400 days.
 const seed = process.env.OWNER_DRAWS_SEED ?? randomBytes(8).toString("hex");
 const place = drawPlace(seed, "owner-draws");

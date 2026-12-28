@@ -1,5 +1,5 @@
 {
-  "about": "The federal law series a President sets by order or by directing the agency's rule, read by src/core2/modules/executive.ts (issueFederalOrder and presidentialOrderDecisions). A series is listed only where an engine reads it and a President has set or reversed it in practice. The President's view of the order is their view of the nearest question the stance data records (analog), because the stance axes are measured from the states' laws and a federal question has none (stopgap SG-NATION-federal-axis-proxy).",
+  "about": "The federal law series a President sets by order or by directing the agency's rule, read by src/core2/modules/executive.ts (issueFederalOrder and presidentialOrderDecisions). A series is listed only where an engine reads it and a President has set or reversed it in practice. The President's view of the order is their view of the nearest question the stance data records (analog), because the stance axes are measured from the states' laws and a federal question has none.",
   "orders": [
     {
       "key": "limit-power-plant-carbon",

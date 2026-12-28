@@ -2,9 +2,7 @@
  * A government that keeps no treasury at its own scale in this world (the
  * federal government, another state's, a county or town the world doesn't
  * model) as an outside party: it pays its own officials and receives the taxes
- * and estates due to it, recorded as an outside flow on the journal. Stopgap
- * SG-CORE-outside-governments covers it until every government that
- * acts here keeps a treasury.
+ * and estates due to it, recorded as an outside flow on the journal.
  */
 import { localGovernmentName } from "./government-proper-name";
 import { corePlaceStateIdentities } from "./place-lookup";
@@ -24,13 +22,12 @@ function governmentName(governmentKey: string): string {
 export function outsideGovernment(api: CoreAPI, governmentKey: string): string {
   const id = `organization:outside-government:${governmentKey}`;
   if (!api.state.organizations.has(id)) {
-    // stopgapId: SG-CORE-outside-governments
-    api.stopgap("SG-CORE-outside-governments");
     const source: Source = {
       tag: "ESTIMATED",
       asOf: api.state.date,
       citation: `The ${governmentKey} government, whose treasury this world does not keep.`,
-      estimatedFrom: "SG-CORE-outside-governments",
+      estimatedFrom:
+        "An outside party that pays its own officials and receives what escheats to it.",
     };
     api.addOrganization({
       id,

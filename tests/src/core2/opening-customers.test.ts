@@ -1267,7 +1267,7 @@ describe("zero-stock public producer source fixtures", () => {
         result.receipt.contractPlans.some((plan) => plan.sellerId === row.id),
       ).toBe(false);
       expect(result.receipt.gaps).toContain(
-        `opening-customers:missing-source-owned-product-buyer-price-qualification:${row.id}:${row.classification}:SG-P8-outside-product-demand-crosswalk`,
+        `opening-customers:missing-source-owned-product-buyer-price-qualification:${row.id}:${row.classification}`,
       );
       expect(
         result.input.organizations.find(

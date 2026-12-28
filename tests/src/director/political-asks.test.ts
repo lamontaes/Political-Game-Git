@@ -220,9 +220,9 @@ describe("the political asks: a bribe in the press and a party that asks you to 
           .find((row) => takenIds.has(String(row.facts?.crimeId)))?.id;
       }
       if (!reported && takenIds.size) {
-        // The corruption engine's telling is rare (SG-P15-bribe-falling-out-rare)
-        // and no draw is promised one, so the report is written in the engine's
-        // own shape for the first bribe taken: this proves the director's side
+        // The corruption engine's telling is rare and no draw is promised one,
+        // so the report is written in the engine's own shape for the first
+        // bribe taken: this proves the director's side
         // (the circumstance, the type, the scene), not the telling.
         const crimeId = [...takenIds][0]!;
         const listener = [...tied].find((id) => id !== me)!;

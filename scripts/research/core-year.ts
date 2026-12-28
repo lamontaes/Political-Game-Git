@@ -119,7 +119,7 @@ const reportPregnancies = () => {
   for (const woman of women)
     womenByTier.set(woman.tier, (womenByTier.get(woman.tier) ?? 0) + 1);
   console.log(
-    `opening pregnancies (SG-M1-opening-pregnancies): ${opening.length} of ${women.length} full-person women 15-44 (${percent(opening.length, women.length)}; ${partnered} of the women are in a couple the renewal module tracks); band for ${areaName}: ${gfr} births per 1,000 x ${gestation} / 365.25 days = ${expected ? (100 * expected).toFixed(2) : "n/a"}%; women by tier ${JSON.stringify(Object.fromEntries(womenByTier))}; records ${
+    `opening pregnancies: ${opening.length} of ${women.length} full-person women 15-44 (${percent(opening.length, women.length)}; ${partnered} of the women are in a couple the renewal module tracks); band for ${areaName}: ${gfr} births per 1,000 x ${gestation} / 365.25 days = ${expected ? (100 * expected).toFixed(2) : "n/a"}%; women by tier ${JSON.stringify(Object.fromEntries(womenByTier))}; records ${
       opening
         .slice(0, 3)
         .map((row) => row.id)

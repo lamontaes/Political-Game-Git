@@ -2647,7 +2647,7 @@ export interface RecordedIdentity {
   openingLiquidMinor?: number;
   /**
    * A person met in a place kept as counts: the job its counts show, kept as a
-   * fact with no payroll behind it (stopgap SG-WORLD-coarse-place-no-payroll).
+   * fact with no payroll behind it.
    */
   work?: {
     readonly workplace: string;
@@ -2663,7 +2663,7 @@ export interface RecordedIdentity {
  * Fill in a named person who exists only as a recorded identity (state and
  * federal officials): a full person in their own household at their place,
  * with their identity, party and seat as past facts. Traits stay neutral until
- * PEOPLE's builder supplies them (stopgap SG-CORE-identity-fill-in-traits).
+ * PEOPLE's builder supplies them.
  * Returns the existing person if already full.
  */
 /** A stored look for someone filled in, under the recipe of the people already here. */

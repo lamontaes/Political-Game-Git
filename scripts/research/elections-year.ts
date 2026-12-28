@@ -62,11 +62,6 @@ const deadlineRows = readJson<{
   places: Record<string, { rule: { kind: string }; tag: string }>;
 }>("src/core2/data/elections/filing-deadlines.json");
 
-const STOPGAPS_WATCHED = [
-  "SG-GOV-polling-place-kind",
-  "SG-GOV-ballot-order-estimates",
-];
-
 setBookkeeping(false);
 const seed = process.argv[2] ?? randomBytes(6).toString("hex");
 const world = buildBenchWorld(seed, gameStartDate(), { twoLevel: true });
@@ -97,7 +92,6 @@ while (core.date < end) dev.advance(addDays(makeIsoDate(core.date), 1));
 
 const pct = (n: number, d: number) =>
   d > 0 ? `${((100 * n) / d).toFixed(1)}%` : "n/a";
-const hits = core.stopgapHits;
 
 // A. Who sells a campaign its polls, mail and halls.
 console.log("\nA. Campaign sellers (County Business Patterns 2023)");
@@ -238,7 +232,3 @@ for (const family of families) {
 console.log(
   `  ${filings.length} filings this year${filings[0] ? `, first ${filings[0].id}` : ""}`,
 );
-
-console.log("\nF. Stopgap hits in the year");
-for (const id of STOPGAPS_WATCHED)
-  console.log(`  ${id}: ${hits.has(id) ? "hit" : "not hit"}`);

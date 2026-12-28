@@ -14,18 +14,6 @@
     "resolvedBy": "stopgap-triage-2026-11-10"
   },
   {
-    "id": "SG-EFFECT-WEB-prices-high-cost-loans",
-    "kind": "missing-mechanic",
-    "file": "src/core2/modules/prices-web-gaps.ts",
-    "line": 12,
-    "whatItFakes": "The loan-rate-cap links move the count of consumer lenders (payday, title and installment) per 100,000 residents.",
-    "why": "The credit engine lends one product, the town bank's personal loan at prime plus spread, which never reaches a high-cost rate; there is no payday or title lender, and the cap law already ceilings that loan's rate in householdApplications.",
-    "addedBy": "effect-web-prices",
-    "addedAt": "2026-10-20",
-    "replacement": "Resolved Oct 29 (world-small-dollar-lenders): the credit engine's small-dollar lender is the high-cost lender product, and it reads the web's factor on finance.high-cost-loans through webReach where it quotes a loan (householdApplications in src/core2/modules/credit.ts), so the loan-rate-cap links change what it lends.",
-    "status": "resolved"
-  },
-  {
     "id": "SG-EFFECT-WEB-prices-roads-condition",
     "kind": "missing-record",
     "file": "src/core2/modules/prices-web-gaps.ts",

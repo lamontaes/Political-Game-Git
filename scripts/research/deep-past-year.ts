@@ -304,7 +304,7 @@ for (const [stage, key] of [
   );
 }
 
-// 8. Relatives outside the town (SG-P15-kin-light-past).
+// 8. Relatives outside the town.
 {
   const now = huskAtOpening
     .map((p) => core.people.get(p.id))

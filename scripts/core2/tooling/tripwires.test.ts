@@ -143,6 +143,25 @@ describe("P8 release tripwires", () => {
     ).not.toContain("stale-stopgap-entry");
   });
 
+  it("fails an open row whose file no longer exists, but not a resolved one", () => {
+    const root = fixtureRoot({
+      sourceFiles: {},
+      stopgaps: [
+        stopgapEntry("SG-P8-GONE", "src/core2/gone.ts", 1),
+        stopgapEntry("SG-P8-DONE", "src/core2/also-gone.ts", 1, "resolved"),
+      ],
+    });
+    const missing = auditCore2Tripwires(root).diagnostics.filter(
+      (row) => row.code === "stopgap-file-missing",
+    );
+    expect(missing).toEqual([
+      expect.objectContaining({
+        file: "src/core2/gone.ts",
+        message: expect.stringContaining("SG-P8-GONE"),
+      }),
+    ]);
+  });
+
   it("requires a ledger location to match the marker's actual line", () => {
     const entry = stopgapEntry("SG-P8-002", "src/core2/model.ts", 1);
     const root = fixtureRoot({

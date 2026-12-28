@@ -150,8 +150,7 @@ describe("wide candidates and unfilled terms", () => {
         .map((o) => o.term.id),
       where,
     ).toEqual([]);
-    // Another place's legislators stay named on their terms
-    // (SG-GOV-outside-legislators-national-pool).
+    // Another place's legislators stay named on their terms.
     const legislators = outside.filter((o) => !o.statewide);
     expect(legislators.length, where).toBeGreaterThan(5_000);
     expect(

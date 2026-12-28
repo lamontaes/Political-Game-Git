@@ -103,16 +103,12 @@ export const OWNER_RELATION = "self";
  * filled in has no kin or firm in the records, so holds no conflict.
  */
 function interested(
-  api: CoreAPI,
   state: CoreState,
   organizationId: string,
   ownerId: string | undefined,
   votes: Readonly<Record<string, string>>,
 ): ContractAwardRow["conflicts"] {
   if (!ownerId) return [];
-  // stopgapId: SG-GOV-contract-conflict-named-members
-  if (Object.keys(votes).some((memberId) => !state.people.has(memberId)))
-    api.stopgap("SG-GOV-contract-conflict-named-members");
   return Object.entries(votes)
     .filter(
       ([memberId, choice]) =>
@@ -320,7 +316,7 @@ function award(
       .filter((b) => b.taken && votes[b.memberId] === b.organizationId)
       .map((b) => b.crimeId),
     ...(without !== winner ? { withoutBribes: without } : {}),
-    conflicts: interested(api, state, winner, owners.get(winner), votes),
+    conflicts: interested(state, winner, owners.get(winner), votes),
     paidMinor: 0,
     paymentIds: [],
     lastPaidOn: "",

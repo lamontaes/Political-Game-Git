@@ -94,5 +94,5 @@ export function turnoutWeb(
   return result;
 }
 
-// stopgapId: SG-WEB-voting-graduation-cause (the graduation link's cause is the web's own ledger number)
-// stopgapId: SG-WEB-voting-relief-approval (the relief dollars are recorded, but no engine credits the president's party for them)
+// the graduation link's cause is the web's own ledger number
+// the relief dollars are recorded, but no engine credits the president's party for them

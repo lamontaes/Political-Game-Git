@@ -10,7 +10,7 @@
  *
  * Nothing here is invented: a fact with no record behind it is left out, and
  * the lines that need it never play. (No record keeps a church or a club, so
- * none is named; SG-WORDS-meeting-no-club-records.)
+ * none is named.)
  */
 import { ageOnDate } from "../core2/kernel/dates";
 import {

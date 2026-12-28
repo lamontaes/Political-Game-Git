@@ -1,6 +1,5 @@
 /**
- * Retirement claims during play (stand-in SG-CORE-retirement-claims-in-play,
- * until GOV's Social Security program). A full person who reaches their own
+ * Retirement claims during play. A full person who reaches their own
  * claim age (a decision inside the law: retirement-claim.ts) and has enough
  * covered work starts a monthly award from the place's Social Security payer,
  * sized as the opening sizes awards. Claims are indexed by date; nothing scans
@@ -35,7 +34,6 @@ export {
 } from "../retirement-claims-runtime";
 
 export const RETIREMENT_CLAIMS_MODULE_ID = "core2-retirement-claims-v1";
-const STOPGAP = "SG-CORE-retirement-claims-in-play";
 
 /** The date this many months after another: the same day of the month, or the month's last day. */
 export function monthsAfter(date: string, months: number): IsoDate {
@@ -326,7 +324,6 @@ function claim(api: CoreAPI, rt: Runtime, personId: PersonId): void {
       row.id.startsWith(`${fundingData.contributorIdPrefix}:`),
   );
   if (!payer || monthlyMinor <= 0) return;
-  api.stopgap(STOPGAP);
   const accounts = api.accounts();
   const id = `retirement-claim:${personId}`;
   const source: Source = {

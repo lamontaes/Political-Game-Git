@@ -272,7 +272,7 @@ describe("the executive's desk", () => {
   it("a territory's legislature has its recorded seats, so its governor's cabinet is confirmed", () => {
     // Guam, American Samoa, the Northern Marianas and the Virgin Islands have
     // no district geography or roster in the data; each chamber's recorded
-    // seats are elected at large (SG-GOV-territory-legislature-districts).
+    // seats are elected at large.
     for (const territory of ["US-GU", "US-AS", "US-MP", "US-VI"]) {
       const { api, where } = world([territory], `territory:${territory}`);
       const offices = api

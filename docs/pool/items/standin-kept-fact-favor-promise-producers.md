@@ -22,7 +22,7 @@ root: design-story-director
 
 **Cause.** Found in code: src/director/data/director.json keptFactKinds (around line 940 to 957) lists "lie" with producedBy conversation.lie, but "favor" and "promise" with an empty producedBy (stand-in SG-P13-kept-fact-producers); produceKeptFacts in src/director/ledger.ts (line 1808) records a fact only when an event's kind is in that list.
 
-**Fix.** Once words-scene-ending-writes-its-record-part-1-favor-and-promise lands and its favor and promise events exist in the core, list their event kinds in producedBy for favor and promise, so produceKeptFacts records them with the people and day and the existing end rules (world-event) close them. Add no new writer. Resolve the stand-in in src/core2/data/stopgaps/p13.json. Cost: a lookup per event already visited, no new scan.
+**Fix.** Once words-scene-ending-writes-its-record-part-1-favor-and-promise lands and its favor and promise events exist in the core, list their event kinds in producedBy for favor and promise, so produceKeptFacts records them with the people and day and the existing end rules (world-event) close them. Add no new writer. Cost: a lookup per event already visited, no new scan.
 
 **Time box.** 2 hours for one Sonnet session.
 
@@ -32,4 +32,4 @@ root: design-story-director
 
 **Waits on.** words-scene-ending-writes-its-record-part-1-favor-and-promise.
 
-**Files.** src/director/data/director.json, src/director/ledger.ts, src/core2/data/stopgaps/p13.json
+**Files.** src/director/data/director.json, src/director/ledger.ts

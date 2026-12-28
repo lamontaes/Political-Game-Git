@@ -1,58 +1,5 @@
 [
   {
-    "id": "SG-HIST-past-work-day-one-town",
-    "kind": "partial-model",
-    "file": "src/core2/past-work.ts",
-    "line": 175,
-    "whatItFakes": "The working life before the start runs in the person's day-one town, against its businesses' day-one size and going pay and the nation's unemployment rate; a spell before a person's move into the county runs where they lived then, at an employer named for that place from the seed (src/core2/places-elsewhere.ts, an estimate) since the world keeps none there, and officials living outside the town are not run.",
-    "why": "Moves before the start, past business sizes and the regional series are not yet simulated before the start; the unit that runs them replaces each part.",
-    "addedBy": "history-past-work (Claude Opus)",
-    "addedAt": "2026-10-28",
-    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: the regional economy series in the economy pass, business sizes from the business pass's history, and history-past-officials for officials' careers.",
-    "status": "resolved",
-    "resolvedAt": "2026-11-10",
-    "resolvedBy": "stand-in triage T9 (owner, Nov 10: too in depth)"
-  },
-  {
-    "id": "SG-HIST-moves-life-stage-only",
-    "kind": "partial-model",
-    "file": "src/core2/past-moves.ts",
-    "whatItFakes": "A move into the county before the start is dated by the moves engine's life-stage rate and the hold of children at home only: a lost job, owning a home, relatives in town and the person's own temperament, which push or hold in play, do not move it; whether someone came is read only from a parent living outside the county or a recorded birthplace outside it, so a person whose parents died long ago never came.",
-    "why": "The working-life run (which records the layoffs) runs after the moves, since it places each spell where the person lived; the years before the start run general, with no depth (owner, Oct 28, 2026).",
-    "addedBy": "wire-opening-and-home (Claude)",
-    "addedAt": "2026-10-28",
-    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: Run moves and the working life together, quarter by quarter, so a layoff pushes a move as the moves engine's work.job-lost pull does in play; record where each person grew up when the opening generates their family.",
-    "status": "resolved",
-    "resolvedAt": "2026-11-10",
-    "resolvedBy": "stand-in triage T9 (owner, Nov 10: too in depth)"
-  },
-  {
-    "id": "SG-HIST-school-elsewhere-unnamed",
-    "kind": "partial-model",
-    "file": "src/core2/past-school.ts",
-    "whatItFakes": "A school year in a place with no public school district record (a place the world does not keep, or a town whose opening has no police department to copy the district from) is recorded against the place's schools as the place itself, with no name, so the Journal, the person card and talk leave it out.",
-    "why": "The school engine's own rule names the district of the place; only the town's district is an organization, and real campus names are not shown as themselves (owner, Oct 27: real data only calibrates).",
-    "addedBy": "wire-opening-and-home (Claude)",
-    "addedAt": "2026-10-28",
-    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: Every place a person can have lived keeps its schools at a coarser level (AGENTS.md: other places at a coarser level), each with a generated name from the place's records, and every town opens with its district.",
-    "status": "resolved",
-    "resolvedAt": "2026-11-10",
-    "resolvedBy": "stand-in triage T9 (owner, Nov 10: too in depth)"
-  },
-  {
-    "id": "SG-HIST-counted-couples-from-household",
-    "kind": "partial-model",
-    "file": "src/core2/modules/people.ts",
-    "whatItFakes": "A couple among people filled in from the counts is told from who shares a home and a child (two grown members of one household who are both kin to the child at home), because the counted columns record shared homes but not who is partnered; a couple with no child at home, or a household of several grown kin, is not told, and a former partner is never told.",
-    "why": "The counted population keeps no individual past (two-level population); the card must tell a spouse who exists without inventing one, and the household is the record that says who lives with whom (owner, Oct 28, 14:50: the one history from the birth year, coarse and general).",
-    "addedBy": "play-first lane (Claude)",
-    "addedAt": "2026-10-29",
-    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: Carry the partnership in the counted household record when the opening generates it, with the day it began, so fill-in reads it instead of inferring it.",
-    "status": "resolved",
-    "resolvedAt": "2026-11-10",
-    "resolvedBy": "stand-in triage T9 (owner, Nov 10: too in depth)"
-  },
-  {
     "id": "SG-HIST-past-no-college-all-graduated",
     "kind": "partial-model",
     "file": "src/core2/past-school.ts",
@@ -62,19 +9,6 @@
     "addedAt": "2026-11-12",
     "replacement": "Split no-college into less than high school and a diploma by the ACS educational attainment shares by age (table B15001), on the profile itself, so the school pass, the work pass and the jobs engine read the same level.",
     "status": "open"
-  },
-  {
-    "id": "SG-HIST-player-past-arrest",
-    "kind": "owner-decision",
-    "file": "src/core2/past-justice.ts",
-    "whatItFakes": "The player's own past is run by the same rule as everyone's, so about three players in ten start with an arrest by 23 in their history, and some with a conviction, told on their own card and Journal.",
-    "why": "One rule for every person; whether the player's own character may start with a criminal record is a call about the player's experience, which only the owner makes (AGENTS.md, 'This is a game, not a spreadsheet').",
-    "addedBy": "opus-lr (Life records builder)",
-    "addedAt": "2026-11-12",
-    "replacement": "Decided Nov 12, 2026 (owner, 6:33 p.m., passed on by the CTO on #8928): the player's own past follows the same rule as everyone's, so it can hold an arrest, a conviction or a prison term. Choosing one's past through scenes after early access is the item core-life-record-part-16-choose-your-past-through-scenes.",
-    "status": "resolved",
-    "resolvedAt": "2026-11-12",
-    "resolvedBy": "owner, Nov 12 (CTO on #8928)"
   },
   {
     "id": "SG-HIST-past-service-one-term",
