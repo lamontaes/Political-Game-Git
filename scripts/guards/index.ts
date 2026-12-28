@@ -53,6 +53,12 @@ export const GUARDS: readonly Guard[] = [
     command: ["node", "scripts/core2-guard/old-imports.mjs"],
   },
   {
+    id: "written-pages",
+    rule: "A written page says only what its writer wrote, where the records show it's so: every condition and blank has a meaning, and nothing is said in place of what the game doesn't know.",
+    readMore: "tests/guards/written-pages.test.ts; scripts/pages/check.ts",
+    command: vitest("tests/guards/written-pages.test.ts"),
+  },
+  {
     id: "no-second-source",
     rule: "One engine per mechanic and one source per fact: no second writer of an event kind, no new importer of the old core.",
     readMore: "AGENTS.md, Rules for the code",
