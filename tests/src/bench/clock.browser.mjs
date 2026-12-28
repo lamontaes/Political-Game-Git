@@ -14,8 +14,9 @@ page.setDefaultTimeout(60000);
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
 const shots = process.env.CLOCK_SHOTS;
+// Read as text, not as drawn: the card stands aside while a menu is open.
 const clock = async () =>
-  (await page.locator("#card-clock").innerText())
+  (await page.locator("#card-clock").textContent())
     .replace(/(\d{4})(\d{1,2}:)/, "$1 $2")
     .replace(/\s+/g, " ")
     .trim();
@@ -109,7 +110,12 @@ try {
   const mornings = [];
   for (let i = 0; i < 2; i++) {
     await page.locator("#day").click();
-    await page.waitForFunction(() => !document.getElementById("day").disabled);
+    // Day stays put until the scene it landed on is over (play.mjs), so a scene is an answer too.
+    await page.waitForFunction(
+      () =>
+        !document.getElementById("day").disabled ||
+        !document.getElementById("talk").hidden,
+    );
     // A stop on the way, or a scene met as Day lands, is lived through.
     await settle();
     mornings.push(await clock());

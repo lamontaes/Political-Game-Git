@@ -2,6 +2,7 @@
 // Buying an ad is a scene (owner: every campaign act is a scene): the
 // outlet with the player at it, then what the buy cost and how many it reached. Usage: SEED=<seed> node tests/src/bench/ad-buy.browser.mjs [screenshot-dir]
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { chromium } from "playwright";
 import { fileWhenFilingOpens } from "../../support/start-life.mjs";
 import { boardButton, openCampaign } from "../../support/campaign-board.mjs";
@@ -9,6 +10,19 @@ import { devModeOn, devDonorsGive } from "../../support/dev-setup.mjs";
 
 const shots = process.argv[2];
 const base = `http://localhost:${process.env.BENCH_PORT ?? 3000}`;
+// Every wording the bank has for an ad that could not run before any money came in: none raised, or no time for sale.
+const NONE = Object.values(
+  JSON.parse(readFileSync("data/english/parts/campaign-standing.json", "utf8"))
+    .parts,
+)
+  .filter((part) => /^ad-none-(unraised|unsold)$/.test(part.tag?.key ?? ""))
+  .map(
+    (part) =>
+      new RegExp(
+        `^${part.text.replaceAll(/[.$]/g, "\\$&").replaceAll(/\{\w+\}/g, ".+")}$`,
+      ),
+  );
+assert.ok(NONE.length, "the bank has no line for an ad that could not run");
 const browser = await chromium.launch({
   executablePath: process.env.BENCH_BROWSER ?? "/usr/bin/chromium",
 });
@@ -65,9 +79,14 @@ try {
   const none = await buy();
   assert.equal(none.result.spentMinor, 0);
   assert.equal(none.text, none.result.line);
-  assert.match(none.text, /no money|No ad time/);
+  assert.ok(
+    NONE.some((line) => line.test(none.text)),
+    `not one of the bank's lines for an ad that could not run: ${none.text}`,
+  );
   // Money comes in from the donors, the campaign day's own raise-money choice (dev mode, on the Calendar).
+  // Options opens from the room, so the menu is closed once the ad's scene is lived through.
   await openCampaign(page);
+  await page.locator("#sheet-close").click();
   await devModeOn(page);
   const gave = await devDonorsGive(page);
   assert.ok(gave.raisedMinor > 0, "no donor gave the campaign anything");
