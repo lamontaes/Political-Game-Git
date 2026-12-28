@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { metricsView } from "../../../src/bench/metrics";
+import { metricsRows } from "../../support/metrics-rows";
 import { gameStartDate } from "../../../src/core2/game-start";
 import {
   HOME_BOUGHT,
@@ -138,9 +139,7 @@ describe(`housing before the start (seed ${seed})`, () => {
       ).toBeLessThanOrEqual(1);
 
       // Metrics shows last year on day one, from the pass's December record.
-      const view = metricsView(core, town).sections.find(
-        (section) => section.key === "housing",
-      );
+      const homes = metricsRows(metricsView(core, town), "housing");
       const year = Number(core.date.slice(0, 4)) - 1;
       const past = api
         .moduleState(OUTPUT_NUMBERS_MODULE_ID)
@@ -151,13 +150,13 @@ describe(`housing before the start (seed ${seed})`, () => {
             inputs: Record<string, { historyRecordId: string }>;
           }
         | undefined;
-      const rent = view?.rows.find((row) => row.key === "rent");
+      const rent = homes.find((row) => row.key === "rent");
       expect(rent?.before, `${where}: last year's rent on day one`).toBe(
         past?.medianRentMinor,
       );
       expect(rent!.before, where).toBeGreaterThan(0);
       expect(
-        view?.rows.find((row) => row.key === "homeValue")?.before,
+        homes.find((row) => row.key === "homeValue")?.before,
         `${where}: last year's home value on day one`,
       ).toBeGreaterThan(0);
       const record = past!.inputs["housing.typical-rent"]!.historyRecordId;

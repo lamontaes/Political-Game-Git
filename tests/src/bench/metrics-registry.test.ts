@@ -11,6 +11,7 @@ import { describe, expect, it } from "vitest";
 import controls from "../../../src/bench/data/controls.json" with { type: "json" };
 import { budgetView } from "../../../src/bench/budget";
 import { metricsView } from "../../../src/bench/metrics";
+import { metricsRows } from "../../support/metrics-rows";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { governmentProperName } from "../../../src/core2/government-proper-name";
@@ -63,7 +64,7 @@ const NOTICES_IN_START_YEAR = "599e6f66e9c1d25a";
 
 type View = ReturnType<typeof metricsView>;
 const rowOf = (view: View, section: string, key: string) =>
-  view.sections.find((s) => s.key === section)?.rows.find((r) => r.key === key);
+  metricsRows(view, section).find((r) => r.key === key);
 
 const yearRows = (core: CoreState) =>
   coreAPI(core)
@@ -129,7 +130,6 @@ describe("the registry of output numbers", () => {
       if (row.kept) expect(reserved.has(row.kept.field), row.id).toBe(false);
       if (row.metrics) {
         expect(METRICS_SECTIONS, row.id).toContain(row.metrics.section);
-        expect(words[row.metrics.section], row.id).toBeTruthy();
         expect(words[row.metrics.key], row.id).toBeTruthy();
       }
     }
@@ -171,12 +171,11 @@ describe("Metrics reads the registry in a played world", () => {
           advanceCore(core, "2025-01-21" as never);
           const opening = metricsView(core, placeId);
           expect(
-            opening.sections.map((s) => s.key),
+            opening.levels.map((level) => level.key),
             where,
           ).toContain("nation");
           for (const section of ["city", "housing", "evictions", "benefits"])
-            for (const row of opening.sections.find((s) => s.key === section)
-              ?.rows ?? [])
+            for (const row of metricsRows(opening, section))
               if (
                 (section === "housing" &&
                   (row.key === "rent" || row.key === "homeValue")) ||
@@ -294,12 +293,13 @@ describe("Metrics reads the registry in a played world", () => {
               `${where}: state.${key} last year`,
             ).toBeGreaterThan(0);
           // No row shows a last year that no record holds.
-          for (const section of view.sections)
-            for (const row of section.rows)
-              expect(
-                row.before === null || Number.isFinite(row.before),
-                `${where}: ${section.key}.${row.key}`,
-              ).toBe(true);
+          for (const level of view.levels)
+            for (const area of level.areas)
+              for (const row of area.rows)
+                expect(
+                  row.before === null || Number.isFinite(row.before),
+                  `${where}: ${level.key}.${row.key}`,
+                ).toBe(true);
 
           // The town's books are the played town's own government, on Metrics and on the Budgets tab.
           const town = governments(api).find(
@@ -317,11 +317,9 @@ describe("Metrics reads the registry in a played world", () => {
           // The books are headed by the name of the government they were read from.
           if (books)
             expect(
-              (
-                view.sections.find((s) => s.key === "budget") as {
-                  name?: string;
-                }
-              ).name,
+              view.levels
+                .flatMap((level) => level.areas)
+                .find((area) => area.key === "books")?.government,
               where,
             ).toBe(governmentProperName(own[0]!.name, own[0]!.id));
           if (books)
@@ -370,10 +368,7 @@ describe("Metrics reads the registry in a played world", () => {
     const api = coreAPI(world.core);
     expect(townGovernment(api, world.placeId), where).toBeUndefined();
     const view = metricsView(world.core, world.placeId);
-    expect(
-      view.sections.find((section) => section.key === "budget"),
-      where,
-    ).toBeUndefined();
+    expect(metricsRows(view, "budget"), where).toEqual([]);
   }, 90_000);
 
   /** A drawn small town (seed fixed so the town stays a few hundred people at most). */
