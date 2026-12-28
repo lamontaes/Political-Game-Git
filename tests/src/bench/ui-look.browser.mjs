@@ -302,6 +302,12 @@ async function selfTest() {
 <section id="tallok" style="height:80px">
   <div style="height:80px;overflow:auto"><p style="margin:0;height:40px">row one</p><p style="margin:0;height:40px">row two</p><p style="margin:0;height:40px">row three</p></div>
 </section>
+<section id="offlist" style="height:100px;overflow:hidden">
+  <div style="height:45px;overflow:auto"><p style="margin:0;height:45px">row one</p><p style="margin:0;height:45px">row two</p><p style="margin:0;height:45px">row three</p></div>
+</section>
+<section id="lost" style="height:100px;overflow:hidden">
+  <div style="height:45px;overflow:hidden"><p style="margin:0;height:45px">row one</p><p style="margin:0;height:45px">row two</p><p style="margin:0;height:45px">row three</p></div>
+</section>
 <section id="surface">
   <section class="sec strips" style="background:#333"><h3 class="sechead" style="background:#222">Name</h3><div class="secbody"><button style="background:#444">A button</button></div></section>
 </section>
@@ -321,6 +327,13 @@ async function selfTest() {
     },
     { surface: 0, boxed: 3, edged: 2 },
     "the box rule flags the section surface, or misses a box inside it or an edge on it",
+  );
+  const cut = async (sel) => (await own.evaluate(scanClipped, sel)).length;
+  // Row three lies on the outer box's edge in both. The list scrolls to it; the other box never shows it.
+  assert.deepEqual(
+    { offList: await cut("#offlist"), lost: await cut("#lost") },
+    { offList: 0, lost: 1 },
+    "a row its list scrolls to is called cut, or a row no box ever shows is not",
   );
   const got = async (sel) => ({
     clipped: (await own.evaluate(scanClipped, sel)).length,
