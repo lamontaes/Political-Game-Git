@@ -20,7 +20,7 @@ import {
   termById,
   townSeats,
 } from "../core2/modules/offices";
-import { choosesPresident } from "../core2/modules/campaigns";
+import { choosesPresident, parsePlatform } from "../core2/modules/campaigns";
 import { federalOffices } from "../core2/modules/offices";
 import { corePlaceStateIdentities } from "../core2/place-lookup";
 import { lawChain } from "../core2/modules/laws";
@@ -66,7 +66,8 @@ import {
   partyMemberIds,
   partyStands,
 } from "../core2/modules/campaigns";
-import { policyNames, standWords } from "./words";
+import { policyNames } from "./words";
+import { questionAbout } from "../english/question-names";
 import type { CoreAPI, CoreState } from "../core2/types";
 import { ownRace } from "./results";
 
@@ -468,6 +469,20 @@ function nextFiling(core: CoreState) {
 }
 
 /**
+ * Where a candidate stands, as filed: each stand on the filing record
+ * ("question=1" for, "question=-1" against), with what it is about in the
+ * question's own plain words (data/english/question-names.json `about`: "a
+ * lawyer for tenants facing eviction"), never by a catalog's name; null where
+ * the bank has none (the screen then names the question).
+ */
+export function filedStands(platform: readonly string[]) {
+  return parsePlatform(platform).map((stand) => ({
+    ...stand,
+    said: questionAbout(stand.question),
+  }));
+}
+
+/**
  * The town's next local ballot: each city, township or county seat on it,
  * with every candidate who filed, by the filing records. A race whose filing
  * is still open says when it closes; the screen marks one with a single name
@@ -544,18 +559,7 @@ export function localRaces(core: CoreState) {
             party: row.party ?? null,
             // Their views as filed: each stance on the filing record
             // ("question=1" for, "question=-1" against).
-            stances: row.platform
-              .map((entry) => {
-                const [question, value] = entry.split("=");
-                return { question: question ?? "", position: Number(value) };
-              })
-              .filter((s) => s.question && Number.isFinite(s.position))
-              // What the stand is about, in the question's own plain words; null
-              // where the bank has none (the screen then names the question).
-              .map((s) => ({
-                ...s,
-                said: standWords(s.question),
-              })),
+            stances: filedStands(row.platform),
           };
         })
         .sort((a, b) => (a.name ?? "").localeCompare(b.name ?? ""));

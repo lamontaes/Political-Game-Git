@@ -14,6 +14,7 @@ import { joinPieces } from "../english/english-composition";
 import { articleMarked, saidArticles } from "../english/grounded-english";
 import type { OpeningLevel } from "./speech-outline";
 import type { PartTie } from "../english/bank-parts";
+import { inauguralSentence } from "../english/inaugural-words";
 import { OUTLINE_BANK_PARTS } from "../english/outline-planner";
 import { ADDRESS_FACT } from "./opening-facts";
 import { P } from "../core2/parameters";
@@ -58,7 +59,7 @@ export function sentenceText(
 ): string {
   return joinPieces(
     sentence.pieces.flatMap((key) => {
-      const template = TEXT_OF.get(key);
+      const template = inauguralSentence(key) ?? TEXT_OF.get(key);
       if (template === undefined) return [];
       return [
         saidArticles(

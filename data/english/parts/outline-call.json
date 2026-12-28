@@ -67,12 +67,6 @@
       "text": "I didn't run to keep a chair warm. What I came to talk about is {theme-name}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["theme-name", "about"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "charge",
           "tie": "frame",
@@ -103,12 +97,6 @@
       "text": "And I'm asking every one of you to talk with a neighbor who sees {theme-short} differently than you do.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "frame",
-          "requiresFacts": ["theme-short"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "call",
           "tie": "frame",
@@ -137,12 +125,6 @@
       "kind": "spoken",
       "text": "Talk with a neighbor who sees {theme-short} differently than you do, and really listen.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "frame",
-          "requiresFacts": ["theme-short"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "call",
@@ -173,12 +155,6 @@
       "text": "If you think I'm wrong about whether to {to}, tell me. Better to hear it from you than from a poll.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "law",
-          "requiresFacts": ["to", "told-theme"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "call",
           "tie": "law",
@@ -208,12 +184,6 @@
       "text": "Write to Congress and say whether we should {to}. They read the mail more than they let on.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "law",
-          "requiresFacts": ["to", "told-theme"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "call",
           "tie": "law",
@@ -235,12 +205,6 @@
       "kind": "spoken",
       "text": "Run for something in your own town. The next {term-left} need more of you than one office in Washington.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "law",
-          "requiresFacts": ["term-left"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "call",
@@ -264,12 +228,6 @@
       "text": "Vote in the next election too. Congress decides whether to {to} as much as I do.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "law",
-          "requiresFacts": ["to", "told-theme"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "call",
           "tie": "law",
@@ -292,12 +250,6 @@
       "text": "If you have work, help somebody find some. That's how we turn around the last {run-span}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "law",
-          "requiresFacts": ["run-jobs-lost", "run-span"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "call",
           "tie": "law",
@@ -319,12 +271,6 @@
       "kind": "spoken",
       "text": "If you remember one thing from today, make it {theme-name}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["theme-name", "about"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "charge",
@@ -355,12 +301,6 @@
       "text": "I'm going to spend most of my time up here on {theme-name}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["theme-name", "about"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "charge",
           "tie": "frame",
@@ -389,12 +329,6 @@
       "kind": "spoken",
       "text": "There's one thing I ran on more than anything else, and it's {theme-name}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["theme-name", "about"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "charge",
@@ -425,12 +359,6 @@
       "text": "You'll hear me talk about {theme-name} until you're tired of it.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["theme-name", "about"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "charge",
           "tie": "frame",
@@ -454,40 +382,11 @@
       "elements": ["point-opens-on-a-claim"]
     },
     {
-      "key": "outline-call.charge.inaugural-the-first-thing-on-my-desk-is",
-      "move": "charge",
-      "kind": "spoken",
-      "text": "The first thing on my desk is {theme-name}.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["theme-name", "about"]
-        }
-      ],
-      "after": ["oath", "hired"],
-      "lean": [
-        "personality-v1:facet-work-centered",
-        "personality-v1:facet-ambitious"
-      ],
-      "origin": "authored",
-      "author": "the Story lead",
-      "date": "2026-11-24",
-      "elements": ["point-opens-on-a-claim"]
-    },
-    {
       "key": "outline-call.charge.inaugural-i-want-to-talk-about-because-it-s-what-i-heard-about-most-on-the-road",
       "move": "charge",
       "kind": "spoken",
       "text": "I want to talk about {theme-name}, because it's what I heard about most on the road.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["theme-name", "about"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "charge",
@@ -515,12 +414,6 @@
       "text": "Let me get right to {theme-name}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["theme-name", "about"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "charge",
           "tie": "frame",
@@ -546,12 +439,6 @@
       "kind": "spoken",
       "text": "Go to a meeting where people argue about {theme-short}, and say what you think.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "frame",
-          "requiresFacts": ["theme-short"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "call",
@@ -581,12 +468,6 @@
       "text": "Find out who represents you in Congress before the week is out, and tell them where you stand on whether to {to}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "frame",
-          "requiresFacts": ["to", "told-theme"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "call",
           "tie": "frame",
@@ -608,12 +489,6 @@
       "kind": "spoken",
       "text": "Pick one thing in your town that's broken and help fix it. That's how the next {term-left} go well.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "frame",
-          "requiresFacts": ["term-left"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "call",
@@ -643,12 +518,6 @@
       "text": "Don't wait for me to fix {theme-short}. Some of it starts on your own street.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "frame",
-          "requiresFacts": ["theme-short"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "call",
           "tie": "frame",
@@ -673,12 +542,6 @@
       "kind": "spoken",
       "text": "When we argue about {theme-short}, remember your neighbors mostly want what you want.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "frame",
-          "requiresFacts": ["theme-short"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "call",
@@ -708,12 +571,6 @@
       "text": "Read what's in the bills on {theme-short}, not just what people say is in them.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "frame",
-          "requiresFacts": ["theme-short"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "call",
           "tie": "frame",
@@ -741,12 +598,6 @@
       "kind": "spoken",
       "text": "Give a few hours this year to something in your town. The next {term-left} need it.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "frame",
-          "requiresFacts": ["term-left"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "call",
@@ -776,12 +627,6 @@
       "text": "Keep an eye on what Washington does about {theme-short}, and say so when we get it wrong.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "frame",
-          "requiresFacts": ["theme-short"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "call",
           "tie": "frame",
@@ -804,12 +649,6 @@
       "text": "Start with your own block. Whatever we do on {theme-short} in Washington lands there first.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "frame",
-          "requiresFacts": ["theme-short"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "call",
           "tie": "frame",
@@ -831,12 +670,6 @@
       "kind": "spoken",
       "text": "My first job is {theme-name}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["theme-name", "about"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "charge",
@@ -867,12 +700,6 @@
       "text": "Before anything else today, I want to talk about {theme-name}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["theme-name", "about"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "charge",
           "tie": "frame",
@@ -901,12 +728,6 @@
       "kind": "spoken",
       "text": "I'll be brief about most things today, but not about {theme-name}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["theme-name", "about"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "charge",
@@ -937,12 +758,6 @@
       "text": "Nothing I say today matters more than {theme-name}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["theme-name", "about"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "charge",
           "tie": "frame",
@@ -968,12 +783,6 @@
       "kind": "spoken",
       "text": "I came here to get one thing moving first, and that's {theme-name}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["theme-name", "about"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "charge",
@@ -1004,12 +813,6 @@
       "text": "Ask me what this job is about, and I'll tell you: {theme-name}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["theme-name", "about"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "charge",
           "tie": "frame",
@@ -1035,12 +838,6 @@
       "kind": "spoken",
       "text": "There's a lot on the list, and {theme-name} is at the top.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["theme-name", "about"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "charge",
@@ -1071,12 +868,6 @@
       "text": "Ask your kids what they think about {theme-short}. They'll be living with what we decide.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "frame",
-          "requiresFacts": ["theme-short"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "call",
           "tie": "frame",
@@ -1105,12 +896,6 @@
       "text": "Keep your patience with each other. We're going to disagree about {theme-short} a lot in {term-left}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "frame",
-          "requiresFacts": ["theme-short", "term-left"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "call",
           "tie": "frame",
@@ -1135,12 +920,6 @@
       "kind": "spoken",
       "text": "Check on somebody who's having a harder time than you. That's how the next {term-left} start right.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "frame",
-          "requiresFacts": ["term-left"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "call",
@@ -1170,12 +949,6 @@
       "text": "Vote in your local elections too. A lot of what touches {theme-short} gets decided there.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "frame",
-          "requiresFacts": ["theme-short"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "call",
           "tie": "frame",
@@ -1204,12 +977,6 @@
       "text": "Be fair to the people you disagree with on whether to {to}. I'll try to be fair to you.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "frame",
-          "requiresFacts": ["to", "told-theme"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "call",
           "tie": "frame",
@@ -1237,13 +1004,6 @@
       "kind": "spoken",
       "text": "Show someone younger how to find their polling place. They'll be voting long after these {term-left} are over.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "frame",
-          "requiresFacts": ["term-left"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "call",
@@ -1275,13 +1035,6 @@
       "text": "I won't pretend everyone agrees on whether to {to}. Meet the doubters halfway and listen to them.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "frame",
-          "requiresFacts": ["to", "told-theme"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "call",
           "tie": "frame",
@@ -1311,13 +1064,6 @@
       "kind": "spoken",
       "text": "If it would cost you something when we {to}, say so early, while it can still change.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "frame",
-          "requiresFacts": ["to", "told-theme"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "call",
@@ -1349,13 +1095,6 @@
       "text": "Ask the next candidate who comes by whether they'd {to}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "frame",
-          "requiresFacts": ["to", "told-theme"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "call",
           "tie": "frame",
@@ -1386,13 +1125,6 @@
       "text": "Don't let {theme-short} become something only experts talk about.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "frame",
-          "requiresFacts": ["theme-short"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "call",
           "tie": "frame",
@@ -1419,13 +1151,6 @@
       "kind": "spoken",
       "text": "Whoever you trust on {theme-short}, check their work.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "frame",
-          "requiresFacts": ["theme-short"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "call",
@@ -1457,13 +1182,6 @@
       "text": "I'll make mistakes in the next {term-left}. Tell me early, and kindly if you can.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "frame",
-          "requiresFacts": ["term-left"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "call",
           "tie": "frame",
@@ -1491,13 +1209,6 @@
       "text": "The last {run-span} were hard on a lot of homes. Make room at your table for someone who had it worse.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "frame",
-          "requiresFacts": ["run-hard", "run-span"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "call",
           "tie": "frame",
@@ -1515,114 +1226,11 @@
       "elements": ["ask-of-listeners-comes-last"]
     },
     {
-      "key": "outline-call.oath.spoken-whatever-comes-in-the-next-i-ll-face-it-as-someone-who-swore-to-do-rig",
-      "move": "oath",
-      "kind": "spoken",
-      "text": "Whatever comes in the next {term-left}, I'll face it as someone who swore to do right by all of you.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "oath",
-          "tie": "frame",
-          "requiresFacts": ["took-oath", "term-left"],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["greeting"],
-      "lean": [
-        "personality-v1:facet-fair-minded",
-        "personality-v1:facet-sincere"
-      ],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["opens-on-the-occasion"]
-    },
-    {
-      "key": "outline-call.oath.spoken-i-ve-sworn-to-the-constitution-not-to-a-party-and-i-ll-hold-to-that-fo",
-      "move": "oath",
-      "kind": "spoken",
-      "text": "I've sworn to the Constitution, not to a party, and I'll hold to that for {term-left}.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "oath",
-          "tie": "frame",
-          "requiresFacts": ["took-oath", "term-left"],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["greeting"],
-      "lean": [
-        "personality-v1:facet-fair-minded",
-        "personality-v1:facet-duty-bound"
-      ],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["opens-on-the-occasion"]
-    },
-    {
-      "key": "outline-call.oath.spoken-and-i-both-took-the-oath-today-and-both-of-us-answer-to-you-for",
-      "move": "oath",
-      "kind": "spoken",
-      "text": "{the-vice-president} and I both took the oath today, and both of us answer to you for {term-left}.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "oath",
-          "tie": "frame",
-          "requiresFacts": ["took-oath", "the-vice-president", "term-left"],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["greeting"],
-      "lean": [
-        "personality-v1:facet-supportive",
-        "personality-v1:facet-devoted"
-      ],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["opens-on-the-occasion"]
-    },
-    {
-      "key": "outline-call.hired.spoken-everything-i-said-last-fall-now-has-to-hold-up-over",
-      "move": "hired",
-      "kind": "spoken",
-      "text": "Everything I said last fall now has to hold up over {term-left}.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "hired",
-          "tie": "record",
-          "requiresFacts": ["elected-last-fall", "term-left"],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["greeting"],
-      "lean": [
-        "personality-v1:facet-meticulous",
-        "personality-v1:facet-assertive"
-      ],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["opens-on-the-occasion"]
-    },
-    {
       "key": "outline-call.run.spoken-rent-gas-and-groceries-have-all-gone-up-over-the-last-and-you-didn-t-n",
       "move": "run",
       "kind": "spoken",
       "text": "Rent, gas and groceries have all gone up over the last {run-span}, and you didn't need me to say so.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "run",
-          "tie": "record",
-          "requiresFacts": ["run-hard", "run-prices-ahead", "run-span"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "run",
@@ -1643,13 +1251,6 @@
       "kind": "spoken",
       "text": "Good jobs have been harder to find for {run-span}, and everyone here knows someone who's felt it.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "run",
-          "tie": "record",
-          "requiresFacts": ["run-hard", "run-jobs-lost", "run-span"],
-          "excludesFacts": ["run-prices-ahead"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "run",
@@ -1674,13 +1275,6 @@
       "text": "For {run-span}, too many people have been sending out applications and hearing nothing back.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "run",
-          "tie": "record",
-          "requiresFacts": ["run-hard", "run-jobs-lost", "run-span"],
-          "excludesFacts": ["run-prices-ahead"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "run",
           "tie": "record",
@@ -1700,13 +1294,6 @@
       "kind": "spoken",
       "text": "If the last {run-span} have worn you down, you aren't imagining it.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "run",
-          "tie": "record",
-          "requiresFacts": ["run-hard", "run-span"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "run",
@@ -1731,13 +1318,6 @@
       "text": "Nobody had an easy time of it these past {run-span}, and anyone who says otherwise wasn't paying attention.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "run",
-          "tie": "record",
-          "requiresFacts": ["run-hard", "run-span"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "run",
           "tie": "record",
@@ -1757,13 +1337,6 @@
       "kind": "spoken",
       "text": "Fewer people are out of work now than {run-span} ago, and that's your doing as much as anyone's.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "run",
-          "tie": "record",
-          "requiresFacts": ["run-good", "run-jobs-gained", "run-span"],
-          "excludesFacts": ["run-pay-ahead"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "run",
@@ -1788,13 +1361,6 @@
       "text": "Raises have been coming through for {run-span}, and you can see it at the end of the month.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "run",
-          "tie": "record",
-          "requiresFacts": ["run-good", "run-pay-ahead", "run-span"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "run",
           "tie": "record",
@@ -1818,13 +1384,6 @@
       "text": "A lot of you have felt a little more breathing room over the last {run-span}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "run",
-          "tie": "record",
-          "requiresFacts": ["run-good", "run-pay-ahead", "run-span"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "run",
           "tie": "record",
@@ -1844,13 +1403,6 @@
       "kind": "spoken",
       "text": "Neighbors have spent this past year helping each other recover from the {the-disaster}, and the federal government ought to be helping too.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "disaster",
-          "tie": "record",
-          "requiresFacts": ["the-disaster"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "disaster",
@@ -1874,13 +1426,6 @@
       "kind": "spoken",
       "text": "I'm thinking today about everyone the {the-disaster} touched.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "disaster",
-          "tie": "record",
-          "requiresFacts": ["the-disaster"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "disaster",
@@ -1912,13 +1457,6 @@
       "text": "Some towns haven't had one calm month since the {the-disaster}, and I won't ask them to be patient forever.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "disaster",
-          "tie": "record",
-          "requiresFacts": ["the-disaster"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "disaster",
           "tie": "record",
@@ -1949,13 +1487,6 @@
       "text": "Whatever else is on our agenda, the {the-disaster} is not behind us.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "disaster",
-          "tie": "record",
-          "requiresFacts": ["the-disaster"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "disaster",
           "tie": "record",
@@ -1982,13 +1513,6 @@
       "kind": "spoken",
       "text": "Imagine a shop owner standing in the store the {the-disaster} emptied, deciding whether to unlock the door again.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "disaster-image",
-          "tie": "record",
-          "requiresFacts": ["the-disaster"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "disaster-image",
@@ -2020,13 +1544,6 @@
       "text": "A neighbor showed up with a truck and a toolbox after the {the-disaster}, and asked for nothing back.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "disaster-image",
-          "tie": "record",
-          "requiresFacts": ["the-disaster"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "disaster-image",
           "tie": "record",
@@ -2054,13 +1571,6 @@
       "text": "A school bus is still taking the long way around the damage from the {the-disaster}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "disaster-image",
-          "tie": "record",
-          "requiresFacts": ["the-disaster"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "disaster-image",
           "tie": "record",
@@ -2082,64 +1592,11 @@
       "elements": ["sotu-opens-on-a-shared-trouble"]
     },
     {
-      "key": "outline-call.address-to.spoken-to-the-people-who-didn-t-vote-at-all-i-m-your-president-too-and-i-ll-e",
-      "move": "address-to",
-      "kind": "spoken",
-      "text": "To the people who didn't vote at all: I'm your President too, and I'll earn your attention over {term-left}.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "address-to",
-          "tie": "frame",
-          "requiresFacts": ["term-left"],
-          "excludesFacts": []
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-fair-minded",
-        "personality-v1:facet-humble"
-      ],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["parallel-run-of-to-those-addresses"]
-    },
-    {
-      "key": "outline-call.address-to.spoken-to-the-survivors-of-the-help-is-a-job-of-this-office-not-a-favor",
-      "move": "address-to",
-      "kind": "spoken",
-      "text": "To the survivors of the {the-disaster}: help is a job of this office, not a favor.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "address-to",
-          "tie": "record",
-          "requiresFacts": ["the-disaster"],
-          "excludesFacts": []
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-sincere",
-        "personality-v1:facet-assertive"
-      ],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["parallel-run-of-to-those-addresses"]
-    },
-    {
       "key": "outline-call.run.spoken-plenty-of-people-stopped-making-plans-during-the-last-and-i-want-them",
       "move": "run",
       "kind": "spoken",
       "text": "Plenty of people stopped making plans during the last {run-span}, and I want them making plans again.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "run",
-          "tie": "record",
-          "requiresFacts": ["run-hard", "run-span"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "run",
@@ -2164,13 +1621,6 @@
       "text": "Putting something back on the shelf has become a habit for a lot of families over {run-span}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "run",
-          "tie": "record",
-          "requiresFacts": ["run-hard", "run-prices-ahead", "run-span"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "run",
           "tie": "record",
@@ -2193,13 +1643,6 @@
       "kind": "spoken",
       "text": "I've heard from people out of work for {run-span} who still haven't given up, and I admire that.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "run",
-          "tie": "record",
-          "requiresFacts": ["run-hard", "run-jobs-lost", "run-span"],
-          "excludesFacts": ["run-prices-ahead"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "run",
@@ -2224,13 +1667,6 @@
       "text": "The help-wanted signs went up over the last {run-span}, and people have been walking in.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "run",
-          "tie": "record",
-          "requiresFacts": ["run-good", "run-jobs-gained", "run-span"],
-          "excludesFacts": ["run-pay-ahead"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "run",
           "tie": "record",
@@ -2254,13 +1690,6 @@
       "text": "After {run-span} of steady raises, people are planning again.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "run",
-          "tie": "record",
-          "requiresFacts": ["run-good", "run-pay-ahead", "run-span"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "run",
           "tie": "record",
@@ -2280,13 +1709,6 @@
       "kind": "spoken",
       "text": "You've worked hard for {run-span}, and it has begun to show in your pay.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "run",
-          "tie": "record",
-          "requiresFacts": ["run-good", "run-pay-ahead", "run-span"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "run",
@@ -2308,13 +1730,6 @@
       "text": "Plenty of families are saving a little again, after {run-span} of better pay.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "run",
-          "tie": "record",
-          "requiresFacts": ["run-good", "run-pay-ahead", "run-span"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "run",
           "tie": "record",
@@ -2334,13 +1749,6 @@
       "kind": "spoken",
       "text": "Not everyone has felt the same lift, but most households are better off after the last {run-span}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "run",
-          "tie": "record",
-          "requiresFacts": ["run-good", "run-pay-ahead", "run-span"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "run",
@@ -2362,13 +1770,6 @@
       "text": "Over {run-span}, pay has gone up in most trades and in most towns.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "run",
-          "tie": "record",
-          "requiresFacts": ["run-good", "run-pay-ahead", "run-span"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "run",
           "tie": "record",
@@ -2389,13 +1790,6 @@
       "text": "Let me start with the good news: pay has been climbing for {run-span}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "run",
-          "tie": "record",
-          "requiresFacts": ["run-good", "run-pay-ahead", "run-span"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "run",
           "tie": "record",
@@ -2415,18 +1809,6 @@
       "kind": "spoken",
       "text": "Hiring and wages both moved the right way for {run-span}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "run",
-          "tie": "record",
-          "requiresFacts": [
-            "run-good",
-            "run-pay-ahead",
-            "run-jobs-gained",
-            "run-span"
-          ],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "run",
@@ -2456,18 +1838,6 @@
       "text": "I'd call the last {run-span} a good stretch for anyone who wanted work and a fair wage.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "run",
-          "tie": "record",
-          "requiresFacts": [
-            "run-good",
-            "run-pay-ahead",
-            "run-jobs-gained",
-            "run-span"
-          ],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "run",
           "tie": "record",
@@ -2496,13 +1866,6 @@
       "text": "I'd be foolish to pretend the last {run-span} went badly, because for most of you they didn't.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "run",
-          "tie": "record",
-          "requiresFacts": ["run-good", "run-span"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "run",
           "tie": "record",
@@ -2525,13 +1888,6 @@
       "kind": "spoken",
       "text": "No one should have to ask twice for help, and over {term-left} I'll see that they don't.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "disaster-meaning",
-          "tie": "record",
-          "requiresFacts": ["the-disaster", "term-left"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "disaster-meaning",
@@ -2564,13 +1920,6 @@
       "text": "The recovery gets a place in every plan I make for the next {term-left}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "disaster-meaning",
-          "tie": "record",
-          "requiresFacts": ["the-disaster", "term-left"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "disaster-meaning",
           "tie": "record",
@@ -2602,13 +1951,6 @@
       "text": "People have switched brands, skipped trips and put off repairs for {run-span}, and that adds up.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "run",
-          "tie": "record",
-          "requiresFacts": ["run-hard", "run-prices-ahead", "run-span"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "run",
           "tie": "record",
@@ -2631,13 +1973,6 @@
       "kind": "spoken",
       "text": "Everyday things cost more today than they did {run-span} ago, and everyday people are the ones paying.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "run",
-          "tie": "record",
-          "requiresFacts": ["run-hard", "run-prices-ahead", "run-span"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "run",
@@ -2662,13 +1997,6 @@
       "text": "Employers started hiring again, and for {run-span} they haven't stopped.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "run",
-          "tie": "record",
-          "requiresFacts": ["run-good", "run-jobs-gained", "run-span"],
-          "excludesFacts": ["run-pay-ahead"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "run",
           "tie": "record",
@@ -2692,13 +2020,6 @@
       "text": "To the workers who've been steady through {run-span} of uncertainty: thank you.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "address-to",
-          "tie": "record",
-          "requiresFacts": ["run-hard", "run-span"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "address-to",
           "tie": "record",
@@ -2721,13 +2042,6 @@
       "kind": "spoken",
       "text": "Of everything on my list, {theme-name} has waited the longest, so it goes first.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["theme-name", "about"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "charge",
@@ -2754,42 +2068,11 @@
       "elements": ["point-opens-on-a-claim"]
     },
     {
-      "key": "outline-call.charge.spoken-why-because-it-reaches-more-households-than-most-things-on-my-desk",
-      "move": "charge",
-      "kind": "spoken",
-      "text": "Why {theme-name}? Because it reaches more households than most things on my desk.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["theme-name", "about"],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["oath", "hired"],
-      "lean": [
-        "personality-v1:facet-analytical",
-        "personality-v1:facet-practical"
-      ],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["point-opens-on-a-claim"]
-    },
-    {
       "key": "outline-call.charge.spoken-i-ran-on-and-i-m-going-to-begin-there",
       "move": "charge",
       "kind": "spoken",
       "text": "I ran on {theme-name}, and I'm going to begin there.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["theme-name", "about"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "charge",
@@ -2819,13 +2102,6 @@
       "text": "I'm putting {theme-name} first because waiting won't fix it.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["theme-name", "about"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "charge",
           "tie": "frame",
@@ -2853,13 +2129,6 @@
       "kind": "spoken",
       "text": "Most of the work ahead depends on getting {theme-name} right, so I'm starting there.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["theme-name", "about"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "charge",
@@ -2892,13 +2161,6 @@
       "text": "Look up how your own representatives voted on whether to {to}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "frame",
-          "requiresFacts": ["to", "told-theme"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "call",
           "tie": "frame",
@@ -2928,13 +2190,6 @@
       "kind": "spoken",
       "text": "Learn the names of the people who run your town, because over the next {term-left} they'll make decisions that touch you every week.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "frame",
-          "requiresFacts": ["term-left"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "call",
@@ -2966,13 +2221,6 @@
       "text": "Pick a local race in the next {term-left} and learn who's running before you decide.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "frame",
-          "requiresFacts": ["term-left"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "call",
           "tie": "frame",
@@ -3002,13 +2250,6 @@
       "kind": "spoken",
       "text": "Make a habit of reading your local paper, or its website, over the next {term-left}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "frame",
-          "requiresFacts": ["term-left"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "call",
@@ -3040,13 +2281,6 @@
       "text": "If the last {run-span} were good to you, tell a friend who's still looking for work what helped.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "record",
-          "requiresFacts": ["run-good", "run-span"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "call",
           "tie": "record",
@@ -3070,13 +2304,6 @@
       "text": "If you know someone who lost work in the last {run-span}, ask if you can introduce them to someone who's hiring.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "record",
-          "requiresFacts": ["run-jobs-lost", "run-span"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "call",
           "tie": "record",
@@ -3094,66 +2321,11 @@
       "elements": ["ask-of-listeners-comes-last"]
     },
     {
-      "key": "outline-call.oath.spoken-i-ve-taken-the-oath-so-the-next-are-about-the-constitution-first-and-m",
-      "move": "oath",
-      "kind": "spoken",
-      "text": "I've taken the oath, so the next {term-left} are about the Constitution first and my own preferences second.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "oath",
-          "tie": "frame",
-          "requiresFacts": ["took-oath", "term-left"],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["greeting"],
-      "lean": [
-        "personality-v1:facet-humble",
-        "personality-v1:facet-fair-minded"
-      ],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["opens-on-the-occasion"]
-    },
-    {
-      "key": "outline-call.hired.spoken-you-picked-me-in-november-for-and-i-take-that-as-a-reason-to-listen-to-the-ones-who-",
-      "move": "hired",
-      "kind": "spoken",
-      "text": "You picked me in November for {term-left}, and I take that as a reason to listen to the ones who didn't vote for me.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "hired",
-          "tie": "record",
-          "requiresFacts": ["elected-last-fall", "term-left"],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["greeting"],
-      "lean": [
-        "personality-v1:facet-fair-minded",
-        "personality-v1:facet-humble"
-      ],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["opens-on-the-occasion"]
-    },
-    {
       "key": "outline-call.run.spoken-many-people-who-lost-a-job-in-the-last-had-to-take-a-lower-paying-one",
       "move": "run",
       "kind": "spoken",
       "text": "Many people who lost a job in the last {run-span} had to take a lower-paying one, and some haven't found any.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "run",
-          "tie": "record",
-          "requiresFacts": ["run-hard", "run-jobs-lost", "run-span"],
-          "excludesFacts": ["run-prices-ahead"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "run",
@@ -3178,13 +2350,6 @@
       "text": "Unemployment has been a daily worry in many homes during the last {run-span}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "run",
-          "tie": "record",
-          "requiresFacts": ["run-hard", "run-jobs-lost", "run-span"],
-          "excludesFacts": ["run-prices-ahead"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "run",
           "tie": "record",
@@ -3207,13 +2372,6 @@
       "kind": "spoken",
       "text": "Families have lived on one paycheck, or none, for part of the last {run-span}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "run",
-          "tie": "record",
-          "requiresFacts": ["run-hard", "run-jobs-lost", "run-span"],
-          "excludesFacts": ["run-prices-ahead"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "run",
@@ -3238,13 +2396,6 @@
       "text": "Over {run-span}, a lot of towns have lost a business or a plant, and they feel the loss every day.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "run",
-          "tie": "record",
-          "requiresFacts": ["run-hard", "run-span"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "run",
           "tie": "record",
@@ -3268,13 +2419,6 @@
       "text": "Many families used up their savings during the last {run-span}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "run",
-          "tie": "record",
-          "requiresFacts": ["run-hard", "run-span"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "run",
           "tie": "record",
@@ -3294,13 +2438,6 @@
       "kind": "spoken",
       "text": "Over {run-span}, a lot of workers changed jobs for better pay and found it.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "run",
-          "tie": "record",
-          "requiresFacts": ["run-good", "run-pay-ahead", "run-span"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "run",
@@ -3325,13 +2462,6 @@
       "text": "More people are working today than {run-span} ago, and more of them have full-time jobs.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "run",
-          "tie": "record",
-          "requiresFacts": ["run-good", "run-jobs-gained", "run-span"],
-          "excludesFacts": ["run-pay-ahead"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "run",
           "tie": "record",
@@ -3355,13 +2485,6 @@
       "text": "In the last {run-span}, the number of people with jobs has gone up in most states.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "run",
-          "tie": "record",
-          "requiresFacts": ["run-good", "run-jobs-gained", "run-span"],
-          "excludesFacts": ["run-pay-ahead"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "run",
           "tie": "record",
@@ -3382,13 +2505,6 @@
       "text": "Many people who couldn't find work {run-span} ago have jobs today.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "run",
-          "tie": "record",
-          "requiresFacts": ["run-good", "run-jobs-gained", "run-span"],
-          "excludesFacts": ["run-pay-ahead"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "run",
           "tie": "record",
@@ -3408,18 +2524,6 @@
       "kind": "spoken",
       "text": "Hiring and pay both went up over the last {run-span}, and that's why so many families are doing better.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "run",
-          "tie": "record",
-          "requiresFacts": [
-            "run-good",
-            "run-pay-ahead",
-            "run-jobs-gained",
-            "run-span"
-          ],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "run",
@@ -3448,13 +2552,6 @@
       "kind": "spoken",
       "text": "Many families are still living somewhere temporary because of the {the-disaster}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "disaster",
-          "tie": "record",
-          "requiresFacts": ["the-disaster"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "disaster",
@@ -3486,13 +2583,6 @@
       "text": "Some people lost their homes in the {the-disaster}, and some lost their jobs along with them.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "disaster",
-          "tie": "record",
-          "requiresFacts": ["the-disaster"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "disaster",
           "tie": "record",
@@ -3522,13 +2612,6 @@
       "kind": "spoken",
       "text": "Many towns are still rebuilding after the {the-disaster}, and they need a government that stays with them.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "disaster",
-          "tie": "record",
-          "requiresFacts": ["the-disaster"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "disaster",
@@ -3560,13 +2643,6 @@
       "text": "A shop owner somewhere is deciding whether to rebuild after the {the-disaster}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "disaster-image",
-          "tie": "record",
-          "requiresFacts": ["the-disaster"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "disaster-image",
           "tie": "record",
@@ -3597,13 +2673,6 @@
       "text": "A child somewhere is starting a new school this year because of the {the-disaster}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "disaster-image",
-          "tie": "record",
-          "requiresFacts": ["the-disaster"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "disaster-image",
           "tie": "record",
@@ -3630,13 +2699,6 @@
       "kind": "spoken",
       "text": "A farmer somewhere is looking at the fields the {the-disaster} ruined and working out what to plant next.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "disaster-image",
-          "tie": "record",
-          "requiresFacts": ["the-disaster"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "disaster-image",
@@ -3668,13 +2730,6 @@
       "text": "To the small businesses that stayed open through the last {run-span}: thank you.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "address-to",
-          "tie": "record",
-          "requiresFacts": ["run-hard", "run-span"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "address-to",
           "tie": "record",
@@ -3697,13 +2752,6 @@
       "kind": "spoken",
       "text": "To the voters who backed someone else: you'll get the same hearing from my office as anyone, over {term-left}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "address-to",
-          "tie": "frame",
-          "requiresFacts": ["term-left"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "address-to",
@@ -3751,13 +2799,6 @@
       "text": "I'll ask the agencies I run how long a family waits for help, and I'll publish the answer every year of the next {term-left}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "disaster-meaning",
-          "tie": "record",
-          "requiresFacts": ["the-disaster", "term-left"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "disaster-meaning",
           "tie": "record",
@@ -3789,13 +2830,6 @@
       "text": "Disaster money should reach the families it's meant for, and I'll have it checked each year for {term-left}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "disaster-meaning",
-          "tie": "record",
-          "requiresFacts": ["the-disaster", "term-left"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "disaster-meaning",
           "tie": "record",
@@ -3826,13 +2860,6 @@
       "kind": "spoken",
       "text": "Help should reach a small town as fast as a big city, and I'll watch for that over the next {term-left}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "disaster-meaning",
-          "tie": "record",
-          "requiresFacts": ["the-disaster", "term-left"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "disaster-meaning",
@@ -4235,192 +3262,6 @@
       "elements": ["asks-of-lawmakers-in-state-addresses"]
     },
     {
-      "key": "outline-call.oath.spoken-i-swore-to-defend-the-constitution-a-few-minutes-ago-and-so-did",
-      "move": "oath",
-      "kind": "spoken",
-      "text": "I swore to defend the Constitution a few minutes ago, and so did {the-vice-president}.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "oath",
-          "tie": "frame",
-          "requiresFacts": ["took-oath", "the-vice-president"],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["greeting"],
-      "lean": [
-        "personality-v1:facet-duty-bound",
-        "personality-v1:facet-sincere"
-      ],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["opens-on-the-occasion"]
-    },
-    {
-      "key": "outline-call.hired.spoken-and-i-ran-together-last-fall-and-the-votes-you-gave-us-are-why-we-re-s",
-      "move": "hired",
-      "kind": "spoken",
-      "text": "{the-vice-president} and I ran together last fall, and the votes you gave us are why we're standing here.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "hired",
-          "tie": "frame",
-          "requiresFacts": ["elected-last-fall", "the-vice-president"],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["greeting"],
-      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-humble"],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["opens-on-the-occasion"]
-    },
-    {
-      "key": "outline-call.disaster-meaning.spoken-a-family-should-know-within-days-whether-its-claim-was-appro",
-      "move": "disaster-meaning",
-      "kind": "spoken",
-      "text": "A family should know within days whether its claim was approved, and that's the rule I'll set for the next {term-left}.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "disaster-meaning",
-          "tie": "record",
-          "requiresFacts": ["the-disaster", "term-left"],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["disaster", "disaster-image"],
-      "lean": [
-        "personality-v1:facet-meticulous",
-        "personality-v1:facet-practical"
-      ],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["sotu-opens-on-a-shared-trouble"]
-    },
-    {
-      "key": "outline-call.disaster-meaning.spoken-over-the-next-a-town-that-has-lost-its-school-or-its-clinic",
-      "move": "disaster-meaning",
-      "kind": "spoken",
-      "text": "Over the next {term-left}, a town that has lost its school or its clinic will not wait in line behind paperwork.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "disaster-meaning",
-          "tie": "record",
-          "requiresFacts": ["the-disaster", "term-left"],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["disaster", "disaster-image"],
-      "lean": [
-        "personality-v1:facet-assertive",
-        "personality-v1:facet-supportive"
-      ],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["sotu-opens-on-a-shared-trouble"]
-    },
-    {
-      "key": "outline-call.disaster-meaning.spoken-the-recovery-will-have-one-phone-number-a-family-can-call-an",
-      "move": "disaster-meaning",
-      "kind": "spoken",
-      "text": "The recovery will have one phone number a family can call, and it will stay open for the next {term-left}.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "disaster-meaning",
-          "tie": "record",
-          "requiresFacts": ["the-disaster", "term-left"],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["disaster", "disaster-image"],
-      "lean": [
-        "personality-v1:facet-practical",
-        "personality-v1:facet-meticulous"
-      ],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["sotu-opens-on-a-shared-trouble"]
-    },
-    {
-      "key": "outline-call.disaster-image.spoken-a-family-somewhere-is-still-living-out-of-suitcases-because",
-      "move": "disaster-image",
-      "kind": "spoken",
-      "text": "A family somewhere is still living out of suitcases because of the {the-disaster}.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "disaster-image",
-          "tie": "record",
-          "requiresFacts": ["the-disaster"],
-          "excludesFacts": []
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-tender-hearted",
-        "personality-v1:facet-calm"
-      ],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["pattern-a39-be-there-that-night"]
-    },
-    {
-      "key": "outline-call.disaster-image.spoken-a-nurse-somewhere-is-working-a-double-shift-in-a-clinic-the",
-      "move": "disaster-image",
-      "kind": "spoken",
-      "text": "A nurse somewhere is working a double shift in a clinic the {the-disaster} damaged.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "disaster-image",
-          "tie": "record",
-          "requiresFacts": ["the-disaster"],
-          "excludesFacts": []
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-sincere",
-        "personality-v1:facet-supportive"
-      ],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["sotu-opens-on-a-shared-trouble"]
-    },
-    {
-      "key": "outline-call.disaster-image.spoken-a-woman-somewhere-is-filling-out-another-form-for-help-after",
-      "move": "disaster-image",
-      "kind": "spoken",
-      "text": "A woman somewhere is filling out another form for help after the {the-disaster}.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "disaster-image",
-          "tie": "record",
-          "requiresFacts": ["the-disaster"],
-          "excludesFacts": []
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-tender-hearted",
-        "personality-v1:facet-blunt"
-      ],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["sotu-opens-on-a-shared-trouble"]
-    },
-    {
       "key": "outline-call.greeting.state-of-the-state-members-of-the-guests-and-people-of",
       "move": "greeting",
       "kind": "spoken",
@@ -4465,211 +3306,6 @@
       "author": "the call-and-charge writer",
       "date": "2026-11-24",
       "elements": ["sots-opens-with-a-salutation-to-named-officials"]
-    },
-    {
-      "key": "outline-call.run.spoken-starting-pay-at-many-jobs-is-higher-than-it-was-ago",
-      "move": "run",
-      "kind": "spoken",
-      "text": "Starting pay at many jobs is higher than it was {run-span} ago.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "run",
-          "tie": "record",
-          "requiresFacts": ["run-good", "run-pay-ahead", "run-span"],
-          "excludesFacts": []
-        }
-      ],
-      "lean": ["personality-v1:facet-analytical", "personality-v1:facet-blunt"],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["inventory-of-wins"]
-    },
-    {
-      "key": "outline-call.run.spoken-more-families-can-cover-their-bills-without-a-second-job-than-ago",
-      "move": "run",
-      "kind": "spoken",
-      "text": "More families can cover their bills without a second job than {run-span} ago.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "run",
-          "tie": "record",
-          "requiresFacts": ["run-good", "run-pay-ahead", "run-span"],
-          "excludesFacts": []
-        }
-      ],
-      "lean": ["personality-v1:facet-practical", "personality-v1:facet-calm"],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["inventory-of-wins"]
-    },
-    {
-      "key": "outline-call.run.spoken-employers-have-raised-pay-to-keep-their-workers-over-the-last",
-      "move": "run",
-      "kind": "spoken",
-      "text": "Employers have raised pay to keep their workers over the last {run-span}.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "run",
-          "tie": "record",
-          "requiresFacts": ["run-good", "run-pay-ahead", "run-span"],
-          "excludesFacts": []
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-practical",
-        "personality-v1:facet-analytical"
-      ],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["inventory-of-wins"]
-    },
-    {
-      "key": "outline-call.run.spoken-for-a-person-could-find-a-job-and-then-ask-for-a-raise-and-expect-to-g",
-      "move": "run",
-      "kind": "spoken",
-      "text": "For {run-span}, a person could find a job and then ask for a raise and expect to get one.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "run",
-          "tie": "record",
-          "requiresFacts": [
-            "run-good",
-            "run-pay-ahead",
-            "run-span",
-            "run-jobs-gained"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-informal",
-        "personality-v1:facet-practical"
-      ],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["inventory-of-wins"]
-    },
-    {
-      "key": "outline-call.call.spoken-ask-a-coach-a-pastor-or-a-shop-steward-what-they-hear-from-p",
-      "move": "call",
-      "kind": "spoken",
-      "text": "Ask a coach, a pastor or a shop steward what they hear from people on whether to {to}.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "frame",
-          "requiresFacts": ["to", "told-theme"],
-          "excludesFacts": []
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-friendly",
-        "personality-v1:facet-practical"
-      ],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["ask-of-listeners-comes-last"]
-    },
-    {
-      "key": "outline-call.call.spoken-before-you-argue-about-online-call-or-visit-someone-who-sees",
-      "move": "call",
-      "kind": "spoken",
-      "text": "Before you argue online about whether to {to}, call or visit someone who sees it differently.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "frame",
-          "requiresFacts": ["to", "told-theme"],
-          "excludesFacts": []
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-mediating",
-        "personality-v1:facet-assertive"
-      ],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["ask-of-listeners-comes-last"]
-    },
-    {
-      "key": "outline-call.call.spoken-find-the-person-in-your-town-who-knows-the-most-about-and-as",
-      "move": "call",
-      "kind": "spoken",
-      "text": "Find the person in your town who knows the most about {theme-short} and ask them a question.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "frame",
-          "requiresFacts": ["theme-short"],
-          "excludesFacts": []
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-friendly",
-        "personality-v1:facet-studious"
-      ],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["ask-of-listeners-comes-last"]
-    },
-    {
-      "key": "outline-call.hired.spoken-the-vote-in-november-was-close-in-some-places-and-wide-in-ot",
-      "move": "hired",
-      "kind": "spoken",
-      "text": "The vote in November was close in some places and wide in others, and I'll answer to all of them for {term-left}.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "hired",
-          "tie": "record",
-          "requiresFacts": ["elected-last-fall", "term-left"],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["greeting"],
-      "lean": [
-        "personality-v1:facet-fair-minded",
-        "personality-v1:facet-sincere"
-      ],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["opens-on-the-occasion"]
-    },
-    {
-      "key": "outline-call.hired.spoken-you-gave-me-in-november-and-i-know-that-s-all-i-get",
-      "move": "hired",
-      "kind": "spoken",
-      "text": "You gave me {term-left} in November, and I know that's all I get.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "hired",
-          "tie": "record",
-          "requiresFacts": ["elected-last-fall", "term-left"],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["greeting"],
-      "lean": ["personality-v1:facet-humble", "personality-v1:facet-sincere"],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["opens-on-the-occasion"]
     },
     {
       "key": "outline-call.address-to.state-of-the-union-to-the-people-who-voted-for-the-other-party-the-next-are-you",
@@ -8637,18 +7273,6 @@
       "text": "{anchor-name} of {anchor-town} has no health insurance, and every time {anchor-first} gets sick it is a choice between a doctor and the rent.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "anchor",
-          "tie": "record",
-          "requiresFacts": [
-            "anchor-name",
-            "anchor-town",
-            "anchor-uninsured",
-            "anchor-first"
-          ],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "anchor",
           "tie": "record",
@@ -8687,18 +7311,6 @@
       "kind": "spoken",
       "text": "In {anchor-town}, {anchor-name} goes without a doctor because there is no coverage, and {anchor-first} is not the only one.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "anchor",
-          "tie": "record",
-          "requiresFacts": [
-            "anchor-name",
-            "anchor-town",
-            "anchor-uninsured",
-            "anchor-first"
-          ],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "anchor",
@@ -8739,18 +7351,6 @@
       "text": "Ask {anchor-name} in {anchor-town} what it means to have no insurance, and {anchor-first} will tell you it means putting things off until they can't be put off.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "anchor",
-          "tie": "record",
-          "requiresFacts": [
-            "anchor-name",
-            "anchor-town",
-            "anchor-uninsured",
-            "anchor-first"
-          ],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "anchor",
           "tie": "record",
@@ -8789,18 +7389,6 @@
       "kind": "spoken",
       "text": "{anchor-name} lives in {anchor-town} without health insurance, and the decision that matters most to {anchor-first} is made far from home.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "anchor",
-          "tie": "record",
-          "requiresFacts": [
-            "anchor-name",
-            "anchor-town",
-            "anchor-uninsured",
-            "anchor-first"
-          ],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "anchor",
@@ -8841,18 +7429,6 @@
       "text": "{anchor-name} in {anchor-town} is sick, and the care {anchor-first} needs is the care {anchor-first} keeps putting off.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "anchor",
-          "tie": "record",
-          "requiresFacts": [
-            "anchor-name",
-            "anchor-town",
-            "anchor-sick",
-            "anchor-first"
-          ],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "anchor",
           "tie": "record",
@@ -8892,13 +7468,6 @@
       "text": "Right now {anchor-name} in {anchor-town} is fighting an illness and a bill at the same time.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "anchor",
-          "tie": "record",
-          "requiresFacts": ["anchor-name", "anchor-town", "anchor-sick"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "anchor",
           "tie": "record",
@@ -8927,18 +7496,6 @@
       "kind": "spoken",
       "text": "{anchor-name} of {anchor-town} has been sick for a long while, and {anchor-first} does not need a speech; {anchor-first} needs an answer.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "anchor",
-          "tie": "record",
-          "requiresFacts": [
-            "anchor-name",
-            "anchor-town",
-            "anchor-sick",
-            "anchor-first"
-          ],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "anchor",
@@ -8979,13 +7536,6 @@
       "text": "{anchor-name} in {anchor-town} needs care that no one in the family can pay for alone.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "anchor",
-          "tie": "record",
-          "requiresFacts": ["anchor-name", "anchor-town", "anchor-needs-care"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "anchor",
           "tie": "record",
@@ -9014,18 +7564,6 @@
       "kind": "spoken",
       "text": "For {anchor-name} of {anchor-town}, getting care means a family member gives up a day's work to take {anchor-first} there.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "anchor",
-          "tie": "record",
-          "requiresFacts": [
-            "anchor-name",
-            "anchor-town",
-            "anchor-needs-care",
-            "anchor-first"
-          ],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "anchor",
@@ -9066,18 +7604,6 @@
       "text": "{anchor-name} in {anchor-town} is waiting on care that other people can reach and {anchor-first} cannot.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "anchor",
-          "tie": "record",
-          "requiresFacts": [
-            "anchor-name",
-            "anchor-town",
-            "anchor-needs-care",
-            "anchor-first"
-          ],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "anchor",
           "tie": "record",
@@ -9116,18 +7642,6 @@
       "kind": "spoken",
       "text": "{anchor-name} of {anchor-town} works hard for the lowest pay in town, and {anchor-first} is not asking for a favor.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "anchor",
-          "tie": "record",
-          "requiresFacts": [
-            "anchor-name",
-            "anchor-town",
-            "anchor-low-pay",
-            "anchor-first"
-          ],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "anchor",
@@ -9168,13 +7682,6 @@
       "text": "In {anchor-town}, {anchor-name} earns the least of anyone in town, and still gets up and goes to work.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "anchor",
-          "tie": "record",
-          "requiresFacts": ["anchor-name", "anchor-town", "anchor-low-pay"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "anchor",
           "tie": "record",
@@ -9203,13 +7710,6 @@
       "kind": "spoken",
       "text": "{anchor-name} in {anchor-town} does honest work for the smallest pay in town.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "anchor",
-          "tie": "record",
-          "requiresFacts": ["anchor-name", "anchor-town", "anchor-low-pay"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "anchor",
@@ -10170,18 +8670,6 @@
       "text": "{anchor-name} in {anchor-town} lives on less than anyone else in town, and {anchor-first} makes every dollar do two jobs.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "anchor",
-          "tie": "record",
-          "requiresFacts": [
-            "anchor-name",
-            "anchor-town",
-            "anchor-low-income",
-            "anchor-first"
-          ],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "anchor",
           "tie": "record",
@@ -10221,13 +8709,6 @@
       "text": "In {anchor-town}, {anchor-name} gets by on the smallest household income there is, and does not ask anyone to feel sorry for it.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "anchor",
-          "tie": "record",
-          "requiresFacts": ["anchor-name", "anchor-town", "anchor-low-income"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "anchor",
           "tie": "record",
@@ -10256,18 +8737,6 @@
       "kind": "spoken",
       "text": "Ask {anchor-name} of {anchor-town} what a hard year looks like, and {anchor-first} will start with the grocery bill and end with the rent.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "anchor",
-          "tie": "record",
-          "requiresFacts": [
-            "anchor-name",
-            "anchor-town",
-            "anchor-low-income",
-            "anchor-first"
-          ],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "anchor",
@@ -10308,18 +8777,6 @@
       "text": "{anchor-name} in {anchor-town} has less coming in than anyone around, and {anchor-first} still shows up for the people who have less to give.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "anchor",
-          "tie": "record",
-          "requiresFacts": [
-            "anchor-name",
-            "anchor-town",
-            "anchor-low-income",
-            "anchor-first"
-          ],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "anchor",
           "tie": "record",
@@ -10358,18 +8815,6 @@
       "kind": "spoken",
       "text": "{anchor-name} of {anchor-town} was the victim of a crime, and {anchor-first} still locks the door twice.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "anchor",
-          "tie": "record",
-          "requiresFacts": [
-            "anchor-name",
-            "anchor-town",
-            "anchor-crime-victim",
-            "anchor-first"
-          ],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "anchor",
@@ -10410,18 +8855,6 @@
       "text": "In {anchor-town}, {anchor-name} has had a crime committed against them, and what {anchor-first} wants to know is whether anyone will answer for it.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "anchor",
-          "tie": "record",
-          "requiresFacts": [
-            "anchor-name",
-            "anchor-town",
-            "anchor-crime-victim",
-            "anchor-first"
-          ],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "anchor",
           "tie": "record",
@@ -10461,18 +8894,6 @@
       "text": "Ask {anchor-name} in {anchor-town} how safe it feels after a crime, and {anchor-first} will tell you that feeling does not come back by itself.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "anchor",
-          "tie": "record",
-          "requiresFacts": [
-            "anchor-name",
-            "anchor-town",
-            "anchor-crime-victim",
-            "anchor-first"
-          ],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "anchor",
           "tie": "record",
@@ -10511,18 +8932,6 @@
       "kind": "spoken",
       "text": "{anchor-name} in {anchor-town} has been wronged and is waiting on a justice system that {anchor-first} is still trying to trust.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "anchor",
-          "tie": "record",
-          "requiresFacts": [
-            "anchor-name",
-            "anchor-town",
-            "anchor-crime-victim",
-            "anchor-first"
-          ],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "anchor",
@@ -11177,223 +9586,11 @@
       "date": "2026-11-24"
     },
     {
-      "key": "outline-call.oath.w2-the-constitution-does-not-ask-me-to-agree-with-everyone",
-      "move": "oath",
-      "kind": "spoken",
-      "text": "The Constitution does not ask me to agree with everyone in {nation}, only to answer to everyone.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "oath",
-          "tie": "record",
-          "requiresFacts": ["took-oath", "nation"],
-          "excludesFacts": []
-        }
-      ],
-      "elements": ["opens-on-the-occasion"],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "after": ["greeting"]
-    },
-    {
-      "key": "outline-call.oath.w2-i-took-the-oath-with-real-hope-for-nation-and",
-      "move": "oath",
-      "kind": "spoken",
-      "text": "I took the oath with real hope for {nation}, and I do not apologize for the hope.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "oath",
-          "tie": "record",
-          "requiresFacts": ["took-oath", "nation", "kind-hopeful"],
-          "excludesFacts": []
-        }
-      ],
-      "elements": ["opens-on-the-occasion"],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "after": ["greeting"]
-    },
-    {
-      "key": "outline-call.oath.w2-i-took-the-oath-in-a-hard-year-for-nation",
-      "move": "oath",
-      "kind": "spoken",
-      "text": "I took the oath in a hard year for {nation}, and the words meant more to me than they would in an easy one.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "oath",
-          "tie": "record",
-          "requiresFacts": ["took-oath", "nation", "kind-crisis"],
-          "excludesFacts": []
-        }
-      ],
-      "elements": ["opens-on-the-occasion"],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "after": ["greeting"]
-    },
-    {
-      "key": "outline-call.oath.w2-i-have-taken-an-oath-of-office-before-and-it",
-      "move": "oath",
-      "kind": "spoken",
-      "text": "I have taken an oath of office before, and it never got lighter; today it is heavier because it is for all of {nation}.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "oath",
-          "tie": "record",
-          "requiresFacts": ["took-oath", "nation", "prior-office"],
-          "excludesFacts": []
-        }
-      ],
-      "elements": ["opens-on-the-occasion"],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "after": ["greeting"]
-    },
-    {
-      "key": "outline-call.oath.w2-the-oath-i-just-took-does-not-promise-good-times",
-      "move": "oath",
-      "kind": "spoken",
-      "text": "The oath I just took does not promise good times in {nation}; it promises that I will not look away from the hard ones.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "oath",
-          "tie": "record",
-          "requiresFacts": ["took-oath", "nation", "run-hard"],
-          "excludesFacts": []
-        }
-      ],
-      "elements": ["opens-on-the-occasion"],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "after": ["greeting"]
-    },
-    {
-      "key": "outline-call.oath.w2-i-took-the-oath-in-good-times-for-nation-and",
-      "move": "oath",
-      "kind": "spoken",
-      "text": "I took the oath in good times for {nation}, and good times are when an oath is easiest to forget.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "oath",
-          "tie": "record",
-          "requiresFacts": ["took-oath", "nation", "run-good"],
-          "excludesFacts": []
-        }
-      ],
-      "elements": ["opens-on-the-occasion"],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "after": ["greeting"]
-    },
-    {
-      "key": "outline-call.oath.w2-i-took-the-oath-with-the-disaster-still-fresh-in",
-      "move": "oath",
-      "kind": "spoken",
-      "text": "I took the oath with the disaster still fresh in {nation}, and the first thing it asks of me is to answer for it.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "oath",
-          "tie": "record",
-          "requiresFacts": ["took-oath", "nation", "the-disaster"],
-          "excludesFacts": []
-        }
-      ],
-      "elements": ["opens-on-the-occasion"],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "after": ["greeting"]
-    },
-    {
-      "key": "outline-call.oath.w2-the-oath-uses-plain-verbs-preserve-protect-and-defend-and",
-      "move": "oath",
-      "kind": "spoken",
-      "text": "The oath uses plain verbs, preserve, protect and defend, and I took each of them for {nation}.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "oath",
-          "tie": "record",
-          "requiresFacts": ["took-oath", "nation"],
-          "excludesFacts": []
-        }
-      ],
-      "elements": ["opens-on-the-occasion"],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "after": ["greeting"],
-      "lean": [
-        "personality-v1:facet-charming",
-        "personality-v1:facet-assertive",
-        "personality-v1:facet-ambitious"
-      ]
-    },
-    {
-      "key": "outline-call.oath.w2-thevicepresident-took-the-same-oath-beside-me-which-means-nation",
-      "move": "oath",
-      "kind": "spoken",
-      "text": "{the-vice-president} took the same oath beside me, which means {nation} has more than one person to hold to it.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "oath",
-          "tie": "record",
-          "requiresFacts": ["took-oath", "nation", "the-vice-president"],
-          "excludesFacts": []
-        }
-      ],
-      "elements": ["opens-on-the-occasion"],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "after": ["greeting"]
-    },
-    {
-      "key": "outline-call.oath.w2-i-took-the-oath-today-and-i-will-keep-it-every-day-of-the-ne",
-      "move": "oath",
-      "kind": "spoken",
-      "text": "I took the oath today, and I will keep it every day of the next {term-left}.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "oath",
-          "tie": "record",
-          "requiresFacts": ["took-oath", "term-left"],
-          "excludesFacts": []
-        }
-      ],
-      "elements": ["opens-on-the-occasion"],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "after": ["greeting"]
-    },
-    {
       "key": "outline-call.call.w2-show-up-at-a-school-board-meeting-in-your-own",
       "move": "call",
       "kind": "spoken",
       "text": "Show up at a school board meeting in your own town, and see what {nation} looks like up close.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "record",
-          "requiresFacts": ["nation"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "call",
@@ -11414,13 +9611,6 @@
       "text": "Introduce yourself to the neighbor you have never met, and let {nation} start there.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "record",
-          "requiresFacts": ["nation"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "call",
           "tie": "record",
@@ -11439,13 +9629,6 @@
       "kind": "spoken",
       "text": "Learn how your local election actually works, who counts, who checks, who certifies, because {nation} runs on people who know.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "record",
-          "requiresFacts": ["nation"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "call",
@@ -11471,13 +9654,6 @@
       "text": "If you have a skill {nation} needs, a trade or a license or a patient ear, offer it to a neighbor before anyone asks.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "record",
-          "requiresFacts": ["nation"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "call",
           "tie": "record",
@@ -11502,13 +9678,6 @@
       "text": "Tell me where I am wrong, in writing, and sign it, because {nation} is too big for me to see every corner.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "record",
-          "requiresFacts": ["nation"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "call",
           "tie": "record",
@@ -11527,13 +9696,6 @@
       "kind": "spoken",
       "text": "Teach a young person something you know, and let {nation}'s next hard year find them ready.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "record",
-          "requiresFacts": ["nation"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "call",
@@ -11554,13 +9716,6 @@
       "text": "Vote in the next local election, the one nobody talks about, because {nation} is decided there more often than you think.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "record",
-          "requiresFacts": ["nation"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "call",
           "tie": "record",
@@ -11580,13 +9735,6 @@
       "text": "Check what you read before you pass it on to anyone in {nation}, and keep your own corner honest.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "record",
-          "requiresFacts": ["nation"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "call",
           "tie": "record",
@@ -11605,13 +9753,6 @@
       "kind": "spoken",
       "text": "Give some of your time to the place that fed you, your church, your union hall, your team, and watch what {nation} gets back.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "record",
-          "requiresFacts": ["nation"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "call",
@@ -11637,13 +9778,6 @@
       "text": "Call someone you disagree with and ask what happened to them, not what they think, and hear what {nation} sounds like.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "record",
-          "requiresFacts": ["nation"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "call",
           "tie": "record",
@@ -11668,13 +9802,6 @@
       "text": "Read a law that affects you from start to finish, and you will know more about {nation} than most speeches tell you.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "record",
-          "requiresFacts": ["nation"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "call",
           "tie": "record",
@@ -11693,13 +9820,6 @@
       "kind": "spoken",
       "text": "Show a child how to lose well and how to win well, because {nation} will need both from them.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "record",
-          "requiresFacts": ["nation"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "call",

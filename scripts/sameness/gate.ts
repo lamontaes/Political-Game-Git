@@ -3,15 +3,15 @@
  * The CTO's sameness gate (Nov 24, 7131781243 on #10377), over 20 drawn
  * sixes of a kind's outline texts:
  * 1. the skeleton pair rate, with the first HOLD sentences held in place
- *    (the greeting and the oath), no higher than the chance-order control;
+ *    (the greeting and the line after it), no higher than the chance-order control;
  * 2. no sentence frame in more than 1 in 20 texts;
  * 3. on average at most one frame shared within a six.
  * Input: one recorded telling input per line (facts, points, traits,
  * momentKey, worldSeed), as `addressTelling` (src/director/address-telling.ts) builds it. With fewer than
  * 120 worlds, the worlds repeat with drawn traits, which overcounts slots a
  * world fact gates (the gate's own caution).
- * Over 60 drawn lives: SIXES=10 KIND=inaugural node --import tsx scripts/sameness/gate.ts scripts/sameness/inputs/inaugural-drawn.jsonl
- * Run: KIND=inaugural node --import tsx scripts/sameness/gate.ts scripts/sameness/inputs/inaugural-six.jsonl
+ * Over 60 drawn lives: SIXES=10 KIND=state-of-the-union node --import tsx scripts/sameness/gate.ts scripts/sameness/inputs/state-of-the-union-drawn.jsonl
+ * Run: KIND=state-of-the-union node --import tsx scripts/sameness/gate.ts scripts/sameness/inputs/state-of-the-union-six.jsonl
  */
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -23,8 +23,10 @@ import {
   skeletonLikeness,
 } from "./skeleton";
 
-const kind = process.env.KIND ?? "inaugural";
-const HOLD = Number(process.env.HOLD ?? (kind === "inaugural" ? 2 : 0));
+const kind = process.env.KIND ?? "state-of-the-union";
+const HOLD = Number(
+  process.env.HOLD ?? (kind === "state-of-the-union" ? 2 : 0),
+);
 const SIXES = Number(process.env.SIXES ?? 20);
 const SIX = 6;
 const rows: any[] = readFileSync(process.argv[2]!, "utf8")

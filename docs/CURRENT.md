@@ -1009,3 +1009,4 @@ These keep what was said or shipped. A path they name may be long gone, and the 
 | `scripts/cleanup/retire-proof-shots.mjs` | nothing stands in its place: no job, command or skill ran it | 2026-12-21 | Checks nothing runs: it only printed, or was a one-off already spent. |
 | `scripts/cleanup/retire-root-calendar-proof.mjs` | nothing stands in its place: no job, command or skill ran it | 2026-12-21 | Checks nothing runs: it only printed, or was a one-off already spent. |
 | `scripts/guards/write-no-steering-baseline.ts` | nothing stands in its place: no job, command or skill ran it | 2026-12-21 | Checks nothing runs: it only printed, or was a one-off already spent. |
+| `data/english/parts/outline.json` | `data/english/inaugural.json` | 2026-12-23 | The President's opening speech is written whole; its one-line pieces are gone. |

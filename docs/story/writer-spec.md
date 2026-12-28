@@ -103,8 +103,8 @@ The shared element bank is `docs/story/elements/<kind>/<id>.json` (kinds: moment
 ```
 OCD_STORAGE_OVERRIDE="cloud session, owner approved Oct 14" npm run -s words:rules
 npx vitest run tests/guards/english tests/english-parts-banks.test.ts tests/src/english/outline-planner.test.ts tests/src/english/least-recent-wording.test.ts
-KIND=inaugural node --import tsx scripts/sameness/gate.ts scripts/sameness/inputs/inaugural-six.jsonl
-SIXES=10 KIND=inaugural node --import tsx scripts/sameness/gate.ts scripts/sameness/inputs/inaugural-drawn.jsonl
+KIND=state-of-the-union node --import tsx scripts/sameness/gate.ts scripts/sameness/inputs/state-of-the-union-six.jsonl
+SIXES=10 KIND=state-of-the-union node --import tsx scripts/sameness/gate.ts scripts/sameness/inputs/state-of-the-union-drawn.jsonl
 BANK=data/english/parts/<your bank>.json KIND=<kind> node --import tsx scripts/sameness/draw-count.ts scripts/sameness/inputs/<kind>-drawn.jsonl
 KIND=journal-evening node --import tsx scripts/sameness/gate.ts scripts/sameness/inputs/journal-evening-six.jsonl
 SEEDS=aecea4,66265b,bd3806,2d2283,3c42e6,d8e52e node --import tsx scripts/words/first-evening-packet.ts > packet.md
@@ -114,7 +114,7 @@ SEEDS=aecea4,66265b,bd3806,2d2283,3c42e6,d8e52e node --import tsx scripts/words/
 - **The tests:** all pass.
 - **The gate:** part 2 prints the failing frames by slot, and `V=1` lists them. Your slots' counts must fall batch by batch.
   - The inputs hold the six packet worlds with drawn traits, so slots a world fact gates (a disaster, a good year) are overcounted.
-  - `inaugural-drawn.jsonl` holds 60 drawn lives, one each; `SIXES=10` reads each once. That is the count the hourly report gives. The Journal's and the talk's drawn inputs follow as `<kind>-drawn.jsonl`.
+  - `state-of-the-union-drawn.jsonl` holds 60 drawn lives, one each; `SIXES=10` reads each once. That is the count the hourly report gives. The Journal's and the talk's drawn inputs follow as `<kind>-drawn.jsonl`.
 - **The draw count** (`scripts/sameness/draw-count.ts`, W1's method, #9750 7134029654): lists, by move, every line of your bank that no telling picked over the inputs under 60 trait draws. A line gated on a fact no input world holds is not dead. A line whose facts the worlds hold and that never plays is: usually a slot the row's `budgets` let into one sentence only (`term-left`, `theme-name`, `theme-short`, `the-disaster` in an address), already said by the move before. Rewrite or delete it; a dead line is not depth. Give each fact set 20 or more live lines.
 - **The packet:** read your slot's lines as they play in all six places.
 

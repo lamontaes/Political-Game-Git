@@ -14,6 +14,7 @@ import {
   ballotOf,
   holdElection,
   pollingPlaceOf,
+  VOTING_MODULE_ID,
 } from "../../../src/core2/modules/voting";
 import {
   addDays,
@@ -25,6 +26,7 @@ import { parameter } from "../../../src/core2/parameters";
 import { SITUATION_LIBRARY } from "../../../src/director/scheduling";
 import {
   leavePollingPlace,
+  castPollingBallot,
   markBallot,
   stagePollingVisits,
   stagedPollingVisit,
@@ -159,16 +161,30 @@ describe("election day at the polls", () => {
     expect(director.ledger.pollingVisits.get(key)).toEqual(kept);
   });
 
-  it("counts what the voter marked", () => {
-    let visit = stagedPollingVisit(core, director.ledger, voterId, date)!;
-    const [first, ...rest] = visit.contests;
-    // The first race left blank by hand; the voter then leaves.
-    const record = markBallot(core, director.ledger, visit, first!.id, null);
-    expect(record.status).toBe(rest.length ? "open" : "voted");
-    visit = { ...visit, record };
-    if (rest.length) {
-      expect(leavePollingPlace(director.ledger, visit).status).toBe("left");
-    }
+  it("counts what the voter cast, and nothing from a paper they left", () => {
+    const kept = stagedPollingVisit(core, director.ledger, voterId, date)!;
+    const [first] = kept.contests;
+    const sent = () =>
+      api
+        .moduleState(VOTING_MODULE_ID)
+        .table("chosen")
+        .get(`${first!.id}|${voterId}`);
+    // Marked and then left: the mark counts nothing.
+    const marked = markBallot(
+      director.ledger,
+      kept,
+      first!.id,
+      first!.candidates[0]!.personId,
+    );
+    const left = leavePollingPlace(director.ledger, {
+      ...kept,
+      record: marked,
+    });
+    expect(left.status).toBe("left");
+    expect(sent()).toBeUndefined();
+    // The same morning again: every race left alone, and cast.
+    director.ledger.pollingVisits.set(kept.record.id, kept.record);
+    expect(castPollingBallot(core, director.ledger, kept).status).toBe("voted");
     expect(stagedPollingVisit(core, director.ledger, voterId, date)).toBeNull();
     // The count reads the mark: the voter voted, and left the race blank,
     // whatever their own reasons would have said.

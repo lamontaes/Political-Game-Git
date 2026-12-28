@@ -60,12 +60,6 @@
       "text": "I believe {belief}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "creed",
-          "tie": "stand",
-          "requiresFacts": ["belief"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "creed",
           "tie": "stand",
@@ -90,12 +84,6 @@
       "kind": "spoken",
       "text": "Here's what I believe: {belief}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "creed",
-          "tie": "stand",
-          "requiresFacts": ["belief"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "creed",
@@ -122,12 +110,6 @@
       "text": "I've believed for a long time that {belief}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "creed",
-          "tie": "stand",
-          "requiresFacts": ["belief"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "creed",
           "tie": "stand",
@@ -151,57 +133,11 @@
       "elements": ["inaugural-leans-on-belief-image-pledge"]
     },
     {
-      "key": "outline-theme.pledge.inaugural-so-if-a-bill-for-reaches-my-desk-it-goes-back-unsigned",
-      "move": "pledge",
-      "kind": "spoken",
-      "text": "So if a bill to {to} reaches my desk, it goes back unsigned.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "pledge",
-          "tie": "stand",
-          "requiresFacts": ["to", "stance-against", "law-not-in-force"]
-        }
-      ],
-      "after": ["creed"],
-      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-assertive"],
-      "origin": "authored",
-      "author": "the Story lead",
-      "date": "2026-11-24",
-      "elements": ["inaugural-vows-as-we-will-promises"]
-    },
-    {
-      "key": "outline-theme.pledge.inaugural-as-long-as-i-m-president-won-t-become-law",
-      "move": "pledge",
-      "kind": "spoken",
-      "text": "As long as I'm President, no bill to {to} will become law.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "pledge",
-          "tie": "stand",
-          "requiresFacts": ["to", "stance-against", "law-not-in-force"]
-        }
-      ],
-      "after": ["creed"],
-      "lean": ["personality-v1:facet-assertive", "personality-v1:facet-proud"],
-      "origin": "authored",
-      "author": "the Story lead",
-      "date": "2026-11-24",
-      "elements": ["inaugural-vows-as-we-will-promises"]
-    },
-    {
       "key": "outline-theme.pledge.inaugural-i-ll-work-to-undo-and-i-ll-start-this-week",
       "move": "pledge",
       "kind": "spoken",
       "text": "I'll work to undo {law-name}, and I'll start this week.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "pledge",
-          "tie": "stand",
-          "requiresFacts": ["law-name", "stance-against", "law-in-force"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "pledge",
@@ -226,40 +162,11 @@
       "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
-      "key": "outline-theme.pledge.inaugural-so-i-mean-to-see-gone-before-my-term-is-up",
-      "move": "pledge",
-      "kind": "spoken",
-      "text": "So I mean to see {law-name} gone before my term is up.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "pledge",
-          "tie": "stand",
-          "requiresFacts": ["law-name", "stance-against", "law-in-force"]
-        }
-      ],
-      "after": ["creed"],
-      "lean": [
-        "personality-v1:facet-ambitious",
-        "personality-v1:facet-competitive"
-      ],
-      "origin": "authored",
-      "author": "the Story lead",
-      "date": "2026-11-24",
-      "elements": ["inaugural-vows-as-we-will-promises"]
-    },
-    {
       "key": "outline-theme.pledge.inaugural-i-ll-keep-pushing-to-until-it-s-done",
       "move": "pledge",
       "kind": "spoken",
       "text": "I'll keep pushing to {to} until it's done.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "pledge",
-          "tie": "stand",
-          "requiresFacts": ["to", "stance-for", "law-not-in-force"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "pledge",
@@ -284,63 +191,11 @@
       "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
-      "key": "outline-theme.pledge.inaugural-so-i-m-going-to-ask-congress-to-and-i-m-going-to-keep-asking",
-      "move": "pledge",
-      "kind": "spoken",
-      "text": "So I'm going to ask Congress to {to}, and I'm going to keep asking.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "pledge",
-          "tie": "stand",
-          "requiresFacts": ["to", "stance-for", "law-not-in-force"]
-        }
-      ],
-      "after": ["creed"],
-      "lean": [
-        "personality-v1:facet-assertive",
-        "personality-v1:facet-ambitious"
-      ],
-      "origin": "authored",
-      "author": "the Story lead",
-      "date": "2026-11-24",
-      "elements": ["inaugural-vows-as-we-will-promises"]
-    },
-    {
-      "key": "outline-theme.pledge.inaugural-i-ll-defend-for-as-long-as-i-hold-this-office",
-      "move": "pledge",
-      "kind": "spoken",
-      "text": "I'll defend {law-name} for as long as I hold this office.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "pledge",
-          "tie": "stand",
-          "requiresFacts": ["law-name", "stance-for", "law-in-force"]
-        }
-      ],
-      "after": ["creed"],
-      "lean": [
-        "personality-v1:facet-duty-bound",
-        "personality-v1:facet-devoted"
-      ],
-      "origin": "authored",
-      "author": "the Story lead",
-      "date": "2026-11-24",
-      "elements": ["inaugural-vows-as-we-will-promises"]
-    },
-    {
       "key": "outline-theme.today.inaugural-",
       "move": "today",
       "kind": "spoken",
       "text": "{today}",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "today",
-          "tie": "stand",
-          "requiresFacts": ["today"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "today",
@@ -366,12 +221,6 @@
       "kind": "spoken",
       "text": "Right now, {today-clause}",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "today",
-          "tie": "stand",
-          "requiresFacts": ["today-clause"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "today",
@@ -401,12 +250,6 @@
       "text": "And that's why I want to undo {law-name}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": ["law-name", "stance-against", "law-in-force"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "stand",
           "tie": "stand",
@@ -427,45 +270,11 @@
       "elements": ["point-opens-on-a-claim"]
     },
     {
-      "key": "outline-theme.stand.inaugural-i-ll-defend-for-all",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "I'll defend {law-name} for all {term-left}.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": [
-            "law-name",
-            "stance-for",
-            "law-in-force",
-            "term-left"
-          ]
-        }
-      ],
-      "after": ["today"],
-      "lean": [
-        "personality-v1:facet-duty-bound",
-        "personality-v1:facet-devoted"
-      ],
-      "origin": "authored",
-      "author": "the Story lead",
-      "date": "2026-11-24",
-      "elements": ["point-opens-on-a-claim"]
-    },
-    {
       "key": "outline-theme.stand.inaugural-i-m-not-one-of-them-because",
       "move": "stand",
       "kind": "spoken",
       "text": "I'm not one of them, because {belief}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": ["belief"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "stand",
@@ -496,12 +305,6 @@
       "text": "Not me, because {belief}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": ["belief"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "stand",
           "tie": "stand",
@@ -526,62 +329,11 @@
       "elements": ["point-opens-on-a-claim"]
     },
     {
-      "key": "outline-theme.contrast.inaugural-there-are-people-in-washington-who-want-to",
-      "move": "contrast",
-      "kind": "spoken",
-      "text": "There are people in Washington who want to {other-side}.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "contrast",
-          "tie": "stand",
-          "requiresFacts": ["other-side"]
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-argumentative",
-        "personality-v1:facet-competitive"
-      ],
-      "origin": "authored",
-      "author": "the Story lead",
-      "date": "2026-11-24",
-      "elements": ["inaugural-point-opens-on-a-contrast"]
-    },
-    {
-      "key": "outline-theme.contrast.inaugural-you-ll-hear-plenty-of-folks-in-washington-say-we-ought-to",
-      "move": "contrast",
-      "kind": "spoken",
-      "text": "You'll hear plenty of folks in Washington say we ought to {other-side}.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "contrast",
-          "tie": "stand",
-          "requiresFacts": ["other-side"]
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-informal",
-        "personality-v1:facet-skeptical"
-      ],
-      "origin": "authored",
-      "author": "the Story lead",
-      "date": "2026-11-24",
-      "elements": ["inaugural-point-opens-on-a-contrast"]
-    },
-    {
       "key": "outline-theme.question.inaugural-should-we",
       "move": "question",
       "kind": "spoken",
       "text": "Should we {to}?",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "question",
-          "tie": "law",
-          "requiresFacts": ["to"],
-          "excludesFacts": ["law-in-force"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "question",
@@ -607,40 +359,11 @@
       "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
     },
     {
-      "key": "outline-theme.question.inaugural-should-this-country",
-      "move": "question",
-      "kind": "spoken",
-      "text": "Should this country {to}?",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "question",
-          "tie": "law",
-          "requiresFacts": ["to"],
-          "excludesFacts": ["law-in-force"]
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-excitable",
-        "personality-v1:facet-imaginative"
-      ],
-      "origin": "authored",
-      "author": "the Story lead",
-      "date": "2026-11-24",
-      "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
-    },
-    {
       "key": "outline-theme.answer.inaugural-my-answer-is-no-because",
       "move": "answer",
       "kind": "spoken",
       "text": "My answer is no, because {belief}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "answer",
-          "tie": "stand",
-          "requiresFacts": ["belief", "stance-against"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "answer",
@@ -662,37 +385,11 @@
       "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
     },
     {
-      "key": "outline-theme.answer.inaugural-not-while-i-m-president-i-believe",
-      "move": "answer",
-      "kind": "spoken",
-      "text": "Not while I'm President. I believe {belief}.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "answer",
-          "tie": "stand",
-          "requiresFacts": ["belief", "stance-against"]
-        }
-      ],
-      "after": ["question"],
-      "lean": ["personality-v1:facet-assertive", "personality-v1:facet-proud"],
-      "origin": "authored",
-      "author": "the Story lead",
-      "date": "2026-11-24",
-      "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
-    },
-    {
       "key": "outline-theme.answer.inaugural-my-answer-is-yes-because",
       "move": "answer",
       "kind": "spoken",
       "text": "My answer is yes, because {belief}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "answer",
-          "tie": "stand",
-          "requiresFacts": ["belief", "stance-for"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "answer",
@@ -720,12 +417,6 @@
       "text": "I want to {to}, because {belief}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "stand-reason",
-          "tie": "stand",
-          "requiresFacts": ["to", "belief", "stance-for", "law-not-in-force"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "stand-reason",
           "tie": "stand",
@@ -750,17 +441,6 @@
       "kind": "spoken",
       "text": "I want to undo {law-name}, because {belief}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "stand-reason",
-          "tie": "stand",
-          "requiresFacts": [
-            "law-name",
-            "belief",
-            "stance-against",
-            "law-in-force"
-          ]
-        },
         {
           "subject": "state-of-the-union",
           "role": "stand-reason",
@@ -797,12 +477,6 @@
       "text": "I'll defend {law-name}, because {belief}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "stand-reason",
-          "tie": "stand",
-          "requiresFacts": ["law-name", "belief", "stance-for", "law-in-force"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "stand-reason",
           "tie": "stand",
@@ -822,98 +496,11 @@
       "elements": ["ask-in-the-middle-belief-after"]
     },
     {
-      "key": "outline-theme.blessing.inaugural-god-bless-america",
-      "move": "blessing",
-      "kind": "spoken",
-      "text": "God bless America.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "blessing",
-          "tie": "frame"
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-devoted",
-        "personality-v1:facet-duty-bound"
-      ],
-      "origin": "authored",
-      "author": "the Story lead",
-      "date": "2026-11-24",
-      "elements": ["sotu-close-ends-god-bless-america"]
-    },
-    {
-      "key": "outline-theme.blessing.inaugural-thank-you",
-      "move": "blessing",
-      "kind": "spoken",
-      "text": "Thank you.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "blessing",
-          "tie": "frame"
-        }
-      ],
-      "lean": ["personality-v1:facet-polite", "personality-v1:facet-humble"],
-      "origin": "authored",
-      "author": "the Story lead",
-      "date": "2026-11-24",
-      "elements": ["sotu-close-ends-god-bless-america"]
-    },
-    {
-      "key": "outline-theme.blessing.inaugural-thank-you-everybody",
-      "move": "blessing",
-      "kind": "spoken",
-      "text": "Thank you, everybody.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "blessing",
-          "tie": "frame"
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-informal",
-        "personality-v1:facet-friendly"
-      ],
-      "origin": "authored",
-      "author": "the Story lead",
-      "date": "2026-11-24",
-      "elements": ["sotu-close-ends-god-bless-america"]
-    },
-    {
-      "key": "outline-theme.blessing.inaugural-god-bless-you",
-      "move": "blessing",
-      "kind": "spoken",
-      "text": "God bless you.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "blessing",
-          "tie": "frame"
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-comforting",
-        "personality-v1:facet-nurturing"
-      ],
-      "origin": "authored",
-      "author": "the Story lead",
-      "date": "2026-11-24",
-      "elements": ["sotu-close-ends-god-bless-america"]
-    },
-    {
       "key": "outline-theme.value.inaugural-i-ll-be-judged-on-and-i-should-be",
       "move": "value",
       "kind": "spoken",
       "text": "I'll be judged on {theme-short}, and I should be.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "value",
-          "tie": "frame",
-          "requiresFacts": ["theme-short"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "value",
@@ -943,12 +530,6 @@
       "kind": "spoken",
       "text": "On {theme-short}, I'd rather be clear than liked.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "value",
-          "tie": "frame",
-          "requiresFacts": ["theme-short"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "value",
@@ -980,12 +561,6 @@
       "text": "I mean to change that, and I'll start by working to {to}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": ["to", "stance-for", "law-not-in-force"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "stand",
           "tie": "stand",
@@ -1015,12 +590,6 @@
       "text": "Should we keep {law-name}?",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "question",
-          "tie": "law",
-          "requiresFacts": ["law-name", "law-in-force"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "question",
           "tie": "law",
@@ -1049,12 +618,6 @@
       "text": "I stand behind {law-name}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "law",
-          "requiresFacts": ["law-name", "stance-for", "law-in-force"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "stand",
           "tie": "law",
@@ -1078,37 +641,11 @@
       "elements": ["point-opens-on-a-claim"]
     },
     {
-      "key": "outline-theme.stand.inaugural-i-think-that-was-a-mistake-and-i-ll-ask-congress-to-undo",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "I think that was a mistake, and I'll ask Congress to undo {law-name}.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "law",
-          "requiresFacts": ["law-name", "stance-against", "law-in-force"]
-        }
-      ],
-      "after": ["today"],
-      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-analytical"],
-      "origin": "authored",
-      "author": "the Story lead",
-      "date": "2026-11-24",
-      "elements": ["point-opens-on-a-claim"]
-    },
-    {
       "key": "outline-theme.value.inaugural-if-i-get-wrong-you-ll-know-it-and-you-should-say-so",
       "move": "value",
       "kind": "spoken",
       "text": "If I get {theme-short} wrong, you'll know it, and you should say so.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "value",
-          "tie": "frame",
-          "requiresFacts": ["theme-short"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "value",
@@ -1151,19 +688,6 @@
             "law-not-in-force"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:environment-energy.allow-retail-electric-choice",
-            "realm-name",
-            "law-not-in-force"
-          ],
-          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -1186,18 +710,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:environment-energy.allow-retail-electric-choice",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -1242,19 +754,6 @@
             "law-not-in-force"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:environment-energy.allow-retail-electric-choice",
-            "realm-name",
-            "law-not-in-force"
-          ],
-          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -1280,18 +779,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:environment-energy.allow-retail-electric-choice",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -1336,19 +823,6 @@
             "law-in-force"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:environment-energy.allow-retail-electric-choice",
-            "realm-name",
-            "law-in-force"
-          ],
-          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -1380,18 +854,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:environment-energy.allow-retail-electric-choice",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -1414,19 +876,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:environment-energy.allow-retail-electric-choice",
-            "realm-name",
-            "law-not-in-force"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -1471,18 +920,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:environment-energy.allow-retail-electric-choice",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -1515,19 +952,6 @@
             "law-in-force"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:environment-energy.allow-retail-electric-choice",
-            "realm-name",
-            "law-in-force"
-          ],
-          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -1550,19 +974,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.raise-juvenile-court-age",
-            "realm-name",
-            "law-not-in-force"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -1607,18 +1018,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.raise-juvenile-court-age",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -1641,19 +1040,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.raise-juvenile-court-age",
-            "realm-name",
-            "law-not-in-force"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -1696,19 +1082,6 @@
             "law-in-force"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.raise-juvenile-court-age",
-            "realm-name",
-            "law-in-force"
-          ],
-          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -1740,18 +1113,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.raise-juvenile-court-age",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -1774,19 +1135,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.raise-juvenile-court-age",
-            "realm-name",
-            "law-not-in-force"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -1832,19 +1180,6 @@
             "law-not-in-force"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.raise-juvenile-court-age",
-            "realm-name",
-            "law-not-in-force"
-          ],
-          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -1867,19 +1202,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.raise-juvenile-court-age",
-            "realm-name",
-            "law-in-force"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -1925,19 +1247,6 @@
             "law-not-in-force"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:fiscal.adopt-income-tax",
-            "realm-name",
-            "law-not-in-force"
-          ],
-          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -1969,19 +1278,6 @@
             "law-not-in-force"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:fiscal.adopt-income-tax",
-            "realm-name",
-            "law-not-in-force"
-          ],
-          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -2000,18 +1296,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:fiscal.adopt-income-tax",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -2052,19 +1336,6 @@
             "law-in-force"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:fiscal.adopt-income-tax",
-            "realm-name",
-            "law-in-force"
-          ],
-          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -2083,19 +1354,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:fiscal.adopt-income-tax",
-            "realm-name",
-            "law-not-in-force"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -2137,19 +1395,6 @@
             "law-not-in-force"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:fiscal.adopt-income-tax",
-            "realm-name",
-            "law-not-in-force"
-          ],
-          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -2168,19 +1413,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:fiscal.adopt-income-tax",
-            "realm-name",
-            "law-in-force"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -2219,19 +1451,6 @@
             "law-not-in-force"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:fiscal.adopt-income-tax",
-            "realm-name",
-            "law-not-in-force"
-          ],
-          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -2243,41 +1462,11 @@
       "issues": ["question:us-policy-positions:fiscal.adopt-income-tax"]
     },
     {
-      "key": "outline-theme.value.inaugural-nobody-voted-for-me-so-i-could-stay-quiet-about",
-      "move": "value",
-      "kind": "spoken",
-      "text": "Nobody voted for me so I could stay quiet about {theme-short}.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "value",
-          "tie": "frame",
-          "requiresFacts": ["theme-short"]
-        }
-      ],
-      "after": ["pledge", "stand", "answer", "stand-reason"],
-      "lean": [
-        "personality-v1:facet-assertive",
-        "personality-v1:facet-competitive",
-        "personality-v1:facet-proud"
-      ],
-      "origin": "authored",
-      "author": "the Story lead",
-      "date": "2026-11-24",
-      "elements": ["inaugural-leans-on-belief-image-pledge"]
-    },
-    {
       "key": "outline-theme.creed.inaugural-if-you-want-to-know-where-i-start-it-s-here",
       "move": "creed",
       "kind": "spoken",
       "text": "If you want to know where I start, it's here: {belief}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "creed",
-          "tie": "stand",
-          "requiresFacts": ["belief"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "creed",
@@ -2304,12 +1493,6 @@
       "text": "Some things I won't change my mind on. One of them is that {belief}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "creed",
-          "tie": "stand",
-          "requiresFacts": ["belief"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "creed",
           "tie": "stand",
@@ -2332,21 +1515,21 @@
       "elements": ["inaugural-leans-on-belief-image-pledge"]
     },
     {
-      "key": "outline-theme.contrast.inaugural-some-in-congress-would-rather",
+      "key": "outline-theme.contrast.inaugural-you-ll-hear-plenty-of-folks-in-washington-say-we-ought-to",
       "move": "contrast",
       "kind": "spoken",
-      "text": "Some in Congress would rather {other-side}.",
+      "text": "You'll hear plenty of folks in Washington say we ought to {other-side}.",
       "uses": [
         {
-          "subject": "inaugural",
+          "subject": "state-of-the-union",
           "role": "contrast",
           "tie": "stand",
           "requiresFacts": ["other-side"]
         }
       ],
       "lean": [
-        "personality-v1:facet-analytical",
-        "personality-v1:facet-guarded"
+        "personality-v1:facet-informal",
+        "personality-v1:facet-skeptical"
       ],
       "origin": "authored",
       "author": "the Story lead",
@@ -2359,12 +1542,6 @@
       "kind": "spoken",
       "text": "The other side has a plan, and it's to {other-side}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "contrast",
-          "tie": "stand",
-          "requiresFacts": ["other-side"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "contrast",
@@ -2393,13 +1570,6 @@
       "kind": "spoken",
       "text": "Here's the question in front of us: do we {to}?",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "question",
-          "tie": "law",
-          "requiresFacts": ["to"],
-          "excludesFacts": ["law-in-force"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "question",
@@ -2431,12 +1601,6 @@
       "text": "People ask me whether we should keep {law-name}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "question",
-          "tie": "law",
-          "requiresFacts": ["law-name", "law-in-force"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "question",
           "tie": "law",
@@ -2465,12 +1629,6 @@
       "text": "You'll know by next year whether I meant it on {theme-short}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "value",
-          "tie": "frame",
-          "requiresFacts": ["theme-short"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "value",
           "tie": "frame",
@@ -2496,12 +1654,6 @@
       "kind": "spoken",
       "text": "There's no version of {theme-short} where everybody's happy, and I won't pretend there is.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "value",
-          "tie": "frame",
-          "requiresFacts": ["theme-short"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "value",
@@ -2532,12 +1684,6 @@
       "text": "I've changed my mind on plenty of things. Not on {theme-short}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "value",
-          "tie": "frame",
-          "requiresFacts": ["theme-short"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "value",
           "tie": "frame",
@@ -2567,12 +1713,6 @@
       "text": "Watch what I do on {theme-short}, not just what I say today.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "value",
-          "tie": "frame",
-          "requiresFacts": ["theme-short"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "value",
           "tie": "frame",
@@ -2599,12 +1739,6 @@
       "text": "Some of you will be angry with me over {theme-short}. That comes with the job.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "value",
-          "tie": "frame",
-          "requiresFacts": ["theme-short"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "value",
           "tie": "frame",
@@ -2630,17 +1764,6 @@
       "kind": "spoken",
       "text": "My answer on whether to {to} is no, because {belief}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "stand-reason",
-          "tie": "stand",
-          "requiresFacts": [
-            "to",
-            "belief",
-            "stance-against",
-            "law-not-in-force"
-          ]
-        },
         {
           "subject": "state-of-the-union",
           "role": "stand-reason",
@@ -2677,12 +1800,6 @@
       "text": "{law-name} stays, because {belief}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "stand-reason",
-          "tie": "stand",
-          "requiresFacts": ["law-name", "belief", "stance-for", "law-in-force"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "stand-reason",
           "tie": "stand",
@@ -2710,17 +1827,6 @@
       "kind": "spoken",
       "text": "I'd like to see {law-name} gone, because {belief}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "stand-reason",
-          "tie": "stand",
-          "requiresFacts": [
-            "law-name",
-            "belief",
-            "stance-against",
-            "law-in-force"
-          ]
-        },
         {
           "subject": "state-of-the-union",
           "role": "stand-reason",
@@ -2757,13 +1863,6 @@
       "text": "My whole case rests on one idea, that {belief}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "creed",
-          "tie": "stand",
-          "requiresFacts": ["belief"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "creed",
           "tie": "stand",
@@ -2788,42 +1887,11 @@
       "elements": ["inaugural-leans-on-belief-image-pledge"]
     },
     {
-      "key": "outline-theme.pledge.inaugural-i-ll-spend-what-influence-i-have-to-and-i-won-t-quit-at-the-first-no",
-      "move": "pledge",
-      "kind": "spoken",
-      "text": "I'll spend what influence I have to {to}, and I won't quit at the first no.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "pledge",
-          "tie": "stand",
-          "requiresFacts": ["to", "stance-for", "law-not-in-force"],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["creed"],
-      "lean": [
-        "personality-v1:facet-persistent",
-        "personality-v1:facet-work-centered"
-      ],
-      "origin": "authored",
-      "author": "the stand-and-close writer",
-      "date": "2026-11-24",
-      "elements": ["inaugural-leans-on-belief-image-pledge"]
-    },
-    {
       "key": "outline-theme.pledge.inaugural-count-on-a-veto-if-ever-reaches-me",
       "move": "pledge",
       "kind": "spoken",
       "text": "Count on a veto if a bill to {to} ever reaches me.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "pledge",
-          "tie": "stand",
-          "requiresFacts": ["to", "stance-against", "law-not-in-force"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "pledge",
@@ -2850,42 +1918,11 @@
       "elements": ["inaugural-leans-on-belief-image-pledge"]
     },
     {
-      "key": "outline-theme.stand.inaugural-which-is-why-comes-first-for-me",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "Which is why I want to {to} before anything else.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": ["to", "stance-for", "law-not-in-force"],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today"],
-      "lean": [
-        "personality-v1:facet-practical",
-        "personality-v1:facet-work-centered"
-      ],
-      "origin": "authored",
-      "author": "the stand-and-close writer",
-      "date": "2026-11-24",
-      "elements": ["point-opens-on-a-claim"]
-    },
-    {
       "key": "outline-theme.stand-reason.inaugural-to-me-comes-down-to-this",
       "move": "stand-reason",
       "kind": "spoken",
       "text": "To me, whether to {to} comes down to this: {belief}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "stand-reason",
-          "tie": "stand",
-          "requiresFacts": ["to", "belief", "stance-for", "law-not-in-force"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "stand-reason",
@@ -2913,18 +1950,6 @@
       "kind": "spoken",
       "text": "I can't back a move to {to}, since {belief}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "stand-reason",
-          "tie": "stand",
-          "requiresFacts": [
-            "to",
-            "belief",
-            "stance-against",
-            "law-not-in-force"
-          ],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "stand-reason",
@@ -2963,13 +1988,6 @@
       "text": "Plenty of people disagree with me, but I still say that {belief}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "creed",
-          "tie": "stand",
-          "requiresFacts": ["belief"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "creed",
           "tie": "stand",
@@ -2999,13 +2017,6 @@
       "kind": "spoken",
       "text": "Anyone who comes for {law-name} will find me in the way.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "pledge",
-          "tie": "stand",
-          "requiresFacts": ["law-name", "stance-for", "law-in-force"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "pledge",
@@ -3038,13 +2049,6 @@
       "text": "I didn't come here to watch {law-name} get weakened.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "pledge",
-          "tie": "stand",
-          "requiresFacts": ["law-name", "stance-for", "law-in-force"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "pledge",
           "tie": "stand",
@@ -3072,13 +2076,6 @@
       "kind": "spoken",
       "text": "No, because {belief}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "answer",
-          "tie": "stand",
-          "requiresFacts": ["belief", "stance-against"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "answer",
@@ -3108,13 +2105,6 @@
       "text": "I wouldn't, since {belief}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "answer",
-          "tie": "stand",
-          "requiresFacts": ["belief", "stance-against"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "answer",
           "tie": "stand",
@@ -3142,13 +2132,6 @@
       "kind": "spoken",
       "text": "Yes, because {belief}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "answer",
-          "tie": "stand",
-          "requiresFacts": ["belief", "stance-for"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "answer",
@@ -3181,13 +2164,6 @@
       "text": "I would, since {belief}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "answer",
-          "tie": "stand",
-          "requiresFacts": ["belief", "stance-for"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "answer",
           "tie": "stand",
@@ -3215,13 +2191,6 @@
       "kind": "spoken",
       "text": "Put me down as a no, because {belief}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "answer",
-          "tie": "stand",
-          "requiresFacts": ["belief", "stance-against"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "answer",
@@ -3251,13 +2220,6 @@
       "text": "Put me down as a yes, because {belief}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "answer",
-          "tie": "stand",
-          "requiresFacts": ["belief", "stance-for"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "answer",
           "tie": "stand",
@@ -3285,13 +2247,6 @@
       "kind": "spoken",
       "text": "Not if I can help it, because {belief}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "answer",
-          "tie": "stand",
-          "requiresFacts": ["belief", "stance-against"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "answer",
@@ -3324,13 +2279,6 @@
       "text": "I'd do it gladly, since {belief}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "answer",
-          "tie": "stand",
-          "requiresFacts": ["belief", "stance-for"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "answer",
           "tie": "stand",
@@ -3362,13 +2310,6 @@
       "text": "Strip it all down and I believe one thing: {belief}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "creed",
-          "tie": "stand",
-          "requiresFacts": ["belief"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "creed",
           "tie": "stand",
@@ -3395,13 +2336,6 @@
       "kind": "spoken",
       "text": "I can't prove it to everyone, but I'm sure that {belief}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "creed",
-          "tie": "stand",
-          "requiresFacts": ["belief"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "creed",
@@ -3430,13 +2364,6 @@
       "text": "I've never seen a reason to doubt that {belief}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "creed",
-          "tie": "stand",
-          "requiresFacts": ["belief"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "creed",
           "tie": "stand",
@@ -3464,13 +2391,6 @@
       "text": "If the effort to {to} stalls, I'll bring it back, and then I'll bring it back again.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "pledge",
-          "tie": "stand",
-          "requiresFacts": ["to", "stance-for", "law-not-in-force"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "pledge",
           "tie": "stand",
@@ -3496,42 +2416,11 @@
       "elements": ["inaugural-leans-on-belief-image-pledge"]
     },
     {
-      "key": "outline-theme.pledge.inaugural-the-test-of-my-first-year-is-whether-we-get-done",
-      "move": "pledge",
-      "kind": "spoken",
-      "text": "The test of my first year is whether we {to}.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "pledge",
-          "tie": "stand",
-          "requiresFacts": ["to", "stance-for", "law-not-in-force"],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["creed"],
-      "lean": [
-        "personality-v1:facet-ambitious",
-        "personality-v1:facet-work-centered"
-      ],
-      "origin": "authored",
-      "author": "the stand-and-close writer",
-      "date": "2026-11-24",
-      "elements": ["inaugural-leans-on-belief-image-pledge"]
-    },
-    {
       "key": "outline-theme.pledge.inaugural-my-door-is-open-on-a-lot-of-things-but-not-on",
       "move": "pledge",
       "kind": "spoken",
       "text": "My door is open on a lot of things, but not on whether to {to}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "pledge",
-          "tie": "stand",
-          "requiresFacts": ["to", "stance-against", "law-not-in-force"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "pledge",
@@ -3560,13 +2449,6 @@
       "kind": "spoken",
       "text": "I'll stand against any move to {to} this year, next year and the year after.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "pledge",
-          "tie": "stand",
-          "requiresFacts": ["to", "stance-against", "law-not-in-force"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "pledge",
@@ -3599,13 +2481,6 @@
       "text": "I'll protect {law-name} from anyone who wants to gut it.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "pledge",
-          "tie": "stand",
-          "requiresFacts": ["law-name", "stance-for", "law-in-force"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "pledge",
           "tie": "stand",
@@ -3637,13 +2512,6 @@
       "text": "There is no deal I'd take that trades away {law-name}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "pledge",
-          "tie": "stand",
-          "requiresFacts": ["law-name", "stance-for", "law-in-force"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "pledge",
           "tie": "stand",
@@ -3666,71 +2534,11 @@
       "elements": ["inaugural-leans-on-belief-image-pledge"]
     },
     {
-      "key": "outline-theme.pledge.inaugural-whoever-wants-to-change-will-have-to-get-past-me-first",
-      "move": "pledge",
-      "kind": "spoken",
-      "text": "Whoever wants to change {law-name} will have to get past me first.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "pledge",
-          "tie": "stand",
-          "requiresFacts": ["law-name", "stance-for", "law-in-force"],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["creed"],
-      "lean": [
-        "personality-v1:facet-assertive",
-        "personality-v1:facet-competitive"
-      ],
-      "origin": "authored",
-      "author": "the stand-and-close writer",
-      "date": "2026-11-24",
-      "elements": ["inaugural-leans-on-belief-image-pledge"]
-    },
-    {
-      "key": "outline-theme.pledge.inaugural-for-all-of-i-ll-back-with-everything-i-ve-got",
-      "move": "pledge",
-      "kind": "spoken",
-      "text": "For all of {term-left}, I'll back {law-name} with everything I've got.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "pledge",
-          "tie": "stand",
-          "requiresFacts": [
-            "law-name",
-            "stance-for",
-            "law-in-force",
-            "term-left"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["creed"],
-      "lean": [
-        "personality-v1:facet-devoted",
-        "personality-v1:facet-persistent"
-      ],
-      "origin": "authored",
-      "author": "the stand-and-close writer",
-      "date": "2026-11-24",
-      "elements": ["inaugural-leans-on-belief-image-pledge"]
-    },
-    {
       "key": "outline-theme.pledge.inaugural-i-m-going-to-work-with-anyone-willing-to-rewrite",
       "move": "pledge",
       "kind": "spoken",
       "text": "I'm going to work with anyone willing to rewrite {law-name}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "pledge",
-          "tie": "stand",
-          "requiresFacts": ["law-name", "stance-against", "law-in-force"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "pledge",
@@ -3763,13 +2571,6 @@
       "text": "I'll put my weight behind undoing {law-name}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "pledge",
-          "tie": "stand",
-          "requiresFacts": ["law-name", "stance-against", "law-in-force"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "pledge",
           "tie": "stand",
@@ -3801,13 +2602,6 @@
       "text": "At the top of my list to repeal is {law-name}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "pledge",
-          "tie": "stand",
-          "requiresFacts": ["law-name", "stance-against", "law-in-force"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "pledge",
           "tie": "stand",
@@ -3835,13 +2629,6 @@
       "kind": "spoken",
       "text": "I'll go after {law-name} one section at a time if I have to.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "pledge",
-          "tie": "stand",
-          "requiresFacts": ["law-name", "stance-against", "law-in-force"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "pledge",
@@ -3874,13 +2661,6 @@
       "text": "Nobody should expect me to leave {law-name} alone.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "pledge",
-          "tie": "stand",
-          "requiresFacts": ["law-name", "stance-against", "law-in-force"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "pledge",
           "tie": "stand",
@@ -3908,13 +2688,6 @@
       "kind": "spoken",
       "text": "That's reason enough for me to stand behind {law-name}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": ["law-name", "stance-for", "law-in-force"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "stand",
@@ -3947,13 +2720,6 @@
       "text": "That's reason enough for me to want {law-name} gone.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": ["law-name", "stance-against", "law-in-force"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "stand",
           "tie": "stand",
@@ -3981,18 +2747,6 @@
       "kind": "spoken",
       "text": "In light of that, {law-name} has to change.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": [
-            "law-name",
-            "stance-against",
-            "law-in-force",
-            "about-one"
-          ],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "stand",
@@ -4035,13 +2789,6 @@
       "text": "Looking at that, I can't defend {law-name}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": ["law-name", "stance-against", "law-in-force"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "stand",
           "tie": "stand",
@@ -4069,13 +2816,6 @@
       "kind": "spoken",
       "text": "That's why I'm pushing to {to}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": ["to", "stance-for", "law-not-in-force"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "stand",
@@ -4108,13 +2848,6 @@
       "text": "That's why I'm against any move to {to}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": ["to", "stance-against", "law-not-in-force"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "stand",
           "tie": "stand",
@@ -4142,13 +2875,6 @@
       "kind": "spoken",
       "text": "I came around to wanting to {to}, because {belief}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "stand-reason",
-          "tie": "stand",
-          "requiresFacts": ["to", "stance-for", "law-not-in-force", "belief"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "stand-reason",
@@ -4180,13 +2906,6 @@
       "text": "Keeping {law-name} comes down to this: {belief}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "stand-reason",
-          "tie": "stand",
-          "requiresFacts": ["law-name", "stance-for", "law-in-force", "belief"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "stand-reason",
           "tie": "stand",
@@ -4217,13 +2936,6 @@
       "text": "I've looked hard at {law-name}, and I'd keep it, because {belief}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "stand-reason",
-          "tie": "stand",
-          "requiresFacts": ["law-name", "stance-for", "law-in-force", "belief"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "stand-reason",
           "tie": "stand",
@@ -4253,18 +2965,6 @@
       "kind": "spoken",
       "text": "I can't defend {law-name}, since {belief}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "stand-reason",
-          "tie": "stand",
-          "requiresFacts": [
-            "law-name",
-            "stance-against",
-            "law-in-force",
-            "belief"
-          ],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "stand-reason",
@@ -4302,18 +3002,6 @@
       "kind": "spoken",
       "text": "I read {law-name} twice, and I'd repeal it, because {belief}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "stand-reason",
-          "tie": "stand",
-          "requiresFacts": [
-            "law-name",
-            "stance-against",
-            "law-in-force",
-            "belief"
-          ],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "stand-reason",
@@ -4355,13 +3043,6 @@
       "text": "I don't think so, since {belief}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "answer",
-          "tie": "stand",
-          "requiresFacts": ["belief", "stance-against"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "answer",
           "tie": "stand",
@@ -4389,13 +3070,6 @@
       "kind": "spoken",
       "text": "I'm a no on that, because {belief}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "answer",
-          "tie": "stand",
-          "requiresFacts": ["belief", "stance-against"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "answer",
@@ -4425,13 +3099,6 @@
       "text": "I think so, since {belief}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "answer",
-          "tie": "stand",
-          "requiresFacts": ["belief", "stance-for"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "answer",
           "tie": "stand",
@@ -4460,13 +3127,6 @@
       "text": "I'm a yes on that, because {belief}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "answer",
-          "tie": "stand",
-          "requiresFacts": ["belief", "stance-for"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "answer",
           "tie": "stand",
@@ -4489,39 +3149,11 @@
       "elements": ["inaugural-leans-on-belief-image-pledge"]
     },
     {
-      "key": "outline-theme.value.inaugural-judge-me-on-first",
-      "move": "value",
-      "kind": "spoken",
-      "text": "Judge me on {theme-short} first.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "value",
-          "tie": "frame",
-          "requiresFacts": ["theme-short"],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["pledge", "stand", "answer", "stand-reason"],
-      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-assertive"],
-      "origin": "authored",
-      "author": "the stand-and-close writer",
-      "date": "2026-11-24",
-      "elements": ["inaugural-leans-on-belief-image-pledge"]
-    },
-    {
       "key": "outline-theme.value.inaugural-i-know-won-t-get-fixed-in-a-day-and-i-m-not-going-to-say-it-will",
       "move": "value",
       "kind": "spoken",
       "text": "I know {theme-short} won't get fixed in a day, and I'm not going to say it will.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "value",
-          "tie": "frame",
-          "requiresFacts": ["theme-short"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "value",
@@ -4550,13 +3182,6 @@
       "kind": "spoken",
       "text": "Some of you will disagree with me on {theme-short}, and that's fair.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "value",
-          "tie": "frame",
-          "requiresFacts": ["theme-short"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "value",
@@ -4589,13 +3214,6 @@
       "text": "Of everything in this job, {theme-short} is what I'd least like to get wrong.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "value",
-          "tie": "frame",
-          "requiresFacts": ["theme-short"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "value",
           "tie": "frame",
@@ -4623,13 +3241,6 @@
       "kind": "spoken",
       "text": "I'll take the criticism on {theme-short} if it means getting it right.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "value",
-          "tie": "frame",
-          "requiresFacts": ["theme-short"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "value",
@@ -4662,13 +3273,6 @@
       "text": "On {theme-short}, I'd rather do the slow thing that works.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "value",
-          "tie": "frame",
-          "requiresFacts": ["theme-short"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "value",
           "tie": "frame",
@@ -4699,13 +3303,6 @@
       "kind": "spoken",
       "text": "Whatever else happens, {theme-short} stays near the top of my list.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "value",
-          "tie": "frame",
-          "requiresFacts": ["theme-short"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "value",
@@ -4738,13 +3335,6 @@
       "text": "Not everyone agrees, and some would {other-side}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "contrast",
-          "tie": "stand",
-          "requiresFacts": ["other-side"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "contrast",
           "tie": "stand",
@@ -4766,41 +3356,11 @@
       "elements": ["inaugural-point-opens-on-a-contrast"]
     },
     {
-      "key": "outline-theme.contrast.inaugural-a-few-in-congress-would-tomorrow-if-they-could",
-      "move": "contrast",
-      "kind": "spoken",
-      "text": "A few in Congress would {other-side} tomorrow if they could.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "contrast",
-          "tie": "stand",
-          "requiresFacts": ["other-side"],
-          "excludesFacts": []
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-competitive",
-        "personality-v1:facet-skeptical"
-      ],
-      "origin": "authored",
-      "author": "the stand-and-close writer",
-      "date": "2026-11-24",
-      "elements": ["inaugural-point-opens-on-a-contrast"]
-    },
-    {
       "key": "outline-theme.contrast.inaugural-the-easy-thing-would-be-to",
       "move": "contrast",
       "kind": "spoken",
       "text": "The easy thing would be to {other-side}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "contrast",
-          "tie": "stand",
-          "requiresFacts": ["other-side"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "contrast",
@@ -4828,13 +3388,6 @@
       "kind": "spoken",
       "text": "Some will tell you the answer is to {other-side}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "contrast",
-          "tie": "stand",
-          "requiresFacts": ["other-side"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "contrast",
@@ -4865,13 +3418,6 @@
       "kind": "spoken",
       "text": "Plenty of good people want to {other-side}, and I'll hear them out.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "contrast",
-          "tie": "stand",
-          "requiresFacts": ["other-side"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "contrast",
@@ -4913,18 +3459,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:government-operations.legislative-term-limits",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -4947,18 +3481,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:government-operations.legislative-term-limits",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -5002,18 +3524,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:government-operations.legislative-term-limits",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -5036,18 +3546,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:government-operations.legislative-term-limits",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -5092,19 +3590,6 @@
             "law-not-in-force"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:government-operations.legislative-term-limits",
-            "realm-name",
-            "law-not-in-force"
-          ],
-          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -5127,19 +3612,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:government-operations.legislative-term-limits",
-            "realm-name",
-            "law-not-in-force"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -5184,18 +3656,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:government-operations.legislative-term-limits",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -5221,19 +3681,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:government-operations.independent-redistricting",
-            "realm-name",
-            "law-not-in-force"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -5278,18 +3725,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:government-operations.independent-redistricting",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -5324,18 +3759,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:government-operations.independent-redistricting",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -5358,18 +3781,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:government-operations.independent-redistricting",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -5413,18 +3824,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:government-operations.independent-redistricting",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -5459,18 +3858,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:government-operations.independent-redistricting",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -5493,18 +3880,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:government-operations.independent-redistricting",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -5548,18 +3923,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:government-operations.ban-lobbying-after-office",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -5582,18 +3945,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:government-operations.ban-lobbying-after-office",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -5637,18 +3988,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:government-operations.ban-lobbying-after-office",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -5671,18 +4010,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:government-operations.ban-lobbying-after-office",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -5726,18 +4053,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:government-operations.ban-lobbying-after-office",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -5769,18 +4084,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:government-operations.ban-lobbying-after-office",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -5801,13 +4104,6 @@
       "kind": "spoken",
       "text": "I see it differently, because {belief}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": ["belief"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "stand",
@@ -5836,13 +4132,6 @@
       "kind": "spoken",
       "text": "I respect that, but I think {belief}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": ["belief"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "stand",
@@ -5875,13 +4164,6 @@
       "text": "I can't go along with that, since {belief}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": ["belief"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "stand",
           "tie": "stand",
@@ -5909,13 +4191,6 @@
       "kind": "spoken",
       "text": "Is it time to {to}?",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "question",
-          "tie": "stand",
-          "requiresFacts": ["to"],
-          "excludesFacts": ["law-in-force"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "question",
@@ -5947,13 +4222,6 @@
       "text": "Is this the year we {to}?",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "question",
-          "tie": "stand",
-          "requiresFacts": ["to"],
-          "excludesFacts": ["law-in-force"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "question",
           "tie": "stand",
@@ -5984,13 +4252,6 @@
       "text": "People are asking whether we ought to {to}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "question",
-          "tie": "stand",
-          "requiresFacts": ["to"],
-          "excludesFacts": ["law-in-force"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "question",
           "tie": "stand",
@@ -6015,41 +4276,11 @@
       "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
     },
     {
-      "key": "outline-theme.question.inaugural-the-question-for-this-country-is-whether-to",
-      "move": "question",
-      "kind": "spoken",
-      "text": "The question for this country is whether to {to}.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "question",
-          "tie": "stand",
-          "requiresFacts": ["to"],
-          "excludesFacts": ["law-in-force"]
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-analytical",
-        "personality-v1:facet-studious"
-      ],
-      "origin": "authored",
-      "author": "the stand-and-close writer",
-      "date": "2026-11-24",
-      "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
-    },
-    {
       "key": "outline-theme.question.inaugural-is-worth-keeping",
       "move": "question",
       "kind": "spoken",
       "text": "Is {law-name} worth keeping?",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "question",
-          "tie": "stand",
-          "requiresFacts": ["law-name", "law-in-force", "about-one"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "question",
@@ -6072,41 +4303,11 @@
       "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
     },
     {
-      "key": "outline-theme.question.inaugural-does-this-country-still-want",
-      "move": "question",
-      "kind": "spoken",
-      "text": "Does this country still want {law-name}?",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "question",
-          "tie": "stand",
-          "requiresFacts": ["law-name", "law-in-force"],
-          "excludesFacts": []
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-dramatic",
-        "personality-v1:facet-imaginative"
-      ],
-      "origin": "authored",
-      "author": "the stand-and-close writer",
-      "date": "2026-11-24",
-      "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
-    },
-    {
       "key": "outline-theme.question.what-should-become-of-law-name",
       "move": "question",
       "kind": "spoken",
       "text": "What should become of {law-name}?",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "question",
-          "tie": "stand",
-          "requiresFacts": ["law-name", "law-in-force"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "question",
@@ -6138,13 +4339,6 @@
       "text": "Have we gotten {law-name} right?",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "question",
-          "tie": "stand",
-          "requiresFacts": ["law-name", "law-in-force"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "question",
           "tie": "stand",
@@ -6171,13 +4365,6 @@
       "kind": "spoken",
       "text": "Is {law-name} doing what it was meant to do?",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "question",
-          "tie": "stand",
-          "requiresFacts": ["law-name", "law-in-force", "about-one"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "question",
@@ -6209,13 +4396,6 @@
       "text": "Today, {today-clause}",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "today",
-          "tie": "stand",
-          "requiresFacts": ["today-clause"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "today",
           "tie": "stand",
@@ -6243,13 +4423,6 @@
       "text": "The way I see it, {today-clause}",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "today",
-          "tie": "stand",
-          "requiresFacts": ["today-clause"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "today",
           "tie": "stand",
@@ -6271,38 +4444,11 @@
       "elements": ["diagnosis-before-acts"]
     },
     {
-      "key": "outline-theme.blessing.inaugural-thank-you-all",
-      "move": "blessing",
-      "kind": "spoken",
-      "text": "Thank you all.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "blessing",
-          "tie": "stand",
-          "requiresFacts": [],
-          "excludesFacts": []
-        }
-      ],
-      "lean": ["personality-v1:facet-polite", "personality-v1:facet-humble"],
-      "origin": "authored",
-      "author": "the stand-and-close writer",
-      "date": "2026-11-24",
-      "elements": ["closes-on-a-blessing-after-a-pledge"]
-    },
-    {
       "key": "outline-theme.blessing.spoken-god-bless-us",
       "move": "blessing",
       "kind": "spoken",
       "text": "God bless us.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "blessing",
-          "tie": "frame",
-          "requiresFacts": [],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "blessing",
@@ -6327,13 +4473,6 @@
       "text": "May God bless {nation}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "blessing",
-          "tie": "frame",
-          "requiresFacts": ["nation"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "blessing",
           "tie": "frame",
@@ -6353,13 +4492,6 @@
       "kind": "spoken",
       "text": "Thank you, America.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "blessing",
-          "tie": "frame",
-          "requiresFacts": [],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "blessing",
@@ -6384,13 +4516,6 @@
       "text": "Thanks, everyone.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "blessing",
-          "tie": "frame",
-          "requiresFacts": [],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "blessing",
           "tie": "frame",
@@ -6410,13 +4535,6 @@
       "kind": "spoken",
       "text": "Thank you, friends.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "blessing",
-          "tie": "frame",
-          "requiresFacts": [],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "blessing",
@@ -6441,13 +4559,6 @@
       "text": "Good night, America.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "blessing",
-          "tie": "frame",
-          "requiresFacts": ["evening"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "blessing",
           "tie": "frame",
@@ -6471,13 +4582,6 @@
       "text": "Good night, everyone.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "blessing",
-          "tie": "frame",
-          "requiresFacts": ["evening"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "blessing",
           "tie": "frame",
@@ -6497,13 +4601,6 @@
       "kind": "spoken",
       "text": "I've held the view for years that {belief}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "creed",
-          "tie": "stand",
-          "requiresFacts": ["belief"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "creed",
@@ -6535,13 +4632,6 @@
       "text": "I think {belief}, and I always have.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "creed",
-          "tie": "stand",
-          "requiresFacts": ["belief"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "creed",
           "tie": "stand",
@@ -6563,42 +4653,11 @@
       "elements": ["inaugural-leans-on-belief-image-pledge"]
     },
     {
-      "key": "outline-theme.pledge.inaugural-i-ll-sign-the-day-it-reaches-my-desk",
-      "move": "pledge",
-      "kind": "spoken",
-      "text": "The day a bill to {to} reaches my desk, I'll sign it.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "pledge",
-          "tie": "stand",
-          "requiresFacts": ["to", "stance-for", "law-not-in-force"],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["creed"],
-      "lean": [
-        "personality-v1:facet-ambitious",
-        "personality-v1:facet-assertive"
-      ],
-      "origin": "authored",
-      "author": "the stand-and-close writer",
-      "date": "2026-11-24",
-      "elements": ["inaugural-leans-on-belief-image-pledge"]
-    },
-    {
       "key": "outline-theme.pledge.inaugural-send-me-and-you-ll-get-it-back-with-a-veto",
       "move": "pledge",
       "kind": "spoken",
       "text": "Send me a bill to {to} and you'll get it back with a veto.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "pledge",
-          "tie": "stand",
-          "requiresFacts": ["to", "stance-against", "law-not-in-force"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "pledge",
@@ -6627,13 +4686,6 @@
       "kind": "spoken",
       "text": "I won't sign anything that weakens {law-name}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "pledge",
-          "tie": "stand",
-          "requiresFacts": ["law-name", "stance-for", "law-in-force"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "pledge",
@@ -6666,13 +4718,6 @@
       "text": "Anyone who wants to roll back {law-name} will be arguing with me.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "pledge",
-          "tie": "stand",
-          "requiresFacts": ["law-name", "stance-for", "law-in-force"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "pledge",
           "tie": "stand",
@@ -6703,13 +4748,6 @@
       "kind": "spoken",
       "text": "Send me a bill to repeal {law-name} and I'll sign it.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "pledge",
-          "tie": "stand",
-          "requiresFacts": ["law-name", "stance-against", "law-in-force"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "pledge",
@@ -6742,13 +4780,6 @@
       "text": "I want to {to}, and I'd sign the bill.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": ["to", "stance-for", "law-not-in-force"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "stand",
           "tie": "stand",
@@ -6776,13 +4807,6 @@
       "kind": "spoken",
       "text": "I'm against any move to {to}, and I'd veto the bill.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": ["to", "stance-against", "law-not-in-force"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "stand",
@@ -6812,13 +4836,6 @@
       "text": "I'm for {law-name}, and that doesn't change.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": ["law-name", "stance-for", "law-in-force"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "stand",
           "tie": "stand",
@@ -6846,13 +4863,6 @@
       "kind": "spoken",
       "text": "I'd leave {law-name} exactly as written.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": ["law-name", "stance-for", "law-in-force"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "stand",
@@ -6882,13 +4892,6 @@
       "text": "I'm against {law-name}, and I want it repealed.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": ["law-name", "stance-against", "law-in-force"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "stand",
           "tie": "stand",
@@ -6916,13 +4919,6 @@
       "kind": "spoken",
       "text": "I'd sign a repeal of {law-name} tomorrow.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": ["law-name", "stance-against", "law-in-force"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "stand",
@@ -6955,13 +4951,6 @@
       "text": "I don't agree, because {belief}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": ["belief"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "stand",
           "tie": "stand",
@@ -6990,13 +4979,6 @@
       "text": "I see it the other way, because {belief}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": ["belief"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "stand",
           "tie": "stand",
@@ -7024,18 +5006,6 @@
       "kind": "spoken",
       "text": "I'm against any move to {to}. {belief-sentence}",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "stand-reason",
-          "tie": "stand",
-          "requiresFacts": [
-            "to",
-            "stance-against",
-            "law-not-in-force",
-            "belief-sentence"
-          ],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "stand-reason",
@@ -7074,18 +5044,6 @@
       "text": "I'm for keeping {law-name}. {belief-sentence}",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "stand-reason",
-          "tie": "stand",
-          "requiresFacts": [
-            "law-name",
-            "stance-for",
-            "law-in-force",
-            "belief-sentence"
-          ],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "stand-reason",
           "tie": "stand",
@@ -7123,13 +5081,6 @@
       "text": "No, since {belief}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "answer",
-          "tie": "stand",
-          "requiresFacts": ["belief", "stance-against"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "answer",
           "tie": "stand",
@@ -7158,13 +5109,6 @@
       "text": "Yes, because {belief}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "answer",
-          "tie": "stand",
-          "requiresFacts": ["belief", "stance-for"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "answer",
           "tie": "stand",
@@ -7192,13 +5136,6 @@
       "kind": "spoken",
       "text": "On {theme-short}, I expect the loudest argument, and I'm ready for it.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "value",
-          "tie": "frame",
-          "requiresFacts": ["theme-short"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "value",
@@ -7231,13 +5168,6 @@
       "text": "As of today, {today-clause}",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "today",
-          "tie": "stand",
-          "requiresFacts": ["today-clause"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "today",
           "tie": "stand",
@@ -7268,13 +5198,6 @@
       "text": "At the moment, {today-clause}",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "today",
-          "tie": "stand",
-          "requiresFacts": ["today-clause"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "today",
           "tie": "stand",
@@ -7302,13 +5225,6 @@
       "text": "Some people argue that we should {other-side}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "contrast",
-          "tie": "stand",
-          "requiresFacts": ["other-side"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "contrast",
           "tie": "stand",
@@ -7330,41 +5246,11 @@
       "elements": ["inaugural-point-opens-on-a-contrast"]
     },
     {
-      "key": "outline-theme.contrast.inaugural-plenty-of-people-in-washington-want-to",
-      "move": "contrast",
-      "kind": "spoken",
-      "text": "Plenty of people in Washington want to {other-side}.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "contrast",
-          "tie": "stand",
-          "requiresFacts": ["other-side"],
-          "excludesFacts": []
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-skeptical",
-        "personality-v1:facet-informal"
-      ],
-      "origin": "authored",
-      "author": "the stand-and-close writer",
-      "date": "2026-11-24",
-      "elements": ["inaugural-point-opens-on-a-contrast"]
-    },
-    {
       "key": "outline-theme.contrast.inaugural-some-want-to-and-i-disagree",
       "move": "contrast",
       "kind": "spoken",
       "text": "Some want to {other-side}, and I disagree.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "contrast",
-          "tie": "stand",
-          "requiresFacts": ["other-side"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "contrast",
@@ -7387,155 +5273,11 @@
       "elements": ["inaugural-point-opens-on-a-contrast"]
     },
     {
-      "key": "outline-theme.send-off.inaugural-thank-you-for-being-here-and-thank-you-to-for-standing-with-me-today",
-      "move": "send-off",
-      "kind": "spoken",
-      "text": "Thank you for being here, and thank you to {the-vice-president} for standing with me today.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "send-off",
-          "tie": "frame",
-          "requiresFacts": ["the-vice-president"],
-          "excludesFacts": []
-        }
-      ],
-      "lean": ["personality-v1:facet-polite", "personality-v1:facet-humble"],
-      "origin": "authored",
-      "author": "the stand-and-close writer",
-      "date": "2026-11-24",
-      "elements": ["sotu-close-looks-ahead"]
-    },
-    {
-      "key": "outline-theme.send-off.inaugural-i-hope-to-sign-before-long",
-      "move": "send-off",
-      "kind": "spoken",
-      "text": "I hope to sign a bill to {to} before long.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "send-off",
-          "tie": "frame",
-          "requiresFacts": ["to", "stance-for", "law-not-in-force"],
-          "excludesFacts": []
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-ambitious",
-        "personality-v1:facet-practical"
-      ],
-      "origin": "authored",
-      "author": "the stand-and-close writer",
-      "date": "2026-11-24",
-      "elements": ["sotu-close-looks-ahead"]
-    },
-    {
-      "key": "outline-theme.send-off.inaugural-i-d-like-on-my-desk-before-long",
-      "move": "send-off",
-      "kind": "spoken",
-      "text": "I'd like a bill to {to} on my desk before long.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "send-off",
-          "tie": "frame",
-          "requiresFacts": ["to", "stance-for", "law-not-in-force"],
-          "excludesFacts": []
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-ambitious",
-        "personality-v1:facet-work-centered"
-      ],
-      "origin": "authored",
-      "author": "the stand-and-close writer",
-      "date": "2026-11-24",
-      "elements": ["sotu-close-looks-ahead"]
-    },
-    {
-      "key": "outline-theme.send-off.inaugural-i-hope-never-reaches-my-desk",
-      "move": "send-off",
-      "kind": "spoken",
-      "text": "I hope a bill to {to} never reaches my desk.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "send-off",
-          "tie": "frame",
-          "requiresFacts": ["to", "stance-against", "law-not-in-force"],
-          "excludesFacts": []
-        }
-      ],
-      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-guarded"],
-      "origin": "authored",
-      "author": "the stand-and-close writer",
-      "date": "2026-11-24",
-      "elements": ["sotu-close-looks-ahead"]
-    },
-    {
-      "key": "outline-theme.send-off.inaugural-i-ll-make-sure-keeps-working-for-as-long-as-i-m-here",
-      "move": "send-off",
-      "kind": "spoken",
-      "text": "I'll make sure {law-name} keeps working for as long as I'm here.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "send-off",
-          "tie": "frame",
-          "requiresFacts": ["law-name", "stance-for", "law-in-force"],
-          "excludesFacts": []
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-duty-bound",
-        "personality-v1:facet-devoted"
-      ],
-      "origin": "authored",
-      "author": "the stand-and-close writer",
-      "date": "2026-11-24",
-      "elements": ["sotu-close-looks-ahead"]
-    },
-    {
-      "key": "outline-theme.send-off.inaugural-before-i-m-through-i-d-like-repealed",
-      "move": "send-off",
-      "kind": "spoken",
-      "text": "Before I'm through, I'd like {law-name} repealed.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "send-off",
-          "tie": "frame",
-          "requiresFacts": ["law-name", "stance-against", "law-in-force"],
-          "excludesFacts": []
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-persistent",
-        "personality-v1:facet-ambitious"
-      ],
-      "origin": "authored",
-      "author": "the stand-and-close writer",
-      "date": "2026-11-24",
-      "elements": ["sotu-close-looks-ahead"]
-    },
-    {
       "key": "outline-theme.stand.spoken-in-light-of-that-have-to-change-plural",
       "move": "stand",
       "kind": "spoken",
       "text": "In light of that, {law-name} have to change.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": [
-            "law-name",
-            "stance-against",
-            "law-in-force",
-            "about-many"
-          ],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "stand",
@@ -7578,13 +5320,6 @@
       "text": "Are {law-name} worth keeping?",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "question",
-          "tie": "stand",
-          "requiresFacts": ["law-name", "law-in-force", "about-many"],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "question",
           "tie": "stand",
@@ -7611,13 +5346,6 @@
       "kind": "spoken",
       "text": "Are {law-name} doing what they were meant to do?",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "question",
-          "tie": "stand",
-          "requiresFacts": ["law-name", "law-in-force", "about-many"],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "question",
@@ -7659,18 +5387,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -7689,18 +5405,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -7737,18 +5441,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -7767,18 +5459,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -7815,18 +5495,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -7845,18 +5513,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -7893,18 +5549,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -7923,18 +5567,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -7971,18 +5603,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -8001,18 +5621,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -8049,18 +5657,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -8079,18 +5675,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -8127,18 +5711,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:technology-privacy.restrict-government-facial-recognition",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -8157,18 +5729,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:technology-privacy.restrict-government-facial-recognition",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -8205,18 +5765,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:technology-privacy.restrict-government-facial-recognition",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -8235,18 +5783,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:technology-privacy.restrict-government-facial-recognition",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -8283,18 +5819,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:technology-privacy.restrict-government-facial-recognition",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -8313,18 +5837,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:technology-privacy.restrict-government-facial-recognition",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -8361,18 +5873,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:technology-privacy.restrict-government-facial-recognition",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -8391,19 +5891,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:labor-workforce.local-minimum-wage-authority",
-            "realm-name",
-            "law-not-in-force"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -8446,18 +5933,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:labor-workforce.local-minimum-wage-authority",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -8481,19 +5956,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:labor-workforce.local-minimum-wage-authority",
-            "realm-name",
-            "law-in-force"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -8537,19 +5999,6 @@
             "law-not-in-force"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:labor-workforce.local-minimum-wage-authority",
-            "realm-name",
-            "law-not-in-force"
-          ],
-          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -8573,19 +6022,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:labor-workforce.local-minimum-wage-authority",
-            "realm-name",
-            "law-not-in-force"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -8628,18 +6064,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:labor-workforce.local-minimum-wage-authority",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -8672,18 +6096,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:labor-workforce.local-minimum-wage-authority",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -8704,18 +6116,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:business-commerce.cap-consumer-loan-rates",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -8757,18 +6157,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:business-commerce.cap-consumer-loan-rates",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -8792,18 +6180,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:business-commerce.cap-consumer-loan-rates",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -8845,18 +6221,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:business-commerce.cap-consumer-loan-rates",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -8877,18 +6241,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:business-commerce.cap-consumer-loan-rates",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -8930,18 +6282,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:business-commerce.cap-consumer-loan-rates",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -8971,18 +6311,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:business-commerce.cap-consumer-loan-rates",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -9003,18 +6331,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:environment-energy.clean-electricity-standard",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -9059,19 +6375,6 @@
             "law-not-in-force"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:environment-energy.clean-electricity-standard",
-            "realm-name",
-            "law-not-in-force"
-          ],
-          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -9103,18 +6406,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:environment-energy.clean-electricity-standard",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -9137,18 +6428,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:environment-energy.clean-electricity-standard",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -9190,19 +6469,6 @@
             "law-not-in-force"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:environment-energy.clean-electricity-standard",
-            "realm-name",
-            "law-not-in-force"
-          ],
-          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -9225,18 +6491,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:environment-energy.clean-electricity-standard",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -9280,18 +6534,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:environment-energy.clean-electricity-standard",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -9317,18 +6559,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:technology-privacy.restrict-government-facial-recognition",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -9365,18 +6595,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:technology-privacy.restrict-government-facial-recognition",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -9395,18 +6613,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:technology-privacy.restrict-government-facial-recognition",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -9443,18 +6649,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:technology-privacy.restrict-government-facial-recognition",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -9473,18 +6667,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:technology-privacy.restrict-government-facial-recognition",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -9521,18 +6703,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:agriculture-natural-resources.limit-groundwater-withdrawal",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -9549,18 +6719,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:agriculture-natural-resources.limit-groundwater-withdrawal",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -9595,18 +6753,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:agriculture-natural-resources.limit-groundwater-withdrawal",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -9623,18 +6769,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:agriculture-natural-resources.limit-groundwater-withdrawal",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -9669,18 +6803,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:agriculture-natural-resources.limit-groundwater-withdrawal",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -9697,18 +6819,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:agriculture-natural-resources.limit-groundwater-withdrawal",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -9743,18 +6853,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:agriculture-natural-resources.limit-groundwater-withdrawal",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -9771,18 +6869,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:agriculture-natural-resources.limit-groundwater-withdrawal",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -9817,18 +6903,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:agriculture-natural-resources.limit-groundwater-withdrawal",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -9845,18 +6919,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:agriculture-natural-resources.limit-groundwater-withdrawal",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -9891,18 +6953,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:agriculture-natural-resources.limit-groundwater-withdrawal",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -9928,18 +6978,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:agriculture-natural-resources.limit-groundwater-withdrawal",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -9956,18 +6994,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:agriculture-natural-resources.protect-farmland-from-development",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -10004,18 +7030,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:agriculture-natural-resources.protect-farmland-from-development",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -10034,18 +7048,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:agriculture-natural-resources.protect-farmland-from-development",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -10082,18 +7084,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:agriculture-natural-resources.protect-farmland-from-development",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -10112,18 +7102,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:agriculture-natural-resources.protect-farmland-from-development",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -10160,18 +7138,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:agriculture-natural-resources.protect-farmland-from-development",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -10190,18 +7156,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:agriculture-natural-resources.protect-farmland-from-development",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -10238,18 +7192,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:agriculture-natural-resources.protect-farmland-from-development",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -10268,18 +7210,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:agriculture-natural-resources.protect-farmland-from-development",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -10316,18 +7246,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:agriculture-natural-resources.protect-farmland-from-development",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -10346,18 +7264,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:agriculture-natural-resources.protect-farmland-from-development",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -10394,18 +7300,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:agriculture-natural-resources.protect-farmland-from-development",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -10424,18 +7318,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:transportation-infrastructure.mileage-fee-replaces-fuel-tax",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -10470,18 +7352,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:transportation-infrastructure.mileage-fee-replaces-fuel-tax",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -10498,18 +7368,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:transportation-infrastructure.mileage-fee-replaces-fuel-tax",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -10544,18 +7402,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:transportation-infrastructure.mileage-fee-replaces-fuel-tax",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -10572,18 +7418,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:transportation-infrastructure.mileage-fee-replaces-fuel-tax",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -10618,18 +7452,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:transportation-infrastructure.mileage-fee-replaces-fuel-tax",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -10646,18 +7468,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:transportation-infrastructure.mileage-fee-replaces-fuel-tax",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -10692,18 +7502,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:transportation-infrastructure.mileage-fee-replaces-fuel-tax",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -10720,18 +7518,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:transportation-infrastructure.mileage-fee-replaces-fuel-tax",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -10766,18 +7552,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:transportation-infrastructure.mileage-fee-replaces-fuel-tax",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -10794,18 +7568,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:transportation-infrastructure.mileage-fee-replaces-fuel-tax",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -10840,18 +7602,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:transportation-infrastructure.mileage-fee-replaces-fuel-tax",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -10868,18 +7618,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:fiscal.exempt-groceries-from-sales-tax",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -10914,18 +7652,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:fiscal.exempt-groceries-from-sales-tax",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -10942,18 +7668,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:fiscal.exempt-groceries-from-sales-tax",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -10988,18 +7702,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:fiscal.exempt-groceries-from-sales-tax",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -11016,18 +7718,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:fiscal.exempt-groceries-from-sales-tax",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -11062,18 +7752,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:fiscal.exempt-groceries-from-sales-tax",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -11090,18 +7768,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:fiscal.exempt-groceries-from-sales-tax",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -11136,18 +7802,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:fiscal.exempt-groceries-from-sales-tax",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -11164,18 +7818,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:fiscal.exempt-groceries-from-sales-tax",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -11210,18 +7852,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:fiscal.exempt-groceries-from-sales-tax",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -11238,18 +7868,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:fiscal.exempt-groceries-from-sales-tax",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -11284,18 +7902,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:fiscal.exempt-groceries-from-sales-tax",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -11312,18 +7918,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.end-cash-bail",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -11358,18 +7952,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.end-cash-bail",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -11386,18 +7968,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.end-cash-bail",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -11432,18 +8002,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.end-cash-bail",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -11460,18 +8018,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.end-cash-bail",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -11506,18 +8052,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.end-cash-bail",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -11534,18 +8068,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.end-cash-bail",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -11580,18 +8102,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.end-cash-bail",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -11608,18 +8118,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.end-cash-bail",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -11654,18 +8152,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.end-cash-bail",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -11691,18 +8177,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.end-cash-bail",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -11719,18 +8193,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.end-cash-bail",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -12829,17 +9291,6 @@
       "text": "Seniors across {nation} shouldn't have to split pills to make a prescription last when Medicare could bargain for lower drug prices.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
-            "nation"
-          ],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "stand",
           "tie": "stand",
@@ -12870,17 +9321,6 @@
       "kind": "spoken",
       "text": "If other government health programs can bargain down prescription prices, Medicare ought to do the same for seniors across {nation}.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
-            "nation"
-          ],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "stand",
@@ -12913,17 +9353,6 @@
       "text": "When a handful of brand-name drugs can run up Medicare's bill, and taxpayers across {nation} cover it, it's time Medicare sat down and bargained.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
-            "nation"
-          ],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "stand",
           "tie": "stand",
@@ -12951,17 +9380,6 @@
       "kind": "spoken",
       "text": "Families across {nation} feel every drug price hike at the pharmacy counter, and letting Medicare bargain is how we push those prices down.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
-            "nation"
-          ],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "stand",
@@ -12994,17 +9412,6 @@
       "text": "Letting Medicare bargain on drug prices saves seniors money at the counter and protects taxpayers across {nation}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
-            "nation"
-          ],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "stand",
           "tie": "stand",
@@ -13032,17 +9439,6 @@
       "kind": "spoken",
       "text": "No retired worker in {nation} should have to choose between heart medicine and groceries when Medicare has the buying power to lower prices.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
-            "nation"
-          ],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "stand",
@@ -13072,17 +9468,6 @@
       "text": "Letting Medicare set drug prices could mean drugmakers spend less on research into new cures that families across {nation} are waiting on.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
-            "nation"
-          ],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "stand",
           "tie": "stand",
@@ -13110,17 +9495,6 @@
       "kind": "spoken",
       "text": "I oppose government price setting in Medicare, because faster generic competition can bring pharmacy bills down across {nation} without stalling new drugs.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
-            "nation"
-          ],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "stand",
@@ -13153,17 +9527,6 @@
       "text": "Price controls sound simple, yet they push drugmakers to launch new medicines at steeper prices for everyone else in {nation}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
-            "nation"
-          ],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "stand",
           "tie": "stand",
@@ -13194,17 +9557,6 @@
       "kind": "spoken",
       "text": "Patients across {nation} count on new treatments for cancer and heart disease, and having Medicare set drug prices could mean fewer of those treatments get developed.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
-            "nation"
-          ],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "stand",
@@ -13237,17 +9589,6 @@
       "text": "We should speed up generic drug approvals and rein in middlemen instead of letting federal officials set Medicare drug prices across {nation}.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
-            "nation"
-          ],
-          "excludesFacts": []
-        },
-        {
           "subject": "state-of-the-union",
           "role": "stand",
           "tie": "stand",
@@ -13278,17 +9619,6 @@
       "kind": "spoken",
       "text": "I won't back federal price setting in Medicare that could leave seniors in {nation} with fewer medicines covered by their plans.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
-            "nation"
-          ],
-          "excludesFacts": []
-        },
         {
           "subject": "state-of-the-union",
           "role": "stand",
@@ -13328,18 +9658,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:health-human-services.work-requirement-for-assistance",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -13358,18 +9676,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:health-human-services.work-requirement-for-assistance",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -13406,18 +9712,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:health-human-services.work-requirement-for-assistance",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -13436,18 +9730,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:health-human-services.work-requirement-for-assistance",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -13484,18 +9766,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:health-human-services.work-requirement-for-assistance",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -13514,18 +9784,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:health-human-services.work-requirement-for-assistance",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -13562,18 +9820,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:health-human-services.work-requirement-for-assistance",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -13592,18 +9838,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:health-human-services.work-requirement-for-assistance",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -13640,18 +9874,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:health-human-services.work-requirement-for-assistance",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -13670,18 +9892,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:health-human-services.work-requirement-for-assistance",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],
@@ -13718,18 +9928,6 @@
             "realm-name"
           ],
           "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:health-human-services.work-requirement-for-assistance",
-            "realm-name"
-          ],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
@@ -13748,18 +9946,6 @@
       "uses": [
         {
           "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:health-human-services.work-requirement-for-assistance",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
           "after": ["today", "contrast"],

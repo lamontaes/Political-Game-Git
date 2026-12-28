@@ -21,6 +21,7 @@ import type { CoreState } from "../core2/types";
 import type { Director } from "../director/ledger";
 import { electionNight, onBallotOn } from "./election-night";
 import {
+  castPollingBallot,
   leavePollingPlace,
   markBallot,
   stagedPollingVisit,
@@ -518,24 +519,31 @@ export class BenchPlayer {
     };
   }
 
-  /** The character marks one race at the polls: a candidate, or null to leave it blank. */
-  markBallot(contestId: string, candidateId: string | null) {
+  /** The character marks a name on the ballot, or takes the mark off. */
+  markBallot(contestId: string, candidateId: string) {
     const visit = this.pollingPlace;
     if (!visit) throw new Error("The polls aren't open for this character.");
     const record = markBallot(
-      this.core,
       this.director.ledger,
       visit,
       contestId,
       candidateId,
     );
-    this.pollingPlace =
-      record.status === "voted" ? undefined : { ...visit, record };
-    if (record.status === "voted") this.settleMorning(record.electionDate);
+    this.pollingPlace = { ...visit, record };
     return record;
   }
 
-  /** The character leaves the polls; the races left unmarked are their own to decide. */
+  /** The character casts the ballot as marked, which ends the visit. */
+  castVotes() {
+    const visit = this.pollingPlace;
+    if (!visit) throw new Error("The polls aren't open for this character.");
+    const record = castPollingBallot(this.core, this.director.ledger, visit);
+    this.pollingPlace = undefined;
+    this.settleMorning(record.electionDate);
+    return record;
+  }
+
+  /** The character leaves the polls without casting a ballot. */
   leavePolls() {
     const visit = this.pollingPlace;
     if (!visit) throw new Error("The polls aren't open for this character.");

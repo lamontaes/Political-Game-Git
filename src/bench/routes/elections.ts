@@ -164,7 +164,7 @@ export const electionsRoutes: readonly Route[] = [
       if (!state.player) throw new Error("Generate a town first.");
       const record = state.player.markBallot(
         url.searchParams.get("contestId") ?? "",
-        url.searchParams.get("candidateId") || null,
+        url.searchParams.get("candidateId") ?? "",
       );
       send(200, {
         record,
@@ -172,6 +172,15 @@ export const electionsRoutes: readonly Route[] = [
           ? pollingScene(requireCore(), state.player.pollingPlace)
           : null,
       });
+      return;
+    },
+  },
+  {
+    match: ({ request, url }) =>
+      request.method === "POST" && url.pathname === "/api/polling-place/cast",
+    run: async ({ send }) => {
+      if (!state.player) throw new Error("Generate a town first.");
+      send(200, { record: state.player.castVotes(), pollingPlace: null });
       return;
     },
   },
@@ -185,9 +194,9 @@ export const electionsRoutes: readonly Route[] = [
       send(200, {
         record,
         pollingPlace: null,
-        // Staying home without marking anything: no ballot is cast.
+        // Leaving casts nothing, whatever was marked on the paper.
         line:
-          date && state.player.personId && !Object.keys(record.marked).length
+          date && state.player.personId
             ? stayedHomeLine(
                 requireCore(),
                 state.player.personId,

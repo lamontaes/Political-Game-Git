@@ -6,17 +6,17 @@
  * line gated on a fact no input world holds is not dead; one whose facts the
  * worlds hold and is never drawn is (a budgeted slot the move before already
  * said, a lean on no facet, an `after` that never comes).
- * Run: BANK=data/english/parts/outline-call.json KIND=inaugural \
- *   node --import tsx scripts/sameness/draw-count.ts scripts/sameness/inputs/inaugural-drawn.jsonl
+ * Run: BANK=data/english/parts/outline-call.json KIND=state-of-the-union \
+ *   node --import tsx scripts/sameness/draw-count.ts scripts/sameness/inputs/state-of-the-union-drawn.jsonl
  */
 import { readFileSync } from "node:fs";
 import { tell } from "../../src/english/outline-planner";
 
-const kind = process.env.KIND ?? "inaugural";
+const kind = process.env.KIND ?? "state-of-the-union";
 const bank = process.env.BANK;
 if (!bank) throw new Error("BANK=<bank file> is required");
 const rows: any[] = readFileSync(
-  process.argv[2] ?? "scripts/sameness/inputs/inaugural-drawn.jsonl",
+  process.argv[2] ?? "scripts/sameness/inputs/state-of-the-union-drawn.jsonl",
   "utf8",
 )
   .trim()

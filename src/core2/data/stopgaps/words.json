@@ -673,5 +673,31 @@
     "replacement": "The Journal writer fills outline-journal for every chapter-opening move, every chapter-opening moment goes through the planner, and the row composer's opener lines and this fallback are deleted.",
     "status": "open",
     "area": "director"
+  },
+  {
+    "id": "SG-WORDS-inaugural-first-term-results",
+    "kind": "missing-hook",
+    "file": "src/director/inaugural-picks.ts",
+    "line": 1,
+    "whatItFakes": "A President taking a second oath lists what the first term changed, kept and held off, and never says what a law did for people or whom it hurt: the 'what it did' parts the writer wrote are left out of data/english/inaugural.json.",
+    "why": "No record says what one first-term law did to pay, prices or jobs on the day the game opens, and the speech may not guess it.",
+    "addedBy": "Story",
+    "addedAt": "2026-12-23",
+    "replacement": "The opening keeps, for each law of the last term, who gained and who lost by it; the parts are added to the bank with those records as what they need, and the record part says one of them.",
+    "status": "open",
+    "area": "director"
+  },
+  {
+    "id": "SG-WORDS-inaugural-no-disaster-yet",
+    "kind": "missing-hook",
+    "file": "src/director/inaugural-facts.ts",
+    "line": 1,
+    "whatItFakes": "The opening speech has parts for a flood, a storm or a wildfire this month or last year, and no game reaches them: the country's disasters are recorded only from the first day on.",
+    "why": "The world's start runs elections, laws and prices for the years before it, but not the national disasters engine (src/core2/modules/national-events.ts).",
+    "addedBy": "Story",
+    "addedAt": "2026-12-23",
+    "replacement": "The world's start records the last year's national disasters the way the game's own days do, and the speech names the worst.",
+    "status": "open",
+    "area": "director"
   }
 ]

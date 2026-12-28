@@ -634,3 +634,20 @@ export function buildPriorElections(
   keepPastRacesLost(api.state as CoreState, lost);
   return out;
 }
+
+/**
+ * The count that gave the President the term just begun, and the one four
+ * years before it, from the century's own races: what a new term's first
+ * speech says about how its President got there.
+ */
+export function presidencyRaces(
+  core: Pick<CoreState, "seed" | "startedAt" | "date">,
+  termYears: number,
+) {
+  const year = Number(core.date.slice(0, 4)) - 1;
+  const now = centuryRace(core.seed, core.startedAt, year);
+  const before = centuryRace(core.seed, core.startedAt, year - termYears);
+  if (!now || !before)
+    throw new Error(`No presidential election on record for ${year}`);
+  return { now, before };
+}

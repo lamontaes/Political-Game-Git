@@ -38,7 +38,6 @@ import {
 const SEED = process.env.GOLDEN_PATH_SEED ?? randomBytes(20).toString("hex");
 const TRIES = 4;
 const FURTHER = [
-  "inaugural",
   "state-of-the-union",
   "state-of-the-state",
   "town-address",
@@ -63,7 +62,7 @@ function tellings(seed: string, n: number) {
   const out = new Map<string, AddressTelling | null>();
   const official = officialsIn(api, "US:president")[0];
   const president = official ? core.people.get(official.id) : undefined;
-  for (const kind of ["inaugural", "state-of-the-union"] as const)
+  for (const kind of ["state-of-the-union"] as const)
     out.set(
       kind,
       official && president

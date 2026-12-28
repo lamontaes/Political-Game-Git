@@ -67,9 +67,9 @@ try {
         if (date > "2026-11-20") return { date, night: false };
         let polls = await get("/api/polling-place");
         while (polls) {
-          const open = polls.contests.find((c) => !c.marked);
+          const open = polls.contests.find((c) => !c.marked.length);
           if (!open) {
-            await post("/api/polling-place/leave");
+            await post("/api/polling-place/cast");
             break;
           }
           const marked = await post(

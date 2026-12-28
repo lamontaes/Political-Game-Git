@@ -8,6 +8,7 @@
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
+import { memberInPickList } from "../../support/pick-member.mjs";
 import { playThroughOpening } from "./opening.mjs";
 const SHOTS = process.env.SHOTS_DIR;
 /** Longest the way to a meeting may take: under the job step's own limit, so a stuck day is named. */
@@ -56,26 +57,7 @@ try {
     seed = new URL((await built).url()).searchParams.get("seed");
     await page.locator("#front-pick:not([hidden])").waitFor();
     names = await page.locator("#pick-list button").allInnerTexts();
-    // A meeting is a town's or a county's: a state's chamber, D.C.'s council among them, votes on
-    // its floor. The list names each holder's term, and the server the level of the office.
-    const holders = await (
-      await page.request.get(
-        new URL("/api/advanced/officeholders", page.url()).href,
-      )
-    ).json();
-    const local = new Set(
-      holders
-        .filter((row) => !["state", "federal"].includes(row.level))
-        .map((row) => row.termId),
-    );
-    const terms = await page
-      .locator("#pick-list button")
-      .evaluateAll((all) => all.map((button) => button.dataset.record));
-    at = names.findIndex(
-      (t, i) =>
-        local.has(terms[i]) &&
-        /council|commissioner|alderm|trustee|supervisor|selectm/i.test(t),
-    );
+    at = await memberInPickList(page);
     if (at < 0) console.log(`passed over draw ${attempt}: seed ${seed}`);
   }
   assert.ok(at >= 0, "no member of a body to step in as in five draws");

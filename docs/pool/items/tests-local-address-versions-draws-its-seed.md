@@ -32,7 +32,7 @@ root: none
 
 **Waits on.** Nothing.
 
-**Files.** tests/src/director/local-address-versions.test.ts, data/english/parts/outline.json
+**Files.** tests/src/director/local-address-versions.test.ts, data/english/inaugural.json
 
 **Notes.** Filed Nov 14 from PR 1 of the town-level jobs, pay and prices work. The Words lead reads the greeting bank.
 

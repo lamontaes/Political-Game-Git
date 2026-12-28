@@ -10,6 +10,7 @@
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
+import { memberInPickList } from "../../tests/support/pick-member.mjs";
 import { writeFileSync } from "node:fs";
 import { clockOf, closeMenu, playTalk } from "./lib.mjs";
 const lines = [];
@@ -62,13 +63,9 @@ try {
     await page.locator("#front-pick:not([hidden])").waitFor();
     names = await page.locator("#pick-list button").allInnerTexts();
     // FEE_BODY names another kind of seat to step in as (a state legislator, to reach the state's own fees).
-    at = names.findIndex((t) =>
-      new RegExp(
-        process.env.FEE_BODY ??
-          "council|commissioner|alderm|trustee|supervisor|selectm",
-        "i",
-      ).test(t),
-    );
+    at = process.env.FEE_BODY
+      ? names.findIndex((t) => new RegExp(process.env.FEE_BODY, "i").test(t))
+      : await memberInPickList(page);
     if (at < 0) say("Seats offered:", names);
     if (at < 0)
       say(`unusable draw ${attempt}: seed ${seed}, no member of a body`);

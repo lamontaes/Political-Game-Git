@@ -197,12 +197,17 @@ export async function newLifeWithARace(
   page,
   base,
   person,
-  { tries = 6, maxWeeks = 104, date = "2026-10-12" } = {},
+  {
+    tries = 6,
+    maxWeeks = 104,
+    date = "2026-10-12",
+    first = process.env.SEED,
+  } = {},
 ) {
   const passed = [];
   for (let n = 0; n < tries; n += 1) {
     const seed =
-      (n === 0 && process.env.SEED) ||
+      (n === 0 && first) ||
       (await (await page.request.get(`${base}/api/seed`)).json()).seed;
     const life = await (
       await page.request.post(
@@ -279,7 +284,8 @@ function nextStep(now, window) {
  * the next, and one that votes every four (Puerto Rico) gets its four. Reloads
  * the page and continues the life when weeks passed, so the screens show the
  * new date. Returns { contestId, filingId, date, weeks, tried }; contestId is
- * null when the window went by with nothing filed.
+ * null when the window went by with nothing filed, or when the character died
+ * waiting (`died` is then the day, and the week ended that night).
  */
 export async function fileWhenFilingOpens(page) {
   const today = () =>
@@ -388,6 +394,24 @@ export async function fileWhenFilingOpens(page) {
       if (!res.ok)
         throw new Error(`A week of play failed: ${JSON.stringify(body)}`);
     }, step);
+    const died = await page.evaluate(async () => {
+      const { life } = await (await fetch("/api/title")).json();
+      const card = await (
+        await fetch(`/api/card?${new URLSearchParams({ id: life.personId })}`)
+      ).json();
+      return card.alive === false ? life.date : null;
+    });
+    if (died) {
+      tried.push(`${died}: the character died before filing opened`);
+      return {
+        contestId: null,
+        filingId: null,
+        date: null,
+        weeks: null,
+        died,
+        tried,
+      };
+    }
   }
   return {
     contestId: null,
@@ -437,4 +461,32 @@ export async function leaveTalk(page) {
     return;
   }
   await finishTalk(page);
+}
+
+/**
+ * A life in a drawn town, on the screen and filed for a race, for a check that begins with a
+ * campaign. Anyone can die in the months before filing opens, and the game then offers someone else
+ * to carry on as; the check wants a candidate, so it begins again in another town. Returns the seed
+ * and what `fileWhenFilingOpens` returned.
+ */
+export async function filedInANewLife(page, base, person, { lives = 4 } = {}) {
+  const passed = [];
+  for (let n = 0; n < lives; n += 1) {
+    const seed = await newLifeWithARace(page, base, person, {
+      first: n === 0 ? process.env.SEED : null,
+    });
+    await page.reload();
+    await page.locator("#front-continue").click();
+    await page.waitForFunction(() =>
+      document.getElementById("card-name").textContent.trim(),
+    );
+    const place = await page.locator("#card-place").innerText();
+    console.log("Seed:", seed, "Place:", place);
+    const filed = await fileWhenFilingOpens(page);
+    if (filed.contestId) return { seed, ...filed };
+    passed.push(`${place} (seed ${seed}): ${filed.tried.join("; ")}`);
+    if (!filed.died) break;
+    console.log(`The character died on ${filed.died}; drawing another town`);
+  }
+  throw new Error(`The player never filed: ${passed.join(" | ")}`);
 }

@@ -56,7 +56,5 @@ describe("every speech through the one outline planner", () => {
           `${kind} ${section}`,
         ).toBe(true);
     }
-    expect(outlineOf("inaugural").numberedAsks).toBe(false);
-    expect(outlineOf("inaugural").ownRecord).toBe(false);
   });
 });
