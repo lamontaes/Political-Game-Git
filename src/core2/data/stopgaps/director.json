@@ -112,5 +112,17 @@
     "addedAt": "2026-12-03",
     "replacement": "Each place's seasons from its own climate record (hemisphere, wet and dry seasons), read by the Journal through the place it was written in; then seasonWords in journal-rows.json is deleted.",
     "status": "open"
+  },
+  {
+    "id": "SG-DIRECTOR-walked-out-not-said-yet",
+    "kind": "missing-engine",
+    "file": "src/director/leave-talk.ts",
+    "line": 34,
+    "whatItFakes": "The person the player walked away from has it in what they know, and so does anybody who saw, and nobody brings it up or treats the player differently for it.",
+    "why": "What people say about it has to come from a writer's page, and no page that asks about it is in the game yet.",
+    "addedBy": "Story",
+    "addedAt": "2026-12-28",
+    "replacement": "The written pages about being walked out on read this record (who, where, what it was about, the last thing said, who saw); then this row is resolved.",
+    "status": "open"
   }
 ]

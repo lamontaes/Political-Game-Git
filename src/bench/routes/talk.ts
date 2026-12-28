@@ -10,6 +10,7 @@ import {
   sayNothing,
   noteSceneHeard,
 } from "../../director/conversation";
+import { recordLeaving } from "../../director/leave-talk";
 import { parameter } from "../../core2/parameters";
 import type { PersonId } from "../../core2/types";
 import { composeJournal } from "../../director/journal";
@@ -214,6 +215,24 @@ export const talkRoutes: readonly Route[] = [
       const lines = state.conversation
         ? (talkView(state.conversation)?.lines.length ?? 0)
         : 0;
+      // Leaving while there's still something to answer is walking away from
+      // them, and they know it. A talk that's over only closes.
+      const left = state.conversation;
+      if (left && left.choices.length > 0 && !left.look)
+        recordLeaving(requireCore(), {
+          playerId: left.playerId,
+          otherId: left.otherId,
+          talkId:
+            left.occasion?.id ??
+            `talk:${left.playerId}:${left.otherId}:${requireCore().date}`,
+          venue: roomNow(requireCore(), left.playerId).place,
+          about: left.topics.at(-1),
+          last: left.lines
+            .filter((row) => row.speakerId === left.otherId)
+            .at(-1)?.text,
+          nearIds: left.presentIds,
+          byPhone: left.byPhone,
+        });
       state.conversation = undefined;
       const parameters = requireCore().data.parameters;
       // The opening evening comes before the player's first morning, and the
