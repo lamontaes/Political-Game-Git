@@ -78,10 +78,18 @@ it("counted residents move where the town stands by the people they stand for, a
     expect(Math.abs(stand - namedOnly), where).toBeGreaterThan(1e-6);
     // A counted adult filled in keeps the lean they were counted with; the
     // people their record stood for go to their group, so the stand barely moves.
+    // Their past is written the day they are filled in, so the view may then
+    // move by shifts that each name the record behind them
+    // (SG-PEOPLE-past-views-full-people-only); the lean they open from is the
+    // counted one, exactly.
     const voter = counted[0]!;
     const before = countedLean(api, voter);
     fillInPerson(core, voter.id);
-    expect(viewOf(api, voter.id)!.lean, where).toBe(before);
+    const view = viewOf(api, voter.id)!;
+    expect(view.leanBeforePast ?? view.lean, where).toBe(before);
+    for (const shift of view.pastShifts ?? [])
+      expect(shift.recordId, where).toBeTruthy();
+    if (!view.pastShifts?.length) expect(view.lean, where).toBe(before);
     const after = townStand(api, question);
     console.log(
       `${where}: after filling in ${voter.id}, stand ${after.toFixed(4)}`,
