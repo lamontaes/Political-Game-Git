@@ -76,7 +76,12 @@
     "them.grown": "The age on their record is eighteen or over.",
     "them.school-age-child": "The age on their record is eight to eleven.",
     "you.saw-address": "The player is a witness on the address record.",
-    "them.no-view-of-address": "The game keeps no view of theirs on the address, which the page says is the same as not being sure."
+    "them.no-view-of-address": "The game keeps no view of theirs on the address, which the page says is the same as not being sure.",
+    "them.seven-to-twelve": "The age on their record is seven to twelve.",
+    "you.lives-alone": "Nobody else is in the player's household.",
+    "them.sibling-or-friend": "They're the player's sister or brother in the family records, or hold a friend tie with them.",
+    "them.sibling": "They're the player's sister or brother in the family records.",
+    "you.mother-dead": "The player's mother in the family records has died."
   },
   "fills": {
     "you.name": "The player's name.",
@@ -2341,6 +2346,98 @@
       "says": "It ends there for now. What you keep: THEY THOUGHT IT'D BE A LOT OF BOXES.",
       "at": ["O357:391#c2738ad9"],
       "keeps": "speech-night.they-thought-it-d-be-a-lot-of-boxes"
+    },
+    {
+      "says": "(part)",
+      "at": ["O337:95#9b75203a", "O337:97#c5a1bd65", "O337:113#e79e204a"],
+      "needs": [
+        "talk.just-ended",
+        "them.lives-with",
+        "them.seven-to-twelve",
+        "them.saw-address"
+      ]
+    },
+    {
+      "says": "(part)",
+      "at": ["O337:188#b88913e1", "O337:190#c5a1bd65", "O337:203#f6bfc6f4"],
+      "needs": [
+        "talk.just-ended",
+        "talk.by-phone",
+        "you.lives-alone",
+        "you.saw-address",
+        "them.sibling-or-friend",
+        "them.saw-address"
+      ]
+    },
+    {
+      "says": "Good news, prices or plain",
+      "at": ["O337:98#5a7c77c9"],
+      "needs": ["!jobs.down-since-term", "!president.second-term"]
+    },
+    {
+      "says": "A second term",
+      "at": ["O337:99#91521d62"],
+      "needs": ["!jobs.down-since-term", "president.second-term"]
+    },
+    {
+      "says": "Jobs down",
+      "at": ["O337:100#570583df"],
+      "needs": ["jobs.down-since-term"]
+    },
+    {
+      "says": "To the first two.",
+      "at": ["O337:101#76376e17"],
+      "needs": ["!jobs.down-since-term"]
+    },
+    {
+      "says": "To the last one.",
+      "at": ["O337:103#397a8ea8"],
+      "needs": ["jobs.down-since-term"]
+    },
+    {
+      "says": "Or Dad, or whoever it is.",
+      "at": ["O337:104#a6dc965d"],
+      "waits": "Which word they use for the other grown person at home; the family records say who it is."
+    },
+    {
+      "says": "a little before bedtime",
+      "at": ["O337:108#14397c0b"],
+      "missing": "The child's bedtime."
+    },
+    {
+      "says": "[If it isn't:] Them: That sounds easy.",
+      "at": ["O337:116#2070bcf8"],
+      "missing": "Whether the player's work is signing things and talking to people."
+    },
+    {
+      "says": "It could be anything. If the game knows what they like, use that.",
+      "at": ["O337:125#1895832e"],
+      "missing": "What the child wants to be."
+    },
+    {
+      "says": "[Only if your mother's gone. If she isn't:] \"Mom called me in the middle of it.\"",
+      "at": ["O337:193#4a6605f2"],
+      "needs": ["them.sibling", "you.mother-dead"]
+    },
+    {
+      "says": "You did watch it. That's a little (LIE). Nobody's ever going to know.",
+      "at": ["O337:197#95caccd2"],
+      "lie": "!you.saw-address"
+    },
+    {
+      "says": "If she says a day, she comes. It could be the next time that you see her.",
+      "at": ["O337:207#fea372de"],
+      "keeps": "speech-night.visit-day-named"
+    },
+    {
+      "says": "Call her tomorrow. If you don't, she won't say anything about it. She'll just wait longer before she calls again.",
+      "at": ["O337:210#b7b38006"],
+      "keeps": "speech-night.said-youd-call"
+    },
+    {
+      "says": "She laughs.",
+      "at": ["O337:212#d1970c1d"],
+      "shown": true
     },
     {
       "says": "It's all right to leave. You found out where it is, and that's all.",
