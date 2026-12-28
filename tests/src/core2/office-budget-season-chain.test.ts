@@ -4,7 +4,12 @@
  * adopted budget's line, the treasury's next months pay against it, and the
  * employee whose pay draws on that line is paid from that treasury in those
  * months. A place is drawn from all 56 on a seed nobody
- * chose (BUDGET_CHAIN_SEED pins one).
+ * chose (BUDGET_CHAIN_SEED replays one run). The council may halve or drop
+ * the mayor's line in negotiation, or reject the budget and carry last year's
+ * (`councilBudget`); another government's bill (`passThroughMinor`) or the
+ * body's own later measure (`amendedBy`) can move the same line. Such a
+ * place holds no line moved by the mayor alone, so it is passed over by name
+ * with its tallies and the next place is drawn.
  */
 import { randomBytes } from "node:crypto";
 import { afterAll, expect, it } from "vitest";
@@ -38,7 +43,7 @@ afterAll(() => {
 
 it("the mayor's amended line is the adopted line, paid against in the next months, and reaches a city employee's payday", () => {
   const tried: string[] = [];
-  for (let draw = 0; draw < 20; draw += 1) {
+  for (let draw = 0; draw < 30; draw += 1) {
     // BUDGET_CHAIN_PIN="<place key>:<world seed>" replays one failing place.
     const pin = process.env.BUDGET_CHAIN_PIN?.split(":");
     const place = pin
@@ -95,7 +100,12 @@ it("the mayor's amended line is the adopted line, paid against in the next month
         : `${year + 1}-${city.fiscalYearStart}`;
     const open = addDays(makeIsoDate(next), -(lead - 1));
     if (core.date < open) advanceCore(core, open);
-    if (core.date > open) continue;
+    if (core.date > open) {
+      tried.push(
+        `${where}: the proposal window opened ${open}, before the game's start`,
+      );
+      continue;
+    }
     expect(budgetProposalDue(api, officeHost, mayorId), where).not.toBeNull();
     const priorLine = budgetsOf(api, city.id).at(-1)!.spendingMinor[line];
     // The mayor asks to raise the line by half; the budget bill adds the change to the line.
@@ -124,11 +134,51 @@ it("the mayor's amended line is the adopted line, paid against in the next month
         });
       return post(entry);
     };
+    // After the vote: a council that halved or dropped the mayor's line, or
+    // adopted no budget by vote, leaves no amended line here to follow.
+    advanceCore(core, addDays(makeIsoDate(next), 1));
+    const voted = budgetsOf(api, city.id).find(
+      (b) => b.startsOn === next || b.adoptedOn === next,
+    );
+    const cut = voted?.adoptedBy.amendments?.find((a) => a.line === line);
+    if (voted && (voted.adoptedBy.kind !== "vote" || cut)) {
+      const tallies = (voted.adoptedBy.tallies ?? [])
+        .map((t) => `${t.title} ${t.yes}-${t.no}`)
+        .join(", ");
+      tried.push(
+        `${where}: the council ${voted.adoptedBy.kind === "vote" ? "adopted" : `${voted.adoptedBy.kind} (${voted.adoptedBy.carried ?? "no vote"})`} ${voted.id} with ${line} ${cut ? `${cut.how} (${cut.times} halvings)` : "as sent"}, tallies ${tallies || "none"}`,
+      );
+      continue;
+    }
     advanceCore(core, addDays(makeIsoDate(next), 62));
     const adopted = budgetsOf(api, city.id).find(
       (b) => b.startsOn === next || b.adoptedOn === next,
     );
     expect(adopted, `${where}: the budget adopted for ${next}`).toBeDefined();
+    // Another government's bill can move the same line (a grant passed
+    // through, `passThroughMinor`): the line then holds more than the mayor's
+    // change, so that place is passed over too.
+    const through = adopted!.passThroughMinor?.[line] ?? 0;
+    if (through !== 0) {
+      tried.push(
+        `${where}: ${line} on ${adopted!.id} also moved ${through} by another government's bill`,
+      );
+      continue;
+    }
+    // A measure the body passed after the adoption can move the line again
+    // (`adoptedBy.amendedBy`): that place is passed over with the measures.
+    const atVote = voted?.spendingMinor[line];
+    const laterMeasures = adopted!.adoptedBy.amendedBy ?? [];
+    if (
+      atVote !== undefined &&
+      adopted!.spendingMinor[line] !== atVote &&
+      laterMeasures.length
+    ) {
+      tried.push(
+        `${where}: ${line} adopted at ${atVote} on ${adopted!.id}, then ${adopted!.spendingMinor[line]} after measures ${laterMeasures.join(", ")}`,
+      );
+      continue;
+    }
     expect(
       adopted!.spendingMinor[line],
       `${where}: ${line} was ${priorLine}, the mayor sent +${change}; ${JSON.stringify(adopted!.spendingMinor)}`,
@@ -157,12 +207,12 @@ it("the mayor's amended line is the adopted line, paid against in the next month
       `${where}: no payday after ${next} for any of ${onLine.length} employees on ${line}: ${onLine.map((c) => `${c.personId} ${c.id} ends ${c.endsAt ?? "never"} ledger ${JSON.stringify(core.work.payrollLedgerByCommitment.get(c.id) ?? null)}`).join("; ")}`,
     ).toBeGreaterThan(0);
     const paidCommitment = core.work.commitments.get(after[0]!.commitmentId)!;
-    console.log(
-      `${where}: line ${line} ${priorLine} -> ${adopted!.spendingMinor[line]} on ${adopted!.id}; ${month!.id} due ${month!.lines[line]!.dueMinor} in town ${month!.lines[line]!.inTownMinor} payments ${paid.join(",")}; ${paidCommitment.personId} (${paidCommitment.jobId}) paid by ${after[0]!.id}\n`,
+    process.stdout.write(
+      `${where}: line ${line} ${priorLine} -> ${adopted!.spendingMinor[line]} on ${adopted!.id}; ${month!.id} due ${month!.lines[line]!.dueMinor} in town ${month!.lines[line]!.inTownMinor} payments ${paid.join(",")}; ${paidCommitment.personId} (${paidCommitment.jobId}) paid by ${after[0]!.id}; passed over: ${tried.join("; ") || "none"}\n`,
     );
     return;
   }
   throw new Error(
-    `no mayor with a city budget and salary in 20 places: ${tried.join("; ")}; ${seed}`,
+    `no mayor whose amended line the council adopted, with a city budget and salary, in 30 places: ${tried.join("; ")}; ${seed}`,
   );
 }, 3_600_000);
