@@ -78,6 +78,19 @@ export function planSteps(changes, at) {
   const screens = kept.filter((file) => BROWSER_FILE.test(file));
   /** @type {Step[]} */
   const steps = [];
+  // The longest step starts first, so the others finish beside it.
+  steps.push({
+    id: "guards",
+    name: "guards",
+    command: ["npm", "run", "-s", "guards"],
+    env: {
+      CHANGED_FILES: kept
+        .filter((file) => file.startsWith("docs/pool/items/"))
+        .join("\n"),
+    },
+    gib: 8.5,
+    cores: 2,
+  });
   // An empty list would send Prettier, ESLint and Vitest over the whole repository.
   if (kept.length)
     steps.push({
@@ -117,19 +130,6 @@ export function planSteps(changes, at) {
     ],
     gib: 0.2,
     cores: 1,
-  });
-  // The longest step starts first, so the others finish beside it.
-  steps.push({
-    id: "guards",
-    name: "guards",
-    command: ["npm", "run", "-s", "guards"],
-    env: {
-      CHANGED_FILES: kept
-        .filter((file) => file.startsWith("docs/pool/items/"))
-        .join("\n"),
-    },
-    gib: 8.5,
-    cores: 2,
   });
   if (changes.some((c) => !/^docs\/|^[^/]*\.md$/.test(c.path))) {
     steps.push({
