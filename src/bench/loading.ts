@@ -5,10 +5,11 @@ import type { GroundedEnglishFact } from "../english/grounded-english";
 import { tell, type TellingInput } from "../english/outline-planner";
 import type { CoreState, PersonId } from "../core2/types";
 import { governmentMap } from "./map";
-import { faceOf } from "./scene";
+import { faceOnDay } from "./scene";
 import { coreAPI } from "../core2/state";
 import { townSeats } from "../core2/modules/offices";
 import { ageOnDate } from "../core2/kernel/dates";
+import { ageBandOf } from "./whole-figures";
 import { jobPositionSaid } from "../core2/person-work";
 import { monthName } from "../english/plain-words.mjs";
 import { sayableJobTitle } from "../english/said-as";
@@ -317,21 +318,43 @@ function toldLife(
 /** How many faces one year of the story has room for. Layout value. */
 const FACES = 4;
 
-/** The player and the people they live with, each with a picture and a first name. */
-function householdFaces(core: CoreState, playerId: string) {
-  const person = core.people.get(playerId);
-  const household = person && core.households.get(person.householdId);
-  const ids = [
-    playerId,
-    ...(household?.memberIds ?? []).filter((id) => id !== playerId),
-  ];
-  return ids
+/** The relatives a person's records name as their mother and father. */
+function parentsOf(core: CoreState, id: string): string[] {
+  return (core.people.get(id)?.pastFacts ?? [])
+    .filter((fact) =>
+      ["family:parent", "family:other-parent", "family:parent-died"].includes(
+        fact.kind,
+      ),
+    )
+    .map((fact) => String(fact.facts?.otherPersonId));
+}
+
+/**
+ * The pictures for one year of the story, each with a first name. This year:
+ * the player and the people they live with. An earlier year: the player, and
+ * their parents while the player was still growing up. Everyone is drawn at
+ * their age that year, and whoever has no picture for it is left out
+ * (faceOnDay).
+ */
+function facesIn(core: CoreState, playerId: string, year: number) {
+  const player = core.people.get(playerId);
+  if (!player) throw new Error(`No player record: ${playerId}`);
+  // The year's own day: the month and day the game stands at.
+  const on = `${year}${core.date.slice(4)}`;
+  const band = ageBandOf(core, player.birthDate, on);
+  const others =
+    on === core.date
+      ? (core.households.get(player.householdId)?.memberIds ?? []).filter(
+          (id) => core.people.get(id)?.alive !== false,
+        )
+      : band === "child" || band === "teen"
+        ? parentsOf(core, playerId)
+        : [];
+  return [...new Set([playerId, ...others])]
     .flatMap((id) => {
-      const row = core.people.get(id);
-      if (!row || row.alive === false) return [];
-      // No face for a child (faceOf).
-      const face = faceOf(core, id, "home");
-      return face ? [{ name: row.givenName, face }] : [];
+      const face = faceOnDay(core, id, on);
+      const row = core.people.get(id) ?? core.husks.get(id as PersonId);
+      return face && row ? [{ name: row.givenName, face }] : [];
     })
     .slice(0, FACES);
 }
@@ -353,13 +376,7 @@ export function loadingStory(core: CoreState, playerId: string) {
     const lines = life.filter((line) => line.year === year);
     // A year with nothing to tell is counted past, not shown.
     if (lines.length || year === start)
-      years.push({
-        year,
-        lines,
-        // Faces only on this year: the pictures show people at the age they
-        // are now, so an earlier year has none (CTO, Dec 23, 2026).
-        faces: year === start ? householdFaces(core, playerId) : [],
-      });
+      years.push({ year, lines, faces: facesIn(core, playerId, year) });
   }
   return { years, map: governmentMap(core) };
 }

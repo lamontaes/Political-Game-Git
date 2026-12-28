@@ -40,6 +40,7 @@ it("the loading story is read from the built world's records", () => {
     expect(history.has(line.recordId), `${where}: ${line.recordId}`).toBe(true);
   for (const row of story.years)
     expect(Object.keys(row).sort(), `${where}: ${row.year}`).toEqual([
+      "faces",
       "lines",
       "year",
     ]);

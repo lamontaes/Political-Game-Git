@@ -15,6 +15,7 @@ import {
 } from "./ui/talk-box.mjs";
 import { showToast, hideToast } from "./ui/toast.mjs";
 import { noteLines } from "./ui/office-note.mjs";
+import { loadingFaces, loadingLine } from "./ui/loading-lines.mjs";
 import { metricsScreen } from "./ui/metrics-screen.mjs";
 import { mountRail } from "./ui/rail.mjs";
 import { chamberHeader } from "./ui/chamber.mjs";
@@ -66,7 +67,7 @@ import { lookRow } from "./ui/look-row.mjs";
 import { setChoiceWords } from "./ui/choice-menu.mjs";
 import { datePicker } from "./ui/date-picker.mjs";
 import { lockLabel, lockToggle } from "./ui/lock.mjs";
-import { el, fitUiScale, uiScale, viewHeight, viewWidth } from "./ui/dom.mjs";
+import { fitUiScale, uiScale, viewHeight, viewWidth } from "./ui/dom.mjs";
 import { termWord } from "./ui/term.mjs";
 import { watchTerms } from "./ui/term-mark.mjs";
 import { clockLines } from "./ui/room.mjs";
@@ -7265,6 +7266,7 @@ function loadingStoryPlayer() {
   $("loading-year").textContent = "";
   let years = [];
   let at = 0;
+  let painted = 0;
   let timer;
   let done = null;
   let after = null;
@@ -7273,16 +7275,7 @@ function loadingStoryPlayer() {
     journal.replaceChildren(
       ...year.lines.map((row) => prose(row.text, "loading-line")),
     );
-    faces.replaceChildren(
-      ...(year.faces ?? []).map((row) =>
-        el(
-          "figure",
-          {},
-          drawFace(row.face, { shape: "bust-small" }),
-          el("figcaption", { textContent: row.name }),
-        ),
-      ),
-    );
+    faces.replaceChildren(...loadingFaces(year.faces));
   };
   const finish = () => {
     window.clearTimeout(timer);
@@ -7304,12 +7297,16 @@ function loadingStoryPlayer() {
       return;
     }
     paint(years[at]);
+    painted = years[at].year;
     at += 1;
     timer = window.setTimeout(next, after ?? YEAR_MS);
   };
   const fill = (story) => {
     years = story?.years ?? [];
     if (!years.length) return;
+    // The built world may know years the early answer lacked: carry on past
+    // the last one shown.
+    at = years.filter((row) => row.year <= painted).length;
     show("loading-story", true);
     if (timer === undefined) next();
   };
@@ -7325,7 +7322,11 @@ function loadingStoryPlayer() {
         done = resolve;
         after = Math.max(
           YEAR_LEAST_MS,
-          Math.min(YEAR_MS, AFTER_MS / Math.max(1, all.length - at)),
+          Math.min(
+            YEAR_MS,
+            AFTER_MS /
+              Math.max(1, all.filter((row) => row.year > painted).length),
+          ),
         );
         panel.addEventListener("click", skip);
         fill(story);
@@ -7376,7 +7377,7 @@ function followBuild(bar, onStory) {
   let turn;
   const add = () => {
     if (at >= lines.length) return;
-    log.append(el("span", { textContent: lines[at] }));
+    log.append(loadingLine(lines[at]));
     at += 1;
     // The log never scrolls: the oldest line leaves as the newest needs room.
     while (log.scrollHeight > log.clientHeight && log.childElementCount > 1)

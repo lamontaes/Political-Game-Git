@@ -190,6 +190,8 @@
   --t-label: 14px;
   --t-ui: 15px;
   --t-read: 17px;
+  /* A line of the loading log. */
+  --t-log: 18px;
   --t-h3: 20px;
   --t-h2: 26px;
   --t-h1: 34px;
@@ -1505,7 +1507,7 @@ input[type="range"]::-moz-range-thumb {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  font-size: 18px;
+  font-size: var(--t-log);
   font-weight: 600;
 }
 #front.loading:has(> #loading-story:not([hidden])) > #front-status {

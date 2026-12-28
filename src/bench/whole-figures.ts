@@ -34,9 +34,13 @@ import type { Occluder } from "./occluders";
 
 export type AgeBand = "child" | "teen" | "adult" | "older";
 
-/** A person's age band on the game's date. */
-export function ageBandOf(core: CoreState, birthDate: string): AgeBand {
-  const age = ageOnDate(makeIsoDate(birthDate), makeIsoDate(core.date));
+/** A person's age band on a date: the game's own unless another is asked. */
+export function ageBandOf(
+  core: CoreState,
+  birthDate: string,
+  on: string = core.date,
+): AgeBand {
+  const age = ageOnDate(makeIsoDate(birthDate), makeIsoDate(on));
   return age < 13
     ? "child"
     : age < parameter("votingAge")
@@ -181,16 +185,24 @@ function dressKindFor(
  * A person's bust for a menu: the head of their painted person's skin tone,
  * the top they would wear where the viewer is (an officeholder as they
  * serve, wherever the viewer is), and the hair set once from their look or
- * their appearance seed. Null for a child, as a face is.
+ * their appearance seed. Null for a child, as a face is. `on` is an earlier
+ * day: they are drawn at their age that day, in everyday clothes, since the
+ * office or job they hold now says nothing of what they wore then.
  */
 export function bustOf(
   core: CoreState,
   who: FigurePerson,
   place: string,
+  on: string = core.date,
 ): PersonBust | null {
-  const band = ageBandOf(core, who.birthDate);
+  const band = ageBandOf(core, who.birthDate, on);
   if (band === "child") return null;
-  const dress = who.official ? "official" : dressKindFor(core, who, place);
+  const dress =
+    on !== core.date
+      ? "everyday"
+      : who.official
+        ? "official"
+        : dressKindFor(core, who, place);
   // Someone 65 or older has the older face and gray hair.
   const older = band === "older";
   // A look made in the creator names its own pieces.

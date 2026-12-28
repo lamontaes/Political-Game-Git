@@ -19,7 +19,7 @@ import { HOUSING_MODULE_ID, dwellingKind } from "../core2/modules/housing";
 import type { PlayerPacketV1 } from "../core2/player-v1";
 import scenePlaces from "./data/scene-places.json" with { type: "json" };
 import figureRules from "./data/whole-figures.json" with { type: "json" };
-import { bustOf, type FigurePerson } from "./whole-figures";
+import { ageBandOf, bustOf, type FigurePerson } from "./whole-figures";
 import type { PersonBust } from "./bust";
 import { plates } from "./mannequin-plates";
 import { placeStateKey } from "../core2/place-map";
@@ -816,6 +816,39 @@ export function faceOf(
   if (!looks) return null;
   const who = whoOf(core, id, looks);
   const bust = bustOf(core, formal ? { ...who, official: true } : who, place);
+  return bust ? { bust } : null;
+}
+
+/**
+ * Someone's face as they were on one day (the loading screen's years). The
+ * bank paints adults and older people only, so anyone under voting age that
+ * day has none; nor has anyone not yet born or already dead by then. A
+ * relative who died before the start is read from their named record. On an
+ * earlier day they wear everyday clothes (bustOf).
+ */
+export function faceOnDay(
+  core: CoreState,
+  id: string,
+  on: string,
+): PersonFace | null {
+  const person = core.people.get(id);
+  const husk = person ? undefined : core.husks.get(id as PersonId);
+  if (husk?.diedOn && husk.diedOn <= on) return null;
+  const looks: Looks | null = husk?.birthDate
+    ? {
+        id,
+        birthDate: husk.birthDate,
+        ...(husk.looks.gender ? { gender: husk.looks.gender } : {}),
+        ...(husk.looks.origin ? { origin: husk.looks.origin } : {}),
+        ...(husk.looks.appearanceSeed
+          ? { seed: husk.looks.appearanceSeed }
+          : {}),
+      }
+    : looksOf(core, id);
+  if (!looks || looks.birthDate > on) return null;
+  const band = ageBandOf(core, looks.birthDate, on);
+  if (band === "child" || band === "teen") return null;
+  const bust = bustOf(core, whoOf(core, id, looks), "home", on);
   return bust ? { bust } : null;
 }
 
