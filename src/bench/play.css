@@ -5995,9 +5995,17 @@ body.color-blind .meeting-member.vote-abstain {
 .metrics-report,
 .metrics-chart,
 .metrics-table,
-.metrics-group > h3 {
+.metrics-group {
   border-radius: var(--section-radius);
   background: var(--section-fill);
+}
+/* A tile is the shared section; its body takes no box of its own. */
+.metrics-screen .secbody {
+  display: contents;
+}
+/* A table inside an area's section has that section's fill, not a second one. */
+.metrics-screen .metrics-group .metrics-table {
+  background: none;
 }
 .metrics-areas {
   display: flex;
@@ -6085,6 +6093,9 @@ body.color-blind .meeting-member.vote-abstain {
 }
 .metrics-change.bad {
   color: var(--bad);
+}
+.metrics-report p {
+  margin: 0;
 }
 .metrics-report {
   flex: none;

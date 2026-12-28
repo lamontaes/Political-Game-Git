@@ -8,7 +8,15 @@
 import { makeButton } from "./button.mjs";
 import { el } from "./dom.mjs";
 import { metricsChange, metricsFigure } from "./metrics-change.mjs";
+import { stripSection, stripSectionBare } from "./strips.mjs";
 import { trendLine } from "./trend-line.mjs";
+
+/** One tile of the page: the shared section surface, named for what it holds. */
+function tile(name, ...nodes) {
+  const node = stripSectionBare(1, ...nodes);
+  node.classList.add(name);
+  return node;
+}
 
 /** The big figures across the top. */
 const CARDS = 4;
@@ -28,9 +36,8 @@ function card(row, words) {
       : direction === row.better
         ? " good"
         : " bad";
-  return el(
-    "div",
-    { className: "metrics-card" },
+  return tile(
+    "metrics-card",
     el(
       "b",
       {},
@@ -60,9 +67,8 @@ function card(row, words) {
 
 /** A measure's line over its years, titled with the measure and the place. */
 function chart(row, place, title, words) {
-  return el(
-    "div",
-    { className: "metrics-chart" },
+  return tile(
+    "metrics-chart",
     el("h3", {
       textContent: fill(title, {
         measure: words[row.key],
@@ -174,37 +180,28 @@ export function metricsScreen({ levels, words }) {
             ...rows.slice(0, CARDS).map((row) => card(row, words)),
           ),
           ...(area?.report
-            ? [
-                el("p", {
-                  className: "metrics-report",
-                  textContent: area.report,
-                }),
-              ]
+            ? [tile("metrics-report", el("p", { textContent: area.report }))]
             : []),
         ];
     const table = area
-      ? el(
-          "div",
-          { className: "metrics-table" },
-          yearRow(),
-          ...area.rows.map(measureRow),
-        )
+      ? tile("metrics-table", yearRow(), ...area.rows.map(measureRow))
       : el(
           "div",
           { className: "metrics-groups" },
           yearRow(),
-          ...areas.map((a) =>
-            el(
-              "div",
-              { className: "metrics-group" },
-              el("h3", { textContent: areaName(a) }),
+          ...areas.map((a) => {
+            const group = stripSection(
+              1,
+              areaName(a),
               el(
                 "div",
                 { className: "metrics-table" },
                 ...a.rows.map(measureRow),
               ),
-            ),
-          ),
+            );
+            group.classList.add("metrics-group");
+            return group;
+          }),
         );
     root.dataset.level = level.key;
     root.dataset.area = area?.key ?? "";
@@ -215,9 +212,8 @@ export function metricsScreen({ levels, words }) {
         { className: "metrics-main" },
         ...(area
           ? [
-              el(
-                "nav",
-                { className: "metrics-areas" },
+              tile(
+                "metrics-areas",
                 ...level.areas.map((a) =>
                   pick("metrics-area", areaName(a), a === area, () => {
                     seen.area = a.key;
