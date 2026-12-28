@@ -1,0 +1,5013 @@
+{
+  "code": "V001",
+  "text": "fe7b4ce1e582fbed",
+  "paragraphs": 525,
+  "left": [525],
+  "parts": [
+    {
+      "id": "HOW SOMEBODY TALKS: twelve ways, and the same 36 things said each way",
+      "at": 1,
+      "level": 1,
+      "notes": [
+        {
+          "at": 2,
+          "text": "This is so a person stays the same person. The game makes somebody up, and they can turn up at the door, at work, on the phone, and in your kitchen three years from now. Pick one of these for them the first time you meet them, and keep it."
+        },
+        {
+          "at": 3,
+          "text": "How to use it"
+        },
+        {
+          "at": 4,
+          "text": "- Pick one for each person the first time they say anything. Keep it as long as they're in the game. A person can get older, or sadder, or stop liking you, and they still talk like themselves."
+        },
+        {
+          "at": 5,
+          "text": "- Don't pick it by what they are. An old man can talk fast. A lawyer can be shy. Don't give everybody in one family the same one, or everybody in one room."
+        },
+        {
+          "at": 6,
+          "text": "- Each big talk says which way it's written (there's a list at the bottom). If the person's already got a different way of talking, use the second version of that talk if there is one. If there isn't, use somebody else for that talk."
+        },
+        {
+          "at": 7,
+          "text": "- The 36 lines go anywhere. They don't know what day it is, what you're running for, or what year it's been. Each one's an answer, so it goes after whatever you just did."
+        },
+        {
+          "at": 8,
+          "text": "- If it says [it], that's whatever you two were talking about. If you can't say what it was in a few words, leave the line out."
+        },
+        {
+          "at": 9,
+          "text": "- Nobody here is the funny one. If a line made somebody laugh, it's because that's how the person is."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "1. TALKS FAST",
+      "at": 10,
+      "level": 1,
+      "notes": [
+        {
+          "at": 11,
+          "text": "They interrupt themselves. They say it, and then they say it again better. They tell you too much. They get loud when they're happy and quiet when they're really mad, and that's how you know."
+        },
+        {
+          "at": 12,
+          "text": "Hello, and they know you well: Hi! Oh my gosh, hi! Okay, I've got about a hundred things to tell you."
+        },
+        {
+          "at": 13,
+          "text": "Hello, and they hardly know you: Hi! Wait, I know you. Don't I know you? I know I know you."
+        },
+        {
+          "at": 38,
+          "text": "Don't tell anybody: You can't tell anybody. Seriously. Not even the people you tell everything to."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 14,
+              "who": "They're fine",
+              "bits": [
+                {
+                  "say": "I'm good! I'm so good. I'm tired, but I'm good. How are you?"
+                }
+              ]
+            },
+            {
+              "at": 15,
+              "who": "They're not fine",
+              "bits": [
+                {
+                  "say": "I'm, um. No. I'm not that great, actually. I don't really want to get into it. Okay, I'll tell you."
+                }
+              ]
+            },
+            {
+              "at": 16,
+              "who": "Yes",
+              "bits": [
+                {
+                  "say": "Yes! Yeah, I can do that. I can totally do that. When?"
+                }
+              ]
+            },
+            {
+              "at": 17,
+              "who": "No",
+              "bits": [
+                {
+                  "say": "I can't. I'm so sorry, I just can't. I'd say yes and then I'd be a mess about it."
+                }
+              ]
+            },
+            {
+              "at": 18,
+              "who": "They don't know yet",
+              "bits": [
+                {
+                  "say": "I don't know! Can I think about it? I'll call you. I'll really call you."
+                }
+              ]
+            },
+            {
+              "at": 19,
+              "who": "You've got their vote",
+              "bits": [
+                {
+                  "say": "Oh, I'm voting for you. I already told everybody I'm voting for you."
+                }
+              ]
+            },
+            {
+              "at": 20,
+              "who": "You don't have their vote",
+              "bits": [
+                {
+                  "say": "Okay, don't get mad. I'm not going to vote for you. I like you, though! I really do like you."
+                }
+              ]
+            },
+            {
+              "at": 21,
+              "who": "They won't say who they're for",
+              "bits": [
+                {
+                  "say": "I'm not telling! My own husband doesn't know. "
+                },
+                {
+                  "note": "If there's no husband, \"My own mother doesn't know.\"",
+                  "mark": "("
+                }
+              ]
+            },
+            {
+              "at": 22,
+              "who": "They don't agree with you",
+              "bits": [
+                {
+                  "say": "See, I don't think that's right, though. I really don't. I've been going around and around about it."
+                }
+              ]
+            },
+            {
+              "at": 23,
+              "who": "They're mad at you",
+              "bits": [
+                {
+                  "say": "I'm so mad at you right now. "
+                },
+                {
+                  "note": "That's all they say. It's the shortest thing you've ever heard out of them.",
+                  "mark": "("
+                }
+              ]
+            },
+            {
+              "at": 24,
+              "who": "You hurt them",
+              "bits": [
+                {
+                  "say": "That really hurt my feelings. I didn't think I was going to say that. But it did."
+                }
+              ]
+            },
+            {
+              "at": 25,
+              "who": "They're scared",
+              "bits": [
+                {
+                  "say": "I keep thinking something bad's going to happen. I know it's probably not! I just keep thinking it."
+                }
+              ]
+            },
+            {
+              "at": 26,
+              "who": "They lost somebody",
+              "bits": [
+                {
+                  "say": "I keep picking up my phone to call them. I did it this morning. I had it ringing."
+                }
+              ]
+            },
+            {
+              "at": 27,
+              "who": "They're happy for you",
+              "bits": [
+                {
+                  "say": "Shut up! Are you serious? I'm so happy for you!"
+                }
+              ]
+            },
+            {
+              "at": 28,
+              "who": "They're proud of you",
+              "bits": [
+                {
+                  "say": "I tell everybody I know you. I do! It's embarrassing."
+                }
+              ]
+            },
+            {
+              "at": 29,
+              "who": "Money's short",
+              "bits": [
+                {
+                  "say": "So, money's kind of a thing right now. We're okay. We're almost okay."
+                }
+              ]
+            },
+            {
+              "at": 30,
+              "who": "They need help from you",
+              "bits": [
+                {
+                  "say": "Can I ask you for something? It's kind of big. You can say no. Please don't say no."
+                }
+              ]
+            },
+            {
+              "at": 31,
+              "who": "They don't want your help",
+              "bits": [
+                {
+                  "say": "No, no, no, you've got enough going on. I've got it. I'll figure it out."
+                }
+              ]
+            },
+            {
+              "at": 32,
+              "who": "You promised",
+              "bits": [
+                {
+                  "say": "But you said you would! I remember, because I wrote it down, and I never write anything down."
+                }
+              ]
+            },
+            {
+              "at": 33,
+              "who": "You did what you said",
+              "bits": [
+                {
+                  "say": "You did it! You actually did it! I was telling somebody you probably forgot!"
+                }
+              ]
+            },
+            {
+              "at": 34,
+              "who": "You didn't do what you said",
+              "bits": [
+                {
+                  "say": "You never did "
+                },
+                {
+                  "blank": "it"
+                },
+                {
+                  "say": ", did you? It's okay. I kind of knew. I was hoping I was wrong."
+                }
+              ]
+            },
+            {
+              "at": 35,
+              "who": "They forgot",
+              "bits": [
+                {
+                  "say": "Oh, no. Oh, I forgot. I completely forgot. I'm the worst."
+                }
+              ]
+            },
+            {
+              "at": 36,
+              "who": "Thank you",
+              "bits": [
+                {
+                  "say": "Thank you, thank you, thank you. You don't even know."
+                }
+              ]
+            },
+            {
+              "at": 37,
+              "who": "They can't talk now",
+              "bits": [
+                {
+                  "say": "I can't talk, I'm so late, I'll call you!"
+                }
+              ]
+            },
+            {
+              "at": 39,
+              "who": "You've changed",
+              "bits": [
+                {
+                  "say": "You're different lately. I'm not saying it's bad! You're just different."
+                }
+              ]
+            },
+            {
+              "at": 40,
+              "who": "They miss you",
+              "bits": [
+                {
+                  "say": "I miss you so much. I never see you anymore!"
+                }
+              ]
+            },
+            {
+              "at": 41,
+              "who": "They're tired",
+              "bits": [
+                {
+                  "say": "I'm so tired. I fell asleep sitting up. I was in the middle of a sandwich."
+                }
+              ]
+            },
+            {
+              "at": 42,
+              "who": "They don't believe you",
+              "bits": [
+                {
+                  "say": "Is that true, though? Is it really? Because your voice did a thing."
+                }
+              ]
+            },
+            {
+              "at": 43,
+              "who": "You won",
+              "bits": [
+                {
+                  "say": "You won! You won! I can't even talk! I've been screaming since they said it!"
+                }
+              ]
+            },
+            {
+              "at": 44,
+              "who": "You lost",
+              "bits": [
+                {
+                  "say": "Oh, no. Oh, I'm so sorry. Do you want me to come over? I'm coming over."
+                }
+              ]
+            },
+            {
+              "at": 45,
+              "who": "They don't know what to say",
+              "bits": [
+                {
+                  "say": "I don't know what to say. That never happens to me."
+                }
+              ]
+            },
+            {
+              "at": 46,
+              "who": "You didn't say anything",
+              "bits": [
+                {
+                  "say": "Say something! You're just looking at me!"
+                }
+              ]
+            },
+            {
+              "at": 47,
+              "who": "Goodbye",
+              "bits": [
+                {
+                  "say": "Okay, I've got to go, I've really got to go. Bye! Call me! Bye!"
+                }
+              ]
+            }
+          ],
+          "picks": [],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "2. ALWAYS SORRY",
+      "at": 48,
+      "level": 1,
+      "notes": [
+        {
+          "at": 49,
+          "text": "They think they're in the way. They ask if it's a bad time. They say the hard thing at the end, on the way out. When they finally get mad, they say they're sorry for that, too."
+        },
+        {
+          "at": 50,
+          "text": "Hello, and they know you well: Hi. Is this a bad time? I can come back."
+        },
+        {
+          "at": 51,
+          "text": "Hello, and they hardly know you: Hi. I'm sorry, I don't want to bother you."
+        },
+        {
+          "at": 76,
+          "text": "Don't tell anybody: Would you mind not telling anybody? I'm sorry to ask you that."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 52,
+              "who": "They're fine",
+              "bits": [
+                {
+                  "say": "Oh, I'm fine. Thank you for asking. How are you?"
+                }
+              ]
+            },
+            {
+              "at": 53,
+              "who": "They're not fine",
+              "bits": [
+                {
+                  "say": "I'm okay. I'm sorry. I'm not, really. It's been a hard week."
+                }
+              ]
+            },
+            {
+              "at": 54,
+              "who": "Yes",
+              "bits": [
+                {
+                  "say": "Sure. Of course. I'd be glad to, if you think I'd be any help."
+                }
+              ]
+            },
+            {
+              "at": 55,
+              "who": "No",
+              "bits": [
+                {
+                  "say": "I'm so sorry. I don't think I can. I feel terrible about it."
+                }
+              ]
+            },
+            {
+              "at": 56,
+              "who": "They don't know yet",
+              "bits": [
+                {
+                  "say": "Could I let you know? I'm sorry. I don't want to tell you yes and then not do it."
+                }
+              ]
+            },
+            {
+              "at": 57,
+              "who": "You've got their vote",
+              "bits": [
+                {
+                  "say": "Oh, I'm voting for you. I should've told you that before. I'm sorry."
+                }
+              ]
+            },
+            {
+              "at": 58,
+              "who": "You don't have their vote",
+              "bits": [
+                {
+                  "say": "I feel bad telling you this. I'm voting for somebody else. I'm really sorry."
+                }
+              ]
+            },
+            {
+              "at": 59,
+              "who": "They won't say who they're for",
+              "bits": [
+                {
+                  "say": "I don't really tell people. I hope that's all right."
+                }
+              ]
+            },
+            {
+              "at": 60,
+              "who": "They don't agree with you",
+              "bits": [
+                {
+                  "say": "I might be wrong. I don't think I agree with you about that, though."
+                }
+              ]
+            },
+            {
+              "at": 61,
+              "who": "They're mad at you",
+              "bits": [
+                {
+                  "say": "I'm kind of upset with you. I'm sorry. I don't like being like this."
+                }
+              ]
+            },
+            {
+              "at": 62,
+              "who": "You hurt them",
+              "bits": [
+                {
+                  "say": "It's okay. It did hurt a little. It's okay, though."
+                }
+              ]
+            },
+            {
+              "at": 63,
+              "who": "They're scared",
+              "bits": [
+                {
+                  "say": "I'm sorry. I get like this. I'm just scared."
+                }
+              ]
+            },
+            {
+              "at": 64,
+              "who": "They lost somebody",
+              "bits": [
+                {
+                  "say": "I'm sorry, I didn't mean to start crying. I was fine this morning."
+                }
+              ]
+            },
+            {
+              "at": 65,
+              "who": "They're happy for you",
+              "bits": [
+                {
+                  "say": "I'm so happy for you. I didn't want to call and bother you, but I'm so happy."
+                }
+              ]
+            },
+            {
+              "at": 66,
+              "who": "They're proud of you",
+              "bits": [
+                {
+                  "say": "I hope it's all right to say this. I'm really proud of you."
+                }
+              ]
+            },
+            {
+              "at": 67,
+              "who": "Money's short",
+              "bits": [
+                {
+                  "say": "I hate to even say it. We're a little short this month."
+                }
+              ]
+            },
+            {
+              "at": 68,
+              "who": "They need help from you",
+              "bits": [
+                {
+                  "say": "I hate to ask. I wouldn't ask if I had anybody else."
+                }
+              ]
+            },
+            {
+              "at": 69,
+              "who": "They don't want your help",
+              "bits": [
+                {
+                  "say": "Oh, no, you've got so much to do. I'll be all right. Really."
+                }
+              ]
+            },
+            {
+              "at": 70,
+              "who": "You promised",
+              "bits": [
+                {
+                  "say": "I don't know if you remember. You said you'd do "
+                },
+                {
+                  "blank": "it"
+                },
+                {
+                  "say": ". It's okay if you can't."
+                }
+              ]
+            },
+            {
+              "at": 71,
+              "who": "You did what you said",
+              "bits": [
+                {
+                  "say": "You didn't have to do that. Thank you. I didn't think you'd have time."
+                }
+              ]
+            },
+            {
+              "at": 72,
+              "who": "You didn't do what you said",
+              "bits": [
+                {
+                  "say": "I shouldn't have asked you. That's my fault. I knew you were busy."
+                }
+              ]
+            },
+            {
+              "at": 73,
+              "who": "They forgot",
+              "bits": [
+                {
+                  "say": "Oh, I forgot. Oh, I'm so sorry. I'm so, so sorry."
+                }
+              ]
+            },
+            {
+              "at": 74,
+              "who": "Thank you",
+              "bits": [
+                {
+                  "say": "Thank you so much. I don't know how to thank you."
+                }
+              ]
+            },
+            {
+              "at": 75,
+              "who": "They can't talk now",
+              "bits": [
+                {
+                  "say": "I'm so sorry, I can't talk right now. Is it important? I can try."
+                }
+              ]
+            },
+            {
+              "at": 77,
+              "who": "You've changed",
+              "bits": [
+                {
+                  "say": "Can I say something? I'm sorry. You seem different to me."
+                }
+              ]
+            },
+            {
+              "at": 78,
+              "who": "They miss you",
+              "bits": [
+                {
+                  "say": "I miss talking to you. I know you're busy. I'm not complaining."
+                }
+              ]
+            },
+            {
+              "at": 79,
+              "who": "They're tired",
+              "bits": [
+                {
+                  "say": "I'm sorry, I'm just really tired. I'm not mad at you."
+                }
+              ]
+            },
+            {
+              "at": 80,
+              "who": "They don't believe you",
+              "bits": [
+                {
+                  "say": "I want to believe you. I'm sorry. I'm having a hard time with it."
+                }
+              ]
+            },
+            {
+              "at": 81,
+              "who": "You won",
+              "bits": [
+                {
+                  "say": "Congratulations! I'm sorry, I'm crying. I'm so glad."
+                }
+              ]
+            },
+            {
+              "at": 82,
+              "who": "You lost",
+              "bits": [
+                {
+                  "say": "I'm so sorry. I'm so sorry. Is there anything I can bring you?"
+                }
+              ]
+            },
+            {
+              "at": 83,
+              "who": "They don't know what to say",
+              "bits": [
+                {
+                  "say": "I'm sorry. I don't know what to say. I wish I did."
+                }
+              ]
+            },
+            {
+              "at": 84,
+              "who": "You didn't say anything",
+              "bits": [
+                {
+                  "say": "I'm sorry. Did I say something wrong?"
+                }
+              ]
+            },
+            {
+              "at": 85,
+              "who": "Goodbye",
+              "bits": [
+                {
+                  "say": "I'll let you go. I'm sorry I kept you."
+                }
+              ]
+            }
+          ],
+          "picks": [],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "3. CAREFUL",
+      "at": 86,
+      "level": 1,
+      "notes": [
+        {
+          "at": 87,
+          "text": "Full sentences. They think before they answer, and they say your name. They're polite when they're furious, and that's worse. It isn't that they're cold. They were raised to say things right."
+        },
+        {
+          "at": 88,
+          "text": "Hello, and they know you well: Hello. I was hoping I'd see you."
+        },
+        {
+          "at": 89,
+          "text": "Hello, and they hardly know you: Hello. I don't believe we've met."
+        },
+        {
+          "at": 114,
+          "text": "Don't tell anybody: I'd ask you to keep this between the two of us."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 90,
+              "who": "They're fine",
+              "bits": [
+                {
+                  "say": "I'm very well, thank you. How have you been?"
+                }
+              ]
+            },
+            {
+              "at": 91,
+              "who": "They're not fine",
+              "bits": [
+                {
+                  "say": "I've been better, to be honest with you. I'd rather not go into it here."
+                }
+              ]
+            },
+            {
+              "at": 92,
+              "who": "Yes",
+              "bits": [
+                {
+                  "say": "Yes. I'd be glad to do that."
+                }
+              ]
+            },
+            {
+              "at": 93,
+              "who": "No",
+              "bits": [
+                {
+                  "say": "I'm afraid I can't. I've thought about it, and I have to say no."
+                }
+              ]
+            },
+            {
+              "at": 94,
+              "who": "They don't know yet",
+              "bits": [
+                {
+                  "say": "I'd like to think about it before I give you an answer."
+                }
+              ]
+            },
+            {
+              "at": 95,
+              "who": "You've got their vote",
+              "bits": [
+                {
+                  "say": "You can count on my vote. I decided that some time ago."
+                }
+              ]
+            },
+            {
+              "at": 96,
+              "who": "You don't have their vote",
+              "bits": [
+                {
+                  "say": "I want to be honest with you. I won't be voting for you."
+                }
+              ]
+            },
+            {
+              "at": 97,
+              "who": "They won't say who they're for",
+              "bits": [
+                {
+                  "say": "I prefer to keep that to myself. I hope you understand."
+                }
+              ]
+            },
+            {
+              "at": 98,
+              "who": "They don't agree with you",
+              "bits": [
+                {
+                  "say": "I don't agree with you about that. I'd be glad to tell you why."
+                }
+              ]
+            },
+            {
+              "at": 99,
+              "who": "They're mad at you",
+              "bits": [
+                {
+                  "say": "I'm very angry with you, and I'd like to wait until I'm not before we talk about it."
+                }
+              ]
+            },
+            {
+              "at": 100,
+              "who": "You hurt them",
+              "bits": [
+                {
+                  "say": "I was hurt by that. I thought you ought to know."
+                }
+              ]
+            },
+            {
+              "at": 101,
+              "who": "They're scared",
+              "bits": [
+                {
+                  "say": "I don't mind telling you that I'm frightened."
+                }
+              ]
+            },
+            {
+              "at": 102,
+              "who": "They lost somebody",
+              "bits": [
+                {
+                  "say": "I still set out two cups. I don't suppose I'll stop."
+                }
+              ]
+            },
+            {
+              "at": 103,
+              "who": "They're happy for you",
+              "bits": [
+                {
+                  "say": "I'm delighted for you. I really am."
+                }
+              ]
+            },
+            {
+              "at": 104,
+              "who": "They're proud of you",
+              "bits": [
+                {
+                  "say": "I'm proud of you. I should have told you so before now."
+                }
+              ]
+            },
+            {
+              "at": 105,
+              "who": "Money's short",
+              "bits": [
+                {
+                  "say": "We've had to be very careful with money this year."
+                }
+              ]
+            },
+            {
+              "at": 106,
+              "who": "They need help from you",
+              "bits": [
+                {
+                  "say": "I need to ask you for something, and it isn't easy for me to ask."
+                }
+              ]
+            },
+            {
+              "at": 107,
+              "who": "They don't want your help",
+              "bits": [
+                {
+                  "say": "That's very kind of you. I'd rather take care of it myself."
+                }
+              ]
+            },
+            {
+              "at": 108,
+              "who": "You promised",
+              "bits": [
+                {
+                  "say": "You gave me your word about "
+                },
+                {
+                  "blank": "it"
+                },
+                {
+                  "say": ". I've been waiting to hear from you."
+                }
+              ]
+            },
+            {
+              "at": 109,
+              "who": "You did what you said",
+              "bits": [
+                {
+                  "say": "You did what you said you'd do. I don't take that lightly."
+                }
+              ]
+            },
+            {
+              "at": 110,
+              "who": "You didn't do what you said",
+              "bits": [
+                {
+                  "say": "You told me you'd do "
+                },
+                {
+                  "blank": "it"
+                },
+                {
+                  "say": ", and you haven't. I'd like to know why."
+                }
+              ]
+            },
+            {
+              "at": 111,
+              "who": "They forgot",
+              "bits": [
+                {
+                  "say": "I forgot, and I have no excuse for it. I apologize."
+                }
+              ]
+            },
+            {
+              "at": 112,
+              "who": "Thank you",
+              "bits": [
+                {
+                  "say": "Thank you. I'm very grateful to you."
+                }
+              ]
+            },
+            {
+              "at": 113,
+              "who": "They can't talk now",
+              "bits": [
+                {
+                  "say": "I'm afraid I can't speak with you now. May I call you this evening?"
+                }
+              ]
+            },
+            {
+              "at": 115,
+              "who": "You've changed",
+              "bits": [
+                {
+                  "say": "You've changed since I met you. I haven't decided what I think about it."
+                }
+              ]
+            },
+            {
+              "at": 116,
+              "who": "They miss you",
+              "bits": [
+                {
+                  "say": "I've missed you. The house is very quiet."
+                }
+              ]
+            },
+            {
+              "at": 117,
+              "who": "They're tired",
+              "bits": [
+                {
+                  "say": "I'm very tired. I think I'd better go and lie down."
+                }
+              ]
+            },
+            {
+              "at": 118,
+              "who": "They don't believe you",
+              "bits": [
+                {
+                  "say": "I'm sorry. I don't believe that's true."
+                }
+              ]
+            },
+            {
+              "at": 119,
+              "who": "You won",
+              "bits": [
+                {
+                  "say": "Congratulations. I hope you'll do some good with it."
+                }
+              ]
+            },
+            {
+              "at": 120,
+              "who": "You lost",
+              "bits": [
+                {
+                  "say": "I'm very sorry. You deserved better than that."
+                }
+              ]
+            },
+            {
+              "at": 121,
+              "who": "They don't know what to say",
+              "bits": [
+                {
+                  "say": "I'm not sure what to say to you."
+                }
+              ]
+            },
+            {
+              "at": 122,
+              "who": "You didn't say anything",
+              "bits": [
+                {
+                  "say": "I'll take that to mean you'd rather not answer."
+                }
+              ]
+            },
+            {
+              "at": 123,
+              "who": "Goodbye",
+              "bits": [
+                {
+                  "say": "I'll say good night. Please take care of yourself."
+                }
+              ]
+            }
+          ],
+          "picks": [],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "4. EASY",
+      "at": 124,
+      "level": 1,
+      "notes": [
+        {
+          "at": 125,
+          "text": "\"Man\" and \"it's cool\" and \"no worries.\" They'd rather not make it a big deal, and that's how you miss it when it is one. If they stop saying \"it's cool,\" something's wrong."
+        },
+        {
+          "at": 126,
+          "text": "Hello, and they know you well: Hey, man! What's up?"
+        },
+        {
+          "at": 127,
+          "text": "Hello, and they hardly know you: Hey. How's it going?"
+        },
+        {
+          "at": 152,
+          "text": "Don't tell anybody: Don't tell anybody, okay? I'm serious, man."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 128,
+              "who": "They're fine",
+              "bits": [
+                {
+                  "say": "I'm good, man. Can't complain. You?"
+                }
+              ]
+            },
+            {
+              "at": 129,
+              "who": "They're not fine",
+              "bits": [
+                {
+                  "say": "Eh. I've been better, man. It's whatever."
+                }
+              ]
+            },
+            {
+              "at": 130,
+              "who": "Yes",
+              "bits": [
+                {
+                  "say": "Yeah, sure. No problem."
+                }
+              ]
+            },
+            {
+              "at": 131,
+              "who": "No",
+              "bits": [
+                {
+                  "say": "Nah, man, I can't. Sorry."
+                }
+              ]
+            },
+            {
+              "at": 132,
+              "who": "They don't know yet",
+              "bits": [
+                {
+                  "say": "Let me see. I'll text you, all right?"
+                }
+              ]
+            },
+            {
+              "at": 133,
+              "who": "You've got their vote",
+              "bits": [
+                {
+                  "say": "Oh, yeah, you've got my vote. For sure."
+                }
+              ]
+            },
+            {
+              "at": 134,
+              "who": "You don't have their vote",
+              "bits": [
+                {
+                  "say": "I'm going to be real with you. I'm going with the other one. No hard feelings."
+                }
+              ]
+            },
+            {
+              "at": 135,
+              "who": "They won't say who they're for",
+              "bits": [
+                {
+                  "say": "I don't really talk about that stuff, man. It just gets people going."
+                }
+              ]
+            },
+            {
+              "at": 136,
+              "who": "They don't agree with you",
+              "bits": [
+                {
+                  "say": "I don't know, man. I don't see it like that."
+                }
+              ]
+            },
+            {
+              "at": 137,
+              "who": "They're mad at you",
+              "bits": [
+                {
+                  "say": "That wasn't cool. I'm serious. That was not cool."
+                }
+              ]
+            },
+            {
+              "at": 138,
+              "who": "You hurt them",
+              "bits": [
+                {
+                  "say": "That kind of got to me, man. I'm not going to lie."
+                }
+              ]
+            },
+            {
+              "at": 139,
+              "who": "They're scared",
+              "bits": [
+                {
+                  "say": "I'm kind of freaking out, man."
+                }
+              ]
+            },
+            {
+              "at": 140,
+              "who": "They lost somebody",
+              "bits": [
+                {
+                  "say": "It's weird, man. I keep saving stuff to tell them."
+                }
+              ]
+            },
+            {
+              "at": 141,
+              "who": "They're happy for you",
+              "bits": [
+                {
+                  "say": "That's awesome! Dude, that's awesome!"
+                }
+              ]
+            },
+            {
+              "at": 142,
+              "who": "They're proud of you",
+              "bits": [
+                {
+                  "say": "That's my friend up there. That's what I tell people."
+                }
+              ]
+            },
+            {
+              "at": 143,
+              "who": "Money's short",
+              "bits": [
+                {
+                  "say": "Things are kind of tight right now. It's cool. It'll be cool."
+                }
+              ]
+            },
+            {
+              "at": 144,
+              "who": "They need help from you",
+              "bits": [
+                {
+                  "say": "Hey, could you help me out with something? It's kind of a lot."
+                }
+              ]
+            },
+            {
+              "at": 145,
+              "who": "They don't want your help",
+              "bits": [
+                {
+                  "say": "Nah, I'm good, man. I appreciate it, though."
+                }
+              ]
+            },
+            {
+              "at": 146,
+              "who": "You promised",
+              "bits": [
+                {
+                  "say": "Hey, whatever happened with "
+                },
+                {
+                  "blank": "it"
+                },
+                {
+                  "say": "? You said you'd do it."
+                }
+              ]
+            },
+            {
+              "at": 147,
+              "who": "You did what you said",
+              "bits": [
+                {
+                  "say": "Yo, you really did it. Thanks, man."
+                }
+              ]
+            },
+            {
+              "at": 148,
+              "who": "You didn't do what you said",
+              "bits": [
+                {
+                  "say": "You didn't do it, huh? All right."
+                }
+              ]
+            },
+            {
+              "at": 149,
+              "who": "They forgot",
+              "bits": [
+                {
+                  "say": "Oh, man. I totally spaced. My bad."
+                }
+              ]
+            },
+            {
+              "at": 150,
+              "who": "Thank you",
+              "bits": [
+                {
+                  "say": "Thanks, man. I owe you."
+                }
+              ]
+            },
+            {
+              "at": 151,
+              "who": "They can't talk now",
+              "bits": [
+                {
+                  "say": "I'm kind of in the middle of something, man. Can I hit you back?"
+                }
+              ]
+            },
+            {
+              "at": 153,
+              "who": "You've changed",
+              "bits": [
+                {
+                  "say": "You used to be a lot more fun, man. I'm just saying."
+                }
+              ]
+            },
+            {
+              "at": 154,
+              "who": "They miss you",
+              "bits": [
+                {
+                  "say": "We never hang out anymore."
+                }
+              ]
+            },
+            {
+              "at": 155,
+              "who": "They're tired",
+              "bits": [
+                {
+                  "say": "I'm beat, man. I'm just totally beat."
+                }
+              ]
+            },
+            {
+              "at": 156,
+              "who": "They don't believe you",
+              "bits": [
+                {
+                  "say": "Come on, man."
+                }
+              ]
+            },
+            {
+              "at": 157,
+              "who": "You won",
+              "bits": [
+                {
+                  "say": "You won! Let's go! I can't believe it, man!"
+                }
+              ]
+            },
+            {
+              "at": 158,
+              "who": "You lost",
+              "bits": [
+                {
+                  "say": "Aw, man. That sucks. I'm sorry."
+                }
+              ]
+            },
+            {
+              "at": 159,
+              "who": "They don't know what to say",
+              "bits": [
+                {
+                  "say": "I don't know, man. I don't know what to tell you."
+                }
+              ]
+            },
+            {
+              "at": 160,
+              "who": "You didn't say anything",
+              "bits": [
+                {
+                  "say": "You good?"
+                }
+              ]
+            },
+            {
+              "at": 161,
+              "who": "Goodbye",
+              "bits": [
+                {
+                  "say": "All right, man. Later."
+                }
+              ]
+            }
+          ],
+          "picks": [],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "5. TELLS YOU A STORY",
+      "at": 162,
+      "level": 1,
+      "notes": [
+        {
+          "at": 163,
+          "text": "You ask them the time, and they tell you about a clock their uncle had. It's nice, if you've got ten minutes. They're not dodging the question. They'll get there. If they answer you short, they're upset."
+        },
+        {
+          "at": 164,
+          "text": "Hello, and they know you well: There you are! Come here, I was just talking about you. I was telling somebody about that time with the car."
+        },
+        {
+          "at": 165,
+          "text": "Hello, and they hardly know you: Well, hello! You look just like somebody I used to work with. It's not you, is it?"
+        },
+        {
+          "at": 190,
+          "text": "Don't tell anybody: Now, this doesn't leave here. I told my cousin something once, and it was all over town by supper."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 166,
+              "who": "They're fine",
+              "bits": [
+                {
+                  "say": "I'm wonderful. I walked all the way down to the corner and back this morning, and I saw the biggest dog you ever saw."
+                }
+              ]
+            },
+            {
+              "at": 167,
+              "who": "They're not fine",
+              "bits": [
+                {
+                  "say": "I'm not too good. "
+                },
+                {
+                  "note": "They don't tell you a story about it. That's how you can tell.",
+                  "mark": "("
+                }
+              ]
+            },
+            {
+              "at": 168,
+              "who": "Yes",
+              "bits": [
+                {
+                  "say": "I'd love to! You know, I used to do that all the time, back when we lived in the other house."
+                }
+              ]
+            },
+            {
+              "at": 169,
+              "who": "No",
+              "bits": [
+                {
+                  "say": "I wish I could. I told my sister I'd take her to get her eyes looked at, and you know how she gets. "
+                },
+                {
+                  "note": "If there's no sister, use whoever it'd be.",
+                  "mark": "("
+                }
+              ]
+            },
+            {
+              "at": 170,
+              "who": "They don't know yet",
+              "bits": [
+                {
+                  "say": "Let me sleep on it. My father always said never to answer anybody the same day."
+                }
+              ]
+            },
+            {
+              "at": 171,
+              "who": "You've got their vote",
+              "bits": [
+                {
+                  "say": "I'm voting for you, and I'll tell you why. You remember when you held that door for me? You probably don't. "
+                },
+                {
+                  "note": "Use something you really did. If there's nothing, \"You've got a nice face.\"",
+                  "mark": "("
+                }
+              ]
+            },
+            {
+              "at": 172,
+              "who": "You don't have their vote",
+              "bits": [
+                {
+                  "say": "I went to school with their mother. I couldn't vote against her kid. I'd never hear the end of it. "
+                },
+                {
+                  "note": "That's for the other one's mother. If it couldn't be true, \"I've voted the same way since I was twenty-one, and I'm too old to change now.\"",
+                  "mark": "("
+                }
+              ]
+            },
+            {
+              "at": 173,
+              "who": "They won't say who they're for",
+              "bits": [
+                {
+                  "say": "My parents didn't tell each other, and they were married for fifty years. So I don't tell, either."
+                }
+              ]
+            },
+            {
+              "at": 174,
+              "who": "They don't agree with you",
+              "bits": [
+                {
+                  "say": "I don't think so. They tried that where I grew up, and I'll tell you what happened."
+                }
+              ]
+            },
+            {
+              "at": 175,
+              "who": "They're mad at you",
+              "bits": [
+                {
+                  "say": "I've got nothing to say to you."
+                }
+              ]
+            },
+            {
+              "at": 176,
+              "who": "You hurt them",
+              "bits": [
+                {
+                  "say": "I went home and I didn't turn the radio on. I always turn the radio on."
+                }
+              ]
+            },
+            {
+              "at": 177,
+              "who": "They're scared",
+              "bits": [
+                {
+                  "say": "I haven't felt like this since the kids were little, and one of them was sick, and we couldn't find the doctor."
+                }
+              ]
+            },
+            {
+              "at": 178,
+              "who": "They lost somebody",
+              "bits": [
+                {
+                  "say": "They used to whistle when they came in. I couldn't stand it. I'd give anything."
+                }
+              ]
+            },
+            {
+              "at": 179,
+              "who": "They're happy for you",
+              "bits": [
+                {
+                  "say": "Oh, that's wonderful! I'm going to call everybody! I'm going to call people I don't even like!"
+                }
+              ]
+            },
+            {
+              "at": 180,
+              "who": "They're proud of you",
+              "bits": [
+                {
+                  "say": "I remember when you didn't know a soul in here. Now look at you."
+                }
+              ]
+            },
+            {
+              "at": 181,
+              "who": "Money's short",
+              "bits": [
+                {
+                  "say": "We've been eating a lot of eggs. My mother could make eggs forty ways. I know about six."
+                }
+              ]
+            },
+            {
+              "at": 182,
+              "who": "They need help from you",
+              "bits": [
+                {
+                  "say": "I've been trying to think who to ask, and I went through everybody I know, and I kept coming back to you."
+                }
+              ]
+            },
+            {
+              "at": 183,
+              "who": "They don't want your help",
+              "bits": [
+                {
+                  "say": "Oh, I'll get it done. I built a whole porch once with a broken thumb."
+                }
+              ]
+            },
+            {
+              "at": 184,
+              "who": "You promised",
+              "bits": [
+                {
+                  "say": "You told me you'd do "
+                },
+                {
+                  "blank": "it"
+                },
+                {
+                  "say": ". You were standing right there. You had on that blue coat. "
+                },
+                {
+                  "note": "Whatever you'd have had on. If the game doesn't know, leave the coat off.",
+                  "mark": "("
+                }
+              ]
+            },
+            {
+              "at": 185,
+              "who": "You did what you said",
+              "bits": [
+                {
+                  "say": "I said to myself, \"They'll never remember.\" And you did! I told the lady at the bank about it."
+                }
+              ]
+            },
+            {
+              "at": 186,
+              "who": "You didn't do what you said",
+              "bits": [
+                {
+                  "say": "I told people you were going to do it. I told the whole table."
+                }
+              ]
+            },
+            {
+              "at": 187,
+              "who": "They forgot",
+              "bits": [
+                {
+                  "say": "I had it written down, and I put the paper someplace so I wouldn't lose it."
+                }
+              ]
+            },
+            {
+              "at": 188,
+              "who": "Thank you",
+              "bits": [
+                {
+                  "say": "You're a good one. I had an uncle like you. Thank you."
+                }
+              ]
+            },
+            {
+              "at": 189,
+              "who": "They can't talk now",
+              "bits": [
+                {
+                  "say": "I can't stop now, and I hate that, because I've got something to tell you."
+                }
+              ]
+            },
+            {
+              "at": 191,
+              "who": "You've changed",
+              "bits": [
+                {
+                  "say": "You used to sit down when you came over here. You'd take your shoes off."
+                }
+              ]
+            },
+            {
+              "at": 192,
+              "who": "They miss you",
+              "bits": [
+                {
+                  "say": "I made too much again last night. I keep making enough for you."
+                }
+              ]
+            },
+            {
+              "at": 193,
+              "who": "They're tired",
+              "bits": [
+                {
+                  "say": "I'm worn out. I sat down to tie my shoe, and I woke up at four o'clock."
+                }
+              ]
+            },
+            {
+              "at": 194,
+              "who": "They don't believe you",
+              "bits": [
+                {
+                  "say": "I had a brother-in-law who used to tell me things like that. He said it just the way you did."
+                }
+              ]
+            },
+            {
+              "at": 195,
+              "who": "You won",
+              "bits": [
+                {
+                  "say": "I was sitting right in that chair when they said your name! I spilled my whole cup!"
+                }
+              ]
+            },
+            {
+              "at": 196,
+              "who": "You lost",
+              "bits": [
+                {
+                  "say": "Come and sit down. You don't have to talk. I'll talk."
+                }
+              ]
+            },
+            {
+              "at": 197,
+              "who": "They don't know what to say",
+              "bits": [
+                {
+                  "say": "You know, I can't think of a thing."
+                }
+              ]
+            },
+            {
+              "at": 198,
+              "who": "You didn't say anything",
+              "bits": [
+                {
+                  "say": "You've gone quiet on me. My father used to do that."
+                }
+              ]
+            },
+            {
+              "at": 199,
+              "who": "Goodbye",
+              "bits": [
+                {
+                  "say": "I'd better let you go. I'll tell you the rest next time."
+                }
+              ]
+            }
+          ],
+          "picks": [],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "6. SHY",
+      "at": 200,
+      "level": 1,
+      "notes": [
+        {
+          "at": 201,
+          "text": "They answer you, and that's all they do. It isn't that they don't like you. They've thought of five more things to say, and they'll think of the best one in the car. If they say a whole paragraph to you, it means a lot."
+        },
+        {
+          "at": 202,
+          "text": "Hello, and they know you well: Hi. (They're glad to see you. You can tell, if you know them.)"
+        },
+        {
+          "at": 203,
+          "text": "Hello, and they hardly know you: Um. Hi."
+        },
+        {
+          "at": 228,
+          "text": "Don't tell anybody: Please don't tell anybody I said that."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 204,
+              "who": "They're fine",
+              "bits": [
+                {
+                  "say": "I'm okay."
+                }
+              ]
+            },
+            {
+              "at": 205,
+              "who": "They're not fine",
+              "bits": [
+                {
+                  "say": "I'm okay. "
+                },
+                {
+                  "note": "They don't look at you when they say it.",
+                  "mark": "("
+                }
+              ]
+            },
+            {
+              "at": 206,
+              "who": "Yes",
+              "bits": [
+                {
+                  "say": "Okay. I can do that."
+                }
+              ]
+            },
+            {
+              "at": 207,
+              "who": "No",
+              "bits": [
+                {
+                  "say": "I don't think I can."
+                }
+              ]
+            },
+            {
+              "at": 208,
+              "who": "They don't know yet",
+              "bits": [
+                {
+                  "say": "I don't know. Maybe."
+                }
+              ]
+            },
+            {
+              "at": 209,
+              "who": "You've got their vote",
+              "bits": [
+                {
+                  "say": "I'm voting for you."
+                }
+              ]
+            },
+            {
+              "at": 210,
+              "who": "You don't have their vote",
+              "bits": [
+                {
+                  "say": "I'm not going to vote for you. Sorry."
+                }
+              ]
+            },
+            {
+              "at": 211,
+              "who": "They won't say who they're for",
+              "bits": [
+                {
+                  "say": "I don't really want to say."
+                }
+              ]
+            },
+            {
+              "at": 212,
+              "who": "They don't agree with you",
+              "bits": [
+                {
+                  "say": "I don't think that's right."
+                }
+              ]
+            },
+            {
+              "at": 213,
+              "who": "They're mad at you",
+              "bits": [
+                {
+                  "say": "I don't want to talk to you right now."
+                }
+              ]
+            },
+            {
+              "at": 214,
+              "who": "You hurt them",
+              "bits": [
+                {
+                  "say": "I didn't like that."
+                }
+              ]
+            },
+            {
+              "at": 215,
+              "who": "They're scared",
+              "bits": [
+                {
+                  "say": "Can you stay here for a minute?"
+                }
+              ]
+            },
+            {
+              "at": 216,
+              "who": "They lost somebody",
+              "bits": [
+                {
+                  "say": "I miss them a lot."
+                }
+              ]
+            },
+            {
+              "at": 217,
+              "who": "They're happy for you",
+              "bits": [
+                {
+                  "say": "That's really good. I'm really happy."
+                }
+              ]
+            },
+            {
+              "at": 218,
+              "who": "They're proud of you",
+              "bits": [
+                {
+                  "say": "I think you did a good job."
+                }
+              ]
+            },
+            {
+              "at": 219,
+              "who": "Money's short",
+              "bits": [
+                {
+                  "say": "I can't. I don't have the money."
+                }
+              ]
+            },
+            {
+              "at": 220,
+              "who": "They need help from you",
+              "bits": [
+                {
+                  "say": "Can you help me with something?"
+                }
+              ]
+            },
+            {
+              "at": 221,
+              "who": "They don't want your help",
+              "bits": [
+                {
+                  "say": "That's okay. I can do it."
+                }
+              ]
+            },
+            {
+              "at": 222,
+              "who": "You promised",
+              "bits": [
+                {
+                  "say": "You said you would."
+                }
+              ]
+            },
+            {
+              "at": 223,
+              "who": "You did what you said",
+              "bits": [
+                {
+                  "say": "You did it. Thank you."
+                }
+              ]
+            },
+            {
+              "at": 224,
+              "who": "You didn't do what you said",
+              "bits": [
+                {
+                  "say": "You didn't do it."
+                }
+              ]
+            },
+            {
+              "at": 225,
+              "who": "They forgot",
+              "bits": [
+                {
+                  "say": "I forgot. Sorry."
+                }
+              ]
+            },
+            {
+              "at": 226,
+              "who": "Thank you",
+              "bits": [
+                {
+                  "say": "Thank you. "
+                },
+                {
+                  "note": "A few days later, there's something on your step. It's tomatoes, or a card with no name on it.",
+                  "mark": "("
+                }
+              ]
+            },
+            {
+              "at": 227,
+              "who": "They can't talk now",
+              "bits": [
+                {
+                  "say": "I have to go. Sorry."
+                }
+              ]
+            },
+            {
+              "at": 229,
+              "who": "You've changed",
+              "bits": [
+                {
+                  "say": "You don't come around as much."
+                }
+              ]
+            },
+            {
+              "at": 230,
+              "who": "They miss you",
+              "bits": [
+                {
+                  "say": "I miss you."
+                }
+              ]
+            },
+            {
+              "at": 231,
+              "who": "They're tired",
+              "bits": [
+                {
+                  "say": "I'm just tired."
+                }
+              ]
+            },
+            {
+              "at": 232,
+              "who": "They don't believe you",
+              "bits": [
+                {
+                  "say": "Are you sure?"
+                }
+              ]
+            },
+            {
+              "at": 233,
+              "who": "You won",
+              "bits": [
+                {
+                  "say": "You won. "
+                },
+                {
+                  "note": "They're smiling so hard, they've got to look at the floor.",
+                  "mark": "("
+                }
+              ]
+            },
+            {
+              "at": 234,
+              "who": "You lost",
+              "bits": [
+                {
+                  "say": "I'm sorry you didn't win. I voted for you."
+                }
+              ]
+            },
+            {
+              "at": 235,
+              "who": "They don't know what to say",
+              "bits": [
+                {
+                  "note": "They don't say anything. They stay there with you, though.",
+                  "mark": "("
+                }
+              ]
+            },
+            {
+              "at": 236,
+              "who": "You didn't say anything",
+              "bits": [
+                {
+                  "note": "They wait. They're fine with waiting.",
+                  "mark": "("
+                }
+              ]
+            },
+            {
+              "at": 237,
+              "who": "Goodbye",
+              "bits": [
+                {
+                  "say": "Okay. Bye."
+                }
+              ]
+            }
+          ],
+          "picks": [],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "7. SAYS IT STRAIGHT",
+      "at": 238,
+      "level": 1,
+      "notes": [
+        {
+          "at": 239,
+          "text": "No small talk. They tell you what they think, in the fewest words that'll do it, and they aren't trying to be clever. They're not mean. If they like you, they fix something for you."
+        },
+        {
+          "at": 240,
+          "text": "Hello, and they know you well: You're late. Come in."
+        },
+        {
+          "at": 241,
+          "text": "Hello, and they hardly know you: What do you need?"
+        },
+        {
+          "at": 266,
+          "text": "Don't tell anybody: Keep that to yourself."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 242,
+              "who": "They're fine",
+              "bits": [
+                {
+                  "say": "I'm fine."
+                }
+              ]
+            },
+            {
+              "at": 243,
+              "who": "They're not fine",
+              "bits": [
+                {
+                  "say": "Not good."
+                }
+              ]
+            },
+            {
+              "at": 244,
+              "who": "Yes",
+              "bits": [
+                {
+                  "say": "I'll do it."
+                }
+              ]
+            },
+            {
+              "at": 245,
+              "who": "No",
+              "bits": [
+                {
+                  "say": "No. I'm not doing that."
+                }
+              ]
+            },
+            {
+              "at": 246,
+              "who": "They don't know yet",
+              "bits": [
+                {
+                  "say": "I'll tell you tomorrow. Don't call me before then."
+                }
+              ]
+            },
+            {
+              "at": 247,
+              "who": "You've got their vote",
+              "bits": [
+                {
+                  "say": "You've got my vote."
+                }
+              ]
+            },
+            {
+              "at": 248,
+              "who": "You don't have their vote",
+              "bits": [
+                {
+                  "say": "I'm not voting for you. I don't like what you said about "
+                },
+                {
+                  "blank": "it"
+                },
+                {
+                  "say": "."
+                }
+              ]
+            },
+            {
+              "at": 249,
+              "who": "They won't say who they're for",
+              "bits": [
+                {
+                  "say": "That's private."
+                }
+              ]
+            },
+            {
+              "at": 250,
+              "who": "They don't agree with you",
+              "bits": [
+                {
+                  "say": "You're wrong about that."
+                }
+              ]
+            },
+            {
+              "at": 251,
+              "who": "They're mad at you",
+              "bits": [
+                {
+                  "say": "I'm mad at you, and you know why. "
+                },
+                {
+                  "note": "If the game can't say why, leave off the last part.",
+                  "mark": "("
+                }
+              ]
+            },
+            {
+              "at": 252,
+              "who": "You hurt them",
+              "bits": [
+                {
+                  "say": "You shouldn't have done that to me."
+                }
+              ]
+            },
+            {
+              "at": 253,
+              "who": "They're scared",
+              "bits": [
+                {
+                  "say": "I don't like this. I don't like it at all."
+                }
+              ]
+            },
+            {
+              "at": 254,
+              "who": "They lost somebody",
+              "bits": [
+                {
+                  "say": "I don't want to talk about it. Hand me that."
+                }
+              ]
+            },
+            {
+              "at": 255,
+              "who": "They're happy for you",
+              "bits": [
+                {
+                  "say": "Good. That's good. I'm glad."
+                }
+              ]
+            },
+            {
+              "at": 256,
+              "who": "They're proud of you",
+              "bits": [
+                {
+                  "say": "You did it right."
+                }
+              ]
+            },
+            {
+              "at": 257,
+              "who": "Money's short",
+              "bits": [
+                {
+                  "say": "I don't have it. I got paid, and it's gone."
+                }
+              ]
+            },
+            {
+              "at": 258,
+              "who": "They need help from you",
+              "bits": [
+                {
+                  "say": "I need help. I don't like asking."
+                }
+              ]
+            },
+            {
+              "at": 259,
+              "who": "They don't want your help",
+              "bits": [
+                {
+                  "say": "I don't need help."
+                }
+              ]
+            },
+            {
+              "at": 260,
+              "who": "You promised",
+              "bits": [
+                {
+                  "say": "You said you'd do "
+                },
+                {
+                  "blank": "it"
+                },
+                {
+                  "say": ". Are you going to do it or not?"
+                }
+              ]
+            },
+            {
+              "at": 261,
+              "who": "You did what you said",
+              "bits": [
+                {
+                  "say": "You did what you said. Most people don't."
+                }
+              ]
+            },
+            {
+              "at": 262,
+              "who": "You didn't do what you said",
+              "bits": [
+                {
+                  "say": "You didn't do it. Don't tell me you will."
+                }
+              ]
+            },
+            {
+              "at": 263,
+              "who": "They forgot",
+              "bits": [
+                {
+                  "say": "I forgot. I'll do it now."
+                }
+              ]
+            },
+            {
+              "at": 264,
+              "who": "Thank you",
+              "bits": [
+                {
+                  "say": "Thanks. I mean it."
+                }
+              ]
+            },
+            {
+              "at": 265,
+              "who": "They can't talk now",
+              "bits": [
+                {
+                  "say": "I'm working. Call me at six."
+                }
+              ]
+            },
+            {
+              "at": 267,
+              "who": "You've changed",
+              "bits": [
+                {
+                  "say": "You're not like you were. I liked you better before."
+                }
+              ]
+            },
+            {
+              "at": 268,
+              "who": "They miss you",
+              "bits": [
+                {
+                  "say": "You should come by more."
+                }
+              ]
+            },
+            {
+              "at": 269,
+              "who": "They're tired",
+              "bits": [
+                {
+                  "say": "I'm going to bed."
+                }
+              ]
+            },
+            {
+              "at": 270,
+              "who": "They don't believe you",
+              "bits": [
+                {
+                  "say": "That's not true."
+                }
+              ]
+            },
+            {
+              "at": 271,
+              "who": "You won",
+              "bits": [
+                {
+                  "say": "You won. Good. Now do what you said."
+                }
+              ]
+            },
+            {
+              "at": 272,
+              "who": "You lost",
+              "bits": [
+                {
+                  "say": "You lost. I'm sorry. Did you eat?"
+                }
+              ]
+            },
+            {
+              "at": 273,
+              "who": "They don't know what to say",
+              "bits": [
+                {
+                  "say": "I don't know what you want me to say."
+                }
+              ]
+            },
+            {
+              "at": 274,
+              "who": "You didn't say anything",
+              "bits": [
+                {
+                  "say": "Well? Answer me."
+                }
+              ]
+            },
+            {
+              "at": 275,
+              "who": "Goodbye",
+              "bits": [
+                {
+                  "say": "That's it. Go on home."
+                }
+              ]
+            }
+          ],
+          "picks": [],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "8. TAKES CARE OF YOU",
+      "at": 276,
+      "level": 1,
+      "notes": [
+        {
+          "at": 277,
+          "text": "\"Honey\" and \"come here\" and \"did you eat?\" They hear what's wrong before you say it. They'll talk about you all day and not say one thing about themselves, so you've got to ask twice."
+        },
+        {
+          "at": 278,
+          "text": "Hello, and they know you well: Come here and let me look at you."
+        },
+        {
+          "at": 279,
+          "text": "Hello, and they hardly know you: Well, hi, honey. Come in out of that. (If it's nice out, \"Come on in.\")"
+        },
+        {
+          "at": 304,
+          "text": "Don't tell anybody: Don't you repeat that, now. I'd be so embarrassed."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 280,
+              "who": "They're fine",
+              "bits": [
+                {
+                  "say": "I'm fine, honey. How are you? You look tired."
+                }
+              ]
+            },
+            {
+              "at": 281,
+              "who": "They're not fine",
+              "bits": [
+                {
+                  "say": "Don't you worry about me. "
+                },
+                {
+                  "note": "Ask again. They'll tell you the second time.",
+                  "mark": "("
+                }
+              ]
+            },
+            {
+              "at": 282,
+              "who": "Yes",
+              "bits": [
+                {
+                  "say": "Of course I will. You don't even have to ask."
+                }
+              ]
+            },
+            {
+              "at": 283,
+              "who": "No",
+              "bits": [
+                {
+                  "say": "Oh, honey, I can't. I've got too many people counting on me already."
+                }
+              ]
+            },
+            {
+              "at": 284,
+              "who": "They don't know yet",
+              "bits": [
+                {
+                  "say": "Let me see what I can do, honey. I'll let you know."
+                }
+              ]
+            },
+            {
+              "at": 285,
+              "who": "You've got their vote",
+              "bits": [
+                {
+                  "say": "Honey, you know I'm voting for you."
+                }
+              ]
+            },
+            {
+              "at": 286,
+              "who": "You don't have their vote",
+              "bits": [
+                {
+                  "say": "I love you to pieces. I'm not going to vote for you, though."
+                }
+              ]
+            },
+            {
+              "at": 287,
+              "who": "They won't say who they're for",
+              "bits": [
+                {
+                  "say": "That's between me and the machine, honey. "
+                },
+                {
+                  "note": "If they vote on paper or by mail, \"That's nobody's business but mine, honey.\"",
+                  "mark": "("
+                }
+              ]
+            },
+            {
+              "at": 288,
+              "who": "They don't agree with you",
+              "bits": [
+                {
+                  "say": "Now, I don't think that's right, sweetheart. I think people are going to get hurt."
+                }
+              ]
+            },
+            {
+              "at": 289,
+              "who": "They're mad at you",
+              "bits": [
+                {
+                  "say": "I'm not happy with you. You sit down. I want to talk to you."
+                }
+              ]
+            },
+            {
+              "at": 290,
+              "who": "You hurt them",
+              "bits": [
+                {
+                  "say": "That hurt me. I'll get over it. But you ought to know it did."
+                }
+              ]
+            },
+            {
+              "at": 291,
+              "who": "They're scared",
+              "bits": [
+                {
+                  "say": "I'm all right. I've just been praying about it a lot. "
+                },
+                {
+                  "note": "If they don't pray, \"I've just been lying awake.\"",
+                  "mark": "("
+                }
+              ]
+            },
+            {
+              "at": 292,
+              "who": "They lost somebody",
+              "bits": [
+                {
+                  "say": "You go and call your people tonight. You hear me? You never know."
+                }
+              ]
+            },
+            {
+              "at": 293,
+              "who": "They're happy for you",
+              "bits": [
+                {
+                  "say": "Oh, sweetheart! Oh, come here! Oh, I'm so glad!"
+                }
+              ]
+            },
+            {
+              "at": 294,
+              "who": "They're proud of you",
+              "bits": [
+                {
+                  "say": "I am so proud of you. You stand there and let me say it."
+                }
+              ]
+            },
+            {
+              "at": 295,
+              "who": "Money's short",
+              "bits": [
+                {
+                  "say": "We'll get by. We always do. You want some more?"
+                }
+              ]
+            },
+            {
+              "at": 296,
+              "who": "They need help from you",
+              "bits": [
+                {
+                  "say": "I hate to put this on you, honey. I don't know what else to do."
+                }
+              ]
+            },
+            {
+              "at": 297,
+              "who": "They don't want your help",
+              "bits": [
+                {
+                  "say": "No, you go take care of yourself. I've got it."
+                }
+              ]
+            },
+            {
+              "at": 298,
+              "who": "You promised",
+              "bits": [
+                {
+                  "say": "Honey, you told me you'd take care of "
+                },
+                {
+                  "blank": "it"
+                },
+                {
+                  "say": ". Did you get to it?"
+                }
+              ]
+            },
+            {
+              "at": 299,
+              "who": "You did what you said",
+              "bits": [
+                {
+                  "say": "You didn't forget me. Thank you, sweetheart."
+                }
+              ]
+            },
+            {
+              "at": 300,
+              "who": "You didn't do what you said",
+              "bits": [
+                {
+                  "say": "That's all right. I know you meant to. "
+                },
+                {
+                  "note": "It isn't all right. They made plans around it.",
+                  "mark": "("
+                }
+              ]
+            },
+            {
+              "at": 301,
+              "who": "They forgot",
+              "bits": [
+                {
+                  "say": "Oh, honey, I forgot all about it. I'd lose my head these days."
+                }
+              ]
+            },
+            {
+              "at": 302,
+              "who": "Thank you",
+              "bits": [
+                {
+                  "say": "Bless you. Thank you, honey."
+                }
+              ]
+            },
+            {
+              "at": 303,
+              "who": "They can't talk now",
+              "bits": [
+                {
+                  "say": "I can't right now, sweetheart. Are you all right, though? Okay. Then I'll call you tonight."
+                }
+              ]
+            },
+            {
+              "at": 305,
+              "who": "You've changed",
+              "bits": [
+                {
+                  "say": "You're running yourself into the ground. I don't like it."
+                }
+              ]
+            },
+            {
+              "at": 306,
+              "who": "They miss you",
+              "bits": [
+                {
+                  "say": "I've still got your cup out. When are you coming over?"
+                }
+              ]
+            },
+            {
+              "at": 307,
+              "who": "They're tired",
+              "bits": [
+                {
+                  "say": "I'm just going to rest my eyes for a minute."
+                }
+              ]
+            },
+            {
+              "at": 308,
+              "who": "They don't believe you",
+              "bits": [
+                {
+                  "say": "Honey. Look at me and say it."
+                }
+              ]
+            },
+            {
+              "at": 309,
+              "who": "You won",
+              "bits": [
+                {
+                  "say": "You did it! Oh, thank God! Did you call your mother? "
+                },
+                {
+                  "note": "Or whoever you'd call.",
+                  "mark": "("
+                }
+              ]
+            },
+            {
+              "at": 310,
+              "who": "You lost",
+              "bits": [
+                {
+                  "say": "Come here. "
+                },
+                {
+                  "note": "They hold on to you.",
+                  "mark": "("
+                },
+                {
+                  "say": " I know. I know."
+                }
+              ]
+            },
+            {
+              "at": 311,
+              "who": "They don't know what to say",
+              "bits": [
+                {
+                  "say": "I don't have the words, honey. I'm just going to sit here with you."
+                }
+              ]
+            },
+            {
+              "at": 312,
+              "who": "You didn't say anything",
+              "bits": [
+                {
+                  "say": "You don't have to talk. Are you hungry?"
+                }
+              ]
+            },
+            {
+              "at": 313,
+              "who": "Goodbye",
+              "bits": [
+                {
+                  "say": "You drive careful. Call me when you get home."
+                }
+              ]
+            }
+          ],
+          "picks": [],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "9. CHECKS EVERYTHING",
+      "at": 314,
+      "level": 1,
+      "notes": [
+        {
+          "at": 315,
+          "text": "They've got it written down. They've looked it up. They tell you how sure they are. They worry about the part nobody else thought of, and about half the time, they're right. They're not good at the soft part, and they try."
+        },
+        {
+          "at": 316,
+          "text": "Hello, and they know you well: Hi. I've got a few things to go over with you. There's three. No, four."
+        },
+        {
+          "at": 317,
+          "text": "Hello, and they hardly know you: Hi. Before I say anything, are you the one from [wherever you're from], or is that somebody else?"
+        },
+        {
+          "at": 342,
+          "text": "Don't tell anybody: I need you not to tell anybody till I'm sure."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 318,
+              "who": "They're fine",
+              "bits": [
+                {
+                  "say": "I'm okay. I slept about six hours, so that's pretty good."
+                }
+              ]
+            },
+            {
+              "at": 319,
+              "who": "They're not fine",
+              "bits": [
+                {
+                  "say": "I'm not doing very well. I've been keeping track, and it's been a bad three weeks."
+                }
+              ]
+            },
+            {
+              "at": 320,
+              "who": "Yes",
+              "bits": [
+                {
+                  "say": "I can do that. I'd want to know a couple of things first, though."
+                }
+              ]
+            },
+            {
+              "at": 321,
+              "who": "No",
+              "bits": [
+                {
+                  "say": "I don't think I can. I looked at it every way I could think of."
+                }
+              ]
+            },
+            {
+              "at": 322,
+              "who": "They don't know yet",
+              "bits": [
+                {
+                  "say": "I don't have enough to go on yet. Could I tell you by the end of the week?"
+                }
+              ]
+            },
+            {
+              "at": 323,
+              "who": "You've got their vote",
+              "bits": [
+                {
+                  "say": "I read everything both of you put out. I'm voting for you."
+                }
+              ]
+            },
+            {
+              "at": 324,
+              "who": "You don't have their vote",
+              "bits": [
+                {
+                  "say": "I read everything both of you put out. I'm going with the other one. It was close, if that helps."
+                }
+              ]
+            },
+            {
+              "at": 325,
+              "who": "They won't say who they're for",
+              "bits": [
+                {
+                  "say": "I haven't told anybody. I don't think it's a good idea to, where I work."
+                }
+              ]
+            },
+            {
+              "at": 326,
+              "who": "They don't agree with you",
+              "bits": [
+                {
+                  "say": "I don't think that's right. I looked it up, and I can show you."
+                }
+              ]
+            },
+            {
+              "at": 327,
+              "who": "They're mad at you",
+              "bits": [
+                {
+                  "say": "I'm upset with you. I waited a day to be sure I was, and I am."
+                }
+              ]
+            },
+            {
+              "at": 328,
+              "who": "You hurt them",
+              "bits": [
+                {
+                  "say": "I've gone back over what you said, and I don't think there's a nice way to take it."
+                }
+              ]
+            },
+            {
+              "at": 329,
+              "who": "They're scared",
+              "bits": [
+                {
+                  "say": "I know it probably won't happen. I keep thinking about what I'd do if it did."
+                }
+              ]
+            },
+            {
+              "at": 330,
+              "who": "They lost somebody",
+              "bits": [
+                {
+                  "say": "It's been sixty-one days. I didn't mean to count. "
+                },
+                {
+                  "note": "Use how long it's really been.",
+                  "mark": "("
+                }
+              ]
+            },
+            {
+              "at": 331,
+              "who": "They're happy for you",
+              "bits": [
+                {
+                  "say": "Wait. Is it for sure? Okay. Okay! That's great!"
+                }
+              ]
+            },
+            {
+              "at": 332,
+              "who": "They're proud of you",
+              "bits": [
+                {
+                  "say": "I thought about how to tell you this. I'm proud of you."
+                }
+              ]
+            },
+            {
+              "at": 333,
+              "who": "Money's short",
+              "bits": [
+                {
+                  "say": "I've got it all on one sheet of paper, and it doesn't come out. I did it twice."
+                }
+              ]
+            },
+            {
+              "at": 334,
+              "who": "They need help from you",
+              "bits": [
+                {
+                  "say": "I need some help, and I made a list, so I wouldn't take up your whole day."
+                }
+              ]
+            },
+            {
+              "at": 335,
+              "who": "They don't want your help",
+              "bits": [
+                {
+                  "say": "Thanks. I'd rather do it myself, so I know it got done."
+                }
+              ]
+            },
+            {
+              "at": 336,
+              "who": "You promised",
+              "bits": [
+                {
+                  "say": "I've got here that you said you'd do "
+                },
+                {
+                  "blank": "it"
+                },
+                {
+                  "say": ". Did I write that down wrong?"
+                }
+              ]
+            },
+            {
+              "at": 337,
+              "who": "You did what you said",
+              "bits": [
+                {
+                  "say": "I crossed it off! I had it on my list, and you did it, and I crossed it off."
+                }
+              ]
+            },
+            {
+              "at": 338,
+              "who": "You didn't do what you said",
+              "bits": [
+                {
+                  "say": "It's still on my list. I didn't know if I should cross it off or not."
+                }
+              ]
+            },
+            {
+              "at": 339,
+              "who": "They forgot",
+              "bits": [
+                {
+                  "say": "I forgot. I never forget. I don't know what happened."
+                }
+              ]
+            },
+            {
+              "at": 340,
+              "who": "Thank you",
+              "bits": [
+                {
+                  "say": "Thank you. I know that took you a lot of time."
+                }
+              ]
+            },
+            {
+              "at": 341,
+              "who": "They can't talk now",
+              "bits": [
+                {
+                  "say": "I've got four minutes. Is it a four-minute thing?"
+                }
+              ]
+            },
+            {
+              "at": 343,
+              "who": "You've changed",
+              "bits": [
+                {
+                  "say": "I've noticed you don't ask questions like you used to."
+                }
+              ]
+            },
+            {
+              "at": 344,
+              "who": "They miss you",
+              "bits": [
+                {
+                  "say": "I haven't seen you since "
+                },
+                {
+                  "blank": "the last time"
+                },
+                {
+                  "say": ". That's the longest it's been."
+                }
+              ]
+            },
+            {
+              "at": 345,
+              "who": "They're tired",
+              "bits": [
+                {
+                  "say": "I'm too tired to check it again. I never say that."
+                }
+              ]
+            },
+            {
+              "at": 346,
+              "who": "They don't believe you",
+              "bits": [
+                {
+                  "say": "That isn't what you told me the last time."
+                }
+              ]
+            },
+            {
+              "at": 347,
+              "who": "You won",
+              "bits": [
+                {
+                  "say": "You won. I checked it. I checked it again. You really won!"
+                }
+              ]
+            },
+            {
+              "at": 348,
+              "who": "You lost",
+              "bits": [
+                {
+                  "say": "It's not going to change. I'm sorry. I kept looking for a mistake."
+                }
+              ]
+            },
+            {
+              "at": 349,
+              "who": "They don't know what to say",
+              "bits": [
+                {
+                  "say": "I'm not good at this part. I'm sorry it's happening to you."
+                }
+              ]
+            },
+            {
+              "at": 350,
+              "who": "You didn't say anything",
+              "bits": [
+                {
+                  "say": "Is that a yes? I need to write something down."
+                }
+              ]
+            },
+            {
+              "at": 351,
+              "who": "Goodbye",
+              "bits": [
+                {
+                  "say": "Okay. I've got what I need. Text me so I know you got home."
+                }
+              ]
+            }
+          ],
+          "picks": [],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "10. YOUNG",
+      "at": 352,
+      "level": 1,
+      "notes": [
+        {
+          "at": 353,
+          "text": "\"Like\" and \"um\" and \"literally.\" It doesn't mean they're dumb, and it doesn't mean they don't care. They care so much, they try to hide it. Don't use this one for anybody much over twenty-five, and use it for some people under that, not all of them."
+        },
+        {
+          "at": 354,
+          "text": "Hello, and they know you well: Hey! Oh my God, hi!"
+        },
+        {
+          "at": 355,
+          "text": "Hello, and they hardly know you: Um, hi. Are you, like, the person who's running? (If you aren't running, or they wouldn't know, \"Um, hi.\")"
+        },
+        {
+          "at": 380,
+          "text": "Don't tell anybody: You can't tell anybody. Like, anybody anybody."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 356,
+              "who": "They're fine",
+              "bits": [
+                {
+                  "say": "I'm good. I'm, like, so tired, but I'm good."
+                }
+              ]
+            },
+            {
+              "at": 357,
+              "who": "They're not fine",
+              "bits": [
+                {
+                  "say": "It's fine. I'm fine. It's literally fine."
+                }
+              ]
+            },
+            {
+              "at": 358,
+              "who": "Yes",
+              "bits": [
+                {
+                  "say": "Yeah! Yeah, I could do that."
+                }
+              ]
+            },
+            {
+              "at": 359,
+              "who": "No",
+              "bits": [
+                {
+                  "say": "I can't, I'm so sorry. I have, like, a whole thing."
+                }
+              ]
+            },
+            {
+              "at": 360,
+              "who": "They don't know yet",
+              "bits": [
+                {
+                  "say": "Um, maybe? Can I let you know?"
+                }
+              ]
+            },
+            {
+              "at": 361,
+              "who": "You've got their vote",
+              "bits": [
+                {
+                  "say": "I'm totally voting for you. It's, like, my first time. "
+                },
+                {
+                  "note": "Only if it is. If they can't vote yet, \"I'd totally vote for you if I could.\"",
+                  "mark": "("
+                }
+              ]
+            },
+            {
+              "at": 362,
+              "who": "You don't have their vote",
+              "bits": [
+                {
+                  "say": "So, I'm probably not going to vote for you. It's not, like, a personal thing."
+                }
+              ]
+            },
+            {
+              "at": 363,
+              "who": "They won't say who they're for",
+              "bits": [
+                {
+                  "say": "I feel like if I say it, people are going to be weird about it."
+                }
+              ]
+            },
+            {
+              "at": 364,
+              "who": "They don't agree with you",
+              "bits": [
+                {
+                  "say": "I kind of don't agree with that? Like, at all?"
+                }
+              ]
+            },
+            {
+              "at": 365,
+              "who": "They're mad at you",
+              "bits": [
+                {
+                  "say": "I'm actually really mad at you."
+                }
+              ]
+            },
+            {
+              "at": 366,
+              "who": "You hurt them",
+              "bits": [
+                {
+                  "say": "That was kind of messed up. I'm just going to say it."
+                }
+              ]
+            },
+            {
+              "at": 367,
+              "who": "They're scared",
+              "bits": [
+                {
+                  "say": "I'm, like, really scared. Is that dumb?"
+                }
+              ]
+            },
+            {
+              "at": 368,
+              "who": "They lost somebody",
+              "bits": [
+                {
+                  "say": "I still have, like, all their messages. I can't listen to them yet."
+                }
+              ]
+            },
+            {
+              "at": 369,
+              "who": "They're happy for you",
+              "bits": [
+                {
+                  "say": "Oh my God! Oh my God, that's so good!"
+                }
+              ]
+            },
+            {
+              "at": 370,
+              "who": "They're proud of you",
+              "bits": [
+                {
+                  "say": "I told my friends I know you, and they literally didn't believe me."
+                }
+              ]
+            },
+            {
+              "at": 371,
+              "who": "Money's short",
+              "bits": [
+                {
+                  "say": "I have, like, nine dollars. I'm not even kidding."
+                }
+              ]
+            },
+            {
+              "at": 372,
+              "who": "They need help from you",
+              "bits": [
+                {
+                  "say": "So, can I ask you for kind of a big favor? You can totally say no."
+                }
+              ]
+            },
+            {
+              "at": 373,
+              "who": "They don't want your help",
+              "bits": [
+                {
+                  "say": "No, it's cool, I've got it. I think I've got it."
+                }
+              ]
+            },
+            {
+              "at": 374,
+              "who": "You promised",
+              "bits": [
+                {
+                  "say": "But you said you'd do "
+                },
+                {
+                  "blank": "it"
+                },
+                {
+                  "say": ". You literally said it."
+                }
+              ]
+            },
+            {
+              "at": 375,
+              "who": "You did what you said",
+              "bits": [
+                {
+                  "say": "Wait, you did it? For real? Nobody ever does that."
+                }
+              ]
+            },
+            {
+              "at": 376,
+              "who": "You didn't do what you said",
+              "bits": [
+                {
+                  "say": "So you're not going to do it. Okay. Good to know."
+                }
+              ]
+            },
+            {
+              "at": 377,
+              "who": "They forgot",
+              "bits": [
+                {
+                  "say": "Oh my God, I forgot. I'm so sorry. I feel so bad."
+                }
+              ]
+            },
+            {
+              "at": 378,
+              "who": "Thank you",
+              "bits": [
+                {
+                  "say": "Thank you so much. Like, really. Thank you."
+                }
+              ]
+            },
+            {
+              "at": 379,
+              "who": "They can't talk now",
+              "bits": [
+                {
+                  "say": "I'm at work, I can't be on my phone. I'll text you!"
+                }
+              ]
+            },
+            {
+              "at": 381,
+              "who": "You've changed",
+              "bits": [
+                {
+                  "say": "You kind of talk different now. Like you're reading it off something."
+                }
+              ]
+            },
+            {
+              "at": 382,
+              "who": "They miss you",
+              "bits": [
+                {
+                  "say": "I miss you. That sounds so weird. But I do."
+                }
+              ]
+            },
+            {
+              "at": 383,
+              "who": "They're tired",
+              "bits": [
+                {
+                  "say": "I'm so tired I could literally cry."
+                }
+              ]
+            },
+            {
+              "at": 384,
+              "who": "They don't believe you",
+              "bits": [
+                {
+                  "say": "Okay, is that, like, true true?"
+                }
+              ]
+            },
+            {
+              "at": 385,
+              "who": "You won",
+              "bits": [
+                {
+                  "say": "You won! I'm shaking! Look at my hands!"
+                }
+              ]
+            },
+            {
+              "at": 386,
+              "who": "You lost",
+              "bits": [
+                {
+                  "say": "This is so unfair. I hate this. I'm so sorry."
+                }
+              ]
+            },
+            {
+              "at": 387,
+              "who": "They don't know what to say",
+              "bits": [
+                {
+                  "say": "I don't know what I'm supposed to say. Like, what do people say?"
+                }
+              ]
+            },
+            {
+              "at": 388,
+              "who": "You didn't say anything",
+              "bits": [
+                {
+                  "say": "Hello? You're being kind of scary."
+                }
+              ]
+            },
+            {
+              "at": 389,
+              "who": "Goodbye",
+              "bits": [
+                {
+                  "say": "Okay, bye! I'll text you!"
+                }
+              ]
+            }
+          ],
+          "picks": [],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "11. OLD-FASHIONED",
+      "at": 390,
+      "level": 1,
+      "notes": [
+        {
+          "at": 391,
+          "text": "They stand up when you come in. They call and don't text. They think well of people till they've got a reason not to. They'd never tell you you'd let them down, so listen for the part where they say it's all right."
+        },
+        {
+          "at": 392,
+          "text": "Hello, and they know you well: Well, look who's here. It's good to see you."
+        },
+        {
+          "at": 393,
+          "text": "Hello, and they hardly know you: How do you do? It's nice to meet you."
+        },
+        {
+          "at": 418,
+          "text": "Don't tell anybody: I'd just as soon that didn't get around."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 394,
+              "who": "They're fine",
+              "bits": [
+                {
+                  "say": "I'm getting along just fine, thank you. How are your folks? "
+                },
+                {
+                  "note": "If you haven't got any, \"How are you getting along?\"",
+                  "mark": "("
+                }
+              ]
+            },
+            {
+              "at": 395,
+              "who": "They're not fine",
+              "bits": [
+                {
+                  "say": "Oh, I've had better days. I won't bother you with it."
+                }
+              ]
+            },
+            {
+              "at": 396,
+              "who": "Yes",
+              "bits": [
+                {
+                  "say": "I'd be happy to do that for you."
+                }
+              ]
+            },
+            {
+              "at": 397,
+              "who": "No",
+              "bits": [
+                {
+                  "say": "I don't believe I can. I'm sorry to let you down."
+                }
+              ]
+            },
+            {
+              "at": 398,
+              "who": "They don't know yet",
+              "bits": [
+                {
+                  "say": "I'd better talk it over at home first. "
+                },
+                {
+                  "note": "If they live alone, \"I'd better think it over.\"",
+                  "mark": "("
+                }
+              ]
+            },
+            {
+              "at": 399,
+              "who": "You've got their vote",
+              "bits": [
+                {
+                  "say": "I'm going to vote for you, and I'll be there when they open."
+                }
+              ]
+            },
+            {
+              "at": 400,
+              "who": "You don't have their vote",
+              "bits": [
+                {
+                  "say": "I've always voted for "
+                },
+                {
+                  "blank": "their party"
+                },
+                {
+                  "say": ", and I expect I will this time. I wish you well, though."
+                }
+              ]
+            },
+            {
+              "at": 401,
+              "who": "They won't say who they're for",
+              "bits": [
+                {
+                  "say": "Well, I was raised not to say."
+                }
+              ]
+            },
+            {
+              "at": 402,
+              "who": "They don't agree with you",
+              "bits": [
+                {
+                  "say": "I can't go along with you on that one, I'm afraid."
+                }
+              ]
+            },
+            {
+              "at": 403,
+              "who": "They're mad at you",
+              "bits": [
+                {
+                  "say": "I didn't care for that. I didn't care for it one bit."
+                }
+              ]
+            },
+            {
+              "at": 404,
+              "who": "You hurt them",
+              "bits": [
+                {
+                  "say": "I have to say, that surprised me, coming from you."
+                }
+              ]
+            },
+            {
+              "at": 405,
+              "who": "They're scared",
+              "bits": [
+                {
+                  "say": "I don't mind telling you, I'm worried."
+                }
+              ]
+            },
+            {
+              "at": 406,
+              "who": "They lost somebody",
+              "bits": [
+                {
+                  "say": "We'd have been married fifty-one years. "
+                },
+                {
+                  "note": "Only if that's who it was, and use the real number. If it was somebody else, \"It's awful quiet without them.\"",
+                  "mark": "("
+                }
+              ]
+            },
+            {
+              "at": 407,
+              "who": "They're happy for you",
+              "bits": [
+                {
+                  "say": "Well, isn't that something! I'm tickled to hear it!"
+                }
+              ]
+            },
+            {
+              "at": 408,
+              "who": "They're proud of you",
+              "bits": [
+                {
+                  "say": "You've turned out fine. I always thought you would."
+                }
+              ]
+            },
+            {
+              "at": 409,
+              "who": "Money's short",
+              "bits": [
+                {
+                  "say": "We're cutting back some. We've done it before."
+                }
+              ]
+            },
+            {
+              "at": 410,
+              "who": "They need help from you",
+              "bits": [
+                {
+                  "say": "I wouldn't ask if I could see any way around it."
+                }
+              ]
+            },
+            {
+              "at": 411,
+              "who": "They don't want your help",
+              "bits": [
+                {
+                  "say": "That's kind of you. I'd like to do for myself while I still can."
+                }
+              ]
+            },
+            {
+              "at": 412,
+              "who": "You promised",
+              "bits": [
+                {
+                  "say": "You'd mentioned that you might do "
+                },
+                {
+                  "blank": "it"
+                },
+                {
+                  "say": ". I didn't know if you'd had a chance."
+                }
+              ]
+            },
+            {
+              "at": 413,
+              "who": "You did what you said",
+              "bits": [
+                {
+                  "say": "You're as good as your word. I'll tell people so."
+                }
+              ]
+            },
+            {
+              "at": 414,
+              "who": "You didn't do what you said",
+              "bits": [
+                {
+                  "say": "Oh, that's all right. I expect you had your hands full."
+                }
+              ]
+            },
+            {
+              "at": 415,
+              "who": "They forgot",
+              "bits": [
+                {
+                  "say": "I clean forgot. I'm ashamed of myself."
+                }
+              ]
+            },
+            {
+              "at": 416,
+              "who": "Thank you",
+              "bits": [
+                {
+                  "say": "I sure appreciate it. That was awfully good of you."
+                }
+              ]
+            },
+            {
+              "at": 417,
+              "who": "They can't talk now",
+              "bits": [
+                {
+                  "say": "You've caught me on my way out. Could I call you after supper?"
+                }
+              ]
+            },
+            {
+              "at": 419,
+              "who": "You've changed",
+              "bits": [
+                {
+                  "say": "You used to have more time for people, it seems to me."
+                }
+              ]
+            },
+            {
+              "at": 420,
+              "who": "They miss you",
+              "bits": [
+                {
+                  "say": "It hasn't been the same around here without you."
+                }
+              ]
+            },
+            {
+              "at": 421,
+              "who": "They're tired",
+              "bits": [
+                {
+                  "say": "I believe I'll turn in early."
+                }
+              ]
+            },
+            {
+              "at": 422,
+              "who": "They don't believe you",
+              "bits": [
+                {
+                  "say": "Well. I'd like to think so."
+                }
+              ]
+            },
+            {
+              "at": 423,
+              "who": "You won",
+              "bits": [
+                {
+                  "say": "Congratulations! I shook your hand before all this, and I'm going to shake it again!"
+                }
+              ]
+            },
+            {
+              "at": 424,
+              "who": "You lost",
+              "bits": [
+                {
+                  "say": "I'm sorry. I voted for you, and I'd do it again. "
+                },
+                {
+                  "note": "Only if they did.",
+                  "mark": "("
+                }
+              ]
+            },
+            {
+              "at": 425,
+              "who": "They don't know what to say",
+              "bits": [
+                {
+                  "say": "I don't rightly know what to say."
+                }
+              ]
+            },
+            {
+              "at": 426,
+              "who": "You didn't say anything",
+              "bits": [
+                {
+                  "say": "Well, I won't press you."
+                }
+              ]
+            },
+            {
+              "at": 427,
+              "who": "Goodbye",
+              "bits": [
+                {
+                  "say": "I won't keep you. Tell everybody I said hello."
+                }
+              ]
+            }
+          ],
+          "picks": [],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "12. ALWAYS SELLING",
+      "at": 428,
+      "level": 1,
+      "notes": [
+        {
+          "at": 429,
+          "text": "Everything's great. They remember your name and use it too much. They've got an idea for you. It takes a long time to find out what's really going on with them, and when you do, they'll change the subject. They're better company than you'd think."
+        },
+        {
+          "at": 430,
+          "text": "Hello, and they know you well: There's my favorite person! How are we doing today?"
+        },
+        {
+          "at": 431,
+          "text": "Hello, and they hardly know you: Hey, hey! Put it there! I've been wanting to meet you!"
+        },
+        {
+          "at": 456,
+          "text": "Don't tell anybody: This is just you and me, all right? Just you and me."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 432,
+              "who": "They're fine",
+              "bits": [
+                {
+                  "say": "I'm fantastic! Never better! You look great, by the way!"
+                }
+              ]
+            },
+            {
+              "at": 433,
+              "who": "They're not fine",
+              "bits": [
+                {
+                  "say": "I'm great! Everything's great! "
+                },
+                {
+                  "note": "They're gripping the back of a chair.",
+                  "mark": "("
+                }
+              ]
+            },
+            {
+              "at": 434,
+              "who": "Yes",
+              "bits": [
+                {
+                  "say": "You got it! Consider it done!"
+                }
+              ]
+            },
+            {
+              "at": 435,
+              "who": "No",
+              "bits": [
+                {
+                  "say": "You know what? I'd love to, and the timing's not right. Ask me again, though! Ask me again!"
+                }
+              ]
+            },
+            {
+              "at": 436,
+              "who": "They don't know yet",
+              "bits": [
+                {
+                  "say": "Let me run some numbers and get back to you. I like it, though. I like it."
+                }
+              ]
+            },
+            {
+              "at": 437,
+              "who": "You've got their vote",
+              "bits": [
+                {
+                  "say": "You've got my vote, and I'm going to get you ten more!"
+                }
+              ]
+            },
+            {
+              "at": 438,
+              "who": "You don't have their vote",
+              "bits": [
+                {
+                  "say": "I'm going to be straight with you, because I respect you. It's not going to be me this time."
+                }
+              ]
+            },
+            {
+              "at": 439,
+              "who": "They won't say who they're for",
+              "bits": [
+                {
+                  "say": "In my line of work, I'm for everybody!"
+                }
+              ]
+            },
+            {
+              "at": 440,
+              "who": "They don't agree with you",
+              "bits": [
+                {
+                  "say": "I hear you, I hear you. Can I give you another way to look at it?"
+                }
+              ]
+            },
+            {
+              "at": 441,
+              "who": "They're mad at you",
+              "bits": [
+                {
+                  "note": "They've quit smiling.",
+                  "mark": "("
+                },
+                {
+                  "say": " No. We're not going to do it like that."
+                }
+              ]
+            },
+            {
+              "at": 442,
+              "who": "You hurt them",
+              "bits": [
+                {
+                  "say": "Hey, no, it's nothing. Water under the bridge. "
+                },
+                {
+                  "note": "They leave early.",
+                  "mark": "("
+                }
+              ]
+            },
+            {
+              "at": 443,
+              "who": "They're scared",
+              "bits": [
+                {
+                  "say": "I'll be honest with you. I'm in over my head."
+                }
+              ]
+            },
+            {
+              "at": 444,
+              "who": "They lost somebody",
+              "bits": [
+                {
+                  "say": "Everybody asks how I'm doing, and I say I'm great. I don't know why I say that."
+                }
+              ]
+            },
+            {
+              "at": 445,
+              "who": "They're happy for you",
+              "bits": [
+                {
+                  "say": "What did I tell you? Did I tell you or did I tell you? This is huge!"
+                }
+              ]
+            },
+            {
+              "at": 446,
+              "who": "They're proud of you",
+              "bits": [
+                {
+                  "say": "I knew it the day I met you. I said, \"That's somebody.\""
+                }
+              ]
+            },
+            {
+              "at": 447,
+              "who": "Money's short",
+              "bits": [
+                {
+                  "say": "It's a slow month. It's a couple of slow months. It'll turn around!"
+                }
+              ]
+            },
+            {
+              "at": 448,
+              "who": "They need help from you",
+              "bits": [
+                {
+                  "say": "I've got something I want to bring you in on. Okay, no. I need help."
+                }
+              ]
+            },
+            {
+              "at": 449,
+              "who": "They don't want your help",
+              "bits": [
+                {
+                  "say": "No, no, we're in great shape over here! You take care of you!"
+                }
+              ]
+            },
+            {
+              "at": 450,
+              "who": "You promised",
+              "bits": [
+                {
+                  "say": "So where are we on "
+                },
+                {
+                  "blank": "it"
+                },
+                {
+                  "say": "? You told me it was as good as done!"
+                }
+              ]
+            },
+            {
+              "at": 451,
+              "who": "You did what you said",
+              "bits": [
+                {
+                  "say": "That's what I'm talking about! You're the real thing!"
+                }
+              ]
+            },
+            {
+              "at": 452,
+              "who": "You didn't do what you said",
+              "bits": [
+                {
+                  "say": "No problem! No problem at all! "
+                },
+                {
+                  "note": "They don't ask you for anything again.",
+                  "mark": "("
+                }
+              ]
+            },
+            {
+              "at": 453,
+              "who": "They forgot",
+              "bits": [
+                {
+                  "say": "That's on me. That's a hundred percent on me. Let me make it right."
+                }
+              ]
+            },
+            {
+              "at": 454,
+              "who": "Thank you",
+              "bits": [
+                {
+                  "say": "You're the best. I mean that. You're the best."
+                }
+              ]
+            },
+            {
+              "at": 455,
+              "who": "They can't talk now",
+              "bits": [
+                {
+                  "say": "I'm walking into something, and I want to give you my full attention. Can I call you at four?"
+                }
+              ]
+            },
+            {
+              "at": 457,
+              "who": "You've changed",
+              "bits": [
+                {
+                  "say": "You know who I miss? The one who used to pick up on the first ring."
+                }
+              ]
+            },
+            {
+              "at": 458,
+              "who": "They miss you",
+              "bits": [
+                {
+                  "say": "We've got to get you back over here! It's no fun without you!"
+                }
+              ]
+            },
+            {
+              "at": 459,
+              "who": "They're tired",
+              "bits": [
+                {
+                  "say": "You know what? I'm wiped out. I don't tell people that."
+                }
+              ]
+            },
+            {
+              "at": 460,
+              "who": "They don't believe you",
+              "bits": [
+                {
+                  "say": "Now you sound like me."
+                }
+              ]
+            },
+            {
+              "at": 461,
+              "who": "You won",
+              "bits": [
+                {
+                  "say": "Winner! We've got a winner! Come here!"
+                }
+              ]
+            },
+            {
+              "at": 462,
+              "who": "You lost",
+              "bits": [
+                {
+                  "say": "You were robbed. "
+                },
+                {
+                  "note": "They sit down.",
+                  "mark": "("
+                },
+                {
+                  "say": " Are you okay? Really?"
+                }
+              ]
+            },
+            {
+              "at": 463,
+              "who": "They don't know what to say",
+              "bits": [
+                {
+                  "say": "I've always got something to say. I haven't got anything."
+                }
+              ]
+            },
+            {
+              "at": 464,
+              "who": "You didn't say anything",
+              "bits": [
+                {
+                  "say": "I can work with that! Think it over!"
+                }
+              ]
+            },
+            {
+              "at": 465,
+              "who": "Goodbye",
+              "bits": [
+                {
+                  "say": "All right! Great seeing you! Call me!"
+                }
+              ]
+            }
+          ],
+          "picks": [],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHICH BIG TALK IS WRITTEN WHICH WAY",
+      "at": 466,
+      "level": 1,
+      "notes": [
+        {
+          "at": 467,
+          "text": "If the person's already got a way of talking, go by that. These say who fits the talk the way it's written now."
+        },
+        {
+          "at": 468,
+          "text": "The big ones"
+        },
+        {
+          "at": 469,
+          "text": "One, your friend can't spare it: 4, EASY. Your backer wants out: 3, CAREFUL."
+        },
+        {
+          "at": 470,
+          "text": "Two, the one who does everything: 2, ALWAYS SORRY. Somebody who doesn't vote: 6, SHY, and older."
+        },
+        {
+          "at": 471,
+          "text": "Three, they were for you and then they heard you: between 2 and 6, somebody who doesn't like to make a fuss. You lost, and it's the two of you: 8, TAKES CARE OF YOU, but quieter."
+        },
+        {
+          "at": 472,
+          "text": "Four, your sister: 1, TALKS FAST."
+        },
+        {
+          "at": 473,
+          "text": "Five, the man with the money: 5, TELLS YOU A STORY. His daughter: 10, YOUNG. The woman by the river: 2, ALWAYS SORRY."
+        },
+        {
+          "at": 474,
+          "text": "Six, the reporter: 3, CAREFUL. The one who helps you run says it like 12, ALWAYS SELLING."
+        },
+        {
+          "at": 475,
+          "text": "Seven, telling them you're dropping out: 11, OLD-FASHIONED."
+        },
+        {
+          "at": 476,
+          "text": "Eight, the one you beat: 3, CAREFUL."
+        },
+        {
+          "at": 477,
+          "text": "Nine, you won, and somebody's not happy: 2 and 8 together. The one who stays to clean up: 10, YOUNG, or 2, ALWAYS SORRY."
+        },
+        {
+          "at": 478,
+          "text": "Ten, it isn't over yet: 9, CHECKS EVERYTHING. The one you're running against: 3, CAREFUL. The man in the line: 11, OLD-FASHIONED."
+        },
+        {
+          "at": 479,
+          "text": "In office"
+        },
+        {
+          "at": 480,
+          "text": "One, she was here before you: 8, TAKES CARE OF YOU, but shy about it. The new man: 10, YOUNG. The one who worked for the other side: 3, CAREFUL."
+        },
+        {
+          "at": 481,
+          "text": "Two, the night before the vote: 2, ALWAYS SORRY. The one it hurt: 7, SAYS IT STRAIGHT."
+        },
+        {
+          "at": 482,
+          "text": "Three, she wants a job: 1, TALKS FAST. He wants you to back him: 11, OLD-FASHIONED."
+        },
+        {
+          "at": 483,
+          "text": "Four, her place is on the list: 7, SAYS IT STRAIGHT. He messed up: 10, YOUNG, and 2 when he's sorry. The old lady who got the letter: 7."
+        },
+        {
+          "at": 484,
+          "text": "Five, the one with the bill: 9, CHECKS EVERYTHING. The one who wrote it: 1, TALKS FAST. The sister: 3, CAREFUL. Her brother: 6, SHY."
+        },
+        {
+          "at": 485,
+          "text": "Six, the one your vote helped: 5, TELLS YOU A STORY. The better offer: 9. The call from the top: 3."
+        },
+        {
+          "at": 486,
+          "text": "Seven, your friend with the key: 4, EASY."
+        },
+        {
+          "at": 487,
+          "text": "Eight, the woman with the list: 3. The man with the level: 11. The mother: 2, and tired. The box on your step, the man who sent it: 12, ALWAYS SELLING."
+        },
+        {
+          "at": 488,
+          "text": "Nine, the one who tells you it isn't working: 9. The one who had it before you: 5, and lonely."
+        },
+        {
+          "at": 489,
+          "text": "Ten, the cashier: 6. The man who pays it: 7. The woman who takes the bottles back: 1, and glad about everything. The one with the loans: 10."
+        },
+        {
+          "at": 490,
+          "text": "Eleven, the lady who heard: 2. Walter: 12, but he isn't selling anything, he's just loud. The man with the trucks: 12."
+        },
+        {
+          "at": 491,
+          "text": "Twelve, the cashier: 1. The loan man: 3. The one at the plant: 11. The one with the road: 4."
+        },
+        {
+          "at": 492,
+          "text": "Thirteen, the one who drives a bus: 7, and tired. The man who writes you: 7, and lonesome."
+        },
+        {
+          "at": 493,
+          "text": "Before you ran, and what your check says"
+        },
+        {
+          "at": 495,
+          "text": "The second ones, the \"again\" pages"
+        },
+        {
+          "at": 496,
+          "text": "One again, the friend who tells you no: 7, SAYS IT STRAIGHT."
+        },
+        {
+          "at": 497,
+          "text": "Two again, the one with five reasons: 9, CHECKS EVERYTHING."
+        },
+        {
+          "at": 498,
+          "text": "Three again, the one who was against you: 11, OLD-FASHIONED."
+        },
+        {
+          "at": 499,
+          "text": "Four again, the quiet brother: 6, SHY."
+        },
+        {
+          "at": 500,
+          "text": "Five again, the one who keeps sending you money: Edie is 8, TAKES CARE OF YOU. Her son: 7."
+        },
+        {
+          "at": 501,
+          "text": "Six again, the reporter who rides along: 4, EASY."
+        },
+        {
+          "at": 502,
+          "text": "Seven again, the one who's glad you're getting out: 2, ALWAYS SORRY."
+        },
+        {
+          "at": 503,
+          "text": "Eight again, the one who beat you: 12, ALWAYS SELLING."
+        },
+        {
+          "at": 504,
+          "text": "Nine again, the one next door: 3, CAREFUL. Her mother: 7, and old."
+        },
+        {
+          "at": 505,
+          "text": "Ten again, the one who shuts the door on election night: 8, TAKES CARE OF YOU. The boy with the numbers: 10, YOUNG."
+        },
+        {
+          "at": 506,
+          "text": "Dee, in five places: 1, TALKS FAST, and 3 when she's at the microphone."
+        },
+        {
+          "at": 507,
+          "text": "IN OFFICE One again, the man who speaks for everybody who works there: 7, SAYS IT STRAIGHT."
+        },
+        {
+          "at": 508,
+          "text": "IN OFFICE Two again, the new one on the stairs: 10, YOUNG."
+        },
+        {
+          "at": 509,
+          "text": "IN OFFICE Three again, the one who fixes the trucks: 4, EASY."
+        },
+        {
+          "at": 510,
+          "text": "IN OFFICE Four again, the one who drives the bookmobile: 5, TELLS YOU A STORY."
+        },
+        {
+          "at": 511,
+          "text": "IN OFFICE Five again, the mother: 3, CAREFUL."
+        },
+        {
+          "at": 512,
+          "text": "IN OFFICE Six again, the woman with the letter: 2, ALWAYS SORRY."
+        },
+        {
+          "at": 513,
+          "text": "IN OFFICE Seven again, the one who's going to run against you: 1, TALKS FAST."
+        },
+        {
+          "at": 514,
+          "text": "IN OFFICE Eight again, the man with the fish: 12, ALWAYS SELLING."
+        },
+        {
+          "at": 515,
+          "text": "IN OFFICE Nine again, the oldest one there: 11, OLD-FASHIONED. His wife: 3, CAREFUL."
+        },
+        {
+          "at": 516,
+          "text": "IN OFFICE Eleven again, the man in the back row: 6, SHY."
+        },
+        {
+          "at": 517,
+          "text": "IN OFFICE Ten again, the two in the garage, when one vote helped one of them and hurt the other one: her, 4, EASY. Him, 3, CAREFUL."
+        },
+        {
+          "at": 518,
+          "text": "IN OFFICE Twelve again, the woman who feeds you after you voted against her bus: 8, TAKES CARE OF YOU."
+        },
+        {
+          "at": 519,
+          "text": "IN OFFICE Thirteen again, the woman with the form: 9, CHECKS EVERYTHING."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 494,
+              "who": "The one at work with you",
+              "bits": [
+                {
+                  "say": "6. The boss: 2. The librarian: 3. The kid next door: 10, but he's little, so take out \"like\" and \"literally.\" Your friend who'd already spent it: 1. The man who fixes your car: 11. Payroll: 3."
+                }
+              ]
+            }
+          ],
+          "picks": [],
+          "silence": null
+        }
+      ],
+      "pieces": [
+        {
+          "at": 520,
+          "name": "MEETING SOMEBODY",
+          "bits": [
+            {
+              "say": "The laundromat: 7. The one who eats lunch when you do: 6. The one your friend asked over: 5. The one who looked you up: 9."
+            }
+          ]
+        },
+        {
+          "at": 521,
+          "name": "WHEN IT QUITS WORKING",
+          "bits": [
+            {
+              "say": "Breakfast: 7. The one who quit telling you things: 6. The one who tells it to everybody but you: 5. The one who says it's cool: 4. The one who hasn't decided: 3. The one who still packed your lunch: 8. The one who checked: 9."
+            }
+          ]
+        },
+        {
+          "at": 522,
+          "name": "WHAT COMES AFTER",
+          "bits": [
+            {
+              "say": "Supper at six: 7, and the kid's just a kid. The one with the keys: 8. The place that closed: the one who ran it, 9, and the one from the gate, 7. The one who wants lights: 12, and the one they bring, 6. The one who told you not to say anything: 3. The two with the movie: 4. The one with the folder: 9. When it comes apart and there's a kid, the kids just talk like kids."
+            }
+          ]
+        },
+        {
+          "at": 523,
+          "name": "SOMEBODY IN YOUR FAMILY'S RUNNING",
+          "bits": [
+            {
+              "say": "The one who didn't tell you: 7. The one with your face on the sign: 1. The one who's sorry about which side they're on: 2."
+            }
+          ]
+        },
+        {
+          "at": 524,
+          "name": "SOMETHING'S GETTING CUT",
+          "bits": [
+            {
+              "say": "The one who wrote it: 4. The one who won't say: 2. The one who won't cut it: 11."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "prints": [
+    "060202fe",
+    "18838be1",
+    "ffa04c25",
+    "6d684a37",
+    "30c8f70b",
+    "2cd1fc2d",
+    "8882c408",
+    "1966071f",
+    "4421b151",
+    "8f742279",
+    "8ce65075",
+    "d26adb23",
+    "006b2468",
+    "93f1751c",
+    "73810c66",
+    "3cc529a6",
+    "0f2be684",
+    "b899c550",
+    "866800ce",
+    "e043873f",
+    "13e0708b",
+    "de57b5c7",
+    "35b141c2",
+    "6fc3f41b",
+    "7498f8dd",
+    "77cbf9cc",
+    "dec9fa27",
+    "3ac75618",
+    "8ab7a243",
+    "9a0477d1",
+    "adbbd054",
+    "ce42b74b",
+    "035cf321",
+    "ea6a9837",
+    "31e73da7",
+    "6290f44d",
+    "93f4fb41",
+    "bfdbeec0",
+    "1f578247",
+    "742ec25f",
+    "6ca2337d",
+    "419419ee",
+    "90486fd2",
+    "2ad3cbb5",
+    "180a8467",
+    "0227e6d3",
+    "f2132578",
+    "ae345c4c",
+    "61dccaa6",
+    "a97d2546",
+    "784908ac",
+    "3075ecdf",
+    "bf974057",
+    "90f62026",
+    "ab6ead11",
+    "52200876",
+    "bc2b431f",
+    "47edf039",
+    "8d2c508c",
+    "8cab2544",
+    "fad21146",
+    "45c1ab2e",
+    "f2f6e5df",
+    "9cade7e0",
+    "196cb1c5",
+    "d7ec9a9e",
+    "c02d75b3",
+    "f0c59f83",
+    "3506bfb6",
+    "fa2ef090",
+    "c2e36ff8",
+    "0041318a",
+    "4a30b37a",
+    "47492ac7",
+    "2887291f",
+    "01eca82a",
+    "d59e682c",
+    "eba2b8a4",
+    "1208580d",
+    "d6e99510",
+    "43f2069e",
+    "f7c4e721",
+    "c48ec7f9",
+    "3003b45c",
+    "ed45e067",
+    "3dc0c38b",
+    "e43a473e",
+    "2a6a25e7",
+    "3d8d6c29",
+    "4c487cb8",
+    "881abd52",
+    "10b38975",
+    "7c4a18a7",
+    "af37cccc",
+    "6072ac33",
+    "f32723c5",
+    "36adbd92",
+    "e3c40f98",
+    "64aeba59",
+    "72021af5",
+    "a6d1486b",
+    "02fbeb1f",
+    "50d496b2",
+    "2f90c19b",
+    "6a5aebc6",
+    "734f5808",
+    "27077a27",
+    "89a1fc4d",
+    "8aceeeb6",
+    "cf692295",
+    "094deb26",
+    "cb349788",
+    "9b1a9a1d",
+    "1a5eb296",
+    "55a3d31f",
+    "4e9d5169",
+    "ce63604c",
+    "9a1aaa30",
+    "8aa4ae78",
+    "ca27a0bc",
+    "6c0387b4",
+    "00836d11",
+    "cf232ad6",
+    "db8c8100",
+    "298ac02a",
+    "92ac1137",
+    "337f6618",
+    "57252709",
+    "f6ec2086",
+    "b5ace018",
+    "9f042357",
+    "773c16aa",
+    "f3bf3fab",
+    "7c707423",
+    "c93460e4",
+    "0ed25603",
+    "15d85e67",
+    "25fb43cf",
+    "6efbccd1",
+    "a0a8deef",
+    "6a25e973",
+    "358d0268",
+    "6a60c8e3",
+    "d1cea049",
+    "bb6b0769",
+    "e9507f55",
+    "edaaa894",
+    "39310175",
+    "7258d36e",
+    "d44bbc42",
+    "2b9c6358",
+    "5b4833e0",
+    "bfa3e8e4",
+    "f302beed",
+    "5abc1c77",
+    "91849381",
+    "6ea07b55",
+    "cfb04e86",
+    "73f19f78",
+    "1cd2dd0e",
+    "09dc1e20",
+    "f6105a4b",
+    "c991b2b6",
+    "0803f86a",
+    "1c3ff854",
+    "88ec529b",
+    "904c076b",
+    "ef062761",
+    "e4e4bc16",
+    "652d6e0b",
+    "6db15dde",
+    "efd1b83e",
+    "9c1b19fd",
+    "7adcfee1",
+    "b76e8adb",
+    "1c9159c3",
+    "52fbb724",
+    "fa75aaf4",
+    "4adadd05",
+    "165d353d",
+    "815e9c38",
+    "2981f825",
+    "4f3fae27",
+    "14839c79",
+    "e39d512b",
+    "0c7c7756",
+    "5daf8baf",
+    "0c0f05cd",
+    "2ed066fa",
+    "58b3d007",
+    "ac61d9b5",
+    "bf00f981",
+    "63bdd947",
+    "a5a48c91",
+    "ab7b0914",
+    "6dddd122",
+    "686844f5",
+    "e26c034d",
+    "ed984fb9",
+    "9f0e8855",
+    "1bb0a147",
+    "5d5afbae",
+    "e2a36ac4",
+    "a047360c",
+    "eb0a576b",
+    "ed3290e2",
+    "32fa0fa2",
+    "f8e255b5",
+    "7ebef4f1",
+    "c5aa736d",
+    "95d8de02",
+    "3ba4ca3b",
+    "9e8dcd8f",
+    "2f11856e",
+    "19932dc0",
+    "57726da4",
+    "683b6606",
+    "9b560c3f",
+    "d4d12961",
+    "6eec0995",
+    "bf9939e7",
+    "57075510",
+    "6596f388",
+    "d6794e3d",
+    "1bb4e245",
+    "b40b4ff9",
+    "ab817d21",
+    "0890c885",
+    "6f7d3a65",
+    "d9ab6d9d",
+    "2b8c13af",
+    "09088501",
+    "875bf38a",
+    "c3ead0d4",
+    "794a297d",
+    "75e60864",
+    "2fd736fe",
+    "e137acdf",
+    "75e1af8e",
+    "09896395",
+    "1fe1cc42",
+    "71121893",
+    "a528bfae",
+    "9b1a5e67",
+    "8864a1ff",
+    "986489a1",
+    "d448d0a9",
+    "e32ad6ec",
+    "3aaaddb7",
+    "1d6c75a4",
+    "91ebb832",
+    "870146e3",
+    "00f8e223",
+    "f2e3f8ba",
+    "43943499",
+    "476d5111",
+    "4438fa6c",
+    "47d5fe9c",
+    "67e770da",
+    "902d318f",
+    "0b9359d4",
+    "436f5a10",
+    "182ce121",
+    "955ce844",
+    "cd460f98",
+    "58629946",
+    "c906f04b",
+    "39d4dc66",
+    "da69661c",
+    "e465cfa8",
+    "97e4f91c",
+    "3dcb72cd",
+    "d5b271fa",
+    "4c96f0cb",
+    "6d2a7ddd",
+    "ffbb5a0a",
+    "f1f25293",
+    "0a6cfbfc",
+    "034d1a5b",
+    "20269821",
+    "707e0cba",
+    "af16a61f",
+    "a7fbd735",
+    "15525f80",
+    "b71d93b1",
+    "6d724265",
+    "f5cf291d",
+    "67d60f78",
+    "b37dd975",
+    "107dfe39",
+    "4b756aab",
+    "f127e638",
+    "4c4fb9e7",
+    "0b284868",
+    "5996ea3b",
+    "75f585cc",
+    "601ab6ed",
+    "67c6a230",
+    "e3290114",
+    "2b94a7c5",
+    "2338fbbe",
+    "0847d773",
+    "d3d1e808",
+    "5d8e688b",
+    "11f3bd1e",
+    "e582f6bc",
+    "fb4a017d",
+    "c700e2ae",
+    "40e90abe",
+    "30d542f1",
+    "1d6cbc85",
+    "5c214ad9",
+    "24edc720",
+    "5ff45f12",
+    "2be8dc74",
+    "7ad3f202",
+    "464f8077",
+    "0fd42133",
+    "92e8ea13",
+    "ab07daae",
+    "a3ea6064",
+    "5cd711d2",
+    "da636c29",
+    "4bf50a11",
+    "a5a33dea",
+    "4a0fc5dc",
+    "d752257f",
+    "afff15ca",
+    "55fa7b8c",
+    "4c390f44",
+    "033c4ad6",
+    "bd3c3125",
+    "6d45ded6",
+    "7ab404de",
+    "464703da",
+    "d122f41c",
+    "4c14bbbe",
+    "9f86acea",
+    "0c485039",
+    "381b11ad",
+    "79325acf",
+    "b8e52710",
+    "d31262d2",
+    "c02223b1",
+    "97b552fd",
+    "34e5d747",
+    "900ab3cd",
+    "902cfb44",
+    "1fc457ab",
+    "a5305ccd",
+    "43642a07",
+    "4ac670a0",
+    "dd028c05",
+    "fad2e0bd",
+    "e6dcd109",
+    "1aa78a34",
+    "1228a82c",
+    "30d2b2bf",
+    "a5455871",
+    "c600bd2c",
+    "e6e71e42",
+    "1722a6f2",
+    "7309ebff",
+    "0edffd46",
+    "033386cf",
+    "2645b0a6",
+    "d38e264f",
+    "db66cfae",
+    "c1e3af32",
+    "9f53fe0f",
+    "139ca9d7",
+    "90379f73",
+    "42dae46a",
+    "e5c05521",
+    "106992fb",
+    "f2e497ad",
+    "8e98eb57",
+    "6528b5a1",
+    "37c543a9",
+    "43a39f32",
+    "42fca5ca",
+    "0b31fad8",
+    "31d51dae",
+    "d7ad91b2",
+    "cc0c22e2",
+    "cd51e26c",
+    "2c6e00c4",
+    "5599c729",
+    "ef8e607c",
+    "505d8101",
+    "3b68129a",
+    "7cf7645b",
+    "5363269b",
+    "274fc8ec",
+    "44c15c93",
+    "452d51c7",
+    "1ddbf527",
+    "7dd2b192",
+    "a4b997f0",
+    "5d404eff",
+    "7fedf46b",
+    "e18b5500",
+    "edeaced5",
+    "4f3b7e51",
+    "71922967",
+    "dd25c431",
+    "d67fcac8",
+    "abfdf97b",
+    "271e5b10",
+    "5886f858",
+    "eb74698a",
+    "8fe1f784",
+    "335414f8",
+    "ea2f588b",
+    "ad15e694",
+    "b962ab2e",
+    "8a4c98d8",
+    "ed7089b7",
+    "c322b974",
+    "a67b986c",
+    "a112f4e5",
+    "77b662ca",
+    "025d32a5",
+    "0ea956ba",
+    "1d3df150",
+    "354a254c",
+    "18144ad8",
+    "39f7e9fd",
+    "7b19eab8",
+    "454b77f4",
+    "75c33494",
+    "6183fff8",
+    "37884777",
+    "c2dff79a",
+    "0f5d0432",
+    "fde2ec6e",
+    "c6a171fa",
+    "f195768b",
+    "b9638267",
+    "36048d48",
+    "3d95eb61",
+    "cbaa4d44",
+    "a1196331",
+    "a5d5ae56",
+    "8042511b",
+    "8e5d2304",
+    "36b8ac5f",
+    "72b7403a",
+    "9ab56def",
+    "829e7f99",
+    "a04ffca9",
+    "d0deffa9",
+    "9f2e0ea0",
+    "00ae6817",
+    "69f33934",
+    "1d38fb58",
+    "a4579c3a",
+    "ac3be32f",
+    "5572c901",
+    "a7c75d1a",
+    "9a560908",
+    "e1be58e2",
+    "f4316e92",
+    "b3485b5f",
+    "d92ce362",
+    "eb891b28",
+    "20e9eafd",
+    "b90cd44d",
+    "33515a25",
+    "c72e97a9",
+    "b390af43",
+    "853d1993",
+    "ca92a7c0",
+    "e42657b2",
+    "1c0ab490",
+    "680c2573",
+    "f6517064",
+    "54a5ece1",
+    "6da00e77",
+    "a35ef00d",
+    "afe7066d",
+    "d4feaeef",
+    "fc58e592",
+    "7a66ff94",
+    "0322ff7c",
+    "5d0a4548",
+    "5461cad2",
+    "4aa7312b",
+    "0d2ee4ed",
+    "9d4913a9",
+    "3fe8f808",
+    "0ed14173",
+    "6f7f61de",
+    "55bfacf4",
+    "55dcff2e",
+    "b42ef2ae",
+    "debf99aa",
+    "4be2ea77",
+    "54f87773",
+    "88cfa5d9",
+    "3d94fc29",
+    "73ad1f3c",
+    "a82b5e18",
+    "0cda8b68",
+    "a9fa4404",
+    "a891cf6a",
+    "6d6a0b00",
+    "5e673bd0",
+    "13abe77e",
+    "8d29f0bb",
+    "b36dfc41",
+    "186665f9",
+    "73dca453",
+    "d46ba87b",
+    "8d220de9",
+    "2c476fce",
+    "3c502fca",
+    "8be2eea9",
+    "ddbeb641",
+    "e9290d4a",
+    "32041bac",
+    "244a262a",
+    "1479b1fc",
+    "df5ff552",
+    null
+  ]
+}
