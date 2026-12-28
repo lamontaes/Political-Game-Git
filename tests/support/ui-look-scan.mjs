@@ -48,13 +48,6 @@ export function scanBoxes(panelSelector) {
     const rect = node.getBoundingClientRect();
     if (rect.width < 2 || rect.height < 2) continue;
     if (node.closest(CONTROL)) continue;
-    // The one section surface and its name block are the approved look (ONE-LOOK, Dec 23).
-    // Only themselves, and only where no section holds them: what is inside is still scanned.
-    if (
-      node.matches(SURFACE) &&
-      !node.closest(".sec").parentElement.closest(".sec")
-    )
-      continue;
     if (ALLOWED.some((s) => node.closest(s))) continue;
     // A picture, face or portrait is a control-like part: skip it and what it holds.
     let pictured = false;
@@ -79,7 +72,12 @@ export function scanBoxes(panelSelector) {
         sides += 1;
     }
     if (sides >= 2) why.push("border");
-    if (alpha(cs.backgroundColor) > 0) why.push("fill");
+    // The one section surface and its name block are the approved look (ONE-LOOK, Dec 23):
+    // their fill alone is forgiven, and only where no section holds them.
+    const surface =
+      node.matches(SURFACE) &&
+      !node.closest(".sec").parentElement.closest(".sec");
+    if (!surface && alpha(cs.backgroundColor) > 0) why.push("fill");
     if (cs.backgroundImage !== "none") why.push("picture-fill");
     if (cs.boxShadow !== "none" && /inset/.test(cs.boxShadow))
       why.push("inset-shadow");

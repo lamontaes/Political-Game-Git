@@ -308,12 +308,19 @@ async function selfTest() {
 <section id="boxed">
   <section class="sec strips" style="background:#333"><div class="secbody"><div style="background:#444">a box in the section</div>
     <section class="sec strips" style="background:#444"><h3 class="sechead" style="background:#222">A section in a section</h3></section></div></section>
+</section>
+<section id="edged">
+  <section class="sec strips" style="background:#333;border:2px solid #999"><h3 class="sechead" style="background:#222;box-shadow:inset 0 0 0 1px #999">Name</h3><div class="secbody">Rows</div></section>
 </section></body>`);
   const boxes = async (sel) => (await own.evaluate(scanBoxes, sel)).length;
   assert.deepEqual(
-    { surface: await boxes("#surface"), boxed: await boxes("#boxed") },
-    { surface: 0, boxed: 3 },
-    "the box rule flags the section surface, or misses a box inside it",
+    {
+      surface: await boxes("#surface"),
+      boxed: await boxes("#boxed"),
+      edged: await boxes("#edged"),
+    },
+    { surface: 0, boxed: 3, edged: 2 },
+    "the box rule flags the section surface, or misses a box inside it or an edge on it",
   );
   const got = async (sel) => ({
     clipped: (await own.evaluate(scanClipped, sel)).length,
