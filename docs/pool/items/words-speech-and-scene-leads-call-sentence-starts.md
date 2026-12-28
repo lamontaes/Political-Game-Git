@@ -30,6 +30,6 @@ source: Account lead, Nov 15 (withdrawal of #9358)
 
 **Waits on.** Nothing.
 
-**Files.** src/director/speech-builder.ts, src/english/scene-words.ts
+**Files.** src/english/scene-words.ts
 
 Dec 7 (slim-down): the old opening-speech bank and its composer were deleted; every speech is told from its row in data/english/outlines.json and the outline banks, so Files now names those.

@@ -1,4 +1,3 @@
-import { candidateIdentity } from "../core2/candidate-identity";
 import { spokenDate } from "../core2/kernel/dates";
 import { coreAPI, personOrFillIn } from "../core2/state";
 import {
@@ -67,6 +66,7 @@ import { campaignParameter } from "../core2/campaign-data";
 import { backdropFor, faceOf, homeOf, peopleHere } from "./scene";
 import { facePlace } from "./government";
 import { questionAbout } from "../english/question-names";
+import { fullName } from "../english/said-as";
 import { doorPlaceFor } from "./scene-picture-steps";
 import { hasBackdrop } from "./backdrop-places";
 import { dollarsOf, nameList, standingLine, raceTitle } from "./race-words";
@@ -85,7 +85,7 @@ import {
   corePlaceStateIdentities,
 } from "../core2/place-lookup";
 import { filingDeadlineFor, ticketStageOf } from "../core2/modules/elections";
-import { votersWhoHeardOf } from "../core2/modules/voting";
+import { candidateIdentity, votersWhoHeardOf } from "../core2/modules/voting";
 import { billById } from "../core2/modules/bodies-reads";
 import {
   askToServe,
@@ -180,7 +180,10 @@ function standsView(
       if (!said) throw new Error(`No spoken name for ${question}.`);
       return { question, said, family: familyOf(question) };
     }),
-    you: { face: place ? faceOf(core, personId, place) : null },
+    you: {
+      name: personName(core, personId),
+      face: place ? faceOf(core, personId, place) : null,
+    },
     rivals: candidates
       .filter((who) => who.filingId !== filing.id)
       .map((who) => ({
@@ -225,7 +228,7 @@ export function campaignView(core: CoreState, personId: string) {
             throw new Error(`No one is on file as ${who.candidateId}.`);
           return {
             ...who,
-            name: `${known.givenName} ${known.familyName}`,
+            name: fullName(known),
             hasCard: known.kind !== "drawn",
           };
         },
@@ -247,7 +250,7 @@ export function campaignView(core: CoreState, personId: string) {
         // The questions this seat takes up, and what each rival's filing says on them: Where I stand.
         ...(contest
           ? standsView(core, personId, filing, contest, causes)
-          : { stands: [], rivals: [], you: { face: null } }),
+          : { stands: [], rivals: [], you: null }),
         campaign: {
           ...campaign,
           volunteers: volunteersApart(campaign).length,

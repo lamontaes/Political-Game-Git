@@ -84,7 +84,7 @@ export async function whereIStandPage(ctx, { race, aside }) {
     table.style.setProperty("--rivals", String(rivals.length));
     table.append(
       el("h3", { className: "stand-area", textContent: area.label }),
-      head(words.me, race.you.face),
+      head(race.you.name, race.you.face),
       ...rivals.map((r) => head(r.name, r.face, r.hasCard && r.personId)),
     );
     for (const stand of area.questions) {
