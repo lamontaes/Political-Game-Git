@@ -21,6 +21,7 @@ export function scanBoxes(panelSelector) {
   const PICTURE =
     /(^|[-_\s])(face|portrait|bust|avatar|picture|photo|figure|crop|plate-art)([-_\s]|$)/i;
   // Allowed by name: the tab rails he approved on Nov 5 and the portrait's pool of light.
+  const SURFACE = "section.sec.strips, section.sec.strips > .sechead";
   const ALLOWED = ["#sheet-tabs", "#person-tabs", ".tab-rail", ".mxglow"];
   const alpha = (color) => {
     const m = color.match(/rgba?\(([^)]*)\)/);
@@ -71,7 +72,12 @@ export function scanBoxes(panelSelector) {
         sides += 1;
     }
     if (sides >= 2) why.push("border");
-    if (alpha(cs.backgroundColor) > 0) why.push("fill");
+    // The one section surface and its name block are the approved look (ONE-LOOK, Dec 23):
+    // their fill alone is forgiven, and only where no section holds them.
+    const surface =
+      node.matches(SURFACE) &&
+      !node.closest(".sec").parentElement.closest(".sec");
+    if (!surface && alpha(cs.backgroundColor) > 0) why.push("fill");
     if (cs.backgroundImage !== "none") why.push("picture-fill");
     if (cs.boxShadow !== "none" && /inset/.test(cs.boxShadow))
       why.push("inset-shadow");

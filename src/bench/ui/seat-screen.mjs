@@ -325,6 +325,9 @@ export async function seatRows(ctx) {
         ),
       ]
     : [];
+  // With no cases and no deals the third column is free, and writing a bill takes it, so the
+  // middle column does not run past the panel's foot.
+  const side = [...cases, ...parts.deals];
   return [
     stripBoard({
       className: "office-board",
@@ -351,10 +354,10 @@ export async function seatRows(ctx) {
                 ),
               ]
             : []),
-          ...draftNodes,
+          ...(side.length ? draftNodes : []),
           ...(left.length ? [stripSection(3, labels.left, ...left)] : []),
         ],
-        [...cases, ...parts.deals],
+        side.length ? side : draftNodes,
       ],
     }),
   ];
