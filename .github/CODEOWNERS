@@ -313,6 +313,7 @@
 /tests/src/core2/vacancy-offered-to-player.test.ts @lamontaes
 /tests/src/core2/views-lean.test.ts @lamontaes
 /tests/src/core2/voter-groups.test.ts @lamontaes
+/tests/src/core2/votes-within-ballots.test.ts @lamontaes
 /tests/src/core2/voting-winner-person.test.ts @lamontaes
 /tests/src/core2/voting.test.ts @lamontaes
 /tests/src/core2/who-runs-played-world.test.ts @lamontaes

@@ -306,6 +306,7 @@
         "tests/src/core2/vacancy-offered-to-player.test.ts",
         "tests/src/core2/views-lean.test.ts",
         "tests/src/core2/voter-groups.test.ts",
+        "tests/src/core2/votes-within-ballots.test.ts",
         "tests/src/core2/voting-winner-person.test.ts",
         "tests/src/core2/voting.test.ts",
         "tests/src/core2/who-runs-played-world.test.ts",
