@@ -363,12 +363,15 @@ export function storyPass(
   personId: string,
   momentId: string,
   typeKey: string,
+  by: string,
 ) {
+  if (by !== "silence" && by !== "leaving")
+    throw new Error("A scene is passed over by silence or by leaving.");
   const entry = director.ledger.people
     .get(personId)
     ?.schedule.find((row) => row.momentId === momentId);
   if (!entry) throw new Error("No scheduled moment with that id.");
-  passScene(entry, typeKey);
+  passScene(entry, typeKey, by);
 }
 
 /**

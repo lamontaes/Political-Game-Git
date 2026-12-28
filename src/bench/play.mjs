@@ -2109,8 +2109,7 @@ gapButton.addEventListener("click", async () => {
   await post("/api/gap");
   gapButton.classList.add("marked");
 });
-// Say nothing stays in the talk: the silence is sent, and the other person carries on (owner,
-// Dec 28: "Say nothing and leave conversation. Those should be two buttons").
+// Say nothing stays in the talk: the silence is sent, and the other person carries on.
 $("talk-silent").addEventListener("click", () =>
   talkPress(async () => {
     lying = false;
@@ -2737,9 +2736,9 @@ function playExchange(story) {
         ]
       : [];
   // Neither way out is a reply: the scene is over for its moment, with nothing said.
-  const passed = () =>
+  const passed = (by) =>
     api(
-      `/api/story/pass?${new URLSearchParams({ momentId: story.momentId, typeKey: talk.typeKey })}`,
+      `/api/story/pass?${new URLSearchParams({ momentId: story.momentId, typeKey: talk.typeKey, by })}`,
       "POST",
     );
   // Continue once the last line is read: a moment that staged another scene plays it.
@@ -2753,9 +2752,9 @@ function playExchange(story) {
   };
   exchange = {
     // A writer's page says what they do with a silence; with none, they say nothing.
-    silent: () => endsAfter(passed()),
+    silent: () => endsAfter(passed("silence")),
     leave: async () => {
-      await passed();
+      await passed("leaving");
       await endTalk();
     },
   };

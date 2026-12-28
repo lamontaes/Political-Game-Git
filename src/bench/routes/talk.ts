@@ -417,6 +417,7 @@ export const talkRoutes: readonly Route[] = [
         state.player.personId,
         momentId,
         url.searchParams.get("typeKey") ?? "",
+        url.searchParams.get("by") ?? "",
       );
       // What the scene told is heard for the day, answered or not.
       noteSceneHeard(

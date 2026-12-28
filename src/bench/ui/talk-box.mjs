@@ -135,7 +135,7 @@ export function fillTalk({ lines, replies }) {
   if (replies) $("talk-choices").replaceChildren(...replies);
   // With nothing to answer (the narrator alone, or an exchange at its end) the box
   // shows one Continue, bottom left, and nothing else (owner, Oct 27, 6:20 PM); with a
-  // reply to pick, Say nothing and Leave conversation, bottom right (owner, Dec 28).
+  // reply to pick, Say nothing and Leave conversation, bottom right.
   $("talk").classList.toggle("narration", !$("talk-choices").children.length);
 }
 

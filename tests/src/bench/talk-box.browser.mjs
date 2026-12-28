@@ -4,8 +4,8 @@
 // drawn place played week by week, the first beat with nothing to answer shows
 // one Continue at the bottom left of the talk box and no other control, and
 // Continue moves the game on. A conversation shows its replies and no Continue, with Say nothing and
-// Leave conversation side by side in the bottom right corner (owner, Dec 28: "Those should be two
-// buttons. Those should be two distinct things"): the first keeps the talk open, the second ends it.
+// Leave conversation side by side in the bottom right corner, beside the
+// last reply and never over its words: the first keeps the talk open, the second ends it.
 // Run against a fresh bench: node tests/src/bench/talk-box.browser.mjs [screenshot-dir]
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
@@ -91,6 +91,34 @@ try {
       "the two are not in the bottom right corner",
     );
     assert.deepEqual([say.height, leave.height].map(Math.round), [34, 34]);
+    // They share the last reply's row, or the row under a reply too long to share: tried with the
+    // reply as it is and at every length up to three rows, since a talk may not hold a long one.
+    const faults = await page
+      .locator("#talk-choices .reply")
+      .last()
+      .evaluate((reply) => {
+        const own = reply.textContent;
+        const found = [];
+        for (let words = 0; words <= 40; words += 1) {
+          reply.textContent = own + " and more".repeat(words);
+          const say = document
+            .getElementById("talk-silent")
+            .getBoundingClientRect();
+          const text = document.createRange();
+          text.selectNodeContents(reply);
+          if (
+            [...text.getClientRects()].some(
+              (line) => line.right > say.left && line.bottom > say.top + 1,
+            )
+          )
+            found.push(`${words} words longer: covered`);
+          if (Math.abs(reply.getBoundingClientRect().bottom - say.bottom) > 6)
+            found.push(`${words} words longer: not on the reply's last row`);
+        }
+        reply.textContent = own;
+        return found;
+      });
+    assert.deepEqual(faults, []);
   };
   // The narrator speaks first and alone; Continue, then the person (owner,
   // Oct 28 sitting, 36).

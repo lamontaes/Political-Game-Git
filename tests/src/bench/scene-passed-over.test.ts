@@ -4,9 +4,8 @@ import { drawPlace } from "../../../scripts/core2-year/place";
 import { benchRequest, benchWorld } from "../../../src/bench/handler";
 
 // Say nothing and Leave conversation are offered in every scene that asks the
-// player for a reply (owner, Dec 28: "Those should be two buttons. Those should
-// be two distinct things."). Neither is a reply: the scene is over for its
-// moment, no reply is on record, and the same scene is not put to the player
+// player for a reply, and they are two different things. Neither is a reply: the scene is over for its
+// moment, no reply is on record, which of the two it was is kept, and the same scene is not put to the player
 // again. A place drawn from all 56; days are played until a scene asks for a
 // reply.
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(10).toString("hex");
@@ -77,9 +76,16 @@ it("a scene met with silence, or walked out of, is over with no reply on record"
       [...core.eventIds].filter((id) =>
         id.startsWith(`scene-reply:${scene.momentId}:`),
       );
-    const passed = await ask("POST", `/api/story/pass?${q(scene)}`);
+    const passed = await ask(
+      "POST",
+      `/api/story/pass?${q({ ...scene, by: "leaving" })}`,
+    );
     expect(passed.status, `${where}: ${JSON.stringify(passed)}`).toBe(200);
     expect(replies(), where).toEqual([]);
+    const unsaid = await ask("POST", `/api/story/pass?${q(scene)}`);
+    expect(unsaid.status, `${where}: passed over with no way named`).not.toBe(
+      200,
+    );
     const after = await ask(
       "GET",
       `/api/story?${q({ momentId: scene.momentId })}`,

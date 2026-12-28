@@ -369,9 +369,7 @@ export function purposeScene(
     options.typeKey
       ? row.unit === options.typeKey
       : !options.next ||
-        !(
-          entry.answered?.includes(row.unit) || entry.passed?.includes(row.unit)
-        ),
+        !(entry.answered?.includes(row.unit) || entry.passed?.[row.unit]),
   );
   let skipped: PurposeSceneResult | null = null;
   for (const { unit, moment: about, binding } of chosen) {
@@ -3828,11 +3826,15 @@ export function endingStrainHours(
  * scene is over for its moment, with no reply on record. A decision that
  * stays open until it is answered stays open.
  */
-export function passScene(entry: ScheduleEntry, unit: string): void {
+export function passScene(
+  entry: ScheduleEntry,
+  unit: string,
+  by: "silence" | "leaving",
+): void {
   if (!entry.bindings.some((binding) => binding.typeKey === unit))
     throw new Error(`The moment staged no ${unit}.`);
-  if (TYPES.get(unit)?.openDecision || entry.passed?.includes(unit)) return;
-  entry.passed = [...(entry.passed ?? []), unit];
+  if ((TYPES.get(unit) as SituationType | undefined)?.openDecision || entry.passed?.[unit]) return;
+  entry.passed = { ...entry.passed, [unit]: by };
 }
 
 /**
