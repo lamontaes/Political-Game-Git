@@ -1,8 +1,9 @@
 /**
  * A state act passed in 2025 takes effect a set time after its session ends
  * where its state's rule says so (pool item world-session-calendar-2025-ends):
- * the session's published 2025 adjournment, else the limit its law sets,
- * else the median last day of the places read that year, labeled. Played in
+ * the limit its law sets, else the days the world's legislature adjourns its
+ * sessions that year, else the median last day of the places whose law sets
+ * one, labeled. Played in
  * a place drawn from all 56 whose state counts from the session's end; the
  * state legislature passes its own acts at the session's end
  * (world-legislating), and each act's law row is checked by id.
@@ -126,15 +127,17 @@ it(`a state act passed in 2025 takes effect from its session's 2025 end, seed ${
       tried.push(`${where}: the ${stateKey} legislature passed no act`);
       continue;
     }
-    // The session's 2025 end as recorded: published, else its law's limit,
-    // else the labeled median of the places read.
+    // The session's 2025 end: its law's limit, else the days the world's
+    // legislature adjourned, else the labeled median of the places read.
     const row = ends[stateKey];
-    const published = row?.adjourned?.["2025"]?.dates;
     const known = row
       ? knownSessionEnds({ ...row, estimated: !!row.estimated }, 2025)
       : null;
+    const held = sessionWindows(stateKey, 2025)
+      .map((w) => w.adjournAt)
+      .filter((date) => /^\d{4}-\d{2}-\d{2}$/.test(date));
     const sessionEndsOf = [
-      ...(known ?? medianSessionEnd(endRows, 2025)),
+      ...(known ?? (held.length ? held : medianSessionEnd(endRows, 2025))),
     ].sort();
     // The end of the session each act passed in: the first on or after it,
     // else the last (a special session that sat later has its own end).
@@ -154,13 +157,13 @@ it(`a state act passed in 2025 takes effect from its session's 2025 end, seed ${
       const fromEnd = counted(endFor(act.retrieved));
       const want = fromEnd > act.retrieved ? fromEnd : counted(act.retrieved);
       expect(act.effectiveDate, `${where}: ${act.id}`).toBe(want);
-      if (!known && fromEnd > act.retrieved)
+      if (!known && !held.length && fromEnd > act.retrieved)
         expect(act.source, `${where}: ${act.id} estimate label`).toContain(
           row!.estimated!,
         );
     }
     process.stdout.write(
-      `session-end-effective: ${where}: ${stateKey} first act's session ended ${sessionEnd} (${published ? "published" : known ? "its law's limit" : "median, estimated"}); ${acts.length} acts, first ${acts[0]!.id} enacted ${acts[0]!.retrieved}, effective ${acts[0]!.effectiveDate}; passed over: ${tried.join("; ") || "none"}\n`,
+      `session-end-effective: ${where}: ${stateKey} first act's session ended ${sessionEnd} (${known ? "its law's limit" : held.length ? "the world's legislature adjourned" : "median, estimated"}); ${acts.length} acts, first ${acts[0]!.id} enacted ${acts[0]!.retrieved}, effective ${acts[0]!.effectiveDate}; passed over: ${tried.join("; ") || "none"}\n`,
     );
     return;
   }
@@ -169,7 +172,7 @@ it(`a state act passed in 2025 takes effect from its session's 2025 end, seed ${
   );
 }, 1_200_000);
 
-it("a state with no published 2025 end counts from its law's limit, else the labeled median", () => {
+it("a state counts from its law's limit, else the labeled median when its legislature sits all year", () => {
   // Missouri's law ends the session on May 30; its 2025 acts took effect
   // 90 days later, on August 28.
   expect(stateActEffectiveDate("US-MO", "2025-05-10")?.date).toBe("2025-08-28");
@@ -180,34 +183,27 @@ it("a state with no published 2025 end counts from its law's limit, else the lab
   expect(michigan.cite).toContain(ends["US-MI"]!.estimated!);
 });
 
-it("an act of Maine's 2025 special session counts from that session's end, not the regular session's", () => {
-  // The First Regular Session adjourned March 21, 2025; the First Special
-  // Session sat March 25 to June 25 (legislature.maine.gov/house/). Maine
-  // counts 90 days after adjournment, so the 91st day is the first in force.
-  expect(stateActEffectiveDate("US-ME", "2025-03-10")?.date).toBe("2025-06-20");
-  expect(stateActEffectiveDate("US-ME", "2025-04-15")?.date).toBe("2025-09-24");
-  expect(stateActEffectiveDate("US-ME", "2025-06-18")?.date).toBe("2025-09-24");
-  // A year with no published adjournment counts from the statute's own day,
-  // the third Wednesday in June of an odd year: June 16, 2027.
+it("a Maine act counts from the day its law ends the session", () => {
+  // Maine's law ends the first regular session on the third Wednesday in
+  // June of an odd year (June 18, 2025; June 16, 2027) and counts 90 days
+  // after adjournment, so the 91st day is the first in force.
+  expect(stateActEffectiveDate("US-ME", "2025-03-10")?.date).toBe("2025-09-17");
+  expect(stateActEffectiveDate("US-ME", "2025-06-18")?.date).toBe("2025-09-17");
   expect(stateActEffectiveDate("US-ME", "2027-04-15")?.date).toBe("2027-09-15");
 });
 
-it("a Maine act passed in the regular session and signed after it counts from that session's end", () => {
-  // Passed March 20, 2025, the day before the regular session adjourned, and
-  // signed March 26, while the special session sat: it is a regular-session
-  // act, in force June 20, not September 24.
-  expect(stateActEffectiveDate("US-ME", "2025-03-26", "2025-03-20")?.date).toBe(
-    "2025-06-20",
-  );
-  // Passed in the special session, signed the week after it adjourned.
-  expect(stateActEffectiveDate("US-ME", "2025-07-02", "2025-06-24")?.date).toBe(
-    "2025-09-24",
+it("a Maine act passed in the session and signed after it counts from that session's end", () => {
+  // Passed June 17, 2025, the day before the session ends, and signed
+  // June 24: in force September 17, counted from the session's end.
+  expect(stateActEffectiveDate("US-ME", "2025-06-24", "2025-06-17")?.date).toBe(
+    "2025-09-17",
   );
 });
 
 it(`a bill held on the governor's desk takes effect from the session it passed in, seed ${seed}`, () => {
-  // Through the game's own desk: a Maine bill passes on March 20, 2025, waits
-  // for the governor's signature, and is signed on March 26.
+  // Through the game's own desk: a Maine bill passes on June 17, 2025, the
+  // day before the session ends, waits for the governor's signature, and is
+  // signed on June 24.
   setBookkeeping(false);
   let place = drawPlace(`${seed}:desk:0`, "session-end-desk");
   for (let draw = 1; place.state !== "US-ME" && draw < 2000; draw += 1)
@@ -217,7 +213,7 @@ it(`a bill held on the governor's desk takes effect from the session it passed i
     buildPopulation({
       seed: place.seed,
       placeKey: place.key,
-      startedAt: "2025-03-20",
+      startedAt: "2025-06-17",
       minimumPeople: 100,
     }),
   );
@@ -244,22 +240,22 @@ it(`a bill held on the governor's desk takes effect from the session it passed i
       }),
     ],
   });
-  // Passed on March 20 and held on the desk (edge fixture: the staged desk,
+  // Passed on June 17 and held on the desk (edge fixture: the staged desk,
   // the played year above is the acceptance).
   const held = {
     ...drafted,
     status: "awaiting-signature",
-    passedOn: "2025-03-20",
+    passedOn: "2025-06-17",
   } as const;
   api
     .moduleState(LEGISLATURE_MODULE_ID)
     .table("bills")
     .put(held as unknown as ModuleRow);
-  core.date = makeIsoDate("2025-03-26");
+  core.date = makeIsoDate("2025-06-24");
   const rule = effectiveRule(api, held);
   expect(rule.state, place.name).toBe(true);
-  expect(rule.date, `${place.name}: ${held.id}`).toBe("2025-06-20");
+  expect(rule.date, `${place.name}: ${held.id}`).toBe("2025-09-17");
   process.stdout.write(
-    `session-end desk: ${place.name} (${place.key}), seed ${place.seed}: ${held.id} passed 2025-03-20, signed 2025-03-26, effective ${rule.date} (${rule.cite})\n`,
+    `session-end desk: ${place.name} (${place.key}), seed ${place.seed}: ${held.id} passed 2025-06-17, signed 2025-06-24, effective ${rule.date} (${rule.cite})\n`,
   );
 });

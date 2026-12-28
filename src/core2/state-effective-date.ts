@@ -2,10 +2,11 @@
  * When a state act with no date of its own takes effect: each state's
  * researched default rule (`data/research/laws/local-starting-law/state-effective-dates.json`,
  * from constitutions and codes) through the lifted `stateStatuteOperativeAt`,
- * counting from the session's end where the rule does
- * (`data/research/laws/state-session-calendars.json`): the published
- * adjournment for the year, else the limit the place's law sets, else the
- * median last day of the places read that year, labeled as an estimate.
+ * counting from the session's end where the rule does: the limit the
+ * place's law sets (`data/research/laws/state-session-calendars.json`,
+ * sessionEnds), else the end of each session the world's legislature holds
+ * that year (state-session-calendar), else the median of the places whose
+ * law sets one, labeled as an estimate.
  */
 import rules from "../../data/research/laws/local-starting-law/state-effective-dates.json" with { type: "json" };
 import sessions from "../../data/research/laws/state-session-calendars.json" with { type: "json" };
@@ -16,6 +17,7 @@ import {
   type SessionEndRow,
   type StatuteEffectiveRule,
 } from "../rules/laws/effective-date";
+import { sessionYear } from "./modules/bodies-reads";
 
 const ruleByState = (
   rules as unknown as {
@@ -37,6 +39,16 @@ const sessionEndRows = Object.values(sessionEnds).map((row): SessionEndRow => ({
   ...row,
   estimated: !!row.estimated,
 }));
+
+/** The days the world's legislature adjourns its sessions in a year; none for a body that sits all year. */
+function heldSessionEnds(stateKey: string, year: number): readonly string[] {
+  const row = sessionYear(stateKey, year);
+  if (!row?.meets) return [];
+  return row.windows
+    .map((window) => window.adjournAt)
+    .filter((date) => /^\d{4}-\d{2}-\d{2}$/.test(date))
+    .sort();
+}
 
 const SUPPORTED = new Set([
   "days-after-enactment",
@@ -72,6 +84,10 @@ export function stateActEffectiveDate(
         year,
       );
       if (known) return known;
+      // The law sets no day: the session ends when the world's legislature
+      // adjourns it.
+      const held = heldSessionEnds(stateKey, year);
+      if (held.length) return held;
       estimate = end.estimated;
       return medianSessionEnd(sessionEndRows, year);
     },
