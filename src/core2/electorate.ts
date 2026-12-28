@@ -25,6 +25,7 @@ import {
   type CandidateReasons,
   type RaceConditions,
 } from "./electorate-inputs";
+import { wholeShares } from "./kernel/deterministic-math";
 import { interestOf, turnoutRule } from "./turnout";
 import type { ElectoratePlace } from "./electorate-places";
 import { placeStateKey } from "./place-map";
@@ -1103,6 +1104,63 @@ export function countParties(
   };
 }
 
+/** A count can run over its ballots by no more than float dust. */
+const FLOAT_DUST = 1e-9;
+
+/**
+ * Stops a count whose votes come out over what its ballots allow: a ballot
+ * gives a candidate one vote at most, and `seats` votes in all. Fewer is
+ * lawful, because a voter may leave a choice blank.
+ */
+export function requireVotesWithinBallots(
+  votes: Readonly<Record<string, number>>,
+  ballots: number,
+  seats: number,
+  count: string,
+): void {
+  const most = ballots + ballots * FLOAT_DUST;
+  let sum = 0;
+  for (const id of Object.keys(votes)) {
+    sum += votes[id]!;
+    if (!(votes[id]! >= 0 && votes[id]! <= most))
+      throw new Error(
+        `${count}: ${id} has ${votes[id]} votes on ${ballots} ballots`,
+      );
+  }
+  if (!(sum <= most * seats))
+    throw new Error(
+      `${count}: ${sum} votes on ${ballots} ballots for ${seats} ${seats === 1 ? "seat" : "seats"}`,
+    );
+}
+
+/**
+ * A count in whole people: the ballots rounded once, and the votes on them
+ * divided so that they and the choices left blank come to exactly those
+ * ballots' choices (largest remainders, `wholeShares`). Every count of
+ * people who stand for many rounds here, so no candidate's votes are rounded
+ * apart from the ballots they were cast on. A last vote with equal claims to
+ * it is left blank, as a voter leaves one between equals (`countedChoices`),
+ * so candidates who drew even stay even.
+ */
+export function wholeVotes(
+  votes: Readonly<Record<string, number>>,
+  ballots: number,
+  seats: number,
+  count: string,
+): { readonly votes: Record<string, number>; readonly ballots: number } {
+  requireVotesWithinBallots(votes, ballots, seats, count);
+  const ids = Object.keys(votes);
+  const cast = Math.round(ballots);
+  const scale = ballots > 0 ? cast / ballots : 0;
+  const parts = ids.map((id) => votes[id]! * scale);
+  const blank = cast * seats - parts.reduce((sum, n) => sum + n, 0);
+  const whole = wholeShares([...parts, Math.max(0, blank)], "none");
+  return {
+    votes: Object.fromEntries(ids.map((id, i) => [id, whole[i]!])),
+    ballots: cast,
+  };
+}
+
 /**
  * Count places outside the town's counted residents on the same engine:
  * each place's voters are the town's counted voters re-placed on the
@@ -1259,23 +1317,25 @@ export function countPlaces(
       votes[pair!.right] = rightVotes;
       votes[pair!.left] = leftVotes;
     }
-    const exact = { ...votes };
-    for (const id of Object.keys(votes)) {
-      votes[id] = Math.round(votes[id]!);
-      totals[id] = (totals[id] ?? 0) + votes[id]!;
-    }
-    const placeCastRounded = Math.round(placeCast);
-    cast += placeCastRounded;
+    const whole = wholeVotes(
+      votes,
+      placeCast,
+      seats,
+      `The count of ${place.id}`,
+    );
+    for (const id of Object.keys(whole.votes))
+      totals[id] = (totals[id] ?? 0) + whole.votes[id]!;
+    cast += whole.ballots;
     results.push({
       id: place.id,
       name: place.name,
       eligible: place.eligible,
       rightShare: place.rightShare,
-      cast: placeCastRounded,
-      votes,
+      cast: whole.ballots,
+      votes: whole.votes,
       source: place.source,
     });
-    exacts.push(exact);
+    exacts.push(votes);
   }
   return { votes: totals, cast, places: results, exact: exacts };
 }
