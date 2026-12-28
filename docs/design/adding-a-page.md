@@ -79,7 +79,9 @@ It says no when:
 - a paragraph isn't what the writer wrote, or an address points at words that moved
 - the list names a fact nobody described, or has a row nothing asks for
 
-More than four things to say isn't yours to cut. Report it.
+More than four things to say isn't yours to cut. Report it, and leave the page out until somebody decides.
+
+Three pages have one side held back: `B001b`, `O038` and `O039`. Leave them out until that's settled.
 
 ## 6. When a writer changes a page
 
