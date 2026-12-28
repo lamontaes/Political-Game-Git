@@ -43,13 +43,7 @@ A memory kill (exit 137, "Worker exited unexpectedly") is no result. Rerun alone
 
 ## Proving it in the running game
 
-Before you push, commit and run the gate. It runs formatting, lint, types, every guard, the release note and the changed tests, opens a new life when the game changed, and ends with one GATE line and the line for the pull request:
-
-```
-npm run gate
-```
-
-It refuses uncommitted work, and a step that did not run makes the answer no. It does not run browser checks or unchanged tests that use your files; this runs the wider stages planned for them:
+Run the changed files' checks and every guard, once, at the end:
 
 ```
 node .claude/skills/verify/scripts/verify.mjs
@@ -83,7 +77,7 @@ For an engine change, run a year in `buildBenchWorld(seed, gameStartDate(), { tw
 - Never give vitest or eslint a file list that can be empty, because with no files each runs the whole repository. Print the list first.
 - `npm run typecheck` is the type check. A bare `npx tsc` reads the wrong project and can print nothing. Test files are not typechecked, so search them when you rename or remove a field.
 - `npm run release:check` needs history. If it can't find a commit, run `git fetch --unshallow --filter=blob:none origin main`.
-- `npm run guards` reads tracked files, so stage new ones first. It takes about 90 seconds on a four-core cloud session; `npm run guards -- <id> <id>` runs some.
+- `npm run guards` reads tracked files, so stage new ones first. It takes about 11 minutes in one run; `npm run guards -- <id> <id>` runs some, and three groups side by side take about 4.
 - `npm run pool` writes to main by checking out a temporary branch in your tree, so commit first and never run it beside a test.
 - A pull request body written in a shell goes through a quoted heredoc, or the shell runs every command it names.
 

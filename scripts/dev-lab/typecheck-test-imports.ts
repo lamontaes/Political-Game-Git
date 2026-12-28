@@ -68,14 +68,13 @@ const program = ts.createProgram({
   rootNames: testFiles,
   options: { ...node.options, tsBuildInfoFile: undefined },
 });
-// Only the test files are asked: the game's own files are checked by typecheck.ts.
-const failures = testFiles
-  .flatMap((file) => {
-    const source = program.getSourceFile(file);
-    if (!source) throw new Error(`${file} is not in the program`);
-    return program.getSemanticDiagnostics(source);
-  })
-  .filter((diagnostic) => MODULE_RESOLUTION_CODES.has(diagnostic.code));
+const failures = program
+  .getSemanticDiagnostics()
+  .filter((diagnostic) => MODULE_RESOLUTION_CODES.has(diagnostic.code))
+  .filter(
+    (diagnostic) =>
+      diagnostic.file && testFiles.includes(diagnostic.file.fileName),
+  );
 
 for (const diagnostic of failures) {
   const { line, character } = diagnostic.file!.getLineAndCharacterOfPosition(

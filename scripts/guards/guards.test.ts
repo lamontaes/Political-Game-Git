@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { batchVerdicts, GUARDS, type Guard } from "./index";
+import { GUARDS } from "./index";
 
 describe("the guard list", () => {
   it("runs every test file under tests/guards/", () => {
@@ -71,60 +71,5 @@ describe("the guard list", () => {
     expect(workflow).toMatch(
       /needs:[\s\S]*- guards[\s\S]*guards='\$\{\{ needs\.guards\.result \}\}'/,
     );
-  });
-});
-
-describe("guards that share one Vitest process", () => {
-  const guard = (id: string, file: string): Guard => ({
-    id,
-    rule: "",
-    readMore: "",
-    command: ["npx", "vitest", "run", file],
-  });
-  const one = guard("one", "tests/guards/one.test.ts");
-  const folder = guard("folder", "tests/guards/english/");
-  const verdicts = (rows: { file: string; passed: boolean }[]) =>
-    batchVerdicts(
-      [one, folder],
-      rows,
-      "log",
-      rows.length && rows.every((row) => row.passed) ? 0 : 1,
-    ).map((v) => v.passed);
-
-  it("fails only the guard whose own file failed", () => {
-    expect(
-      verdicts([
-        { file: "tests/guards/one.test.ts", passed: true },
-        { file: "tests/guards/english/a.test.ts", passed: true },
-        { file: "tests/guards/english/b.test.ts", passed: false },
-      ]),
-    ).toEqual([true, false]);
-  });
-
-  it("fails a guard whose file gave no result, and every guard when the run died", () => {
-    expect(
-      verdicts([{ file: "tests/guards/one.test.ts", passed: true }]),
-    ).toEqual([true, false]);
-    expect(verdicts([])).toEqual([false, false]);
-  });
-
-  it("fails every guard, and says why, when the run exits red with every file passed", () => {
-    const rows = [
-      { file: "tests/guards/one.test.ts", passed: true },
-      { file: "tests/guards/english/a.test.ts", passed: true },
-    ];
-    const read = (code: number | null) =>
-      batchVerdicts([one, folder], rows, "Unhandled Rejection", code).map(
-        (v) => [v.passed, v.output],
-      );
-    expect(read(0)).toEqual([
-      [true, ""],
-      [true, ""],
-    ]);
-    for (const code of [1, null])
-      expect(read(code)).toEqual([
-        [false, "Unhandled Rejection"],
-        [false, "Unhandled Rejection"],
-      ]);
   });
 });
