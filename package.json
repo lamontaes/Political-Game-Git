@@ -44,6 +44,7 @@
     "opening:every-locality": "node --max-old-space-size=8192 --expose-gc --import tsx scripts/opening-every-locality.ts",
     "new-game-check": "node --max-old-space-size=8192 --import tsx scripts/new-game-check.ts",
     "zero-dice": "node scripts/zero-dice-guard.mjs",
+    "gate": "node scripts/local-gate.mjs",
     "guards": "node --import tsx scripts/guards/index.ts",
     "ui-look": "node tests/src/bench/ui-look.browser.mjs",
     "zero-real-data": "NODE_OPTIONS=--max-old-space-size=12288 vitest run tests/src/core2/realistic-not-real.test.ts",
