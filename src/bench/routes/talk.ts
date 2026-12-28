@@ -10,6 +10,7 @@ import {
   sayNothing,
   noteSceneHeard,
 } from "../../director/conversation";
+import { noteTalk, talkStart } from "../../director/talks";
 import { parameter } from "../../core2/parameters";
 import type { PersonId } from "../../core2/types";
 import { composeJournal } from "../../director/journal";
@@ -133,6 +134,18 @@ export const talkRoutes: readonly Route[] = [
         send(200, null);
         return;
       }
+      state.talkStart = talkStart(
+        requireCore(),
+        state.player.personId as PersonId,
+        otherId as PersonId,
+        {
+          date: requireCore().date,
+          minuteOfDay:
+            minuteOfDay ??
+            togetherNow(requireCore(), state.player.personId as PersonId)
+              .minuteOfDay,
+        },
+      );
       // The player talked with them: the two have met (the encounters
       // engine's meeting, through the director's one entry for it).
       meetOverTalk(requireCore(), state.conversation);
@@ -154,6 +167,9 @@ export const talkRoutes: readonly Route[] = [
           state.conversation,
           url.searchParams.get("key") ?? "",
         );
+        if (state.talkStart)
+          noteTalk(requireCore(), state.conversation.playerId, state.talkStart);
+        state.talkStart = undefined;
       } catch (error) {
         // A press of a reply the talk has already moved past (a second press
         // that was in flight with the first, or a button from an older beat) is
@@ -215,6 +231,7 @@ export const talkRoutes: readonly Route[] = [
         ? (talkView(state.conversation)?.lines.length ?? 0)
         : 0;
       state.conversation = undefined;
+      state.talkStart = undefined;
       const parameters = requireCore().data.parameters;
       // The opening evening comes before the player's first morning, and the
       // clock has not started: a talk then is part of that evening and holds

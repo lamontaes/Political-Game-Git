@@ -1,0 +1,115 @@
+/**
+ * Who the player has talked to: how many times, and the day and the minute of
+ * the last one. One row for each person the player has said something to.
+ *
+ * A talk counts once the player says something in it. Seeing somebody, or
+ * being spoken to and saying nothing back, writes nothing here.
+ */
+import { daysBetweenText } from "../core2/kernel/dates";
+import { P } from "../core2/parameters";
+import { coreAPI } from "../core2/state";
+import type { CoreAPI, CoreModule, CoreState, PersonId } from "../core2/types";
+import { relationFacts } from "./relation-facts";
+import rules from "./data/talk-record.json" with { type: "json" };
+
+export const TALKS_MODULE_ID = "talks";
+const { zero, one } = P;
+
+export interface TalkRow {
+  readonly id: string;
+  readonly playerId: PersonId;
+  readonly otherId: PersonId;
+  /** They already knew each other when the first of these talks started. */
+  readonly knewBefore: boolean;
+  /** How many talks they've had. */
+  readonly times: number;
+  /** When the last one started. */
+  readonly lastDate: string;
+  readonly lastMinute: number;
+  /** How many have come one right after another, up to the last one. */
+  readonly running: number;
+}
+
+/** When a talk starts. */
+export interface TalkTime {
+  readonly date: string;
+  readonly minuteOfDay: number;
+}
+
+export const talksModule: CoreModule = {
+  id: TALKS_MODULE_ID,
+  state: { schemaVersion: one, tables: { talks: {} } },
+};
+
+const table = (api: CoreAPI) => api.moduleState(TALKS_MODULE_ID).table("talks");
+const rowId = (playerId: PersonId, otherId: PersonId) =>
+  `talks:${playerId}:${otherId}`;
+
+/** What's kept of the player's talks with somebody; none when they've had none. */
+export function talksWith(
+  core: Readonly<CoreState>,
+  playerId: PersonId,
+  otherId: PersonId,
+): TalkRow | undefined {
+  return table(coreAPI(core as CoreState)).get(
+    rowId(playerId, otherId),
+  ) as unknown as TalkRow | undefined;
+}
+
+/** Minutes from the start of their last talk to now. */
+export function minutesSinceTalk(row: TalkRow, now: TalkTime): number {
+  return (
+    daysBetweenText(row.lastDate, now.date) * P.hoursPerDay * P.minutesPerHour +
+    now.minuteOfDay -
+    row.lastMinute
+  );
+}
+
+/** Whether they were just talking, and one of them has come back. */
+export const justTalked = (row: TalkRow, now: TalkTime): boolean =>
+  minutesSinceTalk(row, now) <= rules.againWithinMinutes;
+
+/** A talk as it opens: when, and whether they knew the player before it. */
+export interface TalkStart {
+  readonly otherId: PersonId;
+  readonly at: TalkTime;
+  readonly knewBefore: boolean;
+}
+
+/** Whether somebody knows the player, from their records or from a talk. */
+export const knowsPlayer = (
+  core: Readonly<CoreState>,
+  playerId: PersonId,
+  otherId: PersonId,
+): boolean => relationFacts(core, playerId, otherId).acquainted;
+
+/** Read as a talk opens, before the talk itself makes the two known. */
+export const talkStart = (
+  core: Readonly<CoreState>,
+  playerId: PersonId,
+  otherId: PersonId,
+  at: TalkTime,
+): TalkStart => ({
+  otherId,
+  at,
+  knewBefore: knowsPlayer(core, playerId, otherId),
+});
+
+/** Keeps the talk, the first time the player says something in it. */
+export function noteTalk(
+  core: CoreState,
+  playerId: PersonId,
+  { otherId, at, knewBefore }: TalkStart,
+): void {
+  const had = talksWith(core, playerId, otherId);
+  table(coreAPI(core)).put({
+    id: rowId(playerId, otherId),
+    playerId,
+    otherId,
+    knewBefore: had?.knewBefore ?? knewBefore,
+    times: (had?.times ?? zero) + one,
+    lastDate: at.date,
+    lastMinute: at.minuteOfDay,
+    running: had && justTalked(had, at) ? had.running + one : one,
+  });
+}

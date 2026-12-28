@@ -291,6 +291,18 @@ export interface Director {
   ): string | undefined;
 }
 
+/** Where and when the player and the people around them are. */
+export interface Together {
+  /** Out on a campaign day, with the people it met. */
+  readonly outing: boolean;
+  /** The meeting in session they are both in, by its record. */
+  readonly meetingId?: string;
+  /** The home, workplace or visited place whose room they are in, by its record. */
+  readonly roomId?: string;
+  readonly date: string;
+  readonly minuteOfDay: number;
+}
+
 /** When, and in which room, the player and someone are together. */
 export interface MeetingAt {
   readonly date: IsoDate;

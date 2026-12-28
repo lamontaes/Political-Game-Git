@@ -1,0 +1,6 @@
+{
+  "about": "How the record of who the player has talked to (src/director/talks.ts) is read for the writers' pages. The page H002 gives each in words: `againWithinMinutes` is its \"It's been a few minutes\", counted from the start of the last talk, so it leaves room for that talk's own length; `littleAtMost` is its \"They've met you once or twice\"; `longAgoDays` is its \"It's been months, or it's been years\". The minutes and the days are pacing choices, not measured.",
+  "againWithinMinutes": 30,
+  "littleAtMost": 2,
+  "longAgoDays": 60
+}

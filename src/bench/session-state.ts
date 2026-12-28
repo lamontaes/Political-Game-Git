@@ -15,7 +15,9 @@ import { playerNowV1 } from "../core2/player-stops-v1";
 import { visitPlace } from "./places";
 import { meetingSceneView, waitingPeople } from "./office";
 import { type CampaignOuting, outingScene } from "./campaign";
-import { tapOpens, type Together } from "./meeting-reason";
+import type { TalkStart } from "../director/talks";
+import type { Together } from "../director/ledger";
+import { tapOpens } from "./meeting-reason";
 import {
   type BenchScene,
   benchScene,
@@ -39,6 +41,8 @@ export interface ServerState {
   /** Visits to the title since the server started; each moves the scene on. */
   titleVisits: number;
   conversation: Conversation | undefined;
+  /** The open talk's start, until the player says something in it (director/talks.ts). */
+  talkStart: TalkStart | undefined;
   filingVisit: BenchFilingVisit | undefined;
   /**
    * The place the player went to and the day they went: they are there until
@@ -77,6 +81,7 @@ export const state: ServerState = {
   placeName: "",
   titleVisits: 0,
   conversation: undefined,
+  talkStart: undefined,
   filingVisit: undefined,
   visit: undefined,
   outing: undefined,

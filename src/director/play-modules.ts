@@ -22,6 +22,7 @@ import { speechModule } from "../core2/modules/health";
 import { viewsModule } from "../core2/modules/views";
 import type { CoreData, CoreModule } from "../core2/types";
 import { beliefsModule } from "./conversation";
+import { talksModule } from "./talks";
 
 /** The core data the people engines need (drives' actions and parameters, the newborn tier). */
 export function peopleData(data: CoreData = DEFAULT_DATA): CoreData {
@@ -43,5 +44,6 @@ export function peopleModules(): CoreModule[] {
     movesModule,
     partnershipsModule,
     beliefsModule,
+    talksModule,
   ];
 }
