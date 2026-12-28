@@ -261,8 +261,8 @@ export function scanBlank(panelSelector) {
  * Rule 1, text clipped at a box's edge (Impeccable: "text-overflow", content cut by a clipping
  * ancestor). A line of text that is partly inside a scroller or a clipping box and partly cut by its
  * edge: a list whose last row shows its top half ("FAILED" at the foot of Bills). A line wholly
- * scrolled out of sight is not a hit, and a one-line truncation with an ellipsis is meant.
- * Returns one row per clipping box that cuts a line, keyed by the box's selector.
+ * scrolled out of sight is not a hit, in its own list or in a box around that list, and a one-line
+ * truncation with an ellipsis is meant. Returns one row per clipping box that cuts a line, keyed by the box's selector.
  */
 export function scanClipped(panelSelector) {
   const root = document.querySelector(panelSelector);
@@ -289,7 +289,7 @@ export function scanClipped(panelSelector) {
     if (!el || !el.checkVisibility()) continue;
     const range = document.createRange();
     range.selectNodeContents(t);
-    const lines = [...range.getClientRects()].filter(
+    let lines = [...range.getClientRects()].filter(
       (r) => r.width > 2 && r.height > 4,
     );
     if (!lines.length) continue;
@@ -326,6 +326,17 @@ export function scanClipped(panelSelector) {
             });
           }
         }
+        // A line this list can scroll to is off the screen until then, so no box around the list
+        // cuts it. A box that cannot scroll has lost the line, so the boxes around it still count.
+        const down =
+          /auto|scroll/.test(s.overflowY) && a.scrollHeight > a.clientHeight;
+        const across =
+          /auto|scroll/.test(s.overflowX) && a.scrollWidth > a.clientWidth;
+        lines = lines.filter(
+          (r) =>
+            !(down && (r.top >= bottom - 1 || r.bottom <= top + 1)) &&
+            !(across && (r.left >= right - 1 || r.right <= left + 1)),
+        );
       }
       if (a === root) break;
     }
