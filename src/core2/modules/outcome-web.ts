@@ -570,7 +570,7 @@ function effectOf(r: Reading, link: WebLink): number | null {
     causeAt(r, link.from, r.index) === baseline
   )
     return 0;
-  let effect = linkEffect(link, sizeIn(link, r.stateKey), value, baseline);
+  let effect = linkEffect(link, sizeIn(link), value, baseline);
   if (link.moderator) {
     const level = causeAt(r, link.moderator.measure, index);
     if (level === null)

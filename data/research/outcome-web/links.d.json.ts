@@ -172,48 +172,6 @@ declare const data: {
       quote: string;
       estimatedFrom?: string;
     }[];
-    sizeByPlace?: {
-      "US-TN": {
-        size: number;
-        range: number[];
-      };
-      "US-FL": {
-        size: number;
-        range: number[];
-      };
-      "US-AL": {
-        size: number;
-        range: number[];
-      };
-      "US-AZ": {
-        size: number;
-        range: number[];
-      };
-      "US-MS": {
-        size: number;
-        range: number[];
-      };
-      "US-KY": {
-        size: number;
-        range: number[];
-      };
-      "US-VA": {
-        size: number;
-        range: number[];
-      };
-      "US-DE": {
-        size: number;
-        range: number[];
-      };
-      "US-WY": {
-        size: number;
-        range: number[];
-      };
-      "US-IA": {
-        size: number;
-        range: number[];
-      };
-    };
     ceiling?: number;
     consumed?: boolean;
   }>;
