@@ -416,17 +416,23 @@ export function batchVerdicts(
   guards: readonly Guard[],
   results: readonly FileResult[],
   output: string,
+  code: number | null,
 ): Verdict[] {
+  // Vitest exits red on an unhandled error although every file passed, and
+  // names no file for it, so no guard in the run can be called a pass.
+  const unexplained = code !== 0 && results.every((row) => row.passed);
   return guards.map((guard) => {
     const own = vitestBatch(guard.command)!.files.map((named: string) =>
       results.filter((row) =>
         named.endsWith("/") ? row.file.startsWith(named) : row.file === named,
       ),
     );
-    const passed = own.every(
-      (rows: FileResult[]) =>
-        rows.length > 0 && rows.every((row) => row.passed),
-    );
+    const passed =
+      !unexplained &&
+      own.every(
+        (rows: FileResult[]) =>
+          rows.length > 0 && rows.every((row) => row.passed),
+      );
     return { guard, passed, output: passed ? "" : output };
   });
 }
@@ -455,7 +461,7 @@ async function runBatch(guards: readonly Guard[]): Promise<Verdict[]> {
   const report = path.join(directory, "report.json");
   try {
     const files = guards.flatMap((guard) => vitestBatch(guard.command)!.files);
-    const { output } = await run([
+    const { code, output } = await run([
       ...vitest(...files),
       "--reporter=default",
       "--reporter=json",
@@ -472,7 +478,7 @@ async function runBatch(guards: readonly Guard[]): Promise<Verdict[]> {
           passed: row.status === "passed",
         }))
       : [];
-    return batchVerdicts(guards, rows, output);
+    return batchVerdicts(guards, rows, output, code);
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
