@@ -72,7 +72,11 @@
     "them.lost-job": "Their last job ended by a layoff and they hold none.",
     "town.one-party": "Every past race on record for a seat covering the town was won by one party.",
     "town.one-party-is-presidents": "That party is the President's.",
-    "address.before-evening": "address:airs-at-minute on the address record is before six in the evening."
+    "address.before-evening": "address:airs-at-minute on the address record is before six in the evening.",
+    "them.grown": "The age on their record is eighteen or over.",
+    "them.school-age-child": "The age on their record is eight to eleven.",
+    "you.saw-address": "The player is a witness on the address record.",
+    "them.no-view-of-address": "The game keeps no view of theirs on the address, which the page says is the same as not being sure."
   },
   "fills": {
     "you.name": "The player's name.",
@@ -103,7 +107,8 @@
     "president.one-thing-said": "The `about` of a point of address:said on that day's address record.",
     "president.first-asked-about": "The `about` of the first policy point the President was for, from the same record.",
     "town.state-name": "The name of the player's state.",
-    "storm.month": "The month of that storm row."
+    "storm.month": "The month of that storm row.",
+    "them.friend-name": "The first name of a person they have a friend tie with."
   },
   "subjects": {
     "B008c:44#25e426c4": "budget-line:highways",
@@ -1485,6 +1490,857 @@
       "says": "They pick up their phone, or a plate, and that's the end of it.",
       "at": ["O101:713#b509902a"],
       "shown": true
+    },
+    {
+      "says": "(part)",
+      "at": ["O357:49#3363611e"],
+      "needs": [
+        "talk.just-ended",
+        "them.lives-with",
+        "them.grown",
+        "them.saw-address",
+        "!you.saw-address"
+      ]
+    },
+    {
+      "says": "(part)",
+      "at": ["O357:51#88b35247"],
+      "needs": [
+        "talk.just-ended",
+        "them.lives-with",
+        "them.grown",
+        "them.saw-address",
+        "!you.saw-address"
+      ]
+    },
+    {
+      "says": "(part)",
+      "at": ["O357:67#7f99078e"],
+      "needs": [
+        "talk.just-ended",
+        "them.lives-with",
+        "them.grown",
+        "them.saw-address",
+        "!you.saw-address"
+      ]
+    },
+    {
+      "says": "(part)",
+      "at": ["O357:87#e5154a67"],
+      "needs": [
+        "talk.just-ended",
+        "them.lives-with",
+        "them.grown",
+        "them.saw-address",
+        "!you.saw-address"
+      ]
+    },
+    {
+      "says": "(part)",
+      "at": ["O357:94#ecd18c0d"],
+      "needs": [
+        "talk.just-ended",
+        "them.lives-with",
+        "them.grown",
+        "them.saw-address",
+        "!you.saw-address"
+      ]
+    },
+    {
+      "says": "(part)",
+      "at": ["O357:110#f091b2a6"],
+      "needs": [
+        "talk.just-ended",
+        "them.lives-with",
+        "them.grown",
+        "them.saw-address",
+        "!you.saw-address"
+      ]
+    },
+    {
+      "says": "(part)",
+      "at": ["O357:130#0c5f000e"],
+      "needs": [
+        "talk.just-ended",
+        "them.lives-with",
+        "them.grown",
+        "them.saw-address",
+        "!you.saw-address"
+      ]
+    },
+    {
+      "says": "(part)",
+      "at": ["O357:135#a7606447"],
+      "needs": [
+        "talk.just-ended",
+        "them.lives-with",
+        "them.grown",
+        "them.saw-address",
+        "!you.saw-address"
+      ]
+    },
+    {
+      "says": "(part)",
+      "at": ["O357:151#9665cf8d"],
+      "needs": [
+        "talk.just-ended",
+        "them.lives-with",
+        "them.grown",
+        "them.saw-address",
+        "!you.saw-address"
+      ]
+    },
+    {
+      "says": "(part)",
+      "at": ["O357:167#2bec22e7"],
+      "needs": [
+        "talk.just-ended",
+        "them.lives-with",
+        "them.grown",
+        "them.saw-address",
+        "!you.saw-address"
+      ]
+    },
+    {
+      "says": "(part)",
+      "at": ["O357:183#8108a0d3"],
+      "needs": [
+        "talk.next-morning",
+        "them.lives-with",
+        "them.grown",
+        "them.saw-address",
+        "!you.saw-address"
+      ]
+    },
+    {
+      "says": "(part)",
+      "at": ["O357:185#ccb93d4d"],
+      "needs": [
+        "talk.next-morning",
+        "them.lives-with",
+        "them.grown",
+        "them.saw-address",
+        "!you.saw-address"
+      ]
+    },
+    {
+      "says": "(part)",
+      "at": ["O357:202#754ea712"],
+      "needs": [
+        "talk.next-morning",
+        "them.lives-with",
+        "them.grown",
+        "them.saw-address",
+        "!you.saw-address"
+      ]
+    },
+    {
+      "says": "(part)",
+      "at": ["O357:209#1b9c4440"],
+      "needs": [
+        "talk.next-morning",
+        "them.lives-with",
+        "them.grown",
+        "them.saw-address",
+        "!you.saw-address"
+      ]
+    },
+    {
+      "says": "(part)",
+      "at": ["O357:225#b9e113e2"],
+      "needs": [
+        "talk.next-morning",
+        "them.lives-with",
+        "them.grown",
+        "them.saw-address",
+        "!you.saw-address"
+      ]
+    },
+    {
+      "says": "(part)",
+      "at": ["O357:241#6de58daf"],
+      "needs": [
+        "talk.next-morning",
+        "them.lives-with",
+        "them.grown",
+        "them.saw-address",
+        "!you.saw-address"
+      ]
+    },
+    {
+      "says": "(part)",
+      "at": ["O357:258#edff8792"],
+      "needs": ["them.lives-with", "them.school-age-child", "them.saw-address"]
+    },
+    {
+      "says": "(part)",
+      "at": ["O357:260#950e270c"],
+      "needs": ["them.lives-with", "them.school-age-child", "them.saw-address"]
+    },
+    {
+      "says": "(part)",
+      "at": ["O357:265#f6fa33ee"],
+      "needs": ["them.lives-with", "them.school-age-child", "them.saw-address"]
+    },
+    {
+      "says": "(part)",
+      "at": ["O357:281#d7a86f34"],
+      "needs": ["them.lives-with", "them.school-age-child", "them.saw-address"]
+    },
+    {
+      "says": "(part)",
+      "at": ["O357:297#ed7ac5fd"],
+      "needs": ["them.lives-with", "them.school-age-child", "them.saw-address"]
+    },
+    {
+      "says": "(part)",
+      "at": ["O357:315#68b084c0"],
+      "needs": ["them.lives-with", "them.school-age-child", "them.saw-address"]
+    },
+    {
+      "says": "(part)",
+      "at": ["O357:331#95d98b5b"],
+      "needs": ["them.lives-with", "them.school-age-child", "them.saw-address"]
+    },
+    {
+      "says": "(part)",
+      "at": ["O357:338#1182f828"],
+      "needs": ["them.lives-with", "them.school-age-child", "them.saw-address"]
+    },
+    {
+      "says": "(part)",
+      "at": ["O357:355#49614952"],
+      "needs": ["them.lives-with", "them.school-age-child", "them.saw-address"]
+    },
+    {
+      "says": "(part)",
+      "at": ["O357:374#703afed1"],
+      "needs": ["them.lives-with", "them.school-age-child", "them.saw-address"]
+    },
+    {
+      "says": "what you're worried about",
+      "at": ["O357:59#ddba3d2e"],
+      "missing": "What the player is worried about."
+    },
+    {
+      "says": "They sit down.",
+      "at": ["O357:62#6a19d5ad"],
+      "shown": true
+    },
+    {
+      "says": "If they liked it",
+      "at": ["O357:69#d9e649f2"],
+      "missing": "What they thought of the address."
+    },
+    {
+      "says": "If they didn't",
+      "at": ["O357:71#f5d3fc87"],
+      "missing": "What they thought of the address."
+    },
+    {
+      "says": "If they aren't sure",
+      "at": ["O357:73#d9fb363d"],
+      "needs": ["them.no-view-of-address"]
+    },
+    {
+      "says": "the first big thing",
+      "at": ["O357:76#7f50d440"],
+      "fills": "president.first-asked-about"
+    },
+    {
+      "says": "the next one",
+      "at": ["O357:76#7f50d440"],
+      "missing": "The things the address said, in the order of their size."
+    },
+    {
+      "says": "They turn off the light in there.",
+      "at": ["O357:79#fd8317fd"],
+      "shown": true
+    },
+    {
+      "says": "It ends there for now. What you keep: THEY WATCHED IT, AND THEY DIDN'T GET TO SAY.",
+      "at": ["O357:80#94bcc6fa"],
+      "keeps": "speech-night.they-watched-it-and-they-didn-t-get-to-say"
+    },
+    {
+      "says": "They were hoping you'd say something like that.",
+      "at": ["O357:82#907e9fea"],
+      "shown": true
+    },
+    {
+      "says": "If it was really in there, and they saw that part",
+      "at": ["O357:88#cb30a878"],
+      "missing": "What the player is worried about."
+    },
+    {
+      "says": "what was said",
+      "at": ["O357:88#cb30a878"],
+      "fills": "president.one-thing-said"
+    },
+    {
+      "says": "If it wasn't",
+      "at": ["O357:90#e78385c5"],
+      "missing": "What the player is worried about."
+    },
+    {
+      "says": "If they missed that part",
+      "at": ["O357:92#799a2ba9"],
+      "missing": "Which part of the address they saw."
+    },
+    {
+      "says": "Or whatever part they saw.",
+      "at": ["O357:92#799a2ba9"],
+      "missing": "Which part of the address they saw."
+    },
+    {
+      "says": "It ends there for now. What you keep: YOU'LL HAVE TO FIND OUT FROM SOMEBODY ELSE.",
+      "at": ["O357:93#01f6675d"],
+      "keeps": "speech-night.you-ll-have-to-find-out-from-somebody-else"
+    },
+    {
+      "says": "It ends there for now. What you keep: THEY NEVER SAID THE THING YOU WANTED.",
+      "at": ["O357:97#76e90ba1"],
+      "keeps": "speech-night.they-never-said-the-thing-you-wanted"
+    },
+    {
+      "says": "It ends there for now. What you keep: THEY NEVER SAID THE THING YOU WANTED.",
+      "at": ["O357:100#76e90ba1"],
+      "keeps": "speech-night.they-never-said-the-thing-you-wanted"
+    },
+    {
+      "says": "It ends there for now. What you keep: THEY NEVER SAID THE THING YOU WANTED.",
+      "at": ["O357:103#76e90ba1"],
+      "keeps": "speech-night.they-never-said-the-thing-you-wanted"
+    },
+    {
+      "says": "It ends there for now. What you keep: THEY WERE THE ONE WHO WATCHED IT.",
+      "at": ["O357:106#9a00182b"],
+      "keeps": "speech-night.they-were-the-one-who-watched-it"
+    },
+    {
+      "says": "It ends there for now. What you keep: THEY NEVER SAID THE THING YOU WANTED.",
+      "at": ["O357:109#76e90ba1"],
+      "keeps": "speech-night.they-never-said-the-thing-you-wanted"
+    },
+    {
+      "says": "If they liked it",
+      "at": ["O357:112#67f176b7"],
+      "missing": "What they thought of the address."
+    },
+    {
+      "says": "It ends there for now. What you keep: THEY THINK IT'LL HAPPEN.",
+      "at": ["O357:113#fc15ce4f"],
+      "keeps": "speech-night.they-think-it-ll-happen"
+    },
+    {
+      "says": "If they didn't",
+      "at": ["O357:114#6006a472"],
+      "missing": "What they thought of the address."
+    },
+    {
+      "says": "It ends there for now. What you keep: THEY DON'T THINK IT'LL HAPPEN.",
+      "at": ["O357:115#be7d343b"],
+      "keeps": "speech-night.they-don-t-think-it-ll-happen"
+    },
+    {
+      "says": "If they aren't sure",
+      "at": ["O357:116#c68fa7b3"],
+      "needs": ["them.no-view-of-address"]
+    },
+    {
+      "says": "It ends there for now. What you keep: ASK THEM IN A YEAR.",
+      "at": ["O357:117#d69e4ce0"],
+      "keeps": "speech-night.ask-them-in-a-year"
+    },
+    {
+      "says": "They do it. They stand up to do it. It isn't a very good one.",
+      "at": ["O357:119#c9937bdc"],
+      "shown": true
+    },
+    {
+      "says": "It ends there for now. What you keep: YOU GOT IT SECONDHAND.",
+      "at": ["O357:120#4ec6198c"],
+      "keeps": "speech-night.you-got-it-secondhand"
+    },
+    {
+      "says": "It ends there for now. What you keep: YOU GOT IT SECONDHAND.",
+      "at": ["O357:123#4ec6198c"],
+      "keeps": "speech-night.you-got-it-secondhand"
+    },
+    {
+      "says": "It ends there for now. What you keep: YOU ASKED, AND THEN YOU SAID YOU DIDN'T CARE.",
+      "at": ["O357:126#0c7323f1"],
+      "keeps": "speech-night.you-asked-and-then-you-said-you-didn-t-care"
+    },
+    {
+      "says": "It ends there for now. What you keep: YOU GOT IT SECONDHAND.",
+      "at": ["O357:129#4ec6198c"],
+      "keeps": "speech-night.you-got-it-secondhand"
+    },
+    {
+      "says": "If something in it had to do with them",
+      "at": ["O357:131#94373227"],
+      "missing": "Whether anything in the address had to do with them."
+    },
+    {
+      "says": "the thing",
+      "at": ["O357:131#94373227"],
+      "fills": "president.one-thing-said"
+    },
+    {
+      "says": "If nothing did",
+      "at": ["O357:133#a798215c"],
+      "missing": "Whether anything in the address had to do with them."
+    },
+    {
+      "says": "what it'd really do",
+      "at": ["O357:137#00c80711"],
+      "missing": "What a thing said in the address would change for them."
+    },
+    {
+      "says": "It ends there for now. What you keep: THEY SAID IT WAS ABOUT THEM.",
+      "at": ["O357:141#63cd2a65"],
+      "keeps": "speech-night.they-said-it-was-about-them"
+    },
+    {
+      "says": "It ends there for now. What you keep: THEY SAID IT WAS ABOUT THEM.",
+      "at": ["O357:144#63cd2a65"],
+      "keeps": "speech-night.they-said-it-was-about-them"
+    },
+    {
+      "says": "They pick up their glass, and they take it in the other room.",
+      "at": ["O357:146#6d7296f2"],
+      "shown": true
+    },
+    {
+      "says": "It ends there for now. What you keep: YOU TOLD THEM IT WASN'T ABOUT THEM.",
+      "at": ["O357:147#1bad6278"],
+      "keeps": "speech-night.you-told-them-it-wasn-t-about-them"
+    },
+    {
+      "says": "It ends there for now. What you keep: THEY SAID IT WAS ABOUT THEM.",
+      "at": ["O357:150#63cd2a65"],
+      "keeps": "speech-night.they-said-it-was-about-them"
+    },
+    {
+      "says": "It ends there for now. What you keep: IT WAS OKAY, AND NOW IT'S LATE.",
+      "at": ["O357:154#14ac5862"],
+      "keeps": "speech-night.it-was-okay-and-now-it-s-late"
+    },
+    {
+      "says": "It ends there for now. What you keep: IT WAS OKAY, AND NOW IT'S LATE.",
+      "at": ["O357:157#14ac5862"],
+      "keeps": "speech-night.it-was-okay-and-now-it-s-late"
+    },
+    {
+      "says": "It ends there for now. What you keep: IT WAS OKAY, AND NOW IT'S LATE.",
+      "at": ["O357:160#14ac5862"],
+      "keeps": "speech-night.it-was-okay-and-now-it-s-late"
+    },
+    {
+      "says": "It ends there for now. What you keep: IT WAS OKAY, AND NOW IT'S LATE.",
+      "at": ["O357:163#14ac5862"],
+      "keeps": "speech-night.it-was-okay-and-now-it-s-late"
+    },
+    {
+      "says": "If there's no upstairs",
+      "at": ["O357:165#e63b163b"],
+      "missing": "Whether their home has an upstairs."
+    },
+    {
+      "says": "It ends there for now. What you keep: IT WAS OKAY, AND NOW IT'S LATE.",
+      "at": ["O357:166#14ac5862"],
+      "keeps": "speech-night.it-was-okay-and-now-it-s-late"
+    },
+    {
+      "says": "They wait about as long as they can.",
+      "at": ["O357:169#8e1f3433"],
+      "shown": true
+    },
+    {
+      "says": "the biggest thing",
+      "at": ["O357:169#8e1f3433"],
+      "missing": "Which thing in the address was the biggest."
+    },
+    {
+      "says": "It ends there for now. What you keep: THEY WATCHED IT, AND THEY DIDN'T GET TO SAY.",
+      "at": ["O357:173#94bcc6fa"],
+      "keeps": "speech-night.they-watched-it-and-they-didn-t-get-to-say"
+    },
+    {
+      "says": "It ends there for now. What you keep: TELL ME TOMORROW.",
+      "at": ["O357:176#e5a3b263"],
+      "keeps": "speech-night.tell-me-tomorrow"
+    },
+    {
+      "says": "They pick up the remote, and they put it back where it goes.",
+      "at": ["O357:178#bc26307d"],
+      "shown": true
+    },
+    {
+      "says": "It ends there for now. What you keep: THEY WATCHED IT, AND THEY DIDN'T GET TO SAY.",
+      "at": ["O357:179#94bcc6fa"],
+      "keeps": "speech-night.they-watched-it-and-they-didn-t-get-to-say"
+    },
+    {
+      "says": "It ends there for now. What you keep: TELL ME TOMORROW.",
+      "at": ["O357:182#e5a3b263"],
+      "keeps": "speech-night.tell-me-tomorrow"
+    },
+    {
+      "says": "If you'd quit after the first bit",
+      "at": ["O357:188#3c8bda5e"],
+      "missing": "Whether the player started watching and stopped."
+    },
+    {
+      "says": "It ends there for now. What you keep: THEY LAID THERE, AND YOU DON'T KNOW WHY.",
+      "at": ["O357:201#d949f49c"],
+      "keeps": "speech-night.they-laid-there-and-you-don-t-know-why"
+    },
+    {
+      "says": "If they liked it",
+      "at": ["O357:203#391ab9f2"],
+      "missing": "What they thought of the address."
+    },
+    {
+      "says": "what was promised",
+      "at": ["O357:203#391ab9f2"],
+      "fills": "president.first-asked-about"
+    },
+    {
+      "says": "If they didn't",
+      "at": ["O357:205#1b178e48"],
+      "missing": "What they thought of the address."
+    },
+    {
+      "says": "If they aren't sure",
+      "at": ["O357:207#ce1e159b"],
+      "needs": ["them.no-view-of-address"]
+    },
+    {
+      "says": "the thing",
+      "at": ["O357:207#ce1e159b"],
+      "fills": "president.one-thing-said"
+    },
+    {
+      "says": "Use what they'd really want, and somebody who's really there to see.",
+      "at": ["O357:211#b4237ce5"],
+      "missing": "Something they want, and somebody they would take to see it."
+    },
+    {
+      "says": "It ends there for now. What you keep: THEY HAD IT PLANNED TO NEXT SUMMER.",
+      "at": ["O357:212#dbe0424e"],
+      "keeps": "speech-night.they-had-it-planned-to-next-summer"
+    },
+    {
+      "says": "It ends there for now. What you keep: YOU TOLD THEM NOT TO COUNT ON IT.",
+      "at": ["O357:215#411cbc63"],
+      "keeps": "speech-night.you-told-them-not-to-count-on-it"
+    },
+    {
+      "says": "They tell you. It gets shorter while they're telling it.",
+      "at": ["O357:217#2f9ab3e1"],
+      "shown": true
+    },
+    {
+      "says": "It ends there for now. What you keep: IT SOUNDED LIKE MORE LAST NIGHT.",
+      "at": ["O357:218#bbb6458f"],
+      "keeps": "speech-night.it-sounded-like-more-last-night"
+    },
+    {
+      "says": "They stop with the shoe.",
+      "at": ["O357:220#af2d8d80"],
+      "shown": true
+    },
+    {
+      "says": "It ends there for now. What you keep: YOU SAID THEY FALL FOR IT.",
+      "at": ["O357:221#07976c68"],
+      "keeps": "speech-night.you-said-they-fall-for-it"
+    },
+    {
+      "says": "It ends there for now. What you keep: THEY HAD IT PLANNED TO NEXT SUMMER.",
+      "at": ["O357:224#dbe0424e"],
+      "keeps": "speech-night.they-had-it-planned-to-next-summer"
+    },
+    {
+      "says": "It ends there for now. What you keep: YOU TWO AREN'T IT, EITHER.",
+      "at": ["O357:228#a2e479cc"],
+      "keeps": "speech-night.you-two-aren-t-it-either"
+    },
+    {
+      "says": "It ends there for now. What you keep: THEY DIDN'T LIKE THE WAY IT WAS SAID.",
+      "at": ["O357:231#1ddfc6ea"],
+      "keeps": "speech-night.they-didn-t-like-the-way-it-was-said"
+    },
+    {
+      "says": "The thing.",
+      "at": ["O357:233#03b0dfa6"],
+      "fills": "president.one-thing-said"
+    },
+    {
+      "says": "It ends there for now. What you keep: THEY DIDN'T LIKE THE WAY IT WAS SAID.",
+      "at": ["O357:234#1ddfc6ea"],
+      "keeps": "speech-night.they-didn-t-like-the-way-it-was-said"
+    },
+    {
+      "says": "Only if you'd really say so.",
+      "at": ["O357:235#1187a8d4"],
+      "missing": "What the player thinks of the President now."
+    },
+    {
+      "says": "It ends there for now. What you keep: THEY DIDN'T WAKE YOU UP.",
+      "at": ["O357:237#158d8a58"],
+      "keeps": "speech-night.they-didn-t-wake-you-up"
+    },
+    {
+      "says": "It ends there for now. What you keep: THEY DIDN'T LIKE THE WAY IT WAS SAID.",
+      "at": ["O357:240#1ddfc6ea"],
+      "keeps": "speech-night.they-didn-t-like-the-way-it-was-said"
+    },
+    {
+      "says": "Only if there's really something to add up.",
+      "at": ["O357:243#bbf743df"],
+      "missing": "Whether a thing said in the address has a sum to work out for this home."
+    },
+    {
+      "says": "If there isn't",
+      "at": ["O357:243#bbf743df"],
+      "missing": "Whether a thing said in the address has a sum to work out for this home."
+    },
+    {
+      "says": "It ends there for now. What you keep: NEITHER ONE OF YOU KNOWS YET.",
+      "at": ["O357:244#d6baed64"],
+      "keeps": "speech-night.neither-one-of-you-knows-yet"
+    },
+    {
+      "says": "It ends there for now. What you keep: NEITHER ONE OF YOU KNOWS YET.",
+      "at": ["O357:247#d6baed64"],
+      "keeps": "speech-night.neither-one-of-you-knows-yet"
+    },
+    {
+      "says": "It ends there for now. What you keep: YOU SAID YOU'D FIND OUT WHAT IT MEANS.",
+      "at": ["O357:251#b4c59bc7"],
+      "keeps": "speech-night.you-said-you-d-find-out-what-it-means"
+    },
+    {
+      "says": "If you didn't",
+      "at": ["O357:253#e6e75d7b"],
+      "waits": "Whether the player asked, which is the reply just picked."
+    },
+    {
+      "says": "It ends there for now. What you keep: NEITHER ONE OF YOU KNOWS YET.",
+      "at": ["O357:254#d6baed64"],
+      "keeps": "speech-night.neither-one-of-you-knows-yet"
+    },
+    {
+      "says": "It ends there for now. What you keep: NEITHER ONE OF YOU KNOWS YET.",
+      "at": ["O357:257#d6baed64"],
+      "keeps": "speech-night.neither-one-of-you-knows-yet"
+    },
+    {
+      "says": "If they saw the start",
+      "at": ["O357:261#1c5484d3"],
+      "missing": "Which part of the address they saw."
+    },
+    {
+      "says": "If they didn't",
+      "at": ["O357:263#95b6d009"],
+      "missing": "What they thought of the address."
+    },
+    {
+      "says": "They stay there.",
+      "at": ["O357:276#69590f9b"],
+      "shown": true
+    },
+    {
+      "says": "They'd been saving that one.",
+      "at": ["O357:286#b59736e0"],
+      "shown": true
+    },
+    {
+      "says": "They stay there.",
+      "at": ["O357:292#69590f9b"],
+      "shown": true
+    },
+    {
+      "says": "Stop what you're doing.",
+      "at": ["O357:298#a1115036"],
+      "shown": true
+    },
+    {
+      "says": "After supper.",
+      "at": ["O357:303#dbb8f227"],
+      "keeps": "speech-night.told-a-kid-after-supper"
+    },
+    {
+      "says": "They look to see what time it is.",
+      "at": ["O357:304#2697f20e"],
+      "shown": true
+    },
+    {
+      "says": "It ends there for now. What you keep: YOU TOLD A KID LATER.",
+      "at": ["O357:305#d00e1fb8"],
+      "keeps": "speech-night.you-told-a-kid-later"
+    },
+    {
+      "says": "Or whoever's not there.",
+      "at": ["O357:307#ae2db0b2"],
+      "waits": "Which others are asleep or away at that hour."
+    },
+    {
+      "says": "If somebody is",
+      "at": ["O357:307#ae2db0b2"],
+      "waits": "Which others are up in the home at that hour."
+    },
+    {
+      "says": "They sit. They're quiet. It's about a minute.",
+      "at": ["O357:310#773b1205"],
+      "shown": true
+    },
+    {
+      "says": "After a while.",
+      "at": ["O357:313#df6ba941"],
+      "shown": true
+    },
+    {
+      "says": "If there was something scary in it, like a war",
+      "at": ["O357:332#426ef01f"],
+      "missing": "A war."
+    },
+    {
+      "says": "the war's not over",
+      "at": ["O357:332#426ef01f"],
+      "missing": "A war."
+    },
+    {
+      "says": "If they talked about money or jobs",
+      "at": ["O357:334#519267d7"],
+      "needs": ["address.spoke-of-prices"]
+    },
+    {
+      "says": "If it's anything else",
+      "at": ["O357:336#342c46be"],
+      "needs": ["!address.spoke-of-prices"]
+    },
+    {
+      "says": "That's all they'd wanted. They go get a snack.",
+      "at": ["O357:340#7fda3511"],
+      "shown": true
+    },
+    {
+      "says": "It ends there for now. What you keep: YOU TOLD THEM NO.",
+      "at": ["O357:341#0ea90a37"],
+      "keeps": "speech-night.you-told-them-no"
+    },
+    {
+      "says": "It ends there for now. What you keep: YOU SAID YOU'D TELL THEM, EVEN IF IT'S BAD.",
+      "at": ["O357:345#9cdb91da"],
+      "keeps": "speech-night.you-said-you-d-tell-them-even-if-it-s-bad"
+    },
+    {
+      "says": "It ends there for now. What you keep: THEY'D HEARD THE NUMBER.",
+      "at": ["O357:348#af830390"],
+      "keeps": "speech-night.they-d-heard-the-number"
+    },
+    {
+      "says": "It ends there for now. What you keep: YOU TOLD THEM NOT TO WORRY.",
+      "at": ["O357:351#8e12b49e"],
+      "keeps": "speech-night.you-told-them-not-to-worry"
+    },
+    {
+      "says": "It ends there for now. What you keep: THEY THINK YOU DON'T KNOW.",
+      "at": ["O357:354#350900e6"],
+      "keeps": "speech-night.they-think-you-don-t-know"
+    },
+    {
+      "says": "If it's so",
+      "at": ["O357:357#9fef8b0f"],
+      "missing": "Whether this home has enough money; the game keeps each account and bill, and nothing reads them as enough."
+    },
+    {
+      "says": "their friend",
+      "at": ["O357:357#9fef8b0f"],
+      "fills": "them.friend-name"
+    },
+    {
+      "says": "It ends there for now. What you keep: YOU TOLD THEM THERE'S ENOUGH.",
+      "at": ["O357:358#0aee6216"],
+      "keeps": "speech-night.you-told-them-there-s-enough"
+    },
+    {
+      "says": "If it isn't",
+      "at": ["O357:359#d2ce5d5a"],
+      "missing": "Whether this home has enough money; the game keeps each account and bill, and nothing reads them as enough."
+    },
+    {
+      "says": "It ends there for now. What you keep: YOU TOLD THEM THERE'S ENOUGH, AND THERE ISN'T.",
+      "at": ["O357:360#feea1b1e"],
+      "keeps": "speech-night.you-told-them-there-s-enough-and-there-isn-t"
+    },
+    {
+      "says": "Tell them if it is.",
+      "at": ["O357:363#9448b8e1"],
+      "missing": "Whether this home has enough money; the game keeps each account and bill, and nothing reads them as enough."
+    },
+    {
+      "says": "It ends there for now. What you keep: YOU TOLD THEM ABOUT THE MONEY.",
+      "at": ["O357:364#8b96fba6"],
+      "keeps": "speech-night.you-told-them-about-the-money"
+    },
+    {
+      "says": "their friend",
+      "at": ["O357:366#da3feca1"],
+      "missing": "A friend of theirs whose family moved away."
+    },
+    {
+      "says": "It ends there for now. What you keep: YOU TOLD THEM NOT TO WORRY.",
+      "at": ["O357:367#8e12b49e"],
+      "keeps": "speech-night.you-told-them-not-to-worry"
+    },
+    {
+      "says": "It ends there for now. What you keep: THEY DON'T KNOW IF THEY CAN ASK YOU.",
+      "at": ["O357:370#b414e868"],
+      "keeps": "speech-night.they-don-t-know-if-they-can-ask-you"
+    },
+    {
+      "says": "It ends there for now. What you keep: THEY'VE GOT FOUR DOLLARS.",
+      "at": ["O357:373#fa654ce6"],
+      "keeps": "speech-night.they-ve-got-four-dollars"
+    },
+    {
+      "says": "It ends there for now. What you keep: THEY WANTED TO KNOW WHERE THE OLD ONE GOES.",
+      "at": ["O357:379#70e4a2b7"],
+      "keeps": "speech-night.they-wanted-to-know-where-the-old-one-goes"
+    },
+    {
+      "says": "They look at you.",
+      "at": ["O357:381#27ba6478"],
+      "shown": true
+    },
+    {
+      "says": "It ends there for now. What you keep: YOU MADE THAT UP, AND THEY KNEW.",
+      "at": ["O357:382#6fdcb898"],
+      "keeps": "speech-night.you-made-that-up-and-they-knew"
+    },
+    {
+      "says": "They're very happy about that.",
+      "at": ["O357:384#bb2c14d0"],
+      "shown": true
+    },
+    {
+      "says": "It ends there for now. What you keep: YOU TWO LOOKED IT UP.",
+      "at": ["O357:385#66354337"],
+      "keeps": "speech-night.you-two-looked-it-up"
+    },
+    {
+      "says": "It ends there for now. What you keep: THEY THOUGHT IT'D BE A LOT OF BOXES.",
+      "at": ["O357:388#c2738ad9"],
+      "keeps": "speech-night.they-thought-it-d-be-a-lot-of-boxes"
+    },
+    {
+      "says": "It ends there for now. What you keep: THEY THOUGHT IT'D BE A LOT OF BOXES.",
+      "at": ["O357:391#c2738ad9"],
+      "keeps": "speech-night.they-thought-it-d-be-a-lot-of-boxes"
     },
     {
       "says": "It's all right to leave. You found out where it is, and that's all.",
