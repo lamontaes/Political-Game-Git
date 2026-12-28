@@ -184,6 +184,8 @@
         "tests/src/core2/at-large-choices.test.ts",
         "tests/src/core2/at-large-race.test.ts",
         "tests/src/core2/at-large-standing.test.ts",
+        "tests/src/core2/primary-several-seats.test.ts",
+        "tests/src/core2/several-seats-one-race.test.ts",
         "tests/src/core2/announce-way.test.ts",
         "tests/src/core2/multi-member-district.test.ts",
         "tests/src/core2/primary-pairs.test.ts",

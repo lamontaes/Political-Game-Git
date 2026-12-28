@@ -728,6 +728,15 @@ export function blockShares(
   return parts;
 }
 
+/** How a counted record's people divide in a race for `seats` seats: the one-seat rule (`countedShareRule`), a vote for each seat (`blockShares`). */
+export function blockShareRule(
+  field: readonly { readonly side: number }[],
+  seats: number,
+): ReturnType<typeof countedShareRule> {
+  const one = countedShareRule(field);
+  return seats > 1 ? (appeal) => blockShares(one(appeal), seats) : one;
+}
+
 /**
  * The coefficient k of the counted share (`countedShares`), per appeal unit:
  * the one at which a candidate's share at an even two-way race moves by
@@ -1160,11 +1169,7 @@ export function countPlaces(
   const scratch: Record<string, CountedAppeal> = {};
   const weights = appealWeights();
   const rule = turnoutRule();
-  const one = countedShareRule(field);
-  const shares =
-    seats > 1
-      ? (appeal: Parameters<typeof one>[0]) => blockShares(one(appeal), seats)
-      : one;
+  const shares = blockShareRule(field, seats);
   const totals: Record<string, number> = {};
   const results: PlaceResult[] = [];
   const exacts: Record<string, number>[] = [];
@@ -1231,7 +1236,7 @@ export function countPlaces(
           weight *
           rule(
             voter.readiness + shift,
-            divided ? Math.abs(gap) : interestOf(appeal),
+            divided ? Math.abs(gap) : interestOf(appeal, seats),
           );
         placeCast += share;
         // They divide among the candidates by the race's rule

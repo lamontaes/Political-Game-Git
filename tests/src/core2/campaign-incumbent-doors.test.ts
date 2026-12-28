@@ -68,15 +68,21 @@ describe("the incumbent's own doors tell them the race", () => {
       [...records.told.keys()].sort(),
     );
     const toChallenger = records.toldTo(race.challenger.personId);
-    expect(reading!.rivalShare, where).toBe(
-      toChallenger.length / records.covered.size,
-    );
+    // The rival is whoever leads at the doors, for any seat of the race: the
+    // challenger, or someone else standing.
     expectBestRival(api, reading!, records, holder.id, race.contest.id, where);
-    // The twin: the same evening with the challenger's told yeses taken away
+    const toBest = reading!.rivalId ? records.toldTo(reading!.rivalId) : [];
+    expect(reading!.rivalShare, where).toBe(
+      toBest.length / records.covered.size,
+    );
+    // The twin: the same evening with every rival's told yeses taken away
     // (where any were told).
-    if (toChallenger.length > 0) {
+    const toRivals = [...records.told]
+      .filter(([, to]) => to !== holder.id)
+      .map(([pledgeId]) => pledgeId);
+    if (toRivals.length > 0) {
       const pledges = state.table("pledges");
-      const heldRows = toChallenger.map((id) => pledges.get(id)!);
+      const heldRows = toRivals.map((id) => pledges.get(id)!);
       for (const row of heldRows) pledges.remove(row.id);
       const untold = raceReading(api, filingId, holder, town);
       const untoldDay = rivalDay(api, filingId, holder, town);

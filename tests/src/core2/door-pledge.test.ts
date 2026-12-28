@@ -23,7 +23,7 @@ import { drawPlace } from "../../../scripts/core2-year/place";
 import { describe, expect, it } from "vitest";
 import { buildPopulation } from "../../../src/core2/population";
 import { advanceCore, createLifeCore } from "../../../src/core2/life";
-import { coreAPI } from "../../../src/core2/state";
+import { applyCoreEvent, coreAPI } from "../../../src/core2/state";
 import { setKeepEveryonesWhy } from "../../../src/core2/why-kept";
 import { openOffices } from "../../../src/core2/modules/offices";
 import {
@@ -42,8 +42,11 @@ import {
   openCampaigns,
   pledgeOf,
   pledgesOf,
+  raceContestIds,
   type PledgeRow,
 } from "../../../src/core2/modules/campaigns";
+import { ACCEPTING_MOVES } from "../../../src/core2/modules/press";
+import { SPEECH_HEARD } from "../../../src/core2/modules/speech";
 import { openLaws } from "../../../src/core2/modules/laws";
 import { openParties, partiesHere } from "../../../src/core2/modules/parties";
 import { novemberGeneralElectionDay } from "../../../src/core2/gov-rules/town-election-calendar";
@@ -52,7 +55,7 @@ import {
   VOTING_MODULE_ID,
   countedBallotsOf,
   doorAppealOf,
-  doorChoiceOf,
+  doorChoicesOf,
   holdElection,
   openVoting,
   pledgeDoubt,
@@ -335,12 +338,15 @@ describe("a door yes is near-binding", () => {
         ]);
       for (const [voterId, causes] of causesOf) {
         const pledge = pledgeTo(voterId, mine.personId);
-        const choice = doorChoiceOf(api, voterId, contest.id);
-        if (choice === mine.personId) {
+        const choices = doorChoicesOf(api, voterId, contest.id);
+        if (choices?.includes(mine.personId)) {
           expect(causes, `${place}: ${voterId}`).toContain(pledge?.causeId);
           expect(pledge!.canvasserId).toBe(mine.personId);
         } else
-          expect(pledge, `${place}: ${voterId} chose ${choice}`).toBeNull();
+          expect(
+            pledge,
+            `${place}: ${voterId} chose ${choices?.join()}`,
+          ).toBeNull();
       }
       expect(
         [...causesOf.keys()].some((v) => pledgeTo(v, mine.personId)),
@@ -366,15 +372,22 @@ describe("a door yes is near-binding", () => {
       const countedPledges = allPledges(theirs.personId).filter(
         (p) => p.causeId === null,
       );
-      // One word a race: no resident holds a yes to both, and each yes to
-      // the rival went to the one they would vote for.
-      const toMine = new Set(allPledges(mine.personId).map((p) => p.voterId));
-      for (const p of allPledges(theirs.personId)) {
+      // One word a seat: no resident holds more yeses in the race than it
+      // fills seats, and each yes to the rival went to one they would vote for.
+      const raceIds = raceContestIds(api, contest.id);
+      for (const p of [
+        ...allPledges(theirs.personId),
+        ...allPledges(mine.personId),
+      ])
         expect(
-          toMine.has(p.voterId),
-          `${place}: ${p.voterId} pledged twice`,
-        ).toBe(false);
-        expect(doorChoiceOf(api, p.voterId, contest.id)).toBe(theirs.personId);
+          pledgesOf(api, p.voterId).filter((w) => raceIds.includes(w.contestId))
+            .length,
+          `${place}: ${p.voterId}'s yeses in a race for ${raceIds.length}`,
+        ).toBeLessThanOrEqual(raceIds.length);
+      for (const p of allPledges(theirs.personId)) {
+        expect(doorChoicesOf(api, p.voterId, contest.id)).toContain(
+          theirs.personId,
+        );
       }
       const pledged = [...causesOf.keys()].filter((v) =>
         pledgeTo(v, mine.personId),
@@ -504,7 +517,7 @@ describe("a door yes is near-binding", () => {
         | {
             readonly voterIds: readonly string[];
             readonly weight: readonly number[];
-            readonly pledgedChoice?: readonly number[];
+            readonly pledgedChoices?: readonly (readonly number[])[];
           }
         | undefined;
       for (const p of countedPledges) {
@@ -517,7 +530,7 @@ describe("a door yes is near-binding", () => {
           ).toBeGreaterThan(0);
         else
           expect(
-            kept!.pledgedChoice?.[at],
+            kept!.pledgedChoices?.[at]?.[0],
             `${place}: counted ${p.voterId} of ${kept!.weight[at]}`,
           ).toBeGreaterThanOrEqual(0);
       }
@@ -758,9 +771,57 @@ describe("a door yes holds for the one household the door reached", () => {
             : a.total,
           9,
         );
-      expect(doorChoiceOf(api, resident!.id, contestId, visit)).toBe(
-        countedChoice(visited),
+      expect(doorChoicesOf(api, resident!.id, contestId, visit)?.[0]).toBe(
+        countedChoice(visited) ?? undefined,
       );
+      // The player's word after a speech has its vote as one given at a door does:
+      // the voter keeps no more words in the race than it fills seats, so
+      // where it fills one the word to the rival is taken back.
+      const speaker = mine.personId;
+      const rival = filed[1]!.personId;
+      const listener = core.people.get(core.playerId!)!;
+      const race = raceContestIds(api, contestId);
+      api
+        .moduleState(CAMPAIGNS_MODULE_ID)
+        .table("pledges")
+        .put({
+          ...pledged,
+          id: `${listener.id}|${contestId}|${rival}`,
+          candidateId: rival,
+          voterId: listener.id,
+          firmness: 1,
+        } as never);
+      const heard = {
+        date: core.date,
+        placeId: listener.placeId,
+        source: { tag: "SOURCED", citation: "test", asOf: core.date },
+      } as const;
+      applyCoreEvent(core, {
+        ...heard,
+        id: "speech:test:door-pledge",
+        kind: SPEECH_HEARD,
+        personIds: [listener.id, speaker],
+        facts: { "views:speaker": speaker },
+      } as never);
+      applyCoreEvent(core, {
+        ...heard,
+        id: "scene-reply:test:door-pledge",
+        kind: "scene.reply",
+        personIds: [listener.id, speaker],
+        facts: {
+          typeKey: "speech-afterward",
+          causeId: "speech:test:door-pledge",
+          move: [...ACCEPTING_MOVES][0]!,
+        },
+      } as never);
+      const words = pledgesOf(api, listener.id)
+        .filter((p) => race.includes(p.contestId))
+        .map((p) => p.candidateId);
+      expect(words, `${where}: the word after the speech`).toContain(speaker);
+      expect(
+        words.length,
+        `${where}: words kept in a race for ${race.length}`,
+      ).toBeLessThanOrEqual(race.length);
       holdElection(api, contestId);
       const kept = api
         .moduleState(VOTING_MODULE_ID)
@@ -772,7 +833,7 @@ describe("a door yes holds for the one household the door reached", () => {
         }[];
         readonly voterIds: readonly string[];
         readonly weight: readonly number[];
-        readonly pledgedChoice?: readonly number[];
+        readonly pledgedChoices?: readonly (readonly number[])[];
         readonly split: readonly (readonly number[])[];
       };
       const at = kept.voterIds.indexOf(pledged.voterId);
@@ -789,9 +850,10 @@ describe("a door yes holds for the one household the door reached", () => {
       expect(mineAt, `${where}: on the counted ballot`).toBeGreaterThanOrEqual(
         0,
       );
-      expect(kept.pledgedChoice?.[at], `${where}: pledged household`).toBe(
-        mineAt,
-      );
+      expect(
+        kept.pledgedChoices?.[at]?.[0],
+        `${where}: pledged household`,
+      ).toBe(mineAt);
       // The rest of the record divide by their appeal without the pledge
       // (CTO, Nov 1): whole to its top on a ballot with party labels, by each
       // candidate's logistic share at appealPerShare's slope without them,

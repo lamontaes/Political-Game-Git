@@ -152,7 +152,7 @@ function playTo({ seed, state, key }: (typeof CASES)[number]) {
         readonly side: number;
       }[];
       readonly pledges: readonly (Readonly<Record<string, number>> | null)[];
-      readonly pledgedChoice: readonly number[];
+      readonly pledgedChoices: readonly (readonly number[])[];
     };
     const labeled = row.field.some((f) => f.side !== 0);
     const k = 4 / electorateParameter("appealPerShare");
@@ -163,7 +163,7 @@ function playTo({ seed, state, key }: (typeof CASES)[number]) {
       if (row.pledges[i]) {
         if (first) expected[first] = b.weight;
       } else {
-        const pledgedAt = row.pledgedChoice[i]!;
+        const pledgedAt = row.pledgedChoices[i]![0] ?? -1;
         const rest = pledgedAt >= 0 ? b.weight - 1 : b.weight;
         if (pledgedAt >= 0) expected[row.field[pledgedAt]!.id] = 1;
         if (labeled || ids.length === 1) {

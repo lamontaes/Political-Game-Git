@@ -191,6 +191,8 @@
 /tests/src/core2/at-large-choices.test.ts @lamontaes
 /tests/src/core2/at-large-race.test.ts @lamontaes
 /tests/src/core2/at-large-standing.test.ts @lamontaes
+/tests/src/core2/primary-several-seats.test.ts @lamontaes
+/tests/src/core2/several-seats-one-race.test.ts @lamontaes
 /tests/src/core2/announce-way.test.ts @lamontaes
 /tests/src/core2/multi-member-district.test.ts @lamontaes
 /tests/src/core2/primary-pairs.test.ts @lamontaes

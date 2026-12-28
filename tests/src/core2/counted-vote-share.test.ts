@@ -20,6 +20,7 @@ import {
   countPlaces,
   countedAppeal,
   countedChoice,
+  countedChoices,
   countedShareRule,
   countedShares,
   type CountedFieldEntry,
@@ -136,6 +137,7 @@ describe("a counted record splits its unpledged votes by a share of the appeal g
       10,
       () => appeal,
       countedShareRule(field),
+      1,
     );
     expect(division.votes.leader).toBeCloseTo(10 * exact, 9);
     expect(division.votes.other).toBeCloseTo(10 * (1 - exact), 9);
@@ -176,13 +178,14 @@ describe("a counted record splits its unpledged votes by a share of the appeal g
       10,
       () => appeal,
       shares,
+      1,
     );
-    expect(division.pledged).toBe("other");
+    expect(division.pledged).toEqual(["other"]);
     expect(division.wholePledged).toBe(false);
     expect(division.votes.other).toBeCloseTo(1 + 9 * (1 - exact), 9);
     expect(division.votes.leader).toBeCloseTo(9 * exact, 9);
     // A record that is the one household: its whole vote on its word.
-    const one = countedDivision(pledged, pledges, 1, () => appeal, shares);
+    const one = countedDivision(pledged, pledges, 1, () => appeal, shares, 1);
     expect(one.wholePledged).toBe(true);
     expect(one.votes).toEqual({ other: 1 });
     // A word wholly undone (nothing of it holds) binds no one: that
@@ -196,8 +199,9 @@ describe("a counted record splits its unpledged votes by a share of the appeal g
         weight,
         () => appeal,
         shares,
+        1,
       );
-      expect(free.pledged).toBeNull();
+      expect(free.pledged).toEqual([]);
       expect(free.wholePledged).toBe(false);
       expect(free.votes.leader).toBeCloseTo(weight * exact, 9);
       expect(free.votes.other).toBeCloseTo(weight * (1 - exact), 9);
@@ -249,7 +253,14 @@ describe("a counted record splits its unpledged votes by a share of the appeal g
     expect(split.leader!).toBeLessThan(1);
     expect(split.leader! + split.other!).toBeCloseTo(1, 12);
     expect(rule({ a: { total: 0.2 }, b: { total: 0.2 } })).toEqual({});
-    const division = countedDivision(party, undefined, 10, () => party, rule);
+    const division = countedDivision(
+      party,
+      undefined,
+      10,
+      () => party,
+      rule,
+      1,
+    );
     expect(division.votes).toEqual({ leader: 10 });
     // The place tally gives each sample voter's people whole to the first.
     const counted = countPlaces(
@@ -299,7 +310,7 @@ interface KeptCounted {
   readonly voted: readonly number[];
   readonly weight: readonly number[];
   readonly pledges: readonly (Readonly<Record<string, number>> | null)[];
-  readonly pledgedChoice: readonly number[];
+  readonly pledgedChoices: readonly (readonly number[])[];
   readonly split: readonly (readonly number[])[];
 }
 
@@ -379,12 +390,13 @@ it(`(d) a played local contested race's tally is the records' shares times their
           const add = (id: string, n: number) =>
             (expected[id] = (expected[id] ?? 0) + n);
           if (kept.pledges[i]) {
-            const word = countedChoice(b.appeal);
-            if (word) add(word, w);
+            for (const id of countedChoices(b.appeal, seats)) add(id, w);
           } else {
-            const restWeight = kept.pledgedChoice[i]! >= 0 ? w - 1 : w;
-            if (kept.pledgedChoice[i]! >= 0)
-              add(ids[kept.pledgedChoice[i]!]!, 1);
+            // The household that gave its word votes as one person does; the
+            // rest of the record divides as if it had not.
+            const household = kept.pledgedChoices[i]!;
+            const restWeight = household.length ? w - 1 : w;
+            for (const at of household) add(ids[at]!, 1);
             for (const [id, s] of Object.entries(divide(b.appeal)))
               add(id, s * restWeight);
           }
@@ -427,8 +439,10 @@ it(`(d) a played local contested race's tally is the records' shares times their
             !ids.includes(b.voterId) &&
             Object.keys(b.appeal ?? {}).length === ids.length
           ) {
+            // Two candidates level at the top each have a vote where the race
+            // fills several seats; with one seat the voter leaves it blank.
             expect(b.choice, `${where}: named ${b.voterId}`).toBe(
-              countedChoice(b.appeal),
+              countedChoices(b.appeal, seats)[0] ?? null,
             );
             firstPlaceChecked += 1;
           }

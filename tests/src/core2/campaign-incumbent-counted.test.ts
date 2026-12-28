@@ -47,12 +47,12 @@ describe("counted residents tell the incumbent's canvass by the same rule", () =
       `${where}: residents answered`,
     ).toBeGreaterThan(0);
     for (const t of answeredThisEvening)
-      expect(t.yes, `${where}: ${t.voterId}`).toBe(t.held);
+      expect(t.yes, `${where}: ${t.voterId}`).toEqual(t.held);
     // The counted resident's yes to the challenger was a pledge row they
     // held, kept on the incumbent's own doors row for their home.
     const first = counted[0]!;
     expect(firstPledge?.id, where).toBe(first.pledgeId);
-    expect(firstHeld, where).toBe(race.challenger.personId);
+    expect(firstHeld, where).toContain(race.challenger.personId);
     expect(first.door.campaignId, where).toBe(campaignId);
     expect(first.door.id, where).toBe(
       `${campaignId}|${first.door.householdId}`,
