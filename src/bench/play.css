@@ -194,6 +194,9 @@
   --t-h1: 34px;
   --t-name: 40px;
   --t-display: 58px;
+  /* The drawn pages: a big figure, and a row of a table of figures. */
+  --t-figure: 42px;
+  --t-row: 19px;
   /* The UI system's sizes. Every control reads these, so one change here
      changes every screen (src/bench/ui/README.md). */
   --control-h: 34px;
@@ -6011,7 +6014,7 @@ body.color-blind .meeting-member.vote-abstain {
   border: 0;
   border-radius: var(--control-radius);
   box-shadow: none;
-  font: 500 20px / 1.2 var(--ui);
+  font: 500 var(--t-read) / 1.2 var(--ui);
   color: var(--text-strong);
 }
 #sheet-body .metrics-area {
@@ -6031,7 +6034,7 @@ body.color-blind .meeting-member.vote-abstain {
   height: 38px;
   padding: 0 13px;
   background: var(--section-fill);
-  font-size: 18px;
+  font-size: var(--t-label);
 }
 #sheet-body .metrics-area[aria-pressed="true"],
 #sheet-body .metrics-level[aria-pressed="true"],
@@ -6057,24 +6060,24 @@ body.color-blind .meeting-member.vote-abstain {
   min-width: 0;
 }
 .metrics-card b {
-  font: 600 42px / 50px var(--ui);
+  font: 600 var(--t-figure) / 1.19 var(--ui);
   color: var(--text-strong);
   white-space: nowrap;
 }
 .metrics-card b small {
-  font-size: 20px;
+  font-size: var(--t-read);
   font-weight: 500;
 }
 .metrics-card span {
-  font: 500 18px / 24px var(--ui);
+  font: 500 var(--t-label) / 1.333 var(--ui);
   color: var(--text-strong);
 }
 .metrics-card i {
-  font: 400 18px / 23px var(--ui);
+  font: 400 var(--t-label) / 1.278 var(--ui);
   color: var(--brass-hi);
 }
 .metrics-change {
-  font: 500 normal 18px / 23px var(--ui);
+  font: 500 normal var(--t-label) / 1.278 var(--ui);
   color: var(--text-strong);
 }
 .metrics-change.good {
@@ -6088,7 +6091,7 @@ body.color-blind .meeting-member.vote-abstain {
   min-height: 84px;
   margin: 0;
   padding: 13px 18px;
-  font: 400 20px / 29px var(--speech);
+  font: 400 var(--t-read) / 1.45 var(--speech);
   color: var(--text);
 }
 .metrics-chart {
@@ -6114,7 +6117,7 @@ body.color-blind .meeting-member.vote-abstain {
 }
 .metrics-chart .trend-value,
 .metrics-chart .trend-year {
-  font: 600 18px var(--ui);
+  font: 600 var(--t-label) var(--ui);
   fill: var(--text-strong);
 }
 .metrics-chart .trend-year {
@@ -6142,7 +6145,7 @@ body.color-blind .meeting-member.vote-abstain {
   background: none;
   box-shadow: none;
   text-align: left;
-  font: 400 19px / 37px var(--ui);
+  font: 400 var(--t-row) / 1.947 var(--ui);
   color: var(--text);
   white-space: nowrap;
 }
