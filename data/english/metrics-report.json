@@ -12,6 +12,13 @@
   "movedThenHeld": "{who} {verb} from {from} in {fromYear} to {to} in {toYear}, and held there through {nowYear}.",
   "flat": "{who} stood at {value} in every year from {fromYear} to {toYear}.",
   "subjects": {
+    "unemployment": "The unemployment rate",
+    "employerJobs": "Jobs at the town's employers",
+    "typicalPay": "Typical hourly pay",
+    "earnings": "Typical household earnings",
+    "businesses": "Businesses open",
+    "students": "Students",
+    "studentSpending": "Spending per student",
     "employed": "The number of residents with a job",
     "seekers": "The number of people looking for work",
     "openPositions": "The number of open positions",

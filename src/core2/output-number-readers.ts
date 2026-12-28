@@ -16,6 +16,8 @@ import {
 } from "./macro-model";
 import { budgetsOf, governments, type GovernmentRow } from "./modules/budgets";
 import { countryStateMonth, openingStateMonth } from "./modules/macro";
+import type { EntityId } from "./kernel/brands";
+import { corePlaceByJurisdictionId } from "./place-lookup";
 import { macroMonthAt, macroMonthCount } from "./macro-reads";
 import { LATEST_MONTH_LAG, regionOfPlace } from "./modules/regional";
 import {
@@ -146,10 +148,32 @@ export function townGovernment(
   );
 }
 
-/** The town government's budget in force and the fiscal year before it, each line summed. */
-function townBudget(reads: OutputReads) {
-  return once(reads, "budget", () => {
-    const gov = townGovernment(reads.api, reads.placeId);
+/** The state's own government: the budgets module files it under the state's key. */
+function stateGovernment(
+  api: CoreAPI,
+  placeId: string,
+): GovernmentRow | undefined {
+  if (!(api.state as CoreState).modules.has("core2-budgets-v1"))
+    return undefined;
+  const key = corePlaceByJurisdictionId(
+    placeId as EntityId,
+  )?.stateJurisdictionKey;
+  return governments(api).find(
+    (row) => row.level === "state" && row.id === key,
+  );
+}
+
+/** Whose budget a budget reader means. */
+const BUDGET_OF = {
+  "town-budget": townGovernment,
+  "state-budget": stateGovernment,
+};
+type BudgetReader = keyof typeof BUDGET_OF;
+
+/** That government's budget in force and the fiscal year before it, each line summed. */
+function budgetNow(reads: OutputReads, name: BudgetReader) {
+  return once(reads, name, () => {
+    const gov = BUDGET_OF[name](reads.api, reads.placeId);
     if (!gov) return null;
     const years = [...budgetsOf(reads.api, gov.id)].sort(
       (a, b) => b.fiscalYear - a.fiscalYear,
@@ -177,6 +201,26 @@ function townBudget(reads: OutputReads) {
   });
 }
 
+function budgetReading(name: BudgetReader) {
+  return (reads: OutputReads, field: string): Reading => {
+    const budget = budgetNow(reads, name);
+    const key = field as "revenueMinor" | "spendingMinor";
+    return budget
+      ? reading(
+          budget.now[key],
+          budget.before?.[key],
+          budget.recordId,
+          budget.beforeRecordId,
+          {
+            fiscalYear: budget.fiscalYear,
+            government: budget.government,
+            governmentId: budget.governmentId,
+          },
+        )
+      : null;
+  };
+}
+
 const READERS: Readonly<
   Record<string, (reads: OutputReads, field: string) => Reading>
 > = {
@@ -195,7 +239,8 @@ const READERS: Readonly<
   },
   "country-state": (reads, field) => {
     const state = stateMonths(reads);
-    const key = field as "unemploymentPct" | "hourlyPay" | "jobs";
+    const key = field as
+      "unemploymentPct" | "hourlyPay" | "jobs" | "population";
     return state
       ? reading(
           state.now[key],
@@ -205,23 +250,8 @@ const READERS: Readonly<
         )
       : null;
   },
-  "town-budget": (reads, field) => {
-    const budget = townBudget(reads);
-    const key = field as "revenueMinor" | "spendingMinor";
-    return budget
-      ? reading(
-          budget.now[key],
-          budget.before?.[key],
-          budget.recordId,
-          budget.beforeRecordId,
-          {
-            fiscalYear: budget.fiscalYear,
-            government: budget.government,
-            governmentId: budget.governmentId,
-          },
-        )
-      : null;
-  },
+  "town-budget": budgetReading("town-budget"),
+  "state-budget": budgetReading("state-budget"),
 };
 
 /** A registered figure for the place, this year beside last, or null where its owner holds none. */
@@ -241,6 +271,28 @@ export interface OutputPoint {
 }
 
 const yearOfMonth = (month: string) => Number(month.slice(0, "YYYY".length));
+
+function budgetHistory(name: BudgetReader) {
+  return (reads: OutputReads, field: string, limit: number): OutputPoint[] => {
+    const gov = BUDGET_OF[name](reads.api, reads.placeId);
+    if (!gov) return [];
+    const byYear = new Map(
+      budgetsOf(reads.api, gov.id).map((row) => [row.fiscalYear, row]),
+    );
+    const lines = field as "revenueMinor" | "spendingMinor";
+    const points: OutputPoint[] = [];
+    let year = Math.max(...byYear.keys());
+    for (let row = byYear.get(year); row && points.length < limit;) {
+      points.unshift({
+        year,
+        value: Object.values(row[lines]).reduce((sum, n) => sum + n, 0),
+      });
+      year -= 1;
+      row = byYear.get(year);
+    }
+    return points;
+  };
+}
 
 const HISTORIES: Readonly<
   Record<
@@ -275,7 +327,8 @@ const HISTORIES: Readonly<
     const state = stateMonths(reads);
     if (!state) return [];
     const p = (key: string) => reads.api.parameter(key);
-    const key = field as "unemploymentPct" | "hourlyPay" | "jobs";
+    const key = field as
+      "unemploymentPct" | "hourlyPay" | "jobs" | "population";
     const points: OutputPoint[] = [];
     for (let back = 0; back < limit; back += 1) {
       const month = shiftMonth(
@@ -293,25 +346,8 @@ const HISTORIES: Readonly<
     }
     return points;
   },
-  "town-budget": (reads, field, limit) => {
-    const gov = townGovernment(reads.api, reads.placeId);
-    if (!gov) return [];
-    const byYear = new Map(
-      budgetsOf(reads.api, gov.id).map((row) => [row.fiscalYear, row]),
-    );
-    const lines = field as "revenueMinor" | "spendingMinor";
-    const points: OutputPoint[] = [];
-    let year = Math.max(...byYear.keys());
-    for (let row = byYear.get(year); row && points.length < limit;) {
-      points.unshift({
-        year,
-        value: Object.values(row[lines]).reduce((sum, n) => sum + n, 0),
-      });
-      year -= 1;
-      row = byYear.get(year);
-    }
-    return points;
-  },
+  "town-budget": budgetHistory("town-budget"),
+  "state-budget": budgetHistory("state-budget"),
 };
 
 /**

@@ -35,9 +35,14 @@ export const METRICS_AREAS: readonly {
   {
     key: "jobs",
     figures: [
+      ["city:unemployment", "down"],
       ["city:employed", "up"],
-      ["city:seekers", "down"],
+      ["city:employerJobs", "up"],
+      ["city:typicalPay", "up"],
+      ["city:earnings", "up"],
+      ["city:businesses", "up"],
       ["city:openPositions", "up"],
+      ["city:seekers", "down"],
       ["benefits:claims", "down"],
       ["state:unemployment", "down"],
       ["state:pay", "up"],
@@ -66,10 +71,19 @@ export const METRICS_AREAS: readonly {
     ],
   },
   {
+    key: "schools",
+    figures: [
+      ["schools:students", ""],
+      ["schools:studentSpending", ""],
+    ],
+  },
+  {
     key: "books",
     figures: [
       ["budget:revenue", ""],
       ["budget:spending", ""],
+      ["state:revenue", ""],
+      ["state:spending", ""],
     ],
   },
   {
@@ -77,6 +91,7 @@ export const METRICS_AREAS: readonly {
     figures: [
       ["city:people", ""],
       ["city:households", ""],
+      ["state:statePeople", ""],
     ],
   },
 ];
@@ -190,8 +205,13 @@ export function metricsView(core: CoreState, placeId: string) {
       return [
         {
           key: area.key,
-          ...(area.key === "books" ? { government } : {}),
-          ...(area.key === "books" && county ? { name: county } : {}),
+          // The books' line names whose they are; the nation has none here.
+          ...(area.key === "books"
+            ? { government: level === "town" ? government : state.name }
+            : {}),
+          ...(area.key === "books" && level === "town" && county
+            ? { name: county }
+            : {}),
           rows,
           report,
         },

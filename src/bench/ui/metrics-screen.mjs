@@ -165,6 +165,9 @@ export function metricsScreen({ levels, words }) {
       return button;
     };
     const areaName = (a) => a.name ?? words.areas[a.key];
+    // A state or country with no earlier year yet: its figures show once, as
+    // tiles. A table under them would only say the same numbers again.
+    const tiles = !area && rows.every((r) => r.history.length < 2);
     // The books' line is titled with the government whose books they are.
     const owner = chosen && areas.find((a) => a.rows.includes(chosen));
     const top = chosen
@@ -176,33 +179,37 @@ export function metricsScreen({ levels, words }) {
       : [
           el(
             "div",
-            { className: "metrics-cards" },
-            ...rows.slice(0, CARDS).map((row) => card(row, words)),
+            { className: `metrics-cards${tiles ? " all" : ""}` },
+            ...(tiles ? rows : rows.slice(0, CARDS)).map((row) =>
+              card(row, words),
+            ),
           ),
           ...(area?.report
             ? [tile("metrics-report", el("p", { textContent: area.report }))]
             : []),
         ];
-    const table = area
-      ? tile("metrics-table", yearRow(), ...area.rows.map(measureRow))
-      : el(
-          "div",
-          { className: "metrics-groups" },
-          yearRow(),
-          ...areas.map((a) => {
-            const group = stripSection(
-              1,
-              areaName(a),
-              el(
-                "div",
-                { className: "metrics-table" },
-                ...a.rows.map(measureRow),
-              ),
-            );
-            group.classList.add("metrics-group");
-            return group;
-          }),
-        );
+    const table = tiles
+      ? null
+      : area
+        ? tile("metrics-table", yearRow(), ...area.rows.map(measureRow))
+        : el(
+            "div",
+            { className: "metrics-groups" },
+            yearRow(),
+            ...areas.map((a) => {
+              const group = stripSection(
+                1,
+                areaName(a),
+                el(
+                  "div",
+                  { className: "metrics-table" },
+                  ...a.rows.map(measureRow),
+                ),
+              );
+              group.classList.add("metrics-group");
+              return group;
+            }),
+          );
     root.dataset.level = level.key;
     root.dataset.area = area?.key ?? "";
     root.dataset.measure = chosen?.key ?? "";
@@ -222,7 +229,12 @@ export function metricsScreen({ levels, words }) {
               ),
             ]
           : []),
-        el("div", { className: "metrics-page" }, ...top, table),
+        el(
+          "div",
+          { className: "metrics-page" },
+          ...top,
+          ...(table ? [table] : []),
+        ),
       ),
       el(
         "nav",

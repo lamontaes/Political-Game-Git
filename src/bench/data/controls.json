@@ -1438,6 +1438,7 @@
       "jobs": "Jobs and pay",
       "prices": "Prices and money",
       "homes": "Homes",
+      "schools": "Schools",
       "books": "The books",
       "people": "People"
     },
@@ -1453,6 +1454,12 @@
     "same": "no change",
     "points": "points",
     "employed": "Residents with a job",
+    "employerJobs": "Jobs at the town's employers",
+    "typicalPay": "Typical hourly pay",
+    "earnings": "Typical household earnings",
+    "businesses": "Businesses open",
+    "students": "Students",
+    "studentSpending": "Spending per student",
     "seekers": "People looking for work",
     "openPositions": "Open positions",
     "claims": "Getting unemployment help",
@@ -1471,7 +1478,8 @@
     "revenue": "Coming in",
     "spending": "Going out",
     "people": "People in town",
-    "households": "Households"
+    "households": "Households",
+    "statePeople": "People"
   },
   "titles": {
     "watch": "Watch",

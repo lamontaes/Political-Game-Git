@@ -7,7 +7,8 @@
     "housing",
     "evictions",
     "benefits",
-    "budget"
+    "budget",
+    "schools"
   ],
   "numbers": {
     "labor.unemployment-pct": {
@@ -32,6 +33,11 @@
         "unitScale": 100,
         "field": "unemploymentRate",
         "lead": "OPUS-WORLD"
+      },
+      "metrics": {
+        "section": "city",
+        "key": "unemployment",
+        "unit": "percent"
       }
     },
     "household.income": {
@@ -56,6 +62,12 @@
         "field": "medianHouseholdEarningsMinor",
         "unitScale": 1e-5,
         "lead": "OPUS-WORLD"
+      },
+      "metrics": {
+        "section": "city",
+        "key": "earnings",
+        "unit": "money",
+        "absentWhenZero": true
       }
     },
     "housing.rent-to-income-pct": {
@@ -1024,6 +1036,11 @@
       "kept": {
         "table": "years",
         "field": "schoolSpendingPerStudent"
+      },
+      "metrics": {
+        "section": "schools",
+        "key": "studentSpending",
+        "unit": "dollars"
       }
     },
     "school.students": {
@@ -1048,6 +1065,141 @@
       "kept": {
         "table": "years",
         "field": "schoolStudents"
+      },
+      "metrics": {
+        "section": "schools",
+        "key": "students",
+        "unit": "count"
+      }
+    },
+    "labor.jobs-at-employers": {
+      "id": "labor.jobs-at-employers",
+      "owner": "world-metrics",
+      "unit": "count",
+      "level": "place",
+      "denominator": "none",
+      "cadence": "monthly",
+      "source": {
+        "tag": "SOURCED",
+        "citation": "The engine's own records in the played world."
+      },
+      "fold": "december",
+      "traceInputs": [],
+      "kept": {
+        "table": "months",
+        "field": "employed"
+      },
+      "metrics": {
+        "section": "city",
+        "key": "employerJobs",
+        "unit": "count"
+      }
+    },
+    "labor.typical-hourly-pay": {
+      "id": "labor.typical-hourly-pay",
+      "owner": "world-metrics",
+      "unit": "money-an-hour",
+      "level": "place",
+      "denominator": "jobs at the town's businesses",
+      "cadence": "monthly",
+      "source": {
+        "tag": "SOURCED",
+        "citation": "The engine's own records in the played world."
+      },
+      "fold": "december",
+      "traceInputs": [],
+      "kept": {
+        "table": "months",
+        "field": "medianHourlyMinor"
+      },
+      "metrics": {
+        "section": "city",
+        "key": "typicalPay",
+        "unit": "money",
+        "absentWhenZero": true
+      }
+    },
+    "business.open": {
+      "id": "business.open",
+      "owner": "world-metrics",
+      "unit": "count",
+      "level": "place",
+      "denominator": "none",
+      "cadence": "monthly",
+      "source": {
+        "tag": "SOURCED",
+        "citation": "The engine's own records in the played world."
+      },
+      "fold": "december",
+      "traceInputs": [],
+      "kept": {
+        "table": "months",
+        "field": "businessesOpen"
+      },
+      "metrics": {
+        "section": "city",
+        "key": "businesses",
+        "unit": "count"
+      }
+    },
+    "state.people": {
+      "id": "state.people",
+      "owner": "macro",
+      "unit": "people",
+      "level": "state",
+      "denominator": "none",
+      "cadence": "monthly",
+      "source": {
+        "tag": "SOURCED",
+        "citation": "The country tier's recorded month for the state."
+      },
+      "fold": "december",
+      "traceInputs": [],
+      "reader": "country-state:population",
+      "metrics": {
+        "section": "state",
+        "key": "statePeople",
+        "unit": "count"
+      }
+    },
+    "state.revenue": {
+      "id": "state.revenue",
+      "owner": "core2-budgets-v1",
+      "unit": "money-a-year",
+      "level": "state",
+      "denominator": "none",
+      "cadence": "yearly",
+      "source": {
+        "tag": "SOURCED",
+        "citation": "The state government's own budget row (the budgets module)."
+      },
+      "fold": "december",
+      "traceInputs": ["fiscalYear"],
+      "reader": "state-budget:revenueMinor",
+      "metrics": {
+        "section": "state",
+        "key": "revenue",
+        "unit": "money"
+      }
+    },
+    "state.spending": {
+      "id": "state.spending",
+      "owner": "core2-budgets-v1",
+      "unit": "money-a-year",
+      "level": "state",
+      "denominator": "none",
+      "cadence": "yearly",
+      "source": {
+        "tag": "SOURCED",
+        "citation": "The state government's own budget row (the budgets module)."
+      },
+      "fold": "december",
+      "traceInputs": ["fiscalYear"],
+      "reader": "state-budget:spendingMinor",
+      "metrics": {
+        "section": "state",
+        "key": "spending",
+        "unit": "money"
       }
     }
   }
