@@ -3843,7 +3843,7 @@ body:not(.dev) .dev-only {
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
 }
 #sheet-body .many .travel-tile {
-  height: 72px;
+  min-height: 72px;
 }
 .travel-left {
   min-height: 0;
@@ -3875,10 +3875,14 @@ body:not(.dev) .dev-only {
   grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
   gap: 10px;
 }
+/* A tile is as tall as its name needs, so a long one is never cut. */
 #sheet-body .travel-tile {
   position: relative;
-  height: 84px;
-  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 84px;
+  padding: 6px 10px 8px;
   overflow: hidden;
   border: 1px solid transparent;
   border-radius: var(--control-radius);
@@ -3893,11 +3897,8 @@ body:not(.dev) .dev-only {
   object-fit: cover;
 }
 .travel-tile b {
-  position: absolute;
+  position: relative;
   z-index: 1;
-  left: 10px;
-  bottom: 8px;
-  right: 10px;
   font: 600 var(--t-ui) var(--ui);
   color: var(--c-fff7e2);
   text-shadow: 0 1px 4px var(--c-black);
