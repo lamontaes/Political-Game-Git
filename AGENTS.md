@@ -31,7 +31,7 @@ For more on a subject, search `docs/coordination/OWNER-DECISIONS.md` (the full l
 - **Speed.** A country's year runs in under two minutes (`npm run speed:year`), and no change may slow it by more than 20%. Don't scan the whole world or its history every day; act on the day something changed.
 - **`src/` holds only what the game runs.** Tests, tools and notes live outside it. Simulation code is plain TypeScript with no DOM and no network.
 - **Replace, never layer, never put back.** Delete the old one and everything that served it (data, pictures, tests, notes) in the same change, after proving nothing else uses it. What comes out stays out: no copy, no switch, no way back.
-- **What people say comes only from the writing team's pages** (`data/english/pages/`), word for word. No session writes or patches a spoken line. Labels come from the banks in `data/english/`, never from code. A screen shows records through worded labels: no ids, raw kinds, ISO dates or long decimals. American English everywhere.
+- **What people, the narrator and the news say comes only from the writing team's pages** (`data/english/pages/`), word for word. No session writes a line. Labels come from the banks in `data/english/`, never from code. A screen shows records through worded labels: no ids, raw kinds, ISO dates or long decimals. American English everywhere.
 - **A missing picture never holds a scene back.** List the picture it wants and ship the scene.
 - **Art originals stay as they are,** with a record of what was made from them. Nothing comes from another game.
 - **Keep it small.** A mechanic belongs only if the player's path needs it, the baseline has it, or the owner asked for it.

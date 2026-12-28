@@ -10,7 +10,7 @@ description: >
 
 # Scenes, talk, speeches, the Journal and the news
 
-**No session writes a line (owner, Dec 28).** What people, the narrator, the Journal and the news say comes only from the writing team's pages in `data/english/pages/`, brought in word for word (`docs/design/adding-a-page.md`). The 92 loading jokes stay. Labels, names, dates and money are not lines. Your work is bringing pages in, deciding when one plays, and removing every older line with whatever served it. When a page reads wrong, send it back to the writing team with the reason. The notes on good lines below are for spotting what to send back.
+**No session writes a line (owner, Dec 28).** What people, the narrator, the Journal and the news say comes only from the writing team's pages in `data/english/pages/`, brought in word for word (`docs/design/adding-a-page.md`). The loading page's lines are the writing team's 92 jokes; the 37 older ones go. Labels, names, dates and money are not lines. Your work is bringing pages in, deciding when one plays, and removing every older line with whatever served it. When a page reads wrong, send it back to the writing team with the reason. The notes on good lines below are for spotting what to send back.
 
 Read this before changing anything a player reads. His current rulings are in `docs/coordination/CURRENT-RULINGS.md`. Scenes may be written whole ahead of time, as long as they vary (Dec 21); single stock lines may not.
 
