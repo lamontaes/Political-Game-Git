@@ -24,6 +24,11 @@ The CTO's only writer. When two rulings conflict, the most recent wins unless th
 - **Checks run in our own cloud sessions, on what changed** (about 10:50 a.m., in the CTO's thread): "There's supposed to be cloud sessions that are running these checks, so we don't have to rely on GitHub and only checking the things that change, etc."
   - It restates Oct 14 and replaces waiting on GitHub's checks. CTO's reading, not the owner's words: the builder checks the changed files in its own session, a second session checks the same commit joined with main, and the CTO reads the whole change before merging it.
 
+## Dec 27, 2026: the loading screen shows the jokes and nothing else (owner, verbatim, in another project chat; found again and passed on to the CTO on Dec 28 by the other team's lead)
+
+- **Only the jokes** (3:36 p.m., after naming the step "OPENING THE ECONOMY"): "I ONLY WANT THE QUIPS"
+  - CTO's reading, not the owner's words: it is newer than Dec 23, so the life story that sat beside the jokes comes off for good and nobody writes one. The bar and the town as the title stay. The step names were already out.
+
 ## Dec 26, 2026: a student sees the bill for college, student debt can be forgiven, and a Senate debate runs long only on purpose (owner, verbatim, each an answer to a question in another project chat; passed on to the CTO word for word on Dec 28 by the lead who asked)
 
 Each question asked about a private test, so each answer is a yes to that test. None of the three is in the game yet.
