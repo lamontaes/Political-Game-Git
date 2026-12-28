@@ -1,8 +1,8 @@
 ---
 name: story
 description: >
-  Writes and wires what the game says: scenes, talk and replies, speeches, the
-  Journal, news, and the banks, director and English engine behind them. Use
+  Brings in and wires what the game says: scenes, talk and replies, speeches, the
+  Journal, news, and the pages, director and English engine behind them. Use
   before adding, changing or deleting a line, a scene kind or anything that
   picks one, or when a line reads wrong in play. Not for labels on a screen
   (screens).
@@ -10,7 +10,9 @@ description: >
 
 # Scenes, talk, speeches, the Journal and the news
 
-Read this before changing anything a player reads. His current rulings are in `docs/coordination/CURRENT-RULINGS.md`. Scenes may be written whole ahead of time, as long as they vary (Dec 21); single stock lines may not, except the ones he liked.
+**No session writes a spoken line (owner, Dec 28).** What people say comes only from the writing team's pages in `data/english/pages/`, brought in word for word. Your work is bringing pages in, deciding when one plays, and removing every older line with whatever served it. When a page reads wrong, send it back to the writing team with the reason. The notes on good lines below are for spotting what to send back.
+
+Read this before changing anything a player reads. His current rulings are in `docs/coordination/CURRENT-RULINGS.md`. Scenes may be written whole ahead of time, as long as they vary (Dec 21); single stock lines may not.
 
 ## What good lines are
 
@@ -20,7 +22,7 @@ Every line
 - Say a policy by what it does, never its catalog label, and a name the way this speaker knows the person. After the first mention use a pronoun, title or "it".
 - Claim only what the record holds: no invented feeling, past, object, hour or motive. When a fact is missing, add the producer or drop the line.
 - People do not recite statistics. In talk they say how it sits for them. A figure fits a sum someone pays, a news story, a hearing or an official on their own act.
-- When a line is wrong, fix what let it through (the fact, the planner, the join, said-as, the picker), then change or delete the line. Do not filter it or keep a twin. Lines he graded up stay.
+- When a line is wrong, fix what let it through (the fact, the planner, the join, said-as, the picker), then change or delete the line. Do not filter it or keep a twin.
 - One example from him stands for a whole class of cases. Do not paste it.
 
 Scenes and talk

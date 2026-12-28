@@ -10,7 +10,7 @@ The player's path: start as an adult, meet people, file for office, campaign, wi
 
 ## Rulings
 
-`docs/coordination/CURRENT-RULINGS.md` holds the owner's rulings in force on one page, with his words. Read it before you start. Build what it says, and don't settle anything it lists as open.
+`docs/coordination/CURRENT-RULINGS.md` holds the owner's rulings in force on one page. Read it before you start. Build what it says, and don't settle anything it lists as open.
 
 **Start every job with the owner's own words on it.** Search the log, the rulings page and `docs/coordination/playtest/` for the screen, scene or system you were given. Put what you find at the top of the pull request: each quote, its date and where it was. Check the finished work against that list, because rulings that were written down and never built are the ones the owner has to repeat.
 
@@ -24,14 +24,14 @@ For more on a subject, search `docs/coordination/OWNER-DECISIONS.md` (the full l
 - **No dice.** What a person, business or body does comes from their traits, ties, money, health, the law and local conditions, not from a random draw, a fixed percentage or a threshold that flips. Seeding who exists is fine.
 - **The world makes every number.** Never copy in a real count, rate, price or starting value, and never pull the world toward one. Real research may only check a run. If the world's value would change when a published figure changes, it doesn't belong. Constants live in parameter tables, never in logic.
 - **No fallbacks.** When something the code needs is missing, fail out loud in tests and at build, because a quiet stand-in hides the fault from everyone but the player.
-- **Real law is the starting law, but its sums of money are not.** Rules and procedures come from law as written; amounts come from the world (the CTO's reading, Dec 10).
-- **Unfinished work is registered.** A mechanic you had to leave short gets a row in its family file under `src/core2/data/stopgaps/`, saying what replaces it. An unregistered shortcut is a defect.
+- **Real law is the starting law, but its sums of money are not.** Rules and procedures come from law as written; amounts come from the world.
+- **Unfinished work is registered.** A mechanic you had to leave short gets a row in its family file under `src/core2/data/stopgaps/`, saying what replaces it.
 - **One rule for all 56 places** (50 states, D.C. and five territories). Never name a state, city or GEOID in logic; place facts live in data.
 - **One population, two levels of detail.** People near the player are full records; everyone else is counted. Both follow the same rules, and someone met must match what the records already say.
 - **Speed.** A country's year runs in under two minutes (`npm run speed:year`), and no change may slow it by more than 20%. Don't scan the whole world or its history every day; act on the day something changed.
 - **`src/` holds only what the game runs.** Tests, tools and notes live outside it. Simulation code is plain TypeScript with no DOM and no network.
-- **Replace, never layer.** Delete the old code, text, styles and data in the same change, after proving nothing uses them. Git keeps the history.
-- **Player text comes from the English engine's banks** (`data/english/`), never typed into code. A screen shows records through worded labels: no ids, raw kinds, ISO dates or long decimals. American English everywhere.
+- **Replace, never layer, never put back.** Delete the old one and everything that served it (data, pictures, tests, notes) in the same change, after proving nothing else uses it. What comes out stays out: no copy, no switch, no way back.
+- **What people say comes only from the writing team's pages** (`data/english/pages/`), word for word. No session writes or patches a spoken line. Labels come from the banks in `data/english/`, never from code. A screen shows records through worded labels: no ids, raw kinds, ISO dates or long decimals. American English everywhere.
 - **A missing picture never holds a scene back.** List the picture it wants and ship the scene.
 - **Art originals stay as they are,** with a record of what was made from them. Nothing comes from another game.
 - **Keep it small.** A mechanic belongs only if the player's path needs it, the baseline has it, or the owner asked for it.
@@ -49,10 +49,10 @@ For more on a subject, search `docs/coordination/OWNER-DECISIONS.md` (the full l
    - `npm run guards` (stage new files first; it reads tracked files)
    - `node --import tsx tests/golden-path/runner.mjs --skip-long` when the game changed
    - `npm run release:check -- --mode pr`, once committed
-6. **Open one pull request for each job,** ready for review, small enough to read. Start with what changes for the player, then how it was proven, then what is not done. Every change needs a note in `docs/release/changes/` (see the README there).
+6. **Open one pull request for each job,** small enough to read. Start with what changes for the player, then how it was proven, then what is not done. Each needs a note in `docs/release/changes/`.
 7. **The CTO merges.** Don't merge, push to main, force-push, or close someone else's pull request.
 
-A question for the owner goes in the pull request under `OWNER DECISIONS NEEDED`, and ends with where you looked: `Read: OWNER-DECISIONS (<date of the newest ruling read>), DECISION-REGISTER; searched: <terms>`. A check looks for that line. Then build the simplest version that settles nothing, or move to your next job. Don't wait. Background mechanics are worked out from research, not asked.
+A question for the owner goes in the pull request under `OWNER DECISIONS NEEDED`, and ends with where you looked: `Read: OWNER-DECISIONS (<date of the newest ruling read>), DECISION-REGISTER; searched: <terms>`. A check looks for that line. Then build the simplest version that settles nothing, or take your next job. Background mechanics are worked out from research, not asked.
 
 Give a helper one bounded job and read its work before you rely on it. A helper makes no second copy of the repository, because copies have filled a session's disk. This repository is public: no secrets or private notes in commits, comments or pull requests. The game's title never appears in anything made for people outside this project; say "the game".
 

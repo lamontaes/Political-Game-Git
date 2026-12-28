@@ -2,6 +2,35 @@
 
 The CTO's only writer. When two rulings conflict, the most recent wins unless the older one makes more sense; either way the conflict is flagged here. Rulings once kept in other files were moved here word for word on Dec 7, 2026, each at its date, and the Nov 18 to 30 rulings were recovered word for word from GitHub the same day (Nov 20 to 22, 29 and 30 hold none); the digests of his earlier Drive rulings, by area, are the last section, "Earlier rulings by area", and every session reads its area's part before asking. Open questions block the release build (stopgap kind `owner-decision`). Rulings stay here so no session asks twice.
 
+## Dec 28, 2026: what comes out stays out, every old spoken line goes, and all the screens get done (owner, verbatim; each line says where it was said; recorded by the CTO)
+
+- **What is taken out never comes back** (9:33 a.m., in another Claude session, copied from the team's room; for everybody who works on the game): "As I keep saying, this is a project rule. This is an instruction. Nothing gets put fucking back. This is a part of the reason why the game is so fucked up now. Everything that you're doing, everything that the other team is doing, if something's taken out, take it out forever. No fucking fallbacks. No putbacks. I hate it."
+  - One minute earlier (9:32 a.m., same place), after a plan to make the removed lines easy to put back: "No backups. No fallbacks. Remove. Delete. No existence. Kill. Take them all out. And you know what? The spots that go quiet will immediately be filled by your team, so it doesn't matter."
+  - CTO's reading, not the owner's words: when something comes out, everything that served it comes out in the same change: the code, the data, the made files, the pictures, the tests, the comments and the notes. No copy, switch or way back is left. A place that goes quiet stays quiet until its new page is in.
+- **Every spoken line the writing team didn't write goes** (9:30 a.m., same place): "Remove all dialogue that was not written by your team" and the second writing team, whose lead the owner named. "All of it. All of it. All of it. Because I bet you a lot of it lives in different places too."
+  - CTO's reading, not the owner's words: it replaces the Nov 25 answer that kept the older lines the owner had graded up, because the newer one wins.
+  - CTO's reading, not the owner's words: buttons, names, places, dates, money and form headings are not dialogue and stay. So do the owner's own saves, the story patterns and the code that picks a scene.
+- **Asking for money and giving a speech start over** (9:17 a.m., same place): "Good, but what about getting donations and the speeches and shit like that? Like, we found that the speech was on the travel page and the donations are just withholding for now. I don't want any of that previous stuff in the game."
+- **All the screens get done** (11:46 a.m., in another Claude session): "Yes, the goal is to get all the screens done." In the CTO's thread, about 10:56 a.m.: "The text is only good if I can get around the game to get to it."
+- **Elections, Parties, Issues and Travel are approved, with plain labels** (11:46 a.m., in another Claude session, on the drawings): "What it takes, it should be like eligibility or something. Me, like it shouldn't even say me. It should just have like your stuff next to it, And then last time, that's very unclear. It would say like results of last election or something."
+  - CTO's reading, not the owner's words: this goes for every screen. A thing is named what it's called, and "Me" is never a heading.
+- **Metrics is approved** (about 11:15 a.m., in the CTO's thread): "metrics is approved"
+- **Writing a bill is approved as redrawn today** (about 11:08 a.m., in the CTO's thread): "I like what you just did with the build pages." CTO's reading: "build" is a voice slip for "bill".
+  - A few minutes earlier (about 11 a.m.) the version in the game was turned down: "the graphs and stuff, and the bill paper, and like making bills. Yeah, that is not what I approved at all." The same message named "a lot of the empty space".
+- **Two ways out of a talk** (10:32 a.m., in the CTO's thread): "I'll allow a say nothing button in the corner. Say nothing and leave conversation. Those should be two buttons. Those should be two distinct things."
+- **Every place looks lived in** (12:00 p.m., in another Claude session, on four pictures of homes): "These are a little too realistic and too clean, not lived in enough. They don't have to be necessarily dirty, but still. It's not just the homes, it's everything. It's campaigning, it's meeting other legislators or executives, getting endorsements, having a speech, having interviews, etc."
+  - CTO's reading, not the owner's words: this is about pictures of places, not the pages. The four pictures don't go in as they are, and new place pictures wait for a sample the owner likes.
+  - The other lead passed on this morning, without a quote, that every background in the game is being replaced. CTO's reading: that ends the Dec 2 wait on new backgrounds.
+- **Checks run in our own cloud sessions, on what changed** (about 10:50 a.m., in the CTO's thread): "There's supposed to be cloud sessions that are running these checks, so we don't have to rely on GitHub and only checking the things that change, etc."
+  - It restates Oct 14 and replaces waiting on GitHub's checks. CTO's reading, not the owner's words: the builder checks the changed files in its own session, a second session checks the same commit joined with main, and the CTO reads the whole change before merging it.
+
+## Dec 23, 2026, after 1 p.m.: one voice for the opening speech goes, and the team keeps its own rules current (owner, in another Claude session; recorded by the CTO)
+
+- **On the opening speech in a neighbor's voice** (passed on by the writing lead at 5:52 p.m., with these words in quotation marks): "too much like a chat and not all of it makes sense."
+  - The writing lead's reading, not the owner's words: that voice is dropped.
+- **Skills and rules** (1:34 p.m.): "And remember, you and your team can update your skills or delete, change, etc., or rules or whatever as needed. All approve." At 1:35 p.m.: "oops" and then "you can update your instructions tho"
+  - CTO's reading, not the owner's words: the team keeps its own skills and instructions right without asking. A ruling of the owner's changes only when the owner changes it.
+
 ## Dec 23, 2026, 10 a.m. to 1 p.m.: the owner’s words are looked up before any work starts; the start of the game goes first; the game works as one (owner, verbatim, each in another Claude session unless it says otherwise; recorded by the CTO)
 
 - **What the owner already said is looked up before anything is made** (12:51 p.m.): "you should look at all the rulings that he's already made for each screen you do." And: "You can't let this fall through the cracks." At 12:53 p.m.: "And not just screens, but again, I've been doing this for months and my words are unusually well recorded. Everything has my words for it already, probably. Like, you all need to own this."
