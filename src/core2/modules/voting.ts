@@ -386,6 +386,15 @@ export interface ResultRow {
   readonly electorateReasons?: readonly CandidateReasons[];
   /** Ballots the rest of the race's electorate cast. */
   readonly placesCast?: number;
+  /**
+   * The part of `placeVotes` cast by the town's own people past its named and
+   * counted residents (`restOfTown`); absent where the town has none.
+   */
+  readonly townRest?: {
+    readonly votes: Readonly<Record<string, number>>;
+    readonly cast: number;
+    readonly eligible: number;
+  };
   /** The recount the count's margin opened, by the place's rule. */
   readonly recountId?: string;
   /** The day the result was certified, where a recount held it until then. */
@@ -528,6 +537,8 @@ const VOTING_MODULE: CoreModule = {
       pollDays: {},
       emptyRaces: { indexes: { byContest: { fields: ["contestId"] } } },
       results: { indexes: { byContest: { fields: ["contestId"] } } },
+      /** Each primary's count and the town's part of it. */
+      primaries: {},
       /** A close count's recount, by the place's own rule (recount-rules-2026). */
       recounts: {},
       /** Each place's votes in a contest, counted coarsely. */
@@ -795,12 +806,102 @@ export function lastVotesForOffice(
   return best && { votes: best.votes, recordId: best.recordId };
 }
 
+/** How the player's town voted in a race, beside everywhere else that votes in it. */
+export interface TownReturn {
+  /** The race's record these came from. */
+  readonly recordId: string;
+  readonly town: {
+    readonly votes: Readonly<Record<string, number>>;
+    readonly ballots: number;
+  };
+  readonly elsewhere: {
+    readonly votes: Readonly<Record<string, number>>;
+    readonly ballots: number;
+  };
+}
+
+/** One count split into the town's part and the rest, which add up to it. */
+function splitCount(
+  recordId: string,
+  whole: TownReturn["town"],
+  town: TownReturn["town"],
+): TownReturn {
+  return {
+    recordId,
+    town: {
+      votes: Object.fromEntries(
+        Object.keys(whole.votes).map((id) => [id, town.votes[id] ?? 0]),
+      ),
+      ballots: town.ballots,
+    },
+    elsewhere: {
+      votes: Object.fromEntries(
+        Object.entries(whole.votes).map(([id, n]) => [
+          id,
+          n - (town.votes[id] ?? 0),
+        ]),
+      ),
+      ballots: whole.ballots - town.ballots,
+    },
+  };
+}
+
 /**
- * The town's own residents' votes (named and counted) for one kind of office
- * at its most recent recorded election in this world, with the result record
- * they came from; none where no such race has been held in the run or the
- * world seats no such office for the town. The rest of the race's electorate
- * (`placeVotes`) is not the town's.
+ * How the town voted in a race it votes in, by candidate, and how everywhere
+ * else did: the two add up to the race's count. Null for a race the town has
+ * no vote in or that this world has not counted (every race before it began:
+ * those were counted without the town's people, so nobody knows the town's
+ * part).
+ */
+export function townReturnOf(
+  api: CoreAPI,
+  contestId: string,
+): TownReturn | null {
+  const result = resultOf(api, contestId);
+  if (!result || result.namedEligible + result.countedEligible === 0)
+    return null;
+  return splitCount(
+    result.id,
+    { votes: result.totals, ballots: result.electorate },
+    {
+      votes: countTotals(
+        Object.keys(result.totals),
+        result.namedVotes,
+        result.countedVotes,
+        result.townRest?.votes ?? {},
+      ),
+      ballots:
+        result.namedTurnout +
+        result.countedTurnout +
+        (result.townRest?.cast ?? 0),
+    },
+  );
+}
+
+/** A primary's count, all its fields together, and the town's part of it. */
+interface PrimaryRow {
+  readonly id: string;
+  readonly contestId: string;
+  readonly date: string;
+  readonly count: TownReturn["town"];
+  readonly town: TownReturn["town"];
+}
+
+/** The same for a race's primary. */
+export function townPrimaryReturnOf(
+  api: CoreAPI,
+  contestId: string,
+): TownReturn | null {
+  const row = table(api, "primaries").get(`primary:${contestId}`) as unknown as
+    PrimaryRow | undefined;
+  return row ? splitCount(row.id, row.count, row.town) : null;
+}
+
+/**
+ * The votes of the town's own residents for one kind of office at its most
+ * recent recorded election in this world, with the result record they came
+ * from; none where no such race has been held in the run or the world seats
+ * no such office for the town.
  */
 export function lastTownVotesForKind(
   api: CoreAPI,
@@ -820,9 +921,9 @@ export function lastTownVotesForKind(
           { kind?: string } | undefined)
       : undefined;
     if (office?.kind !== officeKind) continue;
-    const votes =
-      Object.values(result.namedVotes).reduce((n, v) => n + v, 0) +
-      Object.values(result.countedVotes).reduce((n, v) => n + v, 0);
+    const votes = Object.values(
+      townReturnOf(api, result.contestId)?.town.votes ?? {},
+    ).reduce((n, v) => n + v, 0);
     if (votes <= 0) continue;
     if (
       !best ||
@@ -2868,8 +2969,12 @@ function countPrimary(
   const extraCost = campaignParameter("primaryTurnoutCost");
   const votes: Record<string, number> = {};
   let namedVotes = 0;
-  // The ballots cast in the field being counted.
+  // The ballots cast in the field being counted, and in every field.
   let fieldBallots = 0;
+  let ballots = 0;
+  // The town's own part of them all.
+  const townVotes: Record<string, number> = {};
+  let townBallots = 0;
   // The wider electorate sees the field as the town's counted voters do: the
   // candidates' public standing, the incumbent's name and record, and their
   // places on the ballot (CTO, Oct 14: a race is never left blank by most
@@ -2994,6 +3099,8 @@ function countPrimary(
     fieldBallots += whole.ballots;
     for (const [id, n] of Object.entries(whole.votes))
       votes[id] = (votes[id] ?? 0) + n;
+    townBallots += fieldBallots;
+    for (const id of candidates) townVotes[id] = votes[id] ?? 0;
   };
   // The primary's wider electorate (the rest of the town, county, district
   // or state) on the same engine: its places' party identifiers (and others
@@ -3018,8 +3125,13 @@ function countPrimary(
     fieldBallots += wider.cast;
     for (const [id, n] of Object.entries(wider.votes))
       votes[id] = (votes[id] ?? 0) + n;
+    const rest = townRestOf(api, wider.places);
+    townBallots += rest?.cast ?? 0;
+    for (const [id, n] of Object.entries(rest?.votes ?? {}))
+      townVotes[id] = (townVotes[id] ?? 0) + n;
   };
-  const requireFieldCounted = (field: readonly FilingRow[]) =>
+  const requireFieldCounted = (field: readonly FilingRow[]) => {
+    ballots += fieldBallots;
     requireVotesWithinBallots(
       Object.fromEntries(
         field.map((f) => [f.personId, votes[f.personId] ?? 0]),
@@ -3028,6 +3140,7 @@ function countPrimary(
       seats,
       `The primary for ${contestId}`,
     );
+  };
   // Who the primary puts out, named on its record so each hears it.
   const out: string[] = [];
   const lose = (filing: FilingRow) => {
@@ -3100,6 +3213,14 @@ function countPrimary(
       ranked.slice(seats).forEach(lose);
     }
   }
+  const kept: PrimaryRow = {
+    id: `primary:${contestId}`,
+    contestId,
+    date,
+    count: { votes, ballots },
+    town: { votes: townVotes, ballots: townBallots },
+  };
+  table(api, "primaries").put(kept as unknown as ModuleRow);
   api.emit({
     id: `primary-result:${contestId}`,
     date,
@@ -5088,8 +5209,8 @@ const STANDING_FAMILIES = new Set([
 /**
  * The rest of a race's electorate, place by place: the town's own named and
  * counted voters set apart from the place they live in (from every place in
- * proportion where none is recorded), and the rest of the town where its
- * population runs past them. Each place feels the town's jobs and crime
+ * proportion where none is recorded), and so is the rest of the town where
+ * its population runs past them, so the town's own vote is known. Each place feels the town's jobs and crime
  * where the town lies in it.
  */
 function racePlaces(
@@ -5110,11 +5231,11 @@ function racePlaces(
   const rest = Math.round(
     restOfTown(api, known) / Math.max(1, wardsOf(api, contest)),
   );
-  if (!places.length)
-    return rest > 0
+  const restPlace: readonly RacePlace[] =
+    rest > 0
       ? [
           {
-            id: `town:${townPlaceId}:rest`,
+            id: townRestId(townPlaceId),
             name: "the rest of the town",
             eligible: rest,
             rightShare: (1 + townLean(api)) / 2,
@@ -5125,19 +5246,35 @@ function racePlaces(
           },
         ]
       : [];
-  const own = known.named + known.counted;
+  if (!places.length) return restPlace;
+  const own = known.named + known.counted + rest;
   const total = places.reduce((n, p) => n + p.eligible, 0);
   const spread = home || !total ? 1 : Math.max(0, 1 - own / total);
   void usps;
-  return places.map((p) => ({
-    ...p,
-    eligible:
-      p.id === home
-        ? Math.max(0, p.eligible - own)
-        : Math.round(p.eligible * spread),
-    local: p.id === home,
-    scale,
-  }));
+  return [
+    ...restPlace,
+    ...places.map((p) => ({
+      ...p,
+      eligible:
+        p.id === home
+          ? Math.max(0, p.eligible - own)
+          : Math.round(p.eligible * spread),
+      local: p.id === home,
+      scale,
+    })),
+  ];
+}
+
+const townRestId = (townPlaceId: string) => `town:${townPlaceId}:rest`;
+
+/** The votes of the town's people past its named and counted residents, among a race's places. */
+function townRestOf(
+  api: CoreAPI,
+  places: readonly PlaceResult[],
+): ResultRow["townRest"] {
+  const id = townRestId(town(api).townPlaceId);
+  const row = places.find((place) => place.id === id);
+  return row && { votes: row.votes, cast: row.cast, eligible: row.eligible };
 }
 
 const reasonsByDay = new WeakMap<
@@ -5363,6 +5500,7 @@ function keepCount(
   );
   const winnerCandidateId = input.decide(rankTotals(totals), electorate);
   const winnerId = winnerCandidateId ? input.winnerOf(winnerCandidateId) : null;
+  const townRest = wider ? townRestOf(api, wider.places) : undefined;
   const result: ResultRow = {
     id: `result:${input.id}`,
     contestId: input.id,
@@ -5382,6 +5520,7 @@ function keepCount(
     exitPoll: named.exitPoll,
     ...(input.reasons ? { electorateReasons: input.reasons } : {}),
     ...(wider ? { placesCast: wider.cast } : {}),
+    ...(townRest ? { townRest } : {}),
   };
   table(api, "results").put(result as unknown as ModuleRow);
   if (!bookkeeping()) dropOlderTownReturns(api, input.id, input.date);
