@@ -18,6 +18,7 @@ import {
 import type { CoreState } from "../core2/types";
 import type { EntityId } from "../core2/kernel/brands";
 import { metricsReport } from "../english/metrics-report";
+import controls from "./data/controls.json" with { type: "json" };
 import { metricsFigure, shownValue } from "./ui/metrics-change.mjs";
 
 /** How many years the table has room for, the newest last (the approved page). */
@@ -131,6 +132,12 @@ const LEVEL_OF: Readonly<Record<string, "town" | "state" | "nation">> = {
  * own sentences.
  */
 export function metricsView(core: CoreState, placeId: string) {
+  const place = corePlaceByJurisdictionId(placeId as EntityId);
+  if (!place) throw new Error(`No place "${placeId}".`);
+  const state = corePlaceStateIdentities().find(
+    (s) => s.jurisdictionKey === place.stateJurisdictionKey,
+  );
+  if (!state) throw new Error(`No state for the place "${place.displayName}".`);
   const reads = outputReads(core, placeId);
   const better = new Map(AREAS.flatMap((a) => a.figures));
   const rowsByFigure = new Map<string, Row>();
@@ -147,20 +154,20 @@ export function metricsView(core: CoreState, placeId: string) {
     if (!row) continue;
     rowsByFigure.set(figure, row);
   }
-  const place = corePlaceByJurisdictionId(placeId as EntityId);
-  if (!place) throw new Error(`No place "${placeId}".`);
-  const state = corePlaceStateIdentities().find(
-    (s) => s.jurisdictionKey === place.stateJurisdictionKey,
-  );
   // Whose books they are. A county that runs a town with no government of its
   // own is named on the area, never taken for the town.
   const ran = townGovernment(reads.api, placeId);
   const government = ran && governmentProperName(ran.name, ran.id);
   const county = ran?.level === "county" ? government : undefined;
+  // What each level is called on its button, and after "in" in a line's title.
+  const town = place.formalName ?? place.displayName.split(",")[0]!;
   const names = {
-    town: place.formalName ?? place.displayName.split(",")[0]!,
-    state: state?.name,
-    nation: undefined,
+    town: { name: town, inName: town },
+    state: { name: state.name, inName: state.name },
+    nation: {
+      name: controls.metrics.nation,
+      inName: controls.metrics.inNation,
+    },
   };
   const levels = (["town", "state", "nation"] as const).flatMap((level) => {
     const areas = AREAS.flatMap((area) => {
@@ -190,16 +197,8 @@ export function metricsView(core: CoreState, placeId: string) {
         },
       ];
     });
-    const name = names[level];
     return areas.length
-      ? [
-          {
-            key: level,
-            ...(name ? { name } : {}),
-            split: level === "town",
-            areas,
-          },
-        ]
+      ? [{ key: level, ...names[level], split: level === "town", areas }]
       : [];
   });
   return { levels };

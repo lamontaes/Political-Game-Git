@@ -1445,6 +1445,7 @@
     "percent": "%",
     "inNation": "the United States",
     "lineTitle": "{measure} in {place}",
+    "booksTitle": "{place}: {measure}",
     "of": "of",
     "lastYear": "Last year",
     "up": "up",

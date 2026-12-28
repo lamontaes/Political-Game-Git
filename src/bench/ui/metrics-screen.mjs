@@ -59,12 +59,12 @@ function card(row, words) {
 }
 
 /** A measure's line over its years, titled with the measure and the place. */
-function chart(row, place, words) {
+function chart(row, place, title, words) {
   return el(
     "div",
     { className: "metrics-chart" },
     el("h3", {
-      textContent: fill(words.lineTitle, {
+      textContent: fill(title, {
         measure: words[row.key],
         place,
       }),
@@ -98,7 +98,6 @@ export function metricsScreen({ levels, words }) {
     const chosen = rows.find(
       (r) => r.key === seen.measure && r.history.length > 1,
     );
-    const place = level.name ?? words.inNation;
     const years = [
       ...new Set(rows.flatMap((r) => r.history.map((h) => h.year))),
     ]
@@ -163,7 +162,11 @@ export function metricsScreen({ levels, words }) {
     // The books' line is titled with the government whose books they are.
     const owner = chosen && areas.find((a) => a.rows.includes(chosen));
     const top = chosen
-      ? [chart(chosen, owner.government ?? place, words)]
+      ? [
+          owner.government
+            ? chart(chosen, owner.government, words.booksTitle, words)
+            : chart(chosen, level.inName, words.lineTitle, words),
+        ]
       : [
           el(
             "div",
@@ -229,7 +232,7 @@ export function metricsScreen({ levels, words }) {
         "nav",
         { className: "metrics-levels" },
         ...levels.map((l) =>
-          pick("metrics-level", l.name ?? words.nation, l === level, () => {
+          pick("metrics-level", l.name, l === level, () => {
             seen.level = l.key;
           }),
         ),

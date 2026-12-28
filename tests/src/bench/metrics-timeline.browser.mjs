@@ -1,4 +1,4 @@
-/* global process, console, document */
+/* global process, console, document, getComputedStyle */
 // Metrics opens on numbers and draws a measure's line only when it is clicked (owner,
 // Nov 12; the drawing approved Dec 28). In a drawn place at 1440x900: the page opens with
 // big figures and the table and no line; a click puts the measure's line, with each year's
