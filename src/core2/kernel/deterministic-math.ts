@@ -83,6 +83,39 @@ export function roundTo(value: number, places = 6): number {
   return Object.is(rounded, -0) ? 0 : rounded;
 }
 
+/** Two remainders nearer than this are the same remainder, but for float dust. */
+const SAME_REMAINDER = 1e-9;
+
+/**
+ * Whole counts for shares of a total: each part's floor, then one more to
+ * the parts with the largest remainders until the parts sum to the rounded
+ * total. No draw decides who gets one. Where equal parts are more than the
+ * ones left to give, the first of them get them, or none does ("none"), and
+ * then the parts sum to that much less.
+ */
+export function wholeShares(
+  exact: readonly number[],
+  equals: "first" | "none" = "first",
+): number[] {
+  const whole = exact.map((value) => Math.floor(value));
+  const left =
+    Math.round(exact.reduce((sum, value) => sum + value, 0)) -
+    whole.reduce((sum, value) => sum + value, 0);
+  if (left <= 0) return whole;
+  const over = (i: number) => exact[i]! - whole[i]!;
+  const order = exact
+    .map((_, i) => i)
+    .sort((a, b) => over(b) - over(a) || a - b);
+  let given = Math.min(left, order.length);
+  if (equals === "none" && given < order.length) {
+    const cut = over(order[given]!);
+    while (given > 0 && over(order[given - 1]!) - cut < SAME_REMAINDER)
+      given -= 1;
+  }
+  for (const i of order.slice(0, given)) whole[i]! += 1;
+  return whole;
+}
+
 // Acklam's rational approximation to the inverse normal CDF (relative error
 // below 1.15e-9), which needs only the operations above.
 const A = [

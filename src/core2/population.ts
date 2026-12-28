@@ -4,6 +4,7 @@ import {
   openingJobStart,
   openingTownJobs,
 } from "./opening-employment";
+import { wholeShares } from "./kernel/deterministic-math";
 import { createOpeningEmployerCapital } from "./opening-capital";
 import {
   departmentGovernment,
@@ -321,27 +322,6 @@ function selectedPlace(
       "No real locality with a sourced county context fits the requested opening cohort.",
     );
   return selected;
-}
-
-/**
- * Whole counts for shares of a total: each part's floor, then one more to
- * the parts with the largest remainders (the first of equals first) until
- * the parts sum to the rounded total. No draw decides who gets one.
- */
-function wholeShares(exact: readonly number[]): number[] {
-  const whole = exact.map((value) => Math.floor(value));
-  let left =
-    Math.round(exact.reduce((sum, value) => sum + value, p("zero"))) -
-    whole.reduce((sum, value) => sum + value, p("zero"));
-  const order = exact
-    .map((_, i) => i)
-    .sort((a, b) => exact[b]! - whole[b]! - (exact[a]! - whole[a]!) || a - b);
-  for (const i of order) {
-    if (left <= p("zero")) break;
-    whole[i]! += p("one");
-    left -= p("one");
-  }
-  return whole;
 }
 
 /**

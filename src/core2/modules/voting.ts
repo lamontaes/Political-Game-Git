@@ -41,6 +41,8 @@ import {
   NATIONAL_ENGAGEMENT,
   townEngagementCenter,
   countPlaces,
+  requireVotesWithinBallots,
+  wholeVotes,
   countedAppeal,
   blockShares,
   countedChoice,
@@ -2866,6 +2868,8 @@ function countPrimary(
   const extraCost = campaignParameter("primaryTurnoutCost");
   const votes: Record<string, number> = {};
   let namedVotes = 0;
+  // The ballots cast in the field being counted.
+  let fieldBallots = 0;
   // The wider electorate sees the field as the town's counted voters do: the
   // candidates' public standing, the incumbent's name and record, and their
   // places on the ballot (CTO, Oct 14: a race is never left blank by most
@@ -2880,11 +2884,13 @@ function countPrimary(
     countedWho: readonly CountedVoter[],
   ) => {
     const candidates = new Set(field.map((f) => f.personId));
+    fieldBallots = 0;
     // The player's ballot is the player's own (`castBallot`): counted only
     // where they chose a candidate in this field.
     const playerId = (api.state as CoreState).playerId;
     for (const voter of namedWho)
-      if (voter.id === playerId)
+      if (voter.id === playerId) {
+        let marked = false;
         for (const row of group) {
           const chosen = (
             table(api, "chosen").get(`${row.id}|${voter.id}`) as unknown as
@@ -2893,8 +2899,11 @@ function countPrimary(
           if (chosen && field.some((f) => f.personId === chosen)) {
             votes[chosen] = (votes[chosen] ?? 0) + 1;
             namedVotes += 1;
+            marked = true;
           }
         }
+        if (marked) fieldBallots += 1;
+      }
     // Named voters: what reached them, as on election day.
     const people = namedWho
       .filter((voter) => voter.id !== playerId)
@@ -2947,6 +2956,7 @@ function countPrimary(
     const decided = decideTogether(api, [...people, ...records]);
     people.forEach(({ voter, appeal }, i) => {
       if (!decided[i]!.votes) return;
+      fieldBallots += 1;
       const choice = candidates.has(voter.id)
         ? voter.id
         : countedChoice(appeal);
@@ -2955,6 +2965,8 @@ function countPrimary(
         namedVotes += 1;
       }
     });
+    const countedVotes: Record<string, number> = {};
+    let countedBallots = 0;
     records.forEach(({ voter, appeal, pledges, lean, where }, i) => {
       // Each counted voter stands for the town's people like them: their
       // vote counts at the share of them who turn out. A record stands for
@@ -2968,9 +2980,20 @@ function countPrimary(
         () => countedAppeal(lean, entries, where),
         shares,
       );
+      countedBallots += propensity * voter.weight;
       for (const [backed, weight] of Object.entries(division.votes))
-        votes[backed] = (votes[backed] ?? 0) + propensity * weight;
+        countedVotes[backed] =
+          (countedVotes[backed] ?? 0) + propensity * weight;
     });
+    const whole = wholeVotes(
+      countedVotes,
+      countedBallots,
+      seats,
+      `The town's part of the primary for ${contestId}`,
+    );
+    fieldBallots += whole.ballots;
+    for (const [id, n] of Object.entries(whole.votes))
+      votes[id] = (votes[id] ?? 0) + n;
   };
   // The primary's wider electorate (the rest of the town, county, district
   // or state) on the same engine: its places' party identifiers (and others
@@ -2992,9 +3015,19 @@ function countPrimary(
         open: side === null || /open|unaffiliated|independ/i.test(access),
       },
     );
+    fieldBallots += wider.cast;
     for (const [id, n] of Object.entries(wider.votes))
       votes[id] = (votes[id] ?? 0) + n;
   };
+  const requireFieldCounted = (field: readonly FilingRow[]) =>
+    requireVotesWithinBallots(
+      Object.fromEntries(
+        field.map((f) => [f.personId, votes[f.personId] ?? 0]),
+      ),
+      fieldBallots,
+      seats,
+      `The primary for ${contestId}`,
+    );
   // Who the primary puts out, named on its record so each hears it.
   const out: string[] = [];
   const lose = (filing: FilingRow) => {
@@ -3009,6 +3042,7 @@ function countPrimary(
   if (advancing) {
     countTown(filings, named, counted);
     addWider(filings, null);
+    requireFieldCounted(filings);
     filings
       .slice()
       .sort(
@@ -3046,6 +3080,7 @@ function countPrimary(
         }),
       );
       addWider(field, side);
+      requireFieldCounted(field);
       const ranked = field
         .slice()
         .sort(
@@ -3065,9 +3100,6 @@ function countPrimary(
       ranked.slice(seats).forEach(lose);
     }
   }
-  // Votes are whole: a record standing for many voters counts them at its
-  // turnout share, and the total is rounded once at the end.
-  for (const id of Object.keys(votes)) votes[id] = Math.round(votes[id]!);
   api.emit({
     id: `primary-result:${contestId}`,
     date,
@@ -4396,11 +4428,11 @@ export function holdElection(api: CoreAPI, contestId: string): ResultRow {
   // knows it), but no campaign reached them personally. Each stands for the
   // town's people like them, so their vote counts at the share of them who
   // turn out. Each ballot is kept with its reasons, like a named voter's.
-  const countedVotes: Record<string, number> = {};
+  const countedShares: Record<string, number> = {};
   // What the counted voters tell the exit pollster, by the named voters'
   // rule (pollsterCase and the trait lean), at their turnout share.
   const countedExitPoll: Record<string, number> = {};
-  let countedVoted = 0;
+  let countedTurnout = 0;
   let countedEligible = 0;
   const field = countedField(api, counting, filings);
   // The questions the field's platforms take a side on: what a counted
@@ -4521,10 +4553,10 @@ export function holdElection(api: CoreAPI, contestId: string): ResultRow {
         ? field.findIndex((f) => f.id === division.pledged)
         : -1,
     );
-    countedVoted += t.propensity * voter.weight;
+    countedTurnout += t.propensity * voter.weight;
     for (const [backed, weight] of Object.entries(division.votes))
-      countedVotes[backed] =
-        (countedVotes[backed] ?? 0) + t.propensity * weight;
+      countedShares[backed] =
+        (countedShares[backed] ?? 0) + t.propensity * weight;
     // The record tells the pollster as a named voter would: a reluctant one
     // declines, so its whole turnout share counts as declined.
     const tells = leanedYes(
@@ -4562,12 +4594,22 @@ export function holdElection(api: CoreAPI, contestId: string): ResultRow {
   // conviction (the share a restoration law in force returns is counted
   // back) can't vote.
   const scale = countedScale(api);
-  for (const id of Object.keys(countedVotes))
-    countedVotes[id] = Math.round(countedVotes[id]! * scale);
-  for (const id of Object.keys(countedExitPoll))
-    exitPoll[id] =
-      (exitPoll[id] ?? 0) + Math.round(countedExitPoll[id]! * scale);
-  countedVoted = Math.round(countedVoted * scale);
+  const scaled = (exact: Readonly<Record<string, number>>) =>
+    Object.fromEntries(Object.entries(exact).map(([id, n]) => [id, n * scale]));
+  const { votes: countedVotes, ballots: countedVoted } = wholeVotes(
+    scaled(countedShares),
+    countedTurnout * scale,
+    seats,
+    `The town's count of ${contestId}`,
+  );
+  const told = wholeVotes(
+    scaled(countedExitPoll),
+    countedTurnout * scale,
+    1,
+    `The exit poll of ${contestId}`,
+  );
+  for (const [id, n] of Object.entries(told.votes))
+    exitPoll[id] = (exitPoll[id] ?? 0) + n;
   countedEligible = Math.round(countedEligible * scale);
   // The rest of the race's electorate, place by place, on the same engine.
   // The race's wider electorate is read from its first seat's contest, like
@@ -4589,6 +4631,7 @@ export function holdElection(api: CoreAPI, contestId: string): ResultRow {
   const result = keepCount(api, {
     id: contestId,
     date,
+    seats,
     candidates: filings.map((f) => f.personId),
     named: {
       votes: namedVotes,
@@ -5265,6 +5308,8 @@ function keepCount(
     /** The race: a contest's id, or the id of a race the town doesn't vote in. */
     readonly id: string;
     readonly date: string;
+    /** Seats the ballot elects at once: one unless it says so. */
+    readonly seats?: number;
     /** Every candidate on the ballot, in its order. */
     readonly candidates: readonly string[];
     readonly named?: CountPart & {
@@ -5302,15 +5347,19 @@ function keepCount(
   const counted = input.counted ?? { votes: {}, turnout: 0, eligible: 0 };
   const { wider } = input;
   if (wider) recordPlaces(api, input.id, wider.places);
-  const placeVotes = Object.fromEntries(
-    Object.entries(wider?.votes ?? {}).map(([id, n]) => [id, Math.round(n)]),
-  );
+  const placeVotes = wider?.votes ?? {};
   const electorate = named.turnout + counted.turnout + (wider?.cast ?? 0);
   const totals = countTotals(
     input.candidates,
     named.votes,
     counted.votes,
     placeVotes,
+  );
+  requireVotesWithinBallots(
+    totals,
+    electorate,
+    input.seats ?? 1,
+    `The count of ${input.id}`,
   );
   const winnerCandidateId = input.decide(rankTotals(totals), electorate);
   const winnerId = winnerCandidateId ? input.winnerOf(winnerCandidateId) : null;
