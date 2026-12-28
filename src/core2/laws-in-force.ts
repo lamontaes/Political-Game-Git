@@ -20,6 +20,7 @@ export {
   LAW_SERIES,
   inForceOn,
   inTownChain,
+  actOf,
   lawRowIsLater,
   localAuthority,
   resolveLawInForce,

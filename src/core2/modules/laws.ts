@@ -46,6 +46,7 @@ import {
 } from "../laws-starting";
 import type { LawInForceAnswer } from "../laws-in-force";
 import {
+  actOf,
   inForceOn,
   rowsCarriedToStart,
   inTownChain,
@@ -738,17 +739,16 @@ export function enactLaw(
       : api.state.date;
   const lawsTable = api.moduleState(LAWS_MODULE_ID).table("laws");
   const baseId = `law:${input.jurisdiction}:${input.level}:${input.series}:general:${input.effectiveDate}:${input.measureId}`;
-  const byBill = input.terms?.enactedByBill;
-  const enactedBy = (id: string) =>
-    (lawsTable.get(id) as unknown as LawRowInput | undefined)?.terms
-      ?.enactedByBill;
+  const act = actOf(input);
+  const actBehind = (id: string) =>
+    actOf(lawsTable.get(id) as unknown as LawRowInput | undefined);
   // Measure numbers repeat across bodies and sessions: a row another bill
   // enacted keeps its id, and a later provision of the same bill on the same
   // series and date replaces the earlier one (one row, one calendar entry).
   let id = baseId;
   for (
     let n = 2;
-    lawsTable.get(id) && (byBill === undefined || enactedBy(id) !== byBill);
+    lawsTable.get(id) && (act === undefined || actBehind(id) !== act);
     n += 1
   )
     id = `${baseId}:${n}`;

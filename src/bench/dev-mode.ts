@@ -41,6 +41,7 @@ import {
   reachOn,
 } from "../core2/modules/laws";
 import {
+  actOf,
   inForceOn,
   inTownChain,
   LAW_SERIES,
@@ -839,8 +840,8 @@ export class DevMode {
     const jurisdiction = billJurisdiction(api, bill);
     const laws = rows.filter((row) =>
       // The bill's own id where the law row keeps it; else the body's designation.
-      row.terms?.enactedByBill !== undefined
-        ? row.terms.enactedByBill === bill.id
+      actOf(row) !== undefined
+        ? actOf(row) === bill.id
         : row.terms?.enactedBy === bill.number &&
           row.jurisdiction === jurisdiction &&
           row.effectiveDate >= bill.introduced,

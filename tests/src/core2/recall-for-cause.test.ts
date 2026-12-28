@@ -113,7 +113,7 @@ it("a recorded charge against a serving local official starts a recall where the
       unreported.push(`${where}: no outlet printed a story on ${charged}`);
       continue;
     }
-    const petition = recallsOf(api).find((r) => r.lawId === charged);
+    const petition = recallsOf(api).find((r) => r.misconductId === charged);
     if (!petition) {
       tried.push(
         `${where}: no resident moved to organize over ${charged} (organize weighed ${calls["recalls.organize"] ?? 0} times)`,
@@ -122,6 +122,12 @@ it("a recorded charge against a serving local official starts a recall where the
     }
     expect(petition.cause, where).toBe("misconduct");
     expect(petition.memberId, where).toBe(official);
+    // A charge is not a law: neither the recall nor its public record calls it one.
+    const filed = world.core.durableLog.get(`recall-petition:${petition.id}`);
+    for (const kept of [petition, filed?.facts]) {
+      expect(kept, where).toMatchObject({ misconductId: charged });
+      expect(kept, where).not.toHaveProperty("lawId");
+    }
     // The organizer heard of the charge in the news: a printed story that
     // reports it.
     expect(

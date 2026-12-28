@@ -42,7 +42,7 @@ describe(`the played state's last sitting runs through the bill engine (${place.
     }
   });
 
-  it("puts a law the engine enacted in the day-one world, dated, naming its bill", () => {
+  it("puts a law the engine enacted in the day-one world, dated, naming its act and no bill", () => {
     if (!plan) return;
     const rows = (
       api
@@ -52,7 +52,7 @@ describe(`the played state's last sitting runs through the bill engine (${place.
     ).filter(
       (row) =>
         row.jurisdiction === plan.stateKey &&
-        row.terms?.enactedByBill !== undefined &&
+        row.terms?.pastAct !== undefined &&
         row.effectiveDate >= plan.conveneAt,
     );
     process.stdout.write(
@@ -65,7 +65,9 @@ describe(`the played state's last sitting runs through the bill engine (${place.
     // that row is the one the day-one answer must match.
     const governing = new Map<string, LawRowInput>();
     for (const row of rows) {
-      expect(String(row.terms?.enactedByBill), row.id).toMatch(/^bill:/);
+      expect(String(row.terms?.pastAct), row.id).toMatch(/^bill:/);
+      // Its bill stayed in the sitting's own world.
+      expect(row.terms?.enactedByBill, row.id).toBeUndefined();
       const held = governing.get(row.series);
       if (
         !held ||

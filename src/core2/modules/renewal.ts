@@ -251,7 +251,7 @@ function conceiveUnplanned(
     planId,
     unplanned: "true",
     restricted: String(decision.restricted),
-    lawId: decision.lawId ?? "none recorded",
+    ...(decision.lawId ? { lawId: decision.lawId } : {}),
     miles: String(decision.miles),
   };
   if (!decision.continues) {

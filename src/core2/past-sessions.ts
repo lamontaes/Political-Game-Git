@@ -123,13 +123,19 @@ export function pastSessionLaws(
   );
 }
 
-/** The day-one world takes the laws the engine's sitting enacted, dated as they were. */
+/**
+ * The day-one world takes the laws the engine's sitting enacted, dated as they were. Their bills,
+ * and the members who wrote them, stayed in the small world, so a law names no bill here
+ * (`enactedByBill`); it keeps which act of that sitting it came from (`pastAct`), because the
+ * sections of one act are read together (laws-resolve.ts, `actOf`).
+ */
 export function applyPastSessionLaws(
   core: CoreState,
   laws: readonly LawRowInput[],
 ): void {
   const api = coreAPI(core);
-  for (const row of laws)
+  for (const row of laws) {
+    const { enactedByBill, ...terms } = row.terms ?? {};
     enactLaw(api, {
       jurisdiction: row.jurisdiction,
       level: row.level,
@@ -142,7 +148,11 @@ export function applyPastSessionLaws(
         ? row.source.join("; ")
         : String(row.source),
       ...(row.estimate ? { estimate: true } : {}),
-      terms: row.terms,
+      terms: {
+        ...terms,
+        ...(enactedByBill === undefined ? {} : { pastAct: enactedByBill }),
+      },
       enactedOn: row.retrieved,
     });
+  }
 }

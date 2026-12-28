@@ -116,6 +116,16 @@ function tierFits(row: LawRowInput, chain: LawChain): number {
   return row.tier === "general" ? 1 : 0;
 }
 
+/**
+ * The act a law is a section of: the bill that made it, or the act of a sitting from before the
+ * opening, whose bill this world does not keep (past-sessions.ts). Undefined for a law no act made.
+ */
+export function actOf(
+  row: Pick<LawRowInput, "terms"> | null | undefined,
+): unknown {
+  return row?.terms?.enactedByBill ?? row?.terms?.pastAct;
+}
+
 /** Later acts replace older acts; the phases inside one bill follow their dates. */
 export function lawRowIsLater(row: LawRowInput, prior: LawRowInput): boolean {
   const enacted = row.terms?.enactedBy !== undefined;
@@ -123,9 +133,7 @@ export function lawRowIsLater(row: LawRowInput, prior: LawRowInput): boolean {
   if (enacted !== priorEnacted) return enacted;
   const order = Number(row.terms?.enactedSequence ?? 0);
   const priorOrder = Number(prior.terms?.enactedSequence ?? 0);
-  const sameBill =
-    row.terms?.enactedByBill !== undefined &&
-    row.terms.enactedByBill === prior.terms?.enactedByBill;
+  const sameBill = actOf(row) !== undefined && actOf(row) === actOf(prior);
   if (enacted && !sameBill && order !== priorOrder) return order > priorOrder;
   return (
     row.effectiveDate > prior.effectiveDate ||
@@ -303,8 +311,7 @@ export function resolveLawInForce(input: {
     const index = levels.findIndex((l) => l.level === "federal");
     const general = levels[index]!.row;
     const sameAct =
-      general?.terms?.enactedByBill !== undefined &&
-      general.terms.enactedByBill === federalForState.terms?.enactedByBill;
+      actOf(general) !== undefined && actOf(general) === actOf(federalForState);
     // Research keeps the state's particular federal amount. An explicit
     // nationwide amount enacted later replaces it under the same act-order
     // rule as every other law. A specific section of that same act remains
