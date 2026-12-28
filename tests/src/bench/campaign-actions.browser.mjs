@@ -6,10 +6,10 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { URLSearchParams } from "node:url";
-import { chooseTrailAct } from "../../support/trail-act.mjs";
 import { fileWhenFilingOpens } from "../../support/start-life.mjs";
-import { openCampaignTrail } from "../../support/campaign-trail.mjs";
+import { boardButton, openCampaign } from "../../support/campaign-board.mjs";
 
+const base = `http://localhost:${process.env.BENCH_PORT ?? 3000}`;
 const browser = await chromium.launch({
   executablePath: process.env.BENCH_BROWSER ?? "/usr/bin/chromium",
 });
@@ -20,7 +20,7 @@ page.on("pageerror", (e) => errors.push(e.message));
 const shots = process.env.CAMPAIGN_SHOTS;
 try {
   const ready = page.waitForResponse((r) => r.url().endsWith("/api/title"));
-  await page.goto("http://localhost:3000/play");
+  await page.goto(`${base}/play`);
   await ready;
   const person = JSON.stringify({
     givenName: "Pat",
@@ -31,11 +31,9 @@ try {
     birthDay: 15,
   });
   // A seed the game draws, a date a grown resident can file from (as campaign.browser.mjs does).
-  const seed = (
-    await (await page.request.get("http://localhost:3000/api/seed")).json()
-  ).seed;
+  const seed = (await (await page.request.get(`${base}/api/seed`)).json()).seed;
   const made = await page.request.post(
-    `http://localhost:3000/api/newlife?${new URLSearchParams({ seed, date: "2026-10-12", person })}`,
+    `${base}/api/newlife?${new URLSearchParams({ seed, date: "2026-10-12", person })}`,
     { timeout: 300000 },
   );
   assert.equal(made.status(), 200);
@@ -56,64 +54,64 @@ try {
   assert.ok(contestId, "the player could file for nothing in this town");
   console.log("Filed for:", contestId);
   const results = [];
-  // Give a speech: the card's own steps (begin, pick a line at each stage, give at a venue), pressed
-  // on the trail's card. Each step keeps the speech's card open (owner, Dec 1, S28: a step sent the
-  // trail back to Knock on doors, so the speech seemed to do nothing).
+  // Give a speech. With no stand set the button says why it can't be given; once one is set on
+  // Where I stand, x goes back to Campaign and the speech is about that stand.
   {
-    await openCampaignTrail(page);
-    const open = () =>
-      page.evaluate(() =>
-        [...document.querySelectorAll(".travel-tile")]
-          .filter((tile) => tile.getAttribute("aria-pressed") === "true")
-          .map((tile) => tile.dataset.place),
+    await openCampaign(page);
+    assert.ok(
+      await boardButton(page, "speech").isDisabled(),
+      "a speech with no stand set",
+    );
+    assert.ok(await boardButton(page, "speech").getAttribute("data-reason"));
+    await boardButton(page, "where-i-stand").click();
+    const question = await page
+      .locator(".stand-question")
+      .first()
+      .getAttribute("data-question");
+    const press = async (side) => {
+      const set = page.waitForResponse(
+        (r) => new URL(r.url()).pathname === "/api/campaign/platform",
       );
-    await chooseTrailAct(page, "Give a speech");
-    const detail = page.locator(".travel-detail");
-    await detail.getByRole("button", { name: "Give a speech" }).click();
-    for (let step = 0; step < 12; step += 1) {
-      const reply = detail.locator(".reply").first();
-      await Promise.race([
-        reply.waitFor(),
-        detail.getByRole("button", { name: "Give the speech" }).waitFor(),
-      ]);
-      assert.deepEqual(
-        await open(),
-        ["Give a speech"],
-        `step ${step}: the speech's card stays open`,
-      );
-      if (!(await reply.count())) break;
-      await reply.click();
-      await page.waitForTimeout(600);
-    }
+      await page.locator(`[data-testid="stand-${side}"]`).first().click();
+      assert.equal((await set).status(), 200);
+    };
+    // Pressing the side already taken takes the stand off; then it is set for good.
+    await press("for");
+    await press("for");
+    await press("against");
+    await page.locator('[data-testid="sheet-close"]').click();
+    await page.locator(".campaign-board").first().waitFor();
+    await boardButton(page, "speech").click();
+    const about = page.locator(".speech-about .pick");
+    await about.first().waitFor();
+    assert.equal(await about.count(), 1, "one stand is set, so one is offered");
+    assert.equal(await about.first().getAttribute("data-value"), question);
+    assert.match(await about.first().innerText(), /^Against /);
     const gave = page.waitForResponse(
-      (r) => new URL(r.url()).pathname === "/api/campaign/speech/give",
+      (r) => new URL(r.url()).pathname === "/api/campaign/speech",
       { timeout: 60000 },
     );
-    await detail.getByRole("button", { name: "Give the speech" }).click();
+    await page.locator('[data-testid="speech-give"]').click();
     const response = await gave;
-    const body = await response.json().catch(() => ({}));
+    assert.equal(response.status(), 200);
+    const body = await response.json();
     console.log(
       "Give a speech",
-      response.status(),
       JSON.stringify({
         reached: body.reached,
-        warmer: body.warmer,
-        cooler: body.cooler,
-        retold: body.retold,
-        scene: body.scene?.backdrop?.url,
-        error: body.error,
+        place: body.scene.place,
       }),
     );
+    assert.ok(body.scene.backdrop.url, "the speech shows where it was given");
     results.push({ name: "Give a speech", body });
   }
-  for (const name of ["Ask for an interview", "Call donors"]) {
-    await openCampaignTrail(page);
-    const go = await chooseTrailAct(page, name);
-    if (!(await go.count()) || (await go.isDisabled())) {
-      const why = await page.locator("#sheet-body").innerText();
-      console.log(
-        `${name}: grayed; the card says: ${why.slice(0, 200).replace(/\s+/g, " ")}`,
-      );
+  for (const name of ["interview", "calls"]) {
+    await openCampaign(page);
+    const go = boardButton(page, name);
+    if (await go.isDisabled()) {
+      const why = await go.getAttribute("data-reason");
+      assert.ok(why, `${name} is grayed and does not say why`);
+      console.log(`${name}: grayed: ${why}`);
       results.push({ name, grayed: true });
       continue;
     }
@@ -127,7 +125,7 @@ try {
     await page.waitForTimeout(600);
     if (shots)
       await page.screenshot({
-        path: `${shots}/campaign-${name.replace(/\W+/g, "-").toLowerCase()}.png`,
+        path: `${shots}/campaign-${name}.png`,
       });
     results.push({ name, body });
   }

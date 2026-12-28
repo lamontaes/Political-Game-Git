@@ -5,9 +5,8 @@
 // moves by the yeses. Usage: SEED=<seed> node tests/src/bench/volunteer-shift.browser.mjs [screenshot-dir]
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
-import { chooseTrailAct } from "../../support/trail-act.mjs";
 import { filedInANewLife } from "../../support/start-life.mjs";
-import { openCampaignTrail } from "../../support/campaign-trail.mjs";
+import { boardButton, openCampaign } from "../../support/campaign-board.mjs";
 import { devModeOn, devEveryoneSaysYes } from "../../support/dev-setup.mjs";
 
 const shots = process.argv[2];
@@ -35,11 +34,11 @@ try {
   // The people the ask reaches are cast yes, through their own decision (dev mode, on the Calendar).
   await devModeOn(page);
   assert.ok(await devEveryoneSaysYes(page), "the player knows no one to ask");
-  await openCampaignTrail(page);
+  await openCampaign(page);
   const ask = page.waitForResponse(
     (r) => new URL(r.url()).pathname === "/api/campaign/act",
   );
-  await (await chooseTrailAct(page, /^Volunteers$/)).click();
+  await boardButton(page, "volunteer").click();
   const result = await (await ask).json();
   const asked = result.answers;
   console.log(

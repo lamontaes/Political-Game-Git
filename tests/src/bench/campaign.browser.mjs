@@ -1,19 +1,20 @@
 /* global process, URL, URLSearchParams, console, document */
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
-import { chooseTrailAct } from "../../support/trail-act.mjs";
 import { fileWhenFilingOpens } from "../../support/start-life.mjs";
-import { openCampaignTrail } from "../../support/campaign-trail.mjs";
+import { boardButton, openCampaign } from "../../support/campaign-board.mjs";
+const base = `http://localhost:${process.env.BENCH_PORT ?? 3000}`;
 const browser = await chromium.launch({
   executablePath: process.env.BENCH_BROWSER ?? "/usr/bin/chromium",
 });
 const page = await browser.newPage({ viewport: { width: 1672, height: 941 } });
 page.setDefaultTimeout(30000);
 const errors = [];
+const shots = process.env.CAMPAIGN_SHOTS ?? "test-results/proof";
 page.on("pageerror", (e) => errors.push(e.message));
 try {
   const ready = page.waitForResponse((r) => r.url().endsWith("/api/title"));
-  await page.goto("http://localhost:3000/play");
+  await page.goto(`${base}/play`);
   await ready;
   // A grown resident (born 1980), so the records let them file for the town's offices.
   const person = JSON.stringify({
@@ -24,11 +25,9 @@ try {
     birthMonth: 6,
     birthDay: 15,
   });
-  const seed = (
-    await (await page.request.get("http://localhost:3000/api/seed")).json()
-  ).seed;
+  const seed = (await (await page.request.get(`${base}/api/seed`)).json()).seed;
   const made = await page.request.post(
-    `http://localhost:3000/api/newlife?${new URLSearchParams({ seed, date: "2026-10-12", person })}`,
+    `${base}/api/newlife?${new URLSearchParams({ seed, date: "2026-10-12", person })}`,
     { timeout: 300000 },
   );
   assert.equal(made.status(), 200);
@@ -56,47 +55,56 @@ try {
   await page.locator(".campaign-board").first().waitFor();
   const body = await page.locator("#sheet-body").innerText();
   assert.ok(!body.includes("undefined"));
-  // The Campaign tab shows standing and results only: its one button goes out onto the trail.
-  assert.equal(
-    await page.locator(".campaign-board button").count(),
-    1,
-    "the Campaign tab has only the way out to the trail",
-  );
-  await page.screenshot({
-    path: "docs/reports/campaign-controls-2026-10-20/campaigns.png",
-  });
-  // The acts wait on the campaign trail in Travel, one control per outing.
-  await openCampaignTrail(page);
-  const controls = await page
-    .locator(".travel-tile")
-    .evaluateAll((nodes) => nodes.map((n) => n.textContent.trim()));
-  console.log("Trail:", controls.join(" | "));
-  const outings = [
-    "Knock on doors",
-    "Hold an event",
-    "Ask for an interview",
-    "Call donors",
-  ];
-  for (const name of outings) {
-    const matching = controls.filter((c) => c.startsWith(name));
+  // Every act is on the board itself, one button each (owner, Dec 1: "I shouldn't have to click
+  // that every time"), with the player's own stands beside them.
+  for (const act of [
+    "doors",
+    "calls",
+    "event",
+    "forum",
+    "interview",
+    "party",
+    "volunteer",
+    "endorsement",
+    "ad",
+    "poll",
+    "speech",
+    "where-i-stand",
+  ])
     assert.equal(
-      matching.length,
+      await page.locator(`[data-testid="board-${act}"]`).count(),
       1,
-      `the trail has exactly one "${name}" control`,
+      `the board has exactly one "${act}" button`,
     );
-  }
-  const headings = await page
-    .locator("#sheet-body b")
+  for (const act of ["mail", "contribute"])
+    assert.equal(
+      await page.locator(`[data-testid="campaign-${act}"]`).count(),
+      1,
+      `the board has exactly one "${act}" button`,
+    );
+  await page.screenshot({ path: `${shots}/campaign.png` });
+  // Travel holds places to go and nothing of the campaign.
+  await page.locator("#sheet-close").click();
+  await page.locator('.ring[data-tab="travel"]').click();
+  await page.locator(".travel-tile").first().waitFor();
+  const travel = await page
+    .locator("#sheet-body .travel-group, #sheet-body .travel-tile")
     .evaluateAll((nodes) => nodes.map((n) => n.textContent.trim()));
-  assert.ok(!headings.includes("Today"), "no list of acts under Today");
-  await page.screenshot({
-    path: "docs/reports/campaign-controls-2026-10-20/trail.png",
-  });
+  console.log("Travel:", travel.join(" | "));
+  assert.deepEqual(
+    travel.filter((text) => /campaign|speech|trail/i.test(text)),
+    [],
+    "Travel still has something of the campaign",
+  );
+  await page.screenshot({ path: `${shots}/travel.png` });
+  await openCampaign(page);
   // Taking an interview and an event runs the engine's own act; each answers with its own record.
-  for (const name of ["Ask for an interview", "Hold an event"]) {
-    const button = await chooseTrailAct(page, name);
-    if (!(await button.count())) {
-      console.log(`${name}: not available today (the records say so)`);
+  for (const name of ["interview", "event"]) {
+    const button = boardButton(page, name);
+    if (await button.isDisabled()) {
+      const why = await button.getAttribute("data-reason");
+      assert.ok(why, `${name} is disabled and does not say why`);
+      console.log(`${name}: not available today: ${why}`);
       continue;
     }
     const day = page.waitForResponse(
@@ -116,13 +124,13 @@ try {
     if (result.kind === "interview") assert.ok(result.interview?.id);
     await page.waitForTimeout(500);
     await page.screenshot({
-      path: `docs/reports/campaign-controls-2026-10-20/${result.kind}.png`,
+      path: `${shots}/${result.kind}.png`,
     });
-    await openCampaignTrail(page);
+    await openCampaign(page);
   }
   assert.deepEqual(errors, []);
   console.log(
-    "PASS the campaign trail has the four outing controls; the Campaigns tab has no acts",
+    "PASS every campaign act is on the Campaign board and Travel has none",
   );
 } finally {
   await browser.close();

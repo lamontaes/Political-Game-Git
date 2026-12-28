@@ -4,9 +4,8 @@
 // on midnight, and a campaign outing moves the card's clock by its hours.
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
-import { chooseTrailAct } from "../../support/trail-act.mjs";
 import { fileWhenFilingOpens } from "../../support/start-life.mjs";
-import { openCampaignTrail } from "../../support/campaign-trail.mjs";
+import { boardButton, openCampaign } from "../../support/campaign-board.mjs";
 const browser = await chromium.launch({
   executablePath: process.env.BENCH_BROWSER ?? "/usr/bin/chromium",
 });
@@ -136,15 +135,15 @@ try {
   const filed = (await fileWhenFilingOpens(page)).contestId;
   console.log("Filed for:", filed);
   assert.ok(filed, "the player could file for nothing in this town");
-  await openCampaignTrail(page);
-  let doors = await chooseTrailAct(page, "Knock on doors");
+  await openCampaign(page);
+  let doors = boardButton(page, "doors");
   await doors.waitFor();
-  const label = await page.locator(".travel-facts").innerText();
+  const label = await doors.innerText();
   const hours = Number(label.match(/(\d+)\s*hours?/)[1]);
   // Whatever came up while filing is lived through before the outing.
   await settle();
-  await openCampaignTrail(page);
-  doors = await chooseTrailAct(page, "Knock on doors");
+  await openCampaign(page);
+  doors = boardButton(page, "doors");
   await doors.waitFor();
   const before = await clock();
   const day = page.waitForResponse(

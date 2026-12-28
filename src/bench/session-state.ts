@@ -6,7 +6,6 @@ import type { Director } from "../director/ledger";
 import type { BenchPlayer } from "./player";
 import { type Conversation, openConversation } from "../director/conversation";
 import { type BenchFilingVisit } from "./filing";
-import type { SpeechBuild } from "../director/speech-builder";
 import { type LoadingStory } from "./loading";
 import type { openingFrames } from "./opening";
 import { openingArrivalMinute } from "../director/opening-evening";
@@ -53,8 +52,6 @@ export interface ServerState {
   /** The election nights each player has watched, and the mornings they canvassed. */
   nightsWatched: Set<string>;
   canvassedOn: Set<string>;
-  /** The speech the player is building, one part at a time. */
-  speechBuild: SpeechBuild | undefined;
   /** What the loading screen plays, from the world being built (loading.ts). */
   loadingPeek: LoadingStory | null;
   /** The loading card's dry lines for the build in progress, with its place said in them. */
@@ -86,7 +83,6 @@ export const state: ServerState = {
   tapped: undefined,
   nightsWatched: new Set<string>(),
   canvassedOn: new Set<string>(),
-  speechBuild: undefined,
   loadingPeek: null,
   loadingLines: null,
   buildProgress: { stage: "done", done: 0, total: 0 },

@@ -3,16 +3,16 @@
 // S29 and S41: "A tall, narrow panel that scrolls, with Quit to title cut off at the bottom edge",
 // "The Travel copy of the actions collapses ... with a scroll bar", "Politics always reopens on
 // Government > Federal, never the tab I was on"), on the bench (npm run bench): a grown resident in
-// a drawn place files for a seat, then Options, Travel and the campaign trail each show whole
+// a drawn place files for a seat, then Options, Travel, Campaign and Where I stand each show whole
 // with nothing in them scrolling, and Politics reopens on the tab it was left on. Run:
 //   BENCH_BROWSER=/opt/pw-browsers/chromium node tests/src/bench/panels-no-scroll.browser.mjs [shots dir]
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { URLSearchParams } from "node:url";
 import { fileWhenFilingOpens } from "../../support/start-life.mjs";
-import { openCampaignTrail } from "../../support/campaign-trail.mjs";
+import { boardButton, openCampaign } from "../../support/campaign-board.mjs";
 
-const base = "http://localhost:3000";
+const base = `http://localhost:${process.env.BENCH_PORT ?? 3000}`;
 const [shots] = process.argv.slice(2);
 const browser = await chromium.launch({
   executablePath: process.env.BENCH_BROWSER ?? undefined,
@@ -94,31 +94,37 @@ try {
   await shot("options");
   await page.locator("#sheet-close").click();
 
-  // Travel and the campaign trail: nothing scrolls, every tile is inside the panel.
+  // Travel: nothing scrolls.
   await page.locator('.ring[data-tab="travel"]').click();
   await page.locator(".travel-tile").first().waitFor();
   await page.waitForTimeout(600);
   console.log("Travel lists", await page.locator(".travel-tile").count());
   assert.deepEqual(await scrollers(), [], "Travel scrolls");
   await shot("travel");
-  await openCampaignTrail(page);
-  await page
-    .locator("#sheet-body.place-view .travel-tile", { hasText: /volunteer/i })
-    .first()
-    .click();
-  await page.waitForTimeout(800);
-  assert.deepEqual(await scrollers(), [], "the campaign trail scrolls");
-  const tiles = await page.evaluate(() => {
-    const sheet = document.getElementById("sheet").getBoundingClientRect();
-    return [...document.querySelectorAll("#sheet-body .travel-tile")].every(
-      (t) => {
-        const r = t.getBoundingClientRect();
-        return r.bottom <= sheet.bottom && r.right <= sheet.right;
-      },
-    );
-  });
-  assert.ok(tiles, "a trail tile is cut off at the panel's edge");
-  await shot("trail");
+  // Campaign and the pages inside it: nothing scrolls and every button is inside the panel.
+  const whole = async (what) => {
+    await page.waitForTimeout(800);
+    assert.deepEqual(await scrollers(), [], `${what} scrolls`);
+    const cut = await page.evaluate(() => {
+      const sheet = document.getElementById("sheet").getBoundingClientRect();
+      return [...document.querySelectorAll("#sheet-body button")]
+        .filter((b) => {
+          const r = b.getBoundingClientRect();
+          return r.width && (r.bottom > sheet.bottom || r.right > sheet.right);
+        })
+        .map((b) => b.textContent);
+    });
+    assert.deepEqual(cut, [], `${what}: cut off at the panel's edge`);
+    await shot(what.replaceAll(" ", "-").toLowerCase());
+  };
+  await openCampaign(page);
+  await whole("Campaign");
+  await boardButton(page, "where-i-stand").click();
+  await page.locator(".stand-table").waitFor();
+  await whole("Where I stand");
+  // x goes back to Campaign, never out of the menu.
+  await page.locator("#sheet-close").click();
+  await page.locator(".campaign-board").first().waitFor();
   await page.locator("#sheet-close").click();
 
   // Politics reopens on the tab it was left on. Each press waits for its page to be drawn: the

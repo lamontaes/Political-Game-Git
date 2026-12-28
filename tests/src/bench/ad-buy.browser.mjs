@@ -3,9 +3,8 @@
 // outlet with the player at it, then what the buy cost and how many it reached. Usage: SEED=<seed> node tests/src/bench/ad-buy.browser.mjs [screenshot-dir]
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
-import { chooseTrailAct } from "../../support/trail-act.mjs";
 import { fileWhenFilingOpens } from "../../support/start-life.mjs";
-import { openCampaignTrail } from "../../support/campaign-trail.mjs";
+import { boardButton, openCampaign } from "../../support/campaign-board.mjs";
 import { devModeOn, devDonorsGive } from "../../support/dev-setup.mjs";
 
 const shots = process.argv[2];
@@ -49,12 +48,12 @@ try {
   const filed = (await fileWhenFilingOpens(page)).filingId;
   assert.ok(filed, "the player could file for nothing in this town");
   // The campaign holds nothing yet: the ad cannot be bought, and says so.
-  await openCampaignTrail(page);
+  await openCampaign(page);
   const buy = async () => {
     const ask = page.waitForResponse(
       (r) => new URL(r.url()).pathname === "/api/campaign/act",
     );
-    await (await chooseTrailAct(page, /^Ad$/)).click();
+    await boardButton(page, "ad").click();
     const result = await (await ask).json();
     await page.locator("#talk:visible").waitFor();
     await page.waitForTimeout(900);
@@ -68,14 +67,14 @@ try {
   assert.equal(none.text, none.result.line);
   assert.match(none.text, /no money|No ad time/);
   // Money comes in from the donors, the campaign day's own raise-money choice (dev mode, on the Calendar).
-  await openCampaignTrail(page);
+  await openCampaign(page);
   await devModeOn(page);
   const gave = await devDonorsGive(page);
   assert.ok(gave.raisedMinor > 0, "no donor gave the campaign anything");
   // Leave the card and come back, so it shows what the campaign holds now.
   await page.locator('#rings [data-tab="calendar"]').click();
   await page.locator(".calendar-board").waitFor();
-  await openCampaignTrail(page);
+  await openCampaign(page);
   const bought = await buy();
   assert.ok(bought.result.spentMinor > 0, "the buy spent nothing");
   assert.equal(bought.text, bought.result.line);

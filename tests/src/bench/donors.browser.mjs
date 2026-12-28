@@ -4,9 +4,8 @@
 // Usage: BENCH_PORT=3121 BENCH_BROWSER=... node tests/src/bench/donors.browser.mjs <before|after>
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
-import { chooseTrailAct } from "../../support/trail-act.mjs";
 import { fileWhenFilingOpens } from "../../support/start-life.mjs";
-import { openCampaignTrail } from "../../support/campaign-trail.mjs";
+import { boardButton, openCampaign } from "../../support/campaign-board.mjs";
 const mode = process.argv[2] ?? "after";
 const base = `http://localhost:${process.env.BENCH_PORT ?? 3000}`;
 const out = "docs/reports/donors-2026-10-25";
@@ -64,12 +63,12 @@ try {
   );
   console.log("Raised before:", raisedBefore);
   await page.screenshot({ path: `${out}/${mode}-1-campaigns.png` });
-  await openCampaignTrail(page);
-  const calls = await chooseTrailAct(page, "Call donors");
-  if (!(await calls.count())) {
+  await openCampaign(page);
+  const calls = boardButton(page, "calls");
+  if (await calls.isDisabled()) {
     console.log(
       "Call donors is out of reach; the page says:",
-      await page.locator(".travel-detail").innerText(),
+      await calls.getAttribute("data-reason"),
     );
     await page.screenshot({ path: `${out}/${mode}-2-grayed.png` });
   } else {

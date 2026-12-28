@@ -1,0 +1,85 @@
+/* global URLSearchParams */
+// Give a speech: a page inside Campaign. The player picks one of the stands they have set and
+// where they give it; the speech is about that one stand from start to end.
+import { el } from "./dom.mjs";
+import { makeButton, buttonRow } from "./button.mjs";
+import { pickRow } from "./list-row.mjs";
+import { stripSection } from "./strips.mjs";
+import { standsSet, standWords } from "./where-i-stand-screen.mjs";
+
+/** A list the player picks one of: `options` [{ value, label }]; `chosen()` gives the value lit. */
+function pickOne(options, className) {
+  let chosen = options[0].value;
+  const rows = options.map(({ value, label }) => {
+    const row = pickRow({ label });
+    row.dataset.value = value;
+    row.addEventListener("click", () => {
+      chosen = value;
+      mark();
+    });
+    return row;
+  });
+  const mark = () => {
+    for (const row of rows)
+      row.setAttribute("aria-pressed", String(row.dataset.value === chosen));
+  };
+  mark();
+  return {
+    list: el("div", { className: `pick-list ${className}` }, ...rows),
+    chosen: () => chosen,
+  };
+}
+
+/** `race` is one row of `/api/campaign`, with at least one stand set; `venues` the places a speech is given. */
+export async function giveSpeechPage(ctx, { race, venues, aside }) {
+  const words = ctx.controls.speech;
+  const filingId = race.filing.id;
+  const about = pickOne(
+    standsSet(race).map(({ stand, position }) => ({
+      value: stand.question,
+      label: standWords(ctx, stand, position),
+    })),
+    "speech-about",
+  );
+  const where = pickOne(
+    venues.map((venue) => ({
+      value: venue,
+      label: ctx.controls.venues[venue],
+    })),
+    "speech-where",
+  );
+  const give = makeButton({
+    className: "action primary",
+    textContent: words.give,
+  });
+  give.dataset.testid = "speech-give";
+  give.addEventListener("click", async () => {
+    give.disabled = true;
+    const result = await ctx.post(
+      `/api/campaign/speech?${new URLSearchParams({ filingId, question: about.chosen(), venue: where.chosen() })}`,
+    );
+    ctx.campaignFrom = filingId;
+    ctx.campaignResult = [
+      ctx.controls.campaignBoard.speech,
+      ctx.controls.campaignResults.reached.replace("{n}", result.reached),
+    ].join(" · ");
+    // A speech is seen where it was given, with the people it reached.
+    ctx.closeSheet();
+    ctx.setBackdrop(result.scene.backdrop);
+    ctx.drawHere(result.scene, (p) => ctx.talkTo(p.personId));
+  });
+  await ctx.openInsidePage({
+    title: ctx.controls.campaignBoard.speech,
+    aside,
+    back: () => ctx.backToCampaign(filingId),
+    build: async () => [
+      el(
+        "div",
+        { className: "give-speech strip-screen strips" },
+        stripSection(1, words.about, about.list),
+        stripSection(2, words.venue, where.list),
+        buttonRow(give),
+      ),
+    ],
+  });
+}

@@ -3120,10 +3120,6 @@ body:not(.dev) .dev-only {
 #game:has(#talk:not([hidden])) .me .time {
   display: none;
 }
-/* The speech's lines and replies inside a screen read as the talk box's do. */
-.talk-sheet .reply {
-  text-align: left;
-}
 /* A list of races shares one button height whatever its names' length. */
 #talk-choices:has(.reply-facts) {
   grid-auto-rows: 1fr;
@@ -3350,12 +3346,6 @@ body:not(.dev) .dev-only {
 .party-green {
   --party: var(--party-green);
 }
-/* A place in its own view (owner, Oct 28, point 28): the picture large across
-   the top, what you do there and who works there under it, then Go. */
-.place-view .acts {
-  margin: 0 0 6px;
-}
-
 /* ---- Politics → Government, the framed-plate look (owner, Oct 29: "a real game
    menu"). One fixed panel:
    the screen fits the sheet, and what does not fit pages inside its box
@@ -3833,15 +3823,15 @@ body:not(.dev) .dev-only {
   text-transform: uppercase;
   color: var(--gold);
 }
-/* Tiles flow into as many columns as the panel holds and are short, so Travel and the campaign
-   trail (fifteen or so tiles) fit their panel and nothing scrolls (owner, Nov 23, C14: "the panel
+/* Tiles flow into as many columns as the panel holds and are short, so Travel fits its panel
+   and nothing scrolls (owner, Nov 23, C14: "the panel
    scrolls"; Dec 1, S29: the trail's panel shrank to two columns with a scroll bar). */
 .travel-tiles {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   column-gap: 10px;
 }
-/* A group of one tile takes one column, so the campaign and the clerk share a row. */
+/* A group of one tile takes one column, so two such groups share a row. */
 .travel-block {
   grid-column: 1 / -1;
 }
@@ -4951,7 +4941,7 @@ body:not(.dev) .dev-only {
   color: var(--cream);
 }
 
-/* The campaign board: where the race stands, the money, and the trail button.
+/* The campaign board: where the race stands, where the player stands, the money and every act.
    The money column keeps room for its figures, so a row such as "Signatures
    0 of 21, due May 1, 2026" sits on one line, and the button keeps its words
    on one line; when the sheet is narrow (the roster of several races beside
@@ -4976,6 +4966,113 @@ body:not(.dev) .dev-only {
 .strip-board.campaign-board .dotlabel,
 .strip-board.campaign-board .dotvalue {
   white-space: nowrap;
+}
+
+/* Sums the player types, each beside the button that spends it, and the buttons under a section's lines, keep air above them. */
+.strip-board.campaign-board .secbody > * + .acts {
+  margin-top: 10px;
+}
+.strip-board.campaign-board .acts {
+  align-items: center;
+}
+/* An act's button: what it does over what it takes (its hours, its price). */
+#sheet-body .act-button {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+.act-button span {
+  font: 400 var(--t-label)/1.2 var(--ui);
+  color: var(--muted);
+}
+/* The race and its day, in the head of a page opened from the board. */
+.sheet-aside {
+  margin: 0;
+  text-align: right;
+  font: 500 var(--t-ui)/1.3 var(--ui);
+  color: var(--gold);
+}
+
+/* Where I stand (the Dec 23 drawing): the areas at the left; the chosen area's
+   questions at the right, the player's two buttons and each rival's own word beside them. */
+.where-i-stand {
+  width: 100%;
+}
+.where-i-stand .roster-screen {
+  width: 100%;
+}
+.stand-table {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto repeat(var(--rivals), 104px);
+  column-gap: 14px;
+  row-gap: 8px;
+  align-items: center;
+}
+/* Nobody else has filed: the player's own column only. */
+.stand-table.alone {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.stand-person .crop {
+  width: 72px;
+}
+#sheet-body .stand-area {
+  margin: 0;
+  align-self: end;
+  font: 600 var(--t-h2)/1.3 var(--f-title);
+  color: var(--gold);
+}
+#sheet-body .stand-person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+  text-align: center;
+  white-space: normal;
+  font: 500 var(--t-label)/1.2 var(--ui);
+  color: var(--cream);
+}
+#sheet-body button.stand-person:hover {
+  color: var(--gold);
+}
+.stand-question {
+  font: 400 var(--t-ui)/1.3 var(--ui);
+  color: var(--cream);
+}
+.stand-question::first-letter {
+  text-transform: uppercase;
+}
+#sheet-body .stand-table .acts {
+  margin: 0;
+  flex-wrap: nowrap;
+}
+#sheet-body .stand-said {
+  text-align: center;
+  font: 500 var(--t-label)/1.2 var(--ui);
+  color: var(--cream);
+}
+#sheet-body .stand-said.silent {
+  color: var(--text-3);
+}
+
+/* Give a speech: the stand it is about beside where it is given. */
+.give-speech {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 18px;
+}
+#sheet-body:has(.give-speech),
+#sheet-body:has(.where-i-stand) {
+  max-width: none;
+}
+.give-speech > .acts {
+  grid-column: 1 / -1;
+  justify-self: end;
 }
 
 /* The race across the top (2026-11-04 mock): the office and its day at the
