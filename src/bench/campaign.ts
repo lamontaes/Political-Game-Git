@@ -1,3 +1,4 @@
+import { outletSaid } from "./office-duties";
 import { spokenDate } from "../core2/kernel/dates";
 import { coreAPI, personOrFillIn } from "../core2/state";
 import {
@@ -12,6 +13,10 @@ import {
   petitionAsksAtDoors,
   signaturesToGather,
   commissionPoll,
+  campaignPollQuote,
+  campaignAdAmount,
+  adAudience,
+  type PollRow,
   endorsementsOf,
   giveSpeech,
   runAd,
@@ -100,10 +105,13 @@ import {
   ticketAsks,
 } from "../core2/modules/serve-asks";
 import scenePlaces from "./data/scene-places.json" with { type: "json" };
+import { fullName } from "../english/said-as";
 import controls from "./data/controls.json" with { type: "json" };
 
 /** The voters a poll asks when the player commissions one from the Campaigns screen. */
 const POLL_SAMPLE = campaignParameter("pollSampleSize");
+/** The most one ad buy of the player's spends. */
+const AD_BUY_MINOR = campaignParameter("playerAdBuyMinor");
 
 /**
  * A filing's petition as the screens show it, read from the petition record:
@@ -154,6 +162,14 @@ function townFirst(api: CoreAPI, outletIds: readonly string[]) {
 /** Whether a filing's race is live: ahead and not yet counted (the screens' one reading of it). */
 export { raceLive };
 
+/** The hours one donor call takes, at the pace a call session is counted. */
+export const oneCallHours = () =>
+  1 / campaignParameter("playerAsksPerCallHour");
+/** An outlet as people say it. */
+function publication(core: CoreState, outletId: string) {
+  const o = outletsHere(coreAPI(core)).find((x) => x.id === outletId);
+  return o && outletSaid(core, o.organizationId);
+}
 /** The player's campaigns: one for each filing on the ballot. */
 export function campaignView(core: CoreState, personId: string) {
   if (!core.modules.has(CAMPAIGNS)) return { campaigns: [], venues: [] };
@@ -169,11 +185,7 @@ export function campaignView(core: CoreState, personId: string) {
       const polls = api
         .moduleState(CAMPAIGNS)
         .table("polls")
-        .query("byContest", [filing.contestId]) as unknown as {
-        date: string;
-        contacted: number;
-        answers: Record<string, number>;
-      }[];
+        .query("byContest", [filing.contestId]) as unknown as PollRow[];
       const causes = contestStanding(api, filing.contestId, personId);
       // The race by its own record: the office and the day it is decided.
       const contest = contestOf(api, filing.contestId) as unknown as
@@ -212,14 +224,44 @@ export function campaignView(core: CoreState, personId: string) {
           })),
         },
         polls: polls.slice(-3),
+        calls: (campaign.callHistory ?? []).map((c) => ({
+          ...c,
+          name: fullName(core.people.get(c.personId as PersonId)!),
+        })),
+        interviews: interviewsFor(api, filing.personId, filing.id).map(
+          (row) => ({
+            date: row.date,
+            outlet: publication(core, row.outletId),
+            status: row.status,
+            reason: row.reason,
+            askedBy: row.askedBy,
+          }),
+        ),
+        receipts: [
+          ...polls
+            .filter((p) => p.campaignId === campaign.id && p.costMinor)
+            .map((p) => ({
+              kind: "poll",
+              date: p.date,
+              costMinor: p.costMinor,
+              reach: p.contacted,
+              answers: p.answers,
+            })),
+          ...(campaign.adReaches ?? [])
+            .filter((a) => a.costMinor)
+            .map((a) => ({
+              kind: "ad",
+              date: a.date,
+              costMinor: a.costMinor,
+              reach: a.full + a.counted,
+            })),
+        ].sort((a, b) => b.date.localeCompare(a.date)),
         // Each day's acts and what they did, read from the campaign's cause rows.
         log: campaignLog(api, filing.id),
         petition: petitionView(api, filing.id),
         // What the contest turns on: each candidate's acts and how the people they reached came to feel.
         causes,
         // The sample a poll asks, so the screen's Poll act and its price agree.
-        pollSample: POLL_SAMPLE,
-        pollPrice: pollPrice(core, filing),
         // Where the race stands, in the English engine's words, from the contest's records.
         standing: raceStanding(
           core,
@@ -251,7 +293,15 @@ export function campaignView(core: CoreState, personId: string) {
               picture: pictures[outing],
               hours: choice.hours,
               available: choice.available,
-              ...(outletId ? { outletId } : {}),
+              ...(outletId
+                ? { outletId, outlet: publication(core, outletId) }
+                : {}),
+              ...(choice.kind === "raise-money"
+                ? {
+                    limit: choice.facts.asksThisSession,
+                    minutes: Math.round(oneCallHours() * 60),
+                  }
+                : {}),
               // The hall an event or a forum rents, priced before it is booked
               // (P49, P73a): the price the day's choice already holds.
               ...(choice.kind === "event" || choice.kind === "forum"
@@ -630,20 +680,6 @@ export function raceStanding(
   ];
 }
 
-/**
- * What a poll costs, said on the Poll act where it is bought (playtest
- * sitting C13: the price read as the race's summary when it closed the
- * standing lines). The sample is the one the Poll act asks.
- */
-export function pollPrice(core: CoreState, filing: FilingRow): string {
-  return standingLine(core.seed, filing.personId, "poll-cost", filing.id, {
-    sample: POLL_SAMPLE,
-    cost: dollarsOf(
-      POLL_SAMPLE * campaignParameter("pollCostPerInterviewMinor"),
-    ),
-  });
-}
-
 const summary = (causes: readonly CauseRow[]) => ({
   reached: causes.length,
   warmer: causes.filter((row) => row.warmthAfter > row.warmthBefore).length,
@@ -670,6 +706,50 @@ export function setPlatform(
   );
 }
 
+/** What a poll or an ad would cost and reach today, from the same respondents and audience the purchase uses. It reads no answers. */
+export function campaignQuote(
+  core: CoreState,
+  personId: string,
+  filingId: string,
+  kind: string,
+) {
+  const api = coreAPI(core);
+  const filing = (
+    filingsOfPerson(api, personId) as unknown as FilingRow[]
+  ).find((f) => f.id === filingId && raceLive(api, f));
+  if (!filing || !["poll", "ad"].includes(kind))
+    throw new Error("That campaign action is unavailable.");
+  const c = campaignFor(api, filingId);
+  const ad = kind === "ad";
+  const amount = ad
+    ? campaignAdAmount(api, { filingId, amountMinor: AD_BUY_MINOR })
+    : 0;
+  const sold = amount > 0 ? adAudience(api, amount) : null;
+  const { costMinor, reach } = ad
+    ? {
+        costMinor: sold ? amount : 0,
+        reach: sold ? sold.viewers.length + sold.countedViewers : 0,
+      }
+    : campaignPollQuote(api, { filingId, sampleSize: POLL_SAMPLE });
+  const availableMinor = freeMinor(c) + (ad ? 0 : (c.pollFundMinor ?? 0));
+  return {
+    kind,
+    date: core.date,
+    costMinor,
+    reach,
+    availableMinor,
+    quote: [
+      core.date,
+      filingId,
+      kind,
+      c.spentMinor,
+      availableMinor,
+      costMinor,
+      reach,
+    ].join("|"),
+  };
+}
+
 /** One campaign act, done by the player, answered by each person reached. */
 export function campaignAct(
   core: CoreState,
@@ -679,12 +759,19 @@ export function campaignAct(
     kind: string;
     amountMinor?: number;
     sampleSize?: number;
+    quote?: string;
   },
 ) {
   const api = coreAPI(core);
   const campaign = campaignFor(api, input.filingId);
   if (campaign.candidateId !== personId)
     throw new Error("That is not your campaign.");
+  if (input.quote !== undefined) {
+    const q = campaignQuote(core, personId, input.filingId, input.kind);
+    if (input.quote !== q.quote || !q.reach || !q.costMinor)
+      throw new Error("Review the campaign price again.");
+    input = { ...input, amountMinor: AD_BUY_MINOR, sampleSize: POLL_SAMPLE };
+  }
   // Asking someone is dealing with them: a person the candidate knows who is
   // in the counts is filled in now (two-level rule), and an id no record
   // holds any longer is not asked.
@@ -791,7 +878,6 @@ export function campaignAct(
         scene: askScene(core, personId, TRAIL_PLACES.endorsement!),
       };
     case "ad": {
-      // The ad is bought at the outlet; the player stands at the buy.
       const before = campaign.spentMinor;
       const rows = summary(
         runAd(api, {
@@ -801,35 +887,14 @@ export function campaignAct(
       );
       const after = campaignFor(api, input.filingId);
       const spentMinor = after.spentMinor - before;
-      const cashMinor = freeMinor(after);
-      // When nothing was bought, the line says why from the campaign's own
-      // books: nothing raised since filing, all of it spent, or money left.
-      const filedOn = (
-        filingOf(api, input.filingId) as { filedOn?: string } | undefined
-      )?.filedOn;
       return {
         ...rows,
         spentMinor,
-        line: standingLine(
-          core.seed,
-          personId,
+        audience:
           spentMinor > 0
-            ? "ad-bought"
-            : after.raisedMinor <= 0
-              ? "ad-none-unraised"
-              : cashMinor <= 0
-                ? "ad-none-spent"
-                : "ad-none-unsold",
-          `${input.filingId}|ad|${before}`,
-          {
-            cost: dollarsOf(spentMinor),
-            reached: rows.reached,
-            raised: dollarsOf(after.raisedMinor),
-            cash: dollarsOf(Math.max(cashMinor, 0)),
-            ...(filedOn ? { filed: dateSaid(filedOn, core.date) } : {}),
-          },
-        ),
-        scene: askScene(core, personId, TRAIL_PLACES.ad!),
+            ? (after.adReaches?.at(-1)?.full ?? 0) +
+              (after.adReaches?.at(-1)?.counted ?? 0)
+            : 0,
       };
     }
     case "mail": {
@@ -1136,7 +1201,12 @@ export function campaignDayHours(
 export function campaignDay(
   core: CoreState,
   personId: string,
-  input: { filingId: string; kind: string; outletId?: string },
+  input: {
+    filingId: string;
+    kind: string;
+    outletId?: string;
+    oneCall?: boolean;
+  },
 ) {
   const api = coreAPI(core);
   if (campaignFor(api, input.filingId).candidateId !== personId)
@@ -1167,6 +1237,9 @@ export function campaignDay(
   const countedBefore = campaignFor(api, input.filingId).countedReached ?? 0;
   const askedBefore = campaignFor(api, input.filingId).doorSignAsks ?? 0;
   const result = takeCampaignDayChoice(api, input.filingId, kind, {
+    ...(kind === "raise-money" && input.oneCall
+      ? { hours: oneCallHours() }
+      : {}),
     ...(input.outletId ? { outletId: input.outletId } : {}),
   });
   const opened = canvassing
@@ -1219,6 +1292,7 @@ export function campaignDay(
   return {
     calls,
     callsLine,
+    date: result.date,
     /** The people the outing met, whom its scene shows (`goOutWith`). */
     met,
     households: [
@@ -1242,6 +1316,8 @@ export function campaignDay(
           id: result.interview.id,
           outletId: result.interview.outletId,
           status: result.interview.status,
+          date: result.interview.date,
+          outlet: publication(core, result.interview.outletId),
           reason: result.interview.reason ?? null,
         }
       : null,

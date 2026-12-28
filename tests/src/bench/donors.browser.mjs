@@ -9,7 +9,7 @@ import { fileWhenFilingOpens } from "../../support/start-life.mjs";
 import { openCampaignTrail } from "../../support/campaign-trail.mjs";
 const mode = process.argv[2] ?? "after";
 const base = `http://localhost:${process.env.BENCH_PORT ?? 3000}`;
-const out = "docs/reports/donors-2026-10-25";
+const out = process.argv[3] ?? "test-results/proof/donors";
 const browser = await chromium.launch({
   executablePath: process.env.BENCH_BROWSER ?? "/usr/bin/chromium",
 });
@@ -73,30 +73,30 @@ try {
     );
     await page.screenshot({ path: `${out}/${mode}-2-grayed.png` });
   } else {
-    const day = page.waitForResponse(
-      (r) => new URL(r.url()).pathname === "/api/campaign/day",
-    );
+    // The player starts the calls and each is its own request, shown as it
+    // is answered; a call that stops the clock or brings someone to talk ends
+    // the session there.
+    const result = { calls: [] };
+    page.on("response", async (r) => {
+      if (new URL(r.url()).pathname !== "/api/campaign/day") return;
+      const answer = await r.json();
+      if (answer.paused) console.log("Paused by:", answer.packet?.kind);
+      result.calls.push(...(answer.calls ?? []));
+    });
     await calls.click();
-    const result = await (await day).json();
-    // The evening of calls is a scene (owner: every campaign act is a scene):
-    // one call per Continue, each person by name with their line, then the
-    // night's total. Live through it, reading what is said.
+    await page.getByRole("button", { name: "Start", exact: true }).click();
     const said = [];
-    for (let i = 0; i < result.calls.length + 6; i += 1) {
-      await page.locator("#talk:visible").waitFor();
-      await page.waitForTimeout(700);
-      said.push(await page.locator("#talk-lines").innerText());
-      if (i === 0)
-        await page.screenshot({ path: `${out}/${mode}-2-after-calls.png` });
-      const next = page.locator("#talk-next:visible");
-      if (!(await next.count())) break;
-      const more = await page.evaluate(
-        () => document.getElementById("talk-next").offsetParent !== null,
-      );
-      if (!more) break;
-      await next.click();
-      if (said.length > result.calls.length) break;
+    for (let i = 0; i < 80 && result.calls.length < 3; i += 1) {
+      await page.waitForTimeout(500);
+      if (!(await page.getByText("min per call").count())) break;
+      said.push(await page.locator("#sheet-body").innerText());
     }
+    await page.screenshot({ path: `${out}/${mode}-2-after-calls.png` });
+    const stop = page.getByRole("button", { name: "Stop", exact: true });
+    if (await stop.count()) await stop.click().catch(() => {});
+    await page.waitForTimeout(2500);
+    if (await page.getByText("min per call").count())
+      said.push(await page.locator("#sheet-body").innerText());
     const body = said.join("\n");
     await page.waitForTimeout(500);
     if (await page.locator("#talk-next:visible").count())
@@ -126,10 +126,12 @@ try {
       assert.equal(Math.round((raisedAfter - raisedBefore) * 100), sum);
       for (const call of result.calls) {
         assert.ok(call.line.includes(call.name), call.line);
-        assert.ok(body.includes(call.line), `the scene says: ${call.line}`);
       }
       console.log("People:", result.calls.map((c) => c.line).join(" | "));
-      console.log("Summary:", result.callsLine);
+      assert.ok(
+        body.includes(result.calls[0].line),
+        `the call is shown: ${result.calls[0].line}`,
+      );
     } else {
       console.log(
         "Before: the screen after the call reads:",

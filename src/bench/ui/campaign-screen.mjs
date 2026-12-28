@@ -16,6 +16,13 @@ import { moneyWords, dateWords } from "../../english/plain-words.mjs";
 import { speechCard, debateCard, platformCard } from "./campaign-acts.mjs";
 import { pager } from "./pager.mjs";
 import { factRow } from "./list-row.mjs";
+import {
+  callsPanel,
+  contactLog,
+  interviewText,
+  interviewResult,
+} from "./campaign-contact.mjs";
+import { campaignBuy } from "./campaign-buy.mjs";
 import { campaignPage } from "./campaign-head.mjs";
 
 /**
@@ -53,8 +60,9 @@ export async function campaignParts(ctx, keep = null) {
     contest,
     campaign,
     stands,
-    pollSample,
-    pollPrice,
+    receipts = [],
+    calls = [],
+    interviews = [],
     petition,
     outings,
     standing,
@@ -65,91 +73,110 @@ export async function campaignParts(ctx, keep = null) {
     pictures,
     runningMate,
   } of v.campaigns) {
+    const contactT = ctx.controls.campaignContact;
+    const buy = campaignBuy(ctx, filing, contest, causes, receipts);
+    const records = [
+      ...contactLog(contactT, calls, interviews),
+      ...(log ?? []),
+    ].sort((a, b) => b.date.localeCompare(a.date));
+    let busy = false;
     const goOut = async (outing, outletId) => {
-      const kindOf = {
-        doors: "canvass",
-        calls: "raise-money",
-        event: "event",
-        forum: "forum",
-        interview: "interview",
-        party: "donor-meeting",
-      };
-      const result = await ctx.post(
-        `/api/campaign/day?${new URLSearchParams({ filingId: filing.id, kind: kindOf[outing], ...(outletId ? { outletId } : {}) })}`,
-      );
-      // The outing's hours moved the clock: the card shows the new time.
-      if (result.packet) ctx.renderPacket(result.packet);
-      // The player didn't live to do it: there is no outing to report.
-      if (!result.kind) return;
-      ctx.campaignLines = (result.calls ?? []).map((call) => call.line);
-      // An evening of calls is a scene (owner: every campaign act is a scene):
-      // the player at the phones, one call per Continue, each person heard by
-      // name with what they gave or why not, then the night's total.
-      if (outing === "calls" && result.callsLine) {
-        ctx.campaignResult = result.callsLine;
-        ctx.playAsks({
-          asked: result.calls ?? [],
-          summary: result.callsLine,
-          scene: result.scene,
+      if (busy) return;
+      const offered = outings.find((o) => o.outing === outing);
+      if (outing === "calls") return callsPanel(ctx, filing, offered);
+      busy = true;
+      try {
+        const kindOf = {
+          doors: "canvass",
+          calls: "raise-money",
+          event: "event",
+          forum: "forum",
+          interview: "interview",
+          party: "donor-meeting",
+        };
+        const result = await ctx.post(
+          `/api/campaign/day?${new URLSearchParams({ filingId: filing.id, kind: kindOf[outing], ...(outletId ? { outletId } : {}) })}`,
+        );
+        // The outing's hours moved the clock: the card shows the new time.
+        if (result.packet) ctx.renderPacket(result.packet);
+        // The player didn't live to do it: there is no outing to report.
+        if (!result.kind) return;
+        ctx.campaignLines = (result.calls ?? []).map((call) => call.line);
+        ctx.campaignResult = [
+          ctx.controls.campaignOutings[outing],
+          result.doorsKnocked
+            ? ctx.controls.campaignResults.doors.replace(
+                "{n}",
+                result.doorsKnocked,
+              )
+            : "",
+          // Doors that opened on a petition's outing, whether asked to sign or
+          // for the vote (the Words lead, Nov 14); "reached" says the people met
+          // and shows where any door asked for the vote.
+          result.answered !== null && result.answered !== undefined
+            ? ctx.controls.campaignResults.answered.replace(
+                "{n}",
+                result.answered,
+              )
+            : "",
+          result.reached &&
+          (result.votesAsked === null ||
+            result.votesAsked === undefined ||
+            result.votesAsked > 0)
+            ? ctx.controls.campaignResults.reached.replace(
+                "{n}",
+                result.reached,
+              )
+            : "",
+          result.raisedMinor ? moneyWords(result.raisedMinor) : "",
+        ]
+          .filter(Boolean)
+          .join(" · ");
+        if (result.interview)
+          ctx.campaignResult = interviewText(contactT, result.interview);
+        // A donor meeting is seen in the host's home, told by what the room gave.
+        if (outing === "party" && result.callsLine)
+          ctx.campaignResult = result.callsLine;
+        // Something that came up while out holds the clock: it is shown, as
+        // after Day, so Continue never stands over an empty screen.
+        const moment = ctx.storyStop(result.packet);
+        // The doors and the calls are seen where they happen, with the people reached.
+        if (result.scene || moment) ctx.closeSheet();
+        if (result.scene) {
+          ctx.setBackdrop(result.scene.backdrop);
+          ctx.drawHere(result.scene, (p) => ctx.talkTo(p.personId));
+        }
+        if (moment) await ctx.showStory(moment.recordId);
+        if (!result.scene && !moment) {
+          if (result.interview) return interviewResult(ctx, result.interview);
+          await ctx.reopenTrail(
+            filing.id,
+            ctx.controls.campaignOutings[outing],
+          );
+        }
+      } catch (error) {
+        if (outing !== "interview") throw error;
+        ctx.trailView({
+          trail: [
+            stripSection(
+              1,
+              offered?.outlet || contactT.interview,
+              line(ctx.controls.campaignBuy.unconfirmed),
+              buttonRow(
+                makeButton({
+                  textContent: ctx.controls.campaignBuy.back,
+                  onclick: () => ctx.openSheet("campaign"),
+                }),
+              ),
+            ),
+          ],
         });
-        return;
+      } finally {
+        busy = false;
       }
-      ctx.campaignResult = [
-        ctx.controls.campaignOutings[outing],
-        result.doorsKnocked
-          ? ctx.controls.campaignResults.doors.replace(
-              "{n}",
-              result.doorsKnocked,
-            )
-          : "",
-        // Doors that opened on a petition's outing, whether asked to sign or
-        // for the vote (the Words lead, Nov 14); "reached" says the people met
-        // and shows where any door asked for the vote.
-        result.answered !== null && result.answered !== undefined
-          ? ctx.controls.campaignResults.answered.replace(
-              "{n}",
-              result.answered,
-            )
-          : "",
-        result.reached &&
-        (result.votesAsked === null ||
-          result.votesAsked === undefined ||
-          result.votesAsked > 0)
-          ? ctx.controls.campaignResults.reached.replace("{n}", result.reached)
-          : "",
-        result.raisedMinor ? moneyWords(result.raisedMinor) : "",
-      ]
-        .filter(Boolean)
-        .join(" · ");
-      // An outlet that said no says why, in the words the trail already has
-      // (a refusal with no label there shows the outing's name only).
-      const refusal = {
-        "already-interviewed": ctx.controls.campaignUnavailable.interviewed,
-        "no-room": ctx.controls.campaignUnavailable.outletsFull,
-      }[result.interview?.reason];
-      if (
-        outing === "interview" &&
-        result.interview?.status === "declined" &&
-        refusal
-      )
-        ctx.campaignResult = refusal;
-      // A donor meeting is seen in the host's home, told by what the room gave.
-      if (outing === "party" && result.callsLine)
-        ctx.campaignResult = result.callsLine;
-      // Something that came up while out holds the clock: it is shown, as
-      // after Day, so Continue never stands over an empty screen.
-      const moment = ctx.storyStop(result.packet);
-      // The doors and the calls are seen where they happen, with the people reached.
-      if (result.scene || moment) ctx.closeSheet();
-      if (result.scene) {
-        ctx.setBackdrop(result.scene.backdrop);
-        ctx.drawHere(result.scene, (p) => ctx.talkTo(p.personId));
-      }
-      if (moment) await ctx.showStory(moment.recordId);
-      if (!result.scene && !moment)
-        ctx.reopenTrail(filing.id, ctx.controls.campaignOutings[outing]);
     };
     const act = async (kind, extra = {}) => {
+      if (kind === "ad" || kind === "poll") return buy.review(kind);
       ctx.campaignLines = [];
       const result = await ctx.post(
         `/api/campaign/act?${new URLSearchParams({ filingId: filing.id, kind, ...extra })}`,
@@ -161,20 +188,10 @@ export async function campaignParts(ctx, keep = null) {
             ? ctx.volunteerCount(result.volunteers)
             : result.endorsements !== undefined
               ? ctx.endorsementCount(result.endorsements)
-              : result.contacted !== undefined
-                ? `${ctx.controls.campaignActs[kind] ?? ""}: ${result.contacted} · ${Object.entries(
-                    result.answers,
-                  )
-                    .map(([k, n]) => `${ctx.plain(k) ?? ""} ${n}`)
-                    .join(" · ")}`
-                : result.reached !== undefined
-                  ? `${ctx.controls.campaignActs[kind] ?? ""}: ${result.reached} · +${result.warmer} · −${result.cooler}`
-                  : `${ctx.controls.campaignActs[kind] ?? ""}: ${result.answers.filter((a) => a.yes || a.givenMinor > 0).length} / ${result.answers.length}${result.answers.some((a) => a.givenMinor) ? ` · ${moneyWords(result.answers.reduce((t, a) => t + (a.givenMinor ?? 0), 0))}` : ""}`;
+              : result.reached !== undefined
+                ? `${ctx.controls.campaignActs[kind] ?? ""}: ${result.reached} · +${result.warmer} · −${result.cooler}`
+                : `${ctx.controls.campaignActs[kind] ?? ""}: ${result.answers.filter((a) => a.yes || a.givenMinor > 0).length} / ${result.answers.length}${result.answers.some((a) => a.givenMinor) ? ` · ${moneyWords(result.answers.reduce((t, a) => t + (a.givenMinor ?? 0), 0))}` : ""}`;
       // A volunteer shift is a scene: each person asked is the next Continue.
-      if (kind === "ad" && result.scene) {
-        ctx.playAsks({ asked: [], summary: result.line, scene: result.scene });
-        return;
-      }
       if (
         (kind === "volunteer" || kind === "endorsement") &&
         result.answers?.length
@@ -237,8 +254,13 @@ export async function campaignParts(ctx, keep = null) {
             facts: [
               {
                 label: T.howLong,
-                value: `${choice.hours} ${ctx.controls.campaignOutings.hours}`,
+                value: choice.minutes
+                  ? contactT.minutesPerCall.replace("{n}", choice.minutes)
+                  : `${choice.hours} ${ctx.controls.campaignOutings.hours}`,
               },
+              ...(choice.outlet
+                ? [{ label: contactT.interview, value: choice.outlet }]
+                : []),
               // What the hall costs, before the event or forum is booked.
               ...(choice.hallMinor !== undefined
                 ? [{ label: T.hall, value: moneyWords(choice.hallMinor) }]
@@ -274,15 +296,13 @@ export async function campaignParts(ctx, keep = null) {
       ...[
         ["volunteer", undefined],
         ["endorsement", undefined],
-        ["ad", { amountMinor: "5000" }],
-        ["poll", { sampleSize: String(pollSample) }],
+        ["ad", undefined],
+        ["poll", undefined],
       ].map(([kind, extra]) => ({
         group: T.groupAsk,
         title: ctx.controls.campaignActs[kind],
         picture: pictures?.[kind],
-        // A poll's price is said where it is bought, not among where the race stands.
-        load: async () =>
-          kind === "poll" && pollPrice ? { nodes: [line(pollPrice)] } : {},
+        load: async () => ({}),
         // stopgapId: SG-PLAY-campaign-acts-buttons
         go: go(() => act(kind, extra)),
       })),
@@ -467,7 +487,13 @@ export async function campaignParts(ctx, keep = null) {
     more.addEventListener("click", () => ctx.trailView(part));
     const outButtons = (outings ?? []).map((choice) => {
       const b = makeButton({
-        textContent: ctx.controls.campaignOutings[choice.outing],
+        textContent: [
+          ctx.controls.campaignOutings[choice.outing],
+          choice.outlet,
+          choice.available ? "" : whyWords(choice),
+        ]
+          .filter(Boolean)
+          .join(" · "),
         disabled: !choice.available,
         reason: choice.available ? "" : whyWords(choice) || labelsC.notToday,
       });
@@ -482,19 +508,17 @@ export async function campaignParts(ctx, keep = null) {
       (kind) => {
         const b = makeButton({ textContent: ctx.controls.campaignActs[kind] });
         b.dataset.testid = `board-${kind}`;
-        b.addEventListener("click", () =>
-          act(
-            kind,
-            kind === "ad"
-              ? { amountMinor: "5000" }
-              : kind === "poll"
-                ? { sampleSize: String(pollSample) }
-                : {},
-          ),
-        );
+        b.addEventListener("click", () => act(kind));
         return b;
       },
     );
+    if (receipts.length)
+      askButtons.push(
+        makeButton({
+          textContent: ctx.controls.campaignBuy.receipts,
+          onclick: buy.history,
+        }),
+      );
     // The race across the top (the 2026-11-04 campaign board mock): its office, the day it is
     // decided and the money raised, so the board says which race it is before anything else.
     const board = stripBoard({
@@ -587,41 +611,43 @@ export async function campaignParts(ctx, keep = null) {
               ]
             : []),
           // The log: each day's acts and what they did, from the campaign's records.
-          ...(log?.length
+          ...(records.length
             ? [
                 stripSection(
                   5,
                   ctx.controls.campaignLog.title,
                   pager({
-                    items: log.map((entry) => ({
+                    items: records.map((entry) => ({
                       label: dateWords(entry.date),
-                      value: [
-                        ctx.controls.campaignLog.acts[entry.act] ?? "",
-                        (entry.yes === undefined
-                          ? ctx.controls.campaignLog.reached
-                          : ctx.controls.campaignLog.asked
-                        ).replace("{n}", entry.reached),
-                        entry.yes === undefined
-                          ? ""
-                          : ctx.controls.campaignLog.yes.replace(
-                              "{n}",
-                              entry.yes,
-                            ),
-                        entry.warmer
-                          ? ctx.controls.campaignLog.warmer.replace(
-                              "{n}",
-                              entry.warmer,
-                            )
-                          : "",
-                        entry.cooler
-                          ? ctx.controls.campaignLog.cooler.replace(
-                              "{n}",
-                              entry.cooler,
-                            )
-                          : "",
-                      ]
-                        .filter(Boolean)
-                        .join(" \u00b7 "),
+                      value:
+                        entry.text ??
+                        [
+                          ctx.controls.campaignLog.acts[entry.act] ?? "",
+                          (entry.yes === undefined
+                            ? ctx.controls.campaignLog.reached
+                            : ctx.controls.campaignLog.asked
+                          ).replace("{n}", entry.reached),
+                          entry.yes === undefined
+                            ? ""
+                            : ctx.controls.campaignLog.yes.replace(
+                                "{n}",
+                                entry.yes,
+                              ),
+                          entry.warmer
+                            ? ctx.controls.campaignLog.warmer.replace(
+                                "{n}",
+                                entry.warmer,
+                              )
+                            : "",
+                          entry.cooler
+                            ? ctx.controls.campaignLog.cooler.replace(
+                                "{n}",
+                                entry.cooler,
+                              )
+                            : "",
+                        ]
+                          .filter(Boolean)
+                          .join(" \u00b7 "),
                     })),
                     render: (entry) => dotRows([entry]),
                     rows: 5,

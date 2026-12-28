@@ -1129,6 +1129,14 @@ export function takeCampaignDayChoice(
       .table("campaigns")
       .put({
         ...latest,
+        ...(!world && answers.length
+          ? {
+              callHistory: [
+                ...(latest.callHistory ?? []),
+                ...answers.map((a) => ({ ...a, date })),
+              ],
+            }
+          : {}),
         askCursor: pool.length ? (start + steps) % pool.length : 0,
       } as unknown as ModuleRow);
     return {

@@ -228,6 +228,13 @@ export interface CampaignRow {
   readonly spentMinor: number;
   /** Where the next turn's asks for money start in the campaign's list of people it can reach. */
   readonly askCursor?: number;
+  /** Player call receipts, in the order the campaign's cursor reached them. */
+  readonly callHistory?: readonly {
+    date: string;
+    personId: string;
+    givenMinor: number;
+    why: DonationWhy;
+  }[];
   /** Where the next turn's asks to volunteer start in the same list. */
   readonly volunteerCursor?: number;
   /** Everyone who heard of the filing and weighed offering to help (each weighs once). */
@@ -250,6 +257,7 @@ export interface CampaignRow {
   readonly doorSignAsks?: number;
   /** What each ad bought reached: the outlet, the full followers and the counted adults, one record per buy. */
   readonly adReaches?: readonly {
+    readonly costMinor?: number;
     readonly id: string;
     readonly date: string;
     readonly outletId: string;
@@ -420,6 +428,7 @@ export interface PromiseRow {
 }
 
 export interface PollRow {
+  readonly costMinor?: number;
   readonly id: string;
   readonly campaignId: string;
   readonly contestId: string;
@@ -5664,6 +5673,25 @@ export function buyAdTime(
   return viewers.map((row) => row.p);
 }
 
+export function campaignAdAmount(
+  api: CoreAPI,
+  input: { filingId: string; amountMinor: number },
+) {
+  const campaign = campaignFor(api, input.filingId);
+  const available = (api.state as CoreState).cashJournal.accounts.get(
+    `cash:${campaign.organizationId}:residual`,
+  )
+    ? freeMinor(campaign)
+    : 0;
+  // A campaign for an office the town is only part of spreads its ad money
+  // over the whole district, so this town's outlet sells it the town's share.
+  const amount = Math.floor(
+    Math.min(input.amountMinor, available) *
+      townShareOfRace(api, campaign.contestId),
+  );
+  return amount;
+}
+
 /**
  * Run an ad: spend from the campaign's account on the town outlet's ad time;
  * the people it reaches are that outlet's followers. An attack ad carries a rival's public record
@@ -5680,19 +5708,7 @@ export function runAd(
   },
 ): readonly CauseRow[] {
   const campaign = campaignFor(api, input.filingId);
-  const account = api.state.organizations.get(campaign.organizationId)!;
-  const available = (api.state as CoreState).cashJournal.accounts.get(
-    `cash:${campaign.organizationId}:residual`,
-  )
-    ? freeMinor(campaign)
-    : 0;
-  // A campaign for an office the town is only part of spreads its ad money
-  // over the whole district, so this town's outlet sells it the town's share.
-  const amount = Math.floor(
-    Math.min(input.amountMinor, available) *
-      townShareOfRace(api, campaign.contestId),
-  );
-  void account;
+  const amount = campaignAdAmount(api, input);
   if (amount <= 0) return [];
   const sold = adAudience(api, amount);
   if (!sold) return [];
@@ -5722,6 +5738,7 @@ export function runAd(
       adReaches: [
         ...(buyer.adReaches ?? []),
         {
+          costMinor: amount,
           id: `ad-reach:${campaign.id}:${api.state.date}:${buyer.spentMinor}`,
           date: api.state.date,
           outletId: media,
@@ -7051,10 +7068,10 @@ function pollFrame(
   return out;
 }
 
-export function commissionPoll(
+function pollRespondents(
   api: CoreAPI,
   input: { readonly filingId: string; readonly sampleSize: number },
-): PollRow {
+) {
   const adultAge = api.parameter("votingAge");
   const campaign = campaignFor(api, input.filingId);
   const town = townRow(api).townPlaceId;
@@ -7095,6 +7112,26 @@ export function commissionPoll(
     )
       respondents.push(person);
   }
+  return { respondents, perInterview, offset };
+}
+export function campaignPollQuote(
+  api: CoreAPI,
+  input: { filingId: string; sampleSize: number },
+) {
+  const { respondents, perInterview } = pollRespondents(api, input);
+  return {
+    reach: respondents.length,
+    costMinor: respondents.length * perInterview,
+  };
+}
+
+export function commissionPoll(
+  api: CoreAPI,
+  input: { readonly filingId: string; readonly sampleSize: number },
+): PollRow {
+  const { respondents, perInterview, offset } = pollRespondents(api, input);
+  const campaign = campaignFor(api, input.filingId);
+  const date = api.state.date;
   const answers: Record<string, number> = {};
   const lean0 = townRow(api).lean;
   const filings = ballot(api, campaign.contestId);
@@ -7135,8 +7172,10 @@ export function commissionPoll(
       .filter(([k]) => k !== "undecided" && k !== "no-opinion")
       .map(([, v]) => v),
   );
+  const key = `poll:${campaign.id}:${date}:${offset}`;
   const poll: PollRow = {
-    id: `poll:${campaign.id}:${date}:${offset}`,
+    id: table(api, "polls").get(key) ? key + ":" + campaign.spentMinor : key,
+    costMinor: n * perInterview,
     campaignId: campaign.id,
     contestId: campaign.contestId,
     date,
