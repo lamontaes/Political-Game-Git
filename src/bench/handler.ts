@@ -638,7 +638,7 @@ async function replayCommands(
 
 /**
  * How far the world has moved: every row the engines wrote, every event and
- * every cash entry so far, what the player knows, and the bench's own talk, visit and speech. Two
+ * every cash entry so far, what the player knows, and the bench's own talk and visit. Two
  * readings that match mean the request between them changed nothing.
  */
 function worldMark(): readonly unknown[] {
@@ -661,7 +661,6 @@ function worldMark(): readonly unknown[] {
     state.visit,
     state.outing,
     state.tapped,
-    state.speechBuild,
   ];
 }
 

@@ -83,6 +83,10 @@ export function watchRequests(page) {
   page.on("request", (request) => open.add(request));
   for (const done of ["requestfinished", "requestfailed"])
     page.on(done, (request) => open.delete(request));
+  // A page loaded again drops what the last one was still asking for, and no answer to it ever comes.
+  page.on("framenavigated", (frame) => {
+    if (frame === page.mainFrame()) open.clear();
+  });
   return open;
 }
 

@@ -2,7 +2,7 @@
 // The player dossier is built from the shared parts in src/bench/ui/ (owner, Oct 26: one
 // UI), and a grown resident files for the first office the records allow once its filing
 // opens. Run against the bench (npm run bench) at 1440x900 in a drawn place. The speech and
-// debate panels on the campaign trail are checked by debate-card.browser.mjs. Screenshots go to FOUR_SHOTS (default docs/reports/four-screens-2026-10-27).
+// debate panels on the Campaign board are checked by debate-card.browser.mjs. Screenshots go to FOUR_SHOTS (default docs/reports/four-screens-2026-10-27).
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { finishTalk, playOpening } from "../../support/start-life.mjs";
@@ -183,7 +183,7 @@ try {
     `the player could file for nothing in three draws: ${passedOver.join("; ")}`,
   );
   console.log("Filed:", filed.id, "election", filed.electionDate);
-  // The debate and speech panels on the trail are checked by debate-card.browser.mjs.
+  // The debate and speech pages are checked by debate-card.browser.mjs.
   assert.deepEqual(errors, []);
   console.log("PASS dossier, and the player files in season");
 } catch (error) {

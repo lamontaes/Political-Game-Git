@@ -4,7 +4,7 @@
 // these scrollers, especially when there's ample dead space in these menus"), in a real
 // browser on the bench at 1440x900 in a place drawn from all 56. It opens every menu:
 // the title and its patch notes and new-game screens, each ring tab and each of its tabs,
-// the race screen, the person card, the campaign trail. In each framed panel:
+// the race screen, the person card, Campaign and Where I stand. In each framed panel:
 //   guard A (box in box): a container that is not a control and draws a border, a fill or an
 //     inset shadow fails (the Nov 5 tab rails are allowed by name).
 //   guard B (scroll with free space): a panel, or anything in it, that scrolls while the
@@ -598,7 +598,7 @@ try {
     }
   }
 
-  // Deeper screens: the race, a person's card, the campaign trail.
+  // Deeper screens: the race, a person's card, Campaign and Where I stand.
   await drill("Race screen", async () => {
     await openRing("politics");
     await openTab("Elections");
@@ -632,7 +632,7 @@ try {
     await page.waitForTimeout(700);
     return true;
   });
-  // Last, since it files for office and moves the clock: the campaign board, then its trail.
+  // Last, since it files for office and moves the clock: the campaign board, then Where I stand.
   await drill("Campaign board", async () => {
     const filed = await fileWhenFilingOpens(page);
     if (!filed.contestId) return false;
@@ -640,13 +640,11 @@ try {
     await openTab("Campaign");
     return true;
   });
-  await drill("Campaign trail", async () => {
-    const out = page
-      .locator("#sheet-body button", { hasText: /trail/i })
-      .first();
-    if (!(await out.count())) return false;
-    await out.click();
-    await page.waitForTimeout(900);
+  await drill("Where I stand", async () => {
+    const change = page.locator('[data-testid="board-where-i-stand"]').first();
+    if (!(await change.count())) return false;
+    await change.click();
+    await page.locator(".stand-table").waitFor();
     return true;
   });
   console.log(
