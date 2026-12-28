@@ -7,8 +7,8 @@
  * name that life from its save; POST /api/load replays it, and the world's
  * snapshot matches the played one field by field. The life is played as the
  * desktop app plays it, with developer routes off, and once presses one (a
- * town build, refused and recorded): the load replays with the setting the
- * loading request has, so the developer route stays refused.
+ * town build, refused): the load replays with the setting the loading request
+ * has, so a developer route stays refused.
  */
 import { createHash } from "node:crypto";
 import { mkdtempSync } from "node:fs";
@@ -102,7 +102,7 @@ it(`after a restart, Continue and Saved games load the same life, seed ${SEED}`,
   );
   expect(counted, "a counted resident to open").toBeTruthy();
   await ask("GET", `/api/card?id=${counted!.id}`);
-  // A developer route, refused in the installed game: recorded, never run.
+  // A developer route, refused in the installed game: never run.
   const refused = await benchRequest(
     "POST",
     new URL(`/api/build?seed=${SEED}-other`, "http://bench"),
