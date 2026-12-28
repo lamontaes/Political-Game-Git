@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 // @ts-expect-error -- plain JavaScript, so the gate starts without a loader
@@ -9,6 +10,8 @@ const at = {
   head: "h",
   out: "/tmp/gate",
   replay: "town",
+  read: (file: string) =>
+    file.includes("node") ? 'import test from "node:test";' : "",
 };
 const plan = (...rows: [string, string][]) =>
   gate.planSteps(
@@ -45,6 +48,27 @@ describe("which steps a change needs", () => {
     expect(steps).toContain("types");
     for (const id of ["formatting", "lint", "changed-tests"])
       expect(steps).not.toContain(id);
+  });
+
+  it("gives each changed test file to the runner it imports, whatever its name", () => {
+    const steps = plan(
+      ["M", "tests/a.test.ts"],
+      ["M", "scripts/b.test.mjs"],
+      ["M", "scripts/node-c.test.mjs"],
+      ["M", "tests/d.node-test.ts"],
+    );
+    const command = (id: string) => steps.find((s) => s.id === id)?.command;
+    expect(command("changed-tests")).toEqual(
+      expect.arrayContaining(["tests/a.test.ts", "scripts/b.test.mjs"]),
+    );
+    expect(command("changed-node-tests")?.slice(-2)).toEqual([
+      "scripts/node-c.test.mjs",
+      "tests/d.node-test.ts",
+    ]);
+    // The files the rule was wrong about when it went by name.
+    const real = (file: string) => gate.isNodeTest(readFileSync(file, "utf8"));
+    expect(real("scripts/storage/storage-guard.test.mjs")).toBe(false);
+    expect(real("scripts/secrets/scan-tracked-secrets.test.mjs")).toBe(true);
   });
 
   it("names a changed browser check it cannot run", () => {

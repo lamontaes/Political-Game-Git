@@ -37,9 +37,10 @@ const STEP_MINUTES = 45;
 /** Test files Vitest does not run (vite.config.ts); the same list validate.yml leaves out. */
 const NOT_VITEST =
   /^(tests\/e2e|tests\/caller-proofs|desktop|art\/authoring)\//;
-const VITEST_FILE = /\.test\.tsx?$/;
-/** Tests written for Node's own runner. */
-const NODE_FILE = /(\.test\.mjs|[.-]node-test\.[cm]?[jt]s)$/;
+const TEST_FILE = /(\.(test|spec)\.[cm]?[jt]sx?|[.-]node-test\.[cm]?[jt]s)$/;
+/** A test file says which runner it is for by what it imports, not by its name. */
+export const isNodeTest = (source) =>
+  /^import\b[^;]*?\bfrom\s+["']node:test["']/m.test(source);
 const BROWSER_FILE = /\.browser\.mjs$/;
 /** What a change can touch without touching what a player runs. Everything else is the game. */
 const NOT_THE_GAME =
@@ -65,18 +66,17 @@ export function readChanges(text) {
 /**
  * The steps this change needs, in the order they start.
  * @param {readonly Change[]} changes
- * @param {{ base: string, main: string, head: string, out: string, replay: string }} at
+ * @param {{ base: string, main: string, head: string, out: string, replay: string, read: (file: string) => string }} at
  * @returns {Step[]}
  */
 export function planSteps(changes, at) {
   const kept = changes.filter((c) => c.status !== "D").map((c) => c.path);
   const code = kept.filter((file) => /\.(ts|tsx|js|mjs|cjs)$/.test(file));
-  const tests = kept.filter(
-    (file) => VITEST_FILE.test(file) && !NOT_VITEST.test(file),
+  const testFiles = kept.filter(
+    (file) => TEST_FILE.test(file) && !NOT_VITEST.test(file),
   );
-  const nodeTests = kept.filter(
-    (file) => NODE_FILE.test(file) && !NOT_VITEST.test(file),
-  );
+  const nodeTests = testFiles.filter((file) => isNodeTest(at.read(file)));
+  const tests = testFiles.filter((file) => !nodeTests.includes(file));
   const screens = kept.filter((file) => BROWSER_FILE.test(file));
   /** @type {Step[]} */
   const steps = [];
@@ -189,6 +189,8 @@ export function planSteps(changes, at) {
       name: `${nodeTests.length} changed Node test file(s)`,
       command: [
         "node",
+        // The played-world test measures memory after a collection.
+        "--expose-gc",
         "--import",
         "tsx",
         "--test",
@@ -425,7 +427,14 @@ async function main() {
     console.log(`GATE NO ${head} | nothing ran | no change against main`);
     process.exit(3);
   }
-  const steps = planSteps(changes, { base, main: mainSha, head, out, replay });
+  const steps = planSteps(changes, {
+    base,
+    main: mainSha,
+    head,
+    out,
+    replay,
+    read: (file) => readFileSync(join(ROOT, file), "utf8"),
+  });
   console.log(
     `${changes.length} changed files against main ${mainSha.slice(0, 12)}; steps: ${steps.map((s) => s.name).join(", ")}`,
   );
