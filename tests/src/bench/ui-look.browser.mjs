@@ -4,7 +4,7 @@
 // these scrollers, especially when there's ample dead space in these menus"), in a real
 // browser on the bench at 1440x900 in a place drawn from all 56. It opens every menu:
 // the title and its patch notes and new-game screens, each ring tab and each of its tabs,
-// the race screen, the person card, the campaign trail. In each framed panel:
+// the race screen, the person card, Campaign and Where I stand. In each framed panel:
 //   guard A (box in box): a container that is not a control and draws a border, a fill or an
 //     inset shadow fails (the Nov 5 tab rails are allowed by name).
 //   guard B (scroll with free space): a panel, or anything in it, that scrolls while the
@@ -301,7 +301,40 @@ async function selfTest() {
 </section>
 <section id="tallok" style="height:80px">
   <div style="height:80px;overflow:auto"><p style="margin:0;height:40px">row one</p><p style="margin:0;height:40px">row two</p><p style="margin:0;height:40px">row three</p></div>
+</section>
+<section id="offlist" style="height:100px;overflow:hidden">
+  <div style="height:45px;overflow:auto"><p style="margin:0;height:45px">row one</p><p style="margin:0;height:45px">row two</p><p style="margin:0;height:45px">row three</p></div>
+</section>
+<section id="lost" style="height:100px;overflow:hidden">
+  <div style="height:45px;overflow:hidden"><p style="margin:0;height:45px">row one</p><p style="margin:0;height:45px">row two</p><p style="margin:0;height:45px">row three</p></div>
+</section>
+<section id="surface">
+  <section class="sec strips" style="background:#333"><h3 class="sechead" style="background:#222">Name</h3><div class="secbody"><button style="background:#444">A button</button></div></section>
+</section>
+<section id="boxed">
+  <section class="sec strips" style="background:#333"><div class="secbody"><div style="background:#444">a box in the section</div>
+    <section class="sec strips" style="background:#444"><h3 class="sechead" style="background:#222">A section in a section</h3></section></div></section>
+</section>
+<section id="edged">
+  <section class="sec strips" style="background:#333;border:2px solid #999"><h3 class="sechead" style="background:#222;box-shadow:inset 0 0 0 1px #999">Name</h3><div class="secbody">Rows</div></section>
 </section></body>`);
+  const boxes = async (sel) => (await own.evaluate(scanBoxes, sel)).length;
+  assert.deepEqual(
+    {
+      surface: await boxes("#surface"),
+      boxed: await boxes("#boxed"),
+      edged: await boxes("#edged"),
+    },
+    { surface: 0, boxed: 3, edged: 2 },
+    "the box rule flags the section surface, or misses a box inside it or an edge on it",
+  );
+  const cut = async (sel) => (await own.evaluate(scanClipped, sel)).length;
+  // Row three lies on the outer box's edge in both. The list scrolls to it; the other box never shows it.
+  assert.deepEqual(
+    { offList: await cut("#offlist"), lost: await cut("#lost") },
+    { offList: 0, lost: 1 },
+    "a row its list scrolls to is called cut, or a row no box ever shows is not",
+  );
   const got = async (sel) => ({
     clipped: (await own.evaluate(scanClipped, sel)).length,
     repeated: (await own.evaluate(scanRepeated, sel)).length,
@@ -565,7 +598,7 @@ try {
     }
   }
 
-  // Deeper screens: the race, a person's card, the campaign trail.
+  // Deeper screens: the race, a person's card, Campaign and Where I stand.
   await drill("Race screen", async () => {
     await openRing("politics");
     await openTab("Elections");
@@ -599,7 +632,7 @@ try {
     await page.waitForTimeout(700);
     return true;
   });
-  // Last, since it files for office and moves the clock: the campaign board, then its trail.
+  // Last, since it files for office and moves the clock: the campaign board, then Where I stand.
   await drill("Campaign board", async () => {
     const filed = await fileWhenFilingOpens(page);
     if (!filed.contestId) return false;
@@ -607,13 +640,11 @@ try {
     await openTab("Campaign");
     return true;
   });
-  await drill("Campaign trail", async () => {
-    const out = page
-      .locator("#sheet-body button", { hasText: /trail/i })
-      .first();
-    if (!(await out.count())) return false;
-    await out.click();
-    await page.waitForTimeout(900);
+  await drill("Where I stand", async () => {
+    const change = page.locator('[data-testid="board-where-i-stand"]').first();
+    if (!(await change.count())) return false;
+    await change.click();
+    await page.locator(".stand-table").waitFor();
     return true;
   });
   console.log(

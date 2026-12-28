@@ -1,11 +1,11 @@
 /**
- * The speech screen from play: the player picks one of four parts at each of
- * four stages, then gives the finished speech through the campaign engine,
- * and the listeners' views cite the speech (owner, Oct 15, evening). A random
- * place from all 56; the place and seed are in every failure message. A first
- * speech can draw nobody (no one in town leans to come to a new candidate's
- * talk), so the town's best-connected adults try in turn, and places are
- * drawn in turn, until a speech draws a crowd.
+ * Give a speech from play: the player sets a stand (Where I stand), then gives
+ * a speech on that one stand through the campaign engine, and the listeners'
+ * views cite the speech. A speech is about one stand from start to end (owner:
+ * "One stand for the whole speech"). A random place from all 56; the place and
+ * seed are in every failure message. A first speech can draw nobody (no one in
+ * town leans to come to a new candidate's talk), so the town's best-connected
+ * adults try in turn, and places are drawn in turn, until a speech draws a crowd.
  */
 import { createHash } from "node:crypto";
 import { expect, it } from "vitest";
@@ -21,14 +21,12 @@ import {
 } from "../../../src/core2/modules/elections";
 import { lawChain } from "../../../src/core2/modules/laws";
 import { stancesOf } from "../../../src/core2/modules/views";
-import { SPEECH_STAGES } from "../../../src/director/speech-builder";
 import {
   campaignView,
-  speechBegin,
+  setPlatform,
   speechGive,
-  speechPick,
-  speechView,
 } from "../../../src/bench/campaign";
+import controls from "../../../src/bench/data/controls.json" with { type: "json" };
 import scenePlaces from "../../../src/bench/data/scene-places.json" with { type: "json" };
 
 const runSeed =
@@ -82,7 +80,7 @@ const run = (drawSeed: string): string | null => {
   // speech, until one draws a crowd.
   const empty: string[] = [];
   let filing: { id: string; personId: string } | null = null;
-  let build: ReturnType<typeof speechBegin> | null = null;
+  let about = "";
   let given: ReturnType<typeof speechGive> | null = null;
   // The world runs a week at a time until a race on the clerk's list takes
   // one of them; a race that refuses them all does not end the wait.
@@ -122,47 +120,40 @@ const run = (drawSeed: string): string | null => {
       anyFiled = true;
       const speakerId = filed.personId;
 
-      // Four stages, up to four parts on offer at each, the player picking by key.
-      let speech = speechBegin(core, speakerId);
-      for (const stage of SPEECH_STAGES) {
-        const view = speechView(speech);
-        expect(view.choices.length, `${stage}: ${where}`).toBeGreaterThan(0);
-        expect(view.choices.length, where).toBeLessThanOrEqual(4);
-        expect(() => speechPick(core, speech, "no-such-part"), where).toThrow();
-        // A stand at the core where one is offered, so the speech moves views.
-        const pick =
-          speech.choices.find((row) => row.stand && stage === "core") ??
-          speech.choices[0]!;
-        speech = speechPick(core, speech, pick.key);
+      // Where I stand: every question the seat takes up has its words and its family.
+      const race = campaignView(core, speakerId).campaigns.find(
+        (c) => c.filing.id === filed!.id,
+      )!;
+      expect(race.stands.length, where).toBeGreaterThan(1);
+      const families = controls.whereIStand.areas.flatMap((a) => a.families);
+      for (const stand of race.stands) {
+        expect(stand.said, `${stand.question}: ${where}`).toBeTruthy();
+        expect(families, `${stand.question}: ${where}`).toContain(stand.family);
       }
-      expect(speech.done, where).toBe(true);
-      expect(() => speechPick(core, speech, "anything"), where).toThrow();
-      expect(
-        speech.picked.filter((row) => row.stand).length,
-        `a stand was offered: ${where}`,
-      ).toBeGreaterThan(0);
-
-      // Someone else cannot give it.
-      expect(
-        () =>
-          speechGive(core, "someone-else", speech, {
-            filingId: filed!.id,
-            venue: scenePlaces.speechPlaces[0]!,
-          }),
-        where,
-      ).toThrow();
-
-      const said = speechGive(core, speakerId, speech, {
+      const question = race.stands[0]!.question;
+      const give = (by: string, on: string, venue: string) =>
+        speechGive(core, by, { filingId: filed!.id, question: on, venue });
+      const venue = scenePlaces.speechPlaces[0]!;
+      // No stand taken on it, no such place, or someone else's campaign: refused.
+      setPlatform(core, speakerId, {
         filingId: filed.id,
-        venue: scenePlaces.speechPlaces[0]!,
+        question,
+        position: 0,
       });
-      expect(said.text, where).toBe(
-        speech.picked.map((row) => row.text).join(" "),
-      );
+      expect(() => give(speakerId, question, venue), where).toThrow();
+      setPlatform(core, speakerId, {
+        filingId: filed.id,
+        question,
+        position: -1,
+      });
+      expect(() => give("someone-else", question, venue), where).toThrow();
+      expect(() => give(speakerId, question, "nowhere"), where).toThrow();
+
+      const said = give(speakerId, question, venue);
       expect(said.scene.place, where).toBe(scenePlaces.speechPlaces[0]);
       if (said.reached) {
         filing = filed;
-        build = speech;
+        about = question;
         given = said;
         break;
       }
@@ -184,16 +175,11 @@ const run = (drawSeed: string): string | null => {
           "none open"
         }`;
   const { personId, id: filingId } = filing;
-  const stands = build!.picked.filter((row) => row.stand);
 
   // The speech engine moved the listeners' views, citing the speech record.
-  const speechIds = new Set(
-    stands.map(
-      (_, index) =>
-        `speech:${personId}:${core.date}:speech:${scenePlaces.speechPlaces[0]}` +
-        (index ? `:${index}` : ""),
-    ),
-  );
+  const speechIds = new Set([
+    `speech:${personId}:${core.date}:speech:${scenePlaces.speechPlaces[0]}`,
+  ]);
   const heard = given!.causes
     .map((cause) => cause.voterId)
     .filter((id) =>
@@ -203,18 +189,21 @@ const run = (drawSeed: string): string | null => {
     );
   expect(heard.length, `views citing the speech: ${where}`).toBeGreaterThan(0);
 
-  // The campaign screen reads the promise the speech recorded.
+  // The campaign screen shows the stand the speech was about, as set.
   const view = campaignView(core, personId).campaigns.find(
     (c) => c.filing.id === filingId,
   )!;
-  expect(view.campaign.platform.length, where).toBeGreaterThan(0);
+  expect(
+    view.campaign.platform.find((stand) => stand.question === about)?.position,
+    where,
+  ).toBe(-1);
   console.log(
     `SPEECH ${where}: waited ${weeksWaited} weeks (to ${core.date}); ${personId} drew ${given!.causes.length}; ${heard.length} views cite ${[...speechIds].join(", ")}`,
   );
   return null;
 };
 
-it("builds a speech from four picks, gives it through the campaign, and the listeners' views cite it", () => {
+it("gives a speech on one stand the player set, and the listeners' views cite it", () => {
   const empty: string[] = [];
   for (let attempt = 0; attempt < ATTEMPTS; attempt += 1) {
     const why = run(attempt ? `${runSeed}:${attempt}` : runSeed);

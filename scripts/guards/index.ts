@@ -16,9 +16,12 @@
  * CHANGED_FILES (one path per line) narrows the guards that answer only for
  * what a change touches (the pool's writing checks); the rest read the tree.
  */
-import { spawnSync } from "node:child_process";
+import { spawn } from "node:child_process";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { vitestBatch } from "../../tests/golden-path/runner.mjs";
 
 export type Guard = {
   /** Short name used on the command line and in the job log. */
@@ -51,6 +54,12 @@ export const GUARDS: readonly Guard[] = [
     readMore:
       "AGENTS.md, Rules for the code; docs/design/core2-porting-plan.md",
     command: ["node", "scripts/core2-guard/old-imports.mjs"],
+  },
+  {
+    id: "written-pages",
+    rule: "A written page says only what its writer wrote, where the records show it's so: every condition and blank has a meaning, and nothing is said in place of what the game doesn't know.",
+    readMore: "tests/guards/written-pages.test.ts; scripts/pages/check.ts",
+    command: vitest("tests/guards/written-pages.test.ts"),
   },
   {
     id: "no-second-source",
@@ -385,26 +394,140 @@ const ROOT = path.resolve(
   "..",
 );
 
-function runGuards(selected: readonly Guard[]): number {
-  const failed: Guard[] = [];
-  for (const guard of selected) {
-    console.log(`\n::group::guard ${guard.id}`);
-    const [cmd, ...args] = guard.command;
-    const result = spawnSync(cmd!, args, {
+/** One guard's verdict. A guard whose test files gave no result has failed. */
+export type Verdict = {
+  readonly guard: Guard;
+  readonly passed: boolean;
+  readonly output: string;
+};
+
+/** What one test file did, by its path from the repository root. */
+export type FileResult = {
+  readonly file: string;
+  readonly passed: boolean;
+};
+
+/**
+ * The verdict of each guard that ran in the shared Vitest process. A guard
+ * passes only when every path it names gave a result and every result passed,
+ * so a file Vitest never reached is a failure and not a pass.
+ */
+export function batchVerdicts(
+  guards: readonly Guard[],
+  results: readonly FileResult[],
+  output: string,
+  code: number | null,
+): Verdict[] {
+  // Vitest exits red on an unhandled error although every file passed, and
+  // names no file for it, so no guard in the run can be called a pass.
+  const unexplained = code !== 0 && results.every((row) => row.passed);
+  return guards.map((guard) => {
+    const own = vitestBatch(guard.command)!.files.map((named: string) =>
+      results.filter((row) =>
+        named.endsWith("/") ? row.file.startsWith(named) : row.file === named,
+      ),
+    );
+    const passed =
+      !unexplained &&
+      own.every(
+        (rows: FileResult[]) =>
+          rows.length > 0 && rows.every((row) => row.passed),
+      );
+    return { guard, passed, output: passed ? "" : output };
+  });
+}
+
+function run(
+  command: readonly string[],
+): Promise<{ code: number | null; output: string }> {
+  return new Promise((done) => {
+    const [cmd, ...args] = command;
+    const child = spawn(cmd!, args, {
       cwd: ROOT,
-      stdio: "inherit",
+      stdio: ["ignore", "pipe", "pipe"],
       env: process.env,
     });
-    console.log("::endgroup::");
-    if (result.status === 0) {
-      console.log(`guard ${guard.id}: passed`);
-    } else {
-      failed.push(guard);
-      console.log(
-        `::error title=guard ${guard.id}::${guard.rule} Read: ${guard.readMore}`,
-      );
-    }
+    let output = "";
+    child.stdout.on("data", (part: Buffer) => (output += part.toString()));
+    child.stderr.on("data", (part: Buffer) => (output += part.toString()));
+    child.on("error", (error) => done({ code: null, output: String(error) }));
+    child.on("close", (code) => done({ code, output }));
+  });
+}
+
+/** Guards that are plain `vitest run <paths>` share one process: startup is paid once. */
+async function runBatch(guards: readonly Guard[]): Promise<Verdict[]> {
+  const directory = mkdtempSync(path.join(tmpdir(), "guards-"));
+  const report = path.join(directory, "report.json");
+  try {
+    const files = guards.flatMap((guard) => vitestBatch(guard.command)!.files);
+    const { code, output } = await run([
+      ...vitest(...files),
+      "--reporter=default",
+      "--reporter=json",
+      `--outputFile.json=${report}`,
+    ]);
+    // A run that died leaves no report, so no guard in it has a result.
+    const rows: FileResult[] = existsSync(report)
+      ? (
+          JSON.parse(readFileSync(report, "utf8")) as {
+            testResults: { name: string; status: string }[];
+          }
+        ).testResults.map((row) => ({
+          file: path.relative(ROOT, row.name).split(path.sep).join("/"),
+          passed: row.status === "passed",
+        }))
+      : [];
+    return batchVerdicts(guards, rows, output, code);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
   }
+}
+
+/** Guards run beside the shared Vitest process, this many at a time. */
+const BESIDE = 2;
+
+async function runGuards(selected: readonly Guard[]): Promise<number> {
+  const batched = selected.filter((guard) => vitestBatch(guard.command));
+  const alone = selected.filter((guard) => !vitestBatch(guard.command));
+  const verdicts: Verdict[] = [];
+  const tell = (verdict: Verdict) => {
+    verdicts.push(verdict);
+    const { guard, passed, output } = verdict;
+    if (passed) {
+      console.log(`guard ${guard.id}: passed`);
+      return;
+    }
+    console.log(
+      `::error title=guard ${guard.id}::${guard.rule} Read: ${guard.readMore}`,
+    );
+    if (!vitestBatch(guard.command))
+      console.log(`::group::guard ${guard.id}\n${output}\n::endgroup::`);
+  };
+  const queue = [...alone];
+  const lane = async () => {
+    for (let guard = queue.shift(); guard; guard = queue.shift()) {
+      const { code, output } = await run(guard.command);
+      tell({ guard, passed: code === 0, output });
+    }
+  };
+  await Promise.all([
+    (async () => {
+      if (!batched.length) return;
+      const done = await runBatch(batched);
+      const red = done.find((verdict) => !verdict.passed);
+      if (red)
+        console.log(
+          `::group::the guards' test files\n${red.output}\n::endgroup::`,
+        );
+      done.forEach(tell);
+    })(),
+    ...Array.from({ length: BESIDE }, lane),
+  ]);
+  const failed = selected.filter(
+    (guard) =>
+      !verdicts.some((verdict) => verdict.guard === guard && verdict.passed),
+  );
   console.log("");
   if (!failed.length) {
     console.log(`All ${selected.length} guards passed.`);
@@ -435,5 +558,5 @@ if (
   const selected = names.length
     ? GUARDS.filter((guard) => names.includes(guard.id))
     : GUARDS;
-  process.exit(runGuards(selected));
+  process.exit(await runGuards(selected));
 }

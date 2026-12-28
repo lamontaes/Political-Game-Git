@@ -54,10 +54,69 @@
     "notGiven": "You can't give that much."
   },
   "speech": {
-    "begin": "Give a speech",
+    "about": "What it's about",
     "give": "Give the speech",
-    "venue": "Where",
-    "retold": "retold"
+    "venue": "Where"
+  },
+  "whereIStand": {
+    "title": "Where I stand",
+    "change": "Change it",
+    "none": "Nothing yet",
+    "picked": "{n} picked",
+    "silent": "Hasn't said",
+    "more": "And {n} more",
+    "areas": [
+      {
+        "label": "Taxes and money",
+        "families": ["fiscal", "tax", "budget", "monetary-financial"]
+      },
+      { "label": "The budget", "families": ["budget-line"] },
+      {
+        "label": "Work and business",
+        "families": ["labor-workforce", "labor-commerce", "business-commerce"]
+      },
+      {
+        "label": "Health and welfare",
+        "families": ["health", "health-human-services", "social-insurance"]
+      },
+      {
+        "label": "Rights and safety",
+        "families": ["justice-public-safety", "justice-rights", "immigration"]
+      },
+      {
+        "label": "Schools and families",
+        "families": ["education", "civil-family-community"]
+      },
+      {
+        "label": "Housing and land",
+        "families": [
+          "housing",
+          "housing-land-use",
+          "agriculture-natural-resources"
+        ]
+      },
+      {
+        "label": "Environment and energy",
+        "families": ["environment-energy", "energy-environment"]
+      },
+      {
+        "label": "Roads and transit",
+        "families": ["transportation-infrastructure", "transport-water"]
+      },
+      {
+        "label": "Defense and trade",
+        "families": ["defense", "foreign-affairs", "trade"]
+      },
+      {
+        "label": "Government",
+        "families": [
+          "government",
+          "government-operations",
+          "technology-privacy",
+          "territories-culture"
+        ]
+      }
+    ]
   },
   "campaignGatherers": {
     "hired": "{cost} set aside to pay people to gather signatures until {due}.",
@@ -79,11 +138,12 @@
     "forum": "Host a forum",
     "interview": "Ask for an interview",
     "party": "Meet donors at a supporter's home",
-    "hours": "hours"
+    "hours": "{n} hours",
+    "hour": "1 hour"
   },
   "campaignUnavailable": {
     "noHouseholds": "No households in town",
-    "noPlatform": "Choose your platform first",
+    "noPlatform": "Say where you stand first",
     "eventMoney": "The hall costs {price}. The campaign has {cash}.",
     "forumHeld": "You hosted a forum today",
     "noMeetings": "No public meetings here",
@@ -798,9 +858,7 @@
     "closed": "Closed now",
     "opensAt": "Closed now. Opens {day} at {time}.",
     "counterTitle": "{office}, {town}",
-    "trail": "The campaign trail",
     "groupFiling": "Where you file",
-    "groupTrail": "Campaign",
     "openLabel": "Open",
     "peopleOfInterest": "People of interest",
     "whatICanDo": "What I can do there"
@@ -1299,7 +1357,7 @@
     "whoIsRunning": "Who's running",
     "seats": "Seats",
     "seatsToFill": "Seats to fill",
-    "lastTime": "Last time",
+    "lastTime": "Last election results",
     "share": "Share of the vote",
     "percent": "percent"
   },
@@ -1595,8 +1653,6 @@
     "reached": "{n} reached",
     "asked": "{n} asked",
     "yes": "{n} said yes",
-    "warmer": "+{n}",
-    "cooler": "−{n}",
     "acts": {
       "door": "Doors",
       "volunteer-door": "Volunteers",
@@ -1617,7 +1673,6 @@
   "campaignBoard": {
     "title": "Campaign",
     "money": "The money",
-    "trail": "More",
     "raised": "Raised",
     "spent": "Spent",
     "volunteers": "Volunteers",
@@ -1625,7 +1680,6 @@
     "team": "Your team",
     "staff": "On your staff",
     "inbox": "Waiting for your answer",
-    "inboxOpen": "Answer",
     "doors": "Doors knocked",
     "signatures": "Signatures",
     "signaturesHeld": "Due {date}",
@@ -1633,19 +1687,10 @@
     "asking": "Asking for",
     "askingSignatures": "Signatures",
     "askingVotes": "Votes",
-    "askingWhySignatures": "Your petition is short of what the clerk asks for. You keep asking for signatures until it holds enough. After that you ask for the vote.",
-    "askingWhyVotes": "Your petition holds what the clerk asks for. From here you ask for the vote.",
     "endorsements": "Endorsements",
-    "go": "Go",
-    "howLong": "How long",
-    "hall": "Hall",
     "notToday": "Not today",
     "groupOut": "Out and about",
     "groupAsk": "Ask",
-    "groupMoney": "Money",
-    "groupSpeak": "Speak",
-    "platform": "Platform",
-    "debate": "Debate",
     "speech": "Give a speech"
   },
   "runningMate": {

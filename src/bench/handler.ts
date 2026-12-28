@@ -10,6 +10,7 @@ import { billsRoutes } from "./routes/bills";
 import { electionsRoutes } from "./routes/elections";
 import { campaignRoutes } from "./routes/campaign";
 import { drawAheadNow, drawAheadOn } from "./people-pack";
+import { moduleStateStores } from "../core2/module-state";
 import { fillInCount, personOrFillIn } from "../core2/state";
 import {
   parseSave,
@@ -635,6 +636,34 @@ async function replayCommands(
   });
 }
 
+/**
+ * How far the world has moved: every row the engines wrote, every event and
+ * every cash entry so far, what the player knows, and the bench's own talk and visit. Two
+ * readings that match mean the request between them changed nothing.
+ */
+function worldMark(): readonly unknown[] {
+  const core = state.core;
+  if (!core) return [];
+  let writes = 0;
+  for (const store of moduleStateStores(core).values()) writes += store.writes;
+  return [
+    core,
+    core.date,
+    core.sequence,
+    writes,
+    core.cashJournal.nextSequence,
+    fillInCount(core),
+    core.playerId && core.knowledgeByPerson.get(core.playerId)?.size,
+    state.player,
+    state.player?.packet,
+    state.conversation,
+    state.filingVisit,
+    state.visit,
+    state.outing,
+    state.tapped,
+  ];
+}
+
 export async function benchRequest(
   method: string,
   url: URL,
@@ -645,11 +674,20 @@ export async function benchRequest(
   const was = state.core;
   const date = state.core?.date;
   const filled = state.core ? fillInCount(state.core) : 0;
+  const before = method === "POST" ? worldMark() : [];
   const reply = await answerRequest(method, url, options, body);
+  // A request the game refused, that changed nothing, is not part of the life:
+  // a wrong or repeated press answers 400 and the save must not hold it as if
+  // it had been done.
+  const refused =
+    method === "POST" &&
+    reply.status >= 400 &&
+    worldMark().every((value, at) => value === before[at]);
   // Every request the player makes that can change the world is recorded:
-  // every POST under /api/ but the ones that write files (and dev mode's own, which a replay never runs), and a read that
+  // every POST under /api/ but a refused one, the ones that write files (and dev mode's own, which a replay never runs), and a read that
   // filled someone in (a person card of someone in the counts).
   const posted =
+    !refused &&
     method === "POST" &&
     url.pathname.startsWith("/api/") &&
     !UNRECORDED.has(url.pathname) &&

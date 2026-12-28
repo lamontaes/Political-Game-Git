@@ -29,27 +29,19 @@ function smallPeople(title, who) {
 }
 
 /**
- * `entries`: [{ group, title, picture, onOpen?, load?, go?, home? }]. An entry with `onOpen`
- * opens its own screen when chosen; otherwise `load()` gives { open, who, does } for the
- * detail side (`who` a node or null, `does` an array of texts) and `go` = { label, onClick }.
+ * `entries`: [{ group, title, picture, load?, go?, home? }]. `load()` gives { facts, who, does }
+ * for the detail side (`who` a node or null, `does` an array of texts) and `go` = { label, onClick }.
  * `labels`: { peopleOfInterest, whatICanDo }.
  */
-export function travelScreen({ entries, labels, selectedTitle }) {
+export function travelScreen({ entries, labels }) {
   const tiles = el("div", { className: "travel-tiles" });
   const detail = el("div", { className: "travel-detail strip-screen strips" });
   const groups = grouped(entries);
   // The way home is listed first while you are out, and the first place is
   // still the one chosen: Travel opens on somewhere to go.
-  // A caller that stepped inside a place gets the same place back (`selectedTitle`).
-  let selected =
-    entries.find(
-      (e) => selectedTitle && e.title === selectedTitle && !e.onOpen,
-    ) ??
-    entries.find((e) => !e.onOpen && !e.home) ??
-    entries.find((e) => !e.onOpen);
+  let selected = entries.find((e) => !e.home) ?? entries[0];
   let request = 0;
   const choose = (entry) => {
-    if (entry.onOpen) return entry.onOpen();
     selected = entry;
     draw();
   };
@@ -73,9 +65,7 @@ export function travelScreen({ entries, labels, selectedTitle }) {
     if (mine !== request) return;
     // Labeled facts under the picture (Open now; how long; who is coming).
     const facts = el("div", { className: "travel-facts" });
-    const list =
-      info.facts ??
-      (info.open ? [{ label: info.openLabel, value: info.open }] : []);
+    const list = info.facts ?? [];
     for (const fact of list)
       facts.append(
         el(
@@ -110,7 +100,6 @@ export function travelScreen({ entries, labels, selectedTitle }) {
           ]
         : []),
     );
-    for (const node of info.nodes ?? []) detail.append(node);
     if (entry.go) {
       const go = makeButton({
         className: "travel-go",

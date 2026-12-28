@@ -3833,7 +3833,11 @@ export function passScene(
 ): void {
   if (!entry.bindings.some((binding) => binding.typeKey === unit))
     throw new Error(`The moment staged no ${unit}.`);
-  if ((TYPES.get(unit) as SituationType | undefined)?.openDecision || entry.passed?.[unit]) return;
+  if (
+    (TYPES.get(unit) as SituationType | undefined)?.openDecision ||
+    entry.passed?.[unit]
+  )
+    return;
   entry.passed = { ...entry.passed, [unit]: by };
 }
 

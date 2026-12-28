@@ -1,0 +1,1902 @@
+{
+  "code": "B013",
+  "text": "91e9bf2c23a080cc",
+  "paragraphs": 191,
+  "left": [1, 2, 3, 32],
+  "parts": [
+    {
+      "id": "BEFORE YOU USE IT",
+      "at": 4,
+      "level": 1,
+      "notes": [
+        {
+          "at": 5,
+          "text": "How it goes together. It's the same as 08. One WAY IN from 08, then the thing you picked from here or from there, then one WAY OUT from 08. If you picked two, one from IN BETWEEN on 08 goes in the middle."
+        },
+        {
+          "at": 6,
+          "text": "What has to be true"
+        },
+        {
+          "at": 7,
+          "text": "- You picked it, and which way. Use only what you picked."
+        },
+        {
+          "at": 8,
+          "text": "- It's something [the office] gets a say in. Three of these aren't for everybody, and it says so under the name."
+        },
+        {
+          "at": 9,
+          "text": "- PLAIN is for somebody who isn't trying to be funny. WHY is for somebody who's been thinking about it all week. SHORT is for when nobody's stopping."
+        },
+        {
+          "at": 10,
+          "text": "- Every one of them says what it's about before it's over. If you want the name of it first anyway, one plain sentence in front does it: \"I want to say something about the pensions.\""
+        },
+        {
+          "at": 11,
+          "text": "- There are no numbers in here, and nobody's name. Nothing says things are bad."
+        },
+        {
+          "at": 12,
+          "text": "- Where it says [Needs: it isn't the rule now], and it already is, use the two that say IF IT'S ALREADY THE RULE. One's for keeping it, and one's for getting rid of it, and each one's the whole thing you say."
+        },
+        {
+          "at": 13,
+          "text": "- Both sides are written by somebody trying to win. If one sounds dumber than the other, tell me."
+        },
+        {
+          "at": 14,
+          "text": "[here]: the town, the county, whatever it is."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "FOR THE BUTTONS",
+      "at": 15,
+      "level": 1,
+      "notes": [
+        {
+          "at": 16,
+          "text": "This is for reading, not for saying out loud. Nothing's different till there's a vote."
+        }
+      ],
+      "talks": [],
+      "pieces": [
+        {
+          "at": 17,
+          "name": "OTHER PROGRAMS",
+          "bits": [
+            {
+              "say": "Ask it like this: \"The budget's got a lot of small programs all put together under 'other.' Would you spend more on them, or less?\" More: You'd spend more on them. You aren't saying which ones, because the budget doesn't. Less: You'd spend less on them. It doesn't pick which ones get less, and you haven't, either."
+            }
+          ]
+        },
+        {
+          "at": 18,
+          "name": "SOME CHEAPER HOMES IN NEW BUILDINGS",
+          "bits": [
+            {
+              "say": "For: If somebody builds a lot of new homes, some of them would have to cost less. It doesn't say how many, or how much less. It doesn't change anything that's already built. Against: Whoever builds it decides what it costs. It doesn't stop anybody from building cheaper homes if they want to."
+            }
+          ]
+        },
+        {
+          "at": 19,
+          "name": "WHO LOOKS INTO A COMPLAINT ABOUT THE POLICE",
+          "bits": [
+            {
+              "say": "For: People who don't work for the police would look into it. It doesn't say who they'd be, and it doesn't say anybody did anything wrong. Against: The police would look into it, the way a boss does. It doesn't say the complaint isn't true."
+            }
+          ]
+        },
+        {
+          "at": 20,
+          "name": "THE POLICE HERE, AND IMMIGRATION",
+          "bits": [
+            {
+              "say": "For: The police here would help the federal immigration officers. It doesn't say who they'd look for. Against: The police here would stay out of immigration. It doesn't keep the federal officers from coming here."
+            }
+          ]
+        },
+        {
+          "at": 21,
+          "name": "PAYING INTO THE PENSIONS",
+          "bits": [
+            {
+              "say": "For: We'd have to put in the whole amount, every year. It doesn't change what anybody gets. Against: We could put in less in a bad year. We'd still owe it. It doesn't change what anybody gets."
+            }
+          ]
+        },
+        {
+          "at": 22,
+          "name": "ALWAYS KEEPING SOME MONEY PUT AWAY",
+          "bits": [
+            {
+              "say": "For: We'd have to keep some in the bank all the time. It doesn't say how much. Against: We could spend it if we needed to. It doesn't spend it."
+            }
+          ]
+        },
+        {
+          "at": 23,
+          "name": "A LAWYER IF YOU'RE BEING PUT OUT OF YOUR HOME",
+          "bits": [
+            {
+              "say": "For: If your landlord takes you to court to get you out, you'd have a lawyer. It doesn't mean you get to stay. Against: You'd have to find your own, the way it works for most things. It doesn't make it any easier to put you out."
+            }
+          ]
+        },
+        {
+          "at": 24,
+          "name": "MONEY THAT CAN ONLY GO TO THE PARKS",
+          "bits": [
+            {
+              "say": "For: Some money would be put aside every year, and nobody could spend it on anything else. It doesn't say which park. Against: The parks would have to ask every year, like everybody else. It doesn't cut them."
+            }
+          ]
+        },
+        {
+          "at": 25,
+          "name": "GAS IN NEW BUILDINGS",
+          "bits": [
+            {
+              "say": "For the rule: New buildings couldn't be hooked up to gas. If you've already got gas, you keep it. Against the rule: Whoever's building it would get to pick."
+            }
+          ]
+        },
+        {
+          "at": 26,
+          "name": "MONEY BACK ON BOTTLES",
+          "bits": [
+            {
+              "say": "For: You'd pay a little extra for a bottle, and get it back when you bring it in. It doesn't say how much. Against: You wouldn't. It doesn't stop anybody from recycling."
+            }
+          ]
+        },
+        {
+          "at": 27,
+          "name": "WORKING IF YOU GET CASH HELP",
+          "bits": [
+            {
+              "say": "For: If you get cash help and you can work, you'd have to be working, or looking. It isn't about food, or a doctor. Against: You could get the help without having to show that. It doesn't change how much it is."
+            }
+          ]
+        },
+        {
+          "at": 28,
+          "name": "RIDING THE BUS FOR FREE",
+          "bits": [
+            {
+              "say": "For: Nobody'd pay to get on. It doesn't add a bus. Against: You'd still pay to get on. It doesn't say how much."
+            }
+          ]
+        },
+        {
+          "at": 29,
+          "name": "MOVING SOME ROAD MONEY TO THE BUSES",
+          "bits": [
+            {
+              "say": "For: Some of what goes to roads would go to buses. It doesn't say which road. Against: The road money stays with the roads. It doesn't cut the bus."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "THE ONE NOBODY CAN EXPLAIN",
+      "at": 30,
+      "level": 1,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "THE ONE NOBODY CAN EXPLAIN / OTHER PROGRAMS",
+      "at": 31,
+      "level": 2,
+      "notes": [],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 40,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Which programs?"
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 41,
+              "bits": [
+                {
+                  "say": "It doesn't say. That's what I'm telling you. "
+                },
+                {
+                  "note": "LESS only. Go to SAID SO",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 42,
+              "bits": [
+                {
+                  "say": "The small ones. I couldn't name you all of them. I know somebody uses them. "
+                },
+                {
+                  "note": "MORE only. Go to SAID SO",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 43,
+              "bits": [
+                {
+                  "say": "I'd have to look it up, and I will. "
+                },
+                {
+                  "note": "go to LOOK IT UP. The game keeps it: you told [them] you'd find out.",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            },
+            {
+              "at": 44,
+              "bits": [
+                {
+                  "say": "All of them. "
+                },
+                {
+                  "note": "go to ALL OF THEM",
+                  "mark": "("
+                }
+              ],
+              "then": []
+            }
+          ],
+          "silence": [
+            {
+              "at": 45,
+              "bits": [
+                {
+                  "note": "They wait. Then they look at whoever's next to them.",
+                  "mark": "("
+                }
+              ]
+            },
+            {
+              "at": 45,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Doesn't know."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": [
+        {
+          "at": 33,
+          "name": "MORE, PLAIN",
+          "bits": [
+            {
+              "say": "There's a part of the budget that just says \"other programs.\" It's a lot of small things, all put together. I'd put more into it. If you cut a road, everybody calls you. If you cut one of these, a few people call, and they really needed it."
+            }
+          ]
+        },
+        {
+          "at": 34,
+          "name": "MORE, WHY",
+          "bits": [
+            {
+              "say": "I read the budget. The big things have all got a name. Then you get down to the bottom, and it says \"other programs,\" and that's everybody who didn't get one. Nobody's ever put \"other\" on a yard sign. But there's somebody on the end of every one of those, and it might be your mother. I'd put more in."
+            }
+          ]
+        },
+        {
+          "at": 35,
+          "name": "MORE, SHORT",
+          "bits": [
+            {
+              "say": "There's a line in the budget that says \"other programs.\" Other people are in there. I'd put more into it."
+            }
+          ]
+        },
+        {
+          "at": 36,
+          "name": "LESS, PLAIN",
+          "bits": [
+            {
+              "say": "There's a part of the budget that just says \"other programs.\" It doesn't say what they are. I'd spend less on it. If I can't tell you what you're paying for, I don't think I ought to be asking you to pay for it."
+            }
+          ]
+        },
+        {
+          "at": 37,
+          "name": "LESS, WHY",
+          "bits": [
+            {
+              "say": "Everybody's got a drawer at home where you put things when you don't know where they go. The budget's got one, too. It says \"other programs.\" I'm not mad at the drawer. I've got one. But nobody ever takes anything out of it. I'd put less in, and then somebody's got to open it up and look."
+            }
+          ]
+        },
+        {
+          "at": 38,
+          "name": "LESS, SHORT",
+          "bits": [
+            {
+              "say": "There's a line in the budget that says \"other programs.\" Other than what? I'd spend less on it."
+            }
+          ]
+        },
+        {
+          "at": 39,
+          "name": "IF SOMEBODY ASKS YOU",
+          "bits": [
+            {
+              "note": "This one's going to happen. If it isn't somebody who'd yell, they come up after.",
+              "mark": "("
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "THE ONE NOBODY CAN EXPLAIN / SAID SO",
+      "at": 46,
+      "level": 2,
+      "notes": [
+        {
+          "at": 47,
+          "text": "Pick one."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 48,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Huh. Well, all right. At least you said it."
+                }
+              ]
+            },
+            {
+              "at": 49,
+              "who": "Them",
+              "lead": "or",
+              "bits": [
+                {
+                  "say": "So you're going to cut it, and you don't know what it is. "
+                },
+                {
+                  "note": "LESS",
+                  "mark": "("
+                }
+              ]
+            },
+            {
+              "at": 49,
+              "who": "You",
+              "bits": [
+                {
+                  "say": "I'm going to ask what it is. If it's good, they can tell me."
+                }
+              ]
+            },
+            {
+              "at": 49,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "And if nobody picks up the phone?"
+                }
+              ]
+            },
+            {
+              "at": 49,
+              "who": "You",
+              "bits": [
+                {
+                  "say": "Then I guess I know something. "
+                },
+                {
+                  "note": "They think about that. They don't say if they like it.",
+                  "mark": "("
+                }
+              ]
+            },
+            {
+              "at": 50,
+              "who": "Them",
+              "lead": "or",
+              "bits": [
+                {
+                  "say": "So it's more money, and you don't know what for. "
+                },
+                {
+                  "note": "MORE",
+                  "mark": "("
+                }
+              ]
+            },
+            {
+              "at": 50,
+              "who": "You",
+              "bits": [
+                {
+                  "say": "I know who for. It's whoever wasn't big enough to get a line of their own."
+                }
+              ]
+            },
+            {
+              "at": 50,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "That's nice. I asked you which ones."
+                }
+              ]
+            }
+          ],
+          "picks": [],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "THE ONE NOBODY CAN EXPLAIN / LOOK IT UP",
+      "at": 51,
+      "level": 2,
+      "notes": [],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 52,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "You're going to come back and tell me."
+                }
+              ]
+            },
+            {
+              "at": 52,
+              "who": "You",
+              "bits": [
+                {
+                  "say": "Yes."
+                }
+              ]
+            },
+            {
+              "at": 52,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I'm here most days. "
+                },
+                {
+                  "note": "They aren't being mean about it. They just don't think you will.",
+                  "mark": "("
+                }
+              ]
+            }
+          ],
+          "picks": [],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "THE ONE NOBODY CAN EXPLAIN / ALL OF THEM",
+      "at": 53,
+      "level": 2,
+      "notes": [],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 54,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "You don't know what they are, do you?"
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 55,
+              "bits": [
+                {
+                  "say": "No."
+                }
+              ],
+              "then": [
+                {
+                  "at": 58,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "note": "to 1",
+                      "mark": "("
+                    },
+                    {
+                      "say": " Okay. I like that better."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 56,
+              "bits": [
+                {
+                  "say": "Not every one."
+                }
+              ],
+              "then": [
+                {
+                  "at": 59,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "note": "to 2",
+                      "mark": "("
+                    },
+                    {
+                      "say": " Name one. "
+                    },
+                    {
+                      "note": "You can't.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 57,
+              "bits": [
+                {
+                  "say": "Nobody does. Go ask."
+                }
+              ],
+              "then": [
+                {
+                  "at": 60,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "note": "to 3",
+                      "mark": "("
+                    },
+                    {
+                      "say": " I just did. I asked you."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "A RULE, NOT A LINE IN THE BUDGET",
+      "at": 61,
+      "level": 1,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "A RULE, NOT A LINE IN THE BUDGET / SOME CHEAPER HOMES IN NEW BUILDINGS",
+      "at": 62,
+      "level": 2,
+      "notes": [
+        {
+          "at": 63,
+          "text": "[Needs: it isn't the rule now.]"
+        }
+      ],
+      "talks": [],
+      "pieces": [
+        {
+          "at": 64,
+          "name": "FOR, PLAIN",
+          "bits": [
+            {
+              "say": "If somebody comes here and builds a lot of new homes, I'd make them keep some of them at a price that a person with an ordinary job can pay. They'd know about it before they bought the land, so nobody gets a surprise."
+            }
+          ]
+        },
+        {
+          "at": 65,
+          "name": "FOR, WHY",
+          "bits": [
+            {
+              "say": "When there's a new building going up, there's always a sign out front with a picture on it, and it's two people holding wine. I've got nothing against them. But somebody's going to be cleaning that building, and somebody's going to be fixing the elevator, and I'd like some of it to be for them. I'd make that the rule."
+            }
+          ]
+        },
+        {
+          "at": 66,
+          "name": "FOR, SHORT",
+          "bits": [
+            {
+              "say": "If you're going to build a lot of homes here, some of them ought to be for people who work here. I'd make that the rule."
+            }
+          ]
+        },
+        {
+          "at": 67,
+          "name": "AGAINST, PLAIN",
+          "bits": [
+            {
+              "say": "I'd vote against making every new building have some cheaper homes in it. It costs them more to build that way, so they'll build it down the road, and then we haven't got the cheap ones or the other ones."
+            }
+          ]
+        },
+        {
+          "at": 68,
+          "name": "AGAINST, WHY",
+          "bits": [
+            {
+              "say": "Here's what happens. You've got a family on the second floor paying less, and that money's got to come from someplace, so it comes from the family across the hall. Nobody asked them. If we think it's a good thing to do, then we ought to all chip in and do it. I don't like putting it on whoever happens to live next door. I'd vote no."
+            }
+          ]
+        },
+        {
+          "at": 69,
+          "name": "AGAINST, SHORT",
+          "bits": [
+            {
+              "say": "You don't get more homes by making it harder to build one. I'd vote no on that rule."
+            }
+          ]
+        },
+        {
+          "at": 70,
+          "name": "IF IT'S ALREADY THE RULE, AND YOU'D KEEP IT",
+          "bits": [
+            {
+              "say": "When somebody puts up a new building here, some of the homes in it have to cost less. That's the rule we've got, and I'd keep it. Somebody's living in every one of those, and they'd be driving in from an hour away if they weren't."
+            }
+          ]
+        },
+        {
+          "at": 71,
+          "name": "IF IT'S ALREADY THE RULE, AND YOU'D GET RID OF IT",
+          "bits": [
+            {
+              "say": "We've got a rule that says some of the homes in a new building have to cost less. I'd get rid of it. It sounds good till you ask who's paying for it, and it's the people in the rest of the building. I'd let people build."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A RULE, NOT A LINE IN THE BUDGET / WHO LOOKS INTO A COMPLAINT ABOUT THE POLICE",
+      "at": 72,
+      "level": 2,
+      "notes": [
+        {
+          "at": 73,
+          "text": "[Needs: it isn't the rule now.]"
+        }
+      ],
+      "talks": [],
+      "pieces": [
+        {
+          "at": 74,
+          "name": "FOR, PLAIN",
+          "bits": [
+            {
+              "say": "If you've got a complaint about the police, it's the police who look into it. I'd have people who don't work there do that. It's better for you. I think it's better for the officer, too. If you didn't do anything wrong, you want somebody to say so, and you want people to believe it."
+            }
+          ]
+        },
+        {
+          "at": 75,
+          "name": "FOR, WHY",
+          "bits": [
+            {
+              "say": "Nobody ought to grade their own test. I wouldn't let me do it. Say something happened to you, and you told them, and they looked into it, and they said it was fine. It might've been fine. You're still going to lie there that night and wonder. I'd like you to be able to go to sleep. So I'd have somebody else look."
+            }
+          ]
+        },
+        {
+          "at": 76,
+          "name": "FOR, SHORT",
+          "bits": [
+            {
+              "say": "If you've got a complaint about the police, somebody besides the police ought to hear it. I'd do that."
+            }
+          ]
+        },
+        {
+          "at": 77,
+          "name": "AGAINST, PLAIN",
+          "bits": [
+            {
+              "say": "I want every complaint about the police looked into. I'd want it done by somebody who's done the job, and I'd want whoever runs the department to sign their name to it. So I'd vote against giving that to people from outside."
+            }
+          ]
+        },
+        {
+          "at": 78,
+          "name": "AGAINST, WHY",
+          "bits": [
+            {
+              "say": "Somebody had about four seconds to decide something, in the dark, with people yelling. Then some of us who've never had to do that would get around a table, with coffee, and take a few months to say what they should've done. I don't think we'd get it right. I don't think I would. If complaints aren't getting looked into, then I've got a problem with whoever's in charge over there, and I'd go see them about it."
+            }
+          ]
+        },
+        {
+          "at": 79,
+          "name": "AGAINST, SHORT",
+          "bits": [
+            {
+              "say": "When there's a complaint about the police, whoever runs the police ought to answer for it. If you give it to somebody else, they don't have to. I'd leave it with them."
+            }
+          ]
+        },
+        {
+          "at": 80,
+          "name": "IF IT'S ALREADY THE RULE, AND YOU'D KEEP IT",
+          "bits": [
+            {
+              "say": "When you've got a complaint about the police here, it goes to people who don't work for them. I'd keep it that way. If they say an officer did it right, you can believe it, and so can the officer."
+            }
+          ]
+        },
+        {
+          "at": 81,
+          "name": "IF IT'S ALREADY THE RULE, AND YOU'D GET RID OF IT",
+          "bits": [
+            {
+              "say": "We've got people from outside the police who look into complaints about them. I'd give that back to the department. Whoever runs it ought to have to stand up and say what happened, and right now they can say, \"That isn't up to me.\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A RULE, NOT A LINE IN THE BUDGET / THE POLICE HERE, AND IMMIGRATION",
+      "at": 82,
+      "level": 2,
+      "notes": [
+        {
+          "at": 83,
+          "text": "[Needs: they don't work together now. If they do, use the last two.]"
+        }
+      ],
+      "talks": [],
+      "pieces": [
+        {
+          "at": 84,
+          "name": "FOR, PLAIN",
+          "bits": [
+            {
+              "say": "I'd have our police work with the federal immigration officers. If somebody's here against the law, and we already know where they are, I think we ought to pick up the phone. I don't think we get to choose which laws count."
+            }
+          ]
+        },
+        {
+          "at": 85,
+          "name": "FOR, WHY",
+          "bits": [
+            {
+              "say": "I think about the people who did it the slow way. They filled it all out, and paid for it, and waited, some of them for years. If we look the other way for everybody else, I don't know what I'd say to them. So I'd have our police help. I'd want it done right, and I'd want people treated like people while it's getting done."
+            }
+          ]
+        },
+        {
+          "at": 86,
+          "name": "FOR, SHORT",
+          "bits": [
+            {
+              "say": "The immigration officers have got a job to do. When they need a hand, I'd have our police give them one."
+            }
+          ]
+        },
+        {
+          "at": 87,
+          "name": "AGAINST, PLAIN",
+          "bits": [
+            {
+              "say": "I'd keep our police out of immigration. That's the federal government's job, and they've got their own officers for it. We pay ours to take care of what happens here, and I want them here doing it."
+            }
+          ]
+        },
+        {
+          "at": 88,
+          "name": "AGAINST, WHY",
+          "bits": [
+            {
+              "say": "Say somebody breaks into your house, and the woman across the street sees the whole thing. I want her to call. She isn't going to if she thinks whoever shows up is going to ask where her husband was born. Then they've still got your TV, and they're still out there. I'd keep our police on that, and I'd leave immigration to the ones whose job it is."
+            }
+          ]
+        },
+        {
+          "at": 89,
+          "name": "AGAINST, SHORT",
+          "bits": [
+            {
+              "say": "When somebody's in trouble, I want them to call us and not be scared to. I'd keep our police out of immigration."
+            }
+          ]
+        },
+        {
+          "at": 90,
+          "name": "IF THEY ALREADY WORK TOGETHER, AND YOU'D KEEP IT",
+          "bits": [
+            {
+              "say": "Our police work with the federal immigration officers now, and I'd keep it like that. It's one law, and there's one of us here and one of them there. I don't see why we'd stop talking to each other."
+            }
+          ]
+        },
+        {
+          "at": 91,
+          "name": "IF THEY ALREADY WORK TOGETHER, AND YOU'D GET RID OF IT",
+          "bits": [
+            {
+              "say": "Our police work with the federal immigration officers now. I'd stop doing that. Somebody'll see something and not call us, because they don't know who's going to come with us. I want that call."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A RULE, NOT A LINE IN THE BUDGET / PAYING INTO THE PENSIONS",
+      "at": 92,
+      "level": 2,
+      "notes": [
+        {
+          "at": 93,
+          "text": "[Needs: it isn't the rule now, and people who work for (here) get a pension.]"
+        }
+      ],
+      "talks": [],
+      "pieces": [
+        {
+          "at": 94,
+          "name": "FOR, PLAIN",
+          "bits": [
+            {
+              "say": "If you work for us long enough, you get a pension. We're supposed to put money in for that every year. I'd make it a rule that we put in all of it, every time. If you skip a year, you still owe it, and then it costs more."
+            }
+          ]
+        },
+        {
+          "at": 95,
+          "name": "FOR, WHY",
+          "bits": [
+            {
+              "say": "The easiest bill to skip is one that isn't due till somebody's old. Nobody's going to come down here and yell about it. They're going to find out when they're sixty-five. Somebody drove a truck for us, or answered the phones, for thirty years, and we told them it'd be there. That isn't a present. They already worked for it. I'd put it in every year, and I'd make it the rule."
+            }
+          ]
+        },
+        {
+          "at": 96,
+          "name": "FOR, SHORT",
+          "bits": [
+            {
+              "say": "We already told them they'd get a pension. I'd put the money in every year, all of it."
+            }
+          ]
+        },
+        {
+          "at": 97,
+          "name": "AGAINST, PLAIN",
+          "bits": [
+            {
+              "say": "We owe people their pensions, and I'd pay them. But I'd vote against a rule that says we've got to put in the whole amount every single year. If it's a bad year, I'd want to put in some of it, and make it up when it's better, and not have to lay people off to do it."
+            }
+          ]
+        },
+        {
+          "at": 98,
+          "name": "AGAINST, WHY",
+          "bits": [
+            {
+              "say": "Say the roof comes in on a firehouse. You go to fix it, and there's a rule that says the pension money goes first, all of it, before you get to look at anything else. You're standing in a wet firehouse with a rule. I'd pay the pensions. I just think somebody ought to be allowed to look at what kind of year it is. You're electing people for that."
+            }
+          ]
+        },
+        {
+          "at": 99,
+          "name": "AGAINST, SHORT",
+          "bits": [
+            {
+              "say": "We'll pay the pensions. In a bad year, I'd want to be able to pay a little slower, so I'd vote against making it a rule."
+            }
+          ]
+        },
+        {
+          "at": 100,
+          "name": "IF IT'S ALREADY THE RULE, AND YOU'D KEEP IT",
+          "bits": [
+            {
+              "say": "The rule here is, we pay all of what we owe on the pensions, every year. I'd keep it. Somebody's going to tell you we could skip one. We could. Somebody'll be seventy, and they'll find out we did."
+            }
+          ]
+        },
+        {
+          "at": 101,
+          "name": "IF IT'S ALREADY THE RULE, AND YOU'D GET RID OF IT",
+          "bits": [
+            {
+              "say": "The rule here is, the whole pension payment goes in every year, no matter what kind of year it is. I'd get rid of the rule. I'd keep the pensions. In a bad year, I'd want to be able to put in what we've got."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A RULE, NOT A LINE IN THE BUDGET / ALWAYS KEEPING SOME MONEY PUT AWAY",
+      "at": 102,
+      "level": 2,
+      "notes": [
+        {
+          "at": 103,
+          "text": "[Needs: it isn't the rule now.]"
+        }
+      ],
+      "talks": [],
+      "pieces": [
+        {
+          "at": 104,
+          "name": "FOR, PLAIN",
+          "bits": [
+            {
+              "say": "I'd make it a rule that we always keep some money in the bank. Something's going to break, or there's going to be a bad year. I couldn't tell you which one, or when. I'd like us to have something put away when it happens."
+            }
+          ]
+        },
+        {
+          "at": 105,
+          "name": "FOR, WHY",
+          "bits": [
+            {
+              "say": "I know people who are good with money. They don't make any more than you do. They've got some put away, and they don't look at it. Our trouble is, we look at it. It's sitting there, and somebody's got a good idea. I get good ideas all the time. I'd want a rule that says I can't touch it till something's really wrong."
+            }
+          ]
+        },
+        {
+          "at": 106,
+          "name": "FOR, SHORT",
+          "bits": [
+            {
+              "say": "Put some away, and leave it alone till you need it. I'd make that a rule for us."
+            }
+          ]
+        },
+        {
+          "at": 107,
+          "name": "AGAINST, PLAIN",
+          "bits": [
+            {
+              "say": "I'd save what we can. I'd vote against a rule that says we've always got to have so much in the bank. If something here needs fixing, and the money's sitting right there, I'd want to go and fix it."
+            }
+          ]
+        },
+        {
+          "at": 108,
+          "name": "AGAINST, WHY",
+          "bits": [
+            {
+              "say": "It sounds careful. But look at where it comes from. It comes from you. We'd be taking it out of your account, so it can sit in ours, in case something happens to us. Something might happen to you, too. I'd say we take what we need this year, and you hold on to the rest. You're probably better at it."
+            }
+          ]
+        },
+        {
+          "at": 109,
+          "name": "AGAINST, SHORT",
+          "bits": [
+            {
+              "say": "If we've got money sitting there that we don't need, it's yours. I don't want a rule that says we've got to keep it."
+            }
+          ]
+        },
+        {
+          "at": 110,
+          "name": "IF IT'S ALREADY THE RULE, AND YOU'D KEEP IT",
+          "bits": [
+            {
+              "say": "We've got a rule that we always keep some money in the bank. I'd leave it alone. The day somebody tells you we don't need it anymore, that's the day I'd start to worry."
+            }
+          ]
+        },
+        {
+          "at": 111,
+          "name": "IF IT'S ALREADY THE RULE, AND YOU'D GET RID OF IT",
+          "bits": [
+            {
+              "say": "We've got a rule that says some of your money has to sit in the bank, whatever happens. I'd get rid of it. There are things here that need doing, and I'd like to go do them."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A RULE, NOT A LINE IN THE BUDGET / A LAWYER IF YOU'RE BEING PUT OUT OF YOUR HOME",
+      "at": 112,
+      "level": 2,
+      "notes": [
+        {
+          "at": 113,
+          "text": "[Needs: it isn't the rule now.] In the copy of the game's list that I can see, this one's for a city or a state and not for a county. If a county candidate's getting offered it, somebody should look at that. The words are fine for any of them."
+        }
+      ],
+      "talks": [],
+      "pieces": [
+        {
+          "at": 114,
+          "name": "FOR, PLAIN",
+          "bits": [
+            {
+              "say": "If your landlord wants you out, you go in front of a judge. The landlord can pay for a lawyer. If you could pay for one, you'd have paid the rent. I'd get you one. It doesn't mean you win. It means somebody tells you what's going on while it's still going on."
+            }
+          ]
+        },
+        {
+          "at": 115,
+          "name": "FOR, WHY",
+          "bits": [
+            {
+              "say": "You take the morning off work. They call your name, and it's over in a couple of minutes. You had the receipt in your purse the whole time, and nobody told you when to take it out. I don't think anybody ought to lose their home like that. I'd have somebody standing next to you who knows when."
+            }
+          ]
+        },
+        {
+          "at": 116,
+          "name": "FOR, SHORT",
+          "bits": [
+            {
+              "say": "You shouldn't lose your home because you didn't know what to bring. If they take you to court, I'd get you a lawyer."
+            }
+          ]
+        },
+        {
+          "at": 117,
+          "name": "AGAINST, PLAIN",
+          "bits": [
+            {
+              "say": "There's an idea that we ought to pay for a lawyer for everybody who's getting evicted. I'd vote against it. If we've got that money, I'd put it toward the rent. Then nobody's got to go to court."
+            }
+          ]
+        },
+        {
+          "at": 118,
+          "name": "AGAINST, WHY",
+          "bits": [
+            {
+              "say": "You say \"landlord,\" and people think of a big company. A lot of them are somebody who rents out the other half of their own house, and they've got a mortgage on it, and they haven't been paid since spring. We'd be taking their taxes and hiring a lawyer to go up against them. I can't get up in front of them and say that's fair. I'd vote no."
+            }
+          ]
+        },
+        {
+          "at": 119,
+          "name": "AGAINST, SHORT",
+          "bits": [
+            {
+              "say": "If you're behind on the rent, a lawyer costs money, and you're still behind. I'd vote against paying for one."
+            }
+          ]
+        },
+        {
+          "at": 120,
+          "name": "IF IT'S ALREADY THE RULE, AND YOU'D KEEP IT",
+          "bits": [
+            {
+              "say": "If somebody takes you to court to put you out of your home, you get a lawyer here. I'd keep it. You might still lose. You ought to know why."
+            }
+          ]
+        },
+        {
+          "at": 121,
+          "name": "IF IT'S ALREADY THE RULE, AND YOU'D GET RID OF IT",
+          "bits": [
+            {
+              "say": "If somebody gets taken to court over the rent here, we pay for the lawyer. I'd stop that. I'd take what we're paying the lawyers and see how many people's rent it covers."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SIX MORE NOBODY HAD WORDS FOR",
+      "at": 122,
+      "level": 1,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "SIX MORE NOBODY HAD WORDS FOR / MONEY THAT CAN ONLY GO TO THE PARKS",
+      "at": 123,
+      "level": 2,
+      "notes": [
+        {
+          "at": 124,
+          "text": "[Needs: it isn't the rule now.]"
+        }
+      ],
+      "talks": [],
+      "pieces": [
+        {
+          "at": 125,
+          "name": "FOR, PLAIN",
+          "bits": [
+            {
+              "say": "I'd put some money aside every year that can only go to the parks. They've got to ask for it every year, and every year there's something more important. There always will be."
+            }
+          ]
+        },
+        {
+          "at": 126,
+          "name": "FOR, WHY",
+          "bits": [
+            {
+              "say": "Nobody ever votes to let a park go. They just say, \"Not this year.\" Then it's ten years, and there's a chain across the gate. I'd rather it wasn't up to how anybody feels in the spring. Put some aside, and write down what it's for, and leave it alone."
+            }
+          ]
+        },
+        {
+          "at": 127,
+          "name": "FOR, SHORT",
+          "bits": [
+            {
+              "say": "The parks always go last. I'd put some money aside that's only for them."
+            }
+          ]
+        },
+        {
+          "at": 128,
+          "name": "AGAINST, PLAIN",
+          "bits": [
+            {
+              "say": "I like the parks. I'd vote against money that can't be spent on anything else. If there's a year when we need it for an ambulance, I'd want to be able to go and get it."
+            }
+          ]
+        },
+        {
+          "at": 129,
+          "name": "AGAINST, WHY",
+          "bits": [
+            {
+              "say": "If we do it for the parks, the next one in the door's going to be the library, and they'll be right. Then it's the pool. Pretty soon all of it's got somebody's name on it, and you've elected a person to stand there and hand out envelopes. I'd make the parks ask, the same as everybody. I'd probably say yes."
+            }
+          ]
+        },
+        {
+          "at": 130,
+          "name": "AGAINST, SHORT",
+          "bits": [
+            {
+              "say": "Everybody ought to have to ask every year. I'd make the parks ask, too."
+            }
+          ]
+        },
+        {
+          "at": 131,
+          "name": "IF IT'S ALREADY THE RULE, AND YOU'D KEEP IT",
+          "bits": [
+            {
+              "say": "Some of our money can only go to the parks. I'd keep it that way. It's the only reason nobody's spent it."
+            }
+          ]
+        },
+        {
+          "at": 132,
+          "name": "IF IT'S ALREADY THE RULE, AND YOU'D GET RID OF IT",
+          "bits": [
+            {
+              "say": "Some of our money can only go to the parks, even in a year when something else can't wait. I'd undo that. I'd still pay for the parks. I'd just want to be able to choose."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SIX MORE NOBODY HAD WORDS FOR / GAS IN NEW BUILDINGS",
+      "at": 133,
+      "level": 2,
+      "notes": [
+        {
+          "at": 134,
+          "text": "[Needs: it isn't the rule now.]"
+        }
+      ],
+      "talks": [],
+      "pieces": [
+        {
+          "at": 135,
+          "name": "FOR, PLAIN",
+          "bits": [
+            {
+              "say": "I'd make it a rule that new buildings don't get hooked up to gas. It's only the new ones. If you've got a gas stove, you keep your gas stove. When you're starting from nothing, I think you ought to build it for what's coming."
+            }
+          ]
+        },
+        {
+          "at": 136,
+          "name": "FOR, WHY",
+          "bits": [
+            {
+              "say": "When you hook up a new street, you've put in a pipe, and somebody's got to look after that pipe for the next fifty years. That goes on your bill. I'd like to quit adding pipe. You've already got gas? Fine. I'm not coming in your kitchen. But I'd build the new ones without it."
+            }
+          ]
+        },
+        {
+          "at": 137,
+          "name": "FOR, SHORT",
+          "bits": [
+            {
+              "say": "If you've got gas, keep it. I'd build the new ones without it."
+            }
+          ]
+        },
+        {
+          "at": 138,
+          "name": "AGAINST, PLAIN",
+          "bits": [
+            {
+              "say": "I wouldn't tell anybody they can't put gas in a new building. If you're paying for the house, you ought to get to pick how you heat it."
+            }
+          ]
+        },
+        {
+          "at": 139,
+          "name": "AGAINST, WHY",
+          "bits": [
+            {
+              "say": "The power goes out, and you can still make soup. That's all I need to know about a gas stove. I don't mind if you don't want one. I mind if you're not allowed to have one. It's your house, and your soup. I'd vote no on that."
+            }
+          ]
+        },
+        {
+          "at": 140,
+          "name": "AGAINST, SHORT",
+          "bits": [
+            {
+              "say": "It's your kitchen. If you want gas, you ought to be able to get gas. I'd vote against telling you no."
+            }
+          ]
+        },
+        {
+          "at": 141,
+          "name": "IF IT'S ALREADY THE RULE, AND YOU'D KEEP IT",
+          "bits": [
+            {
+              "say": "You can't hook up a new building to gas here. I'd leave it like that. The ones who had it still have it, and the new ones got built without it, and people are making dinner in there right now."
+            }
+          ]
+        },
+        {
+          "at": 142,
+          "name": "IF IT'S ALREADY THE RULE, AND YOU'D GET RID OF IT",
+          "bits": [
+            {
+              "say": "You can't have gas in a new building here. I'd get rid of that. If somebody's building a house, I don't think they ought to have to ask us about the stove."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SIX MORE NOBODY HAD WORDS FOR / MONEY BACK ON BOTTLES",
+      "at": 143,
+      "level": 2,
+      "notes": [
+        {
+          "at": 144,
+          "text": "[Needs: it isn't the rule now.]"
+        }
+      ],
+      "talks": [],
+      "pieces": [
+        {
+          "at": 145,
+          "name": "FOR, PLAIN",
+          "bits": [
+            {
+              "say": "I'd put a little extra on every bottle and can, and you'd get it back when you bring it in. People don't throw money out the window. We'd have fewer of them by the side of the road."
+            }
+          ]
+        },
+        {
+          "at": 146,
+          "name": "FOR, WHY",
+          "bits": [
+            {
+              "say": "We already pay for the bottles. We pay somebody to walk along the ditch with a stick and a bag. I'd sooner you got the money than the ditch did. And if you don't want to bother, some kid on your street's going to figure it out, and that kid's going to have a pretty good summer."
+            }
+          ]
+        },
+        {
+          "at": 147,
+          "name": "FOR, SHORT",
+          "bits": [
+            {
+              "say": "Bring back the bottle, and get your money back. I'd do that. You'd see fewer of them on the road."
+            }
+          ]
+        },
+        {
+          "at": 148,
+          "name": "AGAINST, PLAIN",
+          "bits": [
+            {
+              "say": "They want to charge you extra for every bottle, and give it back if you bring it in. I'd vote no. You'd pay it every time you go to the store, and you'd only get it back if you've got a way to haul them."
+            }
+          ]
+        },
+        {
+          "at": 149,
+          "name": "AGAINST, WHY",
+          "bits": [
+            {
+              "say": "They say it doesn't cost you anything, because you get it back. You get it back if you've got a car, and an hour, and someplace to keep a big bag of sticky bottles where the ants won't find it. If you haven't got that, you just paid more for a soda. I'd vote no."
+            }
+          ]
+        },
+        {
+          "at": 150,
+          "name": "AGAINST, SHORT",
+          "bits": [
+            {
+              "say": "It's one more thing on your grocery bill, and then you've got to work to get it back. I'd vote no on charging you for bottles."
+            }
+          ]
+        },
+        {
+          "at": 151,
+          "name": "IF IT'S ALREADY THE RULE, AND YOU'D KEEP IT",
+          "bits": [
+            {
+              "say": "You pay a little extra for a bottle here, and you get it back when you bring it in. I'd keep it. Bottles are the only thing people pick up off the ground when they didn't drop it."
+            }
+          ]
+        },
+        {
+          "at": 152,
+          "name": "IF IT'S ALREADY THE RULE, AND YOU'D GET RID OF IT",
+          "bits": [
+            {
+              "say": "You pay extra for every bottle here, and you've got to haul it back to get your money. I'd get rid of it. Put it out with the recycling, and go sit down."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SIX MORE NOBODY HAD WORDS FOR / WORKING IF YOU GET CASH HELP",
+      "at": 153,
+      "level": 2,
+      "notes": [
+        {
+          "at": 154,
+          "text": "Only for a county or a state, or in Washington. [Needs: it isn't the rule now.]"
+        }
+      ],
+      "talks": [],
+      "pieces": [
+        {
+          "at": 155,
+          "name": "FOR, PLAIN",
+          "bits": [
+            {
+              "say": "If you're getting cash help, and you're able to work, I'd ask you to work, or look for work, or be learning how to do something. Everybody who's paying for it is working. I don't think that's too much to ask."
+            }
+          ]
+        },
+        {
+          "at": 156,
+          "name": "FOR, WHY",
+          "bits": [
+            {
+              "say": "I don't think anybody wants to stay home and wait for a check. But it's easy to get used to not being asked for anything. Somebody expects you someplace at eight o'clock, and you get up. That's worth something, and it isn't only the money. So if you can work, I'd ask you to. If you can't, then you can't, and I'd leave you alone."
+            }
+          ]
+        },
+        {
+          "at": 157,
+          "name": "FOR, SHORT",
+          "bits": [
+            {
+              "say": "If you can work, and we're helping you, I'd ask you to work. That's fair to you, and it's fair to whoever's paying."
+            }
+          ]
+        },
+        {
+          "at": 158,
+          "name": "AGAINST, PLAIN",
+          "bits": [
+            {
+              "say": "Some people want a rule that you can't get cash help unless you show you're working. I'd vote against it. Most of the ones who can work already do, or they're trying. The rest are sick, or they're home with somebody who is. All we'd get is more forms."
+            }
+          ]
+        },
+        {
+          "at": 159,
+          "name": "AGAINST, WHY",
+          "bits": [
+            {
+              "say": "Say you get a job, and they cut your hours, and now you're short for the month. You go to show them, and it's the wrong form, or the office closes at four, and you were at work. That's the joke. You'd lose the help because you were at work. I'd vote against that. I'd put the effort into finding people a job."
+            }
+          ]
+        },
+        {
+          "at": 160,
+          "name": "AGAINST, SHORT",
+          "bits": [
+            {
+              "say": "It'd be one more form for people who've already got enough of them. I'd vote against it, and I'd help them find work."
+            }
+          ]
+        },
+        {
+          "at": 161,
+          "name": "IF IT'S ALREADY THE RULE, AND YOU'D KEEP IT",
+          "bits": [
+            {
+              "say": "If you get cash help and you can work, the rule is, you work, or you look. I'd keep that. It's asking the same thing of everybody, whether they're getting it or paying for it."
+            }
+          ]
+        },
+        {
+          "at": 162,
+          "name": "IF IT'S ALREADY THE RULE, AND YOU'D GET RID OF IT",
+          "bits": [
+            {
+              "say": "If you get cash help here, you've got to keep proving that you're working. I'd get rid of that. I don't want anybody losing it over paperwork."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SIX MORE NOBODY HAD WORDS FOR / RIDING THE BUS FOR FREE",
+      "at": 163,
+      "level": 2,
+      "notes": [
+        {
+          "at": 164,
+          "text": "[Needs: there's a bus here, and you've got to pay to get on. If it's free already, use the last two.]"
+        }
+      ],
+      "talks": [],
+      "pieces": [
+        {
+          "at": 165,
+          "name": "FOR, PLAIN",
+          "bits": [
+            {
+              "say": "I'd make the bus free. The people who ride it are mostly going to work, or to the doctor, or to school. We don't charge you to walk on the sidewalk. I'd let people get on."
+            }
+          ]
+        },
+        {
+          "at": 166,
+          "name": "FOR, WHY",
+          "bits": [
+            {
+              "say": "You ever been behind somebody who's looking for change? The whole bus is. If nobody's paying, everybody gets on, both doors, and it goes. It'd be on time, or closer to it. And whoever's down to their last couple of dollars could keep them. We're already paying for the bus. It's going down that street with you or without you."
+            }
+          ]
+        },
+        {
+          "at": 167,
+          "name": "FOR, SHORT",
+          "bits": [
+            {
+              "say": "The bus is going there anyway. I'd let you ride it for free."
+            }
+          ]
+        },
+        {
+          "at": 168,
+          "name": "AGAINST, PLAIN",
+          "bits": [
+            {
+              "say": "I'd keep charging to ride the bus. It pays for some of what the bus costs. If we've got more money for buses, I'd use it to have one come more often. I think that'd help you more than getting on for nothing."
+            }
+          ]
+        },
+        {
+          "at": 169,
+          "name": "AGAINST, WHY",
+          "bits": [
+            {
+              "say": "Ask somebody who's standing out there what they want. They won't say, \"I wish it was free.\" They'll say, \"I wish it'd come.\" If you take the fare away, you've got less to run it with, and it comes less. I'd rather you paid a little, and it showed up."
+            }
+          ]
+        },
+        {
+          "at": 170,
+          "name": "AGAINST, SHORT",
+          "bits": [
+            {
+              "say": "A free bus that doesn't come isn't any good to you. I'd keep the fare, and I'd put it into the bus."
+            }
+          ]
+        },
+        {
+          "at": 171,
+          "name": "IF IT'S ALREADY FREE, AND YOU'D KEEP IT",
+          "bits": [
+            {
+              "say": "The bus is free here. I'd keep it free. You don't have to have the right change, or a card, or a good week. You just get on."
+            }
+          ]
+        },
+        {
+          "at": 172,
+          "name": "IF IT'S ALREADY FREE, AND YOU'D CHARGE FOR IT",
+          "bits": [
+            {
+              "say": "The bus is free here, and I'd charge a little for it. I know how that sounds. I'd put it right back into the bus, so there's more of them, and they come when they say."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SIX MORE NOBODY HAD WORDS FOR / MOVING SOME ROAD MONEY TO THE BUSES",
+      "at": 173,
+      "level": 2,
+      "notes": [
+        {
+          "at": 174,
+          "text": "[Needs: there's a bus here, or some other train or bus the money would go to.]"
+        }
+      ],
+      "talks": [],
+      "pieces": [
+        {
+          "at": 175,
+          "name": "FOR, PLAIN",
+          "bits": [
+            {
+              "say": "I'd take some of the money that goes to roads and put it into buses. Not everybody's got a car, and not everybody can drive. They still pay for the roads. I'd like them to get something back."
+            }
+          ]
+        },
+        {
+          "at": 176,
+          "name": "FOR, WHY",
+          "bits": [
+            {
+              "say": "If you never plan to get on a bus, I'd still like you to vote for this. Everybody who's on the bus isn't in front of you at the light. Nobody ever thanks them for it. I'd take some of the road money and run more buses, and you can have the road."
+            }
+          ]
+        },
+        {
+          "at": 177,
+          "name": "FOR, SHORT",
+          "bits": [
+            {
+              "say": "Every person on a bus is one less car in front of you. I'd move some of the road money over."
+            }
+          ]
+        },
+        {
+          "at": 178,
+          "name": "AGAINST, PLAIN",
+          "bits": [
+            {
+              "say": "I'd leave the road money with the roads. Nearly everybody here uses one, every day, and so does the bus. If the roads get bad, it's bad for all of us. "
+            },
+            {
+              "note": "Take out \"Nearly everybody here uses one, every day, and\" and say \"All of us use them, and\" if this is a place where most people take the train.",
+              "mark": "["
+            }
+          ]
+        },
+        {
+          "at": 179,
+          "name": "AGAINST, WHY",
+          "bits": [
+            {
+              "say": "When you buy gas, you pay a tax on it, and you're told it's for the road. I think it ought to be for the road. If we want more buses, let's have that out in the open, and see what it costs, and vote on it. I don't like going into a jar that's got a label on it already. I'd vote no. "
+            },
+            {
+              "note": "For a county or a town, only if some of its road money really comes from the gas tax. If it doesn't, start at \"If we want more buses.\"",
+              "mark": "["
+            }
+          ]
+        },
+        {
+          "at": 180,
+          "name": "AGAINST, SHORT",
+          "bits": [
+            {
+              "say": "The bus needs a road, too. I'd keep the road money on the roads."
+            }
+          ]
+        },
+        {
+          "at": 181,
+          "name": "IF WE ALREADY DO IT, AND YOU'D KEEP IT",
+          "bits": [
+            {
+              "say": "Some of our road money goes to the buses. I'd keep it that way. Somebody's getting to work on it this morning."
+            }
+          ]
+        },
+        {
+          "at": 182,
+          "name": "IF WE ALREADY DO IT, AND YOU'D STOP",
+          "bits": [
+            {
+              "say": "Some of our road money goes to the buses. I'd put it back in the roads. If we want buses, we ought to pay for buses, and call it that."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHAT THE GAME SHOULD KEEP",
+      "at": 183,
+      "level": 1,
+      "notes": [
+        {
+          "at": 184,
+          "text": "- What you said it about, and which way. That's what people hold you to."
+        },
+        {
+          "at": 185,
+          "text": "- For OTHER PROGRAMS, whether you told somebody you'd look it up, and who. If you did, that's a thing you owe them."
+        },
+        {
+          "at": 186,
+          "text": "- It doesn't keep a number, or a day, or a name of a program, because you didn't give one."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "WHAT CAN'T GO WITH WHAT",
+      "at": 187,
+      "level": 1,
+      "notes": [
+        {
+          "at": 188,
+          "text": "- Don't put RIDING THE BUS FOR FREE, AGAINST, next to MOVING SOME ROAD MONEY TO THE BUSES, FOR, unless you picked both. They go together fine if you did."
+        },
+        {
+          "at": 189,
+          "text": "- \"Not have to lay people off,\" in PENSIONS, and \"the ambulance,\" in PARKS, are only examples. They don't mean it's happening."
+        },
+        {
+          "at": 190,
+          "text": "- ALWAYS KEEPING SOME MONEY PUT AWAY, FOR, WHY, and SPENDING ONLY WHAT COMES IN, FOR, on 08, both have you saying you don't trust yourself. Don't use both in one speech."
+        },
+        {
+          "at": 191,
+          "text": "- \"Down the road\" and \"the ditch\" are for a place that's got one. In a big city, it's \"in the next town over\" and \"the curb.\""
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    }
+  ],
+  "prints": [
+    null,
+    null,
+    null,
+    "4dcae681",
+    "98e2889f",
+    "8baa6141",
+    "3696a8ad",
+    "03e858d5",
+    "616eca41",
+    "f24e65a9",
+    "09209425",
+    "50d837c3",
+    "7fb4c96c",
+    "0f98f13c",
+    "b364df05",
+    "535e596d",
+    "71ea685f",
+    "bb060b8f",
+    "0ade1671",
+    "9a87b4f0",
+    "113a25c4",
+    "3f74e291",
+    "254bd486",
+    "d6610f00",
+    "2a9c1b2b",
+    "2319b6e2",
+    "8759afab",
+    "62c2b458",
+    "2e68cf3a",
+    "609fb48b",
+    "2e6d5f75",
+    null,
+    "afcf84ed",
+    "0c966cba",
+    "392a474f",
+    "54b96b24",
+    "87f5b205",
+    "955ed0e5",
+    "7f0b545a",
+    "bb90363f",
+    "11d9f056",
+    "a25d9d61",
+    "eabf2bbd",
+    "4cd9830e",
+    "486573d3",
+    "bf5084fd",
+    "29e4f519",
+    "bdb815f9",
+    "8c4742f0",
+    "bb14cb22",
+    "cf8cb259",
+    "1b1472fe",
+    "f9dcdb34",
+    "60d123db",
+    "ee62582d",
+    "e3365b05",
+    "2379892f",
+    "4f8b7d92",
+    "63a822c5",
+    "64bda0d1",
+    "d6ce2c3e",
+    "ad023b54",
+    "b67160ad",
+    "2a18f5b9",
+    "bcf82ea1",
+    "45a60095",
+    "d9f46dda",
+    "fc2275e0",
+    "287299a9",
+    "d9ff9365",
+    "a0caaa85",
+    "cff507d4",
+    "b67160ad",
+    "628ab72d",
+    "5d4ed5ef",
+    "52107f99",
+    "08dc133f",
+    "ca5fb3b6",
+    "a38093f3",
+    "88f45c4f",
+    "b395ce34",
+    "9cd6d498",
+    "3ae1656b",
+    "575d60b2",
+    "ea232e67",
+    "cc68d62d",
+    "d5fa9a82",
+    "b8e56e8a",
+    "f5cca6e0",
+    "ac79dbe7",
+    "a1590103",
+    "b6b04618",
+    "f1b7d288",
+    "6521d461",
+    "4aa81839",
+    "cec2d1cf",
+    "4cb87762",
+    "c48c6a45",
+    "e2de02f4",
+    "f91813d8",
+    "9343df0e",
+    "e5798668",
+    "b67160ad",
+    "18a69da2",
+    "a9b9aa75",
+    "4e1d4e00",
+    "4f037b1f",
+    "a8f8b74e",
+    "b5107fef",
+    "1c87e0da",
+    "8ca9c5f8",
+    "f090038a",
+    "a97fb8b5",
+    "28b8dd64",
+    "cc872522",
+    "f3d8164d",
+    "2c053935",
+    "0afbefe3",
+    "cd2e6e60",
+    "bfd592e8",
+    "6eae7ab7",
+    "de06a516",
+    "aa162d13",
+    "b67160ad",
+    "41805784",
+    "1b86d043",
+    "4340c651",
+    "98c585f0",
+    "5be1eb6d",
+    "0f324a5f",
+    "61b82d6c",
+    "bebb9c23",
+    "0f8c3bac",
+    "b67160ad",
+    "a9485e31",
+    "b8e33dcc",
+    "cc922c14",
+    "5a27315c",
+    "0a49a321",
+    "e4439343",
+    "7962866a",
+    "38d61612",
+    "51213452",
+    "b67160ad",
+    "ff1ea5aa",
+    "1cdcf722",
+    "351e5b39",
+    "61f63d76",
+    "8d5e9852",
+    "43a85e9f",
+    "533084e1",
+    "b601ad4e",
+    "3bf5b671",
+    "38701bf1",
+    "c334ac96",
+    "e168fdfc",
+    "c2b2b3f0",
+    "521ea123",
+    "1d8e1b23",
+    "58d5c58f",
+    "5a0c16f0",
+    "af38d91d",
+    "b3195db0",
+    "7a591140",
+    "77e3308e",
+    "ec1b0719",
+    "fa145a39",
+    "08b5f282",
+    "423d3cfa",
+    "44f1e157",
+    "8e60801f",
+    "9a50345c",
+    "f16c115c",
+    "f6ee2dad",
+    "5b3b71e0",
+    "8fa1fd2a",
+    "18b977db",
+    "8bc0a6a6",
+    "29cae999",
+    "ece5441b",
+    "bef34794",
+    "d823ea14",
+    "8b946499",
+    "acc05c72",
+    "a8ef878d",
+    "4442cf8d",
+    "b3c7017e",
+    "26cb6e8f",
+    "fa3c2542",
+    "e38395b1",
+    "cad9ec8f"
+  ]
+}

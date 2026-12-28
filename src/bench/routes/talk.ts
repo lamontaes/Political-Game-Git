@@ -436,32 +436,31 @@ export const talkRoutes: readonly Route[] = [
     run: async ({ url, send }) => {
       if (!state.player?.personId || !state.director)
         throw new Error("Choose a resident first.");
+      const replied = storyReply(
+        requireCore(),
+        state.director,
+        state.player.personId,
+        url.searchParams.get("momentId") ?? "",
+        (url.searchParams.get("path") ?? "")
+          .split(".")
+          .filter(Boolean)
+          .map(Number),
+        {
+          held: url.searchParams.get("held") === "1",
+          ...(url.searchParams.get("typeKey")
+            ? { typeKey: url.searchParams.get("typeKey")! }
+            : {}),
+        },
+      );
       // The scene's story is heard for the day: talk does not tell it again.
+      // Only once the reply is taken: a press the scene doesn't offer tells nothing.
       noteSceneHeard(
         requireCore(),
         state.director,
         state.player.personId,
         url.searchParams.get("momentId") ?? "",
       );
-      send(
-        200,
-        storyReply(
-          requireCore(),
-          state.director,
-          state.player.personId,
-          url.searchParams.get("momentId") ?? "",
-          (url.searchParams.get("path") ?? "")
-            .split(".")
-            .filter(Boolean)
-            .map(Number),
-          {
-            held: url.searchParams.get("held") === "1",
-            ...(url.searchParams.get("typeKey")
-              ? { typeKey: url.searchParams.get("typeKey")! }
-              : {}),
-          },
-        ),
-      );
+      send(200, replied);
       return;
     },
   },

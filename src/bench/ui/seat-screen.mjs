@@ -1,4 +1,4 @@
-/* global URLSearchParams */
+/* global URLSearchParams, requestAnimationFrame */
 // Moved out of src/bench/play.mjs by scripts/screens/split-client.mjs: seatRows takes the page's context first.
 import { plate } from "./plate.mjs";
 import { line } from "./text.mjs";
@@ -14,6 +14,28 @@ import { pager } from "./pager.mjs";
 import { makeButton, buttonRow } from "./button.mjs";
 import { dateWords } from "../../english/plain-words.mjs";
 import { draftCard } from "./draft-card.mjs";
+
+/**
+ * Once the board is on the page, `nodes` go to the foot of its shortest column, so no column runs
+ * past the panel while another stands half empty (seven stops, two bills and the way in to a third
+ * in one column, Healdsburg, California). A column holding only them already keeps them.
+ */
+function intoShortestColumn(board, nodes, tries = 0) {
+  requestAnimationFrame(() => {
+    if (!board.isConnected) {
+      if (tries < 60) intoShortestColumn(board, nodes, tries + 1);
+      return;
+    }
+    const height = (column) =>
+      [...column.children]
+        .filter((child) => !nodes.includes(child))
+        .reduce((sum, child) => sum + child.getBoundingClientRect().height, 0);
+    const [shortest] = [...board.querySelectorAll(".board-cols > .mx3col")]
+      .map((column) => ({ column, height: height(column) }))
+      .sort((a, b) => a.height - b.height);
+    shortest.column.append(...nodes);
+  });
+}
 
 export async function seatRows(ctx) {
   const v = await ctx.api(`/api/seat?id=${encodeURIComponent(ctx.me.id)}`);
@@ -325,37 +347,36 @@ export async function seatRows(ctx) {
         ),
       ]
     : [];
-  return [
-    stripBoard({
-      className: "office-board",
-      columns: [
-        parts.seat,
-        [
-          ...parts.stops,
-          ...result,
-          ...(desk.length
-            ? [
-                stripSection(
-                  1,
-                  labels.onMyDesk,
-                  desk.length > 3
-                    ? pager({
-                        items: desk,
-                        render: (node) => node,
-                        rows: 3,
-                        columns: 1,
-                        rowHeight: 110,
-                        gap: 10,
-                      })
-                    : deskList(...desk),
-                ),
-              ]
-            : []),
-          ...draftNodes,
-          ...(left.length ? [stripSection(3, labels.left, ...left)] : []),
-        ],
-        [...cases, ...parts.deals],
+  const board = stripBoard({
+    className: "office-board",
+    columns: [
+      parts.seat,
+      [
+        ...parts.stops,
+        ...result,
+        ...(desk.length
+          ? [
+              stripSection(
+                1,
+                labels.onMyDesk,
+                desk.length > 3
+                  ? pager({
+                      items: desk,
+                      render: (node) => node,
+                      rows: 3,
+                      columns: 1,
+                      rowHeight: 110,
+                      gap: 10,
+                    })
+                  : deskList(...desk),
+              ),
+            ]
+          : []),
+        ...(left.length ? [stripSection(3, labels.left, ...left)] : []),
       ],
-    }),
-  ];
+      [...cases, ...parts.deals, ...draftNodes],
+    ],
+  });
+  intoShortestColumn(board, draftNodes);
+  return [board];
 }

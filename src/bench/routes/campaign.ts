@@ -8,9 +8,6 @@ import {
   answerAsk,
   campaignAct,
   setPlatform,
-  speechBegin,
-  speechView,
-  speechPick,
   speechGive,
   campaignDay,
   campaignDayHours,
@@ -138,7 +135,7 @@ export const campaignRoutes: readonly Route[] = [
       return;
     },
   },
-  // One stand on the player's platform, set or taken off (the Platform page).
+  // One stand on the player's platform, set or taken off (Where I stand).
   {
     match: ({ request, url }) =>
       request.method === "POST" && url.pathname === "/api/campaign/platform",
@@ -176,46 +173,17 @@ export const campaignRoutes: readonly Route[] = [
   },
   {
     match: ({ request, url }) =>
-      request.method === "POST" &&
-      url.pathname === "/api/campaign/speech/begin",
-    run: async ({ send }) => {
-      if (!state.player?.personId) throw new Error("Choose a resident first.");
-      state.speechBuild = speechBegin(requireCore(), state.player.personId);
-      send(200, speechView(state.speechBuild));
-      return;
-    },
-  },
-  {
-    match: ({ request, url }) =>
-      request.method === "POST" && url.pathname === "/api/campaign/speech/pick",
-    run: async ({ url, send }) => {
-      if (!state.speechBuild) throw new Error("No speech is being built.");
-      state.speechBuild = speechPick(
-        requireCore(),
-        state.speechBuild,
-        url.searchParams.get("key") ?? "",
-      );
-      send(200, speechView(state.speechBuild));
-      return;
-    },
-  },
-  {
-    match: ({ request, url }) =>
-      request.method === "POST" && url.pathname === "/api/campaign/speech/give",
+      request.method === "POST" && url.pathname === "/api/campaign/speech",
     run: async ({ url, send }) => {
       if (!state.player?.personId) throw new Error("Choose a resident first.");
-      if (!state.speechBuild) throw new Error("No speech is being built.");
-      const given = speechGive(
-        requireCore(),
-        state.player.personId,
-        state.speechBuild,
-        {
+      send(
+        200,
+        speechGive(requireCore(), state.player.personId, {
           filingId: url.searchParams.get("filingId") ?? "",
+          question: url.searchParams.get("question") ?? "",
           venue: url.searchParams.get("venue") ?? "",
-        },
+        }),
       );
-      state.speechBuild = undefined;
-      send(200, given);
       return;
     },
   },

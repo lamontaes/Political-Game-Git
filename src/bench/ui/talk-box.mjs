@@ -106,19 +106,6 @@ export function mountSpeakers(root = document) {
     );
 }
 
-/**
- * Lines and numbered replies set out in a panel of their own (the speech being built in
- * the Campaigns screen): the same lines and replies the talk box shows, from the same parts.
- */
-export function talkSheet({ lines, replies }) {
-  return el(
-    "div",
-    { className: "talk-sheet" },
-    el("ol", { className: "talk-lines" }, ...lines),
-    el("div", { className: "replies" }, ...replies),
-  );
-}
-
 /** A numbered reply; `label` is the words it shows, `onPick` what it does. */
 export function talkReply(choice, label, onPick) {
   const button = makeButton({
