@@ -1,0 +1,2159 @@
+{
+  "code": "T001",
+  "text": "b04f2dc694979ff6",
+  "paragraphs": 219,
+  "left": [
+    2, 17, 198, 200, 201, 202, 203, 204, 205, 206, 208, 209, 210, 211, 212, 213,
+    214, 215
+  ],
+  "parts": [
+    {
+      "id": "The President on January 20, for when none of the special ones fits",
+      "at": 1,
+      "level": 1,
+      "notes": [
+        {
+          "at": 3,
+          "text": "READY to use, all of it. If the game doesn't know something in a \"Has to be true\" line, that piece doesn't play."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "The President on January 20, for when none of the special ones fits / How to put one together",
+      "at": 4,
+      "level": 2,
+      "notes": [
+        {
+          "at": 5,
+          "text": "If you're the President, don't use this page. The speech is yours to give, and it's the other speech page, the big one. This one's for when the President is somebody else."
+        },
+        {
+          "at": 6,
+          "text": "Pick one voice, FORMAL, BLUNT or OLDER, and keep it from the first click to the last. Then go down the page and take one piece from each part whose line is true."
+        },
+        {
+          "at": 7,
+          "text": "- TAKING THE OATH (one)"
+        },
+        {
+          "at": 8,
+          "text": "- THE VOTE (one)"
+        },
+        {
+          "at": 9,
+          "text": "- WHAT WENT RIGHT (one). This always comes before what's wrong."
+        },
+        {
+          "at": 10,
+          "text": "- WHAT DIDN'T (one, or skip it)"
+        },
+        {
+          "at": 11,
+          "text": "- WHAT I WANT (one or two, from positions the President really holds)"
+        },
+        {
+          "at": 12,
+          "text": "- WHAT I'LL SAY NO TO (one, or skip it)"
+        },
+        {
+          "at": 13,
+          "text": "- CONGRESS (one)"
+        },
+        {
+          "at": 14,
+          "text": "- WHERE YOU LIVE (one, or skip it)"
+        },
+        {
+          "at": 15,
+          "text": "- THE END (one)"
+        },
+        {
+          "at": 16,
+          "text": "That's six to ten clicks. In 5 and 6 the voice doesn't matter, but never take the same subject twice."
+        },
+        {
+          "at": 18,
+          "text": "[the last President] is the full name. Say the name. [Democrat] and [Republican] are whichever's true. If the game really has no name for the last President, use WHEN THERE'S NO NAME, in part 1, and the news story that goes with it. If it has the name, those never play."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "The President on January 20, for when none of the special ones fits / 1. TAKING THE OATH",
+      "at": 19,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "The President on January 20, for when none of the special ones fits / 1. TAKING THE OATH / They beat the President who had the job",
+      "at": 20,
+      "level": 3,
+      "notes": [
+        {
+          "at": 21,
+          "text": "Has to be true: a first term. The last President was on the ballot in November and lost, after one full term."
+        }
+      ],
+      "talks": [],
+      "pieces": [
+        {
+          "at": 22,
+          "name": "FORMAL",
+          "bits": [
+            {
+              "say": "My fellow Americans. This morning "
+            },
+            {
+              "blank": "the last President"
+            },
+            {
+              "say": " was the President of the United States, and now I am. The job changed hands today because you voted, and for no other reason. President "
+            },
+            {
+              "blank": "last name"
+            },
+            {
+              "say": " ran hard against me, and served this country for four years. I thank the President for that service."
+            }
+          ]
+        },
+        {
+          "at": 23,
+          "name": "BLUNT",
+          "bits": [
+            {
+              "say": "My fellow Americans. In November, President "
+            },
+            {
+              "blank": "last name"
+            },
+            {
+              "say": " and I both asked you for this job, and you had to pick one of us. You picked me. I said some hard things about President "
+            },
+            {
+              "blank": "last name"
+            },
+            {
+              "say": " last year, and I meant them. I also know what it takes to do this work, and I thank the President for doing it."
+            }
+          ]
+        },
+        {
+          "at": 24,
+          "name": "OLDER",
+          "bits": [
+            {
+              "say": "My fellow Americans. I took the oath today that "
+            },
+            {
+              "blank": "the last President"
+            },
+            {
+              "say": " took four years ago. We disagree about a good many things, and you heard about most of them last year. But we swore to protect the same Constitution, in the same words. I thank President "
+            },
+            {
+              "blank": "last name"
+            },
+            {
+              "say": " for four years of work."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "The President on January 20, for when none of the special ones fits / 1. TAKING THE OATH / The last President was finished, and was from the same party",
+      "at": 25,
+      "level": 3,
+      "notes": [
+        {
+          "at": 26,
+          "text": "Has to be true: a first term. The last President wasn't on the ballot, and was from this President's party."
+        }
+      ],
+      "talks": [],
+      "pieces": [
+        {
+          "at": 27,
+          "name": "FORMAL",
+          "bits": [
+            {
+              "say": "My fellow Americans. "
+            },
+            {
+              "blank": "The last President"
+            },
+            {
+              "say": "'s work here ended today, and mine began. We are both "
+            },
+            {
+              "blank": "Democrats"
+            },
+            {
+              "say": ", and I agreed with President "
+            },
+            {
+              "blank": "last name"
+            },
+            {
+              "say": " about a great deal. I won't do everything the same way. But I'm starting from a better place because of what President "
+            },
+            {
+              "blank": "last name"
+            },
+            {
+              "say": " did, and I am grateful for it."
+            }
+          ]
+        },
+        {
+          "at": 28,
+          "name": "BLUNT",
+          "bits": [
+            {
+              "say": "My fellow Americans. I've been asked all year if I'd be the same as "
+            },
+            {
+              "blank": "the last President"
+            },
+            {
+              "say": ". I won't be. We're both "
+            },
+            {
+              "blank": "Democrats"
+            },
+            {
+              "say": ", and we agree about most things. Where we don't, I'll do it my way, because now I'm the one who has to answer for it. I thank President "
+            },
+            {
+              "blank": "last name"
+            },
+            {
+              "say": " for getting us this far."
+            }
+          ]
+        },
+        {
+          "at": 29,
+          "name": "OLDER",
+          "bits": [
+            {
+              "say": "My fellow Americans. "
+            },
+            {
+              "blank": "The last President"
+            },
+            {
+              "say": " is a private citizen tonight, for the first time in years. President "
+            },
+            {
+              "blank": "last name"
+            },
+            {
+              "say": " has earned the rest. I'm a "
+            },
+            {
+              "blank": "Democrat"
+            },
+            {
+              "say": ", as President "
+            },
+            {
+              "blank": "last name"
+            },
+            {
+              "say": " is, and I intend to finish some of what was started. I also intend to do a few things differently."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "The President on January 20, for when none of the special ones fits / 1. TAKING THE OATH / The last President was finished, and was from the other party",
+      "at": 30,
+      "level": 3,
+      "notes": [
+        {
+          "at": 31,
+          "text": "Has to be true: a first term. The last President wasn't on the ballot, and was from the other party."
+        }
+      ],
+      "talks": [],
+      "pieces": [
+        {
+          "at": 32,
+          "name": "FORMAL",
+          "bits": [
+            {
+              "say": "My fellow Americans. Today "
+            },
+            {
+              "blank": "the last President"
+            },
+            {
+              "say": " handed this office to me. President "
+            },
+            {
+              "blank": "last name"
+            },
+            {
+              "say": " is a "
+            },
+            {
+              "blank": "Republican"
+            },
+            {
+              "say": ", and I am a "
+            },
+            {
+              "blank": "Democrat"
+            },
+            {
+              "say": ", and we don't see this country the same way. It was handed over all the same, on the day the law says and in front of everybody. I thank the President for that."
+            }
+          ]
+        },
+        {
+          "at": 33,
+          "name": "BLUNT",
+          "bits": [
+            {
+              "say": "My fellow Americans. "
+            },
+            {
+              "blank": "The last President"
+            },
+            {
+              "say": " is a "
+            },
+            {
+              "blank": "Republican"
+            },
+            {
+              "say": " and I'm a "
+            },
+            {
+              "blank": "Democrat"
+            },
+            {
+              "say": ", and there are things President "
+            },
+            {
+              "blank": "last name"
+            },
+            {
+              "say": " did that I wouldn't have done. I said so all last year. But the President did the job until noon today, and I'm not going to stand here and pretend that's nothing."
+            }
+          ]
+        },
+        {
+          "at": 34,
+          "name": "OLDER",
+          "bits": [
+            {
+              "say": "My fellow Americans. A "
+            },
+            {
+              "blank": "Republican"
+            },
+            {
+              "say": " had this job this morning, and a "
+            },
+            {
+              "blank": "Democrat"
+            },
+            {
+              "say": " has it now. That worries some of you, and it pleases some of you. I'd ask both to wait a little while and watch. I thank "
+            },
+            {
+              "blank": "the last President"
+            },
+            {
+              "say": " for serving, and I'll try to take the same care with it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "The President on January 20, for when none of the special ones fits / 1. TAKING THE OATH / When there's no name",
+      "at": 35,
+      "level": 3,
+      "notes": [
+        {
+          "at": 36,
+          "text": "Has to be true: a first term, and the game really has no name for the last President. If there's a name, use one of the three above, and say it."
+        }
+      ],
+      "talks": [],
+      "pieces": [
+        {
+          "at": 37,
+          "name": "FORMAL",
+          "bits": [
+            {
+              "say": "My fellow Americans. Today I took the same oath that every President has taken. It's thirty-five words long, and it asks for two things: that I do this job faithfully, and that I protect the Constitution as well as I can. I said it out loud, in front of you, and I'd like you to remember that I did."
+            }
+          ]
+        },
+        {
+          "at": 38,
+          "name": "BLUNT",
+          "bits": [
+            {
+              "say": "My fellow Americans. Last year I asked you for this job, and at noon today I got it. I've never done it before, and there isn't anyplace to practice. So I'm going to tell you what I want to do, and then you can watch and see if I do it."
+            }
+          ]
+        },
+        {
+          "at": 39,
+          "name": "OLDER",
+          "bits": [
+            {
+              "say": "My fellow Americans. That's a short oath. I've heard other people say it, and I always thought about them, and not about the words. Today I had to say it myself, and I listened to every one of them. Now I have to go and do it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "The President on January 20, for when none of the special ones fits / 1. TAKING THE OATH / They're coming back",
+      "at": 40,
+      "level": 3,
+      "notes": [
+        {
+          "at": 41,
+          "text": "Has to be true: they took this oath four years ago, and won again in November."
+        }
+      ],
+      "talks": [],
+      "pieces": [
+        {
+          "at": 42,
+          "name": "FORMAL",
+          "bits": [
+            {
+              "say": "My fellow Americans. Four years ago I took this oath for the first time, and today I took it for the last. I know what it means better than I did then. Thank you for trusting me with it twice. The law says I can't ask you again, so what I have left is the work."
+            }
+          ]
+        },
+        {
+          "at": 43,
+          "name": "BLUNT",
+          "bits": [
+            {
+              "say": "My fellow Americans. You've had four years to look at me, and you hired me again. Thank you. You already know what I'm like, so I'll skip that part. I've got four years left, and no other election to win. I'd like to talk about what we're going to do with them."
+            }
+          ]
+        },
+        {
+          "at": 44,
+          "name": "OLDER",
+          "bits": [
+            {
+              "say": "My fellow Americans. I've stood up and promised to do this job twice now. The first time, I was thinking about everything I wanted to do. Today I was thinking about what I didn't get to. You've given me four more years to get to it, and I thank you."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "The President on January 20, for when none of the special ones fits / 1. TAKING THE OATH / One more line, if you want it",
+      "at": 45,
+      "level": 3,
+      "notes": [
+        {
+          "at": 46,
+          "text": "Add it to the end of the piece you picked. Has to be true: they really had that job, and it was the last one before this."
+        },
+        {
+          "at": 47,
+          "text": "- A governor: I was a governor before I came here, so I've had to balance a budget, and I've had to call people and tell them no."
+        },
+        {
+          "at": 48,
+          "text": "- A senator: I was in the Senate before this. I know how long things take here, and I know some of the reasons aren't good ones."
+        },
+        {
+          "at": 49,
+          "text": "- In the House: I came here first as one of 435 members of the House, and I learned to count votes before I talked."
+        },
+        {
+          "at": 50,
+          "text": "- A mayor: I was a mayor. When something broke, people knew where to find me, and I've never forgotten it."
+        },
+        {
+          "at": 51,
+          "text": "- Never elected to anything: I'd never been elected to anything before this. Some of you voted for me because of that, and some of you are worried about it. I understand both."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "The President on January 20, for when none of the special ones fits / 2. THE VOTE",
+      "at": 52,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "The President on January 20, for when none of the special ones fits / 2. THE VOTE / More than half, the first time",
+      "at": 53,
+      "level": 3,
+      "notes": [
+        {
+          "at": 54,
+          "text": "Has to be true: a first term. More than half of the voters picked them."
+        },
+        {
+          "at": 58,
+          "text": "(OLDER only if they've really lost a vote or an election. If they haven't, leave out from \"I've been on the losing side\" to \"that week.\")"
+        }
+      ],
+      "talks": [],
+      "pieces": [
+        {
+          "at": 55,
+          "name": "FORMAL",
+          "bits": [
+            {
+              "say": "Most of you who voted, voted for me, and I'm grateful. Millions of you voted for somebody else. You had your reasons, and the election didn't take them away. I work for you, too. I'd like to earn your trust, and I don't expect to have it today."
+            }
+          ]
+        },
+        {
+          "at": 56,
+          "name": "BLUNT",
+          "bits": [
+            {
+              "say": "I won, and I'm going to do what I ran on. You should expect that. If you voted for somebody else, you should also expect me to answer you when you ask me why. You don't lose your say for four years because your side lost once."
+            }
+          ]
+        },
+        {
+          "at": 57,
+          "name": "OLDER",
+          "bits": [
+            {
+              "say": "More than half of the people who voted chose me. I've thought about that number, and I've thought about the other one. There are people listening who are sorry I won. I've been on the losing side of a vote, too, and nobody could have cheered me up that week. So I'll just say that I know you're there."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "The President on January 20, for when none of the special ones fits / 2. THE VOTE / The most votes, but less than half",
+      "at": 59,
+      "level": 3,
+      "notes": [
+        {
+          "at": 60,
+          "text": "Has to be true: a first term. They got more votes than anybody else, and less than half of all of them."
+        }
+      ],
+      "talks": [],
+      "pieces": [
+        {
+          "at": 61,
+          "name": "FORMAL",
+          "bits": [
+            {
+              "say": "More of you voted for me than for anybody else. It was still less than half of you, and I won't pretend it was more. Most of the people who voted hoped somebody else would be giving this speech. I'll keep that in mind when I ask you to go along with something."
+            }
+          ]
+        },
+        {
+          "at": 62,
+          "name": "BLUNT",
+          "bits": [
+            {
+              "say": "I know how many votes I got. It was the most, and it was less than half. That was enough to win. It wasn't enough to act as if everybody agrees with me. If I want something done, I'm going to have to talk some of you into it."
+            }
+          ]
+        },
+        {
+          "at": 63,
+          "name": "OLDER",
+          "bits": [
+            {
+              "say": "I won with less than half of the votes. That has happened to other Presidents, and the good ones remembered it. I can't tell you that the country has made up its mind. I can tell you that I'd like to change a few of yours, and I have four years to try."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "The President on January 20, for when none of the special ones fits / 2. THE VOTE / More than half, the second time",
+      "at": 64,
+      "level": 3,
+      "notes": [
+        {
+          "at": 65,
+          "text": "Has to be true: a second term. More than half of the voters picked them in November."
+        }
+      ],
+      "talks": [],
+      "pieces": [
+        {
+          "at": 66,
+          "name": "FORMAL",
+          "bits": [
+            {
+              "say": "Most of you who voted decided that I should finish what I started. I'm grateful for it. Others looked at the same four years and wanted a change. You weren't wrong to say so. Some of what you're angry about, I'm not satisfied with either."
+            }
+          ]
+        },
+        {
+          "at": 67,
+          "name": "BLUNT",
+          "bits": [
+            {
+              "say": "More than half of the people who voted said to keep going. I heard that. The rest of you wanted a different President. I heard that, too, and I'm not going to waste your time telling you that you misunderstood."
+            }
+          ]
+        },
+        {
+          "at": 68,
+          "name": "OLDER",
+          "bits": [
+            {
+              "say": "Most of the people who voted wanted to send me back. The first time, people vote for what they hope you'll do. The second time, they've seen it. So this one means more to me, and I'll say thank you once and then get on with it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "The President on January 20, for when none of the special ones fits / 2. THE VOTE / The most votes, but less than half, the second time",
+      "at": 69,
+      "level": 3,
+      "notes": [
+        {
+          "at": 70,
+          "text": "Has to be true: a second term. They got more votes than anybody else in November, and less than half of all of them."
+        }
+      ],
+      "talks": [],
+      "pieces": [
+        {
+          "at": 71,
+          "name": "FORMAL",
+          "bits": [
+            {
+              "say": "I'm back, and I know how many of you voted for it. Most of the people who voted in November wanted someone else. After four years, that's a judgment on the work I've done, and I'm taking it as one."
+            }
+          ]
+        },
+        {
+          "at": 72,
+          "name": "BLUNT",
+          "bits": [
+            {
+              "say": "Less than half of the voters picked me, and you know me by now. So some of you weren't guessing. I'm not going to argue with you about it today. I'd rather show you something different."
+            }
+          ]
+        },
+        {
+          "at": 73,
+          "name": "OLDER",
+          "bits": [
+            {
+              "say": "I got less than half of the votes, and I have four years left. I could spend them trying to be liked, and I don't think I'd be good at it. I'd rather get a few things done that you'll be glad of later, even if you never tell me so."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "The President on January 20, for when none of the special ones fits / 2. THE VOTE / Fewer votes than somebody else, and still the winner",
+      "at": 74,
+      "level": 3,
+      "notes": [
+        {
+          "at": 75,
+          "text": "Has to be true: somebody else got more votes in the whole country, and this President won enough states."
+        }
+      ],
+      "talks": [],
+      "pieces": [
+        {
+          "at": 76,
+          "name": "FORMAL",
+          "bits": [
+            {
+              "say": "Somebody else got more votes than I did. I won more of the states that decide it, and under the Constitution that makes me the President. If you think that's a poor way to choose one, you have a lot of company. I'll do the job for all of you, and I'll remember how I got it."
+            }
+          ]
+        },
+        {
+          "at": 77,
+          "name": "BLUNT",
+          "bits": [
+            {
+              "say": "I won, and more people voted for somebody else. Both of those are true. The rules are the same ones we've had since the beginning, and I didn't write them. But I'd be a fool to stand here and tell you the country is behind me."
+            }
+          ]
+        },
+        {
+          "at": 78,
+          "name": "OLDER",
+          "bits": [
+            {
+              "say": "I didn't get the most votes in November. I got enough states. I've read what people say about that, and if it had gone the other way, I'd probably be saying it. So I'll try to be careful with this job. I'm holding it for a good many people who didn't want me to."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "The President on January 20, for when none of the special ones fits / 3. WHAT WENT RIGHT",
+      "at": 79,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "The President on January 20, for when none of the special ones fits / 3. WHAT WENT RIGHT / More people are working",
+      "at": 80,
+      "level": 3,
+      "notes": [
+        {
+          "at": 81,
+          "text": "Has to be true: more people have jobs now than four years ago."
+        }
+      ],
+      "talks": [],
+      "pieces": [
+        {
+          "at": 82,
+          "name": "FORMAL",
+          "bits": [
+            {
+              "say": "There is good news, and it should come first. More Americans have jobs today than four years ago. "
+            },
+            {
+              "note": "New:",
+              "mark": "("
+            },
+            {
+              "say": " I wasn't the President when that happened, so I won't take the credit for it. "
+            },
+            {
+              "note": "Coming back:",
+              "mark": "("
+            },
+            {
+              "say": " You did that. My part was to help where I could and stay out of the way where I couldn't."
+            }
+          ]
+        },
+        {
+          "at": 83,
+          "name": "BLUNT",
+          "bits": [
+            {
+              "say": "Start with this. More of you have jobs than four years ago. "
+            },
+            {
+              "note": "New:",
+              "mark": "("
+            },
+            {
+              "say": " I didn't do that. I'd be a fool to break it. "
+            },
+            {
+              "note": "Coming back:",
+              "mark": "("
+            },
+            {
+              "say": " Some people said it wouldn't happen, and it did, and I'm going to say so once and move on."
+            }
+          ]
+        },
+        {
+          "at": 84,
+          "name": "OLDER",
+          "bits": [
+            {
+              "say": "More people have work today than did four years ago. I'd rather have that than any monument. "
+            },
+            {
+              "note": "New:",
+              "mark": "("
+            },
+            {
+              "say": " I inherited it, and I mean to take care of it. "
+            },
+            {
+              "note": "Coming back:",
+              "mark": "("
+            },
+            {
+              "say": " Of everything that has happened since I first took this oath, that's what I'd want to be asked about."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "The President on January 20, for when none of the special ones fits / 3. WHAT WENT RIGHT / Pay went up faster than prices",
+      "at": 85,
+      "level": 3,
+      "notes": [
+        {
+          "at": 86,
+          "text": "Has to be true: over the last year or more, average pay for an hour of work really did go up faster than prices. It's an average, so nobody says \"most people.\""
+        },
+        {
+          "at": 88,
+          "text": "(These three work for any average. Leave them out if the game can't compare the two.)"
+        }
+      ],
+      "talks": [],
+      "pieces": [
+        {
+          "at": 87,
+          "name": "FORMAL",
+          "bits": [
+            {
+              "say": "On average, pay in this country has been going up faster than prices. That isn't so in every house, and I know it. But for the country as a whole, an hour of work buys a little more than it did a year ago, and I'd like that to go on."
+            }
+          ]
+        },
+        {
+          "at": 89,
+          "name": "BLUNT",
+          "bits": [
+            {
+              "say": "On average, pay is going up faster than prices. That's not everybody, and it might not be you. But it's going the right way, and I want to keep it going that way."
+            }
+          ]
+        },
+        {
+          "at": 90,
+          "name": "OLDER",
+          "bits": [
+            {
+              "say": "I like to know what an hour of work will buy. Lately it has been buying a little more, on average, because pay has been going up faster than prices. If that hasn't reached your house yet, then we aren't done."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "The President on January 20, for when none of the special ones fits / 3. WHAT WENT RIGHT / Nothing much is better, or nobody can tell",
+      "at": 91,
+      "level": 3,
+      "notes": [
+        {
+          "at": 92,
+          "text": "Has to be true: nothing. Use it when neither of the other two is so."
+        }
+      ],
+      "talks": [],
+      "pieces": [
+        {
+          "at": 93,
+          "name": "FORMAL",
+          "bits": [
+            {
+              "say": "Something went right today, and it's easy to miss. You voted, the votes were counted, and the person who won took the oath. Nobody had to fight anybody for it. Everything else I have to say is about work we haven't finished, but we get to do that work in a country where this is an ordinary day."
+            }
+          ]
+        },
+        {
+          "at": 94,
+          "name": "BLUNT",
+          "bits": [
+            {
+              "say": "I'll tell you what still works. You voted, somebody counted it, and here I am. "
+            },
+            {
+              "note": "Coming back: \"and here I am again.\"",
+              "mark": "("
+            },
+            {
+              "say": " That's not a small thing. It's also not enough, so let's talk about the rest."
+            }
+          ]
+        },
+        {
+          "at": 95,
+          "name": "OLDER",
+          "bits": [
+            {
+              "say": "I went looking for good news to begin with, and I kept coming back to this. You voted, and it counted. Poll workers sat in gyms and churches and fire stations all day and did it right, and most of them went home without anybody thanking them. So thank you."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "The President on January 20, for when none of the special ones fits / 4. WHAT DIDN'T",
+      "at": 96,
+      "level": 2,
+      "notes": [
+        {
+          "at": 97,
+          "text": "Skip this if none of them is true."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "The President on January 20, for when none of the special ones fits / 4. WHAT DIDN'T / Fewer people are working",
+      "at": 98,
+      "level": 3,
+      "notes": [
+        {
+          "at": 99,
+          "text": "Has to be true: fewer people have jobs now than four years ago."
+        }
+      ],
+      "talks": [],
+      "pieces": [
+        {
+          "at": 100,
+          "name": "FORMAL",
+          "bits": [
+            {
+              "say": "Fewer Americans have jobs than four years ago. Behind that sentence are people who did nothing wrong and still got sent home. "
+            },
+            {
+              "note": "New:",
+              "mark": "("
+            },
+            {
+              "say": " I'm not going to spend tonight on whose fault it was. "
+            },
+            {
+              "note": "Coming back:",
+              "mark": "("
+            },
+            {
+              "say": " It happened while I was President, so I'm the one who has to say it. Nothing I do here matters more than turning it around."
+            }
+          ]
+        },
+        {
+          "at": 101,
+          "name": "BLUNT",
+          "bits": [
+            {
+              "say": "Fewer of you are working than four years ago. "
+            },
+            {
+              "note": "New:",
+              "mark": "("
+            },
+            {
+              "say": " Nothing I do here is going to matter much if I can't change that. "
+            },
+            {
+              "note": "Coming back:",
+              "mark": "("
+            },
+            {
+              "say": " That was on my watch, and you gave me another chance anyway. If I'm standing here in a year and I can't tell you it's better, you should ask me why."
+            }
+          ]
+        },
+        {
+          "at": 102,
+          "name": "OLDER",
+          "bits": [
+            {
+              "say": "There are fewer jobs in this country than four years ago. When somebody loses one, it's not only the money. They get up in the morning and there's nowhere they're supposed to be. "
+            },
+            {
+              "note": "New:",
+              "mark": "("
+            },
+            {
+              "say": " I'd like that to be the first thing we fix. "
+            },
+            {
+              "note": "Coming back:",
+              "mark": "("
+            },
+            {
+              "say": " I should have done more about it sooner."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "The President on January 20, for when none of the special ones fits / 4. WHAT DIDN'T / Prices went up faster than pay",
+      "at": 103,
+      "level": 3,
+      "notes": [
+        {
+          "at": 104,
+          "text": "Has to be true: over the last year or more, prices went up faster than average pay for an hour of work."
+        }
+      ],
+      "talks": [],
+      "pieces": [
+        {
+          "at": 105,
+          "name": "FORMAL",
+          "bits": [
+            {
+              "say": "On average, prices have been going up faster than pay. You don't need me to explain it, because you've been to the store. A President can't set the price of milk. A President can decide whether to make things cheaper or more expensive every time a bill comes to the desk, and I'll be thinking about it every time."
+            }
+          ]
+        },
+        {
+          "at": 106,
+          "name": "BLUNT",
+          "bits": [
+            {
+              "say": "Prices went up, and on average, pay didn't keep up. I can't fix that by Friday, and anybody who tells you they can is lying to you. What I can do is quit making it worse, and I'll start there."
+            }
+          ]
+        },
+        {
+          "at": 107,
+          "name": "OLDER",
+          "bits": [
+            {
+              "say": "If you got a raise and you can't see where it went, I can tell you. On average, prices have been going up faster than pay, so it went to paying more for the same things. I'm not going to tell you it's not as bad as it feels."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "The President on January 20, for when none of the special ones fits / 5. WHAT I WANT",
+      "at": 108,
+      "level": 2,
+      "notes": [
+        {
+          "at": 109,
+          "text": "Has to be true: the President really holds that position, and it isn't the law already. Take one, or two that don't fight. If two of these cost a lot, follow them with the top tax rate if it's true, and if it isn't, only take one."
+        },
+        {
+          "at": 110,
+          "text": "- A higher minimum wage. I want Congress to raise the federal minimum wage. If you work full time, you ought to be able to pay your rent. Some businesses will tell me they can't afford it, and I'll listen to them, because some of them will be right about how fast. I don't think they're right about whether."
+        },
+        {
+          "at": 111,
+          "text": "- Medicare and the price of medicine. Medicare buys a lot of medicine, and I want it to bargain over the price the way any big customer would. The drug companies will say that it means fewer new medicines. I'll ask them to show me. (If it's the law already:) Medicare can bargain over the price of medicine now. Some people here would like to take that away, and I won't sign it if they do."
+        },
+        {
+          "at": 112,
+          "text": "- Tariffs. I want to raise tariffs on things we buy from other countries, so that it pays to make more of them here. Some of those things will cost you more. I'd rather you hear that from me today than find it out at the store."
+        },
+        {
+          "at": 113,
+          "text": "- Help with the rent. There's a program that helps families pay their rent, and most of the families who qualify for it never get in. They're on a list. I want Congress to pay for all of them, so that being poor enough to need it is enough."
+        },
+        {
+          "at": 114,
+          "text": "- Your information. Companies buy and sell what they know about you, and there's no national law that says they have to ask you first. I want one."
+        },
+        {
+          "at": 115,
+          "text": "- Prison sentences. I want to cut back the laws that tell a judge how many years to give before the judge has heard the case. Some people belong in prison for a long time. I'd like a judge to be the one who decides it."
+        },
+        {
+          "at": 116,
+          "text": "- Immigration. I want to let more people come here to live and work, legally, and I want it to take less time. A lot of you disagree with me about that. I'll make my case for it, and I won't call you names if I don't convince you."
+        },
+        {
+          "at": 117,
+          "text": "- Members of Congress and their stocks. Members of Congress write the rules for companies, and they're allowed to buy and sell stock in those same companies. I want that to stop. They'd have to vote for it themselves, so you may want to call yours."
+        },
+        {
+          "at": 118,
+          "text": "- Power plants. I want a limit on how much carbon power plants can put into the air. It'll be harder on some states than on others, and people who work in those plants are going to want to know what happens to them. They should get an answer before the limit starts, and not after."
+        },
+        {
+          "at": 119,
+          "text": "- Interest on loans. I want a limit on how much interest a lender can charge you. Right now you can borrow a few hundred dollars and still owe it a year later, after paying every month."
+        },
+        {
+          "at": 120,
+          "text": "- Student loans. I want to forgive student loan debt. I know that some of you paid yours off, and some of you never went, and you'd like to know what you get. It's a fair question. I think all of us do better when a whole generation can afford to buy a house."
+        },
+        {
+          "at": 121,
+          "text": "- Trains. I want to put passenger trains back in places that lost them. It takes years to build, and somebody else will probably cut the ribbon."
+        },
+        {
+          "at": 122,
+          "text": "- The top tax rate. I want people who make the most money to pay a higher rate on the top part of it. If you're wondering if that's you, it probably isn't. It'll pay for some of what I've talked about today."
+        },
+        {
+          "at": 123,
+          "text": "(Last sentence only if the piece before it costs money.)"
+        },
+        {
+          "at": 124,
+          "text": "- Defense. I want to spend more on the military. I'd like us to be so well prepared that nobody tries anything, and I'd like to never find out if I was right."
+        },
+        {
+          "at": 125,
+          "text": "- Farm subsidies. I want to cut what we pay in farm subsidies. The biggest farms get most of the money, and I don't think that's what you had in mind when you agreed to help farmers."
+        },
+        {
+          "at": 126,
+          "text": "- Help for other countries. I want to spend more helping other countries. It's a small part of what we spend. When a sickness or a war starts somewhere, it doesn't always stay there."
+        },
+        {
+          "at": 127,
+          "text": "- Statehood for Washington, D.C. People who live in this city pay federal taxes, and they have nobody in Congress who gets a real vote. I want Washington, D.C. to be a state."
+        },
+        {
+          "at": 128,
+          "text": "- The retirement age. I want to raise the retirement age for people who are still a long way from it. If you're close, it won't touch you. I know that it's easier to say from a desk than from a roof or a loading dock, and I want that to be part of the argument."
+        },
+        {
+          "at": 129,
+          "text": "- Paying for disasters. When there's a disaster, Washington pays for most of it. I want the states to pay a bigger share, so that they build things that'll still be standing the next time."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "The President on January 20, for when none of the special ones fits / 6. WHAT I'LL SAY NO TO",
+      "at": 130,
+      "level": 2,
+      "notes": [
+        {
+          "at": 131,
+          "text": "Has to be true: the President is really against it. Skip it if you like. Never the same subject as 5."
+        },
+        {
+          "at": 132,
+          "text": "- The minimum wage. Some people want Congress to raise the federal minimum wage. I'm against it. What's a fair wage in a big city could close a store in a small town. States can set their own, and a lot of them have."
+        },
+        {
+          "at": 133,
+          "text": "- Tariffs. I won't sign higher tariffs. They're a tax, and you're the one who'd pay it."
+        },
+        {
+          "at": 134,
+          "text": "- Immigration. I won't sign a bill that lets more people in than we do now. I want the rules we already have to work first."
+        },
+        {
+          "at": 135,
+          "text": "- Power plants. I won't sign a national limit on carbon from power plants. You'd see it on your light bill, and people in some towns would lose the best job there is."
+        },
+        {
+          "at": 136,
+          "text": "- Student loans. I won't sign a bill that forgives student loans. I'm not angry at anybody who borrowed. I just can't ask somebody who never went to college to pay for it."
+        },
+        {
+          "at": 137,
+          "text": "- The top tax rate. I won't raise the top tax rate. I think we can pay for what we need by spending less on what we don't."
+        },
+        {
+          "at": 138,
+          "text": "- The retirement age. I won't raise the retirement age. If you've been on your feet for forty years, one more is a long time."
+        },
+        {
+          "at": 139,
+          "text": "- Washington, D.C. I'm against making Washington, D.C. a state. The people who wrote the Constitution kept this city separate on purpose."
+        },
+        {
+          "at": 140,
+          "text": "- Prison sentences. I won't cut back the prison sentences that are written into federal law. I think that the same crime should get the same sentence, no matter who the judge is."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "The President on January 20, for when none of the special ones fits / 7. CONGRESS",
+      "at": 141,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "The President on January 20, for when none of the special ones fits / 7. CONGRESS / One party has all of it, and it's the President's",
+      "at": 142,
+      "level": 3,
+      "notes": [
+        {
+          "at": 143,
+          "text": "Has to be true: the House and the Senate are both held by the President's party."
+        }
+      ],
+      "talks": [],
+      "pieces": [
+        {
+          "at": 144,
+          "name": "FORMAL",
+          "bits": [
+            {
+              "blank": "Democrats"
+            },
+            {
+              "say": " hold the House and the Senate, and I'm a "
+            },
+            {
+              "blank": "Democrat"
+            },
+            {
+              "say": ". If we don't get anything done, there will be nobody else to blame. I'd still like some "
+            },
+            {
+              "blank": "Republican"
+            },
+            {
+              "say": " votes, and I'll ask for them."
+            }
+          ]
+        },
+        {
+          "at": 145,
+          "name": "BLUNT",
+          "bits": [
+            {
+              "blank": "Democrats"
+            },
+            {
+              "say": " have the House, the Senate and this office. So if it doesn't happen, that's us. You can hold me to it."
+            }
+          ]
+        },
+        {
+          "at": 146,
+          "name": "OLDER",
+          "bits": [
+            {
+              "blank": "Democrats"
+            },
+            {
+              "say": " have both houses of Congress and the White House now. People in that position start to think that they're right about everything. I've asked a few of my friends to tell me when I do it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "The President on January 20, for when none of the special ones fits / 7. CONGRESS / One party has all of it, and it's the other one",
+      "at": 147,
+      "level": 3,
+      "notes": [
+        {
+          "at": 148,
+          "text": "Has to be true: the House and the Senate are both held by the other party."
+        }
+      ],
+      "talks": [],
+      "pieces": [
+        {
+          "at": 149,
+          "name": "FORMAL",
+          "bits": [
+            {
+              "say": "I'm a "
+            },
+            {
+              "blank": "Democrat"
+            },
+            {
+              "say": ", and "
+            },
+            {
+              "blank": "Republicans"
+            },
+            {
+              "say": " hold both the House and the Senate. Nothing I've asked for today becomes law without them. I'll work with anybody who will work with me, and when I can't agree to something, I'll say so and tell you why."
+            }
+          ]
+        },
+        {
+          "at": 150,
+          "name": "BLUNT",
+          "bits": [
+            {
+              "blank": "Republicans"
+            },
+            {
+              "say": " run the House and the Senate, and I'm a "
+            },
+            {
+              "blank": "Democrat"
+            },
+            {
+              "say": ". You did that, and I assume you meant it. They can't pass much without me, and I can't pass anything without them. We'd better start talking."
+            }
+          ]
+        },
+        {
+          "at": 151,
+          "name": "OLDER",
+          "bits": [
+            {
+              "say": "You sent a "
+            },
+            {
+              "blank": "Democrat"
+            },
+            {
+              "say": " to the White House and "
+            },
+            {
+              "blank": "Republicans"
+            },
+            {
+              "say": " to the House and the Senate. We're going to have to get along, or we're going to get nothing done for "
+            },
+            {
+              "blank": "two"
+            },
+            {
+              "say": " years and all go home feeling right about it. I'd rather get something done."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "The President on January 20, for when none of the special ones fits / 7. CONGRESS / They each have one",
+      "at": 152,
+      "level": 3,
+      "notes": [
+        {
+          "at": 153,
+          "text": "Has to be true: one party holds the House and the other holds the Senate."
+        }
+      ],
+      "talks": [],
+      "pieces": [
+        {
+          "at": 154,
+          "name": "FORMAL",
+          "bits": [
+            {
+              "blank": "Democrats"
+            },
+            {
+              "say": " hold the "
+            },
+            {
+              "blank": "House"
+            },
+            {
+              "say": ", and "
+            },
+            {
+              "blank": "Republicans"
+            },
+            {
+              "say": " hold the "
+            },
+            {
+              "blank": "Senate"
+            },
+            {
+              "say": ". A bill has to get through both before I ever see it. That means nobody gets everything they want, and I include myself."
+            }
+          ]
+        },
+        {
+          "at": 155,
+          "name": "BLUNT",
+          "bits": [
+            {
+              "blank": "Democrats"
+            },
+            {
+              "say": " have the "
+            },
+            {
+              "blank": "House"
+            },
+            {
+              "say": ". "
+            },
+            {
+              "blank": "Republicans"
+            },
+            {
+              "say": " have the "
+            },
+            {
+              "blank": "Senate"
+            },
+            {
+              "say": ". If either one wants to stop everything, they can. I'm asking them not to, and I'll be asking by name."
+            }
+          ]
+        },
+        {
+          "at": 156,
+          "name": "OLDER",
+          "bits": [
+            {
+              "say": "The "
+            },
+            {
+              "blank": "House"
+            },
+            {
+              "say": " is "
+            },
+            {
+              "blank": "Democratic"
+            },
+            {
+              "say": " and the "
+            },
+            {
+              "blank": "Senate"
+            },
+            {
+              "say": " is "
+            },
+            {
+              "blank": "Republican"
+            },
+            {
+              "say": ". I've heard people here say that means nothing will happen. It could mean that. It could also mean that whatever does get through has been argued over by everybody, and that isn't the worst way to make a law."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "The President on January 20, for when none of the special ones fits / 8. WHERE YOU LIVE",
+      "at": 157,
+      "level": 2,
+      "notes": [
+        {
+          "at": 158,
+          "text": "Has to be true: nothing. Skip it if the speech is long already."
+        }
+      ],
+      "talks": [],
+      "pieces": [
+        {
+          "at": 159,
+          "name": "FORMAL",
+          "bits": [
+            {
+              "say": "I've talked about Washington, and most of what you'll notice this year won't come from here. It will come from your state, your county and your town. The people who decide it live near you. You can go and talk to them, and I hope you will."
+            }
+          ]
+        },
+        {
+          "at": 160,
+          "name": "BLUNT",
+          "bits": [
+            {
+              "say": "If there's a hole in your street, I can't fix it. Somebody near you can, and you voted for them, or you could have. Find out who it is."
+            }
+          ]
+        },
+        {
+          "at": 161,
+          "name": "OLDER",
+          "bits": [
+            {
+              "say": "Most of you will never meet a President. You could meet the people who run your town this week. They have more to do with your street and your schools than I do, and some of them would be glad to see somebody walk in."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "The President on January 20, for when none of the special ones fits / 9. THE END",
+      "at": 162,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "The President on January 20, for when none of the special ones fits / 9. THE END / The first time",
+      "at": 163,
+      "level": 3,
+      "notes": [
+        {
+          "at": 164,
+          "text": "Has to be true: a first term."
+        }
+      ],
+      "talks": [],
+      "pieces": [
+        {
+          "at": 165,
+          "name": "FORMAL",
+          "bits": [
+            {
+              "say": "I don't know everything that this job will ask of me. Nobody who has had it did, on the first day. I know what I've told you I'll try to do, and so do you. God bless you, and God bless the United States of America."
+            }
+          ]
+        },
+        {
+          "at": 166,
+          "name": "BLUNT",
+          "bits": [
+            {
+              "say": "That's what I came to say. You'll hear a lot of people tell you what I meant by it. I meant what I said. God bless you, and God bless the United States of America."
+            }
+          ]
+        },
+        {
+          "at": 167,
+          "name": "OLDER",
+          "bits": [
+            {
+              "say": "I'll make mistakes in this job. I hope that they're small ones, and I hope I'll have the sense to say so. Thank you for giving me the chance. God bless you, and God bless the United States of America."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "The President on January 20, for when none of the special ones fits / 9. THE END / The last time",
+      "at": 168,
+      "level": 3,
+      "notes": [
+        {
+          "at": 169,
+          "text": "Has to be true: a second term."
+        }
+      ],
+      "talks": [],
+      "pieces": [
+        {
+          "at": 170,
+          "name": "FORMAL",
+          "bits": [
+            {
+              "say": "Four years from today, somebody else will take this oath, and I'll go home. I'd like to hand over a country that's in better shape than the one I was handed. Thank you for the time to try. God bless you, and God bless the United States of America."
+            }
+          ]
+        },
+        {
+          "at": 171,
+          "name": "BLUNT",
+          "bits": [
+            {
+              "say": "That's enough talking. I've told you what I want, and tomorrow I start asking for it. Some of it's going to take longer than I'd like. Thank you. God bless you, and God bless the United States of America."
+            }
+          ]
+        },
+        {
+          "at": 172,
+          "name": "OLDER",
+          "bits": [
+            {
+              "say": "I won't do this again, so I'd like to say it while I can. It's an honor to work for you. It was the first time, and it is now. God bless you, and God bless the United States of America."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "The President on January 20, for when none of the special ones fits / THE NEWS, THAT NIGHT OR THE NEXT DAY",
+      "at": 173,
+      "level": 2,
+      "notes": [
+        {
+          "at": 174,
+          "text": "For the empty paper, a site, or the TV's website. Take a headline and the story under it, and then one more line if it's true. It says what happened. It never says who was watching, how big the crowd was, or how you felt about it."
+        },
+        {
+          "at": 175,
+          "text": "A new President, who beat the last one"
+        },
+        {
+          "at": 176,
+          "text": "[The new President] takes over from [the last President]"
+        },
+        {
+          "at": 177,
+          "text": "[The new President] became President at noon today. [Last name], a [Democrat], beat [the last President] in November with [the percent] of the vote."
+        },
+        {
+          "at": 178,
+          "text": "A new President, and the last one was finished"
+        },
+        {
+          "at": 179,
+          "text": "[The new President] is sworn in"
+        },
+        {
+          "at": 180,
+          "text": "[The new President] became President at noon today and gave a speech afterward. [Last name] takes over from [the last President], who was in office for [how many] years."
+        },
+        {
+          "at": 181,
+          "text": "A new President, and the game has no name for the last one"
+        },
+        {
+          "at": 182,
+          "text": "Only when there really isn't a name. If there is, use one of the two above. Take 1 or 2."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [],
+          "picks": [
+            {
+              "at": 183,
+              "bits": [
+                {
+                  "blank": "The new President"
+                },
+                {
+                  "say": " becomes President"
+                }
+              ],
+              "then": [
+                {
+                  "at": 184,
+                  "bits": [
+                    {
+                      "blank": "The new President"
+                    },
+                    {
+                      "say": " took the oath at noon today and is the President of the United States. "
+                    },
+                    {
+                      "blank": "Last name"
+                    },
+                    {
+                      "say": ", a "
+                    },
+                    {
+                      "blank": "Democrat"
+                    },
+                    {
+                      "say": ", won in November with "
+                    },
+                    {
+                      "blank": "the percent"
+                    },
+                    {
+                      "say": " of the vote. The term is four years."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 185,
+              "bits": [
+                {
+                  "blank": "The new President"
+                },
+                {
+                  "say": " asks Congress to "
+                },
+                {
+                  "blank": "the first thing from part 5"
+                }
+              ],
+              "then": [
+                {
+                  "at": 186,
+                  "bits": [
+                    {
+                      "say": "On the first day in office, "
+                    },
+                    {
+                      "blank": "the new President"
+                    },
+                    {
+                      "say": " asked Congress to "
+                    },
+                    {
+                      "blank": "the first thing from part 5"
+                    },
+                    {
+                      "say": ". "
+                    },
+                    {
+                      "blank": "Last name"
+                    },
+                    {
+                      "say": ", a "
+                    },
+                    {
+                      "blank": "Democrat"
+                    },
+                    {
+                      "say": ", took the oath at noon and gave a speech afterward. "
+                    },
+                    {
+                      "note": "Don't use the first one-more-line below with this one. It says the same thing.",
+                      "mark": "("
+                    }
+                  ]
+                },
+                {
+                  "at": 187,
+                  "bits": [
+                    {
+                      "say": "A second term"
+                    }
+                  ]
+                },
+                {
+                  "at": 188,
+                  "bits": [
+                    {
+                      "blank": "The President"
+                    },
+                    {
+                      "say": " starts a second term"
+                    }
+                  ]
+                },
+                {
+                  "at": 189,
+                  "bits": [
+                    {
+                      "blank": "The President"
+                    },
+                    {
+                      "say": " took the oath for a second time today. "
+                    },
+                    {
+                      "blank": "Last name"
+                    },
+                    {
+                      "say": " won again in November with "
+                    },
+                    {
+                      "blank": "the percent"
+                    },
+                    {
+                      "say": " of the vote, and can't run again."
+                    }
+                  ]
+                },
+                {
+                  "at": 190,
+                  "bits": [
+                    {
+                      "say": "One more line, whichever is true"
+                    }
+                  ]
+                },
+                {
+                  "at": 191,
+                  "bits": [
+                    {
+                      "say": "- In the speech, "
+                    },
+                    {
+                      "blank": "last name"
+                    },
+                    {
+                      "say": " asked Congress to "
+                    },
+                    {
+                      "blank": "the first thing from part 5"
+                    },
+                    {
+                      "say": ". "
+                    },
+                    {
+                      "blank": "Republicans"
+                    },
+                    {
+                      "say": " hold the "
+                    },
+                    {
+                      "blank": "House"
+                    },
+                    {
+                      "say": ", so it would need some of their votes."
+                    }
+                  ]
+                },
+                {
+                  "at": 192,
+                  "bits": [
+                    {
+                      "say": "- In the speech, "
+                    },
+                    {
+                      "blank": "last name"
+                    },
+                    {
+                      "say": " said no to "
+                    },
+                    {
+                      "blank": "the thing from part 6"
+                    },
+                    {
+                      "say": "."
+                    }
+                  ]
+                },
+                {
+                  "at": 193,
+                  "bits": [
+                    {
+                      "say": "- "
+                    },
+                    {
+                      "blank": "Last name"
+                    },
+                    {
+                      "say": " said that fewer people have jobs than four years ago, which is so. "
+                    },
+                    {
+                      "note": "Or: that more people do, which is so.",
+                      "mark": "("
+                    }
+                  ]
+                },
+                {
+                  "at": 194,
+                  "bits": [
+                    {
+                      "say": "- "
+                    },
+                    {
+                      "blank": "Last name"
+                    },
+                    {
+                      "say": " said that prices have been going up faster than pay. On average, they have, for "
+                    },
+                    {
+                      "blank": "how long"
+                    },
+                    {
+                      "say": "."
+                    }
+                  ]
+                },
+                {
+                  "at": 195,
+                  "bits": [
+                    {
+                      "say": "- Nothing "
+                    },
+                    {
+                      "blank": "last name"
+                    },
+                    {
+                      "say": " asked for today is law. Congress has to pass it first."
+                    }
+                  ]
+                },
+                {
+                  "at": 196,
+                  "bits": [
+                    {
+                      "say": "- "
+                    },
+                    {
+                      "note": "If your own town's paper is printing it:",
+                      "mark": "("
+                    },
+                    {
+                      "say": " There's nothing in it that changes anything in "
+                    },
+                    {
+                      "blank": "the town"
+                    },
+                    {
+                      "say": " this week."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "The President on January 20, for when none of the special ones fits / TWO OF THEM, PUT TOGETHER",
+      "at": 197,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "The President on January 20, for when none of the special ones fits / TWO OF THEM, PUT TOGETHER / Second term. Won more than half of the votes. Democrats have the House, and Republicans have the Senate. Fewer jobs than four years ago. Wants a higher top tax rate. BLUNT.",
+      "at": 199,
+      "level": 3,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "The President on January 20, for when none of the special ones fits / TWO OF THEM, PUT TOGETHER / First term. Beat the sitting President with less than half of the votes. More people working. The President is a Republican, and Republicans have both houses. Wants tariffs, and is against student loan forgiveness. OLDER.",
+      "at": 207,
+      "level": 3,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "The President on January 20, for when none of the special ones fits / What people can bring up later",
+      "at": 216,
+      "level": 2,
+      "notes": [
+        {
+          "at": 217,
+          "text": "Only what was really said. If part 5 had tariffs in it, somebody can ask about tariffs. \"If I'm standing here in a year and I can't tell you it's better, you should ask me why\" is a promise, and so is \"You can hold me to it.\" Everything in part 5 is \"I want,\" which isn't a promise and isn't a law."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "The President on January 20, for when none of the special ones fits / What I didn't do",
+      "at": 218,
+      "level": 2,
+      "notes": [
+        {
+          "at": 219,
+          "text": "I've read these out loud and I've put them together by hand. I haven't seen one on a screen. The game has to know if the last President was on the ballot, and if I'm wrong that it does, use the first line of the \"finished\" ones and tell me."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    }
+  ],
+  "prints": [
+    "b4e5eeec",
+    null,
+    "a6a16af8",
+    "465c2f88",
+    "5c863e56",
+    "ebed81aa",
+    "6642f3dc",
+    "1e50dff8",
+    "f960c0a4",
+    "8b84a9bf",
+    "8b259b60",
+    "6a53723b",
+    "13ed3270",
+    "1b900a60",
+    "dbf16835",
+    "e27200ca",
+    null,
+    "f103e00a",
+    "2b7834ed",
+    "5ebd6432",
+    "3cfc6365",
+    "a4f69d93",
+    "fbf46f09",
+    "fb0c6af9",
+    "7333705c",
+    "7b897228",
+    "4607c44b",
+    "431893be",
+    "3e86a929",
+    "9033a1d2",
+    "ed3aa13f",
+    "fd30f0bb",
+    "7ab5f06c",
+    "d26bd309",
+    "0acfc345",
+    "926b51fb",
+    "b2470fca",
+    "13672182",
+    "2483dc94",
+    "c8118f2d",
+    "df3bdeb0",
+    "a6b37d1a",
+    "7574f9ef",
+    "9dacee1f",
+    "293cc118",
+    "8ded3e2e",
+    "7d2b8b07",
+    "07ba9e2f",
+    "c3a0ca4c",
+    "74a09713",
+    "ef8d864e",
+    "8fc5bc6c",
+    "82a9a946",
+    "68e6f601",
+    "f78cbeb9",
+    "d7338461",
+    "3e269417",
+    "03efabb5",
+    "148a99cc",
+    "b522c869",
+    "c9041513",
+    "23855f1e",
+    "f81d31dc",
+    "1a1ac127",
+    "863a85d1",
+    "76c62a9b",
+    "fb35fd3d",
+    "81a71ba7",
+    "92350191",
+    "e3aa9dbd",
+    "18f71a99",
+    "a59f8773",
+    "0bb6e9e4",
+    "61a00941",
+    "26fbc408",
+    "a92abf82",
+    "dcee5799",
+    "2b2838cf",
+    "12f3eb83",
+    "a874a064",
+    "d61a51ca",
+    "2bd2b448",
+    "52168881",
+    "4886ab3c",
+    "29766112",
+    "bf8c147d",
+    "b77c85d5",
+    "fc30e9cd",
+    "ba6b42b9",
+    "4d7524b2",
+    "0726064f",
+    "4c0eacfb",
+    "8f185d47",
+    "11e0e36a",
+    "9b3eaf63",
+    "10efe895",
+    "9beb70c8",
+    "d4f1641d",
+    "6efbcc41",
+    "16264609",
+    "961ffda9",
+    "c50bc578",
+    "0a7923b5",
+    "7cc92e50",
+    "30a0a97e",
+    "cd0be3e7",
+    "24c22d6a",
+    "40f1e837",
+    "b9669a2e",
+    "32c02b9e",
+    "e543153e",
+    "772ff1bf",
+    "a75aef3a",
+    "9ed95cc8",
+    "19f76c4f",
+    "b7c7f402",
+    "ac18c68c",
+    "27a3d8a7",
+    "41197894",
+    "eca61c19",
+    "7f8c080b",
+    "b7296933",
+    "d9a6a5c2",
+    "32e9c25b",
+    "32f2ea01",
+    "48fea7ec",
+    "8977538d",
+    "678c4459",
+    "671615ea",
+    "e6f1a6ba",
+    "148bad0b",
+    "d388acda",
+    "25fb7ce3",
+    "2741321f",
+    "76de60ef",
+    "e67371b2",
+    "df17e480",
+    "810c42ac",
+    "6a077737",
+    "2f15f411",
+    "b4e09d2c",
+    "7a9fb930",
+    "f74b3744",
+    "d55b4cd3",
+    "1f72c9bd",
+    "5d205fa4",
+    "a9ba6829",
+    "c831f153",
+    "75e857de",
+    "aa4924b3",
+    "26c1f940",
+    "0b8d1c7a",
+    "6558aa53",
+    "92eb49bb",
+    "4caba722",
+    "e12f5e3a",
+    "2eebe822",
+    "e7c028a2",
+    "c67dcafb",
+    "253ab424",
+    "9ab3ad55",
+    "0647aeba",
+    "6375949c",
+    "74a738d3",
+    "1aff45da",
+    "a14f954e",
+    "a86216f6",
+    "40dc89dd",
+    "bb8637cd",
+    "3be080a6",
+    "c7a1d40c",
+    "256114a7",
+    "5dd57d2b",
+    "ef234217",
+    "de32a9fa",
+    "776423dc",
+    "a70c1d4b",
+    "db79138e",
+    "383103fb",
+    "dd6aaaa9",
+    "f513b904",
+    "a8351288",
+    "0612b045",
+    "8317b89c",
+    "47eb2337",
+    "b57e8282",
+    "85c75292",
+    "8f9138dc",
+    "983de6db",
+    "8e7fb091",
+    "9d4ba6ac",
+    "ae790290",
+    "77a411e0",
+    "9dafcc77",
+    "886a2681",
+    "3a10a5dd",
+    "c4170b15",
+    null,
+    "355146cc",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "5c05aeaa",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "5077b71a",
+    "e3743eaf",
+    "7f5cd9b6",
+    "c33e9a67"
+  ]
+}

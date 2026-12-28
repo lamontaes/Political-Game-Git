@@ -30,7 +30,24 @@
     "them.heard-another-speech": "They've heard somebody else running in this race give a speech.",
     "you.gave-speech-before": "The player has given a speech in a campaign.",
     "you.hold-office": "The player holds the office they're running for.",
-    "law.groceries-taxed": "Groceries are taxed here now."
+    "law.groceries-taxed": "Groceries are taxed here now.",
+    "president.first-term": "presidencyRaces(core, termYears).now.personTerms is 1 (src/core2/past-elections.ts).",
+    "president.second-term": "The same record's personTerms is above 1.",
+    "president.beat-sitting": "First term and now.incumbentRan: the sitting President was on the ballot and lost.",
+    "president.after-own-party": "First term, not incumbentRan, now.partyTerms above 1.",
+    "president.after-other-party": "First term, not incumbentRan, now.partyTerms is 1.",
+    "president.last-unnamed": "No ended term on seat:US:president (endedTermsOnSeat). That is so at the opening; a later term has one.",
+    "president.won-majority": "now.winnerShare x (1 - now.foundedParty.share, or 0) is at least half.",
+    "president.won-plurality": "now.winnerShare is at least half, and that product is under half.",
+    "president.lost-popular-vote": "now.winnerShare is under half: somebody else got more votes.",
+    "jobs.up-since-term": "macroHistory: payroll jobs today against the month the last term began (inaugural-facts.ts lastTerm).",
+    "jobs.down-since-term": "The same two months, fewer jobs today.",
+    "pay.outran-prices": "The same two months: hourly earnings grew faster than the price index.",
+    "prices.outran-pay": "The same two months: the price index grew faster than hourly earnings.",
+    "congress.president-has-both": "officialsIn US:us-house and US:us-senate by partySide, as inaugural-facts.ts counts it.",
+    "congress.other-has-both": "The same count, the other side ahead in both.",
+    "congress.split": "The same count, one side ahead in each.",
+    "town.has-paper": "A local outlet of kind newspaper in the player's market (src/core2/modules/press.ts)."
   },
   "fills": {
     "you.name": "The player's name.",
@@ -38,7 +55,24 @@
     "race.office-said": "The office, the way a person says it.",
     "race.day-said": "The day people vote.",
     "speech.said": "The first sentence of the part they liked most, from the delivery record.",
-    "speech.said-they-oppose": "The first sentence of the part they're against, from the delivery record."
+    "speech.said-they-oppose": "The first sentence of the part they're against, from the delivery record.",
+    "president.family-name": "The President's familyName (officials record).",
+    "president.last-family-name": "familyName on the latest ended term of seat:US:president; unknown when there is none.",
+    "president.last": "'President' and that family name, for where the page writes 'the last President'.",
+    "president.party-adjective": "Democratic or Republican.",
+    "president.other-party-adjective": "The adjective of the party that isn't the President's.",
+    "president.name": "The President's full name.",
+    "president.party-one": "Democrat or Republican, from the President's officials row.",
+    "president.vote-percent": "now.winnerShare of every vote cast, as a whole percent.",
+    "president.last-party-one": "The President's own party when after-own-party, the other when after-other-party.",
+    "president.last-party-many": "The same, plural.",
+    "president.other-party-one": "The party that isn't the President's.",
+    "congress.own-party-many": "The President's party, plural.",
+    "congress.other-party-many": "The other party, plural.",
+    "congress.own-chamber": "The chamber the President's party holds; unknown unless the two are split.",
+    "congress.other-chamber": "A chamber the other party holds, the House first; unknown when it holds neither.",
+    "town.name": "The player's place name.",
+    "congress.years-to-election": "Years from today to the next House election."
   },
   "subjects": {
     "B008c:44#25e426c4": "budget-line:highways",
@@ -720,6 +754,465 @@
     {
       "says": "For a county or a town, only if some of its road money really comes from the gas tax. If it doesn't, start at \"If we want more buses.\"",
       "missing": "Whether this government's road money comes from the gas tax."
+    },
+    {
+      "says": "(part)",
+      "at": [
+        "T001:1#b4e5eeec",
+        "T001:4#465c2f88",
+        "T001:19#2b7834ed",
+        "T001:52#8fc5bc6c",
+        "T001:79#12f3eb83",
+        "T001:96#10efe895",
+        "T001:141#b4e09d2c",
+        "T001:157#2eebe822",
+        "T001:162#0647aeba",
+        "T001:216#5077b71a",
+        "T001:218#7f5cd9b6"
+      ],
+      "aside": true
+    },
+    {
+      "says": "(part)",
+      "at": ["T001:20#5ebd6432"],
+      "needs": ["president.beat-sitting"]
+    },
+    {
+      "says": "(part)",
+      "at": ["T001:25#7333705c"],
+      "needs": ["president.after-own-party"]
+    },
+    {
+      "says": "(part)",
+      "at": ["T001:30#9033a1d2"],
+      "needs": ["president.after-other-party"]
+    },
+    {
+      "says": "(part)",
+      "at": ["T001:35#0acfc345"],
+      "needs": ["president.first-term", "president.last-unnamed"]
+    },
+    {
+      "says": "(part)",
+      "at": ["T001:40#c8118f2d"],
+      "needs": ["president.second-term"]
+    },
+    {
+      "says": "(part)",
+      "at": ["T001:53#82a9a946"],
+      "needs": ["president.first-term", "president.won-majority"]
+    },
+    {
+      "says": "(part)",
+      "at": ["T001:59#148a99cc"],
+      "needs": ["president.first-term", "president.won-plurality"]
+    },
+    {
+      "says": "(part)",
+      "at": ["T001:64#1a1ac127"],
+      "needs": ["president.second-term", "president.won-majority"]
+    },
+    {
+      "says": "(part)",
+      "at": ["T001:69#92350191"],
+      "needs": ["president.second-term", "president.won-plurality"]
+    },
+    {
+      "says": "(part)",
+      "at": ["T001:74#61a00941"],
+      "needs": ["president.lost-popular-vote"]
+    },
+    {
+      "says": "(part)",
+      "at": ["T001:80#a874a064"],
+      "needs": ["jobs.up-since-term"]
+    },
+    {
+      "says": "(part)",
+      "at": ["T001:85#29766112"],
+      "needs": ["pay.outran-prices"]
+    },
+    {
+      "says": "(part)",
+      "at": ["T001:91#0726064f"],
+      "needs": ["!jobs.up-since-term", "!pay.outran-prices"]
+    },
+    {
+      "says": "(part)",
+      "at": ["T001:98#d4f1641d"],
+      "needs": ["jobs.down-since-term"]
+    },
+    {
+      "says": "(part)",
+      "at": ["T001:103#0a7923b5"],
+      "needs": ["prices.outran-pay"]
+    },
+    {
+      "says": "(part)",
+      "at": ["T001:142#7a9fb930"],
+      "needs": ["congress.president-has-both"]
+    },
+    {
+      "says": "(part)",
+      "at": ["T001:147#a9ba6829"],
+      "needs": ["congress.other-has-both"]
+    },
+    {
+      "says": "(part)",
+      "at": ["T001:152#0b8d1c7a"],
+      "needs": ["congress.split"]
+    },
+    {
+      "says": "(part)",
+      "at": ["T001:163#6375949c"],
+      "needs": ["president.first-term"]
+    },
+    {
+      "says": "(part)",
+      "at": ["T001:168#40dc89dd"],
+      "needs": ["president.second-term"]
+    },
+    {
+      "says": "(part)",
+      "at": ["T001:45#293cc118"],
+      "waits": "The office the President held just before (factsMadeWith, PRESIDENT_FACT.priorOffice)."
+    },
+    {
+      "says": "(part)",
+      "at": ["T001:108#40f1e837", "T001:130#e6f1a6ba"],
+      "waits": "The President's stands (standsAt) against the law in force."
+    },
+    {
+      "says": "(part)",
+      "at": ["T001:173#5dd57d2b"],
+      "waits": "The day a new term began."
+    },
+    {
+      "says": "the last President",
+      "at": [
+        "T001:22#a4f69d93",
+        "T001:24#fb0c6af9",
+        "T001:28#431893be",
+        "T001:32#fd30f0bb",
+        "T001:34#d26bd309"
+      ],
+      "fills": "president.last"
+    },
+    {
+      "says": "The last President",
+      "at": ["T001:27#4607c44b", "T001:29#3e86a929", "T001:33#7ab5f06c"],
+      "fills": "president.last"
+    },
+    {
+      "says": "last name",
+      "at": [
+        "T001:22#a4f69d93",
+        "T001:23#fbf46f09",
+        "T001:24#fb0c6af9",
+        "T001:27#4607c44b",
+        "T001:28#431893be",
+        "T001:29#3e86a929",
+        "T001:32#fd30f0bb",
+        "T001:33#7ab5f06c"
+      ],
+      "fills": "president.last-family-name"
+    },
+    {
+      "says": "Democrats",
+      "at": ["T001:27#4607c44b", "T001:28#431893be"],
+      "fills": "president.last-party-many"
+    },
+    {
+      "says": "Democrat",
+      "at": ["T001:29#3e86a929"],
+      "fills": "president.last-party-one"
+    },
+    {
+      "says": "Republican",
+      "at": ["T001:32#fd30f0bb", "T001:33#7ab5f06c", "T001:34#d26bd309"],
+      "fills": "president.last-party-one"
+    },
+    {
+      "says": "Democrat",
+      "at": ["T001:32#fd30f0bb", "T001:33#7ab5f06c", "T001:34#d26bd309"],
+      "fills": "president.party-one"
+    },
+    {
+      "says": "Democrats",
+      "at": [
+        "T001:144#d55b4cd3",
+        "T001:145#1f72c9bd",
+        "T001:146#5d205fa4",
+        "T001:154#92eb49bb",
+        "T001:155#4caba722"
+      ],
+      "fills": "congress.own-party-many"
+    },
+    {
+      "says": "Democrat",
+      "at": [
+        "T001:144#d55b4cd3",
+        "T001:149#75e857de",
+        "T001:150#aa4924b3",
+        "T001:151#26c1f940"
+      ],
+      "fills": "president.party-one"
+    },
+    {
+      "says": "Republican",
+      "at": ["T001:144#d55b4cd3"],
+      "fills": "president.other-party-one"
+    },
+    {
+      "says": "Republicans",
+      "at": [
+        "T001:149#75e857de",
+        "T001:150#aa4924b3",
+        "T001:151#26c1f940",
+        "T001:154#92eb49bb",
+        "T001:155#4caba722"
+      ],
+      "fills": "congress.other-party-many"
+    },
+    {
+      "says": "Democratic",
+      "at": ["T001:156#e12f5e3a"],
+      "fills": "president.party-adjective"
+    },
+    {
+      "says": "Republican",
+      "at": ["T001:156#e12f5e3a"],
+      "fills": "president.other-party-adjective"
+    },
+    {
+      "says": "House",
+      "at": ["T001:154#92eb49bb", "T001:155#4caba722", "T001:156#e12f5e3a"],
+      "fills": "congress.own-chamber"
+    },
+    {
+      "says": "Senate",
+      "at": ["T001:154#92eb49bb", "T001:155#4caba722", "T001:156#e12f5e3a"],
+      "fills": "congress.other-chamber"
+    },
+    {
+      "says": "two",
+      "at": ["T001:151#26c1f940"],
+      "fills": "congress.years-to-election"
+    },
+    {
+      "says": "The new President",
+      "at": ["T001:183#0612b045", "T001:184#8317b89c", "T001:185#47eb2337"],
+      "fills": "president.name"
+    },
+    {
+      "says": "the new President",
+      "at": ["T001:186#b57e8282"],
+      "fills": "president.name"
+    },
+    {
+      "says": "The President",
+      "at": ["T001:188#8f9138dc", "T001:189#983de6db"],
+      "fills": "president.name"
+    },
+    {
+      "says": "Last name",
+      "at": [
+        "T001:184#8317b89c",
+        "T001:186#b57e8282",
+        "T001:189#983de6db",
+        "T001:193#77a411e0",
+        "T001:194#9dafcc77"
+      ],
+      "fills": "president.family-name"
+    },
+    {
+      "says": "last name",
+      "at": ["T001:191#9d4ba6ac", "T001:192#ae790290", "T001:195#886a2681"],
+      "fills": "president.family-name"
+    },
+    {
+      "says": "Democrat",
+      "at": ["T001:184#8317b89c", "T001:186#b57e8282"],
+      "fills": "president.party-one"
+    },
+    {
+      "says": "the percent",
+      "at": ["T001:184#8317b89c", "T001:189#983de6db"],
+      "fills": "president.vote-percent"
+    },
+    {
+      "says": "Republicans",
+      "at": ["T001:191#9d4ba6ac"],
+      "fills": "congress.other-party-many"
+    },
+    {
+      "says": "House",
+      "at": ["T001:191#9d4ba6ac"],
+      "fills": "congress.other-chamber"
+    },
+    {
+      "says": "the first thing from part 5",
+      "at": ["T001:185#47eb2337", "T001:186#b57e8282", "T001:191#9d4ba6ac"],
+      "missing": "Which of parts 5 and 6 the President actually said: the pick has to be kept."
+    },
+    {
+      "says": "the thing from part 6",
+      "at": ["T001:192#ae790290"],
+      "missing": "Which of parts 5 and 6 the President actually said: the pick has to be kept."
+    },
+    {
+      "says": "how long",
+      "at": ["T001:194#9dafcc77"],
+      "missing": "How long the speech ran."
+    },
+    {
+      "says": "the town",
+      "at": ["T001:196#3a10a5dd"],
+      "fills": "town.name"
+    },
+    {
+      "says": "If your own town's paper is printing it:",
+      "at": ["T001:196#3a10a5dd"],
+      "needs": ["town.has-paper"]
+    },
+    {
+      "says": "(told)",
+      "at": [
+        "T001:186#b57e8282",
+        "T001:187#85c75292",
+        "T001:190#8e7fb091",
+        "T001:191#9d4ba6ac",
+        "T001:192#ae790290",
+        "T001:193#77a411e0",
+        "T001:194#9dafcc77",
+        "T001:195#886a2681",
+        "T001:196#3a10a5dd"
+      ],
+      "shown": true
+    },
+    {
+      "says": "Don't use the first one-more-line below with this one. It says the same thing.",
+      "at": ["T001:186#b57e8282"],
+      "aside": true
+    },
+    {
+      "says": "New:",
+      "at": [
+        "T001:82#2bd2b448",
+        "T001:83#52168881",
+        "T001:84#4886ab3c",
+        "T001:100#16264609",
+        "T001:101#961ffda9",
+        "T001:102#c50bc578"
+      ],
+      "waits": "The game has first or second term (president.first-term); the page reader can't split this shape yet."
+    },
+    {
+      "says": "Coming back:",
+      "at": [
+        "T001:82#2bd2b448",
+        "T001:83#52168881",
+        "T001:84#4886ab3c",
+        "T001:100#16264609",
+        "T001:101#961ffda9",
+        "T001:102#c50bc578"
+      ],
+      "waits": "The game has first or second term (president.first-term); the page reader can't split this shape yet."
+    },
+    {
+      "says": "Coming back: \"and here I am again.\"",
+      "at": ["T001:94#11e0e36a"],
+      "waits": "The game has first or second term (president.first-term); the page reader can't split this shape yet."
+    },
+    {
+      "says": "Or: that more people do, which is so.",
+      "at": ["T001:193#77a411e0"],
+      "waits": "Which of the two is so (jobs since the term began); the page reader can't split this shape yet."
+    },
+    {
+      "says": "It's all right to leave. You found out where it is, and that's all.",
+      "at": ["B005b:29#80e5585d"],
+      "aside": true
+    },
+    {
+      "says": "If the game doesn't know, this pick isn't there.",
+      "at": ["B005b:53#ed51c96b"],
+      "aside": true
+    },
+    {
+      "says": "They do, and they put a line under the last day. go to DO YOU WANT THEM",
+      "at": ["B005b:55#f2fc62eb"],
+      "goes": "DO YOU WANT THEM"
+    },
+    {
+      "says": "You asked. That's all you did. Nobody finds out.",
+      "at": ["B005b:66#97458721"],
+      "aside": true
+    },
+    {
+      "says": "You asked. That's all you did.",
+      "at": ["B005b:71#3d4ae887"],
+      "aside": true
+    },
+    {
+      "says": "A signature isn't a vote.",
+      "at": ["B005b:78#f57879a0"],
+      "aside": true
+    },
+    {
+      "says": "go to WHAT IT TAKES, in ONE",
+      "at": ["B005b:169#6b8c0d9a"],
+      "goes": "WHAT IT TAKES"
+    },
+    {
+      "says": "mayor",
+      "at": ["B005b:21#859a83cb"],
+      "fills": "race.office-said"
+    },
+    {
+      "says": "town board",
+      "at": ["B005b:21#859a83cb"],
+      "fills": "race.office-said"
+    },
+    {
+      "says": "mayor",
+      "at": ["B005b:25#447a6a08"],
+      "fills": "race.office-said"
+    },
+    {
+      "says": "town board",
+      "at": ["B005b:25#447a6a08"],
+      "fills": "race.office-said"
+    },
+    {
+      "says": "mayor",
+      "at": ["B005b:30#94388d33"],
+      "fills": "race.office-said"
+    },
+    {
+      "says": "town board",
+      "at": ["B005b:30#94388d33"],
+      "fills": "race.office-said"
+    },
+    {
+      "says": "go to DO YOU WANT THEM",
+      "at": ["B005b:48#240f8936"],
+      "goes": "DO YOU WANT THEM"
+    },
+    {
+      "says": "You asked. That's all you ever did. Nobody finds out.",
+      "at": ["B005b:130#936a1430"],
+      "aside": true
+    },
+    {
+      "says": "go to WHAT IT TAKES, in ONE",
+      "at": ["B005b:132#eda7d7ed"],
+      "goes": "WHAT IT TAKES"
+    },
+    {
+      "says": "Show them what you've got.",
+      "at": ["B005b:139#5b8b7399"],
+      "shown": true
     }
   ],
   "cheapRules": [

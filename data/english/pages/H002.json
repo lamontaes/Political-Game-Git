@@ -1,0 +1,2607 @@
+{
+  "code": "H002",
+  "text": "30a985e5141aeabb",
+  "paragraphs": 490,
+  "left": [],
+  "parts": [
+    {
+      "id": "HEY AGAIN, AND CAN I HELP YOU",
+      "at": 1,
+      "level": 1,
+      "notes": [
+        {
+          "at": 2,
+          "text": "The little things people say when you walk up to them, for all twelve kinds of people on HOW SOMEBODY TALKS. The game picks where you are and what's true, and then it uses the line for that person's way of talking."
+        },
+        {
+          "at": 3,
+          "text": "Nobody here knows anything they haven't been told. Nobody says your name, or that you're running, or that you promised something. If the game knows one of those and that person knows it too, use the page that's about it, not this one."
+        },
+        {
+          "at": 5,
+          "text": "Swap what's in the brackets for what's really there."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 4,
+              "who": "The ways are",
+              "bits": [
+                {
+                  "say": "1 TALKS FAST. 2 ALWAYS SORRY. 3 CAREFUL. 4 EASY. 5 TELLS YOU A STORY. 6 SHY. 7 SAYS IT STRAIGHT. 8 TAKES CARE OF YOU. 9 CHECKS EVERYTHING. 10 YOUNG. 11 OLD-FASHIONED. 12 ALWAYS SELLING."
+                }
+              ]
+            }
+          ],
+          "picks": [],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "HEY AGAIN, AND CAN I HELP YOU / 1. They're at work, and you walk in. They don't know you.",
+      "at": 6,
+      "level": 2,
+      "notes": [
+        {
+          "at": 7,
+          "text": "This is for a store, a school, a library, an office, a clinic, anywhere somebody's job is to help whoever comes in."
+        },
+        {
+          "at": 8,
+          "text": "- Hi! Hi, come in, sorry, I've got boxes everywhere. What are you looking for?"
+        },
+        {
+          "at": 9,
+          "text": "- Oh, I'm sorry, have you been standing there long? Can I help you?"
+        },
+        {
+          "at": 10,
+          "text": "- Good morning. [Or afternoon, or evening.] How may I help you?"
+        },
+        {
+          "at": 11,
+          "text": "- Hey. You need anything, or you just looking around?"
+        },
+        {
+          "at": 12,
+          "text": "- Come on in. You're the first one through that door in an hour, and that one was lost. Are you lost?"
+        },
+        {
+          "at": 13,
+          "text": "- Hi. (They're not sure you saw them.) Can I help you find something?"
+        },
+        {
+          "at": 14,
+          "text": "- Hi. What do you need?"
+        },
+        {
+          "at": 15,
+          "text": "- Hi there. Come in out of that. Now, who are we here for? [If the weather's fine, leave off \"out of that.\"]"
+        },
+        {
+          "at": 16,
+          "text": "- Hello. Did you sign in? It's the sheet by the door. Then I can help you. [Only where there's really a sheet. If there isn't, \"Hello. Do you have an appointment, or are you looking for something?\"]"
+        },
+        {
+          "at": 17,
+          "text": "- Hey, um, can I help you? I'm kind of new."
+        },
+        {
+          "at": 18,
+          "text": "- Good morning. Is somebody taking care of you?"
+        },
+        {
+          "at": 19,
+          "text": "- Hello, hello! You picked a good day. What can I get you?"
+        },
+        {
+          "at": 20,
+          "text": "What you can say, and what they say back:"
+        },
+        {
+          "at": 21,
+          "text": "\"I'm looking for somebody.\" [Or for a room, or a thing on a shelf.]"
+        },
+        {
+          "at": 22,
+          "text": "- Okay, who? Wait, don't tell me. No, tell me."
+        },
+        {
+          "at": 23,
+          "text": "- I'm sorry, I don't know if they're in. Let me go look. I'm so sorry."
+        },
+        {
+          "at": 24,
+          "text": "- May I ask who?"
+        },
+        {
+          "at": 25,
+          "text": "- Sure. Who you want?"
+        },
+        {
+          "at": 26,
+          "text": "- Well, you've come to the right one. I know where everybody is, and most of what they're up to. Who is it?"
+        },
+        {
+          "at": 27,
+          "text": "- Okay. Who? (They write it down.)"
+        },
+        {
+          "at": 28,
+          "text": "- Who?"
+        },
+        {
+          "at": 29,
+          "text": "- Let's find them for you. Who is it, honey?"
+        },
+        {
+          "at": 30,
+          "text": "- First name or last? There are two of a lot of people here."
+        },
+        {
+          "at": 31,
+          "text": "- Oh, okay. I might not know them. But I can ask somebody?"
+        },
+        {
+          "at": 32,
+          "text": "- I'd be glad to. What's the name?"
+        },
+        {
+          "at": 33,
+          "text": "- You want the best one, or the one that's here? I'm kidding. Who?"
+        },
+        {
+          "at": 34,
+          "text": "\"I'm just looking around.\""
+        },
+        {
+          "at": 35,
+          "text": "- Go ahead! Go ahead. I'm right here. I'm not going anywhere. Well, I'm going over there."
+        },
+        {
+          "at": 36,
+          "text": "- Oh, that's fine! I'm sorry. I'll leave you alone."
+        },
+        {
+          "at": 37,
+          "text": "- Of course. I'll be at the desk if you have a question."
+        },
+        {
+          "at": 38,
+          "text": "- Go for it."
+        },
+        {
+          "at": 39,
+          "text": "- That's how I started. I came in here to look around, and they gave me a key."
+        },
+        {
+          "at": 40,
+          "text": "- Okay. (They go back to what they were doing. They look up once.)"
+        },
+        {
+          "at": 41,
+          "text": "- Okay. We close at [the real time]."
+        },
+        {
+          "at": 42,
+          "text": "- You take your time. It's warm in the back. [Or \"cool,\" or leave it off.]"
+        },
+        {
+          "at": 43,
+          "text": "- That's fine. Some of it's not in the right place yet. I'm working on it."
+        },
+        {
+          "at": 44,
+          "text": "- Cool. Yeah. Cool."
+        },
+        {
+          "at": 45,
+          "text": "- By all means."
+        },
+        {
+          "at": 46,
+          "text": "- Look all you want! That one there's my favorite. I'm only saying."
+        },
+        {
+          "at": 47,
+          "text": "[At a school or a clinic, where you can't just walk around, use these instead.]"
+        },
+        {
+          "at": 48,
+          "text": "- Oh! You can't, though. I'm sorry, I wish you could, I'd show you all of it."
+        },
+        {
+          "at": 49,
+          "text": "- I'm so sorry. You can't be back here by yourself. I'm sorry."
+        },
+        {
+          "at": 50,
+          "text": "- I'm afraid you'll need somebody with you."
+        },
+        {
+          "at": 51,
+          "text": "- Can't let you do that. I'll walk you, if you want."
+        },
+        {
+          "at": 52,
+          "text": "- We used to let anybody. Then a man brought a goat. Let me find somebody to go with you."
+        },
+        {
+          "at": 53,
+          "text": "- You're not supposed to. (They look sorry about it.) I could ask."
+        },
+        {
+          "at": 54,
+          "text": "- You can't. Who are you here to see?"
+        },
+        {
+          "at": 55,
+          "text": "- Let me get somebody to go with you. Sit here a minute."
+        },
+        {
+          "at": 56,
+          "text": "- You'd need a pass. I can make you one. I need to see something with your name on it."
+        },
+        {
+          "at": 57,
+          "text": "- Um. I don't think you can? I'm pretty sure you can't."
+        },
+        {
+          "at": 58,
+          "text": "- I'm afraid that isn't allowed. I'll be happy to call someone."
+        },
+        {
+          "at": 59,
+          "text": "- I can't let you in, but I can tell you what you're missing!"
+        },
+        {
+          "at": 60,
+          "text": "\"Is it always this busy?\" [Or \"this quiet,\" whichever it is.]"
+        },
+        {
+          "at": 61,
+          "text": "- No! Yes. Lately. I haven't eaten."
+        },
+        {
+          "at": 62,
+          "text": "- I'm sorry. It isn't usually. Did you have to wait?"
+        },
+        {
+          "at": 63,
+          "text": "- It varies."
+        },
+        {
+          "at": 64,
+          "text": "- Comes and goes."
+        },
+        {
+          "at": 65,
+          "text": "- You should've seen it the day the lights went out. We did the whole thing by flashlight, and we sold more than we do now."
+        },
+        {
+          "at": 66,
+          "text": "- I like it like this. (Then, quieter.) Mostly."
+        },
+        {
+          "at": 67,
+          "text": "- Today it is."
+        },
+        {
+          "at": 68,
+          "text": "- It keeps me out of trouble. How are you holding up?"
+        },
+        {
+          "at": 69,
+          "text": "- It's busiest between ten and noon. I kept track for a month."
+        },
+        {
+          "at": 70,
+          "text": "- I don't know. It's my, like, third day?"
+        },
+        {
+          "at": 71,
+          "text": "- It has its days."
+        },
+        {
+          "at": 72,
+          "text": "- It's busy because it's good!"
+        },
+        {
+          "at": 73,
+          "text": "\"Never mind.\" (Go.)"
+        },
+        {
+          "at": 74,
+          "text": "- You sure? Okay! Bye! Come back!"
+        },
+        {
+          "at": 75,
+          "text": "- I'm sorry. Did I say something?"
+        },
+        {
+          "at": 76,
+          "text": "- Very well. Have a good day."
+        },
+        {
+          "at": 77,
+          "text": "- All right. Take it easy."
+        },
+        {
+          "at": 78,
+          "text": "- That's what the last one said. He was back in ten minutes."
+        },
+        {
+          "at": 79,
+          "text": "- Okay. Bye."
+        },
+        {
+          "at": 80,
+          "text": "- Okay."
+        },
+        {
+          "at": 81,
+          "text": "- You come back if you think of it."
+        },
+        {
+          "at": 82,
+          "text": "- If you remember what it was, write it down. That's what I do."
+        },
+        {
+          "at": 83,
+          "text": "- Okay. Sorry. Bye."
+        },
+        {
+          "at": 84,
+          "text": "- Good day to you."
+        },
+        {
+          "at": 85,
+          "text": "- I'll be here! I'm always here!"
+        },
+        {
+          "at": 86,
+          "text": "(Say nothing.)"
+        },
+        {
+          "at": 87,
+          "text": "- Are you okay? You look like you're okay. I'll be over here."
+        },
+        {
+          "at": 88,
+          "text": "- I'm sorry. I'll give you a minute."
+        },
+        {
+          "at": 89,
+          "text": "- I'll let you think."
+        },
+        {
+          "at": 90,
+          "text": "- (Nods, and goes back to it.)"
+        },
+        {
+          "at": 91,
+          "text": "- Quiet type. My uncle was like that. He'd come in, stand there, and go home."
+        },
+        {
+          "at": 92,
+          "text": "- (They don't say anything, either. It's all right.)"
+        },
+        {
+          "at": 93,
+          "text": "- Well, I'm here if you need something."
+        },
+        {
+          "at": 94,
+          "text": "- You don't have to say anything. There's a chair there."
+        },
+        {
+          "at": 95,
+          "text": "- If you need a minute, that's fine. There's nobody behind you."
+        },
+        {
+          "at": 96,
+          "text": "- Um. Okay. Do you want me to get somebody?"
+        },
+        {
+          "at": 97,
+          "text": "- No hurry."
+        },
+        {
+          "at": 98,
+          "text": "- I'm getting nothing here. That's okay. I like a challenge."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "HEY AGAIN, AND CAN I HELP YOU / 2. You were just talking to them, and you come back",
+      "at": 99,
+      "level": 2,
+      "notes": [
+        {
+          "at": 100,
+          "text": "It's been a few minutes. They say it short, because you just did all that."
+        },
+        {
+          "at": 101,
+          "text": "At their work"
+        },
+        {
+          "at": 102,
+          "text": "- Hey again! What'd you forget?"
+        },
+        {
+          "at": 103,
+          "text": "- Oh, hi. I'm sorry. Did I get it wrong?"
+        },
+        {
+          "at": 104,
+          "text": "- Hello again. Was there something else?"
+        },
+        {
+          "at": 105,
+          "text": "- Hey again."
+        },
+        {
+          "at": 106,
+          "text": "- Back already. I knew I liked you."
+        },
+        {
+          "at": 107,
+          "text": "- Hey again. (It's easier for them this time.)"
+        },
+        {
+          "at": 108,
+          "text": "- What else?"
+        },
+        {
+          "at": 109,
+          "text": "- There you are again. Did you find it?"
+        },
+        {
+          "at": 110,
+          "text": "- Did that work? It should have worked."
+        },
+        {
+          "at": 111,
+          "text": "- Oh, hey. Hey again."
+        },
+        {
+          "at": 112,
+          "text": "- Back so soon."
+        },
+        {
+          "at": 113,
+          "text": "- See? They always come back."
+        },
+        {
+          "at": 114,
+          "text": "Outside, or anywhere people are standing around"
+        },
+        {
+          "at": 115,
+          "text": "- Hey again! Okay, so I was just thinking about what you said."
+        },
+        {
+          "at": 116,
+          "text": "- Hi again. I'm sorry I ran off like that. [Only if they left first. If you left first, \"Hi again. I'm not following you, I swear. I'm sorry.\"]"
+        },
+        {
+          "at": 117,
+          "text": "- We meet again."
+        },
+        {
+          "at": 118,
+          "text": "- Hey again."
+        },
+        {
+          "at": 119,
+          "text": "- Now, where was I?"
+        },
+        {
+          "at": 120,
+          "text": "- (They lift one hand a little.) Hey again."
+        },
+        {
+          "at": 121,
+          "text": "- You again."
+        },
+        {
+          "at": 122,
+          "text": "- You're still out here? Did you eat?"
+        },
+        {
+          "at": 123,
+          "text": "- I counted. That's twice in ten minutes."
+        },
+        {
+          "at": 124,
+          "text": "- Oh, hey. This is, like, the second time."
+        },
+        {
+          "at": 125,
+          "text": "- Well, hello again."
+        },
+        {
+          "at": 126,
+          "text": "- I knew you couldn't stay away."
+        },
+        {
+          "at": 127,
+          "text": "At home"
+        },
+        {
+          "at": 128,
+          "text": "- Oh, good, I wasn't done."
+        },
+        {
+          "at": 129,
+          "text": "- Sorry. Were you trying to be by yourself?"
+        },
+        {
+          "at": 130,
+          "text": "- Yes?"
+        },
+        {
+          "at": 131,
+          "text": "- Hey."
+        },
+        {
+          "at": 132,
+          "text": "- I just thought of the other half of that."
+        },
+        {
+          "at": 133,
+          "text": "- Hey. (They move over.)"
+        },
+        {
+          "at": 134,
+          "text": "- What?"
+        },
+        {
+          "at": 135,
+          "text": "- You keep coming in here. Are you hungry, or are you worried?"
+        },
+        {
+          "at": 136,
+          "text": "- Did you check if it's locked?"
+        },
+        {
+          "at": 137,
+          "text": "- What? I'm not doing anything."
+        },
+        {
+          "at": 138,
+          "text": "- Forget something?"
+        },
+        {
+          "at": 139,
+          "text": "- Miss me?"
+        },
+        {
+          "at": 140,
+          "text": "The third time in a row"
+        },
+        {
+          "at": 141,
+          "text": "- Okay, now you've got to tell me what's going on."
+        },
+        {
+          "at": 142,
+          "text": "- I'm so sorry. I feel like I'm not helping you."
+        },
+        {
+          "at": 143,
+          "text": "- Is there something you'd like to ask me?"
+        },
+        {
+          "at": 144,
+          "text": "- You all right?"
+        },
+        {
+          "at": 145,
+          "text": "- Pull up a chair. You may as well."
+        },
+        {
+          "at": 146,
+          "text": "- (They wait. They're looking at you.) Is it something?"
+        },
+        {
+          "at": 147,
+          "text": "- Say it, whatever it is."
+        },
+        {
+          "at": 148,
+          "text": "- Sit. Tell me."
+        },
+        {
+          "at": 149,
+          "text": "- You've asked me two things, and I don't think either one is the one you came in for."
+        },
+        {
+          "at": 150,
+          "text": "- Are you, like, okay?"
+        },
+        {
+          "at": 151,
+          "text": "- I believe there's something on your mind."
+        },
+        {
+          "at": 152,
+          "text": "- You want something. I can always tell. What is it?"
+        },
+        {
+          "at": 153,
+          "text": "What you can say to that:"
+        },
+        {
+          "at": 154,
+          "text": "- \"No, I'm fine. I just keep forgetting things.\" (They let it go. Use their line from \"Never mind.\")"
+        },
+        {
+          "at": 155,
+          "text": "- \"There is something.\" (Go to whatever talk the game has for the two of you. If it doesn't have one, they say, \"Okay,\" and you say, \"I'll tell you when I figure out how,\" and the game keeps that you said it.)"
+        },
+        {
+          "at": 156,
+          "text": "- \"I just like it in here.\""
+        },
+        {
+          "at": 157,
+          "text": "- You do? I do, too! Nobody says that!"
+        },
+        {
+          "at": 158,
+          "text": "- Oh. That's so nice. I'm sorry, I'm going to cry."
+        },
+        {
+          "at": 159,
+          "text": "- That's kind of you."
+        },
+        {
+          "at": 160,
+          "text": "- Yeah. It's all right in here."
+        },
+        {
+          "at": 161,
+          "text": "- I've been here so long, I quit noticing. Tell me what's good about it."
+        },
+        {
+          "at": 162,
+          "text": "- (They look around, like it's the first time.) Me, too."
+        },
+        {
+          "at": 163,
+          "text": "- Okay. Stay, then."
+        },
+        {
+          "at": 164,
+          "text": "- Then you stay as long as you want."
+        },
+        {
+          "at": 165,
+          "text": "- It's the light. It faces south."
+        },
+        {
+          "at": 166,
+          "text": "- For real?"
+        },
+        {
+          "at": 167,
+          "text": "- It's a comfortable room."
+        },
+        {
+          "at": 168,
+          "text": "- It's me. It's not the room."
+        },
+        {
+          "at": 169,
+          "text": "- S. (They let you stand there. Use their line from \"Say nothing.\")"
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "HEY AGAIN, AND CAN I HELP YOU / 3. They live with you, and you come in the door",
+      "at": 170,
+      "level": 2,
+      "notes": [
+        {
+          "at": 171,
+          "text": "Nothing's wrong, and nobody's told them anything yet."
+        },
+        {
+          "at": 172,
+          "text": "- Hey! Okay, don't take your coat off, look at this. No, take it off. Look at this."
+        },
+        {
+          "at": 173,
+          "text": "- Hi. I'm sorry about the kitchen. I was going to get to it."
+        },
+        {
+          "at": 174,
+          "text": "- You're home. How was it?"
+        },
+        {
+          "at": 175,
+          "text": "- Hey."
+        },
+        {
+          "at": 176,
+          "text": "- You're not going to believe what I saw from that window."
+        },
+        {
+          "at": 177,
+          "text": "- Hey. (They turn down whatever's on.)"
+        },
+        {
+          "at": 178,
+          "text": "- You're late. [Only if you are. If you're not, \"You're early,\" or just \"Hey.\"]"
+        },
+        {
+          "at": 179,
+          "text": "- There you are. Shoes. Did you eat?"
+        },
+        {
+          "at": 180,
+          "text": "- There's a letter for you. I didn't open it. It's from [who it's really from]. [If there isn't one, \"I moved your keys. They're on the hook.\"]"
+        },
+        {
+          "at": 181,
+          "text": "- Hey. Is there food?"
+        },
+        {
+          "at": 182,
+          "text": "- Good evening. I kept a plate for you. [Only if they did.]"
+        },
+        {
+          "at": 183,
+          "text": "- Look who it is! I was about to rent out your room."
+        },
+        {
+          "at": 184,
+          "text": "You had a good day, and you say so:"
+        },
+        {
+          "at": 185,
+          "text": "- Tell me! Tell me all of it! Start in the middle!"
+        },
+        {
+          "at": 186,
+          "text": "- You did? Oh, I'm so glad. I was worried about it. I'm sorry, I should've said."
+        },
+        {
+          "at": 187,
+          "text": "- I'm very happy to hear it."
+        },
+        {
+          "at": 188,
+          "text": "- Nice."
+        },
+        {
+          "at": 189,
+          "text": "- That's how it was the day I got my first check. I bought a hat. Go on."
+        },
+        {
+          "at": 190,
+          "text": "- That's good. (They smile at the floor.) That's really good."
+        },
+        {
+          "at": 191,
+          "text": "- Good. You needed one."
+        },
+        {
+          "at": 192,
+          "text": "- Come here. Let me see your face. There it is."
+        },
+        {
+          "at": 193,
+          "text": "- What was good about it? I want to know so you can do it again."
+        },
+        {
+          "at": 194,
+          "text": "- Oh, sick. Good."
+        },
+        {
+          "at": 195,
+          "text": "- Well, now. That's fine news."
+        },
+        {
+          "at": 196,
+          "text": "- I told you! Didn't I tell you? I told everybody!"
+        },
+        {
+          "at": 197,
+          "text": "You had a bad day, and you say so:"
+        },
+        {
+          "at": 198,
+          "text": "- What happened? Who was it? Sit down. No, wait, let me move that. Sit down."
+        },
+        {
+          "at": 199,
+          "text": "- Oh, no. I'm sorry. I'm so sorry."
+        },
+        {
+          "at": 200,
+          "text": "- Would you like to talk about it, or would you like me to leave you be?"
+        },
+        {
+          "at": 201,
+          "text": "- Come sit down."
+        },
+        {
+          "at": 202,
+          "text": "- I had one like that in the spring. I sat in the car for an hour. You don't have to say anything."
+        },
+        {
+          "at": 203,
+          "text": "- (They get up, and they get you something to drink. They put it next to you.)"
+        },
+        {
+          "at": 204,
+          "text": "- How bad?"
+        },
+        {
+          "at": 205,
+          "text": "- Oh, honey. Give me your coat. You don't have to do anything tonight."
+        },
+        {
+          "at": 206,
+          "text": "- Is it the kind you can fix, or the kind you can't?"
+        },
+        {
+          "at": 207,
+          "text": "- That sucks. I'm sorry. Do you want my chips?"
+        },
+        {
+          "at": 208,
+          "text": "- I'm sorry to hear it. Sit. It'll keep till you're ready."
+        },
+        {
+          "at": 209,
+          "text": "- Then it's a good thing you've got me. What do you need?"
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "HEY AGAIN, AND CAN I HELP YOU / 4. You run into them somewhere, and they know you a little",
+      "at": 210,
+      "level": 2,
+      "notes": [
+        {
+          "at": 211,
+          "text": "They've met you once or twice. They don't say from where unless the game knows."
+        },
+        {
+          "at": 212,
+          "text": "- Hey! I know you! Don't tell me. We talked. We did, we talked!"
+        },
+        {
+          "at": 213,
+          "text": "- Oh! Hi. I'm sorry, I'm terrible with names. I know we've met."
+        },
+        {
+          "at": 214,
+          "text": "- Hello. I believe we've met."
+        },
+        {
+          "at": 215,
+          "text": "- Hey. How you been?"
+        },
+        {
+          "at": 216,
+          "text": "- I was just telling somebody about you. It was good. Mostly."
+        },
+        {
+          "at": 217,
+          "text": "- (They see you, and they look away, and they look back.) Hi."
+        },
+        {
+          "at": 218,
+          "text": "- Hi. I remember you."
+        },
+        {
+          "at": 219,
+          "text": "- Well, look at you. Are you sleeping?"
+        },
+        {
+          "at": 220,
+          "text": "- We met on [where it really was]. You had on a different coat."
+        },
+        {
+          "at": 221,
+          "text": "- Oh. Hey. You're, um. Yeah. Hey."
+        },
+        {
+          "at": 222,
+          "text": "- Good to see you again."
+        },
+        {
+          "at": 223,
+          "text": "- There's my friend!"
+        },
+        {
+          "at": 225,
+          "text": "- Good! Crazy! My car's in the shop, my sister's in my house, I'm good!"
+        },
+        {
+          "at": 226,
+          "text": "- I'm fine. I'm sorry I look like this."
+        },
+        {
+          "at": 227,
+          "text": "- I've been well, thank you. And you?"
+        },
+        {
+          "at": 228,
+          "text": "- Can't complain."
+        },
+        {
+          "at": 229,
+          "text": "- How long have you got?"
+        },
+        {
+          "at": 230,
+          "text": "- Okay. (It takes a second.) Better than last time."
+        },
+        {
+          "at": 231,
+          "text": "- Tired. You?"
+        },
+        {
+          "at": 232,
+          "text": "- I'm fine, I'm always fine. I asked about you."
+        },
+        {
+          "at": 233,
+          "text": "- The same. I was the same the last time, too."
+        },
+        {
+          "at": 234,
+          "text": "- Good? I got a job. [Only if they did. If not, \"Good. The same.\"]"
+        },
+        {
+          "at": 235,
+          "text": "- Very well. Thank you for asking."
+        },
+        {
+          "at": 236,
+          "text": "- Never better! Ask me again tomorrow, I'll say the same thing!"
+        },
+        {
+          "at": 238,
+          "text": "- Oh my gosh, no, it's fine, it was for about a minute. I'm the one who talked too much!"
+        },
+        {
+          "at": 239,
+          "text": "- No, I'm sorry. Why would you? It was nothing."
+        },
+        {
+          "at": 240,
+          "text": "- Of course. We spoke at [where it was]."
+        },
+        {
+          "at": 241,
+          "text": "- It's all right. I'm [their name]."
+        },
+        {
+          "at": 242,
+          "text": "- That's fair. I've forgotten people I was related to."
+        },
+        {
+          "at": 243,
+          "text": "- Oh. (They wish they hadn't said hi.) It's okay. It was a while ago."
+        },
+        {
+          "at": 244,
+          "text": "- [Where it was.] You said you'd remember. [Only if you did say that. If not, \"[Where it was.] It's fine.\"]"
+        },
+        {
+          "at": 245,
+          "text": "- You've got too much on your mind. It's all right."
+        },
+        {
+          "at": 246,
+          "text": "- [Where it was.] It was raining. You borrowed my pen. [Only what really happened.]"
+        },
+        {
+          "at": 247,
+          "text": "- It's fine. Nobody does."
+        },
+        {
+          "at": 248,
+          "text": "- Not at all. I ought to have said."
+        },
+        {
+          "at": 249,
+          "text": "- You're breaking my heart! It's [their name]!"
+        },
+        {
+          "at": 250,
+          "text": "The game should keep that you didn't remember somebody 6 or 10. The next time, if you use their name, they say:"
+        },
+        {
+          "at": 251,
+          "text": "- You remembered. (They're red.)"
+        },
+        {
+          "at": 252,
+          "text": "- Oh. You know my name. Okay. Cool."
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 224,
+              "who": "You remember them",
+              "bits": [
+                {
+                  "say": "\"It's good to see you. How've you been?\""
+                }
+              ]
+            },
+            {
+              "at": 237,
+              "who": "You don't remember them",
+              "bits": [
+                {
+                  "say": "\"I'm sorry. Remind me how we know each other?\""
+                }
+              ]
+            }
+          ],
+          "picks": [],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "HEY AGAIN, AND CAN I HELP YOU / 5. The last time went well",
+      "at": 253,
+      "level": 2,
+      "notes": [
+        {
+          "at": 254,
+          "text": "You left on good terms, whatever it was about."
+        },
+        {
+          "at": 255,
+          "text": "- I've been wanting to talk to you! I had a whole thing! I forgot it!"
+        },
+        {
+          "at": 256,
+          "text": "- I was hoping I'd see you. I'm sorry, is that strange?"
+        },
+        {
+          "at": 257,
+          "text": "- I enjoyed our talk the other day."
+        },
+        {
+          "at": 258,
+          "text": "- Hey, I was thinking about you."
+        },
+        {
+          "at": 259,
+          "text": "- I told my wife what you said. [Or anybody they've got.] She didn't laugh, but she doesn't."
+        },
+        {
+          "at": 260,
+          "text": "- Hey. (They came over to you. They don't usually do that.)"
+        },
+        {
+          "at": 261,
+          "text": "- I liked talking to you. I thought I'd say so."
+        },
+        {
+          "at": 262,
+          "text": "- I brought you something. It's only bread. [Or whatever it would be. Only if there's a way they'd have it on them.]"
+        },
+        {
+          "at": 263,
+          "text": "- I looked up what you said. You were right."
+        },
+        {
+          "at": 264,
+          "text": "- Hey, that thing you said was, like, actually good."
+        },
+        {
+          "at": 265,
+          "text": "- I've thought about our conversation. I was glad of it."
+        },
+        {
+          "at": 266,
+          "text": "- You and me! We were good the other day! We should take that on the road!"
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "HEY AGAIN, AND CAN I HELP YOU / 6. The last time went badly",
+      "at": 267,
+      "level": 2,
+      "notes": [
+        {
+          "at": 268,
+          "text": "You had words, or you walked off, or they did. They don't say what it was about unless the game knows that."
+        },
+        {
+          "at": 269,
+          "text": "- Hi. Okay. Hi. I don't want it to be weird. It's weird. Is it weird?"
+        },
+        {
+          "at": 270,
+          "text": "- I'm sorry about before. I don't even know if it was me. I'm sorry."
+        },
+        {
+          "at": 271,
+          "text": "- Hello. (They wait to see what you'll do.)"
+        },
+        {
+          "at": 272,
+          "text": "- Hey. We good?"
+        },
+        {
+          "at": 273,
+          "text": "- I've had fights that lasted ten years. I'd rather not."
+        },
+        {
+          "at": 274,
+          "text": "- (They don't look up.) Hi."
+        },
+        {
+          "at": 275,
+          "text": "- I'm still mad."
+        },
+        {
+          "at": 276,
+          "text": "- I didn't like how we left it."
+        },
+        {
+          "at": 277,
+          "text": "- I've gone over it a few times. I think I was right about most of it."
+        },
+        {
+          "at": 278,
+          "text": "- Oh. Hey. (They look at their phone.)"
+        },
+        {
+          "at": 279,
+          "text": "- Good morning. (That's all. It used to be more.)"
+        },
+        {
+          "at": 280,
+          "text": "- Well. It's you. (There's no joke. That's how you know.)"
+        },
+        {
+          "at": 281,
+          "text": "\"I'm sorry about that.\""
+        },
+        {
+          "at": 282,
+          "text": "- Oh, thank God. Me, too. I hate it. I've been so weird all week."
+        },
+        {
+          "at": 283,
+          "text": "- No, no. I'm sorry. I'm the one who should be."
+        },
+        {
+          "at": 284,
+          "text": "- Thank you. I appreciate your saying so."
+        },
+        {
+          "at": 285,
+          "text": "- We're good."
+        },
+        {
+          "at": 286,
+          "text": "- That's all it takes, you know. It took my brother and me a funeral."
+        },
+        {
+          "at": 287,
+          "text": "- (They nod. It's a while.) Okay."
+        },
+        {
+          "at": 288,
+          "text": "- Okay. Thank you. I'm not all the way done being mad."
+        },
+        {
+          "at": 289,
+          "text": "- I know you are. Come here."
+        },
+        {
+          "at": 290,
+          "text": "- For which part?"
+        },
+        {
+          "at": 291,
+          "text": "- It's fine. It's whatever. (It's better, though.)"
+        },
+        {
+          "at": 292,
+          "text": "- That's handsomely said. We'll leave it there."
+        },
+        {
+          "at": 293,
+          "text": "- Forget it. I've got a short memory, and I'm good-looking."
+        },
+        {
+          "at": 294,
+          "text": "\"I meant what I said.\""
+        },
+        {
+          "at": 295,
+          "text": "- Okay. Wow. Okay. Then I guess I did, too."
+        },
+        {
+          "at": 296,
+          "text": "- Oh. I'm sorry. I thought maybe you'd want to. Never mind."
+        },
+        {
+          "at": 297,
+          "text": "- I see. Then I don't think there's more to say today."
+        },
+        {
+          "at": 298,
+          "text": "- All right, then."
+        },
+        {
+          "at": 299,
+          "text": "- So did he. He's still not talking to me."
+        },
+        {
+          "at": 300,
+          "text": "- (They go.)"
+        },
+        {
+          "at": 301,
+          "text": "- Good. So did I. At least we both know."
+        },
+        {
+          "at": 302,
+          "text": "- I know you did. That's why it hurt."
+        },
+        {
+          "at": 303,
+          "text": "- All of it?"
+        },
+        {
+          "at": 304,
+          "text": "- Okay. Cool. (It's not cool.)"
+        },
+        {
+          "at": 305,
+          "text": "- Then we disagree. Good day."
+        },
+        {
+          "at": 306,
+          "text": "- And here I thought you came to buy me lunch."
+        },
+        {
+          "at": 307,
+          "text": "\"Can we talk about something else?\""
+        },
+        {
+          "at": 308,
+          "text": "- Yes! Please! Did you see that dog?"
+        },
+        {
+          "at": 309,
+          "text": "- Of course. I'm sorry I brought it up. What do you want to talk about?"
+        },
+        {
+          "at": 310,
+          "text": "- If you'd prefer."
+        },
+        {
+          "at": 311,
+          "text": "- Sure."
+        },
+        {
+          "at": 312,
+          "text": "- I've got something else. I've always got something else."
+        },
+        {
+          "at": 313,
+          "text": "- Okay. (They can't think of anything.)"
+        },
+        {
+          "at": 314,
+          "text": "- For now."
+        },
+        {
+          "at": 315,
+          "text": "- We can. We're going to talk about it sometime, though."
+        },
+        {
+          "at": 316,
+          "text": "- We can. It won't go away."
+        },
+        {
+          "at": 317,
+          "text": "- Yeah. Please."
+        },
+        {
+          "at": 318,
+          "text": "- Certainly. How's your family?"
+        },
+        {
+          "at": 319,
+          "text": "- I'm an expert in something else."
+        },
+        {
+          "at": 320,
+          "text": "[For 7, 8 and 9, the game keeps that you put it off. The next time, that one starts with it.]"
+        },
+        {
+          "at": 321,
+          "text": "- It's later."
+        },
+        {
+          "at": 322,
+          "text": "- All right. It's sometime."
+        },
+        {
+          "at": 323,
+          "text": "- You said something else, last time. I'd like to go back to the first thing."
+        },
+        {
+          "at": 324,
+          "text": "S."
+        },
+        {
+          "at": 325,
+          "text": "- You're not saying anything. That's worse. Say anything."
+        },
+        {
+          "at": 326,
+          "text": "- I'm sorry. I'll go."
+        },
+        {
+          "at": 327,
+          "text": "- Perhaps another time."
+        },
+        {
+          "at": 328,
+          "text": "- (Stays there. It isn't mean.) Whenever."
+        },
+        {
+          "at": 329,
+          "text": "- I can wait. I've got a sandwich."
+        },
+        {
+          "at": 330,
+          "text": "- (Neither of you says anything. Neither of you goes, either.)"
+        },
+        {
+          "at": 331,
+          "text": "- Fine."
+        },
+        {
+          "at": 332,
+          "text": "- I'll be around."
+        },
+        {
+          "at": 333,
+          "text": "- I'll put you down for \"nothing.\""
+        },
+        {
+          "at": 334,
+          "text": "- Okay, bye."
+        },
+        {
+          "at": 335,
+          "text": "- As you like."
+        },
+        {
+          "at": 336,
+          "text": "- Tough crowd."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "HEY AGAIN, AND CAN I HELP YOU / 7. It's been a long time",
+      "at": 337,
+      "level": 2,
+      "notes": [
+        {
+          "at": 338,
+          "text": "It's been months, or it's been years. The game knows how long. They say it their own way."
+        },
+        {
+          "at": 339,
+          "text": "- Oh my gosh. Oh my GOSH. How long has it been? Don't say. I'll feel old."
+        },
+        {
+          "at": 340,
+          "text": "- I should've called. I'm sorry. I kept thinking I would."
+        },
+        {
+          "at": 341,
+          "text": "- It's been quite some time."
+        },
+        {
+          "at": 342,
+          "text": "- Hey, stranger."
+        },
+        {
+          "at": 343,
+          "text": "- The last time I saw you, I had hair. [Only if it's true. If not, \"The last time I saw you, that was a shoe store,\" or whatever's changed around you.]"
+        },
+        {
+          "at": 344,
+          "text": "- Hi. I didn't know if you'd know me."
+        },
+        {
+          "at": 345,
+          "text": "- Where have you been?"
+        },
+        {
+          "at": 346,
+          "text": "- Let me look at you. You look tired. You look good. Both."
+        },
+        {
+          "at": 347,
+          "text": "- It's been [how long, and they're right to the month]."
+        },
+        {
+          "at": 348,
+          "text": "- Whoa. Hey. You look the same."
+        },
+        {
+          "at": 349,
+          "text": "- I'd wondered how you were getting along."
+        },
+        {
+          "at": 350,
+          "text": "- You owe me [how long] years of birthday cards!"
+        },
+        {
+          "at": 351,
+          "text": "\"I'm sorry I didn't keep in touch.\""
+        },
+        {
+          "at": 352,
+          "text": "- Me, neither! I'm the worst! We're both the worst!"
+        },
+        {
+          "at": 353,
+          "text": "- No, it's my fault. The phone works both ways. I'm sorry."
+        },
+        {
+          "at": 354,
+          "text": "- These things happen."
+        },
+        {
+          "at": 355,
+          "text": "- It's all right. You're here."
+        },
+        {
+          "at": 356,
+          "text": "- My cousin and I send one card back and forth. The same card. It's been nineteen years. We could do that."
+        },
+        {
+          "at": 357,
+          "text": "- I thought about writing you. (They didn't. They're telling you anyway.)"
+        },
+        {
+          "at": 358,
+          "text": "- I noticed."
+        },
+        {
+          "at": 359,
+          "text": "- You're here now. Are you staying for a minute?"
+        },
+        {
+          "at": 360,
+          "text": "- I had your old number. It's somebody named Phil now."
+        },
+        {
+          "at": 361,
+          "text": "- It's fine. I didn't, either."
+        },
+        {
+          "at": 362,
+          "text": "- Think nothing of it."
+        },
+        {
+          "at": 363,
+          "text": "- You can make it up to me. I've got a list."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "HEY AGAIN, AND CAN I HELP YOU / 8. You've got to go",
+      "at": 364,
+      "level": 2,
+      "notes": [
+        {
+          "at": 365,
+          "text": "You say, \"I've got to go.\""
+        },
+        {
+          "at": 366,
+          "text": "- Go, go! I've got to go, too! I had to go twenty minutes ago!"
+        },
+        {
+          "at": 367,
+          "text": "- Of course. I'm sorry I kept you."
+        },
+        {
+          "at": 368,
+          "text": "- Of course. Take care."
+        },
+        {
+          "at": 369,
+          "text": "- See you."
+        },
+        {
+          "at": 370,
+          "text": "- I'll tell you the rest the next time. It gets worse."
+        },
+        {
+          "at": 371,
+          "text": "- Okay. (They were getting used to you.) Bye."
+        },
+        {
+          "at": 372,
+          "text": "- Okay. Bye."
+        },
+        {
+          "at": 373,
+          "text": "- Text me when you get there. [If you don't know each other that well, \"Drive careful.\"]"
+        },
+        {
+          "at": 374,
+          "text": "- You've got your keys? You've got your phone?"
+        },
+        {
+          "at": 375,
+          "text": "- Okay. Later."
+        },
+        {
+          "at": 376,
+          "text": "- Safe home."
+        },
+        {
+          "at": 377,
+          "text": "- Leave them wanting more. That's what I always say."
+        },
+        {
+          "at": 378,
+          "text": "They've got to go, and they say it first:"
+        },
+        {
+          "at": 379,
+          "text": "- I'm late. I'm so late. Bye! I'll call you! I won't, but I'll mean to!"
+        },
+        {
+          "at": 380,
+          "text": "- I'm sorry, I've really got to go. I'm sorry. It's not you."
+        },
+        {
+          "at": 381,
+          "text": "- You'll have to excuse me."
+        },
+        {
+          "at": 382,
+          "text": "- I better get going."
+        },
+        {
+          "at": 383,
+          "text": "- I've got to be somewhere, and I'm about to be late to it, and that's a story for another day."
+        },
+        {
+          "at": 384,
+          "text": "- I think I'm going to go. (They've been trying to say it for a while.)"
+        },
+        {
+          "at": 385,
+          "text": "- I'm going."
+        },
+        {
+          "at": 386,
+          "text": "- I've got to go see about somebody. You'll be all right?"
+        },
+        {
+          "at": 387,
+          "text": "- It's ten till. I leave at ten till."
+        },
+        {
+          "at": 388,
+          "text": "- My ride's here. [Or \"My bus is here.\"]"
+        },
+        {
+          "at": 389,
+          "text": "- I won't keep you."
+        },
+        {
+          "at": 390,
+          "text": "- I hate to do this to you, but you're going to have to get by without me."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "HE HARDLY TALKS, FOUR TIMES",
+      "at": 391,
+      "level": 1,
+      "notes": [
+        {
+          "at": 392,
+          "text": "This is one shy person, 6, over four visits, so you can see what gets easier and what doesn't. He could be your brother, somebody at work, or the one who bags your groceries. He's written as \"him\" here. The game uses whatever's right for that person."
+        },
+        {
+          "at": 393,
+          "text": "What he tells you goes by how many times you've been all right with him, not by how many days it's been. \"All right\" means you let him be quiet, or you asked him one thing and waited. If you push him, or you walk off while he's in the middle, it doesn't count, and he starts the next one from the last good one."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "HE HARDLY TALKS, FOUR TIMES / The first time",
+      "at": 394,
+      "level": 2,
+      "notes": [
+        {
+          "at": 396,
+          "text": "- \"Hi. How's it going?\" Him: Okay. (You can see him try to think of what comes next. He doesn't get there.)"
+        },
+        {
+          "at": 397,
+          "text": "- \"What are you working on?\" [Only if he's working on something. If not, \"What are you listening to?\"] Him: Oh. It's just. (He shows you. It's easier than saying it.) That."
+        },
+        {
+          "at": 398,
+          "text": "- (Stand there with him.) (It's a minute or so.) Him: It's nice out. [If it isn't, \"It's cold.\"]"
+        },
+        {
+          "at": 399,
+          "text": "- \"You don't say much, do you?\" Him: No. (He doesn't say anything else to you today.) [Doesn't count.]"
+        },
+        {
+          "at": 400,
+          "text": "S. (He goes back to it. He doesn't mind you.)"
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 395,
+              "who": "Him",
+              "bits": [
+                {
+                  "say": "Hi."
+                }
+              ]
+            }
+          ],
+          "picks": [],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "HE HARDLY TALKS, FOUR TIMES / The second time",
+      "at": 401,
+      "level": 2,
+      "notes": [
+        {
+          "at": 403,
+          "text": "[If you asked him what he was working on:] Him: It's done. The thing. (He's a little proud. He's got it with him.)"
+        },
+        {
+          "at": 404,
+          "text": "- \"Can I see?\" Him: It's crooked. (He gives it to you anyway.) On that side."
+        },
+        {
+          "at": 405,
+          "text": "- \"How long did it take you?\" Him: Nights. (He thinks.) I don't sleep that good."
+        },
+        {
+          "at": 406,
+          "text": "- \"That's great!\" (Loud, so other people look.) Him: (He puts it away.) It's okay. [Doesn't count.]"
+        },
+        {
+          "at": 407,
+          "text": "S. Him: I just thought you'd want to see it."
+        },
+        {
+          "at": 408,
+          "text": "[If you stood there with him:] Him: You didn't say anything, the last time."
+        },
+        {
+          "at": 409,
+          "text": "- \"Was that all right?\" Him: Yeah. (It's the fastest he's ever answered you.) Most people do."
+        },
+        {
+          "at": 410,
+          "text": "- \"I didn't have anything to say.\" Him: Me, neither."
+        },
+        {
+          "at": 411,
+          "text": "- \"I can talk, if you want.\" Him: You don't have to."
+        },
+        {
+          "at": 412,
+          "text": "S. (He nods, like you've answered.)"
+        },
+        {
+          "at": 413,
+          "text": "[If it was anything else:] Him: Hey. (He waits for you to go first.) (Use the picks from the first time that you didn't use.)"
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 402,
+              "who": "Him",
+              "bits": [
+                {
+                  "say": "Hey."
+                }
+              ]
+            }
+          ],
+          "picks": [],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "HE HARDLY TALKS, FOUR TIMES / The third time",
+      "at": 414,
+      "level": 2,
+      "notes": [
+        {
+          "at": 416,
+          "text": "- \"Sure.\" Him: (He doesn't ask it right away.) If somebody wanted you to do something. In front of people. Would you do it?"
+        },
+        {
+          "at": 417,
+          "text": "- \"What is it?\" Him: It's dumb. (He's still standing there.) They want me to talk. At a thing."
+        },
+        {
+          "at": 418,
+          "text": "- \"I've only got a minute.\" Him: Oh. It's okay. It's not anything. [Doesn't count. The next time, he doesn't ask. It's \"Hey,\" and you have to say, \"You were going to ask me something.\"]"
+        },
+        {
+          "at": 419,
+          "text": "S. (He takes that for a yes. He's right.) Him: They want me to say something. In front of everybody."
+        },
+        {
+          "at": 420,
+          "text": "[It's something that's really coming up for him: a wedding, somebody retiring, a class, a meeting. If there isn't anything, it's his mother's birthday, and everybody has to say something nice.]"
+        },
+        {
+          "at": 421,
+          "text": "What you say to that:"
+        },
+        {
+          "at": 422,
+          "text": "- \"What do you want to say?\" Him: (He's got it on a piece of paper. It's four words.) That's all I've got."
+        },
+        {
+          "at": 423,
+          "text": "- \"You don't have to do it.\" Him: I know. (He looks at his shoes.) I kind of want to."
+        },
+        {
+          "at": 424,
+          "text": "- \"I'll go with you.\" Him: You would? (He says when it is, twice.) Okay. (Keep that you said you'd go.)"
+        },
+        {
+          "at": 425,
+          "text": "- \"Just picture everybody in their underwear.\" Him: Why would I do that? (He isn't kidding.)"
+        },
+        {
+          "at": 426,
+          "text": "S. Him: I'd rather fix the roof. (That's a joke. It's his first one.)"
+        }
+      ],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 415,
+              "who": "Him",
+              "bits": [
+                {
+                  "say": "Hey. "
+                },
+                {
+                  "note": "He was looking for you. He'd never say so.",
+                  "mark": "("
+                },
+                {
+                  "say": " Can I ask you something?"
+                }
+              ]
+            }
+          ],
+          "picks": [],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "HE HARDLY TALKS, FOUR TIMES / The fourth time",
+      "at": 427,
+      "level": 2,
+      "notes": [
+        {
+          "at": 428,
+          "text": "[If you said you'd go, and you went:] (He stood up. He looked for you, and he found you. He said, \"She fixed my bike. I love you, Mom. Okay.\" Then he sat down.) [Use whoever it was, and whatever's right for it.] Him: I skipped the last part."
+        },
+        {
+          "at": 429,
+          "text": "- \"Nobody knew but you.\" Him: You knew."
+        },
+        {
+          "at": 430,
+          "text": "- \"What was the last part?\" Him: (He gives you the paper. It says \"Thank you.\")"
+        },
+        {
+          "at": 431,
+          "text": "- \"You were great.\" Him: I was okay. (He's smiling at the ground.) I was okay, though."
+        },
+        {
+          "at": 432,
+          "text": "S. Him: You sat up front."
+        },
+        {
+          "at": 433,
+          "text": "[If you said you'd go, and you didn't:] Him: I didn't do it."
+        },
+        {
+          "at": 434,
+          "text": "- \"I'm so sorry. I should've been there.\" Him: It's okay. (He says that about everything. You can't tell.)"
+        },
+        {
+          "at": 435,
+          "text": "- \"Did you tell her? After?\" Him: I left the paper on her plate."
+        },
+        {
+          "at": 436,
+          "text": "- \"You could've done it without me.\" Him: I know. (He goes in.) [Doesn't count.]"
+        },
+        {
+          "at": 437,
+          "text": "S. Him: It was a lot of people."
+        },
+        {
+          "at": 438,
+          "text": "[If you told him he didn't have to, or it was anything else:] Him: I did it."
+        },
+        {
+          "at": 439,
+          "text": "- \"You did? How was it?\" Him: Fast. (He's thinking about it.) I didn't throw up."
+        },
+        {
+          "at": 440,
+          "text": "- \"I wish I'd seen it.\" Him: There's a video. (He's not going to send it to you.) I'm not going to send it to you."
+        },
+        {
+          "at": 441,
+          "text": "- \"What made you do it?\" Him: You said I didn't have to. So then I could."
+        },
+        {
+          "at": 442,
+          "text": "S. Him: That's all. I just wanted to say. (He's gone before you can answer. He says \"Hey\" to you first from now on.)"
+        },
+        {
+          "at": 443,
+          "text": "After this, he still doesn't talk much. He doesn't turn into somebody else. He says hello first, he stands closer, and once in a while he tells you something nobody else knows. If you've been bad to him two times in a row, he goes back to \"Hi.\""
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "IF YOU TAKE ONE FACT AWAY",
+      "at": 444,
+      "level": 1,
+      "notes": [
+        {
+          "at": 445,
+          "text": "The team asked for this. These are the lines up above that only make sense if one certain thing is so. The number's the way they talk. If the game can't show it, use the safe one. Anything that isn't in here only needs somebody standing there."
+        },
+        {
+          "at": 446,
+          "text": "At work, when you walk in"
+        },
+        {
+          "at": 447,
+          "text": "2, \"have you been standing there long?\" needs you to have waited. Safe: \"Oh, I'm sorry. Hi. Can I help you?\""
+        },
+        {
+          "at": 448,
+          "text": "1, \"I've got boxes everywhere\" needs a place that has boxes. Safe: \"Hi! Hi, come in, sorry. What are you looking for?\""
+        },
+        {
+          "at": 449,
+          "text": "5, \"You're the first one through that door in an hour\" needs it to be slow. Safe: \"Come on in. Are you lost? Most people who come in here are lost.\""
+        },
+        {
+          "at": 450,
+          "text": "10, \"I'm kind of new,\" and later \"my, like, third day,\" need them to be new. Safe: \"Hey, um, can I help you?\" and \"I don't know. I just work here.\""
+        },
+        {
+          "at": 451,
+          "text": "8, \"It's warm in the back\" needs a back you can go in. Safe: \"You take your time.\""
+        },
+        {
+          "at": 452,
+          "text": "9, \"I kept track for a month\" needs them to have been there a month. Safe: \"It's busiest in the middle of the day.\""
+        },
+        {
+          "at": 453,
+          "text": "11, \"Is somebody taking care of you?\" needs a place where more than one person works. Safe: \"Good morning. May I help you?\""
+        },
+        {
+          "at": 454,
+          "text": "9, \"There's nobody behind you\" needs there to be nobody behind you. Safe: \"Take a minute.\""
+        },
+        {
+          "at": 455,
+          "text": "8, \"There's a chair there\" needs a chair. Safe: \"You don't have to say anything.\""
+        },
+        {
+          "at": 456,
+          "text": "When they ask if they can help, and you say who you're looking for"
+        },
+        {
+          "at": 457,
+          "text": "Everybody's answer to that one needs you to have really said it. If you only said hello, nobody says \"Who?\" They say hello back, from number 2 if you've already talked, or they ask you again."
+        },
+        {
+          "at": 458,
+          "text": "2, \"I don't know if they're in\" needs somebody who could be in or out. If it's a thing on a shelf: \"I'm sorry, I don't know if we've got any. Let me go look.\""
+        },
+        {
+          "at": 459,
+          "text": "5, \"I know where everybody is\" needs somebody who's been there a long time. Safe: \"Well, let's see if we can find them. Who is it?\""
+        },
+        {
+          "at": 460,
+          "text": "When you come back"
+        },
+        {
+          "at": 461,
+          "text": "\"At their work,\" 8, \"Did you find it?\" and 9, \"Did that work?\" need you to have asked for something, and them to have helped you. Safe for 8: \"There you are again. What do you need?\" Safe for 9: \"Hello again. Was it the same thing?\""
+        },
+        {
+          "at": 462,
+          "text": "1, \"What'd you forget?\" and 2, \"Did I get it wrong?\" need the same thing. Safe for 1: \"Hey again! What's up?\" Safe for 2: \"Oh, hi. I'm sorry. Hi again.\""
+        },
+        {
+          "at": 463,
+          "text": "12, \"They always come back\" needs you to have left. If you only stood there, nobody says any of these. Use the ones for when you say nothing."
+        },
+        {
+          "at": 464,
+          "text": "\"Outside,\" 1, \"what you said\" needs you to have said something besides hello. Safe: \"Hey again! Okay, so where were we?\""
+        },
+        {
+          "at": 465,
+          "text": "9, \"That's twice in ten minutes\" needs it to be twice, and about ten minutes. Safe: \"I counted. That's twice.\""
+        },
+        {
+          "at": 466,
+          "text": "8, \"Did you eat?\" can be said to anybody. \"You're still out here?\" needs you to have stayed out there. Safe: \"There you are again. Did you eat?\""
+        },
+        {
+          "at": 467,
+          "text": "\"At home,\" 1, \"I wasn't done,\" and 5, \"the other half of that,\" need them to have been in the middle of telling you something. Safe for both: \"Hey. Sit down a second.\""
+        },
+        {
+          "at": 468,
+          "text": "\"The third time,\" 9, \"You've asked me two things\" needs you to have asked two. Safe: \"That's three times. What is it?\""
+        },
+        {
+          "at": 469,
+          "text": "At home, when you come in the door"
+        },
+        {
+          "at": 470,
+          "text": "2, \"the kitchen\" needs it to be a mess, and theirs to clean. Safe: \"Hi. I'm sorry, I didn't hear you come in.\""
+        },
+        {
+          "at": 471,
+          "text": "5, \"what I saw from that window\" needs them to have been home. Safe: \"You're home. Sit down, I've got something to tell you.\""
+        },
+        {
+          "at": 472,
+          "text": "3, \"How was it?\" needs you to have been someplace you'd have to tell them about. Safe: \"You're home.\""
+        },
+        {
+          "at": 473,
+          "text": "6, \"whatever's on\" needs something to be on. Safe: \"Hey.\" (They look up.)"
+        },
+        {
+          "at": 474,
+          "text": "10, \"Is there food?\" is all right even when there is."
+        },
+        {
+          "at": 475,
+          "text": "12, \"I was about to rent out your room\" needs you to live with them, and not be somebody who just lost a place to live. Safe: \"Look who it is!\""
+        },
+        {
+          "at": 476,
+          "text": "When they know you a little"
+        },
+        {
+          "at": 477,
+          "text": "9, \"You had on a different coat\" needs it to have been cold enough for one. Safe: \"We met on\" and where it was, and that's all."
+        },
+        {
+          "at": 478,
+          "text": "1, \"my sister's in my house\" and \"My car's in the shop\" need a sister, and a car. Safe: \"Good! Crazy! I'm good!\""
+        },
+        {
+          "at": 479,
+          "text": "8, \"Are you sleeping?\" can be said to anybody. \"You look tired\" can't, if you've been resting for a week. Safe: \"Let me look at you.\""
+        },
+        {
+          "at": 480,
+          "text": "After it went well, or badly"
+        },
+        {
+          "at": 481,
+          "text": "3, \"our talk the other day,\" and 12, \"the other day,\" need it to have been a few days ago. If it's longer: \"I enjoyed our talk.\""
+        },
+        {
+          "at": 482,
+          "text": "9, \"You were right\" needs you to have said something they could look up, and to have been right. If you were wrong: \"I looked up what you said. It's a little different from that.\" If there wasn't anything to look up: \"I went over what you said.\""
+        },
+        {
+          "at": 483,
+          "text": "10, \"that thing you said was, like, actually good\" needs you to have said something to them besides hello and goodbye. Safe: \"Hey. Good to see you.\""
+        },
+        {
+          "at": 484,
+          "text": "5, \"I've had fights that lasted ten years\" needs them to be old enough. Safe: \"I've had fights that lasted a long time. I'd rather not.\""
+        },
+        {
+          "at": 485,
+          "text": "1, \"I've been so weird all week\" needs it to have been about a week. Safe: \"I've been so weird about it.\""
+        },
+        {
+          "at": 486,
+          "text": "12, \"I thought you came to buy me lunch\" is a joke, and it's all right anytime."
+        },
+        {
+          "at": 487,
+          "text": "People they talk about"
+        },
+        {
+          "at": 488,
+          "text": "An uncle, a brother, a cousin, a grandmother nobody's met: they can have one if the game doesn't say they don't. Once they've said it, it's so, and it has to stay so. If the game can't keep it, take the person out. \"Quiet type. That's all right.\""
+        },
+        {
+          "at": 489,
+          "text": "If they never told you something"
+        },
+        {
+          "at": 490,
+          "text": "If somebody has a secret and hasn't told you, they still haven't told you the next time. Nobody on this page is supposed to hint at it when they say hello, except 9, the third time, and that one's only guessing."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    }
+  ],
+  "prints": [
+    "1c5a6ec8",
+    "bb5027a7",
+    "758efb73",
+    "0cea5071",
+    "7e0c8c43",
+    "408f155e",
+    "3badec6a",
+    "c55f145d",
+    "addadc7d",
+    "cf19741d",
+    "c4c28133",
+    "dc243fe2",
+    "8ef24b82",
+    "f270ac0c",
+    "36cfae72",
+    "4a52da40",
+    "c8e59928",
+    "5170f148",
+    "56c9719c",
+    "4f0aae9b",
+    "928e4159",
+    "f5804a7e",
+    "5706c566",
+    "8625221e",
+    "41aa20d5",
+    "683cbf10",
+    "aa803ed3",
+    "5d70ecd8",
+    "e0ae0952",
+    "1ca98628",
+    "5bcd69b0",
+    "d4b3f96e",
+    "9fda7b63",
+    "bf3fb0e8",
+    "d9d358df",
+    "f8d88e7a",
+    "259072f6",
+    "ae39da82",
+    "ba02460e",
+    "138f3136",
+    "eb785d3e",
+    "21b3fe03",
+    "cc77fa41",
+    "b40b9ec9",
+    "6a864e01",
+    "4db3cf0e",
+    "868dc07d",
+    "6e7a9f4b",
+    "540be0e5",
+    "6ed3ad3c",
+    "b39532d4",
+    "ffffb491",
+    "490a836b",
+    "1c11a355",
+    "e43cfa0c",
+    "fd4e9b33",
+    "348f1eca",
+    "ec7cef14",
+    "d17496fe",
+    "dc1ffae4",
+    "c3baf298",
+    "fe27771e",
+    "d61e904f",
+    "b7d5d5da",
+    "76bab622",
+    "8484481e",
+    "0388577f",
+    "dda592fb",
+    "4d27c026",
+    "d7c8fa9e",
+    "1d5c56b0",
+    "c46a53a2",
+    "1b72e1c6",
+    "375d62a2",
+    "5a5ba9b5",
+    "02d95c10",
+    "7b474812",
+    "10454434",
+    "eff1f536",
+    "6e52402b",
+    "e4124058",
+    "0923c5df",
+    "20a8ce47",
+    "ec83b8c4",
+    "fad43994",
+    "5c393490",
+    "cad562ba",
+    "01fc8766",
+    "a0011dc6",
+    "deda78f6",
+    "08367805",
+    "3408eae1",
+    "73f49aac",
+    "0d15e6b8",
+    "6cdbd5ab",
+    "e78e0595",
+    "101f2a21",
+    "69320e5b",
+    "7c252ed6",
+    "e2603efb",
+    "453b633e",
+    "0fdf5fe6",
+    "bf4423ba",
+    "4322bc12",
+    "8f26d2ee",
+    "af44aa70",
+    "6005b4f2",
+    "afa637ff",
+    "1926ff7e",
+    "11629ce4",
+    "6ddc2f7a",
+    "07217296",
+    "57ae3bf1",
+    "1f64e9b3",
+    "14af174c",
+    "bfe48ee0",
+    "303033f6",
+    "8f26d2ee",
+    "ecfb3f2a",
+    "71cf6c5d",
+    "94bbf60d",
+    "b5e01990",
+    "021bbabe",
+    "4e66e4f4",
+    "d4d7be39",
+    "4aa56bfb",
+    "fbccda06",
+    "ba7b28df",
+    "232790ed",
+    "00e94ca5",
+    "8b84a762",
+    "0f555bad",
+    "b4c61c64",
+    "7cef59cf",
+    "bd7be103",
+    "406f1c98",
+    "92ba01bb",
+    "289e0099",
+    "5da10d29",
+    "d7b1a227",
+    "fcc59da7",
+    "6ad2f24e",
+    "4331a3bf",
+    "b3419ce5",
+    "f1e26ccf",
+    "0399c559",
+    "c611a289",
+    "4e73ecb0",
+    "61a0e30e",
+    "6ad862b3",
+    "08457eef",
+    "6ed2fae5",
+    "847d0427",
+    "f1e3d697",
+    "8ea113b0",
+    "e32bffa4",
+    "56689192",
+    "28519eab",
+    "17da095f",
+    "c1abbfbd",
+    "37660436",
+    "e971be8f",
+    "cc5af512",
+    "50ce2056",
+    "26cc21e7",
+    "b8b79ed4",
+    "6ef60fe0",
+    "6a73d9d0",
+    "74335666",
+    "ef21c9aa",
+    "5b686ea0",
+    "5bab4e32",
+    "25b1ce6d",
+    "66f3dd66",
+    "8b84a762",
+    "c8a0b14d",
+    "5c99c36b",
+    "134f88e4",
+    "cea6b23c",
+    "3ce1a7b4",
+    "73f49db4",
+    "9bcde820",
+    "92b6b4c2",
+    "9fd3b053",
+    "cafedb0f",
+    "57745e83",
+    "eb777a51",
+    "345bcabe",
+    "c73c6f4f",
+    "d76344cc",
+    "3aa2a477",
+    "f37d8286",
+    "2d87b81d",
+    "282243c0",
+    "b320bea4",
+    "180e0862",
+    "d063e666",
+    "f8a7d35e",
+    "2e024a9a",
+    "68373696",
+    "faca19e4",
+    "05bdfbb1",
+    "a70432d1",
+    "afc6920e",
+    "70a30af0",
+    "8dce27c5",
+    "ef425d7c",
+    "0742c448",
+    "d8eb24d7",
+    "88208124",
+    "e3e1c823",
+    "bd593cc9",
+    "ac88121c",
+    "3303f177",
+    "6309e4cd",
+    "1f697bf9",
+    "b7002cc0",
+    "1e23d047",
+    "94a003ff",
+    "ce2a3056",
+    "c4e71073",
+    "e1d05883",
+    "f522383a",
+    "3e01794c",
+    "b7ea6124",
+    "92d2379c",
+    "a2201861",
+    "2a4ae607",
+    "c37dc2f5",
+    "7cec5db6",
+    "2da2e467",
+    "39e8d9fb",
+    "9e2d6378",
+    "a99f6afc",
+    "f91e1568",
+    "eaaeb6df",
+    "25c2de49",
+    "6c76178b",
+    "8c4c815a",
+    "38316931",
+    "c4efc094",
+    "a8c8b578",
+    "ec9e0cf1",
+    "0c2d189d",
+    "edb89256",
+    "c9bc8a7f",
+    "9a7ad982",
+    "d0023c48",
+    "6b96a7f1",
+    "b86c78eb",
+    "e347f921",
+    "ee554372",
+    "f648b5c4",
+    "dc84a4bf",
+    "f5054863",
+    "3f4cf116",
+    "b4c882b2",
+    "9582bfc9",
+    "b0cb1569",
+    "8c035832",
+    "704a5c2a",
+    "36181b2a",
+    "9060225b",
+    "364301c6",
+    "eb1ff259",
+    "6b858f23",
+    "a453c0da",
+    "e2dc1ec9",
+    "7802ef75",
+    "09d1453c",
+    "d1709f13",
+    "3ad7ff87",
+    "65a08b16",
+    "9ef18b86",
+    "b9421220",
+    "6f5a0209",
+    "72fcf0df",
+    "a4fbd71e",
+    "b0a2764c",
+    "b76cddcc",
+    "b2b16ddf",
+    "48c16733",
+    "6a5efdcd",
+    "d386cec7",
+    "370cf0f8",
+    "b62fa365",
+    "4f8ad31c",
+    "47a15cf4",
+    "c2a791e6",
+    "a16b4d07",
+    "f2d4de70",
+    "bf00fcc0",
+    "0c641ae0",
+    "a3c32ab9",
+    "d0304c57",
+    "ace6d0d6",
+    "304d389f",
+    "0bd59b67",
+    "61ff592b",
+    "1c9d0e53",
+    "88482389",
+    "326504b6",
+    "30e5393f",
+    "63dd837a",
+    "1d55df2a",
+    "5bde9128",
+    "7fbb2179",
+    "e19d0e16",
+    "89252f21",
+    "527c62d4",
+    "f936a0c0",
+    "36ab5ea2",
+    "4b0f867e",
+    "c5f9cbdb",
+    "02fcaeaa",
+    "9325330e",
+    "2eb9e035",
+    "c654f552",
+    "ade284bc",
+    "34e085e2",
+    "551dd511",
+    "f2e15e28",
+    "c53ffc88",
+    "7a089e1b",
+    "d06a09ff",
+    "82723ede",
+    "0d07526c",
+    "29522fe3",
+    "99b6b182",
+    "12ccd0cf",
+    "f7f883eb",
+    "7cfec5ee",
+    "20ea5ca1",
+    "fbce0c0f",
+    "e540777e",
+    "51e36e59",
+    "4cbf32e2",
+    "db4026bd",
+    "cc05260c",
+    "418af2fe",
+    "99876cbf",
+    "6d2e2bf2",
+    "a8362916",
+    "24cb80bb",
+    "0ff9aea9",
+    "d5fffabd",
+    "171b00e1",
+    "e16a97c2",
+    "daa92395",
+    "4caae189",
+    "1db8ae77",
+    "34e4c6c0",
+    "452bfe81",
+    "ba428ed8",
+    "adfba789",
+    "7d63ee59",
+    "c7244469",
+    "b459e9b9",
+    "15e20d1e",
+    "8fad3aae",
+    "e580a9ff",
+    "876c726e",
+    "91fcdad7",
+    "24a27fb7",
+    "7bc1e33b",
+    "0bcf5806",
+    "fec3d64c",
+    "5bf3f72d",
+    "e84f8ef4",
+    "0640983c",
+    "26aa4782",
+    "eff1f536",
+    "d73bfca3",
+    "586319bf",
+    "5162fb5f",
+    "336df61b",
+    "f1d68f66",
+    "9b64ea8e",
+    "afc429c6",
+    "d3082d5b",
+    "89ce5d1a",
+    "485d5ef1",
+    "327dfc06",
+    "d101827b",
+    "c261c770",
+    "f0162db5",
+    "ad9892c0",
+    "84ca4f6b",
+    "7ffd5ebc",
+    "4fe7153a",
+    "35e211f0",
+    "97c9cc1f",
+    "1d5d51d9",
+    "9063f530",
+    "b2ca9f71",
+    "9f7695dc",
+    "008745b3",
+    "a7cdb094",
+    "ffb2e1b3",
+    "02f0725b",
+    "d03e605b",
+    "816059f9",
+    "657b0807",
+    "126240b0",
+    "15158d01",
+    "71efbd0d",
+    "50ae4660",
+    "d11a1427",
+    "3ba8d97e",
+    "1265197c",
+    "f0284d75",
+    "7d9e3a54",
+    "11893f29",
+    "acdafa26",
+    "f3c5cd46",
+    "e396d46c",
+    "d70377ed",
+    "9e0bcaab",
+    "841c37fe",
+    "3dbbf990",
+    "d14d0035",
+    "42a2fdfb",
+    "a7590d3d",
+    "18746dd5",
+    "f57bb209",
+    "8f6c492d",
+    "3f7e0d08",
+    "6ac784d7",
+    "9394fc72",
+    "8f2c8377",
+    "7955ae2f",
+    "11a3f632",
+    "d83b9d7e",
+    "c12aa2c7",
+    "4fc3312c",
+    "6490c557",
+    "0b15f9a9",
+    "e21f874e",
+    "0787541e",
+    "3757cdf1",
+    "e89a03b0",
+    "13cfbbb1",
+    "f408fe4f",
+    "7a26058a",
+    "506324eb",
+    "4e78bf7f",
+    "d9ab8625",
+    "b00e4c75",
+    "b59df93e",
+    "4b5e4a8d",
+    "f4d104da",
+    "ea0ee0e9",
+    "59c24eec",
+    "f3bbce7d",
+    "21374909",
+    "be6e198b",
+    "c059e106",
+    "b9572da4",
+    "d8e717f1",
+    "8a500739",
+    "9bdce8a2",
+    "19c37a0d",
+    "fbd6fe53",
+    "88910ce0",
+    "ea4adb3d",
+    "dcb85f3f",
+    "062c689c",
+    "e3dfb58b",
+    "1242ac43",
+    "0087f529",
+    "f7c19b00",
+    "10e3f620",
+    "ad3cd294",
+    "304dc3fd",
+    "a442c1da",
+    "78372269",
+    "cdf307b1",
+    "9feb0677",
+    "b9fb735f",
+    "04070b43",
+    "84321c7e",
+    "6753dadd",
+    "06cb947f",
+    "e0664d17",
+    "925372e4",
+    "5c666084",
+    "2ffe7a34",
+    "36ab7b1b",
+    "85679769",
+    "7fb12bc6"
+  ]
+}
