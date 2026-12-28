@@ -1,6 +1,7 @@
 /* global process, URL, URLSearchParams, console, document */
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+import controls from "../../../src/bench/data/controls.json" with { type: "json" };
 import { fileWhenFilingOpens } from "../../support/start-life.mjs";
 import { boardButton, openCampaign } from "../../support/campaign-board.mjs";
 const base = `http://localhost:${process.env.BENCH_PORT ?? 3000}`;
@@ -91,7 +92,11 @@ try {
   await page.locator("#sheet-close").click();
   await page.locator('.ring[data-tab="travel"]').click();
   await page.locator(".travel-tile").first().waitFor();
-  const places = (await (await served).json()).map((place) => place.name);
+  const places = [
+    ...(await (await served).json()).map((place) => place.name),
+    // The way home, while the player is out.
+    controls.travel.home,
+  ];
   const tiles = await page
     .locator("#sheet-body .travel-tile")
     .evaluateAll((nodes) =>
