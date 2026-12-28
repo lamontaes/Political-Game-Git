@@ -6035,7 +6035,10 @@ body.color-blind .meeting-member.vote-abstain {
 }
 #sheet-body .metrics-area[aria-pressed="true"],
 #sheet-body .metrics-level[aria-pressed="true"],
-#sheet-body button.metrics-row[aria-pressed="true"] {
+#sheet-body button.metrics-row[aria-pressed="true"],
+#sheet-body .metrics-area[aria-pressed="true"]:is(:hover, :focus-visible),
+#sheet-body .metrics-level[aria-pressed="true"]:is(:hover, :focus-visible),
+#sheet-body button.metrics-row[aria-pressed="true"]:is(:hover, :focus-visible) {
   background: var(--pick-on);
   color: var(--pick-ink);
 }
