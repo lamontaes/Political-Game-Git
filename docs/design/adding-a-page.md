@@ -50,6 +50,8 @@ Be careful with `aside`. If the line would be wrong when the note isn't so, it i
 
 **A fact** is a name in `facts`, with one sentence that says when it's true. A blank is a name in `fills`. Look for one that's already there before you add one. A new one has to be answered from a record the game keeps, by code that reads that record. A guess, a default or "probably" isn't an answer. If you can't point to the record, it's `missing`.
 
+The code that answers them is `src/director/pages/speech-facts.ts`, one entry for each name. A name on the list with no entry there stops the scene with an error, and `tests/src/director/square-speech.test.ts` asks for every one of them.
+
 A part about one thing a government does goes in `subjects`: its address, and the budget line or question it's about.
 
 ## 4. When the game doesn't know
@@ -79,7 +81,9 @@ It says no when:
 - a paragraph isn't what the writer wrote, or an address points at words that moved
 - the list names a fact nobody described, or has a row nothing asks for
 
-More than four things to say isn't yours to cut. Report it, and leave the page out until somebody decides.
+A page of pieces, where the player puts a speech together, can have more than four that are true. The game shows four at a time and a different four the next time (`atOnce` in the list).
+
+In a talk, more than four things to say isn't yours to cut. Report it, and leave the page out until somebody decides.
 
 Three pages have one side held back: `B001b`, `O038` and `O039`. Leave them out until that's settled.
 

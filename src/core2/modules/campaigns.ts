@@ -417,6 +417,8 @@ export interface PromiseRow {
   readonly stance: Stance;
   readonly venue: string;
   readonly audience: number;
+  /** The written line it was said in, where it was said from a page. */
+  readonly saidAt?: string;
 }
 
 export interface PollRow {
@@ -5432,6 +5434,8 @@ export function giveSpeech(
     readonly filingId: string;
     readonly venue: string;
     readonly statements: readonly Stance[];
+    /** The written line each stand was said in, by its question. */
+    readonly saidAt?: Readonly<Record<string, string>>;
   },
 ): readonly CauseRow[] {
   const campaign = campaignFor(api, input.filingId);
@@ -5461,6 +5465,8 @@ export function makeStatements(
     readonly weight: number;
     /** In person: how the meeting goes adds to what they make of it. */
     readonly faceToFace: boolean;
+    /** The written line each stand was said in, by its question. */
+    readonly saidAt?: Readonly<Record<string, string>>;
   },
 ): readonly CauseRow[] {
   const campaign = campaignFor(api, input.filingId);
@@ -5501,7 +5507,11 @@ export function makeStatements(
   }
   for (const stance of said.values()) {
     // Its own record: who, when, how, where and on which question.
-    const promiseId = `promise:${campaign.candidateId}:${api.state.date}:${input.act}:${input.venue}:${stance.question}`;
+    const promiseId = promiseKeyOf(campaign.candidateId, api.state.date, {
+      act: input.act,
+      venue: input.venue,
+      question: stance.question,
+    });
     table(api, "promises").put({
       id: promiseId,
       candidateId: campaign.candidateId,
@@ -5510,6 +5520,10 @@ export function makeStatements(
       stance,
       venue: input.venue,
       audience: causes.length,
+      // Which written line it was said in, by its page and paragraph.
+      ...(input.saidAt?.[stance.question]
+        ? { saidAt: input.saidAt[stance.question] }
+        : {}),
     } as unknown as ModuleRow);
     // Who heard it: only they can hold the promise against the speaker.
     for (const cause of causes)
@@ -5552,13 +5566,51 @@ export function makeStatements(
         groupUnwatched: true,
         // The statement's own promise record: who, when, how, where, which question.
         occasion: {
-          recordId: `promise:${campaign.candidateId}:${api.state.date}:${input.act}:${input.venue}:${statement.question}`,
+          recordId: promiseKeyOf(campaign.candidateId, api.state.date, {
+            act: input.act,
+            venue: input.venue,
+            question: statement.question,
+          }),
           kind: input.act,
         },
       }),
     );
   }
   return causes;
+}
+
+/** The record a statement leaves, which each who heard it knows it by. */
+export function promiseKeyOf(
+  candidateId: string,
+  date: string,
+  said: {
+    readonly act: string;
+    readonly venue: string;
+    readonly question: string;
+  },
+): string {
+  return `promise:${candidateId}:${date}:${said.act}:${said.venue}:${said.question}`;
+}
+
+/** A statement's own record, by its key. */
+export function promiseAt(api: CoreAPI, key: string): PromiseRow | undefined {
+  return table(api, "promises").get(key) as unknown as PromiseRow | undefined;
+}
+
+/** How many times a candidate has stood up and said something, before a day. */
+export function timesSaidBefore(
+  api: CoreAPI,
+  candidateId: PersonId,
+  date: string,
+): number {
+  const times = new Set<string>();
+  for (const row of table(
+    api,
+    "promises",
+  ).rows() as unknown as Iterable<PromiseRow>)
+    if (row.candidateId === candidateId && row.date < date)
+      times.add(`${row.date}:${row.venue}`);
+  return times.size;
 }
 
 /** The speech a candidate's statements make, by who, when, how and where. */

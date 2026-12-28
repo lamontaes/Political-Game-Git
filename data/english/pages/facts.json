@@ -9,9 +9,9 @@
     "speech.interrupted": "Somebody spoke up during it, from the talk's own record.",
     "speech.both-more": "Both things picked ask for more spending.",
     "speech.both-less": "Both things picked ask for less spending.",
-    "speech.one-more-one-less": "One asks for more spending and one for less.",
+    "speech.more-then-less": "The first asks for more spending and the second for less.",
     "speech.rule-is-cheap": "The rule is one of the `cheapRules` below.",
-    "speech.one-money-one-rule": "One is about spending and one is a rule.",
+    "speech.money-then-rule": "The first is about spending and the second is a rule.",
     "speech.costs-money": "The part just said asks for more spending.",
     "speech.less-on-this": "The player's stand on this question is for less, or against.",
     "speech.more-on-this": "The player's stand on this question is for more, or for.",
@@ -572,7 +572,7 @@
         "B008c:164#7c8e05f2",
         "B008c:165#658560b6"
       ],
-      "needs": ["speech.one-more-one-less"]
+      "needs": ["speech.more-then-less"]
     },
     {
       "says": "ONE'S MONEY AND ONE'S A RULE",
@@ -584,7 +584,7 @@
         "B008c:164#7c8e05f2",
         "B008c:165#658560b6"
       ],
-      "needs": ["speech.one-money-one-rule", "speech.rule-is-cheap"]
+      "needs": ["speech.money-then-rule", "speech.rule-is-cheap"]
     },
     {
       "says": "SOMEBODY INTERRUPTED YOU",
@@ -673,8 +673,13 @@
     },
     {
       "says": "or",
-      "at": ["B013:49#8c4742f0", "B013:50#bb14cb22"],
-      "aside": true
+      "at": ["B013:49#8c4742f0"],
+      "needs": ["speech.less-on-this", "them.against"]
+    },
+    {
+      "says": "or",
+      "at": ["B013:50#bb14cb22"],
+      "needs": ["speech.more-on-this", "them.against"]
     },
     {
       "says": "LESS",
@@ -722,6 +727,7 @@
       "missing": "Whether this government's road money comes from the gas tax."
     }
   ],
+  "atOnce": 4,
   "cheapRules": [
     "us-policy-positions:housing-land-use.rent-stabilization",
     "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
