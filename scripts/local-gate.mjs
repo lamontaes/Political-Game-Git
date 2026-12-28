@@ -23,7 +23,7 @@ import {
   rmSync,
   writeFileSync,
 } from "node:fs";
-import { availableParallelism } from "node:os";
+import { availableParallelism, freemem } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { randomBytes } from "node:crypto";
@@ -314,12 +314,16 @@ function execute(step, out) {
   });
 }
 
-/** Starts each step as soon as the machine has the cores and memory for it. */
+/**
+ * Starts each step as soon as the machine has the cores and memory for it. The
+ * memory is what is free, or the container's own limit when that is lower;
+ * process.availableMemory() counts the file cache as used, so it is not read.
+ */
 async function runAll(steps, out, tell) {
   const waiting = [...steps];
   const results = new Map();
   let cores = availableParallelism();
-  let gib = process.availableMemory() / GIB;
+  let gib = Math.min(freemem(), process.constrainedMemory() || Infinity) / GIB;
   let live = 0;
   await new Promise((done) => {
     const next = () => {
