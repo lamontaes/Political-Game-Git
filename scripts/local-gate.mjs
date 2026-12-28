@@ -23,7 +23,7 @@ import {
   rmSync,
   writeFileSync,
 } from "node:fs";
-import { availableParallelism, freemem } from "node:os";
+import { availableParallelism } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { randomBytes } from "node:crypto";
@@ -43,6 +43,11 @@ const BROWSER_FILE = /\.browser\.mjs$/;
 const NOT_THE_GAME =
   /^(docs|tests|scripts|tooling|\.[^/]+)\/|(^|\/)[^/]+\.md$|^\.[^/]+$|^eslint\.config\.js$/;
 
+/**
+ * A step's `gib` is the most memory its processes held at once, measured on a
+ * four-core cloud session (changed tests: two workers, a played world each).
+ * Steps share the machine by it, because a kill for memory is no result.
+ */
 /** @typedef {{ status: string, path: string }} Change */
 /** @typedef {{ id: string, name: string, command?: string[], env?: Record<string,string>, gib?: number, cores?: number, files?: string[], report?: string, problem?: string }} Step */
 
@@ -123,7 +128,7 @@ export function planSteps(changes, at) {
         .filter((file) => file.startsWith("docs/pool/items/"))
         .join("\n"),
     },
-    gib: 5,
+    gib: 8.5,
     cores: 2,
   });
   if (changes.some((c) => !/^docs\/|^[^/]*\.md$/.test(c.path))) {
@@ -133,7 +138,7 @@ export function planSteps(changes, at) {
       command: ["node", "--import", "tsx", "scripts/dev-lab/typecheck.ts"],
       // One home for the build info, so the next run checks only what changed.
       env: { PG_RUN_ID: "gate" },
-      gib: 3.5,
+      gib: 3.2,
       cores: 1,
     });
     steps.push({
@@ -145,7 +150,7 @@ export function planSteps(changes, at) {
         "tsx",
         "scripts/dev-lab/typecheck-test-imports.ts",
       ],
-      gib: 3.5,
+      gib: 4.3,
       cores: 1,
     });
   }
@@ -154,7 +159,7 @@ export function planSteps(changes, at) {
       id: "new-life",
       name: "new life",
       command: ["npm", "run", "-s", "new-game-check", "--", at.replay],
-      gib: 3.5,
+      gib: 3.7,
       cores: 1,
     });
   if (tests.length)
@@ -168,11 +173,12 @@ export function planSteps(changes, at) {
         "vitest",
         "run",
         ...tests,
+        "--maxWorkers=2",
         "--reporter=default",
         "--reporter=json",
         `--outputFile.json=${join(at.out, "changed-tests.json")}`,
       ],
-      gib: 5,
+      gib: 7,
       cores: 2,
     });
   if (nodeTests.length)
@@ -313,7 +319,7 @@ async function runAll(steps, out, tell) {
   const waiting = [...steps];
   const results = new Map();
   let cores = availableParallelism();
-  let gib = freemem() / GIB;
+  let gib = process.availableMemory() / GIB;
   let live = 0;
   await new Promise((done) => {
     const next = () => {
