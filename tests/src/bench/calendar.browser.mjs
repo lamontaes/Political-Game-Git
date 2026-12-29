@@ -285,7 +285,7 @@ try {
     (await page.locator("#continue").isVisible()) &&
     !(await page.locator("#talk").isVisible())
   ) {
-    await page.locator('.ring[data-tab="calendar"]').click();
+    await page.locator('.side-button[data-tab="calendar"]').click();
     await page.locator(".calendar-month").waitFor();
     await page.locator(".month .day:not(.today):not(.past)").first().click();
     assert.equal(

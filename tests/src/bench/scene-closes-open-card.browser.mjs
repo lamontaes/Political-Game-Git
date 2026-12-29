@@ -86,7 +86,7 @@ try {
     );
     gate = new Promise((resolve) => (release = resolve));
     await page.locator("#day").click();
-    await page.locator('#rings .ring[data-tab="people"]').click();
+    await page.locator('#rings .side-button[data-tab="people"]').click();
     await page.locator("#sheet").waitFor({ state: "visible" });
     release();
     await landed;

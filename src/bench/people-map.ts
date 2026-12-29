@@ -1,10 +1,8 @@
 // The People map: everyone you know around you, each with what they are to
 // you, the group that colors their line, and who else on the map is their
 // family. It only reads records.
-import { coreAPI } from "../core2/state";
 import type { CoreState, PersonId } from "../core2/types";
 import { currentCloseness, familyFactsOf } from "../core2/closeness";
-import { ageOn } from "../core2/counted-groups";
 import { personWorkOf } from "../core2/person-work";
 import { corePlaceByJurisdictionId } from "../core2/place-lookup";
 import { fullName } from "../english/said-as";
@@ -21,12 +19,8 @@ export function peopleMap(core: CoreState, playerId: string) {
   const player = core.people.get(playerId as PersonId);
   if (!player) throw new Error("No such person.");
   const labels = controls.peopleMap;
-  const adult = coreAPI(core).parameter("votingAge");
-  // A child has no face: the name only.
-  const faceFor = (id: string) =>
-    ageOn(core.people.get(id as PersonId)!.birthDate, core.date) < adult
-      ? null
-      : faceOf(core, id, facePlace(core, playerId));
+  // faceOf gives a child none: the name only.
+  const faceFor = (id: string) => faceOf(core, id, facePlace(core, playerId));
   const ties = new Map(
     [...(core.relationshipsByPerson.get(playerId as PersonId) ?? [])]
       .map((id) => core.relationships.get(id))
@@ -40,11 +34,7 @@ export function peopleMap(core: CoreState, playerId: string) {
     core.households.get(player.householdId)?.memberIds ?? [],
   );
   const kin = familyFactsOf(player);
-  const employerOf = (id: string) => {
-    const jobId = core.people.get(id as PersonId)?.jobId;
-    const job = jobId ? core.jobs.get(jobId) : undefined;
-    return job && !job.endsAt ? job.organizationId : undefined;
-  };
+  const employerOf = (id: string) => personWorkOf(core, id).job?.organizationId;
   const mine = employerOf(playerId);
   const ids = [...new Set<string>([...home, ...ties.keys()])].filter(
     (id) => id !== playerId && core.people.get(id as PersonId)?.alive,

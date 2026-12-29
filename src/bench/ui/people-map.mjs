@@ -32,7 +32,9 @@ const PLACES = [
 const ME = { x: 656, y: 322 };
 /** The room a line leaves clear around you, and around a place. */
 const ME_BOX = { l: 104, r: 104, t: 96, b: 132 };
-const BOX = { l: 62, r: 62, t: 58, b: 58 };
+/* A face with its words under it, or over it: a line stops short of both. */
+const BOX = { l: 80, r: 80, t: 56, b: 104 };
+const BOX_ABOVE = { l: 80, r: 80, t: 104, b: 56 };
 const WORDS = { l: 90, r: 90, t: 34, b: 44 };
 const SVG = "http://www.w3.org/2000/svg";
 
@@ -87,6 +89,11 @@ export function peopleMapScreen({ me, around, people, labels, onOpen }) {
   const holder = el("div", { className: "people-map" });
   const stage = el("div", { className: "people-stage" });
   stage.style.height = `${height}px`;
+  // The words shrink with the faces, but stay readable.
+  stage.style.setProperty(
+    "--people-scale",
+    String(Math.min(1, Math.max(0.76, scale))),
+  );
   let group = null;
   let typed = "";
   const lines = document.createElementNS(SVG, "svg");
@@ -108,7 +115,7 @@ export function peopleMapScreen({ me, around, people, labels, onOpen }) {
     const end = (p) => {
       const place = spot.get(p.personId);
       return p.face
-        ? [middle(place), BOX]
+        ? [middle(place), place.above ? BOX_ABOVE : BOX]
         : [{ x: place.x, y: place.y + 24 }, WORDS];
     };
     const own = new Map();
@@ -122,8 +129,10 @@ export function peopleMapScreen({ me, around, people, labels, onOpen }) {
       }),
       links,
     );
+    lines.classList.remove("lit");
     const light = (p, on) => {
       own.get(p.personId).classList.toggle("on", on);
+      lines.classList.toggle("lit", on);
       links.replaceChildren(
         ...(on
           ? shown
@@ -167,8 +176,7 @@ export function peopleMapScreen({ me, around, people, labels, onOpen }) {
     stage.replaceChildren(lines, at(center, ME.x, ME.y - 122), ...nodes);
   };
 
-  const chips = [null, ...around.filter((g) => g !== "home")]
-    .toSpliced(1, 0, "home")
+  const chips = [null, "home", "family", "work", "town"]
     .filter((g) => !g || people.some((p) => p.group === g))
     .map((g) => {
       const chip = makeButton({

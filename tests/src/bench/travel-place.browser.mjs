@@ -38,7 +38,7 @@ try {
   ).json();
 
   // The cards.
-  await page.locator('.ring[data-tab="travel"]').click();
+  await page.locator('.side-button[data-tab="travel"]').click();
   await page.locator(".travel-tile").first().waitFor();
   await page.waitForTimeout(800);
   // The filing office's tile: its picture and hours at the right, then Go to the counter.
@@ -84,7 +84,7 @@ try {
   const place =
     places.find((p) => p.reasons.some((r) => r.kind === "work")) ?? places[0];
   if (place) {
-    await page.locator('.ring[data-tab="travel"]').click();
+    await page.locator('.side-button[data-tab="travel"]').click();
     await page.locator(".travel-tile").first().waitFor();
     const tile = page
       .locator(`.travel-tile[data-place="${place.name}"]`)

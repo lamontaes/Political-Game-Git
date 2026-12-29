@@ -718,6 +718,20 @@
     "/metrics/areas/jobs": "a3295e08cbee08513efd493fe5fc7286f2032517ff139b2aadfa7170522aa086",
     "/metrics/areas/prices": "d3c7e7f158d3cf43f60bfba6add3d8eb1096b011039e3e7123e595a449c96548",
     "/metrics/areas/books": "119e1c7cf326f6928acea981565068e0df5adde6b3cb606d1ae466180d0a7122",
-    "/metrics/unemployment": "d3078ee9a788ceda0f64cea80c4a8bc53a23e79cc127a56ea7375b78569d5ee9"
+    "/metrics/unemployment": "d3078ee9a788ceda0f64cea80c4a8bc53a23e79cc127a56ea7375b78569d5ee9",
+    "/phoneWho/never": "a86a4cd0b71b4b645f020bc1a263310917fdf8e9c47f873a6a5158c11da51ae3",
+    "/phoneWho/gaveMe/male": "0c615a2613718860a5e177ad2d0d566aa273affc42d55f3aa9e1ecde20784e71",
+    "/phoneWho/gaveMe/female": "7a9183bae121cb26c61acb3684dbc9cfab88b5560cec011cf1c4bb2235d897b8",
+    "/phoneWho/gaveMe/other": "5339f944fa7b5eaafafb20b0df63d0a9f34c249e927bf309d3b48e405680451f",
+    "/phoneWho/lastTalked": "5a859004d916b6274adc26a00c68e4633ac94ae593d4ef031b6152185b2ae305",
+    "/phoneWho/more": "95baf92809bbd9e35965c3fe4787bbad5e95778db4d842fea281a65a6a27d4d3",
+    "/politics/everythingElse": "cd6c5f59d15c09f42e1ee255d96ae1f7ed672eeac71f1e352432c96512b5584c",
+    "/results/myBallot": "edeecf40c46a18556f5f07c06e00f4144a694206c4d614086f9c126e2591862c",
+    "/localRaces/onBallotDay": "9e741219e9440a5895c6e23a4ef12d15362df15c3125f8bb423edfa32f1ae747",
+    "/localRaces/fileWith": "c449815b78fb0c496e3fb03af316b914bb6585ada769a7640eb61ccbf9adcf1a",
+    "/localRaces/firstSteps": "ba8770cfc02c053e0ac99cf0bde7e964ea92d3b43cd3c91e463918b7d550838c",
+    "/localRaces/nextEligible": "78271950ae3d51e20833dbce6a083ad892b51f206637cec4446bf932b5ab2bae",
+    "/localRaces/lookAtIt": "b60e7b8ff239742c56fcaea614026434f7d449426415bfac0d5f5ec79302ed10",
+    "/budgetStrips/shortNames/healthAndHospitals": "552f75e9ed5e1db1ff571c22017f5b54dcd70e7f844a2c546add780930a53d57"
   }
 }

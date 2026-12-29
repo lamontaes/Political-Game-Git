@@ -22,7 +22,7 @@ const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
 /** Opens Politics, Campaigns and reads, race by race, the hover reason of each disabled File for it that is an age refusal. */
 async function tooYoungReasons(page, shotPath) {
-  await page.locator('.ring[data-tab="politics"]').click();
+  await page.locator('.side-button[data-tab="politics"]').click();
   await page.locator("#sheet:not([hidden])").waitFor();
   await page.locator('#sheet-tabs [data-tab="campaigns"]').click();
   await page.locator("#sheet-body .roster-row").first().waitFor();

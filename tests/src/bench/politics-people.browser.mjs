@@ -26,7 +26,7 @@ try {
     const b = page.locator(sel);
     if (await b.isVisible().catch(() => false)) await b.click().catch(() => {});
   }
-  await page.locator('.ring[data-tab="politics"]').click();
+  await page.locator('.side-button[data-tab="politics"]').click();
   await page.locator("#sheet:not([hidden])").waitFor();
   await page.locator("#sheet-body .member-card").first().waitFor();
   const read = () =>

@@ -44,8 +44,23 @@ import {
 import { recordCounterReceipt } from "../counter-receipt";
 import { managerOffer, answerManager } from "../manager-offer";
 import { answerPlayerAsk, playerAsks } from "../player-asks";
+import { whoToCall } from "../who-to-call";
 
 export const campaignRoutes: readonly Route[] = [
+  {
+    match: ({ request, url }) =>
+      request.method === "GET" && url.pathname === "/api/campaign/callees",
+    run: async ({ url, send }) => {
+      send(
+        200,
+        whoToCall(
+          requireCore(),
+          state.player!.personId!,
+          url.searchParams.get("filingId") ?? "",
+        ),
+      );
+    },
+  },
   {
     match: ({ request, url }) =>
       request.method === "POST" && url.pathname === "/api/campaign/manager",
@@ -352,6 +367,7 @@ export const campaignRoutes: readonly Route[] = [
           outletId: url.searchParams.get("outletId") ?? undefined,
           oneCall,
           minute: state.player.packet?.at.minuteOfDay,
+          askPersonId: url.searchParams.get("personId") ?? undefined,
         },
       );
       // The doors that opened and the donors on the phone have their scenes
@@ -487,7 +503,7 @@ export const campaignRoutes: readonly Route[] = [
       visits.delete(player);
       if (url.pathname === "/api/filing/leave") {
         if (
-          pending?.plain &&
+          pending?.replies.includes(url.searchParams.get("reply") ?? "") &&
           pending.clerk &&
           pending.id === id &&
           pending.filedWith === filedWith &&
@@ -578,7 +594,14 @@ export const campaignRoutes: readonly Route[] = [
             party: visit.party,
             clerk: visit.clerk?.id,
             filedWith,
-            plain: !!visit.clerk?.speech && !visit.clerk.speech.familiar,
+            replies:
+              !visit.clerk?.speech || visit.clerk.speech.familiar
+                ? []
+                : (visit.clerk.speech.closing?.picks.map((p) => p.at) ?? [
+                    "10",
+                    "12",
+                    "13",
+                  ]),
           });
         else if (!visit.refusal) {
           send(200, { waiting: true, packet });
@@ -691,6 +714,6 @@ const visits = new WeakMap<
     party: string | null | undefined;
     clerk: string | undefined;
     filedWith: string;
-    plain: boolean;
+    replies: string[];
   }
 >();

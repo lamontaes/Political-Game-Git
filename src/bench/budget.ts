@@ -4,10 +4,12 @@ import { coreAPI } from "../core2/state";
 import {
   budgetPriorities,
   budgetsOf,
+  chargedServicesOf,
   governmentOfJurisdiction,
   governments,
   lineBeforeBill,
   setBudgetPriorities,
+  spendingPaymentsOf,
   withholdingOf,
 } from "../core2/modules/budgets";
 import {
@@ -16,9 +18,15 @@ import {
   servingTermsOf,
   isOutsideOffice,
 } from "../core2/modules/offices";
+import { addDaysText, addMonths } from "../core2/kernel/dates";
 import { gameStartDate } from "../core2/game-start";
 import { appointmentsIn } from "../core2/modules/executive";
-import { lineForPost } from "../core2/budgets-treasury";
+import { policyNames } from "./words";
+import {
+  debtBalanceMinor,
+  federalDebtOf,
+  lineForPost,
+} from "../core2/budgets-treasury";
 import { facePlace, holderFace } from "./government";
 import type { CoreState } from "../core2/types";
 import lineNames from "../core2/data/budgets/line-names.json" with { type: "json" };
@@ -157,7 +165,7 @@ export function booksOf(core: CoreState, organizationId: string) {
  */
 function totaled(
   budget: ReturnType<typeof budgetsOf>[number],
-  heads: ReadonlyMap<string, string>,
+  heads: ReturnType<typeof headsOf>,
   askedMinor?: (line: string) => number,
 ) {
   const revenue = sorted(budget.revenueMinor);
@@ -165,13 +173,17 @@ function totaled(
   // asked for, beside what was adopted; and who heads the department.
   const spending = sorted(budget.spendingMinor).map((row) => ({
     ...row,
-    ...(heads.has(row.line) ? { head: heads.get(row.line) } : {}),
+    ...(heads.has(row.line)
+      ? { head: heads.get(row.line)?.name, headRecord: heads.get(row.line) }
+      : {}),
     ...(askedMinor ? { askedMinor: askedMinor(row.line) } : {}),
   }));
   const sum = (lines: readonly { minor: number }[]) =>
     lines.reduce((total, row) => total + row.minor, 0);
   return {
     fiscalYear: budget.fiscalYear,
+    startsOn: budget.startsOn,
+    endsOn: addDaysText(addMonths(budget.startsOn, 12), -1),
     adoptedOn: budget.adoptedOn,
     adoptedBy: budget.adoptedBy,
     revenue,
@@ -187,9 +199,18 @@ function totaled(
  * the line their post's pay draws on. A line the post table only gives to general
  * administration names no head: it would put every head on one department.
  */
-function headsOf(core: CoreState, governmentId: string, level: string) {
+function headsOf(
+  core: CoreState,
+  governmentId: string,
+  level: string,
+  viewerId: string,
+) {
   const api = coreAPI(core);
-  const heads = new Map<string, string>();
+  const heads = new Map<
+    string,
+    { name: string; title: string; face: ReturnType<typeof holderFace>["face"] }
+  >();
+  const place = facePlace(core, viewerId);
   for (const row of appointmentsIn(api, governmentId)) {
     const line = lineForPost(
       level,
@@ -200,7 +221,16 @@ function headsOf(core: CoreState, governmentId: string, level: string) {
     const name = person
       ? `${person.givenName} ${person.familyName}`
       : row.identity && `${row.identity.givenName} ${row.identity.familyName}`;
-    if (name) heads.set(line, name);
+    if (name)
+      heads.set(line, {
+        name,
+        title: row.title,
+        face: holderFace(
+          core,
+          { id: row.holderId, personId: person?.id },
+          place,
+        ).face,
+      });
   }
   return heads;
 }
@@ -236,6 +266,86 @@ function chiefOf(core: CoreState, governmentId: string, viewerId: string) {
   return null;
 }
 
+/** Eight department strips and a single roll-up, as in the town and state budget drawings.
+ * Each adopted line occurs in exactly one list. Keep the original key on the rows inside
+ * the roll-up so an executive can still change the appropriation for that program.
+ */
+function departmentGroups(
+  rows: ReturnType<typeof sorted>,
+  prior: ReturnType<typeof budgetsOf>[number] | undefined,
+  level: string,
+) {
+  const departmentKeys =
+    level === "city" || level === "county"
+      ? [
+          "schools",
+          "police",
+          "highways",
+          "administration",
+          "fire",
+          "healthAndHospitals",
+          "housing",
+          "parks",
+        ]
+      : level === "state"
+        ? [
+            "welfareAndMedicaid",
+            "localAid",
+            "higherEducation",
+            "highways",
+            "healthAndHospitals",
+            "corrections",
+            "police",
+            "naturalResources",
+          ]
+        : rows
+            .filter((row) => row.line !== "otherPrograms")
+            .slice(0, 8)
+            .map((row) => row.line);
+  const departments = departmentKeys.flatMap((key) =>
+    rows.filter((row) => row.line === key),
+  );
+  const remaining = rows.filter((row) => !departmentKeys.includes(row.line));
+  const minor = remaining.reduce((sum, row) => sum + row.minor, 0);
+  const priorMinor =
+    prior &&
+    Object.entries(prior.spendingMinor)
+      .filter(([key]) => !departmentKeys.includes(key))
+      .reduce((sum, [, value]) => sum + value, 0);
+  return {
+    departments: departments.map((row) => row.line),
+    remaining: remaining.map((row) => row.line),
+    minor,
+    priorMinor,
+    changeMinor: priorMinor === undefined ? null : minor - priorMinor,
+  };
+}
+
+/** Actual transfers to outside payees in this fiscal year, newest first on each line.
+ * The amounts are receipts inside the adopted line. They never enter the annual sum.
+ */
+function spendingReceipts(
+  api: ReturnType<typeof coreAPI>,
+  govId: string,
+  startsOn: string,
+) {
+  const latestReceipts: Record<
+    string,
+    ReturnType<typeof spendingPaymentsOf>[number][]
+  > = {};
+  const seen = new Set<string>();
+  const byDate = [...spendingPaymentsOf(api, govId)]
+    .filter((row) => row.date >= startsOn && row.date <= api.state.date)
+    .sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
+  for (const row of byDate) {
+    if (seen.has(row.id)) continue;
+    seen.add(row.id);
+    const receipts = (latestReceipts[row.line] ??= []);
+    receipts.push(row);
+  }
+  return latestReceipts;
+}
+
 /** Every government over the town, its latest budget, and the player's taxes. */
 export function budgetView(core: CoreState, personId: string) {
   if (!core.modules.has("core2-budgets-v1"))
@@ -250,6 +360,7 @@ export function budgetView(core: CoreState, personId: string) {
       byLine[key] = (byLine[key] ?? 0) + line.minor;
     }
   const home = core.people.get(personId as never)?.placeId;
+  const names = policyNames();
   return {
     // The town's own books: the government whose jurisdiction is the place the person lives in
     // (its city, or the county that runs a town with no city government), never another town's.
@@ -261,16 +372,36 @@ export function budgetView(core: CoreState, personId: string) {
       const latest = years[0];
       // The year before, when the government kept one: "Last year" beside each line.
       const prior = years[1];
-      const heads = headsOf(core, gov.jurisdictionId, gov.level);
+      const heads = headsOf(core, gov.jurisdictionId, gov.level, personId);
       return {
         ...gov,
         executive: chiefOf(core, gov.id, personId),
         // The listing holds names in capitals only; the proper name is the
         // place record's ("City of McCall"), never the capitals recased.
         name: governmentProperName(gov.name, gov.id),
+        // The fee schedule belongs to revenue. Its component charges are already in that line.
+        serviceFees: chargedServicesOf(api, gov.id).flatMap(
+          ({ service, yearlyMinor }) => {
+            const name = names[`fee-level:${service}`];
+            return name && yearlyMinor ? [{ name, yearlyMinor }] : [];
+          },
+        ),
+        debtMinor:
+          gov.level === "federal"
+            ? federalDebtOf(api).reduce(
+                (sum, debt) => sum + debtBalanceMinor(debt),
+                0,
+              )
+            : undefined,
         youAreExecutive: executive.has(gov.id),
         priorities: budgetPriorities(api, gov.id),
         books: booksOf(core, gov.organizationId),
+        departmentGroups:
+          latest &&
+          departmentGroups(sorted(latest.spendingMinor), prior, gov.level),
+        transactionsByLine: latest
+          ? spendingReceipts(api, gov.id, latest.startsOn)
+          : {},
         latest:
           latest &&
           withTrend(
