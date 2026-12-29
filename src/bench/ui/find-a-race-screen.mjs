@@ -31,6 +31,11 @@ export function officeHeading({ title, place, district }, labels) {
     );
 }
 
+const capital = (words) =>
+  typeof words === "string"
+    ? words.charAt(0).toUpperCase() + words.slice(1)
+    : words;
+
 export function raceGroups(races, entryOf, dayWords, labels) {
   const days = [...new Set(races.map((race) => race.electionDate))].sort();
   const entries = (day) =>
@@ -242,7 +247,8 @@ export function findRacePage({
     if (check.rule === "minimum-age")
       add(labels.age, check.required, check.actual);
     if (check.rule === "residency")
-      add(labels.home, check.required, check.actual);
+      // A value in the table starts with a capital, as every other one does.
+      add(labels.home, check.required, capital(check.actual));
   }
   if (race.signaturesAsked > 0)
     add(labels.signatures, race.signaturesAsked.toLocaleString("en-US"));
