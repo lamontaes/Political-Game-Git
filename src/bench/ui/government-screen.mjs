@@ -161,7 +161,7 @@ export function governmentScreen({
         return personCard({
           name: l.name,
           line: termLabel(words(l.post)),
-          party: seated?.party ?? null,
+          party: l.party ?? seated?.party ?? null,
           face: seated?.face ?? l.face,
           onOpen: () => onOpenPerson(l.cardId),
         });
@@ -598,8 +598,9 @@ export function governmentScreen({
         : LOWER_KINDS.has(body.kind)
           ? labels.houseShort
           : body.name;
+    // No party on record says nothing: the line is left off.
     const partyWord = (party) =>
-      labels.partySingular?.[party] ?? party ?? labels.nonpartisan;
+      party ? (labels.partySingular?.[party] ?? party) : null;
     const personNode = (who, role, facts) => {
       const card = makeButton(
         {
@@ -611,7 +612,14 @@ export function governmentScreen({
           { className: "gov-person-text" },
           el("span", { className: "gov-person-role" }, role),
           el("span", { className: "member-name", textContent: who.name }),
-          el("span", { className: "gov-person-party", textContent: facts }),
+          ...(facts
+            ? [
+                el("span", {
+                  className: "gov-person-party",
+                  textContent: facts,
+                }),
+              ]
+            : []),
         ),
       );
       card.addEventListener("click", () => onOpenPerson(who.cardId));
@@ -642,11 +650,11 @@ export function governmentScreen({
           {
             cardId: leader.cardId,
             name: leader.name,
-            party: seated?.party ?? null,
+            party: leader.party ?? seated?.party ?? null,
             face: seated?.face ?? leader.face,
           },
           termLabel(words(leader.post)),
-          partyWord(seated?.party),
+          partyWord(leader.party ?? seated?.party),
         ),
       );
     }

@@ -239,7 +239,8 @@ export function findRacePage({
     if (check.rule === "residency")
       add(labels.home, check.required, check.actual);
   }
-  if (race.signaturesAsked > 0) add(labels.signatures, race.signaturesAsked.toLocaleString("en-US"));
+  if (race.signaturesAsked > 0)
+    add(labels.signatures, race.signaturesAsked.toLocaleString("en-US"));
   add(
     labels.filing,
     [race.filingOpens, race.filingDeadline]

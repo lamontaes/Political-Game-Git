@@ -33,6 +33,8 @@ import {
   LEGISLATURE_MODULE_ID,
   votesOn,
   type BillRow,
+  memberKey,
+  members as seatedIn,
 } from "../core2/modules/legislature";
 import {
   familyFactsOf,
@@ -115,6 +117,17 @@ type Office = {
   readonly bodyName?: string;
   readonly seats: number;
 };
+/**
+ * A leader's party, from the seat they hold, which may be another state's and
+ * so not among the members the page lists.
+ */
+function leaderParty(api: Api, row: { id: string; officeId: string }) {
+  return (
+    seatedIn(api, row.officeId).find((term) => memberKey(term) === row.id)
+      ?.party ?? null
+  );
+}
+
 type SeatRow = {
   readonly office: Office;
   readonly seat: { readonly id: string; readonly district: string | null };
@@ -980,6 +993,7 @@ export function governmentBodies(
       .map((row) => ({
         cardId: row.id,
         name: row.name,
+        party: leaderParty(api, row),
         post: row.leads!.post,
         face: place
           ? (faceOf(core, row.id, place) ??
@@ -1091,6 +1105,7 @@ export function governmentBodies(
       .map((row) => ({
         cardId: row.id,
         name: row.name,
+        party: leaderParty(api, row),
         post: row.leads!.post,
         face: place
           ? (faceOf(core, row.id, place) ??

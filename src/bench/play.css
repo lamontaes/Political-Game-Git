@@ -11954,3 +11954,8 @@ body.less-motion *::after {
     line-height: 1.15;
   }
 }
+/* "Senate" and "House" are set as large as the other band names. */
+.government-screen .gov-band-chamber .gov-band-title {
+  font-size: var(--t-h3);
+  line-height: 1.18;
+}
