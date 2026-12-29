@@ -227,6 +227,7 @@ function headsOf(
       : row.identity && `${row.identity.givenName} ${row.identity.familyName}`;
     if (name)
       heads.set(line, {
+        personId: row.holderId,
         name,
         title: row.title,
         face: holderFace(

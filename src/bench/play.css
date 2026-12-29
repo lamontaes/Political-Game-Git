@@ -4946,6 +4946,13 @@ body:not(.dev) .dev-only {
 }
 .budget-entries .budget-signature {
   flex: none;
+  align-self: flex-end;
+  width: 240px;
+  margin-top: auto;
+  text-align: right;
+}
+.budget-signature .signature-name {
+  font: 600 var(--t-read) / 1.2 var(--ui);
 }
 .budget-payments summary {
   cursor: pointer;

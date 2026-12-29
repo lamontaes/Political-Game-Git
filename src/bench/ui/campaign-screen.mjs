@@ -706,7 +706,6 @@ export async function campaignParts(ctx) {
               ? [
                   makeButton({
                     className: "action small",
-                    name: "board-all-done",
                     textContent: ctx.controls.campaignLog.all,
                     onclick: () =>
                       everyonePage(ctx, {
