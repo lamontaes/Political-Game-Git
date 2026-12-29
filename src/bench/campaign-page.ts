@@ -66,8 +66,10 @@ export function campaignPrices(
       0,
       core.people.get(filing.personId as never)?.liquidMinor ?? 0,
     ),
-    adMinor: Math.floor(campaignParameter("playerAdBuyMinor") * share),
-    adBuyMinor: campaignParameter("playerAdBuyMinor"),
+    /** The least the campaign must put to an ad for it to reach one person. */
+    adMinor: Math.ceil(
+      Math.ceil(1000 / campaignParameter("adContactsPerThousandMinor")) / share,
+    ),
     /** The people a poll asks. */
     pollSample: campaignParameter("pollSampleSize"),
     /** The most a poll costs: a campaign that can't pay for every interview asks fewer people and pays less. */

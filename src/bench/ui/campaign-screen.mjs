@@ -1,4 +1,4 @@
-/* global URLSearchParams */
+/* global URLSearchParams, window */
 // Moved out of src/bench/play.mjs by scripts/screens/split-client.mjs: campaignParts takes the page's context first.
 import { line } from "./text.mjs";
 import { makeButton } from "./button.mjs";
@@ -339,16 +339,20 @@ export async function campaignParts(ctx) {
       ask("volunteer", campaign.volunteers),
       ask("endorsement", campaign.endorsements),
       outing("interview", () =>
-        counted(campaign.interviews ?? 0, T.saidYes, T.noneYet),
+        counted(
+          (log ?? []).filter((entry) => entry.act === "interview").length,
+          T.saidYes,
+          T.noneYet,
+        ),
       ),
     ].filter(Boolean);
     const buys = [
       buy({
         kind: "ad",
         takes: dollars(prices.adMinor),
-        needMinor: prices.adBuyMinor,
+        needMinor: prices.adMinor,
         testid: "board-ad",
-        onclick: () => act("ad", { amountMinor: String(prices.adBuyMinor) }),
+        onclick: amount("ad", prices.cashMinor, prices.adMinor),
       }),
       buy({
         kind: "mail",
@@ -583,7 +587,7 @@ export async function campaignParts(ctx) {
                       .slice()
                       .reverse()
                       .map((c) => ({
-                        label: dateWords(c.date) + " · " + c.name,
+                        label: day(c.date) + " · " + c.name,
                         value: [
                           c.givenMinor
                             ? moneyWords(c.givenMinor)
@@ -598,7 +602,7 @@ export async function campaignParts(ctx) {
                           .join(" · "),
                       })),
                     ...log.map((entry) => ({
-                      label: dateWords(entry.date),
+                      label: day(entry.date),
                       value: [
                         ctx.controls.campaignLog.acts[entry.act] ?? "",
                         (entry.yes === undefined
@@ -617,7 +621,10 @@ export async function campaignParts(ctx) {
                     })),
                   ],
                   render: (entry) => dotRows([entry]),
-                  rows: 3,
+                  // A short window has room for one row fewer.
+                  rows: window.matchMedia("(max-height: 760px)").matches
+                    ? 2
+                    : 3,
                   columns: 1,
                   rowHeight: 32,
                   gap: 4,
