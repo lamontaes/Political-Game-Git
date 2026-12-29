@@ -227,6 +227,16 @@ export function electionNight(core: CoreState, personId: string) {
     });
   };
   const final = outcome(race);
+  const reach = (r: Race) => {
+    const level = contestOf(api, r.contestId)?.level;
+    return level === "federal"
+      ? 3
+      : level === "state"
+        ? 2
+        : level === "county"
+          ? 1
+          : 0;
+  };
   const order = [...race.candidates].sort(
     (a, b) =>
       Number(b.id === personId) - Number(a.id === personId) ||
@@ -369,11 +379,16 @@ export function electionNight(core: CoreState, personId: string) {
     people: Object.fromEntries(
       final.map(({ id, name, face, cardId }) => [id, { name, face, cardId }]),
     ),
-    others: [...unique.values()].map((r) => ({
-      title: r.title,
-      settled: r.settled,
-      candidates: outcome(r),
-    })),
+    // The town's own races first, as the night was drawn, then the county's,
+    // the state's and the country's. A race nobody stood in is not a race.
+    others: [...unique.values()]
+      .filter((r) => r.candidates.length > 0)
+      .sort((a, b) => reach(a) - reach(b))
+      .map((r) => ({
+        title: r.title,
+        settled: r.settled,
+        candidates: outcome(r),
+      })),
     nation: {
       races: nation.map((row) => ({
         state: row.state,
