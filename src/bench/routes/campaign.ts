@@ -1,3 +1,4 @@
+import { handedIn } from "../filing-night";
 import { keepVoice } from "../../director/speaker-voice";
 import { afterSpeech, atSquare, writtenFirstSpeech } from "../square-reaction";
 // The campaign screen's routes of the play server, moved from handler.ts by scripts/screens/split-routes.mjs.
@@ -602,6 +603,12 @@ export const campaignRoutes: readonly Route[] = [
           pending?.clerk,
           result,
         );
+      if (
+        hand &&
+        "filing" in result &&
+        (result.status === "on-ballot" || result.status === "petitioning")
+      )
+        handedIn(current, result.filing.id, pending?.clerk);
       // Filing takes the afternoon at the counter: taking out the petition,
       // the clerk's questions, the wait. The hours come off the same clock
       // the packet reports.

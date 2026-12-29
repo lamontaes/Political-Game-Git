@@ -14,7 +14,7 @@ import {
   nextPartyMeeting,
   PARTY_MEETING_INVITED,
 } from "../core2/modules/parties";
-import { raceLive } from "./campaign";
+import { pendingDebateIds, raceLive } from "./campaign";
 import type { CoreState, PersonId } from "../core2/types";
 import { personName } from "./legislature";
 import { raceTitle } from "./race-words";
@@ -94,14 +94,29 @@ function decisions() {
       ];
     },
   );
-  return { core, playerId, meetings, volunteer };
+  return { core, api, filings, playerId, meetings, volunteer };
 }
 
 export function playerAsks() {
   const now = decisions();
   const meetings = now?.meetings ?? [];
   const volunteer = now?.volunteer ?? [];
+  const debates = new Map<string, string>();
+  if (now) {
+    for (const filing of now.filings) {
+      if (!raceLive(now.api, filing)) continue;
+      for (const id of pendingDebateIds(
+        now.api,
+        filing.contestId,
+        now.playerId,
+      )) {
+        if (!debates.has(id)) debates.set(id, filing.id);
+      }
+    }
+  }
   return {
+    debatePerson: now?.playerId ?? null,
+    debateFilings: [...debates.values()],
     meetings: meetings.filter((a) => a.answer === "asked"),
     volunteer: volunteer.filter((a) => a.answer === "asked"),
     meetingAnswers: meetings.filter((a) => a.answer !== "asked"),

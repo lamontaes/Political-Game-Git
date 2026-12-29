@@ -9,6 +9,7 @@
  * (`electorate-places.ts`). Filled-in residents are full people and vote
  * through the named route. See docs/design/electorate-one-model.md.
  */
+import { roundBallots } from "./ballot-count";
 import {
   groupAgreement,
   groupStance,
@@ -1260,11 +1261,10 @@ export function countPlaces(
       votes[pair!.left] = leftVotes;
     }
     const exact = { ...votes };
+    const placeCastRounded = roundBallots(votes, placeCast, seats, place.id);
     for (const id of Object.keys(votes)) {
-      votes[id] = Math.round(votes[id]!);
       totals[id] = (totals[id] ?? 0) + votes[id]!;
     }
-    const placeCastRounded = Math.round(placeCast);
     cast += placeCastRounded;
     results.push({
       id: place.id,

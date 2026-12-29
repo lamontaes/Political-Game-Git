@@ -1,3 +1,5 @@
+import { raceLive } from "../../core2/campaign-day";
+import { filingsOfPerson } from "../../core2/modules/elections";
 import { nextShift, rememberShift, usedShift } from "./next-shift";
 import firstShiftOwner from "../../../data/english/exchanges/A002-owner.json" with { type: "json" };
 /**
@@ -26,6 +28,7 @@ import {
   heardLately,
   keepHeard,
   keepJobSpeaker,
+  knowsPlayer,
   keepWorkReply,
   noteTalk,
   talkStart,
@@ -327,6 +330,47 @@ export function pageAt(
         const view = viewTalk(talk, pageOf(follow.page).meanings, world);
         if (view) return { spot: follow, moment, world, voice, talk, view };
       }
+      // H121 P1 (4 or 7), Y9 (4 or 9), Q7 (all). A promised return goes first.
+      const { core, playerId, themId } = moment;
+      if (
+        voice === 4 &&
+        themId !== playerId &&
+        world.fact("time.morning") &&
+        knowsPlayer(core, playerId, themId)
+      ) {
+        const api = coreAPI(core as CoreState);
+        const known = api.knows(themId, `candidate:${playerId}`);
+        const filing =
+          known &&
+          filingsOfPerson(api, playerId).find(
+            (row) =>
+              row.contestId === known.value &&
+              row.status !== "short" &&
+              known.learnedAt <= moment.at.date &&
+              known.learnedAt >= (row.announcedOn ?? row.filedOn) &&
+              raceLive(api, row),
+          );
+        if (filing && !everSaid(core, playerId, themId, `H121:${filing.id}`)) {
+          const spot: SpotRow = {
+            key: "coworker-running",
+            on,
+            where: "our-work",
+            page: "H121",
+            part: "P1",
+            when: [],
+          };
+          const start = partNamed(pageOf(spot.page).page, spot.part)!;
+          return (
+            playPart(
+              spot,
+              start,
+              { ...moment, contestId: filing.contestId, recordId: filing.id },
+              world,
+              voice,
+            ) ?? "none"
+          );
+        }
+      }
     }
   }
   const here = SPOTS.filter(
@@ -400,10 +444,13 @@ export function openPage(
   const start = talkStart(core, playerId, themId!, at);
   keepVoice(core, themId!);
   if (spot.key === "shared-shift-return") usedShift(moment);
+  if (spot.key === "coworker-running") {
+    keepHeard(core, playerId, themId!, `H121:${moment.recordId}`);
+  }
   for (const line of view.opens.lines.filter(isTheirs)) {
     const ref = `${spot.page}:${line.at}`;
     keepHeard(core, playerId, themId!, ref);
-    if (spot.where === "our-work" && moment.recordId)
+    if (spot.where === "our-work" && moment.recordId && spot.page !== "H121")
       keepJobSpeaker(core, playerId, themId!, moment.recordId, ref);
   }
   // A page the player starts has them saying something as it opens.

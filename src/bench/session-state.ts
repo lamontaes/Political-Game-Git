@@ -1,4 +1,5 @@
 import { firstAgenda } from "./first-agenda";
+import { filingNight } from "./filing-night";
 import { afterAddress } from "./missed-address";
 import { offeredDoor } from "./petition-visit";
 // The play server's shared state and the few helpers the route files call, in the one module both handler.ts
@@ -275,6 +276,15 @@ export function withTalkable<Scene extends Pick<BenchScene, "people">>(
           otherId === id ||
           opens === "scene" ||
           opens === "page" ||
+          (opens === "talk" &&
+            filingNight(
+              current,
+              id,
+              otherId,
+              at,
+              () => (room ??= roomIdsNow(current, id)),
+              true,
+            ) === true) ||
           (opens === "talk" &&
             !state.player?.packet &&
             !state.outing &&

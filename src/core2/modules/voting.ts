@@ -20,6 +20,7 @@
  * electors for the presidency. Every count, here or there, is kept by one
  * writer (`keepCount`) and seated by the one term writer (`seatWinner`).
  */
+import { roundBallots } from "../ballot-count";
 import { bookkeeping } from "../bookkeeping";
 import {
   addDays,
@@ -4573,12 +4574,16 @@ export function holdElection(api: CoreAPI, contestId: string): ResultRow {
   // conviction (the share a restoration law in force returns is counted
   // back) can't vote.
   const scale = countedScale(api);
-  for (const id of Object.keys(countedVotes))
-    countedVotes[id] = Math.round(countedVotes[id]! * scale);
+  countedVoted = roundBallots(
+    countedVotes,
+    countedVoted,
+    seats,
+    contestId,
+    scale,
+  );
   for (const id of Object.keys(countedExitPoll))
     exitPoll[id] =
       (exitPoll[id] ?? 0) + Math.round(countedExitPoll[id]! * scale);
-  countedVoted = Math.round(countedVoted * scale);
   countedEligible = Math.round(countedEligible * scale);
   // The rest of the race's electorate, place by place, on the same engine.
   // The race's wider electorate is read from its first seat's contest, like
@@ -5475,7 +5480,23 @@ function openRecount(
   // The state's statewide rule is read for every race in it.
   // stopgapId: SG-GOV-recount-one-rule-per-place
   api.stopgap("SG-GOV-recount-one-rule-per-place");
-  const margin = countMargin(rankTotals(result.totals), rule);
+  const ranked = rankTotals(result.totals);
+  // Equal votes sort by ID for display. For a resolved tie use the
+  // recorded winner as the leader against another tied candidate. A
+  // lower finisher or another seat in a pooled race gets no such move.
+  if (tiedFirst(ranked) && ranked[0]![0] !== result.winnerCandidateId) {
+    const tie = api
+      .moduleState(ELECTIONS_MODULE_ID)
+      .table("ties")
+      .get(`tie:${result.contestId}`) as unknown as TieRow | undefined;
+    if (tie?.winnerId === result.winnerCandidateId) {
+      const index = ranked.findIndex(
+        ([id, votes]) => id === tie.winnerId && votes === ranked[0]![1],
+      );
+      if (index > 0) ranked.unshift(ranked.splice(index, 1)[0]!);
+    }
+  }
+  const margin = countMargin(ranked, rule);
   if (!margin || margin.leaderId !== result.winnerCandidateId) return null;
   const automatic = insideRecountMargin(rule.automatic, margin);
   if (!automatic && !insideRecountMargin(rule.request, margin)) return null;

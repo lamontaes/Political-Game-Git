@@ -2,6 +2,7 @@ import { drawing, townArt } from "./placement";
 import { playerNowV1 } from "../core2/player-stops-v1";
 import { coreAPI, personOrFillIn } from "../core2/state";
 import {
+  VOLUNTEER_JOINED_EVENT,
   answerDonationAsk,
   askForEndorsement,
   contributeOwnMoney,
@@ -34,6 +35,7 @@ import {
   type CampaignDayKind,
 } from "../core2/campaign-day";
 import {
+  RIVAL_FILED_EVENT,
   petitionCirculating,
   petitionOf,
   petitionSigners,
@@ -201,6 +203,98 @@ function standsView(
           ).map((stand) => [stand.question, stand.position]),
         ),
       })),
+  };
+}
+
+/** A Week press gets just what its candidate learned during that advance.
+ * No pending notice is stored in the life or reconstructed by a screen read. */
+export function campaignWeek(core: CoreState, candidate: PersonId) {
+  const before = new Set(core.logByPerson.get(candidate));
+  return () => {
+    const volunteers = new Map<string, Set<string>>();
+    const rivals = new Map<string, Set<string>>();
+    const known = core.knowledgeByPerson.get(candidate);
+    for (const id of core.logByPerson.get(candidate) ?? []) {
+      if (before.has(id)) continue;
+      const row = core.durableLog.get(id),
+        f = row?.facts;
+      if (
+        !row ||
+        !f ||
+        !row.personIds.includes(candidate) ||
+        known?.get("event:" + id + ":experienced")?.sourceId !== id
+      )
+        continue;
+      if (
+        row.kind === VOLUNTEER_JOINED_EVENT &&
+        f.candidateId === candidate &&
+        f.filingId &&
+        f.volunteerId
+      ) {
+        if (!volunteers.has(f.filingId)) volunteers.set(f.filingId, new Set());
+        volunteers.get(f.filingId)!.add(f.volunteerId);
+      }
+      if (
+        row.kind === RIVAL_FILED_EVENT &&
+        f.invitedId === candidate &&
+        f.contestId &&
+        f.rivalId
+      ) {
+        if (!rivals.has(f.contestId)) rivals.set(f.contestId, new Set());
+        rivals.get(f.contestId)!.add(f.rivalId);
+      }
+    }
+    if (!volunteers.size && !rivals.size) return;
+    const api = coreAPI(core);
+    let fallback;
+    const live = filingsOfPerson(api, candidate).filter((f) =>
+      raceLive(api, f),
+    );
+    const invitation = live
+      .flatMap((f) =>
+        debatesIn(api, f.contestId)
+          .filter(
+            (row) =>
+              row.status === "invited" &&
+              debateInvitationFor(api, row.id, candidate) &&
+              !core.durableLog.has(`${DEBATE_ACCEPTED_EVENT}:${row.id}`),
+          )
+          .map((row) => ({
+            id: row.id,
+            date: row.date,
+            filingId: f.id,
+            office: contestOf(api, f.contestId)?.title,
+          })),
+      )
+      .sort((a, b) => a.date.localeCompare(b.date))[0];
+
+    for (const filing of live) {
+      const joined = volunteers.get(filing.id);
+      const active = joined
+        ? volunteersApart(campaignFor(api, filing.id)).filter((id) =>
+            joined.has(id),
+          )
+        : [];
+      const filed = [...(rivals.get(filing.contestId) ?? [])].flatMap((id) => {
+        const identity = candidateIdentity(api, id);
+        return identity ? [fullName(identity)] : [];
+      });
+      const update = {
+        invitation,
+        filingId: filing.id,
+        joined: active.length,
+        names: active
+          .slice(0, 2)
+          .flatMap((id) => (core.people.has(id) ? [personName(core, id)] : [])),
+        rivals: filed,
+        office: filed.length
+          ? contestOf(api, filing.contestId)?.title
+          : undefined,
+      };
+      if (active.length) return update;
+      if (filed.length) fallback ??= update;
+    }
+    return fallback;
   };
 }
 
@@ -897,6 +991,23 @@ export function outingScene(
       }),
     ),
   };
+}
+
+import { debateInvitationFor } from "../core2/modules/meetings";
+
+export function pendingDebateIds(
+  api: ReturnType<typeof coreAPI>,
+  contestId: Parameters<typeof debatesIn>[1],
+  personId: string,
+) {
+  return debatesIn(api, contestId)
+    .filter(
+      (row) =>
+        row.status === "invited" &&
+        debateInvitationFor(api, row.id, personId) &&
+        !api.state.durableLog.has(`${DEBATE_ACCEPTED_EVENT}:${row.id}`),
+    )
+    .map((row) => row.id);
 }
 
 /** The player answers a debate they were invited to, one position (or none) for each question it asks. */

@@ -1465,6 +1465,15 @@ export function acceptDebate(
   debateAccepted(api, row, cause, candidateId, fromId);
 }
 
+export function debateInvitationFor(
+  api: CoreAPI,
+  debateId: string,
+  personId: string,
+): boolean {
+  const cause = api.state.durableLog.get(`${DEBATE_INVITED_EVENT}:${debateId}`);
+  return !!cause && String(cause.facts?.invitedId ?? "") === personId;
+}
+
 /**
  * The eve of the election: a debate still waiting on the player goes on
  * without the sitting. One who said yes (`debate-accepted`) answers from
