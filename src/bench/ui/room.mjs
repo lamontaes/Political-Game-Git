@@ -4,5 +4,11 @@ import { el } from "./dom.mjs";
 
 /** The player card's clock: the date, and the time under it. */
 export function clockLines(day, time) {
-  return [day, el("br"), time];
+  // The join shows only in a talk, where the two stand on one line (play.css).
+  return [
+    day,
+    el("span", { className: "clock-join", textContent: ", " }),
+    el("br"),
+    time,
+  ];
 }

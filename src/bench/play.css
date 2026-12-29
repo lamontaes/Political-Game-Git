@@ -7755,6 +7755,15 @@ body.less-motion *::after {
   width: max-content;
   max-width: none;
 }
+.clock-join {
+  display: none;
+}
+#game:has(#talk:not([hidden])) #card-clock br {
+  display: none;
+}
+#game:has(#talk:not([hidden])) #card-clock .clock-join {
+  display: inline;
+}
 #game:has(#talk:not([hidden])) #card-clock {
   white-space: nowrap;
   padding: 0;
