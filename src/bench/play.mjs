@@ -1,6 +1,7 @@
 /* global AbortController, document, fetch, getComputedStyle, requestAnimationFrame, NodeFilter, URLSearchParams, setTimeout, setInterval, window, localStorage, ResizeObserver, MutationObserver, Image, console */
 // The game screen on the new core: one scene, the player card, the menus.
 // Words on screen are record data, engine text and control names only.
+import { lifeScreen, whoScreen } from "./ui/you-screen.mjs";
 import { makeButton, buttonRow } from "./ui/button.mjs";
 import { giveReason } from "./ui/hover-reason.mjs";
 import { face as drawFace } from "./ui/face.mjs";
@@ -12,15 +13,13 @@ import {
   mountTalkKeys,
   mountSpeakers,
 } from "./ui/talk-box.mjs";
+import { drawMoneyRoom } from "./ui/money-room.mjs";
 import { showToast, hideToast } from "./ui/toast.mjs";
 import { noteLines } from "./ui/office-note.mjs";
 import { followBuild } from "./ui/loading-lines.mjs";
 import { budgetOverview } from "./ui/budget-overview.mjs";
 import { metricsScreen } from "./ui/metrics-screen.mjs";
 import { mountRail } from "./ui/rail.mjs";
-import { chamberHeader } from "./ui/chamber.mjs";
-import { personCard } from "./ui/person-card.mjs";
-import { dateList } from "./ui/date-list.mjs";
 import { pager, wholeRowEdges, wholeRowsWithin } from "./ui/pager.mjs";
 import {
   ALL,
@@ -31,7 +30,6 @@ import {
 } from "./ui/issue-filter.mjs";
 import { partiesPage } from "./ui/parties-page.mjs";
 import { issuesPage } from "./ui/issues-page.mjs";
-import { splitScreen } from "./ui/split-screen.mjs";
 import { tabBar, chooseTab } from "./ui/tab.mjs";
 import { plate } from "./ui/plate.mjs";
 import { townRow } from "./ui/town-row.mjs";
@@ -92,13 +90,17 @@ const leanWord = (label) =>
 import { newsBoard } from "./ui/news-board.mjs";
 import { storyHeadline } from "./ui/newspaper.mjs";
 import { openingTab } from "./ui/news-open.mjs";
-import { peopleScreen } from "./ui/people-screen.mjs";
+import { peopleMapScreen } from "./ui/people-map.mjs";
 import { ballotPaper } from "./ui/ballot-paper.mjs";
-import { electionNight as electionNightScreen } from "./ui/election-night.mjs";
+import {
+  electionNight as electionNightScreen,
+  nightPages,
+} from "./ui/election-night.mjs";
 import { rosterScreen } from "./ui/roster-screen.mjs";
 import { findRacePage, raceGroups } from "./ui/find-a-race-screen.mjs";
 import { guideScreen } from "./ui/guide-screen.mjs";
 import { travelScreen } from "./ui/travel-screen.mjs";
+import { governmentScreen } from "./ui/government-screen.mjs";
 
 import { meetingItem } from "./ui/meeting-item.mjs";
 import { jobsScreen } from "./ui/jobs-screen.mjs";
@@ -108,17 +110,12 @@ import { callSitting } from "./ui/phone-calls.mjs";
 import { line, prose } from "./ui/text.mjs";
 import { show, mountCloseButtons, mountPanelHeads } from "./ui/panel.mjs";
 import {
-  stripScreen,
   stripSection,
-  perkList,
   introText,
   lifeRows,
-  peopleSentence,
   nameLink,
   dotRows,
   journalScreen,
-  seatNumbers,
-  voteRows,
   rosterTitle,
 } from "./ui/strips.mjs";
 import { savesScreen } from "./ui/saves-screen.mjs";
@@ -261,6 +258,9 @@ const screenContext = {
   set campaignResult(value) {
     campaignResult = value;
   },
+  showDoorReceipt(filingId, line) {
+    return renderFilingNote(undefined, { filingId, line });
+  },
   get closeSheet() {
     return closeSheet;
   },
@@ -293,6 +293,10 @@ const screenContext = {
   },
   get me() {
     return me;
+  },
+  set budgetGovernment(id) {
+    budgetGovernment = id;
+    budgetLine = undefined;
   },
   get officeParts() {
     return officeParts;
@@ -507,6 +511,13 @@ function drawHere(scene, onClick) {
         ]
       : []),
   );
+  drawMoneyRoom(scene?.moneyRoom, {
+    labels: controls.moneyRoom,
+    when: $("card-clock").innerText,
+    money: moneyWords,
+    ask: (meetingId) =>
+      post(`/api/campaign/ask-room?${new URLSearchParams({ meetingId })}`),
+  });
   drawTalkStrip();
 }
 /**
@@ -720,6 +731,7 @@ async function renderCard() {
   me.names = { ...me.names, [me.id]: card.name };
   $("card-name").textContent = card.name;
   $("card-place").textContent = me.placeName;
+  $("card-town").textContent = card.town;
   setClock(clockAt ?? { date: today(), minuteOfDay: me.minuteOfDay ?? 0 });
 }
 
@@ -728,11 +740,9 @@ async function renderCard() {
 let budgetGovernment;
 let budgetLine;
 let budgetSide = "spending";
-// The level and the other state the Government tab shows, once the player picks them.
-let governmentLevel;
+// The area (town, county, state, federal, other) and other state the Government tab shows.
+let governmentArea;
 let governmentState = "";
-// The branch the Government tab shows, Legislative or Executive.
-let governmentBranch;
 // What the Issues tab shows: the laws at a level, in force or not, on a subject.
 const issueFilter = { level: ALL, force: ALL, subject: ALL };
 const partyView = { level: ALL };
@@ -1057,7 +1067,7 @@ function showCampaignWeek(week) {
 }
 let filingNoteRead = 0;
 
-async function renderFilingNote(week) {
+async function renderFilingNote(week, door) {
   const read = ++filingNoteRead;
   const owner = me;
   const person = owner?.id;
@@ -1114,13 +1124,30 @@ async function renderFilingNote(week) {
     })),
   ];
   const note = waiting.find((row) => !closedFilingNotes.has(row.key));
-  if (!note) {
+  const receipt = () => {
     if (week) return showCampaignWeek(week);
+    if (
+      !door ||
+      read !== filingNoteRead ||
+      owner !== me ||
+      person !== me?.id ||
+      campaignFrom !== door.filingId ||
+      campaignResult !== door.line
+    )
+      return;
+    showFilingNote({
+      label: controls.titles.campaign,
+      line: door.line,
+      open: () => backToCampaign(door.filingId),
+    });
+  };
+  if (!note) {
+    if (week || door) return receipt();
     hideToast($("filing-note"));
     return;
   }
   // A decision comes first. The receipt waits for it without writing to the save.
-  showFilingNote(note, week ? () => showCampaignWeek(week) : undefined);
+  showFilingNote(note, week || door ? receipt : undefined);
 }
 function showFilingNote(note, dismissed) {
   $("filing-note").classList.toggle("campaign-week", !!note.week);
@@ -1185,10 +1212,8 @@ async function refresh(scene = {}, week) {
   );
   if (night) {
     closeCards();
-    await electionNight(night);
-    // That night, once the returns close: the scene of your own result (the
-    // concession call or the victory), when the director staged one.
-    if (night.resultMomentId) await showStory(night.resultMomentId);
+    if (await electionNight(night)) await showStory(night.resultMomentId);
+    else await renderScene();
     return;
   }
   // No card notice that "a law took effect" (owner, Oct 27: "Why am I getting a
@@ -1952,31 +1977,51 @@ function electionMorning(scene) {
 }
 
 // ---- Election night (owner, Oct 26, 2026: its own pop-up) ----
-// The returns for the player's race as each place reports, smallest first,
-// with the running count; Next returns steps through them; the call ends it,
-// with the governor races elsewhere that night. Numbers and names are the
-// count's record data.
-function electionNight(night) {
+// Present only reports retained by the count. A long race begins with its first batch.
+function electionNight(raw) {
   return new Promise((resolve) => {
-    const labels = controls.returns ?? {};
+    const player = me.id;
+    const night = {
+      ...raw,
+      nation: raw.nation.races,
+      steps: raw.places && raw.places <= 7 ? raw.steps : raw.steps.slice(1),
+    };
+    const labels = {
+      ...controls.returns,
+      won: controls.results.won,
+      lost: controls.results.lost,
+      yourRace: controls.results.yourRace,
+      seats: controls.localRaces.seats,
+      voted: controls.floor.voted,
+      moreRaces: controls.polling.more,
+      others: controls.titles.campaigns,
+      leave: controls.travel.goHome,
+      failed: controls.time.failed,
+    };
     if (night.scene) {
       setBackdrop(night.scene.backdrop);
       drawHere(night.scene);
+      const guests = night.scene.people;
+      const speaker =
+        night.asker && guests.findIndex((p) => p.personId === night.asker.id);
+      if (speaker >= 5) {
+        const people = [...guests];
+        people.splice(1, 0, ...people.splice(speaker, 1));
+        night.scene = { ...night.scene, people };
+      }
     }
-    // The governor races elsewhere that night have their own page after the
-    // call, rows in columns across the board, so all of them fit the panel at 1024x768
-    // with nothing to scroll (owner, Oct 27 audit: rows past the panel's foot
-    // could not be reached).
-    const steps = night.nation.races.length
-      ? [...night.steps, { nation: night.nation }]
-      : night.steps;
-    let at = 0;
+    const pages = nightPages(night);
+    let at = 0,
+      turn = 0,
+      pending = false,
+      done = false,
+      failed;
     const phone = night.phone;
     const request = (action, pick) =>
       post(
         "/api/election-night/call?" +
           new URLSearchParams({
-            id: me.id,
+            id: player,
             contestId: night.contestId,
             to: phone.contact.id,
             action,
@@ -1984,6 +2029,9 @@ function electionNight(night) {
           }),
       );
     const speak = ({ contact, view }) => {
+      done = true;
+      personRequest++;
+      closeCards();
       show("returns", false);
       showTalk(true);
       setWho(contact.id, contact.name, true);
@@ -1996,20 +2044,33 @@ function electionNight(night) {
       const greeting = heard(view.opens.lines);
       let answered = false;
       const closeCall = () => {
+        exchange = onContinue = undefined;
         showTalk(false);
         setWho(null, null);
-        resolve();
+        resolve(false);
       };
       const hangUp = async () => {
         if (answered) return;
-        await request("leave");
+        show("press-failed", false);
+        try {
+          await request("leave");
+        } catch (error) {
+          if (!exchange || !view.picks.length) onContinue = hangUp;
+          return tellFailed(error);
+        }
         answered = true;
         exchange = undefined;
         closeCall();
       };
       const answerWith = async (key) => {
         if (answered) return;
-        const { answer } = await request("reply", key);
+        let answer;
+        show("press-failed", false);
+        try {
+          ({ answer } = await request("reply", key));
+        } catch (error) {
+          return tellFailed(error);
+        }
         answered = true;
         exchange = undefined;
         const picked = view.picks.find((p) => p.at === key);
@@ -2046,56 +2107,71 @@ function electionNight(night) {
         lines: spokenLines(greeting),
         replies: replies(view.picks, (p) => talkPress(() => answerWith(p.at))),
       });
+      onContinue = view.picks.length ? undefined : hangUp;
     };
     if (phone?.view) return speak(phone);
-    let busy = false;
     const draw = () => {
-      // The page of the races elsewhere lays its rows across the board (play.css, #returns.nation).
-      $("returns").classList.toggle("nation", Boolean(steps[at].nation));
+      const page = pages[at],
+        next = at + 1 < pages.length,
+        ticket = ++turn;
+      const current = () =>
+        !pending && !done && ticket === turn && me?.id === player;
+      const over = async (action) => {
+        if (!current() || next) return;
+        if (action === "dial" && !phone?.contact) return;
+        if (
+          action === "talk" &&
+          (phone || !night.asker || !night.resultMomentId)
+        )
+          return;
+        pending = true;
+        try {
+          if (action === "dial") {
+            const connected = await request("dial");
+            if (!connected?.view || connected.contact?.id !== phone.contact.id)
+              throw new Error(labels.failed);
+            return speak(connected);
+          }
+          if (phone) await request("close");
+          else
+            await post(
+              "/api/election-night/watched?" +
+                new URLSearchParams({ id: player, contestId: night.contestId }),
+            );
+          done = true;
+          personRequest++;
+          closeCards();
+          show("returns", false);
+          resolve(action === "talk");
+        } catch (error) {
+          failed = error.message || labels.failed;
+          draw();
+        } finally {
+          pending = false;
+        }
+      };
+      $("returns").classList.toggle("nation", !page.step && !!page.nation);
       $("returns").replaceChildren(
         electionNightScreen({
-          title: night.title,
-          step: steps[at],
+          night,
+          page,
+          next,
+          failed,
           labels,
-          last: at === steps.length - 1,
-          onNext: async () => {
-            if (at < steps.length - 1) {
-              at += 1;
-              draw();
-              return;
-            }
-            if (busy) return;
-            busy = true;
-            if (phone) await request("close");
-            else
-              await post(
-                `/api/election-night/watched?${new URLSearchParams({ id: me.id, contestId: night.contestId })}`,
-              );
-            show("returns", false);
-            resolve();
+          onPerson: (p) => {
+            if (current() && p?.personId) return openCard(p);
           },
+          onNext: () => {
+            if (current() && next) {
+              at++;
+              draw();
+            }
+          },
+          onTalk: () => over("talk"),
+          onLeave: () => over("leave"),
+          onDial: () => over("dial"),
         }),
       );
-      if (phone && at === steps.length - 1) {
-        const next = $("returns-next");
-        const dial = makeButton({
-          className: "action",
-          textContent: "☎ " + phone.contact.name,
-        });
-        dial.id = "returns-dial";
-        dial.onclick = async () => {
-          if (busy) return;
-          busy = true;
-          try {
-            speak(await request("dial"));
-          } finally {
-            busy = false;
-          }
-        };
-        const row = buttonRow();
-        next.replaceWith(row);
-        row.append(dial, next);
-      }
     };
     draw();
     show("returns", true);
@@ -2110,7 +2186,10 @@ function atThePolls(scene) {
   return new Promise((resolve) => {
     // The page of the ballot and the person pointed at stay put when a mark redraws it.
     const view = { page: 0, person: null };
+    let pending = false;
+    let finished = false;
     const finish = () => {
+      finished = true;
       show("ballot", false);
       // The paper goes with the visit: a ballot left in the page keeps live race buttons that
       // would post a mark to polls that are no longer open.
@@ -2123,6 +2202,14 @@ function atThePolls(scene) {
     // works again. The ballot closes only when the visit is over (voted, or the polls closed),
     // which the server says: never on an error, or the player would think they had voted.
     const press = async (path, then) => {
+      if (pending || finished) return;
+      pending = true;
+      const ballot = $("ballot");
+      ballot.setAttribute("aria-busy", "true");
+      for (const button of ballot.querySelectorAll(
+        "#ballot-cast, #ballot-leave",
+      ))
+        button.disabled = true;
       view.failed = null;
       try {
         then(await post(path));
@@ -2132,6 +2219,9 @@ function atThePolls(scene) {
         if (!visit) return finish();
         view.failed = error.message;
         draw(visit);
+      } finally {
+        pending = false;
+        ballot.removeAttribute("aria-busy");
       }
     };
     const draw = (value) => {
@@ -2439,6 +2529,7 @@ let stopViewing;
 $("talk-skip").addEventListener("click", () =>
   talkPress(async () => {
     await stopViewing?.();
+    drawTv();
     await endTalk();
   }),
 );
@@ -2797,6 +2888,23 @@ function phoneScene({ filingId, ask, dial, once }) {
     },
     talk: (r, done) => {
       const d = r.dialogue;
+      if (
+        d.source === "H122" &&
+        d.givenMinor === 0 &&
+        !d.picks.length &&
+        d.opens.lines[0]?.at === 1116
+      ) {
+        exchange = undefined;
+        setWho(d.personId, d.name);
+        fillTalk({
+          lines: d.opens.lines.map((l) =>
+            talkLine({ kind: "speech", text: l.text }),
+          ),
+          replies: [],
+        });
+        onContinue = done;
+        return;
+      }
       showTurn(
         d,
         d.opens.lines.map((l) => l.text),
@@ -3208,6 +3316,7 @@ async function openStory(momentId) {
 }
 /** A scene with a purpose, tapped through: each reply leads to its own branch, to the close. */
 function playExchange(story) {
+  show("talk-skip", false);
   const { talk } = story;
   setWho(talk.askerId, story.names[talk.askerId], story.apart);
   const passed = (by) =>
@@ -3430,11 +3539,15 @@ function closedOfficeWords(race, labels) {
 // ---- The person card: only what you could know about them ----
 let personRequest = 0;
 let personOpener;
+let personReturn;
 function closePerson() {
   personRequest++;
   show("person", false);
   $("game").classList.remove("person-open");
-  personOpener?.focus();
+  const back = personReturn;
+  personReturn = undefined;
+  if (back) back();
+  else personOpener?.focus();
 }
 /**
  * The approved person card's strip screen for one person, built from their known record
@@ -3444,11 +3557,6 @@ function closePerson() {
 async function personCardNode(...args) {
   return personCardNodeIn(screenContext, ...args);
 }
-/**
- * A member card's height in pixels (`#sheet-body .member-card` in play.css): the row a pager of
- * member cards is cut to, so a card is never taller than its row and the box never scrolls.
- */
-const MEMBER_CARD_ROW = 68;
 /** The person card's bust column, in pixels: --card-bust in play.css. */
 const PERSON_CARD_BUST = 440;
 /** A card's life story section, marked so the card can set it in its second column. */
@@ -3530,12 +3638,13 @@ function endOnWholeLine(body) {
   const height = parseFloat(getComputedStyle(body).height);
   body.style.maxHeight = `${height - (layoutRoom - Math.floor(foot))}px`;
 }
-async function showPerson(person) {
+async function showPerson(person, onClose) {
   const request = ++personRequest;
   const opener = document.activeElement;
   const card = await personCardNode(person, () => request === personRequest);
   if (!card) return;
   personOpener = opener;
+  if ($("person").hidden) personReturn = onClose;
   closeSheet();
   $("person-name").textContent = card.name;
   $("person-facts").replaceChildren(card.node);
@@ -3744,7 +3853,7 @@ function billEstimate(paper, section, law = false) {
  * it passed. It closes like every menu, by its tabs and close control (owner,
  * Oct 29: no Back in any menu).
  */
-async function showRollCall(lawId) {
+async function showRollCall(lawId, back) {
   const call = await api(
     `/api/state/roll-call?${new URLSearchParams({ lawId })}`,
   );
@@ -3756,6 +3865,7 @@ async function showRollCall(lawId) {
       (t, [k, v]) => t.replaceAll(`{${k}}`, String(v)),
       text ?? "",
     );
+  if (back) sheetBack = back;
   $("sheet-body").replaceChildren(
     rosterTitle(
       policyLabel(call.series),
@@ -3806,22 +3916,42 @@ async function ownHistory() {
   );
   return card.history ?? [];
 }
-/**
- * A tab of the You group as the approved strip screen: the player's name and
- * the one bust every tab of the group shows (the card's own face record), with
- * the tab's sections beside it. No whole figure stands beside a menu (owner,
- * Nov 7).
- */
-function ownStrip(columns) {
-  const c = me.card;
-  return stripScreen({
-    name: c.name,
-    role: c.job
-      ? [c.job.title, c.job.employer].filter(Boolean).join(", ")
-      : `${controls.who.age} ${c.age}`,
-    face: c.face ?? null,
-    columns,
-  });
+/** A record's words without its year: what happened, and who or where by name. */
+function lifeSentence(line, labels) {
+  if (line.key === "school.stage" && line.named)
+    return labels.startedStage.replace("{stage}", line.named.toLowerCase());
+  if (!line.named) return line.label;
+  const joiner = /\b(in|to|at|with|of)$/i.test(line.label) ? " " : ", ";
+  // A length of time follows the comma as words, not as a name.
+  const named =
+    line.key === "work.out-for" ? line.named.toLowerCase() : line.named;
+  return `${line.label}${joiner}${named}`;
+}
+/** The Journal's written opening for the player, or null where there is none to show. */
+async function journalOpening() {
+  const response = await fetch(
+    `/api/journal/opening?id=${encodeURIComponent(me.id)}`,
+  );
+  const value = await response.json();
+  if (!response.ok) throw new Error(value.error);
+  return value.opening;
+}
+/** The household as the faces You and My life show. */
+function kinOfMine() {
+  return (me.card.home?.members ?? []).map((member) => ({
+    name: member.name,
+    face: member.face,
+    line: member.relation
+      ? controls.who.myRelation.replace(
+          "{relation}",
+          member.relation.toLowerCase(),
+        )
+      : controls.who.myHousemate,
+    onOpen: () => {
+      closeSheet();
+      showPerson(member);
+    },
+  }));
 }
 /** A life's dated rows, one for each record. */
 function lifeSection(lines) {
@@ -3835,42 +3965,13 @@ function lifeSection(lines) {
 // ---- Menus ----
 const sheets = {
   async people() {
-    const labels = controls.people;
-    const records = new Map();
-    const household = new Set(
-      (me.card.home?.members ?? []).map((p) => p.personId),
+    const map = await api(
+      `/api/people-map?${new URLSearchParams({ id: me.id })}`,
     );
-    for (const person of [
-      ...(me.card.home?.members ?? []),
-      ...(me.scene?.people ?? []),
-      // Everyone you know, not only the card's closest page.
-      ...(me.card.known ?? me.card.ties),
-    ]) {
-      if (person.personId === me.id) continue;
-      const prior = records.get(person.personId) ?? {};
-      records.set(person.personId, {
-        ...prior,
-        ...person,
-        // The groups each record puts them in (the card view's), joined.
-        groups: [
-          ...new Set([...(prior.groups ?? []), ...(person.groups ?? [])]),
-        ],
-      });
-    }
-    // Closest first within each group (the roster keeps this order).
-    const level = new Map(
-      (me.card.known ?? me.card.ties).map((t) => [t.personId, t.level]),
-    );
-    return peopleScreen({
-      people: [...records.values()].sort(
-        (a, b) =>
-          (level.get(b.personId) ?? -Infinity) -
-          (level.get(a.personId) ?? -Infinity),
-      ),
-      household,
-      labels,
-      card: (person, stillWanted, openOther) =>
-        personCardNode(person, stillWanted, openOther),
+    return peopleMapScreen({
+      ...map,
+      labels: controls.peopleMap,
+      onOpen: (personId) => showPerson({ personId }, () => openSheet("people")),
     });
   },
   /**
@@ -3882,61 +3983,34 @@ const sheets = {
    */
   async who() {
     const c = me.card;
-    const labels = controls.who ?? {};
+    const labels = controls.who;
     const known = await api(
       `/api/known?${new URLSearchParams({ id: me.id, other: me.id })}`,
     ).catch(() => ({ summary: [] }));
-    const strengthWord = { strong: labels.strong, mild: labels.mild };
-    const peopleLine = peopleSentence(
-      (c.home?.members ?? []).map((member) => ({
-        name: member.name,
-        relation: member.relation,
-        onOpen: () => {
-          closeSheet();
-          showPerson(member);
-        },
-      })),
-    );
-    const role = c.job
-      ? [c.job.title, c.job.employer].filter(Boolean).join(", ")
-      : `${labels.age} ${c.age}`;
-    return [
-      stripScreen({
+    return whoScreen({
+      person: {
         name: c.name,
-        role,
-        face: c.face ?? null,
-        columns: [
-          [
-            ...(known.summary?.length
-              ? [stripSection(1, labels.whoIAm, dotRows(known.summary))]
-              : []),
-            // Where the player places themselves politically: the views engine's own label.
-            ...(c.view
-              ? [stripSection(2, labels.views, introText(leanWord(c.view)))]
-              : []),
-            ...(c.traitLines?.length
-              ? [
-                  stripSection(
-                    2,
-                    labels.whatImLike,
-                    perkList(
-                      c.traitLines.map((row) => ({
-                        name: row.label,
-                        strength: strengthWord[row.strength],
-                      })),
-                    ),
-                  ),
-                ]
-              : []),
-          ],
-          [
-            ...(peopleLine
-              ? [stripSection(3, labels.myPeople, peopleLine)]
-              : []),
-          ],
-        ],
-      }),
-    ];
+        face: c.face,
+        role: c.office
+          ? c.office
+          : c.job
+            ? [c.job.title, c.job.employer].filter(Boolean).join(", ")
+            : null,
+        born: labels.ageBorn
+          .replace("{age}", c.age)
+          .replace("{date}", dateWords(c.birthDate)),
+      },
+      profile: c.profile,
+      facts: known.summary ?? [],
+      // Where the player places themselves politically: the views engine's own label.
+      view: c.view ? leanWord(c.view) : null,
+      traits: (c.traitLines ?? []).map((row) => ({
+        name: row.label,
+        strength: labels[row.strength],
+      })),
+      people: kinOfMine(),
+      labels,
+    });
   },
   async money() {
     const [bank, campaigns] = await Promise.all([
@@ -4216,17 +4290,57 @@ const sheets = {
       },
     });
   },
-  // Your own life in dated rows, the same rows a person's card shows of anyone you open.
+  // My life: your own dated records, the same rows a person's card shows, by stretch of life.
   async history() {
-    const life = await ownHistory();
-    return [
-      ownStrip([
-        [stripSection(1, controls.titles.history, ...lifeSection(life))],
-      ]),
-    ];
+    const [records, opening] = await Promise.all([
+      ownHistory(),
+      journalOpening(),
+    ]);
+    const labels = controls.who;
+    const year = today().slice(0, 4);
+    const lines = [...records]
+      .sort((a, b) => a.date.localeCompare(b.date))
+      .map((line) => ({
+        ...line,
+        year: line.years.join(", "),
+        text: lifeSentence(line, labels),
+      }));
+    const of = (...kinds) => lines.filter((line) => kinds.includes(line.kind));
+    const picks = {
+      all: lines,
+      growing: lines.filter((l) => l.date < me.card.comingOfAge),
+      school: of("school"),
+      work: of("work", "business", "office", "service"),
+      family: of("partner", "child", "loss", "death"),
+      year: lines.filter((l) => l.date.startsWith(year)),
+    };
+    // Dev mode: each row opens its record in the one Trace box, under the rows.
+    const trace = devModeOn() ? traceBox(controls.devTrace.trace) : null;
+    return lifeScreen({
+      stretches: Object.entries(picks).map(([key, of]) => ({
+        key,
+        label: labels.stretches[key],
+        lines: of,
+      })),
+      chosen: lifeStretch,
+      opening,
+      people: kinOfMine(),
+      picture: me.scene?.backdrop?.url,
+      empty: labels.nothingYet,
+      onPick: (key) => {
+        lifeStretch = key;
+        void openSheet("history");
+      },
+      onOpen: trace?.open,
+      trace: trace?.node,
+    });
   },
   async journal() {
-    return journalScreen(controls.journal);
+    const owner = me;
+    const { opening } = await post(
+      `/api/journal/opening?id=${encodeURIComponent(owner.id)}`,
+    );
+    return journalScreen(controls.journal, me === owner ? opening : null);
   },
   async handoff() {
     const people = [
@@ -4336,7 +4450,11 @@ const sheets = {
       controller: { signal },
       hidden,
     } = calendarLife;
-    const { date: recordDate, items } = await api(
+    const {
+      date: recordDate,
+      weekStart,
+      items,
+    } = await api(
       `/api/calendar?id=${encodeURIComponent(me.id)}`,
       "GET",
       signal,
@@ -4352,9 +4470,18 @@ const sheets = {
     return [
       calendarScreen({
         date,
+        weekStart,
         items,
         hidden,
-        labels: { ...labels, fileForIt: controls.localRaces.fileForIt },
+        labels: {
+          ...labels,
+          fileForIt: controls.localRaces.fileForIt,
+          more: controls.here.more,
+        },
+        onPerson: (cardId) => {
+          closeSheet();
+          showPerson({ personId: cardId });
+        },
         held: packet?.kind === "stop",
         onFile: ({ contestId, filedWith }) => openFiling(filedWith, contestId),
         onAdvance: (day) => {
@@ -5341,338 +5468,27 @@ const sheets = {
     ];
   },
   async government() {
-    const labels = controls.politics;
-    const [{ states }, gov] = await Promise.all([
+    const [{ states }, gov, localData] = await Promise.all([
       api(`/api/government/state?state=`),
       api(`/api/government?id=${encodeURIComponent(me.id)}`),
+      api(
+        `/api/government/bodies?${new URLSearchParams({ id: me.id, level: "local", state: "" })}`,
+      ),
     ]);
-    const fill = (text, values) =>
-      Object.entries(values).reduce(
-        (t, [k, v]) => t.replaceAll(`{${k}}`, String(v)),
-        text ?? "",
+    const hasTown =
+      localData.legislative.some(
+        (b) => b.level === "city" || b.level === "township",
+      ) ||
+      localData.executive.some(
+        (e) => e.level === "city" || e.level === "township",
       );
-    const short = (iso) => dateWords(iso, { month: "short", year: today() });
-    const open = (cardId) => () => {
-      closeSheet();
-      showPerson({ personId: cardId });
+    const hasCounty =
+      localData.legislative.some((b) => b.level === "county") ||
+      localData.executive.some((e) => e.level === "county");
+    const localMeta = {
+      townName: localData.placeNames?.town ?? null,
+      countyName: hasCounty ? (localData.placeNames?.county ?? null) : null,
     };
-    // A seat as a voter says it: a town's ward, a state's district, at large.
-    const seatWords = (body, district) =>
-      !district
-        ? body.seats > 1
-          ? labels.atLarge
-          : ""
-        : /^\d+$/.test(district)
-          ? fill(labels.district, {
-              n: Number(district),
-            })
-          : district;
-    const card = (body, m, line, large = false) =>
-      personCard(
-        {
-          name: m.name,
-          line,
-          party: m.party,
-          face: m.face,
-          onOpen: open(m.cardId),
-        },
-        { large },
-      );
-    const sinceLine = (m) =>
-      m.party
-        ? fill(labels.partySince, {
-            party: m.party,
-            date: monthWords(m.serviceStart),
-          })
-        : fill(labels.sinceOnly, { date: monthWords(m.serviceStart) });
-    // How many rows of cards fit under the room's picture in this window:
-    // the panel never scrolls, so a short window pages sooner.
-    const rowsFor = (taken, most) =>
-      Math.max(
-        1,
-        Math.min(
-          most,
-          Math.floor((viewHeight() - taken) / (MEMBER_CARD_ROW + 8)),
-        ),
-      );
-    const comingWords = (item) =>
-      item.kind === "meeting"
-        ? labels.regularMeeting
-        : item.kind === "bill"
-          ? // A bill with no composed title is named by the law it changes; a
-            // row never ends in a colon.
-            item.title || item.law
-            ? fill(labels.billOnFloor, {
-                number: item.number ?? "",
-                title: item.title || policyLabel(item.law),
-              })
-            : (item.number ?? "")
-          : (item.title ?? "");
-    const comingList = (items) =>
-      dateList(
-        items.map((item) => ({
-          when: short(item.date),
-          text: comingWords(item),
-        })),
-        labels.nothingComing,
-      );
-    // A body's recent votes beside what is coming up: the newest rows that fit the room left, whole.
-    // The rest are not drawn: no scrolling box and no arrows (owner, Nov 8 and Dec 1).
-    const fitVotes = (allowance, list) => {
-      if (!allowance) return list;
-      const trim = (tries = 0) => {
-        // A list built before its screen is on the page waits for its place.
-        if (!list.isConnected) {
-          if (tries < 60) window.requestAnimationFrame(() => trim(tries + 1));
-          return;
-        }
-        while (
-          list.children.length > 1 &&
-          list.getBoundingClientRect().height > allowance
-        )
-          list.lastElementChild.remove();
-      };
-      window.requestAnimationFrame(() => trim());
-      return list;
-    };
-    const voteList = (votes, allowance = 0) =>
-      votes.length
-        ? [
-            fitVotes(
-              allowance,
-              voteRows(
-                votes.map((v) => ({
-                  title: v.title,
-                  result: `${v.repealed ? labels.repealed : v.passed ? labels.passed : labels.failed} · ${fill(labels.yesCount, { n: v.yes })}, ${fill(labels.noCount, { n: v.no })}`,
-                  when: short(v.date),
-                  // Another state's change: its roll call (play-states-screen-opens-any-state).
-                  ...(v.rollCall
-                    ? {
-                        onOpen: () => showRollCall(v.lawId),
-                      }
-                    : {}),
-                  ...(v.openable
-                    ? {
-                        onOpen: () =>
-                          openBillPaper(
-                            v.billId,
-                            (...nodes) =>
-                              $("sheet-body").replaceChildren(...nodes),
-                            () => openSheet("government"),
-                          ),
-                      }
-                    : {}),
-                })),
-              ),
-            ),
-          ]
-        : [dateList([], labels.noVotes)];
-    // The party split, largest first, as big numbers in the party's color; a nonpartisan body as one.
-    const splitBar = (body) => {
-      const total = fill(labels.seatsTotal, { n: body.seats });
-      const held = body.members.length;
-      const parts = body.parties.length
-        ? body.parties.map((p) => ({
-            party: p.party,
-            seats: p.seats,
-            label:
-              (p.seats === 1 ? labels.partySingular : labels.partyPlural)?.[
-                p.party
-              ] ?? p.party,
-          }))
-        : [{ party: null, seats: held, label: labels.nonpartisan }];
-      const unlisted = held - parts.reduce((sum, p) => sum + p.seats, 0);
-      return seatNumbers(
-        unlisted > 0 && body.parties.length
-          ? [...parts, { party: null, seats: unlisted, label: total }]
-          : parts,
-        body.vacant
-          ? {
-              count: body.vacant,
-              label: fill(labels.vacantCount, { n: body.vacant }),
-            }
-          : null,
-      );
-    };
-    const lawmakingView = (body, executive) => {
-      // The body's name over its room, no line under it (owner, Nov 7: no
-      // subtitles on menus): its seats are in Seats, its meeting and election
-      // in Coming up.
-      const header = chamberHeader({
-        picture: body.picture,
-        name: body.name,
-      });
-      const big = body.seats > 12;
-      // A big chamber: your own members and its leaders first, then everyone
-      // by party, paged; a small body: every member, paged when it must.
-      const leaderIds = new Set(body.leaders.map((l) => l.cardId));
-      const people = big
-        ? [
-            ...body.members
-              .filter((m) => m.own)
-              .map((m) => card(body, m, seatWords(body, m.district))),
-            ...body.leaders.map((l) => {
-              // A leader who sits in this chamber is drawn as its member,
-              // party included; one from elsewhere by name.
-              const seated = body.members.find((m) => m.cardId === l.cardId);
-              // A leader's post is a civic term: underlined until learned, its
-              // meaning on hover, the Guide on a click.
-              return card(
-                body,
-                seated ?? { ...l, party: null },
-                termLabel(words(l.post)),
-              );
-            }),
-            ...[...body.members]
-              .filter((m) => !m.own && !leaderIds.has(m.cardId))
-              .sort(
-                (a, b) =>
-                  (a.party ?? "").localeCompare(b.party ?? "") ||
-                  a.name.localeCompare(b.name),
-              )
-              .map((m) => card(body, m, seatWords(body, m.district))),
-          ]
-        : body.members.map((m) => card(body, m, seatWords(body, m.district)));
-      // The level's chief executive beside its lawmakers, where it has one.
-      const chief = executive.find((e) => e.chief);
-      return {
-        main: [
-          header,
-          stripSection(1, labels.seats, splitBar(body)),
-          stripSection(
-            2,
-            labels.members,
-            pager({
-              items: people,
-              render: (node) => node,
-              rows: big ? rowsFor(700, 3) : rowsFor(620, 4),
-              columns: 2,
-              rowHeight: MEMBER_CARD_ROW,
-              gap: 8,
-              className: "members-pager",
-            }),
-          ),
-        ],
-        side: [
-          {
-            title: null,
-            nodes: [
-              stripSection(
-                3,
-                labels.recentVotes,
-                ...voteList(
-                  body.recentVotes,
-                  // The panel's height less what stands above, the heading, what is coming up (an empty
-                  // list still says so) and the chief executive's card where the level has one.
-                  Math.max(
-                    100,
-                    viewHeight() -
-                      454 -
-                      26 * Math.max(1, body.comingUp.length) -
-                      (chief?.members[0] ? 230 : 0),
-                  ),
-                ),
-              ),
-              stripSection(
-                4,
-                controls.calendar.upcoming,
-                comingList(body.comingUp),
-              ),
-              ...(chief?.members[0]
-                ? [
-                    stripSection(
-                      5,
-                      chief.title,
-                      personCard(
-                        {
-                          face: chief.members[0].face,
-                          name: chief.members[0].name,
-                          party: chief.members[0].party,
-                          line: chief.title,
-                          onOpen: open(chief.members[0].cardId),
-                        },
-                        { layout: "leader", note: sinceLine(chief.members[0]) },
-                      ),
-                    ),
-                  ]
-                : []),
-            ],
-          },
-        ],
-      };
-    };
-    // The executive branch: the chief executive's office on the left, the
-    // level's other elected officers and what is coming up on the right.
-    const executiveView = (executive) => {
-      const chief = executive.find((e) => e.chief) ?? executive[0];
-      const officers = executive.filter((e) => e !== chief);
-      const head = chief?.members[0];
-      const runs = peopleSentence(
-        officers.flatMap((o) =>
-          o.members.map((m) => ({
-            name: m.name,
-            relation: o.title,
-            onOpen: open(m.cardId),
-          })),
-        ),
-      );
-      // What is coming up sits under the chief, and only when something is scheduled (no filler
-      // line for an empty calendar; the CTO, Nov 24).
-      const comingItems = executive
-        .flatMap((o) => o.comingUp)
-        .sort((x, y) => x.date.localeCompare(y.date))
-        .slice(0, 4);
-      const coming = comingItems.length
-        ? [stripSection(3, controls.calendar.upcoming, comingList(comingItems))]
-        : [];
-      return {
-        main: chief
-          ? [
-              chamberHeader({
-                picture: chief.picture,
-                name: chief.title,
-              }),
-              ...(head
-                ? [
-                    stripSection(
-                      1,
-                      chief.title,
-                      personCard(
-                        {
-                          face: head.face,
-                          name: head.name,
-                          party: head.party,
-                          line: chief.title,
-                          onOpen: open(head.cardId),
-                        },
-                        { layout: "leader", note: sinceLine(head) },
-                      ),
-                    ),
-                  ]
-                : []),
-              ...coming,
-            ]
-          : [],
-        side: runs
-          ? [
-              {
-                title: null,
-                nodes: [
-                  stripSection(
-                    2,
-                    fill(labels.whoRuns, {
-                      name: chief?.government ?? chief?.title ?? "",
-                    }),
-                    runs,
-                  ),
-                ],
-              },
-            ]
-          : [],
-      };
-    };
-    // The chosen level, branch, state and body, kept while the sheet is open.
-    let bodyChoice = null;
     const devBills = devModeOn()
       ? await devBillsPanel({
           labels: controls.devBills,
@@ -5691,165 +5507,106 @@ const sheets = {
       ? devPanelsRow(
           devBills.section,
           ...(devBribe ? [devBribe] : []),
-          // Views registered from their own files (ui/dev-views.mjs, slot "panels").
           ...(await devViewNodes("panels", {
             billId: devBills.billId,
             onDone: () => refresh(),
           })),
         )
       : null;
+
+    const initialArea = () => {
+      if (governmentArea) return governmentArea;
+      const tier = gov.ownRace?.tier;
+      if (tier === "state" || tier === "federal") return tier;
+      if (hasTown) return "town";
+      if (hasCounty) return "county";
+      return "state";
+    };
+
     const screen = async () => {
-      const level = governmentLevel ?? gov.ownRace?.tier ?? "local";
-      const stateKey = level === "local" ? "" : governmentState;
-      const v = await api(
-        `/api/government/bodies?${new URLSearchParams({ id: me.id, level, state: stateKey })}`,
-      );
-      // A place with no local government of its own (the District, an unincorporated place)
-      // opens on the level that governs it; Local stays a tab and says so when chosen.
-      const empty = !v.legislative.length && !v.executive.length;
-      if (empty && !governmentLevel && level === "local") {
-        governmentLevel = "state";
-        return screen();
-      }
-      // A branch the level has nothing in is not offered (nothing on screen
-      // does nothing): a township with no executive shows its board alone.
-      // SG-PLAY-government-judicial-no-judges: no Judicial branch yet, since no
-      // judge exists in the world to show (owner, Oct 29: judges read-only).
-      const offered = ["legislative", "executive"].filter((key) =>
-        key === "legislative" ? v.legislative.length : v.executive.length,
-      );
-      const branch = offered.includes(governmentBranch)
-        ? governmentBranch
-        : (offered[0] ?? "legislative");
+      const area = initialArea();
+      const apiLevel =
+        area === "town" || area === "county"
+          ? "local"
+          : area === "federal"
+            ? "federal"
+            : "state";
+      const stateKey = area === "other" ? governmentState : "";
+      const data =
+        apiLevel === "local"
+          ? localData
+          : await api(
+              `/api/government/bodies?${new URLSearchParams({ id: me.id, level: apiLevel, state: stateKey })}`,
+            );
+
       const redraw = async () => {
         const node = await screen();
         if (openTab === "government") {
           $("sheet-body").replaceChildren(node);
-          // A government page with only its main column (a town with only a mayor) is as wide
-          // as what it holds; one with a side column takes the window.
           $("sheet").style.minHeight = "";
-          $("sheet").classList.toggle(
-            "fits",
-            node.classList.contains("single"),
-          );
+          $("sheet").classList.remove("fits");
         }
       };
-      const levels = tabBar({
-        attr: "level",
-        className: "government-picker",
-        active: level,
-        tabs: ["local", "state", "federal"].map((key) => ({
-          key,
-          label: controls.levels?.[key] ?? words(key),
-          onSelect: () => {
-            governmentLevel = key;
-            bodyChoice = null;
-            void redraw();
-          },
-        })),
+
+      return governmentScreen({
+        data,
+        localMeta,
+        states,
+        homeState: gov.homeState,
+        area,
+        otherState: governmentState,
+        controls,
+        helpers: {
+          dateWords,
+          monthWords,
+          policyLabel,
+          termLabel,
+          words,
+          today,
+        },
+        devPanels,
+        onAreaChange: (nextArea, nextState) => {
+          governmentArea = nextArea;
+          if (nextArea === "other") governmentState = nextState;
+          void redraw();
+        },
+        onOpenPerson: (cardId) =>
+          showPerson({ personId: cardId }, () => openSheet("government")),
+        onOpenBill: (billId) => {
+          sheetBack = () => openSheet("government");
+          openBillPaper(
+            billId,
+            (...nodes) => $("sheet-body").replaceChildren(...nodes),
+            () => openSheet("government"),
+          );
+        },
+        onOpenStateRollCall: (lawId) =>
+          showRollCall(lawId, () => openSheet("government")),
+        onOpenInsidePage: ({ title, aside, build }) =>
+          openInsidePage({
+            title,
+            aside,
+            back: () => openSheet("government"),
+            build,
+          }),
+        onLoadStateMembers: async (stKey, kind) => {
+          const fetched = await api(
+            `/api/government/bodies?${new URLSearchParams({ id: me.id, level: "federal", state: stKey })}`,
+          );
+          const match = fetched.legislative.find(
+            (b) =>
+              b.kind === kind ||
+              (kind.startsWith("us-house") && b.kind.startsWith("us-house")),
+          );
+          return match?.members ?? [];
+        },
+        onLoadRollCall: (officeId, billId) =>
+          api(
+            `/api/government/roll-call?${new URLSearchParams({ officeId, billId })}`,
+          ),
       });
-      const branches = tabBar({
-        attr: "branch",
-        className: "government-branch",
-        active: branch,
-        tabs: offered.map((key) => ({
-          key,
-          label: labels.branches?.[key] ?? words(key),
-          onSelect: () => {
-            governmentBranch = key;
-            void redraw();
-          },
-        })),
-      });
-      // The state filter: the kit's dropdown, the player's state by name
-      // first (owner, Oct 28, point 15).
-      const stateFilter =
-        level !== "local"
-          ? select({
-              className: "government-state",
-              label: labels.stateFilter,
-              value: stateKey,
-              options: [
-                { value: "", label: gov.homeState?.name ?? labels.ownState },
-                ...states
-                  .filter((st) => st.key !== gov.homeState?.key)
-                  .map((st) => ({ value: st.key, label: st.name })),
-              ],
-              onChange: (state) => {
-                governmentState = state;
-                bodyChoice = null;
-                void redraw();
-              },
-            })
-          : null;
-      const bodies = v.legislative;
-      const body =
-        bodies.find((b) => b.officeId === bodyChoice) ?? bodies[0] ?? null;
-      // More than one lawmaking body at a level (a town council and the
-      // county board; a state's two chambers): one tab each.
-      const bodyTabs =
-        branch === "legislative" && bodies.length > 1
-          ? [
-              tabBar({
-                attr: "body",
-                className: "government-bodies",
-                active: body?.officeId,
-                tabs: bodies.map((b) => ({
-                  key: b.officeId,
-                  label: b.name,
-                  onSelect: () => {
-                    bodyChoice = b.officeId;
-                    void redraw();
-                  },
-                })),
-              }),
-            ]
-          : [];
-      const view = empty
-        ? {
-            main: [
-              plate(
-                null,
-                prose(
-                  (labels.noLocalGovernment ?? "").replace(
-                    "{state}",
-                    gov.homeState?.name ?? "",
-                  ),
-                ),
-              ),
-            ],
-            side: [],
-          }
-        : branch === "executive" || !body
-          ? executiveView(v.executive)
-          : lawmakingView(body, v.executive);
-      /** The view's room painting, when it opens with one. */
-      const roomOf = (nodes) =>
-        nodes[0]?.classList?.contains("chamber") ? nodes[0] : null;
-      const screenNode = splitScreen({
-        className: "government-screen strip-screen strip-wrap strips ol-g",
-        controls: [
-          levels,
-          stateFilter,
-          offered.length > 1 ? branches : null,
-        ].filter(Boolean),
-        // The room's painting runs across both columns under the tabs, as a
-        // short strip with its name (the approved gov-local, gov-state and
-        // gov-federal mocks); the rest of the view stays in the main column.
-        header: roomOf(view.main),
-        // Dev mode's Bills and Bribe panels sit in the main column under what they act on.
-        main: [
-          ...bodyTabs,
-          ...view.main.filter((node) => node !== roomOf(view.main)),
-          ...(devPanels ? [devPanels] : []),
-        ],
-        side: view.side,
-      });
-      // The panel never scrolls: the members' pager gives up rows first (`fitPagers`, here and
-      // when the sheet opens).
-      fitPagers(screenNode);
-      return screenNode;
     };
+
     return [await screen()];
   },
   async parties(gov) {
@@ -6187,6 +5944,8 @@ const groups = {
 };
 /** The job last applied for on Find a job, kept so the redraw stays on it. */
 let jobApplied = null;
+/** The stretch of your life My life has open. */
+let lifeStretch = "all";
 // A page opened from a button on another lights that one's rail icon.
 const railOf = { jobs: "money" };
 const groupOf = (tab) =>
@@ -6284,16 +6043,24 @@ async function openSheet(tab) {
     ...(tabNames.length > 1
       ? [
           tabBar({
-            tabs: tabNames.map((name) => ({
-              key: name,
-              label: controls.titles[name],
-              onSelect: () => openSheet(name),
-            })),
+            // You names its own tabs; its Work and school opens Find a job.
+            tabs: (group === "who" ? ["who", "jobs", "history"] : tabNames).map(
+              (name) => ({
+                key: name,
+                label:
+                  group === "who"
+                    ? controls.who.tabs[name]
+                    : controls.titles[name],
+                onSelect: () => openSheet(name),
+              }),
+            ),
             active: tab,
           }),
         ]
       : []),
   );
+  if (tab === "history")
+    $("sheet-title").textContent = controls.who.tabs.history;
   const obsolete = () =>
     calendarClosed() ||
     openTab !== tab ||

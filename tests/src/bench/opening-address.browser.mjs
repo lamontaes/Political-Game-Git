@@ -219,6 +219,7 @@ try {
     const last = await line();
     await skip.click();
     await skip.waitFor({ state: "hidden" });
+    assert.equal(await page.locator("#tv-screen").count(), 0);
     assert.ok(
       await page.locator("#week").isEnabled(),
       `${where}: time still can't be moved once the speech is over`,

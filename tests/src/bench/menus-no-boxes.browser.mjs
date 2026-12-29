@@ -53,7 +53,7 @@ async function edges() {
           : ""
       }`;
     // Cards, days and list rows are controls that look like plates, so they are judged as plates.
-    const PLATES = ".member-card, .calendar-entry, .month .day";
+    const PLATES = ".member-card, .calendar-entry, .week-row";
     const out = [];
     const root = document.getElementById("sheet");
     if (!root || root.hidden) return out;

@@ -1,4 +1,5 @@
 // The town screen's routes of the play server, moved from handler.ts by scripts/screens/split-routes.mjs.
+import { townNameOf } from "../../core2/place-lookup";
 import { fullName } from "../../english/said-as";
 import { townPlaces, visitPlace } from "../places";
 import { backdropFile, benchScene, faceOf } from "../scene";
@@ -24,6 +25,7 @@ import {
   outletsHere,
   printedStoryOf,
 } from "../../core2/modules/press";
+import { peopleMap } from "../people-map";
 import { openingsView } from "../openings";
 import { makeIsoDate } from "../../core2/kernel/dates";
 import type { Route } from "../session-state";
@@ -376,6 +378,13 @@ export const townRoutes: readonly Route[] = [
   },
   {
     match: ({ request, url }) =>
+      request.method === "GET" && url.pathname === "/api/people-map",
+    run: async ({ url, send }) => {
+      send(200, peopleMap(requireCore(), url.searchParams.get("id") ?? ""));
+    },
+  },
+  {
+    match: ({ request, url }) =>
       request.method === "GET" && url.pathname === "/api/known",
     run: async ({ url, send }) => {
       send(
@@ -407,6 +416,7 @@ export const townRoutes: readonly Route[] = [
       const core = requireCore();
       send(200, {
         ...personCard(core, url.searchParams.get("id") ?? ""),
+        town: townNameOf(core),
         at: state.player?.packet?.at
           ? {
               ...state.player.packet.at,

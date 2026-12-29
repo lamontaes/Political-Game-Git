@@ -65,6 +65,10 @@ export interface DutyItem {
   readonly recordId: string;
   /** Duties that come round (a floor day, a weekly meeting) share a series, so a list of what is next names each once. */
   readonly series: string;
+  /** The people the duty is with, from its record. */
+  readonly with?: readonly string[];
+  /** Where it is done, when the record says: the holder's office or their body's room. */
+  readonly at?: "office" | "chamber";
 }
 
 /** Every kind the engines can put on the calendar has its label, or the build fails. */
@@ -331,6 +335,8 @@ export function officeDutyItems(
       line: dutyLine(core, duty),
       recordId: duty.id,
       series: duty.id,
+      with: dutyPeople(core, duty),
+      ...(duty.kind === "office-hours" ? { at: "office" as const } : {}),
     })),
     ...noDayItems(core, plan.noDay),
   ].filter((duty) => duty.date <= through);
@@ -345,6 +351,8 @@ export function officeDutyItems(
         }),
         recordId: bill.id,
         series: bill.id,
+        with: [bill.sponsorId],
+        at: "office",
       });
   }
   // The same entry's words are the same on every day it comes round.
@@ -358,6 +366,8 @@ export function officeDutyItems(
       line: said.get(series)!,
       recordId: entry.id,
       series: `${entry.kind}:${said.get(series)}`,
+      with: stateDutyPeople(core, personId, entry),
+      ...(entry.kind === "floor-session" ? { at: "chamber" as const } : {}),
     });
   }
   const federal = federalDaysAhead(api, personId, from, through);

@@ -22,7 +22,7 @@ import {
   colleagueDeal,
 } from "../office";
 import { officeTold } from "../office-told";
-import { calendarItems } from "../calendar";
+import { calendarWeek } from "../calendar-week";
 import type { PersonId } from "../../core2/types";
 import {
   answerJobOfferAs,
@@ -147,7 +147,7 @@ export const meetingRoutes: readonly Route[] = [
       );
       send(200, {
         date: requireCore().date,
-        items: calendarItems(requireCore(), state.player.personId),
+        items: calendarWeek(requireCore(), state.player.personId).items,
       });
       return;
     },

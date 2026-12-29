@@ -2,6 +2,7 @@ import { el } from "./dom.mjs";
 import { pickRow } from "./list-row.mjs";
 import { tabBar } from "./tab.mjs";
 import { ALL } from "./issue-filter.mjs";
+import { places } from "./politics-places.mjs";
 
 const box = (className, ...children) => el("div", { className }, ...children);
 const title = (textContent) => el("h3", { textContent });
@@ -33,28 +34,6 @@ function list(attr, entries, active, select) {
   return out;
 }
 
-// Both pages use the same places, in order from the player's home out.
-function places(gov, bodies, levels) {
-  const names = new Map(
-    gov.law.flatMap((law) =>
-      law.levels
-        .filter((l) => l.government)
-        .map((l) => [l.level, l.government]),
-    ),
-  );
-  for (const body of bodies) {
-    if (body.level === "federal" || body.level === "state") continue;
-    if (body.government) names.set(body.level, body.government);
-  }
-  for (const seat of gov.seats)
-    if (!names.has(seat.level) && seat.government)
-      names.set(seat.level, seat.government);
-  const rank = (k) =>
-    k === "federal" ? 3 : k === "state" ? 2 : k === "county" ? 1 : 0;
-  return [...names]
-    .filter(([k]) => levels.includes(k))
-    .sort(([a], [b]) => rank(a) - rank(b));
-}
 function page(kind, content, levels, chosen, labels, change, ...extras) {
   const footer = box(
     "politics-places",

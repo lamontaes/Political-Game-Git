@@ -1,47 +1,37 @@
-// The calendar: a compact month of day tiles with a small
-// icon for each thing on the day, the chosen day on a plate of its own between, and Coming up
-// beside it paged inside its box (owner, Oct 29: a menu never scrolls as a page). The screen
-// hands it the day that is today, the dated items in words, the labels from the controls
-// file, and what skipping forward to a day does.
-import { el, viewHeight } from "./dom.mjs";
+// The calendar as drawn (owner, Dec 29, 1:23 AM): a week in rows with faces. Three weeks and
+// Later along the top, seven days under them, one of them open, and the kinds the calendar
+// holds along the foot. Nothing scrolls: the rows share the panel's height, and what a row
+// cannot hold is counted on it or paged inside it. A day has a room picture only when the
+// record names a room; a child has a name and no face.
+import { el } from "./dom.mjs";
 import { makeButton } from "./button.mjs";
 import { giveReason } from "./hover-reason.mjs";
-import { listRow } from "./list-row.mjs";
-import { pager } from "./pager.mjs";
-import { stripBoard, stripSection } from "./strips.mjs";
-import { dateWords, monthWords } from "../../english/plain-words.mjs";
+import { personCard } from "./person-card.mjs";
+import { dateWords } from "../../english/plain-words.mjs";
 
-/** How many things a day names on the month; the rest are on its plate. */
-const DAY_LINES = 2;
+/** Weeks named by their first day; what comes after them is Later. */
+const WEEKS = 3;
+/** Days on a page of Later, the rows a week holds. */
+const PAGE = 7;
+/** Things a closed row names side by side; the rest are counted on it. */
+const ROW_ITEMS = 3;
+/** Faces a closed row shows beside one thing. */
+const ROW_FACES = 4;
 
-// The icon each kind of dated thing shows on its day.
-const dayIcon = (kind) =>
-  ({
-    birthday: "birthday",
-    "your-birthday": "birthday",
-    "filing-opens": "deadline",
-    "filing-deadline": "deadline",
-    primary: "election",
-    election: "election",
-    holiday: "meeting",
-  })[kind] ?? "meeting";
-
-// The kinds a player keeps on a calendar, each with its own color (owner, Nov
-// 1: "color code those things. Like town meetings and stuff. And be able to
-// hide them if you want"); the key above the month names them and hides them.
+// The kinds a player keeps on a calendar, named along the foot and hidden from there
+// (owner, Nov 1: "be able to hide them if you want").
 const GROUPS = [
   { key: "duty", kinds: ["duty"] },
-  { key: "birthday", kinds: ["birthday", "your-birthday"] },
-  { key: "deadline", kinds: ["filing-opens", "filing-deadline"] },
-  { key: "election", kinds: ["primary", "election"] },
   { key: "meeting", kinds: ["meeting"] },
+  { key: "election", kinds: ["primary", "election", "takes-office"] },
+  { key: "deadline", kinds: ["filing-opens", "filing-deadline"] },
+  { key: "birthday", kinds: ["birthday", "your-birthday"] },
   { key: "holiday", kinds: ["holiday"] },
 ];
 const groupOf = (kind) =>
   GROUPS.find((group) => group.kinds.includes(kind))?.key ?? "meeting";
-// The kinds the player hides hold for this play session only: every launch opens with every kind
-// on (owner, Dec 1: the filing dates and elections filters start on). A kept choice in the browser
-// opened a calendar with a kind a past click had hidden, and nothing on screen said so.
+// The kinds the player hides hold for this play session only: every launch opens with every
+// kind on (owner, Dec 1: the filing dates and elections filters start on).
 const hiddenKinds = new Set();
 
 /**
@@ -55,7 +45,7 @@ export const offersJump = ({ selected, date, held }) =>
  * The order the things of one day are named in: what happens once before what
  * comes round again (a duty of a series the calendar holds more than once, a
  * body's meeting), then the player's own, so a routine day never pushes a
- * birthday or an election off its tile.
+ * birthday or an election off its row.
  */
 export function dayOrder(items) {
   const times = new Map();
@@ -81,54 +71,36 @@ export function comingUp(items, date) {
     });
 }
 
+const noon = (iso) => new Date(`${iso}T12:00:00Z`);
+const plus = (iso, days) => {
+  const at = noon(iso);
+  at.setUTCDate(at.getUTCDate() + days);
+  return at.toISOString().slice(0, 10);
+};
+const weekdayOf = (iso) =>
+  noon(iso).toLocaleDateString("en-US", { weekday: "long", timeZone: "UTC" });
+
 /** The calendar's node, for the sheet's body. */
 export function calendarScreen({
   date,
+  weekStart,
   items: every,
   labels,
   onAdvance,
   onAttend,
   onFile,
+  onPerson,
   held = false,
   hidden = hiddenKinds,
 }) {
-  // The kinds the player has hidden stay hidden, and the key lists the kinds
-  // the calendar has (never a key for a kind with nothing to show).
-  let items = every;
-  let byDate = new Map();
-  let ahead = [];
-  let order;
-  const rebuild = () => {
-    items = every.filter((item) => !hidden.has(groupOf(item.kind)));
-    byDate = new Map();
-    for (const item of items)
-      byDate.set(item.date, [...(byDate.get(item.date) ?? []), item]);
-    order = dayOrder(items);
-    // Coming up runs in date order; what a day holds is ordered only within it (N16-48).
-    ahead = comingUp(items, date);
-  };
-  rebuild();
-  // A day on the calendar says its year only when it is not this year's.
-  const dayWords = (iso, options) => dateWords(iso, { ...options, year: date });
-  // A kind is named by its icon and its words, never by a color (owner ruling, Nov 8).
-  const kinded = (node, group) => {
-    node.dataset.kind = group;
-    return node;
-  };
-  const icon = (item) =>
-    kinded(
-      el("img", {
-        src: `/ui/kit13/calendar-${dayIcon(item.kind)}.png`,
-        alt: "",
-        className: "day-icon",
-      }),
-      groupOf(item.kind),
-    );
-  let month = new Date(`${date.slice(0, 7)}-01T12:00:00`);
-  let selected = date;
-  const monthBox = el("div", { className: "calendar-month" });
-  const dayBox = el("div", { className: "calendar-day" });
-  const side = el("div", { className: "calendar-side" });
+  const laterFrom = plus(weekStart, WEEKS * 7);
+  let tab = 0;
+  let laterPage = 0;
+  /** The open day, null for the tab's own choice; then which page of its things and faces. */
+  let selected = null;
+  let itemPage = 0;
+  let facePage = 0;
+
   const button = (label, fn, className) => {
     const b = makeButton({
       textContent: label,
@@ -137,220 +109,328 @@ export function calendarScreen({
     b.addEventListener("click", fn);
     return b;
   };
-  const goTo = (iso) => {
-    month = new Date(`${iso.slice(0, 7)}-01T12:00:00`);
-    select(iso);
-  };
-  // A posted meeting the player may come to as a resident: mark it, or take the mark
-  // back. The server answers with the calendar as it now stands.
-  const attendButton = (item) => {
-    const b = button(
-      item.attend.marked ? labels.attending : labels.attend,
-      async () => {
-        b.disabled = true;
-        every = await onAttend(item.attend, !item.attend.marked);
-        rebuild();
-        drawKey();
-        drawMonth();
-        drawDay();
-        drawSide();
+  const more = (count) => labels.more.replace("{count}", String(count));
+
+  const tabs = el("nav", { className: "week-tabs" });
+  const rows = el("div", { className: "week-rows" });
+  const foot = el("nav", {
+    className: "week-foot calendar-key",
+    "aria-label": labels.key,
+  });
+  const root = el("div", { className: "calendar-board" }, tabs, rows, foot);
+
+  const person = (who, named) =>
+    personCard(
+      {
+        name: named === "short" ? who.short : who.name,
+        fullName: who.name,
+        face: who.face,
+        onOpen: onPerson && (() => onPerson(who.cardId)),
       },
-      "action small attend-meeting",
+      { layout: "day", named: Boolean(named) },
     );
-    b.setAttribute("aria-pressed", String(item.attend.marked));
-    return b;
+
+  const words = (item) =>
+    el(
+      "div",
+      { className: "week-words" },
+      ...(item.label && item.name
+        ? [el("span", { className: "week-kind", textContent: item.label })]
+        : []),
+      el("span", { className: "what", textContent: item.name || item.label }),
+    );
+
+  const entryClass = (item) => `calendar-entry${item.own ? " own" : ""}`;
+
+  const closedEntry = (item) => {
+    const faces = item.people.slice(0, ROW_FACES);
+    const node = el(
+      "div",
+      { className: entryClass(item) },
+      words(item),
+      ...faces.map((who) => person(who, false)),
+      ...(item.people.length > faces.length
+        ? [
+            el("span", {
+              className: "week-more",
+              textContent: more(item.people.length - faces.length),
+            }),
+          ]
+        : []),
+    );
+    node.dataset.kind = groupOf(item.kind);
+    return node;
   };
-  // The chosen day on its plate: weekday, the date large, how far off it is, each thing on
-  // it with its icon, and the jump to it.
-  const drawDay = () => {
-    // In the day's own order, the ones with a File for it first among equals.
-    const day = (byDate.get(selected) ?? []).toSorted(
-      (a, b) =>
-        order(a, b) || Number(Boolean(b.file)) - Number(Boolean(a.file)),
-    );
-    const weekday = new Date(`${selected}T12:00:00`).toLocaleDateString(
-      "en-US",
-      { weekday: "long" },
-    );
-    const lines = day.length
-      ? day.map((item) =>
-          kinded(
-            el(
-              "div",
-              { className: `calendar-entry${item.own ? " own" : ""}` },
-              icon(item),
-              item.file && onFile
-                ? el(
-                    "div",
-                    { className: "what" },
-                    el("span", { textContent: item.line }),
-                    button(
-                      labels.fileForIt,
-                      () => onFile(item.file),
-                      "action small file-for-it",
-                    ),
-                  )
-                : item.attend && onAttend
-                  ? el(
-                      "div",
-                      { className: "what" },
-                      el("span", { textContent: item.line }),
-                      // Once marked, the hour it starts.
-                      item.attend.starts
-                        ? el("span", {
-                            className: "attend-starts",
-                            textContent: item.attend.starts,
-                          })
-                        : "",
-                      attendButton(item),
-                    )
-                  : el("span", { className: "what", textContent: item.line }),
-            ),
-            groupOf(item.kind),
+
+  const openEntry = (item, fits) => {
+    const pages = Math.max(1, Math.ceil(item.people.length / fits));
+    const at = facePage % pages;
+    const faces = item.people.slice(at * fits, (at + 1) * fits);
+    const acts = [];
+    if (item.file && onFile)
+      acts.push(
+        button(
+          labels.fileForIt,
+          () => onFile(item.file),
+          "action small file-for-it",
+        ),
+      );
+    if (item.attend && onAttend) {
+      const b = button(
+        item.attend.marked ? labels.attending : labels.attend,
+        async () => {
+          b.disabled = true;
+          every = await onAttend(item.attend, !item.attend.marked);
+          draw();
+        },
+        "action small attend-meeting",
+      );
+      b.setAttribute("aria-pressed", String(item.attend.marked));
+      acts.push(b);
+    }
+    const node = el(
+      "div",
+      { className: entryClass(item) },
+      el(
+        "div",
+        { className: "week-head" },
+        el(
+          "div",
+          { className: "week-title" },
+          ...(item.attend?.starts
+            ? [
+                el("span", {
+                  className: "attend-starts",
+                  textContent: item.attend.starts,
+                }),
+              ]
+            : []),
+          words(item),
+        ),
+        ...acts,
+      ),
+      el(
+        "div",
+        { className: "week-faces" },
+        ...faces.map((who) =>
+          person(
+            who,
+            // A birthday's own line already names its one face.
+            item.people.length === 1 && item.name === who.name
+              ? false
+              : item.people.length > ROW_FACES
+                ? "short"
+                : "full",
           ),
-        )
-      : [el("p", { className: "calendar-empty", textContent: labels.nothing })];
-    dayBox.replaceChildren(
-      stripSection(
-        2,
-        `${weekday}, ${dayWords(selected)}`,
-        // A day with many things (every office's filing opens on one morning) sits in the one
-        // long-list box, so each line and its File for it stay reachable.
-        pager({
-          items: lines,
-          render: (node) => node,
-          rows: Math.max(4, Math.min(9, Math.floor((viewHeight() - 620) / 52))),
-          columns: 1,
-          rowHeight: 44,
-          gap: 8,
-          growRows: true,
-          wholeRows: true,
-          className: "calendar-day-list",
-        }),
-        ...(offersJump({ selected, date, held })
+        ),
+        ...(pages > 1
           ? [
               button(
-                labels.advance,
-                () => onAdvance(selected),
-                "action go-to-day",
+                more(item.people.length - faces.length),
+                () => {
+                  facePage += 1;
+                  draw();
+                },
+                "action small week-more-faces",
               ),
             ]
           : []),
       ),
     );
+    node.dataset.kind = groupOf(item.kind);
+    return node;
   };
-  const drawSide = () => {
-    const rowOf = (item) => {
-      const row = listRow(
-        `calendar-entry${item.own ? " own" : ""}`,
-        { as: "button", type: "button" },
-        el("span", {
-          className: "when",
-          textContent: dayWords(item.date, { month: "short" }),
-        }),
-        icon(item),
-        el("span", { className: "what", textContent: item.line }),
-      );
-      row.addEventListener("click", () => goTo(item.date));
-      return kinded(row, groupOf(item.kind));
-    };
-    side.replaceChildren(
-      stripSection(
-        3,
-        labels.upcoming,
-        pager({
-          items: ahead,
-          render: rowOf,
-          rows: Math.max(
-            4,
-            Math.min(12, Math.floor((viewHeight() - 480) / 56)),
-          ),
-          columns: 1,
-          rowHeight: 52,
-          gap: 4,
-          className: "calendar-pager",
-        }),
-      ),
-    );
-  };
-  const select = (iso) => {
+
+  const choose = (iso) => {
+    if (selected === iso) return;
     selected = iso;
-    drawMonth();
-    drawDay();
+    itemPage = 0;
+    facePage = 0;
+    draw();
   };
-  const drawMonth = () => {
-    const move = (delta) => {
-      month = new Date(month.getFullYear(), month.getMonth() + delta, 1, 12);
-      drawMonth();
-    };
-    const step = (label, mark, fn) => {
-      const b = button(mark, fn, "month-step");
-      b.setAttribute("aria-label", label);
-      giveReason(b, label);
-      return b;
-    };
-    const header = el(
-      "nav",
-      { className: "calendar-heading" },
-      step(labels.previousMonth, "‹", () => move(-1)),
-      el("h3", {
-        textContent: monthWords(
-          `${month.getFullYear()}-${String(month.getMonth() + 1).padStart(2, "0")}`,
-        ),
+
+  const pageStep = (mark, label, fn, disabled) => {
+    const b = button(mark, fn, "week-step");
+    b.setAttribute("aria-label", label);
+    giveReason(b, label);
+    b.disabled = disabled;
+    return b;
+  };
+
+  const rowOf = (iso, things, open) => {
+    const later = tab === WEEKS;
+    const isToday = iso === date;
+    const day = el(
+      "button",
+      { type: "button", className: "week-date" },
+      el("span", {
+        className: "num",
+        textContent: later
+          ? dateWords(iso, { month: "short", year: date })
+          : String(Number(iso.slice(8))),
       }),
-      step(labels.nextMonth, "›", () => move(1)),
-      button(labels.today, () => goTo(date), "month-step today-step"),
+      el("span", {
+        className: "weekday",
+        textContent: isToday ? labels.today : weekdayOf(iso),
+      }),
     );
-    const grid = el("div", { className: "month" });
-    for (const weekday of labels.weekdays)
-      grid.append(el("span", { className: "weekday", textContent: weekday }));
-    for (let i = 0; i < month.getDay(); i++)
-      grid.append(el("span", { className: "blank" }));
-    const days = new Date(
-      month.getFullYear(),
-      month.getMonth() + 1,
-      0,
-    ).getDate();
-    for (let day = 1; day <= days; day++) {
-      const iso = `${month.getFullYear()}-${String(month.getMonth() + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-      const entries = (byDate.get(iso) ?? []).toSorted(order);
-      const cell = button("", () => select(iso));
-      cell.className = `day${iso === date ? " today" : ""}${iso === selected ? " selected" : ""}${iso < date ? " past" : ""}${entries.some((e) => e.own) ? " own" : ""}`;
-      cell.dataset.date = iso;
-      cell.setAttribute(
-        "aria-label",
-        [dayWords(iso), ...entries.map((e) => e.line)].join(". "),
+    day.setAttribute("aria-expanded", String(open));
+    day.setAttribute(
+      "aria-label",
+      [dateWords(iso, { year: date }), ...things.map((t) => t.line)].join(". "),
+    );
+    day.addEventListener("click", () => choose(iso));
+    if (isToday) day.setAttribute("aria-current", "date");
+
+    const what = el("div", { className: "week-what" });
+    const room = things.find((item) => item.room)?.room;
+    if (room) what.style.setProperty("--room", `url("${room}")`);
+    const stepper = [];
+    if (open) {
+      const fits = things.some((item) => item.people.length > 2) ? 2 : 4;
+      const pages = Math.max(1, Math.ceil(things.length / fits));
+      const at = Math.min(itemPage, pages - 1);
+      const shown = things.slice(at * fits, (at + 1) * fits);
+      what.dataset.count = String(shown.length);
+      what.append(
+        ...(shown.length
+          ? shown.map((item) => openEntry(item, shown.length > 1 ? 4 : 8))
+          : [
+              el("p", {
+                className: "calendar-empty",
+                textContent: labels.nothing,
+              }),
+            ]),
       );
-      cell.setAttribute("aria-pressed", String(iso === selected));
-      if (iso === date) cell.setAttribute("aria-current", "date");
-      cell.append(el("span", { className: "num", textContent: String(day) }));
-      // Each thing on the day is named on it, its kind's icon before its own
-      // line (owner: "events on their days, one worded line each naming who
-      // and what"; the pl-calendar mock), in the day's order; the rest
-      // are on the day's plate.
-      for (const entry of entries.slice(0, DAY_LINES))
-        cell.append(
-          kinded(
-            el(
-              "span",
-              { className: `mark${entry.own ? " own" : ""}` },
-              icon(entry),
-              el("span", { className: "what", textContent: entry.line }),
-            ),
-            groupOf(entry.kind),
+      const turn = (by) => () => {
+        itemPage = at + by;
+        draw();
+      };
+      if (pages > 1)
+        stepper.push(
+          el(
+            "div",
+            { className: "week-pages" },
+            pageStep("‹", labels.earlierDays, turn(-1), at === 0),
+            pageStep("›", labels.laterDays, turn(1), at === pages - 1),
           ),
         );
-      grid.append(cell);
+    } else {
+      what.append(...things.slice(0, ROW_ITEMS).map(closedEntry));
+      if (things.length > ROW_ITEMS)
+        what.append(
+          el("span", {
+            className: "week-more",
+            textContent: more(things.length - ROW_ITEMS),
+          }),
+        );
     }
-    monthBox.replaceChildren(stripSection(1, "", header, key, grid));
-    monthBox.querySelector(".sechead").remove();
+    const row = el(
+      "div",
+      {
+        className: `week-row${open ? " open" : ""}${isToday ? " today" : ""}${iso < date ? " past" : ""}`,
+      },
+      el(
+        "div",
+        { className: "week-when" },
+        day,
+        ...stepper,
+        ...(open && offersJump({ selected: iso, date, held })
+          ? [
+              button(
+                labels.advance,
+                () => onAdvance(iso),
+                "action small go-to-day",
+              ),
+            ]
+          : []),
+      ),
+      what,
+    );
+    row.dataset.date = iso;
+    row.addEventListener("click", (event) => {
+      if (!event.target.closest("button")) choose(iso);
+    });
+    return row;
   };
-  const key = el("nav", {
-    className: "calendar-key",
-    "aria-label": labels.key,
-  });
-  const drawKey = () =>
-    key.replaceChildren(
+
+  const drawTabs = () => {
+    const named = [
+      ...Array.from({ length: WEEKS }, (_, at) =>
+        dateWords(plus(weekStart, at * 7), { year: false }),
+      ),
+      labels.later,
+    ];
+    tabs.replaceChildren(
+      ...named.map((name, at) => {
+        const b = button(
+          name,
+          () => {
+            tab = at;
+            selected = null;
+            itemPage = facePage = laterPage = 0;
+            draw();
+          },
+          "week-tab",
+        );
+        b.setAttribute("aria-pressed", String(at === tab));
+        return b;
+      }),
+    );
+  };
+
+  const drawRows = () => {
+    const items = every.filter((item) => !hidden.has(groupOf(item.kind)));
+    const byDate = new Map();
+    for (const item of items)
+      byDate.set(item.date, [...(byDate.get(item.date) ?? []), item]);
+    const order = dayOrder(items);
+    const thingsOn = (iso) =>
+      (byDate.get(iso) ?? []).toSorted(
+        (a, b) =>
+          order(a, b) || Number(Boolean(b.file)) - Number(Boolean(a.file)),
+      );
+    let days;
+    let pages = 1;
+    if (tab < WEEKS)
+      days = Array.from({ length: 7 }, (_, at) =>
+        plus(weekStart, tab * 7 + at),
+      );
+    else {
+      const all = [
+        ...new Set(comingUp(items, laterFrom).map((item) => item.date)),
+      ];
+      pages = Math.max(1, Math.ceil(all.length / PAGE));
+      laterPage = Math.min(laterPage, pages - 1);
+      days = all.slice(laterPage * PAGE, (laterPage + 1) * PAGE);
+    }
+    // Open on the first day from today that gathers people, else on today.
+    const gathers = (iso) =>
+      thingsOn(iso).some((item) => item.people.length > 1);
+    const open =
+      selected ??
+      days.find((iso) => iso >= date && gathers(iso)) ??
+      (days.includes(date) ? date : null);
+    rows.classList.toggle("later", tab === WEEKS);
+    rows.replaceChildren(
+      ...days.map((iso) => rowOf(iso, thingsOn(iso), iso === open)),
+    );
+    if (pages > 1) {
+      const turn = (by) => () => {
+        laterPage += by;
+        selected = null;
+        draw();
+      };
+      tabs.prepend(
+        pageStep("‹", labels.earlierDays, turn(-1), laterPage === 0),
+        pageStep("›", labels.laterDays, turn(1), laterPage === pages - 1),
+      );
+    }
+  };
+
+  // The key lists the kinds the calendar has, never one with nothing to show.
+  const drawFoot = () =>
+    foot.replaceChildren(
       ...GROUPS.filter((group) =>
         every.some((item) => group.kinds.includes(item.kind)),
       ).map((group) => {
@@ -360,11 +440,7 @@ export function calendarScreen({
           () => {
             if (hidden.has(group.key)) hidden.delete(group.key);
             else hidden.add(group.key);
-            rebuild();
-            drawKey();
-            drawMonth();
-            drawDay();
-            drawSide();
+            draw();
           },
           `key-chip${shown ? " on" : ""}`,
         );
@@ -374,11 +450,12 @@ export function calendarScreen({
         return toggle;
       }),
     );
-  drawKey();
-  drawMonth();
-  drawDay();
-  drawSide();
-  const root = stripBoard({ columns: [[monthBox], [dayBox, side]] });
-  root.classList.add("calendar-board");
+
+  function draw() {
+    drawTabs();
+    drawRows();
+    drawFoot();
+  }
+  draw();
   return root;
 }

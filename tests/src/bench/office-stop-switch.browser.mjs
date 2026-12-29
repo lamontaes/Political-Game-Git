@@ -124,6 +124,8 @@ try {
     return met;
   };
   await openOffice();
+  const tab = (key) => page.getByTestId(`office-tab-${key}`).click();
+  await tab("stops");
   const strip = page.locator(".office-board section", {
     hasText: "Stop me for",
   });
@@ -175,6 +177,7 @@ try {
   console.log("meeting held the clock while Off:", heldOff);
   assert.equal(heldOff, false, "a meeting held the clock with the switch Off");
   await openOffice();
+  await tab("record");
   const acts = (await page.locator(".office-board").innerText()).replace(
     /\n+/g,
     " | ",
@@ -188,6 +191,7 @@ try {
   assert.doesNotMatch(acts, /\b(yes|no|abstain)\b ·/, "a raw vote word shows");
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/absent-row.png` });
   // On again: the next meeting holds the clock.
+  await tab("stops");
   await page.locator('[data-testid="office-stop-meetings-on"]').click();
   await closeSheet();
   const heldOn = await playOn(75);
@@ -202,6 +206,7 @@ try {
   await page.locator("#meeting-adjourn").click();
   await page.waitForTimeout(1500);
   await openOffice();
+  await tab("record");
   const after = (await page.locator(".office-board").innerText()).replace(
     /\n+/g,
     " | ",

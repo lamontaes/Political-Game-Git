@@ -1,12 +1,14 @@
+/* global ResizeObserver */
 // The Issues page (the approved drawing): subjects, the chosen subject's laws
 // under its picture, and the chosen law beside them, with the governments
 // along the foot. It lays out what the views hand it and computes no fact.
+import { capitalized } from "../../english/plain-words.mjs";
 import { el, viewHeight } from "./dom.mjs";
 import { makeButton } from "./button.mjs";
 import { pickRow } from "./list-row.mjs";
 import { chooseTab, tabBar } from "./tab.mjs";
 import { ALL, filterLaws, levelChoices, levelsOf } from "./issue-filter.mjs";
-import { places } from "./politics-pages.mjs";
+import { places } from "./politics-places.mjs";
 import { recordStand } from "./where-i-stand-screen.mjs";
 
 const box = (className, ...children) => el("div", { className }, ...children);
@@ -132,9 +134,7 @@ export function issuesPage({
   const labels = controls.politics;
   const fw = labels.issueFilter;
   const nameOf = (law) =>
-    law.said
-      ? law.said[0].toUpperCase() + law.said.slice(1)
-      : policyLabel(law.series);
+    law.said ? capitalized(law.said) : policyLabel(law.series);
   const subjectOf = (series) => {
     const own = groupOf(series);
     return labels.issueGroupAlias[own] ?? own;
@@ -209,7 +209,7 @@ export function issuesPage({
         const coming = (law.pending ?? []).find((p) => p.level === level.level);
         // A law set aside here says why, in the record's own words.
         const value = level.setAside
-          ? level.setAside[0].toUpperCase() + level.setAside.slice(1)
+          ? capitalized(level.setAside)
           : level.row
             ? lawText(law, level.row.value, level.row.unit)
             : coming
@@ -377,7 +377,17 @@ export function issuesPage({
     }
     content.replaceChildren(subjects, main);
 
-    function showLaws() {
+    // A shorter window can hide More below the last law. Repaginate the
+    // list on resize, leaving the open law or record in place.
+    let room = viewHeight() - AROUND;
+    new ResizeObserver(() => {
+      if (!main.isConnected || !main.clientHeight) return;
+      const available = main.clientHeight - 16;
+      if (room === available) return;
+      room = available;
+      showLaws(main.querySelector(".issue-detail"));
+    }).observe(main);
+    function showLaws(openDetail) {
       // A wider government's page reads its own values; the town's reads what
       // applies there.
       const valueOf = (law) =>
@@ -392,7 +402,6 @@ export function issuesPage({
       // No menu scrolls: what the window cannot hold turns with a button.
       const heightOf = (law) =>
         nameOf(law).length > LINE || rows.length <= FEW ? WRAPPED : ROW;
-      const room = viewHeight() - AROUND;
       const whole = rows.reduce((sum, law) => sum + heightOf(law), 0);
       const pages = [];
       let used = 0;
@@ -409,9 +418,10 @@ export function issuesPage({
       const art = artwork[state.subject];
       const listArt = whole + PICTURE <= room;
       const menu = box("roster pick-list issue-law-list");
-      const right = box("issue-detail roster-page");
+      const right = openDetail ?? box("issue-detail roster-page");
       const heroArt = listArt ? "county-courthouse" : art;
-      main.replaceChildren(menu, right);
+      if (openDetail) main.firstElementChild.replaceWith(menu);
+      else main.replaceChildren(menu, right);
       const select = (law) => {
         state.series = law.series;
         record = false;
@@ -451,7 +461,7 @@ export function issuesPage({
       }
       const at = rows.find((l) => l.series === state.series);
       turn(pages.findIndex((list) => list.includes(at)));
-      select(at);
+      if (!openDetail) select(at);
     }
     showLaws();
   }
