@@ -316,7 +316,10 @@ export function calendarItems(
     const sitting = body ? nextSittingOf(api, office.id) : null;
     // A meeting set sooner than the rule's next (the one that votes the
     // budget on the fiscal year's first day) is the body's next meeting.
-    const sooner = body ? nextMeetingDate(api, office.id) : null;
+    const sooner =
+      body && core.modules.has(OFFICE_DAY_MODULE_ID)
+        ? nextMeetingDate(api, office.id)
+        : null;
     const date =
       sooner && (!sitting || sooner < sitting.date) ? sooner : sitting?.date;
     if (body && date && inWindow(date))
