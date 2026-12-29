@@ -51,6 +51,16 @@
     "poll": "Last poll",
     "asked": "{n} asked"
   },
+  "volunteerAsks": {
+    "title": "Asking you to volunteer",
+    "asked": "Asked",
+    "yes": "Volunteer",
+    "no": "Decline"
+  },
+  "partyInvite": {
+    "title": "Party invitation",
+    "no": "Decline"
+  },
   "campaignAsks": {
     "title": "Asking you for money",
     "race": "Running for",

@@ -34,6 +34,7 @@ import {
 } from "../session-state";
 
 import { managerOffer, answerManager } from "../manager-offer";
+import { answerPlayerAsk, playerAsks } from "../player-asks";
 
 export const campaignRoutes: readonly Route[] = [
   {
@@ -116,6 +117,24 @@ export const campaignRoutes: readonly Route[] = [
       request.method === "GET" && url.pathname === "/api/campaign/record",
     run: async ({ url, send }) => {
       send(200, playerRecord(requireCore(), url.searchParams.get("id") ?? ""));
+      return;
+    },
+  },
+  // A party's invitation and a campaign's ask for evenings: each waits on the player's own press.
+  {
+    match: ({ request, url }) =>
+      request.method === "GET" && url.pathname === "/api/asks",
+    run: async ({ send }) => {
+      send(200, playerAsks());
+      return;
+    },
+  },
+  {
+    match: ({ request, url }) =>
+      request.method === "POST" && url.pathname === "/api/asks/answer",
+    run: async ({ url, send }) => {
+      if (answerPlayerAsk(url.searchParams)) send(200, playerAsks());
+      else send(400, { error: "Nothing is waiting on that answer." });
       return;
     },
   },

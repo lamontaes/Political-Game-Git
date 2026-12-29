@@ -951,12 +951,13 @@ async function landOnFilingMorning() {
   return true;
 }
 async function renderFilingNote() {
-  const [notices, offers] = await Promise.all([
+  const [notices, offers, asks] = await Promise.all([
     api("/api/government/filing-notices").catch(() => null),
     api("/api/job/offers").catch(() => null),
+    api("/api/asks").catch(() => null),
   ]);
   // A read that failed leaves the toast as it is.
-  if (!notices || !offers) return;
+  if (!notices || !offers || !asks) return;
   // A job somebody has offered the player waits on their answer first.
   const waiting = [
     ...offers.map((offer) => ({
@@ -964,6 +965,18 @@ async function renderFilingNote() {
       label: controls.jobs.offer,
       line: [offer.title, offer.employer].filter(Boolean).join(", "),
       open: () => openSheet("jobs"),
+    })),
+    ...asks.meetings.map((ask) => ({
+      key: ask.id,
+      label: controls.partyInvite.title,
+      line: ask.party,
+      open: () => openSheet("parties"),
+    })),
+    ...asks.volunteer.map((ask) => ({
+      key: ask.id,
+      label: controls.volunteerAsks.title,
+      line: ask.candidate,
+      open: () => openSheet("campaigns"),
     })),
     ...notices.map((n) => ({
       key: `${n.contestId}:${n.stage}`,
@@ -4913,10 +4926,11 @@ const sheets = {
     });
   },
   async campaigns() {
-    const [v, ballot, asked] = await Promise.all([
+    const [v, ballot, asked, { volunteer }] = await Promise.all([
       api(`/api/government?id=${encodeURIComponent(me.id)}`),
       api("/api/government/local-races"),
       api("/api/campaign/asks").catch(() => ({ asks: [] })),
+      api("/api/asks"),
     ]);
     // stopgapId: SG-PLAY-campaign-ask-on-screen
     // A candidate who knows you asking for money (play-campaign-ask-reaches-player):
@@ -4969,6 +4983,33 @@ const sheets = {
         ),
         buttonRow(dollarsIn, answer("give"), answer("decline")),
         status,
+      ];
+    };
+    // A campaign asking for the player's evenings: who, for what, and a yes or a no.
+    const volunteerPage = (ask) => {
+      const words = controls.volunteerAsks;
+      const reply = (move, textContent) =>
+        makeButton({
+          className: move === "agree" ? "action primary" : "action",
+          textContent,
+          onclick: async (e) => {
+            e.currentTarget.disabled = true;
+            await post(
+              `/api/asks/answer?${new URLSearchParams({ id: ask.id, move })}`,
+            );
+            await refresh();
+            await openSheet("campaigns");
+          },
+        });
+      return [
+        rosterTitle(ask.candidate),
+        stripSection(
+          1,
+          words.title,
+          row(controls.campaignAsks.race, ask.race),
+          row(words.asked, dateWords(ask.date, { year: today() })),
+        ),
+        buttonRow(reply("agree", words.yes), reply("decline", words.no)),
       ];
     };
     const labels = controls.localRaces;
@@ -5374,6 +5415,20 @@ const sheets = {
             },
           ]
         : []),
+      ...(volunteer.length
+        ? [
+            {
+              title: controls.volunteerAsks.title,
+              entries: volunteer.map((ask) => ({
+                key: ask.id,
+                label: ask.race,
+                aside: controls.volunteerAsks.title,
+                data: { ask: ask.id },
+                volunteer: ask,
+              })),
+            },
+          ]
+        : []),
       // One list, no headings over it (owner, Nov 24): the offices the player
       // runs for come first, each with when they can file, then the rest of the
       // ballot by election day; a race's page says its day.
@@ -5409,15 +5464,17 @@ const sheets = {
       // The list fills the sheet, so a list that scrolls is never beside free room.
       reserve: 217,
       render: async (entry) =>
-        entry.ask
-          ? askPage(entry.ask)
-          : [
-              ...racePage(entry.race),
-              ...(filed.has(entry.race.contestId) ||
-              entry.race.lastTime?.winnerId === me.id
-                ? recordSection(await api(`/api/campaign/record?id=${me.id}`))
-                : []),
-            ],
+        entry.volunteer
+          ? volunteerPage(entry.volunteer)
+          : entry.ask
+            ? askPage(entry.ask)
+            : [
+                ...racePage(entry.race),
+                ...(filed.has(entry.race.contestId) ||
+                entry.race.lastTime?.winnerId === me.id
+                  ? recordSection(await api(`/api/campaign/record?id=${me.id}`))
+                  : []),
+              ],
     });
   },
   /**
@@ -5984,7 +6041,8 @@ const sheets = {
     return [await screen()];
   },
   async parties(gov) {
-    const [bodies, destinations] = await Promise.all([
+    const [{ meetings }, bodies, destinations] = await Promise.all([
+      api("/api/asks"),
       localBodies(["local", "state", "federal"]),
       gov.party?.member ? api("/api/goto?id=" + encodeURIComponent(me.id)) : [],
     ]);
@@ -5996,6 +6054,12 @@ const sheets = {
     return [
       partiesPage({
         gov,
+        invitations: meetings,
+        answer: async (id, move) => {
+          await post(`/api/asks/answer?${new URLSearchParams({ id, move })}`);
+          await refresh();
+          await openSheet("parties");
+        },
         bodies,
         controls,
         office,
