@@ -3896,10 +3896,8 @@ async function ownHistory() {
 }
 /** The Journal's written opening for the player, or null where there is none to show. */
 async function journalOpening() {
-  const response = await fetch(
-    `/api/journal/opening?id=${encodeURIComponent(me.id)}`,
-  );
-  // Until the Journal opening's route is joined, a missing route means no opening.
+  const response = await fetch("/api/journal/opening");
+  // STOPGAP: take this line out when the Journal opening's route is joined.
   if (response.status === 404) return null;
   const value = await response.json();
   if (!response.ok) throw new Error(value.error);
@@ -3984,9 +3982,11 @@ const sheets = {
       person: {
         name: c.name,
         face: c.face,
-        role: c.job
-          ? [c.job.title, c.job.employer].filter(Boolean).join(", ")
-          : null,
+        role: c.office
+          ? c.office
+          : c.job
+            ? [c.job.title, c.job.employer].filter(Boolean).join(", ")
+            : null,
         born: labels.ageBorn
           .replace("{age}", c.age)
           .replace("{date}", dateWords(c.birthDate)),
@@ -4288,12 +4288,11 @@ const sheets = {
       journalOpening(),
     ]);
     const labels = controls.who;
-    const born = Number(me.card.birthDate.slice(0, 4));
     const year = today().slice(0, 4);
     const of = (...kinds) => lines.filter((line) => kinds.includes(line.kind));
     const picks = {
       all: lines,
-      growing: lines.filter((l) => Number(l.date.slice(0, 4)) - born < 18),
+      growing: lines.filter((l) => l.date < me.card.comingOfAge),
       school: of("school"),
       work: of("work", "business", "office", "service"),
       family: of("partner", "child", "loss", "death"),

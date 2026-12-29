@@ -13,7 +13,12 @@ import {
   officeInSentence,
   personWorkOf,
 } from "../core2/person-work";
-import { ageOnDate, daysBetween, makeIsoDate } from "../core2/kernel/dates";
+import {
+  ageOnDate,
+  dateAtAge,
+  daysBetween,
+  makeIsoDate,
+} from "../core2/kernel/dates";
 import { reachOn } from "../core2/modules/laws";
 import { coreAPI, personOrFillIn } from "../core2/state";
 import { currentCloseness, lastMetOnRow } from "../core2/closeness";
@@ -269,6 +274,12 @@ export function personCard(core: CoreState, personId: string) {
       level: tie.level,
     })),
     schools: schoolsOf(core, personId),
+    // The office they serve in now, and the day they came of voting age (You, My life).
+    office: servingOffices(core, personId)[0] ?? null,
+    comingOfAge: dateAtAge(
+      makeIsoDate(person.birthDate),
+      coreAPI(core).parameter("votingAge"),
+    ),
     // The school they are at now: the latest one, while they are of school
     // age (under voting age), the same rule the cards of others use.
     schoolNow:
