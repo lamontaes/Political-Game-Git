@@ -2253,6 +2253,8 @@
     "compare": "Compare",
     "to": "to",
     "notVoting": "Didn't vote",
+    "decides": "Next votes",
+    "currentLaw": "Current law",
     "noParty": "No party",
     "yours": "Your member",
     "yourMembers": "Your members"

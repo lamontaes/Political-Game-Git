@@ -425,6 +425,12 @@ async function calendarRequest(path, method, signal) {
     remove();
   }
 }
+// The card's place line. At home it repeats the town shown beside it, so the clock
+// bar leaves it out there (play.css).
+function showPlace(name) {
+  $("card-place").textContent = name;
+  $("card-place").classList.toggle("at-home", name === me.placeName);
+}
 /** The player card's date, and the time under it: the only place either appears. */
 function setClock(at) {
   $("card-clock").replaceChildren(
@@ -778,7 +784,7 @@ async function renderCard() {
   clockAt = card.at ?? clockAt;
   me.names = { ...me.names, [me.id]: card.name };
   $("card-name").textContent = card.name;
-  $("card-place").textContent = me.placeName;
+  showPlace(me.placeName);
   $("card-town").textContent = card.town;
   setClock(clockAt ?? { date: today(), minuteOfDay: me.minuteOfDay ?? 0 });
 }
@@ -3826,7 +3832,7 @@ async function visit(organizationId) {
   setBackdrop(v.backdrop);
   drawHere(v, (p) => talkTo(p.personId));
   me.scene = v;
-  $("card-place").textContent = v.name;
+  showPlace(v.name);
   // The visit's hour moved the clock: the card shows the new time.
   if (v.packet) renderPacket(v.packet);
   // Someone here was waited on by a scene: it plays now.
@@ -3839,7 +3845,7 @@ async function goHome() {
   renderTalk(undefined);
   const v = await post("/api/goto/home");
   me.names = { ...me.names, ...(v.names ?? {}) };
-  $("card-place").textContent = me.placeName;
+  showPlace(me.placeName);
   if (v.packet) renderPacket(v.packet);
   await renderScene();
 }
@@ -6154,7 +6160,12 @@ async function openSheet(tab) {
   } else {
     if (sheetBodyTab === undefined) {
       $("sheet-body").replaceChildren();
-      $("sheet").classList.remove("fits", "hugs", "strip-sheet");
+      $("sheet").classList.remove(
+        "fits",
+        "hugs",
+        "strip-sheet",
+        "politics-wide",
+      );
     }
     if (groupOf(sheetBodyTab) !== pressed) $("sheet-tabs").replaceChildren();
     $("sheet").classList.toggle("options-sheet", tab === "options");
@@ -6205,6 +6216,8 @@ async function openSheet(tab) {
   // The tab it left off on may be gone (a campaign that ended): Politics then opens on Government.
   if (fromRail && !tabNames.includes(tab)) return openSheet("government");
   if (group === "politics") politicsLast = { for: me?.id, tab };
+  // Every Politics tab is the one width, so the panel and its X stay put from tab to tab.
+  $("sheet").classList.toggle("politics-wide", group === "politics");
   // The sheet's tabs on the one tab bar (ui/tab.mjs).
   $("sheet-tabs").replaceChildren(
     ...(tabNames.length > 1
