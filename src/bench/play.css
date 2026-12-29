@@ -2335,10 +2335,18 @@ body:not(.dev) .dev-only {
 /* A sheet's tabs sit in its head row, between the title and the close (the
    approved Government, People and Metrics mocks: "Politics" with its tabs
    beside it). */
+/* Title, tabs and close share one line, as drawn. */
+.sheet-head:has(> #sheet-tabs:not(:empty)) {
+  align-items: center;
+}
 .sheet-head > #sheet-tabs {
   flex: 1 1 auto;
   min-width: 0;
   align-self: center;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
 }
 .sheet-head:has(> #sheet-tabs:empty) > #sheet-tabs {
   display: none;
@@ -2450,30 +2458,24 @@ body:not(.dev) .dev-only {
   min-width: 0;
   min-height: 0;
 }
-.week-tabs {
-  display: flex;
-  justify-content: flex-end;
-  gap: 4px;
-}
-#sheet-body .week-tabs button,
+.week-tabs button,
 #sheet-body .week-pages button {
   margin: 0;
 }
-#sheet-body .week-tab[aria-pressed="true"],
 .week-row.today .week-when {
-  background: var(--gold);
-  color: var(--iron);
+  background: var(--pick-on);
+  color: var(--pick-ink);
 }
 /* The page steps of today's row sit on gold. */
 #sheet-body .week-row.today .week-pages .week-step:not(:disabled) {
-  color: var(--iron);
-  border-color: var(--iron);
+  color: var(--pick-ink);
+  border-color: var(--pick-ink);
 }
 /* A kind that is showing is filled, as drawn (owner, Dec 29). */
 #sheet-body .calendar-key.week-foot .key-chip.on {
-  background: var(--gold);
-  border-color: var(--gold);
-  color: var(--iron);
+  background: var(--pick-on);
+  border-color: var(--pick-on);
+  color: var(--pick-ink);
 }
 .week-rows {
   flex: 1;
@@ -11364,7 +11366,7 @@ body.less-motion *::after {
   overflow: hidden;
 }
 .people-map {
-  height: calc(var(--vh) - 210px);
+  height: calc(var(--vh) - 206px);
   position: relative;
   width: 100%;
   font-family: var(--ui);
@@ -11374,13 +11376,13 @@ body.less-motion *::after {
   justify-content: flex-end;
   gap: 8px;
 }
-#sheet-body .people-chip {
+#sheet .people-chip {
   display: flex;
   align-items: center;
   gap: 9px;
   margin: 0;
 }
-#sheet-body .people-chip[aria-pressed="true"] {
+#sheet .people-chip[aria-pressed="true"] {
   background: var(--pick-on);
   color: var(--pick-ink);
 }

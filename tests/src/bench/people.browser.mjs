@@ -42,7 +42,8 @@ try {
   );
   await openPeople(page);
   // Owner, Oct 27: family is never a tab on People; the groups are filters.
-  const tabs = await page.locator("#sheet-tabs").innerText();
+  // The group filters sit in the heading row too, so read the tabs alone.
+  const tabs = (await page.locator("#sheet-tabs .tab").allInnerTexts()).join();
   assert.doesNotMatch(tabs, /\bfamily\b/i, `People has a Family tab: ${tabs}`);
   // Each person stands on the map once.
   const ids = await faces(page).evaluateAll((nodes) =>

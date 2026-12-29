@@ -6099,6 +6099,9 @@ async function openSheet(tab) {
       tab === "news",
   );
   $("sheet-body").replaceChildren(...body);
+  // A page's own choices (weeks, groups) join the heading row beside the close.
+  for (const node of body)
+    if (node.headTabs) $("sheet-tabs").append(node.headTabs);
   sheetBodyTab = tab;
   $("sheet-body").classList.remove("compact", "tight");
   $("sheet-body").classList.toggle(
