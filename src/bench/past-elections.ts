@@ -73,7 +73,7 @@ export function pastRaces(core: CoreState, playerId: string) {
             share:
               c.votes == null || !total
                 ? null
-                : Math.round((c.votes / total) * 1000) / 10,
+                : Math.round((c.votes / total) * 100),
             won: won.has(c.id),
             face: room ? faceOf(core, c.id, room) : null,
           })),
@@ -109,6 +109,9 @@ export function pastRaces(core: CoreState, playerId: string) {
           {
             name: holder.identity.givenName + " " + holder.identity.familyName,
             party: holder.party,
+            // The winner's share as the term records it; no count of ballots
+            // and nobody else who ran is on record before the game's first day.
+            share: Math.round(holder.elected.share * 100),
             won: true,
             face: room
               ? faceOf(core, holder.personId ?? holder.id, room)
