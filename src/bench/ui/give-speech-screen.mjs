@@ -34,15 +34,20 @@ function pickOne(options, className) {
 export async function giveSpeechPage(ctx, { race, venues, aside }) {
   const words = ctx.controls.speech;
   const filingId = race.filing.id;
+  // A first speech is offered only on the stands and places with words written.
+  const written = race.firstSpeech;
+  const offered = standsSet(race).filter(
+    ({ stand }) => !written || written.questions.includes(stand.question),
+  );
   const about = pickOne(
-    standsSet(race).map(({ stand, position }) => ({
+    offered.map(({ stand, position }) => ({
       value: stand.question,
       label: standWords(ctx, stand, position),
     })),
     "speech-about",
   );
   const where = pickOne(
-    venues.map((venue) => ({
+    (written?.venues ?? venues).map((venue) => ({
       value: venue,
       label: ctx.controls.venues[venue],
     })),
@@ -70,11 +75,11 @@ export async function giveSpeechPage(ctx, { race, venues, aside }) {
         ? [ctx.controls.campaignResults.reached.replace("{n}", result.reached)]
         : []),
     ].join(" · ");
-    // A speech is seen where it was given, with the people it reached.
+    // A speech with words is seen where it was given. With none, there is no
+    // empty picture: what it did shows on the Campaign page.
+    if (!result.reaction) return ctx.backToCampaign(filingId);
     ctx.closeSheet();
-    if (result.reaction) return ctx.showSquare(result.reaction);
-    ctx.setBackdrop(result.scene.backdrop);
-    ctx.drawHere(result.scene, (p) => ctx.talkTo(p.personId));
+    ctx.showSquare(result.reaction);
   });
   await ctx.openInsidePage({
     title: ctx.controls.campaignBoard.speech,

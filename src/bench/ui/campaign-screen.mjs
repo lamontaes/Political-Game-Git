@@ -70,7 +70,7 @@ export async function campaignParts(ctx) {
         return ctx.phoneScene({
           filingId: filing.id,
           ask: choice.ask,
-          dial: () =>
+          dial: (sitting) =>
             ctx.post(
               "/api/campaign/day?" +
                 new URLSearchParams({
@@ -78,6 +78,7 @@ export async function campaignParts(ctx) {
                   kind: "raise-money",
                   oneCall: "1",
                   ask: String(choice.ask.at),
+                  ...(sitting === undefined ? {} : { sitting }),
                 }),
             ),
         });

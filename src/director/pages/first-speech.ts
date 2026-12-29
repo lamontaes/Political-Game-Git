@@ -27,30 +27,30 @@ function standAt(subject: string, position: number) {
   )?.at;
 }
 
+const VENUES = [
+  "rally-town-square",
+  "rally-courthouse-square",
+  "courthouse-square",
+];
+
 // A different kind of public address is not a previous campaign speech.
-export function firstSpeech(moment: PageMoment) {
-  // The speaker can deliver the empty-square page without claiming a listener.
-  // With a listener, their own knowledge and cause must still match.
-  const empty = moment.themId === undefined;
-  const speech = empty ? delivery(moment) : heardSpeech(moment);
-  if (
-    !speech ||
-    ![
-      "rally-town-square",
-      "rally-courthouse-square",
-      "courthouse-square",
-    ].includes(speech.venue)
-  )
-    return;
+// What is written for a first speech on the moment's subject, at this place,
+// on this side of the stand, to a listener or to an empty square.
+function written(
+  moment: PageMoment,
+  venue: string,
+  position: number,
+  empty: boolean,
+) {
+  if (!VENUES.includes(venue)) return;
   const world = pageWorld(moment);
   if (
     world.fact("race.running") !== true ||
     world.fact("race.sets-this") !== true ||
-    world.fact("you.gave-speech-before") !== false ||
-    world.fact("audience.any") !== (moment.themId !== undefined)
+    world.fact("you.gave-speech-before") !== false
   )
     return;
-  const body = standAt(speech.stance.question, speech.stance.position);
+  const body = moment.subject && standAt(moment.subject, position);
   if (!body) return;
   const lines = [];
   for (const at of empty ? [35, body, 172] : [38, body, 168]) {
@@ -62,4 +62,29 @@ export function firstSpeech(moment: PageMoment) {
     lines.push(said.length === 1 ? said[0] : { ...said[0], runs: said });
   }
   return lines;
+}
+
+/** Whether a first speech not yet given would have its words here, asked of the same writing the speech is read from. */
+export function firstSpeechWritten(
+  moment: PageMoment,
+  venue: string,
+  position: number,
+) {
+  return (
+    !!written(moment, venue, position, true) &&
+    !!written(moment, venue, position, false)
+  );
+}
+
+export function firstSpeech(moment: PageMoment) {
+  // The speaker can deliver the empty-square page without claiming a listener.
+  // With a listener, their own knowledge and cause must still match.
+  const empty = moment.themId === undefined;
+  const speech = empty ? delivery(moment) : heardSpeech(moment);
+  if (
+    !speech ||
+    pageWorld(moment).fact("audience.any") !== (moment.themId !== undefined)
+  )
+    return;
+  return written(moment, speech.venue, speech.stance.position, empty);
 }
