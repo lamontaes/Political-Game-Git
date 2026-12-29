@@ -5559,8 +5559,8 @@ body:not(.dev) .dev-only {
 .stand-table {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto repeat(var(--rivals), 110px);
-  column-gap: 14px;
-  row-gap: 8px;
+  column-gap: 18px;
+  row-gap: 22px;
   align-items: center;
 }
 /* Nobody else has filed: the player's own column only. */
@@ -5570,11 +5570,18 @@ body:not(.dev) .dev-only {
 .head-card .crop {
   width: 72px;
 }
+.stand-table .head-card .crop {
+  width: 90px;
+}
+#sheet-body .stand-table .acts button {
+  min-width: 82px;
+  min-height: 40px;
+}
 #sheet-body .stand-area {
   margin: 0;
   align-self: end;
-  font: 600 var(--t-h2)/1.34 var(--f-title);
-  color: var(--gold);
+  font: 700 var(--t-h3)/1.3 var(--ui);
+  color: var(--cream);
 }
 #sheet-body .head-card {
   display: flex;
