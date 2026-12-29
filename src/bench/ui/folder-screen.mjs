@@ -173,7 +173,7 @@ export function folderScreen({
     { className: "folder-desk" },
     el(
       "div",
-      { className: "folder-plate" },
+      { className: "folder-plate panel" },
       el("b", { textContent: labels.place }),
       el("span", { textContent: when }),
     ),

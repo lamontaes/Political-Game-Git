@@ -11787,11 +11787,11 @@ body.less-motion *::after {
   left: var(--gutter);
   display: grid;
   padding: 10px 22px;
-  border-radius: var(--radius-6);
-  background: var(--c-folder-cover);
-  color: var(--c-paper);
   font: 500 var(--t-label) var(--ui);
-  box-shadow: var(--panel-shadow);
+}
+#folder .term {
+  font: inherit;
+  color: inherit;
 }
 .folder-plate b {
   font-size: var(--t-h3);
