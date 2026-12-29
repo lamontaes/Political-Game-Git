@@ -379,7 +379,8 @@ function staffOf(core: CoreState) {
       const line = lineForPost(gov.level, job.id, org.classification);
       const titles = lines.get(line) ?? new Map<string, JobRow>();
       lines.set(line, titles);
-      const title = jobTitleSaid(core, job);
+      const said = jobTitleSaid(core, job);
+      const title = said.charAt(0).toUpperCase() + said.slice(1);
       const row = titles.get(title) ?? { title, heads: 0, minor: 0 };
       row.heads += heads;
       row.minor += Math.round(job.wageDailyMinor * days * heads);
