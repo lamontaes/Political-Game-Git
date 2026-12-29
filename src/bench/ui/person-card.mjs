@@ -31,6 +31,7 @@ import { stripSection, nameLink } from "./strips.mjs";
  *   where none; the donors take the shoulders too).
  * - `portrait`: the bust alone, `column` wide, over words the screen sets (Saved games).
  * - `holder`: a small bust with the name and line beside it, a button (the Guide).
+ * - `kin`: a small bust over the name and what they are to you, a button (You, My life).
  * - `beside`: a bust beside the name, then `figure` (a number about them) and
  *   the line (the Campaign page); a button when `onOpen` is given.
  */
@@ -51,6 +52,7 @@ export function personCard(
   if (layout === "portrait")
     return drawFace(person.face, { shape: "bust", column });
   if (layout === "holder") return holderCard(person);
+  if (layout === "kin") return kinCard(person);
   if (layout === "section")
     return sectionCard(person, { heading, actions, column });
   if (layout === "head") return headCard(person, figure, crop);
@@ -137,6 +139,19 @@ function besideCard(person, figure) {
     { className: "action campaign-person" },
     picture,
     words,
+  );
+  card.addEventListener("click", person.onOpen);
+  return card;
+}
+
+function kinCard(person) {
+  const picture = drawFace(person.face, { shape: "bust-small" });
+  picture.classList.add("kin-face");
+  const card = makeButton(
+    { className: "kin" },
+    picture,
+    el("b", { textContent: person.name }),
+    el("i", { textContent: person.line }),
   );
   card.addEventListener("click", person.onOpen);
   return card;

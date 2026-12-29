@@ -1,6 +1,7 @@
 /* global AbortController, document, fetch, getComputedStyle, requestAnimationFrame, NodeFilter, URLSearchParams, setTimeout, setInterval, window, localStorage, ResizeObserver, MutationObserver, Image, console */
 // The game screen on the new core: one scene, the player card, the menus.
 // Words on screen are record data, engine text and control names only.
+import { lifeScreen, whoScreen } from "./ui/you-screen.mjs";
 import { makeButton, buttonRow } from "./ui/button.mjs";
 import { giveReason } from "./ui/hover-reason.mjs";
 import { face as drawFace } from "./ui/face.mjs";
@@ -105,9 +106,7 @@ import { callSitting } from "./ui/phone-calls.mjs";
 import { line, prose } from "./ui/text.mjs";
 import { show, mountCloseButtons, mountPanelHeads } from "./ui/panel.mjs";
 import {
-  stripScreen,
   stripSection,
-  perkList,
   introText,
   lifeRows,
   peopleSentence,
@@ -3895,22 +3894,28 @@ async function ownHistory() {
   );
   return card.history ?? [];
 }
-/**
- * A tab of the You group as the approved strip screen: the player's name and
- * the one bust every tab of the group shows (the card's own face record), with
- * the tab's sections beside it. No whole figure stands beside a menu (owner,
- * Nov 7).
- */
-function ownStrip(columns) {
-  const c = me.card;
-  return stripScreen({
-    name: c.name,
-    role: c.job
-      ? [c.job.title, c.job.employer].filter(Boolean).join(", ")
-      : `${controls.who.age} ${c.age}`,
-    face: c.face ?? null,
-    columns,
-  });
+/** The Journal's written opening for the player, or null where there is none to show. */
+async function journalOpening() {
+  const response = await fetch(
+    `/api/journal/opening?id=${encodeURIComponent(me.id)}`,
+  );
+  // Until the Journal opening's route is joined, a missing route means no opening.
+  if (response.status === 404) return null;
+  const value = await response.json();
+  if (!response.ok) throw new Error(value.error);
+  return value.opening;
+}
+/** The household as the faces You and My life show. */
+function kinOfMine() {
+  return (me.card.home?.members ?? []).map((member) => ({
+    name: member.name,
+    face: member.face,
+    line: member.relation,
+    onOpen: () => {
+      closeSheet();
+      showPerson(member);
+    },
+  }));
 }
 /** A life's dated rows, one for each record. */
 function lifeSection(lines) {
@@ -3971,61 +3976,32 @@ const sheets = {
    */
   async who() {
     const c = me.card;
-    const labels = controls.who ?? {};
+    const labels = controls.who;
     const known = await api(
       `/api/known?${new URLSearchParams({ id: me.id, other: me.id })}`,
     ).catch(() => ({ summary: [] }));
-    const strengthWord = { strong: labels.strong, mild: labels.mild };
-    const peopleLine = peopleSentence(
-      (c.home?.members ?? []).map((member) => ({
-        name: member.name,
-        relation: member.relation,
-        onOpen: () => {
-          closeSheet();
-          showPerson(member);
-        },
-      })),
-    );
-    const role = c.job
-      ? [c.job.title, c.job.employer].filter(Boolean).join(", ")
-      : `${labels.age} ${c.age}`;
-    return [
-      stripScreen({
+    return whoScreen({
+      person: {
         name: c.name,
-        role,
-        face: c.face ?? null,
-        columns: [
-          [
-            ...(known.summary?.length
-              ? [stripSection(1, labels.whoIAm, dotRows(known.summary))]
-              : []),
-            // Where the player places themselves politically: the views engine's own label.
-            ...(c.view
-              ? [stripSection(2, labels.views, introText(leanWord(c.view)))]
-              : []),
-            ...(c.traitLines?.length
-              ? [
-                  stripSection(
-                    2,
-                    labels.whatImLike,
-                    perkList(
-                      c.traitLines.map((row) => ({
-                        name: row.label,
-                        strength: strengthWord[row.strength],
-                      })),
-                    ),
-                  ),
-                ]
-              : []),
-          ],
-          [
-            ...(peopleLine
-              ? [stripSection(3, labels.myPeople, peopleLine)]
-              : []),
-          ],
-        ],
-      }),
-    ];
+        face: c.face,
+        role: c.job
+          ? [c.job.title, c.job.employer].filter(Boolean).join(", ")
+          : null,
+        born: labels.ageBorn
+          .replace("{age}", c.age)
+          .replace("{date}", dateWords(c.birthDate)),
+      },
+      profile: c.profile,
+      facts: known.summary ?? [],
+      // Where the player places themselves politically: the views engine's own label.
+      view: c.view ? leanWord(c.view) : null,
+      traits: (c.traitLines ?? []).map((row) => ({
+        name: row.label,
+        strength: labels[row.strength],
+      })),
+      people: kinOfMine(),
+      labels,
+    });
   },
   async money() {
     const [bank, campaigns] = await Promise.all([
@@ -4305,14 +4281,44 @@ const sheets = {
       },
     });
   },
-  // Your own life in dated rows, the same rows a person's card shows of anyone you open.
+  // My life: your own dated records, the same rows a person's card shows, by stretch of life.
   async history() {
-    const life = await ownHistory();
-    return [
-      ownStrip([
-        [stripSection(1, controls.titles.history, ...lifeSection(life))],
-      ]),
-    ];
+    const [lines, opening] = await Promise.all([
+      ownHistory(),
+      journalOpening(),
+    ]);
+    const labels = controls.who;
+    const born = Number(me.card.birthDate.slice(0, 4));
+    const year = today().slice(0, 4);
+    const of = (...kinds) => lines.filter((line) => kinds.includes(line.kind));
+    const picks = {
+      all: lines,
+      growing: lines.filter((l) => Number(l.date.slice(0, 4)) - born < 18),
+      school: of("school"),
+      work: of("work", "business", "office", "service"),
+      family: of("partner", "child", "loss", "death"),
+      year: lines.filter((l) => l.date.startsWith(year)),
+    };
+    // Dev mode: each row opens its record in the one Trace box, under the rows.
+    const trace = devModeOn() ? traceBox(controls.devTrace.trace) : null;
+    return lifeScreen({
+      stretches: Object.entries(picks).map(([key, of]) => ({
+        key,
+        label: labels.stretches[key],
+        lines: of,
+      })),
+      chosen: lifeStretch,
+      opening,
+      people: kinOfMine(),
+      picture: me.scene?.backdrop?.url,
+      empty: labels.nothingYet,
+      onPick: (key) => {
+        lifeStretch = key;
+        void openSheet("history");
+      },
+      onOpen: trace?.open,
+      trace: trace?.node,
+    });
   },
   async journal() {
     return journalScreen(controls.journal);
@@ -6728,6 +6734,8 @@ const groups = {
 };
 /** The job last applied for on Find a job, kept so the redraw stays on it. */
 let jobApplied = null;
+/** The stretch of your life My life has open. */
+let lifeStretch = "all";
 // A page opened from a button on another lights that one's rail icon.
 const railOf = { jobs: "money" };
 const groupOf = (tab) =>
@@ -6799,16 +6807,24 @@ async function openSheet(tab) {
     ...(tabNames.length > 1
       ? [
           tabBar({
-            tabs: tabNames.map((name) => ({
-              key: name,
-              label: controls.titles[name],
-              onSelect: () => openSheet(name),
-            })),
+            // You names its own tabs; its Work and school opens Find a job.
+            tabs: (group === "who" ? ["who", "jobs", "history"] : tabNames).map(
+              (name) => ({
+                key: name,
+                label:
+                  group === "who"
+                    ? controls.who.tabs[name]
+                    : controls.titles[name],
+                onSelect: () => openSheet(name),
+              }),
+            ),
             active: tab,
           }),
         ]
       : []),
   );
+  if (tab === "history")
+    $("sheet-title").textContent = controls.who.tabs.history;
   const obsolete = () =>
     calendarClosed() ||
     openTab !== tab ||
