@@ -2,19 +2,14 @@
 // Moved out of src/bench/play.mjs by scripts/screens/split-client.mjs: seatRows takes the page's context first.
 import { plate } from "./plate.mjs";
 import { line } from "./text.mjs";
-import {
-  stripSection,
-  stripBoard,
-  deskList,
-  deskBill,
-  deskTitle,
-} from "./strips.mjs";
-import { pager } from "./pager.mjs";
+import { stripSection, stripBoard, deskBill, deskTitle } from "./strips.mjs";
 import { makeButton } from "./button.mjs";
 import { dateWords, moneyWords } from "../../english/plain-words.mjs";
 import { draftCard } from "./draft-card.mjs";
+import { cap } from "./bill-start-screen.mjs";
 import { billStartScreen } from "./bill-start-screen.mjs";
 import { officeToDo, yourOffice } from "./your-office.mjs";
+import { recordBand } from "./office-screen.mjs";
 
 const itemKey = (item) =>
   item.series
@@ -23,7 +18,15 @@ const itemKey = (item) =>
       ? `question:${item.question}`
       : `line:${item.line}`;
 
+// A state's say over its towns' own rule on a question reads as that, not as its record name.
+const LOCAL_SAY = "local-power:";
+
 function measureName(ctx, item) {
+  if (item.series?.startsWith(LOCAL_SAY))
+    return (ctx.controls.billStart?.localSay ?? "").replace(
+      "{name}",
+      ctx.policyLabel(item.series.slice(LOCAL_SAY.length)).toLowerCase(),
+    );
   return item.series
     ? ctx.policyLabel(item.series)
     : item.question
@@ -32,6 +35,11 @@ function measureName(ctx, item) {
 }
 
 function measureToday(ctx, item) {
+  // Towns may make their own rule unless the state's law says they may not.
+  if (item.series?.startsWith(LOCAL_SAY))
+    return ctx.controls.billStart?.[
+      item.today?.value === 0 ? "notAllowed" : "allowed"
+    ];
   return item.charge
     ? ctx.feeToday(item.charge)
     : item.today?.value == null
@@ -124,9 +132,38 @@ function seatActions(ctx) {
       ),
     );
   };
-  const draftBlock = (body, initialValue = "") => {
+  const draftBlock = (body, key) => {
     const seat = ctx.controls.seat ?? {};
-    const node = draftCard({
+    const item = (body.menus ?? [])
+      .flatMap((menu) => menu.items)
+      .find((row) => itemKey(row) === key);
+    if (!item) throw new Error(`No law to write on for ${key}.`);
+    const law = {
+      value: key,
+      series: item.series,
+      line: item.line,
+      question: item.question,
+      onOff: item.onOff,
+      // With no law on the books a switch stands as allowed.
+      current: item.onOff ? (item.today?.value ?? 1) : item.today?.value,
+      canRepeal: item.onOff || item.canRepeal,
+      cents: item.unit?.startsWith("minor") || Boolean(item.line),
+      yearly: item.charge ? Number(item.charge.yearlyMinor) : null,
+      display: (n) =>
+        item.line
+          ? moneyWords(n)
+          : item.onOff
+            ? ctx.controls.billStart?.[n ? "allowed" : "notAllowed"]
+            : item.question
+              ? n
+                ? ctx.controls.politics.yes
+                : ctx.controls.politics.no
+              : ctx.amount(n, item.unit),
+      label: cap(measureName(ctx, item)),
+    };
+    return draftCard({
+      item: law,
+      money: ctx.roundedMoney,
       roster: async () => {
         const level = ["state", "federal"].includes(body.level)
           ? body.level
@@ -137,7 +174,7 @@ function seatActions(ctx) {
         );
         return rows.legislative.find((row) => row.officeId === body.officeId);
       },
-      preview: (key, value) =>
+      preview: (value) =>
         ctx.api(
           "/api/seat/words?" +
             new URLSearchParams({
@@ -146,111 +183,52 @@ function seatActions(ctx) {
               value: String(value),
             }),
         ),
-      subjects: ctx.controls.politics.subjects,
-      yes: ctx.controls.politics.yes,
-      no: ctx.controls.politics.no,
       body,
       bill: ctx.controls.bill,
       sponsor: body.members.find((m) => m.you)?.name ?? ctx.me.name,
+      sponsorId: ctx.me.id,
       today: String(ctx.today()).slice(0, 10),
       words: {
-        title: seat.title ?? "",
-        issue: seat.issue ?? "",
-        today: ctx.controls.bill.today,
+        ...(ctx.controls.writing ?? {}),
+        yes: item.onOff
+          ? ctx.controls.billStart?.allowed
+          : ctx.controls.politics.yes,
+        no: item.onOff
+          ? ctx.controls.billStart?.notAllowed
+          : ctx.controls.politics.no,
         newAmount: ctx.controls.bill.newAmount,
-        draft: seat.draft ?? "",
-        addStep: seat.addStep ?? "",
-        firstStep: seat.firstStep ?? "",
-        stepDate: ctx.controls.bill.takesEffectOn,
-        risePerYear: seat.risePerYear ?? "",
-        risePercent: seat.risePercent ?? "",
-        riseYears: seat.riseYears ?? "",
-        riseFirstDate: seat.riseFirstDate ?? "",
-        riseBack: seat.riseBack ?? "",
-        riseNeedsAmount: seat.riseNeedsAmount ?? "",
-        risePercentNeeded: seat.risePercentNeeded ?? "",
-        riseYearsNeeded: seat.riseYearsNeeded ?? "",
-        riseDateNeeded: seat.riseDateNeeded ?? "",
-        none: ctx.controls.bill?.none ?? "",
+        none: ctx.controls.bill.none,
+        dateNeeded: seat.riseDateNeeded,
+        silent: ctx.controls.whereIStand.silent,
+        you: ctx.controls.results.you,
         datePicker: ctx.controls.datePicker,
       },
-      groups: (body.menus ?? []).map((menu) => ({
-        name: menu.name,
-        items: menu.items.map((item) => ({
-          value: itemKey(item),
-          current: item.today?.value,
-          canRepeal: item.canRepeal,
-          display: (n) =>
-            item.line
-              ? moneyWords(n)
-              : item.question
-                ? n
-                  ? ctx.controls.politics.yes
-                  : ctx.controls.politics.no
-                : ctx.amount(n, item.unit),
-          label: `${measureName(ctx, item)}${item.allowed === false ? ` · ${ctx.controls.authority?.[item.reason] ?? ""}` : ""}`,
-          // What the law in force holds, as the bill's paper cites it: a
-          // yes-or-no question reads Yes or No, as the Issues tab says it.
-          today: measureToday(ctx, item),
-          // The list's short side note: a fee's yearly take, the card's long line is `today`.
-          aside: item.charge
-            ? (ctx.controls.fees?.aside ?? "").replace(
-                "{amount}",
-                ctx.roundedMoney(Number(item.charge.yearlyMinor)),
-              )
-            : undefined,
-          unit: item.series ? ctx.amountUnit(item.unit) : item.line ? "$" : "",
-          // As the player types a fee's level, the words the paper will print.
-          say: item.charge
-            ? (typed) => ctx.amount(typed, item.unit)
-            : undefined,
-          cents: item.unit?.startsWith("minor") || Boolean(item.line),
-          blocked: item.allowed === false,
-          // A percent a year needs an amount in force above zero to start from.
-          raisable: Number(item.today?.value) > 0,
-          note:
-            item.allowed === false
-              ? (ctx.controls.authority?.[item.reason] ?? "")
-              : "",
-        })),
-      })),
-      onDraft: (item, typed, steps = [], rise = null) => {
-        const [kind, key] = [
-          item.value.slice(0, item.value.indexOf(":")),
-          item.value.slice(item.value.indexOf(":") + 1),
-        ];
+      onFile: (typed, steps) => {
+        const at = law.value.indexOf(":");
+        const [kind, name] = [law.value.slice(0, at), law.value.slice(at + 1)];
         const params = {
           kind: "draft",
           officeId: body.officeId,
           ...(kind === "series"
-            ? { series: key }
+            ? { series: name }
             : kind === "line"
-              ? { line: key }
-              : { question: key }),
-          // A phase-in names each step's amount and day, or a percent a year, its years and
-          // its first day; a single bill, one amount.
-          ...(rise
+              ? { line: name }
+              : { question: name }),
+          // A phase-in names each step's amount and day; a single bill, one amount.
+          ...(steps.length
             ? {
-                risePercent: String(rise.percent),
-                riseYears: String(rise.years),
-                riseFirstDate: rise.firstDate,
+                steps: JSON.stringify(
+                  steps.map((step) => ({
+                    value: law.cents
+                      ? Math.round(step.amount * 100)
+                      : step.amount,
+                    effectiveDate: step.date,
+                  })),
+                ),
               }
-            : steps.length
-              ? {
-                  steps: JSON.stringify(
-                    steps.map((step) => ({
-                      value: item.cents
-                        ? Math.round(Number(step.amount) * 100)
-                        : Number(step.amount),
-                      effectiveDate: step.date,
-                    })),
-                  ),
-                }
-              : {
-                  value: item.cents
-                    ? String(Math.round(Number(typed) * 100))
-                    : typed,
-                }),
+            : {
+                value: String(law.cents ? Math.round(typed * 100) : typed),
+              }),
         };
         // An executive's bill goes through a member the player picks: the body's members, the
         // one the engine would ask marked as the likely yes.
@@ -261,13 +239,6 @@ function seatActions(ctx) {
         return body.byRequest ? chooseMember(body, params) : act(params);
       },
     });
-    if (initialValue) {
-      const target = [...node.querySelectorAll(".pick")].find(
-        (b) => b.dataset.value === initialValue,
-      );
-      target?.click();
-    }
-    return node;
   };
   return { draftBlock };
 }
@@ -312,8 +283,16 @@ export async function seatBillStart(
     bodyOfficeId: body.officeId,
     onBody,
     groups,
-    jurisdiction: body.government || body.title,
-    seatsCount: body.members?.length ?? 0,
+    // "Current law in Fort Oglethorpe", never "in City of Fort Oglethorpe".
+    jurisdiction:
+      body.level === "federal"
+        ? (ctx.controls.billStart?.unitedStates ?? "")
+        : (body.government || body.title).replace(
+            /^(City|Town|Village|Borough|Township|State|Commonwealth) of /,
+            "",
+          ),
+    bodyWord: ctx.controls.billStart?.bodyWords?.[body.kind] ?? body.title,
+    seatsCount: body.seats ?? body.members?.length ?? 0,
     cloture: body.cloture ?? 0,
     bills: v.bills ?? [],
     requests: v.requests ?? [],
@@ -347,16 +326,17 @@ export async function seatRows(ctx) {
   for (const body of v.bodies) {
     for (const m of body.members)
       ctx.me.names = { ...ctx.me.names, [m.key]: m.name };
+  }
+  // One button for the office: where there are two chambers, the page it opens asks which.
+  if (v.bodies.length) {
     const write = makeButton({
       className: "action",
-      textContent:
-        // More than one body to write for: the button names which.
-        v.bodies.length > 1
-          ? `${seat.title ?? ""} · ${body.title}`
-          : (seat.title ?? ""),
+      textContent: seat.title ?? "",
     });
     write.dataset.act = "write-a-bill";
-    write.addEventListener("click", () => ctx.openBillStart(body.officeId));
+    write.addEventListener("click", () =>
+      ctx.openBillStart(v.bodies[0].officeId),
+    );
     draftNodes.push(write);
   }
   const floor = ctx.controls.floor;
@@ -408,32 +388,20 @@ export async function seatRows(ctx) {
     ctx,
     {
       todo: [...result, ...(await officeToDo(ctx))],
-      staff: boarded(parts.aides),
-      record: boarded(
-        parts.seat,
-        [
-          ...(desk.length
-            ? [
-                stripSection(
-                  1,
-                  labels.onMyDesk,
-                  desk.length > 3
-                    ? pager({
-                        items: desk,
-                        render: (node) => node,
-                        rows: 3,
-                        columns: 1,
-                        rowHeight: 110,
-                        gap: 10,
-                      })
-                    : deskList(...desk),
-                ),
-              ]
-            : []),
-          ...(left.length ? [stripSection(3, labels.left, ...left)] : []),
-        ],
-        parts.deals,
-      ),
+      staff: parts.aides,
+      record: [
+        ...parts.seat,
+        // A bill on the desk is a row too, its button where a row's buttons sit.
+        ...desk.map((paper, at) => {
+          const row = recordBand(at ? "" : (labels.onMyDesk ?? ""), [paper]);
+          row
+            .querySelector(".yo-answers")
+            .append(...paper.querySelectorAll("button"));
+          return row;
+        }),
+        ...(left.length ? [stripSection(3, labels.left, ...left)] : []),
+        ...parts.deals,
+      ],
       stops: boarded(parts.stops),
     },
     draftNodes,

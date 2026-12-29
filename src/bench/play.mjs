@@ -1,6 +1,7 @@
 /* global AbortController, document, fetch, getComputedStyle, requestAnimationFrame, NodeFilter, URLSearchParams, setTimeout, setInterval, window, localStorage, ResizeObserver, MutationObserver, Image, console */
 // The game screen on the new core: one scene, the player card, the menus.
 // Words on screen are record data, engine text and control names only.
+import { writeSignature } from "./ui/signature.mjs";
 import { lifeScreen, whoScreen } from "./ui/you-screen.mjs";
 import { makeButton, buttonRow } from "./ui/button.mjs";
 import { giveReason } from "./ui/hover-reason.mjs";
@@ -17,6 +18,7 @@ import { drawMoneyRoom } from "./ui/money-room.mjs";
 import { showToast, hideToast } from "./ui/toast.mjs";
 import { noteLines } from "./ui/office-note.mjs";
 import { followBuild } from "./ui/loading-lines.mjs";
+import { budgetTable } from "./ui/budget-table.mjs";
 import { budgetOverview } from "./ui/budget-overview.mjs";
 import { metricsScreen } from "./ui/metrics-screen.mjs";
 import { mountRail } from "./ui/rail.mjs";
@@ -1611,6 +1613,8 @@ function inMeeting() {
           }),
         );
       end.disabled = false;
+      // What leaving does to your open votes shows when you point at the button.
+      end.title = $("meeting-adjourn-note")?.textContent ?? "";
       end.textContent = scene.seated ? w.adjourn : w.leave;
       end.onclick = () =>
         act(
@@ -1682,10 +1686,14 @@ function atFolder(first) {
               act(
                 `/api/nominations?${new URLSearchParams({ post: entry, nomineeId })}`,
               )(),
-            sign: (billId) =>
-              act(
-                `/api/desk?${new URLSearchParams({ billId, how: "sign" })}`,
-              )(),
+            sign: (billId, slot) =>
+              writeSignature(slot, { id: me.id, name: me.names[me.id] })
+                .then(
+                  act(
+                    `/api/desk?${new URLSearchParams({ billId, how: "sign" })}`,
+                  ),
+                )
+                .catch(reject),
             veto: (billId, reason) =>
               act(
                 `/api/desk?${new URLSearchParams({ billId, how: "veto", reason })}`,
@@ -1768,6 +1776,11 @@ function atDesk() {
                         choosing = item.billId;
                         return draw(bills);
                       }
+                      if (how === "sign")
+                        await writeSignature(b.parentElement, {
+                          id: me.id,
+                          name: me.names[me.id],
+                        });
                       draw(await decide(item.billId, how));
                     });
                     return b;
@@ -1914,27 +1927,34 @@ function atNominations() {
     api("/api/nominations").then(draw).catch(reject);
   });
 }
-/** The Budgets screen on one government's books, until the player closes it. */
-async function budgetsUntilClosed(governmentId) {
-  budgetSide = "spending";
-  budgetGovernment = governmentId;
-  budgetLine = undefined;
-  await openSheet("budgets");
-  await new Promise((resolve) => {
-    const watch = new MutationObserver(() => {
-      if (!$("sheet").hidden) return;
-      watch.disconnect();
-      resolve();
+/** The budget on the table for one government, until the player leaves it. */
+async function tableUntilLeft(governmentId) {
+  await new Promise((resolve, reject) => {
+    const table = budgetTable({
+      controls,
+      stamp: $("card-clock").textContent,
+      load: async () => {
+        const books = await api(`/api/budget?id=${encodeURIComponent(me.id)}`);
+        const gov = books.governments.find((row) => row.id === governmentId);
+        if (!gov?.latest) throw new Error("No budget for " + governmentId);
+        return gov;
+      },
+      write: (line, change) =>
+        post(
+          `/api/budget/priority?${new URLSearchParams({ governmentId, line, change: String(change) })}`,
+        ),
+      leave: () => {
+        table.node.remove();
+        resolve();
+      },
     });
-    watch.observe($("sheet"), {
-      attributes: true,
-      attributeFilter: ["hidden"],
-    });
+    $("game").append(table.node);
+    table.ready.catch(reject);
   });
 }
 /**
- * The duties waiting on the player, each with the buttons the server names for it. A budget opens
- * on the Budgets screen first, where its lines are set; closing that brings the answer.
+ * The duties waiting on the player, each with the buttons the server names for it. A budget is put
+ * on the table first, where its lines are set; leaving the table brings the answer.
  */
 function atOrders() {
   return new Promise((resolve, reject) => {
@@ -1942,7 +1962,7 @@ function atOrders() {
     const opened = new Set();
     const toBooks = async (governmentId) => {
       show("desk", false);
-      await budgetsUntilClosed(governmentId);
+      await tableUntilLeft(governmentId);
       draw(await api("/api/orders"));
     };
     const draw = (orders) => {
@@ -4067,7 +4087,7 @@ function lifeSentence(line, labels) {
   if (line.key === "school.stage" && line.named)
     return labels.startedStage.replace("{stage}", line.named.toLowerCase());
   if (!line.named) return line.label;
-  const joiner = /\b(in|to|at|with|of)$/i.test(line.label) ? " " : ", ";
+  const joiner = /\b(in|to|at|with|of|from)$/i.test(line.label) ? " " : ", ";
   // A length of time follows the comma as words, not as a name.
   const named =
     line.key === "work.out-for" ? line.named.toLowerCase() : line.named;
@@ -4113,11 +4133,14 @@ const sheets = {
     const map = await api(
       `/api/people-map?${new URLSearchParams({ id: me.id })}`,
     );
-    return peopleMapScreen({
+    const screen = peopleMapScreen({
       ...map,
       labels: controls.peopleMap,
       onOpen: (personId) => showPerson({ personId }, () => openSheet("people")),
     });
+    // The group buttons stand on the title's own row.
+    if (openTab === "people") $("sheet-tabs").replaceChildren(screen.tools);
+    return screen.body;
   },
   /**
    * You, as the owner approved it on Nov 7 (item 53; the mock's you-ol-g): your
@@ -4437,7 +4460,10 @@ const sheets = {
   },
   // Work and school: My life's layout with those two kinds of record, and the way to Find a job.
   async workschool() {
-    const records = await ownHistory();
+    const [records, pictures] = await Promise.all([
+      ownHistory(),
+      api(`/api/life-pictures?id=${encodeURIComponent(me.id)}`),
+    ]);
     const labels = controls.who;
     const lines = [...records]
       .sort((a, b) => a.date.localeCompare(b.date))
@@ -4464,7 +4490,7 @@ const sheets = {
       chosen: workStretch,
       opening: null,
       people: [],
-      picture: me.scene?.backdrop?.url,
+      picture: pictures[workStretch ?? "school"],
       empty: labels.nothingYet,
       onPick: (key) => {
         workStretch = key;
@@ -5350,7 +5376,14 @@ const sheets = {
       filed.has(race.contestId)
         ? labels.youFiled
         : race.filers.length
-          ? labels.running.replace("{n}", race.filers.length)
+          ? race.seats > 1
+            ? labels.seatsRunning
+                .replace("{seats}", race.seats)
+                .replace(
+                  "{running}",
+                  labels.running.replace("{n}", race.filers.length),
+                )
+            : labels.running.replace("{n}", race.filers.length)
           : labels.noFilers;
     const nextRace =
       ballot.races.find(
@@ -5469,34 +5502,45 @@ const sheets = {
       aside:
         (filed.has(race.contestId)
           ? status(race)
-          : // An announced race says so only until its window opens: then the row says File for it.
-            race.announced &&
-              !(race.filingOpen && race.playerMayFile && race.filedWith)
-            ? labels.youAnnounced
-            : // Old enough only after this race's filing closes: filing never
-              // opens for them in this race, so its line names no filing day.
-              own && race.cannotFile?.metOn && tooYoungFor(race)
-              ? race.filers.length
-                ? status(race)
-                : ""
-              : own && race.cannotFile?.metOn
-                ? `${labels.filingOpens} ${dateWords(
-                    race.filingOpens && race.filingOpens > race.cannotFile.metOn
-                      ? race.filingOpens
-                      : race.cannotFile.metOn,
-                    { year: today() },
-                  )}`
-                : own && race.bar === "window-not-open" && race.filingOpens
-                  ? `${labels.filingOpens} ${dateWords(race.filingOpens, { year: today() })}`
-                  : own &&
-                      race.playerMayFile &&
-                      race.filingOpen &&
-                      !race.cannotFile
-                    ? labels.fileForIt
-                    : race.filers.length
-                      ? status(race)
-                      : "") || labels.noFilers,
-      data: { contest: race.contestId },
+          : race.filingClosed
+            ? labels.filingClosedOn.replace(
+                "{date}",
+                dateWords(race.filingDeadline, { year: today() }),
+              )
+            : // An announced race says so only until its window opens: then the row says File for it.
+              race.announced &&
+                !(race.filingOpen && race.playerMayFile && race.filedWith)
+              ? labels.youAnnounced
+              : // Old enough only after this race's filing closes: filing never
+                // opens for them in this race, so its line names no filing day.
+                own && race.cannotFile?.metOn && tooYoungFor(race)
+                ? race.filers.length
+                  ? status(race)
+                  : ""
+                : own && race.cannotFile?.metOn
+                  ? `${labels.filingOpens} ${dateWords(
+                      race.filingOpens &&
+                        race.filingOpens > race.cannotFile.metOn
+                        ? race.filingOpens
+                        : race.cannotFile.metOn,
+                      { year: today() },
+                    )}`
+                  : own && race.bar === "window-not-open" && race.filingOpens
+                    ? `${labels.filingOpens} ${dateWords(race.filingOpens, { year: today() })}`
+                    : own &&
+                        race.playerMayFile &&
+                        race.filingOpen &&
+                        !race.cannotFile
+                      ? labels.fileForIt
+                      : race.filers.length
+                        ? status(race)
+                        : "") || labels.noFilers,
+      data: {
+        contest: race.contestId,
+        ...(race.filingClosed && !filed.has(race.contestId)
+          ? { closed: "1" }
+          : {}),
+      },
       race,
     });
     const groups = [

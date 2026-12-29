@@ -2,7 +2,7 @@
 import { townNameOf } from "../../core2/place-lookup";
 import { fullName } from "../../english/said-as";
 import { townPlaces, visitPlace } from "../places";
-import { backdropFile, benchScene, faceOf } from "../scene";
+import { backdropFile, benchScene, faceOf, lifePictures } from "../scene";
 import { officePlace } from "../filing";
 import { parameter } from "../../core2/parameters";
 import { tripHours } from "../../core2/home-distance";
@@ -381,6 +381,21 @@ export const townRoutes: readonly Route[] = [
       request.method === "GET" && url.pathname === "/api/people-map",
     run: async ({ url, send }) => {
       send(200, peopleMap(requireCore(), url.searchParams.get("id") ?? ""));
+    },
+  },
+  {
+    // Work and school's own pictures, the school attended and the workplace.
+    match: ({ request, url }) =>
+      request.method === "GET" && url.pathname === "/api/life-pictures",
+    run: async ({ url, send }) => {
+      send(
+        200,
+        lifePictures(
+          requireCore(),
+          url.searchParams.get("id") ?? "",
+          shownMinute() ?? 720,
+        ),
+      );
     },
   },
   {

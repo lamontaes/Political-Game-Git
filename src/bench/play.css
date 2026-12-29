@@ -154,6 +154,7 @@
   --clock-key: rgba(214, 190, 140, 0.17);
   /* The menu, the clock bar and a page sit together, centered on a wide window. */
   --side-left: max(16px, calc((var(--vw) - 1408px) / 2));
+  --scene-date-room: 76px;
   --page-left: calc(var(--side-left) + var(--side-width) + 12px);
   --raised: linear-gradient(#4a4a50, #2a2a2e);
   --lying: #ffc9bd;
@@ -770,6 +771,20 @@ ol {
 #front:has(#front-main:not([hidden])),
 #front:has(#cr-screen:not([hidden])) {
   --panel-tint: rgba(26, 21, 17, 0.9);
+}
+/* The heavy tint stops short of the brass corners, so they stay bright as drawn. */
+#front:has(#front-main:not([hidden]))::before,
+#front:has(#cr-screen:not([hidden]))::before {
+  clip-path: polygon(
+    26px 0,
+    calc(100% - 26px) 0,
+    100% 26px,
+    100% calc(100% - 26px),
+    calc(100% - 26px) 100%,
+    26px 100%,
+    0 calc(100% - 26px),
+    0 26px
+  );
 }
 #front:has(#front-main:not([hidden])) {
   left: 5.4%;
@@ -3802,67 +3817,12 @@ body:not(.dev) .dev-only {
 /* Writing a bill (ui/draft-card.mjs): the pick list of subjects beside the
    chosen subject's page. Its look is the roster screen's; these are only the
    term's own line. */
-.draft-today {
-  font: 600 var(--t-h3) var(--ui);
-}
-.draft-entry {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 12px;
-}
-.draft-entry .number-box {
-  width: 140px;
-}
-/* The amount is a field the player types in: it shows its box at rest, as
-   the creator's fields do. */
-.draft-entry .number-box {
-  border-color: rgba(242, 237, 228, 0.28);
-  background-color: rgba(8, 8, 9, 0.45);
-}
-.draft-entry .draft-unit {
-  font: 600 var(--t-read) var(--ui);
-  color: var(--cream);
-}
 /* A phase-in's estimate: each step beside the others, a rule between. */
 .bill-step + .bill-step {
   margin-top: 12px;
   padding-top: 12px;
   border-top: 1px solid rgba(242, 237, 228, 0.18);
 }
-/* A phase-in's rows: the amount with its unit, then when it takes effect. */
-.draft-step {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px 12px;
-  margin-bottom: 4px;
-}
-/* A phase-in by a percent a year: the percent, the years and the first day, a row each. */
-.draft-rise {
-  margin-bottom: 8px;
-}
-.draft-rise-row {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px 12px;
-  margin-bottom: 4px;
-}
-.draft-when {
-  color: var(--text-2);
-  font: var(--t-label) var(--ui);
-}
-/* A subject this body may not write a bill about: listed, and dimmed. */
-.draft-card .pick[data-blocked]:not([aria-pressed="true"]) {
-  opacity: 0.55;
-}
-.draft-note {
-  margin: 0 0 12px;
-  color: var(--text-2);
-  font: var(--t-label) var(--ui);
-}
-
 /* Today's amount beside the new one on the bill paper's estimate card. */
 .bill-compare {
   display: flex;
@@ -4660,13 +4620,7 @@ body:not(.dev) .dev-only {
 }
 
 /* Budget overview · department register, selected line and fiscal summary. */
-#game.in-play
-  #sheet.fits:has(
-    .budget-overview,
-    .elections-board,
-    .news-board,
-    .campaign-board
-  ) {
+#game.in-play #sheet.fits:has(.budget-overview, .elections-board, .news-board) {
   height: calc(var(--vh) - 100px);
 }
 #sheet-body:has(.budget-overview) {
@@ -4938,6 +4892,13 @@ body:not(.dev) .dev-only {
 }
 .budget-entries .budget-signature {
   flex: none;
+  align-self: flex-end;
+  width: 240px;
+  margin-top: auto;
+  text-align: right;
+}
+.budget-signature .signature-name {
+  font: 600 var(--t-read) / 1.2 var(--ui);
 }
 .budget-payments summary {
   cursor: pointer;
@@ -5208,21 +5169,31 @@ body:not(.dev) .dev-only {
 
 /* The Campaign page (the Dec 28 drawing): one row for each thing, its name in a darker
    block; the rows share the panel's height. */
+/* The campaign page (the approved Dec 28 drawing): rows of the drawing's heights,
+   each a darker name panel on the page and its own section beside it. */
 .campaign-board {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  min-height: 100%;
+  gap: 6px;
 }
 .campaign-row {
-  flex: 1 0 auto;
+  flex: none;
   display: grid;
   grid-template-columns: var(--section-name-w) minmax(0, 1fr);
-  border-radius: var(--section-radius);
-  background: var(--section-fill);
+  min-height: min(72px, 8vh);
+}
+.campaign-row:first-child {
+  min-height: min(140px, 15.6vh);
+}
+.campaign-row:has(.campaign-person-words span) {
+  min-height: min(110px, 12.2vh);
+}
+.campaign-row:has(.campaign-stands) {
+  min-height: min(78px, 8.7vh);
 }
 .campaign-row-name {
-  padding: 8px 16px;
+  padding: 18px 18px 6px;
+  border-radius: var(--section-radius) 0 0 var(--section-radius);
   background: var(--section-name-fill);
 }
 .campaign-row-name h3 {
@@ -5242,6 +5213,18 @@ body:not(.dev) .dev-only {
   gap: 4px 12px;
   min-width: 0;
   padding: 4px 14px;
+  border-radius: 0 var(--section-radius) var(--section-radius) 0;
+  background: var(--section-fill);
+}
+.campaign-next {
+  grid-template-columns:
+    var(--section-name-w) minmax(0, 584fr)
+    minmax(0, 454fr);
+  min-height: min(130px, 14.4vh);
+}
+.campaign-next .campaign-row-body {
+  align-content: start;
+  padding: 16px;
 }
 /* Acts side by side, each as wide as the next, what it costs under its name. */
 .act-row {
@@ -5252,8 +5235,9 @@ body:not(.dev) .dev-only {
   width: 100%;
 }
 #sheet-body .campaign-board .act-row .act-button {
+  min-height: min(54px, 6vh);
   margin: 0;
-  padding: 3px 10px;
+  padding: 3px 14px;
   min-width: 0;
   white-space: normal;
 }
@@ -5287,8 +5271,12 @@ body:not(.dev) .dev-only {
 }
 .campaign-face {
   flex: 0 0 auto;
-  width: clamp(48px, 11vh, 108px);
-  height: clamp(48px, 11vh, 108px);
+  width: clamp(48px, 12.9vh, 116px);
+  height: clamp(48px, 12.9vh, 116px);
+}
+.campaign-row:has(.campaign-person-words span) .campaign-face {
+  width: clamp(48px, 10vh, 92px);
+  height: clamp(48px, 10vh, 92px);
 }
 .campaign-person-words {
   display: flex;
@@ -5322,14 +5310,21 @@ body:not(.dev) .dev-only {
   gap: 12px;
   width: 100%;
 }
+.campaign-stand-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 24px;
+  flex: 1 1 auto;
+  max-width: 860px;
+  font: 700 var(--t-ui) / 1.35 var(--ui);
+}
 .campaign-stands p,
 .campaign-did p {
   margin: 0;
 }
 .campaign-coming {
-  flex: 1.6 1 320px;
+  width: 100%;
   min-width: 0;
-  align-self: start;
 }
 .dated-rows {
   display: grid;
@@ -5348,37 +5343,102 @@ body:not(.dev) .dev-only {
   padding-block: 0;
 }
 .campaign-did {
-  flex: 1 1 260px;
   min-width: 0;
-  align-self: start;
+  margin-left: 8px;
+  padding: 12px 14px 12px 18px;
+  border-radius: var(--section-radius);
+  background: var(--section-fill);
 }
-.campaign-did .dotvalue {
-  margin-left: 10px;
+.campaign-did header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+#sheet-body .campaign-did header button {
+  margin: 0;
 }
 .campaign-did h4 {
   margin: 0;
   font: 700 var(--t-ui) / 1.3 var(--ui);
   color: var(--cream);
 }
+.campaign-everyone .dated-rows {
+  grid-column: 1 / -1;
+}
 .campaign-everyone {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
+/* With people beside me there is one row more: the others give it room. */
+.campaign-board:has(.campaign-person-words span) .campaign-row {
+  min-height: min(56px, 6.2vh);
+}
+.campaign-board:has(.campaign-person-words span) .campaign-row:first-child {
+  min-height: min(118px, 13.1vh);
+}
+.campaign-board:has(.campaign-person-words span) .campaign-next {
+  min-height: min(108px, 12vh);
+}
+.campaign-board:has(.campaign-person-words span) .campaign-face {
+  width: clamp(48px, 9vh, 92px);
+  height: clamp(48px, 9vh, 92px);
+}
+.campaign-board:has(.campaign-person-words span)
+  .campaign-row:first-child
+  .campaign-face {
+  width: clamp(48px, 11.6vh, 104px);
+  height: clamp(48px, 11.6vh, 104px);
+}
+.campaign-board:has(.campaign-person-words span) .campaign-row-name {
+  padding-top: 10px;
+}
+.campaign-board:has(.campaign-person-words span)
+  .campaign-next
+  .campaign-row-body {
+  padding-block: 10px;
+}
+
 /* A short window keeps every row in sight: smaller faces and closer rows. */
 @media (max-height: 760px) {
   .campaign-board {
     gap: 3px;
   }
-  .campaign-face {
-    width: 56px;
-    height: 56px;
+  #sheet-body .campaign-board .campaign-row {
+    min-height: 0;
+  }
+  #sheet-body .campaign-board .campaign-row .campaign-face {
+    width: 48px;
+    height: 48px;
+  }
+  .campaign-board .dated-rows {
+    line-height: 1.2;
+  }
+  #sheet-body .campaign-board .campaign-did header button {
+    padding-block: 0;
+    min-height: 0;
   }
   .campaign-row-body {
     padding-block: 2px;
   }
+  .campaign-next .campaign-row-body {
+    padding-block: 6px;
+  }
+  .campaign-did {
+    padding-block: 4px;
+  }
   .campaign-row-name {
     padding-block: 4px;
+  }
+  #sheet-body .campaign-board .act-row .act-button {
+    min-height: 0;
+    padding: 1px 8px;
+  }
+  #sheet-body .campaign-board .act-row .act-button * {
+    font-size: 14px;
+    line-height: 1.2;
   }
 }
 
@@ -5388,6 +5448,12 @@ body:not(.dev) .dev-only {
     grid-template-columns:
       calc(var(--section-name-w) - 60px)
       minmax(0, 1fr);
+  }
+  .campaign-board .campaign-next {
+    grid-template-columns:
+      calc(var(--section-name-w) - 60px)
+      minmax(0, 584fr)
+      minmax(0, 454fr);
   }
   .campaign-row-name {
     padding-inline: 10px;
@@ -5430,12 +5496,24 @@ body:not(.dev) .dev-only {
 }
 .where-i-stand .roster-screen {
   width: 100%;
+  gap: 8px;
+  align-items: stretch;
+}
+/* The areas and the questions each sit on their own tile, as drawn. */
+.where-i-stand .roster-screen > .roster,
+.where-i-stand .roster-screen > .roster-page {
+  padding: 12px;
+  border-radius: var(--radius-4);
+  background: var(--section-fill);
+}
+#sheet-body .where-i-stand .roster-page {
+  padding: 16px 24px;
 }
 .stand-table {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto repeat(var(--rivals), 88px);
-  column-gap: 14px;
-  row-gap: 8px;
+  grid-template-columns: minmax(0, 1fr) auto repeat(var(--rivals), 110px);
+  column-gap: 18px;
+  row-gap: 22px;
   align-items: center;
 }
 /* Nobody else has filed: the player's own column only. */
@@ -5445,11 +5523,18 @@ body:not(.dev) .dev-only {
 .head-card .crop {
   width: 72px;
 }
+.stand-table .head-card .crop {
+  width: 90px;
+}
+#sheet-body .stand-table .acts button {
+  min-width: 82px;
+  min-height: 40px;
+}
 #sheet-body .stand-area {
   margin: 0;
   align-self: end;
-  font: 600 var(--t-h2)/1.34 var(--f-title);
-  color: var(--gold);
+  font: 700 var(--t-h3)/1.3 var(--ui);
+  color: var(--cream);
 }
 #sheet-body .head-card {
   display: flex;
@@ -5483,6 +5568,7 @@ body:not(.dev) .dev-only {
   flex-wrap: nowrap;
 }
 #sheet-body .stand-said {
+  white-space: nowrap;
   text-align: center;
   font: 500 var(--t-label)/1.2 var(--ui);
   color: var(--cream);
@@ -6303,7 +6389,7 @@ body:not(.dev) .dev-only {
 .past-candidate {
   min-height: 132px;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
 }
 .past-candidate .crop {
@@ -7750,12 +7836,13 @@ body.color-blind .meeting-member.vote-abstain {
   margin-top: 14px;
 }
 .draft-card {
+  position: relative;
   display: grid;
   height: 100%;
-  grid-template-columns: minmax(0, 244fr) minmax(0, 690fr) minmax(0, 310fr);
-  grid-template-rows: minmax(0, 378fr) minmax(0, 42fr) minmax(0, 268fr);
-  gap: 10px;
-  color: #fbf5e6;
+  grid-template-columns: minmax(0, 800fr) minmax(0, 444fr);
+  grid-template-rows: auto minmax(0, 1fr) minmax(0, 164px) auto;
+  gap: 8px;
+  color: var(--cream);
   font: 500 19px/1.25 var(--ui);
 }
 .draft-card > section {
@@ -7766,133 +7853,149 @@ body.color-blind .meeting-member.vote-abstain {
   background: rgba(210, 184, 134, 0.073);
   border-radius: 4px;
   overflow-wrap: anywhere;
-  scrollbar-width: thin;
-  scrollbar-color: #987c50 transparent;
 }
-.draft-card .writing-browse {
-  grid-area: 1/1/3/2;
-  padding: 0 8px 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  overflow: hidden;
+.draft-card .writing-head {
+  grid-area: 1/1/2/-1;
+  overflow: visible;
+  padding-block: 8px;
 }
-.draft-card .writing-list,
-.draft-card .writing-areas {
-  overflow: auto;
-  flex: 1;
-  scrollbar-width: thin;
-  scrollbar-color: #987c50 transparent;
-}
-.draft-card .writing-areas {
-  padding-top: 8px;
-}
-.draft-card .writing-law {
-  grid-area: 3/1;
+.draft-card .writing-title {
+  margin: 0;
+  font:
+    700 32px/1.2 "Andada Pro",
+    serif;
+  color: var(--cream);
 }
 .draft-card .writing-paper {
-  grid-area: 1/2/4/3;
+  grid-area: 2/1;
   display: flex;
   flex-direction: column;
-  padding: 18px 22px;
-  gap: 14px;
-  overflow: hidden;
+  padding: 12px 40px;
+  gap: 8px;
+  font:
+    21px/1.5 "Andada Pro",
+    serif;
+}
+.draft-card .writing-clause {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+.draft-card .writing-clause p {
+  margin: 0 0 8px;
+}
+.draft-card .writing-purpose {
+  font-weight: 700;
+}
+.draft-card .draft-raise-line {
+  padding-left: 26px;
+}
+#sheet-body .draft-card .draft-out {
+  margin-left: 18px;
+}
+#sheet-body .draft-card :is(.draft-lit, .draft-date .date-trigger) {
+  display: inline;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0 1px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  text-decoration: underline 2px var(--brass);
+  text-underline-offset: 6px;
+  color: var(--gold);
+  font: inherit;
+  cursor: pointer;
+  vertical-align: baseline;
+}
+#sheet-body .draft-card .draft-lit[aria-pressed="true"],
+#sheet-body .draft-card :is(.draft-lit, .draft-date .date-trigger):hover {
+  background: var(--pick-on);
+  color: var(--pick-ink);
+}
+/* The open calendar stands over the paper, never clipped inside it. */
+.draft-card .draft-date {
+  position: static;
+  display: inline-block;
+}
+.draft-card .draft-date .date-plate {
+  top: 56px;
+  bottom: 56px;
+  left: 40px;
+  overflow-y: auto;
+}
+.draft-card .draft-type {
+  width: 6em;
+  border: 0;
+  border-bottom: 2px solid var(--brass);
+  border-radius: 3px;
+  background: var(--pick-on);
+  color: var(--pick-ink);
+  font: inherit;
+  padding: 0 6px;
+}
+.draft-card .writing-raise {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  font: 500 19px/1.4 var(--ui);
+}
+.draft-card :is(.draft-ways, .draft-how) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+#sheet-body .draft-card .writing-raise .action[aria-pressed="true"] {
+  background: var(--pick-on);
+  color: var(--pick-ink);
+}
+.draft-card .writing-raise {
+  flex: none;
+}
+.draft-card .writing-author {
+  margin-right: auto;
+  color: var(--gold);
+}
+.draft-card .writing-author .signature {
+  max-width: 600px;
+}
+.draft-card .writing-author .signature svg {
+  height: 30px;
 }
 .draft-card .writing-estimate {
-  grid-area: 1/3;
+  grid-area: 2/2;
 }
 .draft-card .writing-members {
-  grid-area: 2/3/4/4;
+  grid-area: 3/1/4/-1;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px 14px;
+}
+.draft-card .writing-tally {
+  flex: 0 0 190px;
+}
+/* Counts alone run across the strip. */
+.draft-card .writing-counts .writing-tally {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  column-gap: 40px;
+}
+.draft-card .writing-counts .writing-heading {
+  flex-basis: 100%;
+}
+.draft-card .writing-counts .writing-figure {
+  min-width: 190px;
 }
 .draft-card .writing-heading {
   font: 600 23px/1.14 var(--ui);
-  margin: 0 0 14px;
-  color: #fbf5e6;
-}
-.draft-card .writing-list .writing-heading {
-  padding: 14px 10px 9px;
-  margin: 0;
-  color: #dcc592;
-}
-#sheet-body .draft-card button.pick {
-  text-align: left;
-  display: block;
-  width: 100%;
-  white-space: normal;
-  padding: 8px 10px;
-  min-height: 41px;
-  margin: 5px 0;
-  color: #efe6d2;
-  background: none;
-  border: none;
-  border-radius: 3px;
-  font: 500 19px/1.24 var(--ui);
-}
-#sheet-body .draft-card .pick:hover {
-  background: #53432e;
-}
-#sheet-body .draft-card .pick[aria-pressed="true"] {
-  background: #a98a55;
-  color: #17120b;
-}
-.draft-card .writing-copy {
-  flex: 1;
-  min-height: 0;
-  overflow: auto;
-  scrollbar-width: thin;
-}
-.draft-card .writing-caption,
-.draft-card .writing-title {
-  font:
-    bold 19px/1.4 "Courier Prime",
-    "Liberation Mono",
-    monospace;
-  color: #dcc592;
-  margin: 0;
-}
-.draft-card .writing-caption {
-  text-transform: uppercase;
-}
-.draft-card .writing-editor {
-  margin-top: 28px;
-  font:
-    18px/1.5 "Courier Prime",
-    "Liberation Mono",
-    monospace;
-}
-.draft-card .writing-editor h3 {
-  font: inherit;
-  font-weight: bold;
-}
-.draft-card .draft-entry .number-box {
-  font:
-    700 20px/1.4 "Courier Prime",
-    monospace;
-  width: 185px;
-  max-width: 100%;
-  color: #f1cf87;
-  border-bottom: 2px solid #b08c4e;
-}
-.draft-card .writing-author {
-  align-self: flex-end;
-  text-align: center;
-  color: #dcc592;
-  font-size: 18px;
-}
-.draft-card .writing-author strong {
-  display: block;
-  color: #fbf5e6;
-  font:
-    italic 25px/1.3 "Andada Pro",
-    serif;
-  border-bottom: 1px solid #dcc59288;
-}
-.draft-card .writing-actions {
-  display: flex;
-  justify-content: flex-end;
-}
-.draft-card .writing-actions .action {
-  min-width: 120px;
+  margin: 0 0 10px;
+  color: var(--cream);
 }
 .draft-card .writing-figure {
   display: flex;
@@ -7909,110 +8012,88 @@ body.color-blind .meeting-member.vote-abstain {
   font-weight: 600;
   margin-left: auto;
 }
-.draft-card .writing-subject {
-  color: #dcc592;
-  margin-bottom: 10px;
+.draft-card .writing-person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  flex: 0 1 112px;
+  min-width: 0;
 }
-
 .draft-card .writing-person strong {
   display: block;
   font-weight: 600;
 }
 .draft-card .writing-person span {
+  display: block;
   font-size: 17px;
-  color: #dcc592;
+  color: var(--gold);
 }
-.draft-card [hidden] {
-  display: none;
-}
-
-.draft-card .writing-person {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin: 0 0 4px;
+.draft-card .writing-person .draft-silent {
+  color: var(--text-2);
 }
 .draft-card .writing-person .headshot {
-  width: 42px;
-  height: 42px;
+  width: 64px;
+  height: 64px;
   flex: none;
 }
-.draft-card .writing-summary {
-  line-height: 1.8;
-  margin: 0 0 24px;
-}
-.draft-card .writing-value {
-  color: #f1cf87;
-  border-bottom: 2px solid #b08c4e;
-}
-.draft-card .writing-directions {
+.draft-card .writing-actions {
+  grid-area: 4/1/5/-1;
   display: flex;
-  gap: 8px;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 14px;
 }
-.draft-card .writing-list .pick {
-  scroll-margin-block: 8px;
+.draft-card .writing-actions .action {
+  min-width: 120px;
 }
-
-.draft-card .writing-members .writing-heading {
-  margin-bottom: 8px;
+.draft-card .draft-why {
+  color: var(--short);
 }
-@media (max-height: 860px) {
-  .draft-card .writing-members .writing-heading {
-    font-size: 19px;
-    margin-bottom: 5px;
+@media (max-height: 760px) {
+  .draft-card {
+    grid-template-rows: auto minmax(0, 1fr) minmax(0, 76px) auto;
+    gap: 6px;
   }
-  .draft-card .writing-members {
-    padding: 10px 14px;
+  .draft-card > section {
+    padding-block: 6px;
+  }
+  .draft-card .writing-title {
+    font-size: 20px;
+  }
+  .draft-card .writing-paper {
+    padding-inline: 20px;
+    gap: 4px;
+    font-size: 16px;
+    line-height: 1.35;
+  }
+  .draft-card .writing-clause p {
+    margin-bottom: 4px;
+  }
+  .draft-card .writing-raise {
+    flex-flow: row wrap;
+    font-size: 15px;
+    gap: 4px 16px;
+  }
+  .draft-card .writing-author .signature svg {
+    height: 26px;
   }
   .draft-card .writing-person .headshot {
-    width: 34px;
-    height: 34px;
+    width: 28px;
+    height: 28px;
   }
   .draft-card .writing-person {
-    margin-bottom: 2px;
-    font-size: 17px;
+    font-size: 14px;
+    gap: 0;
   }
-}
-
-#sheet-body .draft-card .writing-inline .writing-value {
-  display: inline;
-  padding: 0;
-  min-width: 0;
-  min-height: 0;
-  border: 0;
-  border-bottom: 2px solid #b08c4e;
-  border-radius: 0;
-  background: none;
-  color: #f1cf87;
-  font: inherit;
-  font-weight: bold;
-  cursor: pointer;
-  vertical-align: baseline;
-}
-#sheet-body .draft-card .writing-inline .writing-value:hover,
-#sheet-body .draft-card .writing-inline .writing-value:focus-visible {
-  color: #17120b;
-  background: #a98a55;
-}
-.draft-card .writing-inline .draft-entry {
-  margin: 0;
-  vertical-align: baseline;
-}
-.draft-card .writing-summary:empty,
-.draft-card .writing-short:empty,
-.draft-card .writing-closing:empty {
-  display: none;
-}
-.draft-card .writing-summary {
-  margin-bottom: 14px;
-  line-height: 1.6;
-}
-.draft-card .writing-closing {
-  margin-bottom: 22px;
-}
-.draft-card .writing-list,
-.draft-card .writing-areas {
-  scroll-padding: 0;
+  .draft-card .writing-heading {
+    font-size: 17px;
+    margin: 0;
+  }
+  .draft-card .writing-tally .writing-figure {
+    margin: 2px 0;
+  }
 }
 
 /* ---- Saved games (ui/saves-screen.mjs) ---- */
@@ -9047,11 +9128,42 @@ body.less-motion *::after {
   color: var(--gold);
 }
 
+/* A page opened during a scene starts below the date, so both are read. The place and the
+   time share one line, which keeps that plate one height. */
+#game.sheet-open:has(#talk:not([hidden])) #card {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+/* Options is centred on its own height, so a forced top would carry it off the screen. */
+#game.sheet-open:has(#talk:not([hidden])) #sheet:not(.options-sheet) {
+  top: calc(var(--gutter) + var(--scene-date-room)) !important;
+  max-height: calc(
+    var(--vh) - var(--gutter) - var(--scene-date-room) - 12px
+  ) !important;
+}
+
 /* ---- You and My life (ui/you-screen.mjs) ---- */
 #game.in-play #sheet.fits:has(.you-page, .life-page) {
   width: min(1308px, calc(var(--vw) - var(--page-left) - 16px));
   height: calc(var(--vh) - 100px);
   min-width: 0;
+}
+/* My life and Work and school end where their words end. */
+#game.in-play #sheet.fits:has(.life-page) {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  max-height: calc(var(--vh) - 100px);
+}
+/* A long life scrolls inside the panel. */
+#sheet:has(.life-page) #sheet-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+#sheet-body > .life-page {
+  min-height: 0;
 }
 #sheet-body:has(.you-page, .life-page) {
   max-width: none;
@@ -9248,6 +9360,11 @@ body.less-motion *::after {
 }
 #sheet:has(.life-page) #sheet-tabs button:not(.on) {
   background: rgba(24, 21, 17, 0.8);
+}
+/* No picture on record: the heading stands alone. */
+.life-head.bare {
+  height: auto;
+  margin: 0;
 }
 .life-head h2 {
   margin: 0;
@@ -9699,7 +9816,6 @@ body.less-motion *::after {
   transform: translateX(-50%);
   width: min(1312px, calc(var(--vw) - 128px));
   max-height: calc(var(--vh) - 88px);
-  padding: 20px 24px;
 }
 #sheet-body:has(.bill-index) {
   overflow: hidden;
@@ -9858,23 +9974,34 @@ body.less-motion *::after {
 .bill-reading .bill-doc > .bill-sponsored {
   justify-self: end;
   align-self: flex-end;
-  width: max-content;
   margin-left: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 190px;
+  width: 320px;
+  max-width: 100%;
   text-align: center;
-  font:
-    italic 23px/1.25 "Andada Pro",
-    serif;
+  color: var(--cream);
+}
+.bill-sponsored .signature-name {
+  font: 700 18px/1.3 var(--ui);
+  color: var(--cream);
 }
 .bill-sponsored small {
-  align-self: stretch;
-  border-top: 1px solid var(--gold);
-  padding-top: 4px;
   font: 700 17px/1.3 var(--ui);
   color: var(--gold);
+}
+.bill-rolls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font: 500 18px/1.4 var(--ui);
+}
+.bill-rolls[hidden] {
+  display: none;
+}
+/* The bill's words are white; gold marks the opening line and what changes. */
+#sheet-body .bill-reading button.bill-section {
+  font: inherit;
+  color: var(--cream);
+  text-align: left;
 }
 /* The bill's words are white; gold marks the opening line and what changes. */
 #sheet-body .bill-reading button.bill-section {
@@ -10118,15 +10245,74 @@ body.less-motion *::after {
 #meeting:has(.council) #meeting-adjourn {
   grid-column: 2;
 }
-#meeting:has(.council) #meeting-adjourn-note {
-  margin: 0;
-}
 #meeting-items:has(.council) > .meeting-note {
   position: absolute;
   top: 50%;
   z-index: 2;
   background: var(--panel-tint);
   padding: var(--control-pad);
+}
+/* With nothing to say the talk box is gone, and Leave stands on the agenda. */
+#meeting:has(.cm-quiet) {
+  grid-template-rows: minmax(0, 1fr);
+}
+.cm-quiet .cm-list {
+  anchor-name: --agenda;
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 auto;
+  max-height: none;
+  justify-content: flex-start;
+  padding-bottom: 76px;
+}
+.cm-quiet .cm-list > * {
+  flex: 0 0 auto;
+}
+/* Leave stands at the foot of the agenda panel, which ends under it. */
+#meeting:has(.cm-quiet) > .acts {
+  position: absolute;
+  position-anchor: --agenda;
+  grid-area: auto;
+  top: auto;
+  left: anchor(left);
+  right: anchor(right);
+  bottom: anchor(bottom);
+  margin: 0;
+  padding: 0 22px 22px;
+}
+#meeting:has(.council) #meeting-adjourn-note {
+  display: none;
+}
+.cm-heading {
+  margin: 0 0 8px;
+  font: 600 var(--t-label) var(--ui);
+  color: var(--gold);
+}
+.cm-silent .cm-small {
+  color: var(--text-2);
+}
+.cm-quiet .cm-list .cm-pane {
+  flex: 0 0 auto;
+  margin-top: 14px;
+}
+.cm-main .cm-group {
+  flex: 1;
+  min-width: 0;
+}
+.cm-main .cm-group .cm-people {
+  margin-top: 8px;
+}
+/* A narrow panel: the outcome goes under the item's name instead of over the next row. */
+#meeting .cm-list > button.pick {
+  height: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 12px;
+}
+/* A member's card opens over the meeting, which waits out of sight. */
+#game:has(#person:not([hidden])) #meeting {
+  visibility: hidden;
 }
 /* End Council meeting and roll call */
 
@@ -10328,6 +10514,12 @@ body.less-motion *::after {
 .bill-start-side.no-requests {
   grid-template-rows: 216px minmax(0, 1fr);
 }
+/* With nobody asking, the sponsored bills end under their last row. */
+.bill-start-side.no-requests .bill-start-sponsored {
+  align-self: start;
+  max-height: 100%;
+  overflow-y: auto;
+}
 .bill-start-card {
   padding: 14px 16px;
   display: flex;
@@ -10421,10 +10613,11 @@ body.less-motion *::after {
   scrollbar-color: var(--brass) transparent;
 }
 .bill-start-bill-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
   align-items: baseline;
-  gap: 10px;
+  gap: 2px 10px;
 }
 #sheet-body .bill-start-bill-link {
   margin: 0;
@@ -11636,10 +11829,9 @@ body.less-motion *::after {
   font: 700 20px/1.3 var(--ui);
   color: var(--cream);
 }
-/* Keep the receipt off the side menu and the first guest's face. */
+/* Top left, beside the side menu so the receipt never runs into it. */
 #game.in-play .money-room-title:not(:has(+ .money-room-host)) {
   left: var(--page-left);
-  top: 210px;
 }
 .money-room-title span {
   font-size: var(--t-ui);
@@ -11955,10 +12147,6 @@ body.less-motion *::after {
 }
 #sheet-body .yo .yo-tabs [data-act="write-a-bill"] {
   margin-left: auto;
-}
-/* Several bodies to write for stand together at the right. */
-#sheet-body .yo .yo-tabs [data-act="write-a-bill"] ~ [data-act="write-a-bill"] {
-  margin-left: 0;
 }
 .yo-list-stops .setting {
   flex-direction: row;
@@ -12592,6 +12780,41 @@ body.less-motion *::after {
   line-height: 1.18;
 }
 
+/* ---- A signature (ui/signature.mjs) ---- */
+@font-face {
+  font-family: "Dancing Script";
+  font-weight: 500;
+  src: url("/fonts/kit12/dancing-script-500.woff2") format("woff2");
+}
+.signature {
+  display: grid;
+  align-content: start;
+  width: 100%;
+  max-width: 240px;
+  min-width: 0;
+}
+.signature svg {
+  display: block;
+  width: 100%;
+  height: 56px;
+  border-bottom: 1px solid currentColor;
+}
+.signature text {
+  fill: currentColor;
+  font-family: "Dancing Script", cursive;
+  font-weight: 500;
+}
+.signature path {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.signature-name {
+  padding-top: 4px;
+  font: 400 var(--t-label) var(--ui);
+}
+
 /* Every Politics tab is the one standard page width. */
 #game.in-play #sheet.politics-wide:not(.options-sheet) {
   width: min(1312px, calc(var(--vw) - var(--page-left) - 16px));
@@ -12604,4 +12827,440 @@ body.less-motion *::after {
 }
 .politics-wide .elections-board {
   width: 100%;
+}
+
+/* The player's own name in a race for several seats. */
+#returns .night-who.mine,
+.night-row.mine {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+  border-radius: var(--section-radius);
+}
+
+/* A talk at a money evening keeps one plate: the evening's own, top left. */
+#game:has(#talk:not([hidden])):has(.money-room-title) #card {
+  display: none;
+}
+#game.in-play:has(#talk:not([hidden]))
+  .money-room-title:not(:has(+ .money-room-host)) {
+  left: var(--gutter);
+}
+#sheet.politics-wide #sheet-body .elections-periods button {
+  background-color: rgba(214, 190, 140, 0.13);
+}
+#sheet.politics-wide #sheet-body .elections-periods button.on {
+  background-color: var(--pick-on);
+}
+/* A race whose filing has closed reads so, in the list and beside Filing. */
+.elections-board .roster [data-closed]:not(.on) b {
+  color: var(--muted);
+}
+.elections-board .roster [data-closed]:not(.on) span,
+.elections-board .race-closed {
+  color: #e89a84;
+}
+/* Three or more running stand side by side, set a size down, before the box scrolls. */
+@media (min-width: 1101px) {
+  .find-a-race .race-candidates-list:has(article:nth-child(3)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px 14px;
+  }
+  .find-a-race .race-candidates-list:has(article:nth-child(3)) p {
+    font-size: var(--t-label);
+    line-height: 1.25;
+    margin: 2px 0;
+  }
+  #sheet-body
+    .find-a-race
+    .race-candidates-list:has(article:nth-child(3))
+    .campaign-person {
+    --candidate-size: 84px;
+  }
+}
+/* A short window: smaller faces and tighter rows, so Pay and the last button stay in view. */
+@media (max-height: 760px) {
+  .find-a-race {
+    --candidate-size: 52px;
+    /* The facts take what they need; the people running get the rest. */
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  #sheet-body
+    .find-a-race
+    .race-candidates-list:has(article:nth-child(3))
+    .campaign-person {
+    --candidate-size: 52px;
+  }
+  .find-a-race .race-candidates,
+  .find-a-race .race-details {
+    padding: 6px 16px;
+    font-size: 14px;
+  }
+  .find-a-race h3 {
+    margin: 0 0 4px;
+    font-size: 17px;
+  }
+  .find-a-race .race-candidates-list p,
+  .find-a-race .race-candidates-list:has(article:nth-child(3)) p {
+    font-size: 13px;
+    line-height: 1.2;
+    margin: 1px 0;
+  }
+  .find-a-race .race-fact {
+    min-height: 25px;
+  }
+  .find-a-race .race-first-steps h3:not(:first-child) {
+    margin-top: 2px;
+  }
+  .find-a-race .race-first-steps > b {
+    margin-bottom: 2px;
+  }
+  #sheet-body .find-a-race .race-details button {
+    min-height: 26px;
+    padding-block: 2px;
+  }
+}
+#sheet.politics-wide #sheet-body .yo {
+  /* Never wider than the page, so the answers at the right stay on it. */
+  width: 100%;
+  max-width: 1252px;
+  min-width: 0;
+}
+/* In a narrow window three callers share less room, so faces and type shrink to fit. */
+@media (max-width: 1360px) {
+  #sheet-body .yo .yo-pick .yo-face {
+    width: 56px;
+    height: 60px;
+  }
+  #sheet-body .yo .yo-pick .yo-person {
+    gap: 8px;
+  }
+  #sheet-body .yo .yo-pick .yo-person-words {
+    font: 400 15px/19px var(--ui);
+  }
+  #sheet-body .yo .yo-pick .yo-person-words b {
+    font: 500 16px/20px var(--ui);
+  }
+}
+
+/* A short window: the twelve subjects close up so none is cut off. */
+@media (max-height: 760px) {
+  #sheet-body .bill-start-cat {
+    min-height: 0;
+    padding: 2px 10px;
+    line-height: 1.15;
+  }
+  .bill-start-cat-list {
+    gap: 2px;
+  }
+}
+
+/* ---- The budget on the table (ui/budget-table.mjs) ---- */
+:root {
+  --bt-room: #241e17;
+  --bt-board: #4a3320;
+  --bt-paper: #efe6d2;
+  --bt-ink: #231d15;
+  --bt-pick: #e2c27a;
+  --bt-paper-dim: #968f82;
+  --bt-ink-soft: #6b5c41;
+  --bt-brass: #a98a55;
+  --bt-ink-on-brass: #17120b;
+  --bt-round: 4px;
+  --bt-round-card: 3px;
+  --bt-small-name: 14px;
+  --bt-small-amount: 16px;
+}
+#game:has(#budget-table) #rings,
+#game:has(#budget-table) #card {
+  visibility: hidden;
+}
+#budget-table {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  align-content: start;
+  gap: 12px 16px;
+  box-sizing: border-box;
+  padding: 24px max(24px, (100% - 1238px) / 2);
+  container: budget-table / size;
+  background: var(--bt-room) center / cover no-repeat;
+  color: var(--cream);
+  font-family: var(--ui);
+}
+#budget-table .panel {
+  position: relative;
+}
+.bt-stamp {
+  justify-self: start;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 26px;
+  font-weight: 600;
+}
+.bt-stamp span {
+  color: var(--gold);
+  font-size: var(--t-label);
+}
+.bt-totals {
+  display: flex;
+  gap: 38px;
+  padding: 12px 28px;
+}
+.bt-figure {
+  display: flex;
+  flex-direction: column;
+}
+.bt-figure small {
+  color: var(--gold);
+  font-size: var(--t-label);
+  font-weight: 600;
+}
+.bt-figure b {
+  font-size: var(--t-h2);
+}
+.bt-figure.bt-short b {
+  color: var(--short-ink);
+}
+.bt-cards {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(var(--bt-across), minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  height: min(51cqh, 560px);
+  box-sizing: border-box;
+  gap: 14px;
+  min-height: 0;
+  overflow: auto;
+  padding: 16px;
+  border-radius: var(--bt-round);
+  background: var(--bt-board);
+}
+#budget-table .bt-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--bt-round-card);
+  background: var(--bt-paper);
+  color: var(--bt-ink);
+  text-align: left;
+  white-space: normal;
+  container-type: inline-size;
+}
+#budget-table .bt-card.picked {
+  border: 3px solid var(--bt-pick);
+}
+#budget-table .bt-card.passed-over {
+  background: var(--bt-paper-dim);
+}
+.bt-card > b {
+  align-self: stretch;
+  min-height: 2.5em;
+  border-bottom: 1px solid rgba(140, 70, 50, 0.45);
+  font: 500 min(var(--t-ui), 13cqw) / 1.25 var(--speech);
+}
+.bt-amount {
+  display: flex;
+  flex-direction: column;
+  font:
+    500 min(16cqw, 3cqh, var(--t-h2)) / 1.3 "Dancing Script",
+    var(--speech);
+  white-space: nowrap;
+}
+.bt-amount s {
+  opacity: 0.55;
+}
+.bt-card small {
+  display: flex;
+  flex-direction: column;
+  margin-top: auto;
+  color: var(--bt-ink-soft);
+  font: 600 var(--t-label) / 1.25 var(--ui);
+}
+.bt-desk {
+  grid-column: 1 / -1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 16px;
+  padding: 14px 40px;
+}
+.bt-desk:not(.open) {
+  justify-self: end;
+  align-self: end;
+}
+.bt-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  flex: 1 1 auto;
+  gap: 24px;
+}
+.bt-change {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bt-change h3 {
+  margin: 0;
+  font: 700 var(--t-h2) / 1.2 var(--ui);
+}
+.bt-change small {
+  color: var(--gold);
+  font-weight: 600;
+}
+.bt-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#budget-table .bt-line button,
+#budget-table .bt-leave {
+  margin: 0;
+}
+#budget-table .bt-line button.sel {
+  background: var(--bt-brass);
+  color: var(--bt-ink-on-brass);
+}
+.bt-field {
+  width: 12em;
+  border: 0;
+  border-bottom: 2px solid var(--bt-brass);
+  background: transparent;
+  color: var(--cream);
+  font: 700 var(--t-h2) / 1.3 var(--ui);
+  text-align: center;
+}
+.bt-result {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+@media (max-height: 760px) {
+  #budget-table {
+    padding-block: 10px;
+    gap: 8px 12px;
+  }
+}
+@container budget-table (max-height: 760px) {
+  .bt-cards {
+    gap: 8px;
+    padding: 8px;
+  }
+  #budget-table .bt-card {
+    gap: 3px;
+    padding: 4px 8px;
+  }
+  .bt-card > b {
+    min-height: 2.5em;
+    font-size: var(--bt-small-name);
+  }
+  .bt-amount {
+    font-size: var(--bt-small-amount);
+  }
+  .bt-change {
+    gap: 3px;
+  }
+  .bt-desk {
+    padding-block: 8px;
+  }
+}
+
+/* The staff list: one row a person, all one height, scrolling a whole row at a time. */
+#sheet-body .yo .yo-list-staff {
+  gap: 6px;
+  max-height: calc(var(--yo-rows, 4) * 110px - 6px);
+  scroll-snap-type: y mandatory;
+}
+#sheet-body .yo .yo-staff {
+  height: 104px;
+  min-height: 104px;
+  scroll-snap-align: start;
+}
+#sheet-body .yo .yo-staff .yo-middle {
+  gap: 14px;
+  padding-block: 6px;
+}
+#sheet-body .yo .yo-staff .yo-person-words {
+  font-size: 17px;
+  line-height: 23px;
+}
+#sheet-body .yo .yo-staff .yo-person-words span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* As many whole rows as the page has room for. */
+@media (max-height: 899px) {
+  #sheet-body .yo .yo-list-staff {
+    --yo-rows: 3;
+  }
+}
+@media (max-height: 640px) {
+  #sheet-body .yo .yo-list-staff {
+    --yo-rows: 2;
+  }
+}
+
+/* My record: the same rows as Staff, the date or heading at the left. */
+#sheet-body .yo .yo-list-record {
+  gap: 6px;
+  max-height: calc(var(--yo-rows, 4) * 110px - 6px);
+  scroll-snap-type: y mandatory;
+}
+#sheet-body .yo .yo-record {
+  height: 104px;
+  min-height: 104px;
+  scroll-snap-align: start;
+}
+#sheet-body .yo .yo-record .yo-middle {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-block: 4px;
+}
+#sheet-body .yo .yo-record .yo-person-words {
+  font-size: 17px;
+  line-height: 22px;
+}
+#sheet-body .yo .yo-record .dotrows {
+  width: 100%;
+}
+#sheet-body .yo .yo-record .dotrow {
+  display: flex;
+  gap: 10px;
+}
+#sheet-body .yo .yo-record .dotleader {
+  flex: 1;
+}
+#sheet-body .yo .yo-record .desk-bill {
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+@media (max-height: 899px) {
+  #sheet-body .yo .yo-list-record {
+    --yo-rows: 3;
+  }
+}
+@media (max-height: 640px) {
+  #sheet-body .yo .yo-list-record {
+    --yo-rows: 2;
+  }
+}
+/* Stop me for: normal letters, and room between the switches. */
+#sheet-body .yo .yo-list-stops .setting {
+  margin-block: 0 6px;
+}
+#sheet-body .yo .yo-list-stops .setting-label {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 19px;
 }

@@ -13,6 +13,7 @@
  * raise from a lower one reads differently from a cut.
  */
 import { spokenDate } from "../core2/kernel/dates";
+import { FEE_LEVEL_BASELINE } from "../core2/fee-levels";
 import { properName } from "../director/words";
 import { billTitleOf, spokenDesignation } from "./bill-names";
 import sectionsJson from "../../data/english/bill-sections.json" with { type: "json" };
@@ -31,6 +32,10 @@ interface AmountWords {
   lowerTo?: string;
   raise?: string;
   lower?: string;
+  /** A fee, held as a percent of today's fee, says the change to it or its end. */
+  raiseBy?: string;
+  lowerBy?: string;
+  end?: string;
   /** A switch (1 grants, 0 withdraws), worded by what each does, never "raised to 1". */
   grant?: string;
   withdraw?: string;
@@ -168,6 +173,12 @@ interface Words {
   repeal: boolean;
 }
 
+/** How far a fee's level moves from the one in force, said as a percent of that fee. */
+export function feeChangeWords(value: number, old: number | null): string {
+  const from = old ?? FEE_LEVEL_BASELINE;
+  return valueWords(Math.abs(value / from - 1) * 100, "percent", 1);
+}
+
 /**
  * The words for a law amount by its series. A state's bar on its places' own
  * rule for one policy question (`local-power:<question>`) is worded from that
@@ -243,6 +254,24 @@ function wordsOf(
           subject: row.subject,
           value: valueWords(p.value, p.unit ?? was?.unit ?? undefined),
         }),
+        repeal: false,
+      };
+    if (row.end && row.raiseBy && row.lowerBy)
+      return {
+        key: p.series,
+        subject: row.subject,
+        purpose: row.purpose,
+        clause:
+          p.value === 0
+            ? row.end
+            : fill(
+                p.value < (old ?? FEE_LEVEL_BASELINE)
+                  ? row.lowerBy
+                  : row.raiseBy,
+                {
+                  change: feeChangeWords(p.value, old),
+                },
+              ),
         repeal: false,
       };
     // The value the law had, in its own unit when the record gives one.

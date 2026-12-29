@@ -735,7 +735,10 @@
       "raise": "the fees for parks and recreation programs shall be raised from {before} to {value}",
       "lower": "the fees for parks and recreation programs shall be lowered from {before} to {value}",
       "raiseTo": "the fees for parks and recreation programs shall be raised to {value}",
-      "lowerTo": "the fees for parks and recreation programs shall be lowered to {value}"
+      "lowerTo": "the fees for parks and recreation programs shall be lowered to {value}",
+      "raiseBy": "the fees for parks and recreation programs shall be raised by {change}",
+      "lowerBy": "the fees for parks and recreation programs shall be lowered by {change}",
+      "end": "the fees for parks and recreation programs shall be ended"
     },
     "fee-level:sewerage-and-solid-waste": {
       "subject": "the fees for sewer and trash service",
@@ -743,7 +746,10 @@
       "raise": "the fees for sewer and trash service shall be raised from {before} to {value}",
       "lower": "the fees for sewer and trash service shall be lowered from {before} to {value}",
       "raiseTo": "the fees for sewer and trash service shall be raised to {value}",
-      "lowerTo": "the fees for sewer and trash service shall be lowered to {value}"
+      "lowerTo": "the fees for sewer and trash service shall be lowered to {value}",
+      "raiseBy": "the fees for sewer and trash service shall be raised by {change}",
+      "lowerBy": "the fees for sewer and trash service shall be lowered by {change}",
+      "end": "the fees for sewer and trash service shall be ended"
     },
     "fee-level:hospitals": {
       "subject": "the charges at public hospitals",
@@ -751,7 +757,10 @@
       "raise": "the charges at public hospitals shall be raised from {before} to {value}",
       "lower": "the charges at public hospitals shall be lowered from {before} to {value}",
       "raiseTo": "the charges at public hospitals shall be raised to {value}",
-      "lowerTo": "the charges at public hospitals shall be lowered to {value}"
+      "lowerTo": "the charges at public hospitals shall be lowered to {value}",
+      "raiseBy": "the charges at public hospitals shall be raised by {change}",
+      "lowerBy": "the charges at public hospitals shall be lowered by {change}",
+      "end": "the charges at public hospitals shall be ended"
     },
     "fee-level:education": {
       "subject": "tuition and school fees",
@@ -759,7 +768,10 @@
       "raise": "tuition and school fees shall be raised from {before} to {value}",
       "lower": "tuition and school fees shall be lowered from {before} to {value}",
       "raiseTo": "tuition and school fees shall be raised to {value}",
-      "lowerTo": "tuition and school fees shall be lowered to {value}"
+      "lowerTo": "tuition and school fees shall be lowered to {value}",
+      "raiseBy": "tuition and school fees shall be raised by {change}",
+      "lowerBy": "tuition and school fees shall be lowered by {change}",
+      "end": "tuition and school fees shall be ended"
     }
   },
   "units": {

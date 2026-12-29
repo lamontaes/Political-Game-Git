@@ -592,6 +592,9 @@
     "iBack": "Has my support"
   },
   "meeting": {
+    "tonight": "Tonight",
+    "stated": "Stated positions",
+    "tally": "{yes} to {no}",
     "yes": "Yes",
     "no": "No",
     "abstain": "Abstain",
@@ -710,6 +713,7 @@
     "voteNo": "Vote no",
     "abstain": "Abstain",
     "owes": "Owes {amount}",
+    "noSavings": "No savings",
     "savings": "Savings for {n} months",
     "hourly": "{amount} an hour",
     "inCustody": "Family in custody",
@@ -735,13 +739,6 @@
     "aides": "Your staff",
     "hire": "Hire",
     "aideRole": "Aide",
-    "reasons": {
-      "work": "Work",
-      "reach": "Lives near",
-      "workingAge": "Age for the work",
-      "known": "Knows you",
-      "family": "Family"
-    },
     "fromKnown": "Someone you know",
     "fromApplicant": "Applied"
   },
@@ -758,6 +755,13 @@
       "budget-proposal": "send a budget proposal",
       "legislative-leaders": "meet the legislative leaders",
       "clemency": "rule on a clemency request"
+    },
+    "federalActs": {
+      "daily-brief": "read the morning folder",
+      "budget-request": "send the budget request to Congress",
+      "joint-address": "address Congress",
+      "nominate": "nomination",
+      "left-open": "left a post open"
     },
     "stateActDetail": {
       "attend:yes": "attended",
@@ -1515,6 +1519,7 @@
   "results": {
     "past": "Past",
     "winner": "Winner",
+    "wonBy": "Won by {margin}",
     "myBallot": "I voted for {name}",
     "you": "You",
     "yourRace": "Your race",
@@ -1641,6 +1646,11 @@
     "officeIn": "{title}, {place}",
     "nationalGovernment": "United States",
     "governmentLeads": "Town|City|Village|Borough|Township",
+    "holderNow": "{title} now",
+    "filingClosedOn": "Filing closed {date}",
+    "closed": "Closed",
+    "through": "to",
+    "seatsRunning": "{seats} seats, {running}",
     "refusal": {
       "not-your-office": "You can't run for this office.",
       "window-not-open": "Filing for this race hasn't opened yet.",
@@ -1827,20 +1837,9 @@
     "other": "{percent}% of today's fee"
   },
   "seat": {
-    "draft": "Draft",
     "title": "Draft a bill",
     "issue": "What it is about",
-    "addStep": "Add a step",
-    "firstStep": "Takes effect when it becomes law",
-    "risePerYear": "Raise it by a percent a year",
-    "risePercent": "Percent a year",
-    "riseYears": "Years it runs",
-    "riseFirstDate": "First increase on",
-    "riseBack": "Back to one amount",
-    "risePercentNeeded": "Enter a percent above zero to draft this.",
-    "riseYearsNeeded": "Enter two years or more to draft this.",
     "riseDateNeeded": "Pick a day after today for every date, in order, to draft this.",
-    "riseNeedsAmount": "Nothing is in force today, so there is no amount to increase by a percent.",
     "askedCarried": "{name} agreed to carry your bill.",
     "askedRefused": "{name} said no to sponsoring your bill, so nothing was filed.",
     "askedRefusedSaid": "{name} said no to sponsoring your bill, so nothing was filed. \"{words},\" {subject} said.",
@@ -2045,8 +2044,27 @@
     "front-pick": "Play as",
     "cr-screen": "Who I am"
   },
+  "budgetTable": {
+    "office": "{title}’s office",
+    "leftOver": "Left over",
+    "nothing": "Nothing",
+    "now": "{amount} now",
+    "raise": "Raise it",
+    "cut": "Cut it",
+    "by": "by",
+    "amount": "Amount",
+    "percent": "Percent",
+    "writeDown": "Write it down",
+    "putBack": "Put it back",
+    "wouldBe": "It would be",
+    "moreThanLast": "More than last year",
+    "lessThanLast": "Less than last year",
+    "percentOf": "{n} percent",
+    "leave": "Leave conversation"
+  },
   "campaignLog": {
     "title": "What I've done",
+    "all": "All of it",
     "reached": "{n} reached",
     "asked": "{n} asked",
     "yes": "{n} said yes",
@@ -2255,6 +2273,7 @@
     "notVoting": "Didn't vote",
     "decides": "Next votes",
     "currentLaw": "Current law",
+    "rolls": "How each member voted",
     "noParty": "No party",
     "yours": "Your member",
     "yourMembers": "Your members"
@@ -2466,12 +2485,50 @@
     "writeBill": "write the bill",
     "requestedBy": "requested by",
     "sponsoredBills": "sponsored bills",
-    "withinPower": "within this body's power",
-    "simpleMajority": "simple majority ({needed} of {seats})",
+    "withinPower": "the {body} can pass this one",
+    "localSay": "Towns deciding {name} for themselves",
+    "allowed": "Allowed",
+    "notAllowed": "Not allowed",
+    "unitedStates": "the United States",
+    "bodyWords": {
+      "council": "council",
+      "county-board": "board",
+      "township-board": "board",
+      "legislature-lower": "house",
+      "legislature-upper": "senate",
+      "legislature-unicameral": "legislature",
+      "us-house": "House",
+      "us-senate": "Senate"
+    },
+    "simpleMajority": "it needs {needed} votes of {seats}",
     "senateCloture": "simple majority to pass; {cloture} of {seats} to end debate",
     "sectionOne": "1 section",
     "sectionsMany": "{n} sections",
     "askedToCarry": "asked to carry",
     "promised": "promised"
+  },
+  "writing": {
+    "file": "File it",
+    "raise": "Raise",
+    "lower": "Lower",
+    "percent": "Percent",
+    "amount": "Amount",
+    "by": "by",
+    "howMuch": "how much",
+    "every": "every",
+    "for": "for",
+    "periods": { "6": "6 months", "12": "year", "24": "2 years" },
+    "years": "{n} years",
+    "times": "{n} times",
+    "on": "on",
+    "and": ", and",
+    "takeOut": "Take it out",
+    "votes": "The votes",
+    "toPass": "To pass",
+    "yesSoFar": "Yes so far",
+    "noSoFar": "No so far",
+    "haventSaid": "Haven't said",
+    "byYear": "{value} by {year}",
+    "noChange": ""
   }
 }

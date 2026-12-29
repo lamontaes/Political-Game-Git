@@ -2,7 +2,7 @@ import type { CoreState } from "../core2/types";
 import { coreAPI } from "../core2/state";
 import { atLargeGroup, contestOf } from "../core2/modules/elections";
 import { officeById, pastElections, townSeats } from "../core2/modules/offices";
-import { PAST_RACE_LOST, PRIOR_ELECTION, preStartHistory } from "../core2/past";
+import { lostBefore } from "./last-time";
 import { fullName } from "../english/said-as";
 import { ballotOf, placesOf, resultOf } from "../core2/modules/voting";
 import { electionResults } from "./results";
@@ -93,24 +93,13 @@ export function pastRaces(core: CoreState, playerId: string) {
       },
     ];
   });
-  // Races before the game's first day keep who lost, with both counts, where the loser was a
-  // person of the town.
-  const lost = new Map(
-    preStartHistory(core, { kind: PAST_RACE_LOST }).map((row) => [
-      String(row.facts.contestId),
-      row,
-    ]),
-  );
   // Opening terms provide a dated winner and party, and a count where the loser is on record.
   const earlier = seats.flatMap(({ seat, office, holder }) => {
     if (!holder?.elected || covered.has(seat.id + "@" + holder.elected.date))
       return [];
     const room = officeRoom(core, office.id);
-    const race = lost.get(`${PRIOR_ELECTION}${seat.id}:${holder.elected.date}`);
-    const loserId = race?.personIds?.[0];
-    const loser = loserId ? core.people.get(loserId) : undefined;
-    const votes = race ? Number(race.facts.votes) : undefined;
-    const winnerVotes = race ? Number(race.facts.winnerVotes) : undefined;
+    const lost = lostBefore(api, seat.id, holder.elected.date);
+    const winnerVotes = lost?.winnerVotes;
     return [
       {
         key: JSON.stringify([office.id, seat.district, holder.elected.date]),
@@ -133,15 +122,15 @@ export function pastRaces(core: CoreState, playerId: string) {
               ? faceOf(core, holder.personId ?? holder.id, room)
               : null,
           },
-          ...(loser && votes !== undefined && winnerVotes !== undefined
+          ...(lost
             ? [
                 {
-                  name: fullName(loser),
+                  name: fullName(lost.loser),
                   party: null,
-                  share: Math.round((votes / (votes + winnerVotes)) * 100),
-                  votes,
+                  share: lost.sharePercent,
+                  votes: lost.votes,
                   won: false,
-                  face: room ? faceOf(core, loser.id, room) : null,
+                  face: room ? faceOf(core, lost.loser.id, room) : null,
                 },
               ]
             : []),

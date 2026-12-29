@@ -347,6 +347,9 @@ export function campaignView(core: CoreState, personId: string) {
         contest: contest
           ? {
               title: raceTitle(contest.title, contest.district),
+              // Whose office it is, so a page's head names it with its place.
+              place: officeById(api, contest.officeId)?.governmentName ?? null,
+              district: contest.district ?? null,
               electionDate: contest.electionDate,
             }
           : null,

@@ -28,7 +28,8 @@ const TOPIC_ART = {
   "foreign-trade": "us-capitol-exterior",
 };
 
-const cap = (text) => (text ? text[0].toUpperCase() + text.slice(1) : "");
+export const cap = (text) =>
+  text ? text[0].toUpperCase() + text.slice(1) : "";
 const fill = (pattern, values) =>
   Object.entries(values).reduce(
     (text, [k, v]) => text.replaceAll("{" + k + "}", String(v)),
@@ -72,6 +73,7 @@ export function billStartScreen({
   groups,
   jurisdiction,
   seatsCount = 0,
+  bodyWord = "",
   cloture = 0,
   bills = [],
   requests = [],
@@ -172,7 +174,9 @@ export function billStartScreen({
       side.classList.add("no-requests");
       return;
     }
-    const authorityText = item.blocked ? item.note : cap(labels.withinPower);
+    const authorityText = item.blocked
+      ? item.note
+      : cap(fill(labels.withinPower, { body: bodyWord }));
     const threshold = thresholdText();
     const write = makeButton({
       className: "action primary bill-start-write",

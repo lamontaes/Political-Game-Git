@@ -341,6 +341,10 @@
       "bedroom": ["governor-residence-bedroom", "large-house"]
     }
   },
+  "schoolFronts": {
+    "high": ["high-school-exterior", "school-exterior"],
+    "other": ["school-exterior"]
+  },
   "officeWorkplaces": {
     "about": "Where a person serving in a full-time office works (core2-offices-v1 office kind), in place of their job's workplace; the first painted picture in a list is used. Part-time bodies (councils, county boards) keep their members' own jobs.",
     "president": ["oval-office-standard"],

@@ -1,11 +1,11 @@
-/* global URLSearchParams, window */
+/* global URLSearchParams */
 // Moved out of src/bench/play.mjs by scripts/screens/split-client.mjs: campaignParts takes the page's context first.
+import { officeHeading } from "./find-a-race-screen.mjs";
 import { line } from "./text.mjs";
 import { makeButton } from "./button.mjs";
 import { amountPage, everyonePage } from "./campaign-ask-screen.mjs";
 import { phoneWho } from "./phone-who-screen.mjs";
-import { dotRows } from "./strips.mjs";
-import { campaignRow } from "./campaign-rows.mjs";
+import { campaignRow, nextRow } from "./campaign-rows.mjs";
 import { personCard } from "./person-card.mjs";
 import {
   moneyWords,
@@ -20,13 +20,14 @@ import {
   whereIStandPage,
 } from "./where-i-stand-screen.mjs";
 import { giveSpeechPage } from "./give-speech-screen.mjs";
-import { pager } from "./pager.mjs";
 import { el } from "./dom.mjs";
 
 /** How many faces a row has room for; the rest are one press away. */
 const SHOWN = 3;
 /** The lines Coming up has room for, election day last. */
-const AHEAD = 4;
+const AHEAD = 3;
+/** The acts What I've done lists on the page; the rest are behind All of it. */
+const DONE = 2;
 /** The player's own stands the board lists at once; the rest are on Where I stand. */
 const STANDS_ON_BOARD = 3;
 
@@ -239,13 +240,13 @@ export async function campaignParts(ctx) {
     const whyWords = (choice) =>
       choice.why
         ? (ctx.controls.campaignUnavailable[choice.why.key] ?? "")
-            .replace("{price}", moneyWords(choice.why.priceMinor ?? 0))
-            .replace("{cash}", moneyWords(choice.why.cashMinor ?? 0))
+            .replace("{price}", dollars(choice.why.priceMinor ?? 0))
+            .replace("{cash}", dollars(choice.why.cashMinor ?? 0))
         : "";
     const part = { filing, contest };
     // The race and its day, in the head of a page opened from the board.
     const aside = contest
-      ? `${contest.title}, ${dateWords(contest.electionDate, { year: false })}`
+      ? `${officeHeading(contest, ctx.controls.localRaces)}, ${dateWords(contest.electionDate, { year: false })}`
       : "";
     const stood = standsSet(race);
     // What the last act from this board did.
@@ -375,6 +376,7 @@ export async function campaignParts(ctx) {
       onclick: () => giveSpeechPage(ctx, { race, venues: v.venues, aside }),
     });
     const meet = [
+      speech,
       outing("doors", (choice) =>
         say(petition?.asksAtDoors ? T.forSignatures : T.forVotes, {
           hours: hours(choice),
@@ -382,7 +384,6 @@ export async function campaignParts(ctx) {
       ),
       outing("event", (choice) => dollars(choice.hallMinor ?? 0)),
       outing("forum", (choice) => dollars(choice.hallMinor ?? 0)),
-      speech,
     ].filter(Boolean);
     const asks = [
       outing("calls", () =>
@@ -581,7 +582,40 @@ export async function campaignParts(ctx) {
       ...dates.map(aheadRow),
     ];
     if (election) ahead.push(aheadRow(election));
-    const log_ = log?.length || race.calls?.length;
+    const logWords = ctx.controls.campaignLog;
+    const done = [
+      ...(race.calls ?? [])
+        .slice()
+        .reverse()
+        .map((call) => ({
+          at: call.date,
+          date: day(call.date),
+          words: [
+            call.name,
+            call.givenMinor
+              ? moneyWords(call.givenMinor)
+              : ctx.controls.campaignContact.declined,
+            call.dialogue?.picks.find((pick) => pick.at === call.replyAt)?.text,
+            ...(call.dialogue?.reply?.lines ?? []).map((row) => row.text),
+          ]
+            .filter(Boolean)
+            .join(" \u00b7 "),
+        })),
+      ...(log ?? []).map((entry) => ({
+        at: entry.date,
+        date: day(entry.date),
+        words: [
+          logWords.acts[entry.act] ?? "",
+          (entry.yes === undefined ? logWords.reached : logWords.asked).replace(
+            "{n}",
+            entry.reached,
+          ),
+          entry.yes === undefined ? "" : logWords.yes.replace("{n}", entry.yes),
+        ]
+          .filter(Boolean)
+          .join(" \u00b7 "),
+      })),
+    ].sort((a, b) => b.at.localeCompare(a.at));
     const mate = runningMate ? ctx.ticketSection(filing, runningMate) : null;
 
     part.tab = el(
@@ -632,95 +666,61 @@ export async function campaignParts(ctx) {
         el(
           "div",
           { className: "campaign-stands" },
-          line(
-            stood.length
+          el(
+            "div",
+            { className: "campaign-stand-list" },
+            ...(stood.length
               ? [
                   ...stood
                     .slice(0, STANDS_ON_BOARD)
                     .map(({ stand, position }) =>
-                      standWords(ctx, stand, position),
+                      line(standWords(ctx, stand, position)),
                     ),
                   ...(stood.length > STANDS_ON_BOARD
                     ? [
-                        ctx.controls.whereIStand.more.replace(
-                          "{n}",
-                          String(stood.length - STANDS_ON_BOARD),
+                        line(
+                          ctx.controls.whereIStand.more.replace(
+                            "{n}",
+                            String(stood.length - STANDS_ON_BOARD),
+                          ),
                         ),
                       ]
                     : []),
-                ].join(" · ")
-              : ctx.controls.whereIStand.none,
+                ]
+              : [line(ctx.controls.whereIStand.none)]),
           ),
           change,
         ),
       ),
-      campaignRow(
+      nextRow(
         ctx.controls.calendar.upcoming,
-        "",
         el("div", { className: "campaign-coming" }, datedRows(ahead)),
         el(
           "div",
           { className: "campaign-did" },
-          el("h4", { textContent: ctx.controls.campaignLog.title }),
+          el(
+            "header",
+            {},
+            el("h4", { textContent: ctx.controls.campaignLog.title }),
+            ...(done.length
+              ? [
+                  makeButton({
+                    className: "action small",
+                    textContent: ctx.controls.campaignLog.all,
+                    onclick: () =>
+                      everyonePage(ctx, {
+                        race,
+                        aside,
+                        title: ctx.controls.campaignLog.title,
+                        cards: () => [datedRows(done)],
+                      }),
+                  }),
+                ]
+              : []),
+          ),
           // What the last act from this page did.
-          ...(did.length ? [line(did.join(" · "))] : []),
-          ...(log_
-            ? [
-                pager({
-                  items: [
-                    ...(race.calls ?? [])
-                      .slice()
-                      .reverse()
-                      .map((c) => ({
-                        date: c.date,
-                        label: day(c.date) + " · " + c.name,
-                        value: [
-                          c.givenMinor
-                            ? moneyWords(c.givenMinor)
-                            : ctx.controls.campaignContact.declined,
-                          c.dialogue?.picks.find((p) => p.at === c.replyAt)
-                            ?.text,
-                          ...(c.dialogue?.reply?.lines ?? []).map(
-                            (l) => l.text,
-                          ),
-                        ]
-                          .filter(Boolean)
-                          .join(" · "),
-                      })),
-                    ...(log ?? []).map((entry) => ({
-                      date: entry.date,
-                      label: day(entry.date),
-                      value: [
-                        ctx.controls.campaignLog.acts[entry.act] ?? "",
-                        (entry.yes === undefined
-                          ? ctx.controls.campaignLog.reached
-                          : ctx.controls.campaignLog.asked
-                        ).replace("{n}", entry.reached),
-                        entry.yes === undefined
-                          ? ""
-                          : ctx.controls.campaignLog.yes.replace(
-                              "{n}",
-                              entry.yes,
-                            ),
-                      ]
-                        .filter(Boolean)
-                        .join(" \u00b7 "),
-                    })),
-                  ].sort((a, b) => b.date.localeCompare(a.date)),
-                  render: (entry) => dotRows([entry]),
-                  // A short window has room for one row fewer.
-                  rows: window.matchMedia("(max-height: 760px)").matches
-                    ? 2
-                    : 3,
-                  columns: 1,
-                  rowHeight: 32,
-                  gap: 4,
-                  growRows: true,
-                  wholeRows: true,
-                  className: "campaign-log",
-                }),
-              ]
-            : []),
+          ...(did.length ? [line(did.join(" \u00b7 "))] : []),
+          ...(done.length ? [datedRows(done.slice(0, DONE))] : []),
         ),
       ),
     );

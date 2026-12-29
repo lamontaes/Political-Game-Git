@@ -1,4 +1,5 @@
 import { yesLevels } from "../core2/modules/laws-reads";
+import { servingOffices } from "./card";
 import { policySeriesAtLevel } from "../core2/policy-answers";
 import { drawing, townArt } from "./placement";
 import { coreAPI } from "../core2/state";
@@ -8,7 +9,13 @@ import { AMOUNT_SERIES, lawChain, lawHere } from "../core2/modules/laws";
 import { bodyNumbering } from "../core2/legislature-bill-form";
 import { campaignParameter } from "../core2/campaign-data";
 import { billValueInForce } from "../core2/laws-bill-values";
-import { composeBill, dollars, valueWords } from "../english/bill-sections";
+import {
+  composeBill,
+  dollars,
+  valueWords,
+  feeChangeWords,
+  amountWords,
+} from "../english/bill-sections";
 import {
   billTitleOf,
   budgetSectionSaid,
@@ -126,9 +133,12 @@ export function bodiesOf(core: CoreState, personId: string) {
     const presides = office.presidesOverBody === true;
     return officesInJurisdiction(api, office.jurisdiction).flatMap(
       (chamber) => {
-        // Only the government's own body: a state's U.S. senators share its jurisdiction.
+        // Only the government's own lawmaking body: a state's U.S. senators share its
+        // jurisdiction, and a three-seat commission passes no bills.
         const body =
-          chamber.seats >= 2 && chamber.level === office.level
+          chamber.seats >= 2 &&
+          chamber.level === office.level &&
+          bodyRow(chamber.kind)
             ? bodyOf(api, chamber.id)
             : undefined;
         if (!body || sitting.has(chamber.id)) return [];
@@ -139,6 +149,7 @@ export function bodiesOf(core: CoreState, personId: string) {
             title: body.bodyName ?? body.governmentName,
             level: chamber.level,
             kind: chamber.kind,
+            seats: chamber.seats,
             // Sent through a member, never in the executive's own name, unless the executive
             // presides over this body and puts the bill before it as its chair.
             ...(presides ? { presides: true } : { byRequest: true }),
@@ -174,6 +185,7 @@ function seatedBody(core: CoreState, officeId: string, personId: string) {
       title: office.title,
       level: office.level,
       kind: office.kind,
+      seats: office.seats,
       members: members.map((row) => ({
         key: memberKey(row),
         name: personName(core, memberKey(row)),
@@ -345,9 +357,14 @@ export function draftWords(
   });
   if (!words) return null;
   const section = words.sections[0]!;
-  const token = item.series
-    ? valueWords(value, item.unit ?? prior.unit ?? undefined)
-    : "";
+  // The words in the section the player presses: the amount, or a fee's change.
+  const token = !item.series
+    ? ""
+    : isFeeLevelSeries(item.series)
+      ? value === 0
+        ? ""
+        : feeChangeWords(value, prior.value)
+      : valueWords(value, item.unit ?? prior.unit ?? undefined);
   const at = token ? section.lastIndexOf(token) : -1;
   return {
     title: words.title,
@@ -864,6 +881,8 @@ export function billPaper(core: CoreState, billId: string) {
       composed?.title ??
       titled?.title ??
       spokenDesignation(bill.number, bill.form.kind),
+    // The name a list calls it by, where its policy has one.
+    shortTitle: titled?.title ?? null,
     purpose: titled?.purpose ?? null,
     sponsor: personName(core, bill.sponsorId),
     bodyOfficeId: bill.bodyOfficeId,
@@ -1025,13 +1044,21 @@ export function bodyMembers(
   watching = false,
 ) {
   const body = roomBody(core, personId, officeId, watching);
-  return (body?.members ?? []).map((m) => ({
-    key: m.key,
-    name: m.name,
-    party: m.party ?? null,
-    you: m.you,
-    face: faceOf(core, m.key.replace(/^official:/, ""), place),
-  }));
+  return (body?.members ?? []).map((m) => {
+    const id = m.key.replace(/^official:/, "");
+    return {
+      key: m.key,
+      name: m.name,
+      // The name under a face, as the drawing puts it: the family name.
+      short: core.people.get(id as never)?.familyName ?? null,
+      // Every member is named by the office they hold, not only those the
+      // room's strip of faces had space for.
+      title: servingOffices(core, id)[0] ?? null,
+      party: m.party ?? null,
+      you: m.you,
+      face: faceOf(core, id, place),
+    };
+  });
 }
 
 /**
@@ -1105,6 +1132,10 @@ function menusFor(
           : {}),
         ...(row.line ? { line: row.line } : {}),
         ...(row.series ? { series: row.series } : {}),
+        // A law that only grants or withdraws is picked, never typed.
+        ...(row.series && amountWords(row.series)?.grant
+          ? { onOff: true }
+          : {}),
         ...(row.unit ? { unit: row.unit } : {}),
         // A fee: what the government's charge for it brings in, which the draft card shows as today's.
         ...(row.charge ? { charge: row.charge } : {}),

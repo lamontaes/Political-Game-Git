@@ -102,6 +102,8 @@ const CABINET = cabinetData as unknown as {
 };
 
 export const CABINET_POSTS: readonly string[] = CABINET.posts.map((p) => p.id);
+export const cabinetPostTitle = (postId: string): string | undefined =>
+  CABINET.posts.find((p) => p.id === postId)?.title;
 
 export interface CabinetRow {
   readonly id: string;

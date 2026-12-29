@@ -32,6 +32,8 @@ import {
 import { countedJobHeads, countedJobsOf } from "../core2/counted-job-heads";
 import { jobTitleSaid } from "../core2/person-work";
 import { facePlace, holderFace } from "./government";
+import { hasBackdrop } from "./backdrop-places";
+import scenePlaces from "./data/scene-places.json" with { type: "json" };
 import type { CoreState } from "../core2/types";
 import lineNames from "../core2/data/budgets/line-names.json" with { type: "json" };
 import { headsExecutive } from "../core2/offices-executives";
@@ -212,7 +214,12 @@ function headsOf(
   const api = coreAPI(core);
   const heads = new Map<
     string,
-    { name: string; title: string; face: ReturnType<typeof holderFace>["face"] }
+    {
+      personId: string;
+      name: string;
+      title: string;
+      face: ReturnType<typeof holderFace>["face"];
+    }
   >();
   const place = facePlace(core, viewerId);
   for (const row of appointmentsIn(api, governmentId)) {
@@ -227,6 +234,7 @@ function headsOf(
       : row.identity && `${row.identity.givenName} ${row.identity.familyName}`;
     if (name)
       heads.set(line, {
+        personId: row.holderId,
         name,
         title: row.title,
         face: holderFace(
@@ -244,6 +252,11 @@ function headsOf(
  * offices record holds them: a name, the card to open and the bust. Null where the seat is
  * vacant or the government has none.
  */
+const OFFICE_ROOMS = scenePlaces.officeWorkplaces as unknown as Record<
+  string,
+  readonly string[] | undefined
+>;
+
 function chiefOf(core: CoreState, governmentId: string, viewerId: string) {
   const api = coreAPI(core);
   for (const row of servingTerms(api)) {
@@ -262,6 +275,8 @@ function chiefOf(core: CoreState, governmentId: string, viewerId: string) {
     return {
       name: `${row.identity.givenName} ${row.identity.familyName}`,
       title: office.title ?? null,
+      // The room this office is worked in, from the scene-places list.
+      backdrop: (OFFICE_ROOMS[office.kind] ?? []).find(hasBackdrop),
       party: row.party,
       cardId,
       face,
@@ -379,7 +394,8 @@ function staffOf(core: CoreState) {
       const line = lineForPost(gov.level, job.id, org.classification);
       const titles = lines.get(line) ?? new Map<string, JobRow>();
       lines.set(line, titles);
-      const title = jobTitleSaid(core, job);
+      const said = jobTitleSaid(core, job);
+      const title = said.charAt(0).toUpperCase() + said.slice(1);
       const row = titles.get(title) ?? { title, heads: 0, minor: 0 };
       row.heads += heads;
       row.minor += Math.round(job.wageDailyMinor * days * heads);

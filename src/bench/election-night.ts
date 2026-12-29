@@ -22,7 +22,12 @@ import {
   type FilingRow,
 } from "../core2/modules/elections";
 import { lawChain } from "../core2/modules/laws";
-import { pollingPlaceOf, resultOf, returnsOf } from "../core2/modules/voting";
+import {
+  pollingPlaceOf,
+  resultOf,
+  recountOf,
+  returnsOf,
+} from "../core2/modules/voting";
 import { corePlaceByJurisdictionId } from "../core2/place-lookup";
 import { coreAPI } from "../core2/state";
 import { addDays, makeIsoDate } from "../core2/kernel/dates";
@@ -38,6 +43,7 @@ import {
   placeWords,
   resultsScene,
   settledSeats,
+  declaredSeats,
 } from "./results";
 
 /** A row of the night's page: what it is, and the record's value. */
@@ -201,6 +207,14 @@ export function electionNight(core: CoreState, personId: string) {
             current.totals,
           )
         : null;
+    const declared =
+      !seated && current && r.seats > 1
+        ? declaredSeats(
+            group(r).map((id) => resultOf(api, id)),
+            current.totals,
+          )
+        : null;
+    const winner = seated ?? declared;
     const cut = r.candidates[r.seats - 1]?.votes ?? 0;
     const tied = !seated && cut > 0 && r.candidates[r.seats]?.votes === cut;
     const by =
@@ -208,7 +222,7 @@ export function electionNight(core: CoreState, personId: string) {
         ? r.candidates[0]!.votes - r.candidates[1]!.votes
         : 0;
     return r.candidates.map(({ id, name, votes }) => {
-      const person = seated?.get(id) ?? id;
+      const person = winner?.get(id) ?? id;
       const cardId = core.people.has(person)
         ? person
         : core.people.has(id)
@@ -220,13 +234,25 @@ export function electionNight(core: CoreState, personId: string) {
         votes,
         cardId,
         face: cardId ? faceOf(core, cardId, "") : null,
-        won: seated?.has(id) || undefined,
+        won: winner?.has(id) || undefined,
+        // The player's own name, marked where a long list could hide it.
+        mine: (r.seats > 1 && person === personId) || undefined,
         by: seated?.has(id) && by > 0 ? by : undefined,
         tied: (tied && votes === cut) || undefined,
       };
     });
   };
   const final = outcome(race);
+  const reach = (r: Race) => {
+    const level = contestOf(api, r.contestId)?.level;
+    return level === "federal"
+      ? 3
+      : level === "state"
+        ? 2
+        : level === "county"
+          ? 1
+          : 0;
+  };
   const order = [...race.candidates].sort(
     (a, b) =>
       Number(b.id === personId) - Number(a.id === personId) ||
@@ -334,6 +360,36 @@ export function electionNight(core: CoreState, personId: string) {
         value: race.mine.won ? controls.results.won : controls.results.lost,
       });
   }
+  // While a seat is being recounted, the player's own result is read from the
+  // records: a decided seat is theirs, or every seat has its count and no open
+  // recount names them.
+  if (!race.settled && race.mine && race.seats > 1) {
+    const own = final.find((row) => row.mine);
+    const ids = group(race);
+    const out =
+      own &&
+      ids.every((id) => {
+        const count = resultOf(api, id);
+        if (!count) return false;
+        if (!count.recountId || count.certifiedOn) return true;
+        const recount = recountOf(api, id);
+        return (
+          recount !== null &&
+          recount.leaderId !== own.id &&
+          recount.trailingId !== own.id
+        );
+      });
+    if (own?.won || out) {
+      called.push({
+        label: controls.localRaces.seats,
+        value: count(race.seats),
+      });
+      called.push({
+        label: controls.results.yourRace,
+        value: own.won ? controls.results.won : controls.results.lost,
+      });
+    }
+  }
   // Around the country: the other states' governor races that night.
   const nation = governorRacesTonight(core).filter(
     (row) => row.date === race.date,
@@ -344,10 +400,11 @@ export function electionNight(core: CoreState, personId: string) {
     in: places.length,
     places: [],
     waiting: [],
-    totals: final.map(({ id, name, votes, won, by, tied }) => ({
+    totals: final.map(({ id, name, votes, won, by, tied, mine }) => ({
       id,
       name,
       votes,
+      ...(mine ? { mine } : {}),
       ...(won ? { won } : {}),
       ...(by ? { by } : {}),
       ...(tied ? { tied } : {}),
@@ -369,11 +426,16 @@ export function electionNight(core: CoreState, personId: string) {
     people: Object.fromEntries(
       final.map(({ id, name, face, cardId }) => [id, { name, face, cardId }]),
     ),
-    others: [...unique.values()].map((r) => ({
-      title: r.title,
-      settled: r.settled,
-      candidates: outcome(r),
-    })),
+    // The town's own races first, as the night was drawn, then the county's,
+    // the state's and the country's. A race nobody stood in is not a race.
+    others: [...unique.values()]
+      .filter((r) => r.candidates.length > 0)
+      .sort((a, b) => reach(a) - reach(b))
+      .map((r) => ({
+        title: r.title,
+        settled: r.settled,
+        candidates: outcome(r),
+      })),
     nation: {
       races: nation.map((row) => ({
         state: row.state,
