@@ -65,7 +65,7 @@ import {
   billById,
   memberChoiceOn,
 } from "../core2/modules/bodies-reads";
-import { seatsOfOffices } from "../core2/modules/offices";
+import { federalOffices, seatsOfOffices } from "../core2/modules/offices";
 import { districtWords } from "./race-words";
 
 const LEGISLATURE = "core2-legislature-v1";
@@ -1123,17 +1123,26 @@ export function billPageView(core: CoreState, billId: string, asId?: string) {
         (t) => memberKey(t) === bill.sponsorId,
       );
       if (!term) return null;
-      const office = officeById(api, term.officeId) as
-        { title?: string } | undefined;
+      // A member of Congress from a state this world has not loaded has no office
+      // rows here: the term names the chamber, and the office and its seat are read
+      // from that state's federal offices, without seating them (as in government.ts).
+      const held = officeById(api, term.officeId);
+      const entry = held
+        ? undefined
+        : federalOffices(term.identity.homeState, "", core.date).find(
+            (row) => `federal:${row.office.kind}` === term.officeId,
+          );
+      const office = held ?? entry?.office;
+      if (!office)
+        throw new Error(`No office for the sponsor's term ${term.id}.`);
+      const seats = held
+        ? seatsOfOffices(api, [held]).map((row) => row.seat)
+        : entry!.seats;
       return (
         [
-          office?.title,
+          office.title,
           districtWords(
-            seatsOfOffices(api, [
-              officeById(api, term.officeId) as Parameters<
-                typeof seatsOfOffices
-              >[1][number],
-            ]).find((row) => row.seat.id === term.seatId)?.seat.district,
+            seats.find((seat) => seat.id === term.seatId)?.district,
           ),
         ]
           .filter(Boolean)

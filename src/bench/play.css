@@ -3094,10 +3094,11 @@ body:not(.dev) .dev-only {
   display: grid;
   gap: 6px;
 }
-/* A duty's answers sit side by side, each as wide as its words. */
+/* A duty's answers sit side by side, each as wide as its words, and take a
+   second row where the panel is not wide enough for them all. */
 #desk .acts {
-  grid-auto-flow: column;
-  grid-auto-columns: max-content;
+  display: flex;
+  flex-wrap: wrap;
 }
 /* A day with more duties than the panel is tall (a chair of nine committees): each is one row, its
    name and its answers, and the panel is as wide as the longest. */
@@ -8096,6 +8097,49 @@ body.color-blind .meeting-member.vote-abstain {
   }
 }
 
+/* ---- Who carries an executive's bill (ui/ask-member.mjs) ---- */
+.ask-member h3 {
+  margin: 0 0 12px;
+  font: 600 var(--t-h3) var(--ui);
+  color: var(--cream);
+}
+.ask-people {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 10px 14px;
+  max-height: calc(var(--vh) - 260px);
+  overflow-y: auto;
+}
+#sheet-body .ask-person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  width: 140px;
+  height: auto;
+  margin: 0;
+  padding: 8px 4px;
+  text-align: center;
+  font: var(--t-read) var(--ui);
+}
+.ask-person strong {
+  font-weight: 600;
+}
+.ask-person span {
+  font: var(--t-label) var(--ui);
+  color: var(--gold);
+}
+.ask-person:hover span {
+  color: inherit;
+}
+.ask-person .headshot {
+  width: 72px;
+  height: 72px;
+  flex: none;
+}
+
 /* ---- Saved games (ui/saves-screen.mjs) ---- */
 #game:has(#sheet.options-sheet:not([hidden]))
   :is(#front, #front-continue-bust) {
@@ -9949,6 +9993,8 @@ body.less-motion *::after {
 }
 #sheet-body .bill-reading .board-cols > .mx3col {
   max-height: none;
+  min-width: 0;
+  overflow: visible;
   overflow-wrap: anywhere;
 }
 .bill-reading .sec {
@@ -10068,10 +10114,26 @@ body.less-motion *::after {
   color: var(--gold);
   font-size: 17px;
 }
-/* A column longer than the page scrolls in itself; nothing is cut off. */
-#sheet-body .bill-reading .board-cols > .mx3col {
-  min-height: 0;
-  overflow-y: auto;
+/* An opened bill longer than the panel has one scrollbar, for the whole page:
+   its columns stand at their own heights and none scrolls by itself. */
+.bill-reading .roster-page {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(214, 189, 132, 0.55) transparent;
+}
+#sheet-body .bill-reading .roster-page > .bill-board,
+#sheet-body .bill-reading .bill-board > .board-cols {
+  flex: 0 0 auto;
+  grid-template-rows: auto;
+  align-items: start;
+}
+/* Today's amount and the bill's share the narrow column they stand in. */
+.bill-reading .bill-compare {
+  gap: 8px;
+}
+.bill-reading .bill-compare-cell {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 8px;
 }
 /* An opened bill is as tall as what is on it. */
 #sheet:has(.bill-reading) #sheet-body,
@@ -12383,7 +12445,8 @@ body.less-motion *::after {
   grid-template-rows: minmax(28%, max-content) minmax(0, 1fr);
 }
 .parties-screen .party-info {
-  grid-template-rows: minmax(min-content, 1.25fr) minmax(0, 1fr);
+  /* The meeting panel is never shorter than what it holds. */
+  grid-template-rows: minmax(0, 1.25fr) minmax(max-content, 1fr);
 }
 @media (max-height: 850px) {
   .parties-screen .party-positions.party-positions h3 {
@@ -13263,4 +13326,123 @@ body.less-motion *::after {
   text-transform: none;
   letter-spacing: 0;
   font-size: 19px;
+}
+
+/* Later's one button for the next dates, at the foot, on the right. */
+#sheet-body .calendar-key .week-next-dates {
+  margin-left: auto;
+}
+
+/* Options sits over the side menu and the date card, from a room or a conversation. */
+#game #sheet.options-sheet {
+  z-index: 50;
+}
+/* An office tab with nothing in it says so. */
+#sheet-body .yo .yo-none {
+  padding: 24px 18px;
+  font: 500 18px/24px var(--ui);
+  color: var(--cream);
+}
+/* Government: nothing under 15 pixels, one size across a row, and long names take a second line. */
+#sheet-body
+  .government-screen
+  :is(
+    .gov-pos-item,
+    .gov-pos-item *,
+    .gov-subhead,
+    .gov-band-sub,
+    .gov-band-note,
+    .gov-exec-party,
+    .gov-exec-meta,
+    .gov-exec-meta *,
+    .gov-exec-age,
+    .gov-vp-role,
+    .gov-person-role,
+    .gov-person-party,
+    .gov-see-all,
+    .member-line
+  ),
+#sheet-body .government-screen .gov-council-member .member-name,
+#sheet-body .government-screen .gov-chamber-person .member-name,
+#sheet-body .government-screen .gov-vp-card .member-name {
+  font-size: 15px;
+  line-height: 1.2;
+}
+#sheet-body .government-screen :is(.gov-vote-row, .gov-vote-row *) {
+  font-size: 16px;
+  line-height: 1.2;
+}
+#sheet-body .government-screen :is(.gov-upcoming-row, .gov-upcoming-row *) {
+  font-size: 16px;
+  line-height: 1.25;
+}
+#sheet-body .government-screen .gov-upcoming-text {
+  overflow: visible;
+  white-space: normal;
+  text-overflow: clip;
+}
+#sheet-body .government-screen .gov-exec-party.party-none {
+  color: var(--cream);
+}
+#sheet-body
+  .government-screen
+  .gov-council-member
+  :is(.member-name, .member-line) {
+  align-self: stretch;
+  text-align: center;
+}
+/* A short window: the band headings set closer, so every band fits above the place buttons; where
+   a government has more to say than that, the bands scroll and never spill over the buttons. */
+@media (max-height: 760px) {
+  .government-screen .gov-bands {
+    min-height: 0;
+    overflow-y: auto;
+  }
+  #sheet-body
+    .government-screen
+    :is(.gov-band-council, .gov-band-chamber)
+    .gov-band-title {
+    font-size: 19px;
+    line-height: 1.15;
+  }
+  #sheet-body
+    .government-screen
+    :is(.gov-band-council, .gov-band-chamber)
+    .gov-see-all {
+    margin-top: 0;
+  }
+}
+/* An open page sits over the day's question; the card is where it was once the page closes. */
+#game.sheet-open #desk {
+  visibility: hidden;
+}
+
+/* Travel with nowhere to go (ui/travel-screen.mjs). */
+.travel-nothing {
+  margin: 0;
+  padding: 24px 0;
+  text-align: center;
+}
+
+/* Parties on a short screen: the seats and meeting panels keep every row. */
+@media (max-height: 760px) {
+  #sheet-body .parties-screen :is(.party-seats, .party-next, .party-positions) {
+    padding-block: 6px;
+    gap: 4px;
+  }
+  #sheet-body .parties-screen .party-next {
+    gap: 4px;
+  }
+  #sheet-body .parties-screen .party-positions {
+    overflow: auto;
+  }
+}
+
+/* ---- Talk box: a speaker's title on its own line under the name ---- */
+#talk-name[data-title]:not([data-title=""])::after {
+  content: attr(data-title);
+  display: block;
+  font: 500 var(--t-label) var(--ui);
+  letter-spacing: normal;
+  color: var(--text-2);
 }

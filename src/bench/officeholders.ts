@@ -1,6 +1,7 @@
 // Advanced start: every person who holds an office the world runs (the
 // town's, its state's and the federal ones), read from the offices module's
 // serving terms, for the "play as" picker.
+import { shownParty } from "./shown-party";
 import { governmentProperName } from "../core2/government-proper-name";
 import { coreAPI } from "../core2/state";
 import {
@@ -35,7 +36,7 @@ export function officeholders(core: CoreState) {
           personId,
           termId: term.id,
           name: `${term.identity.givenName} ${term.identity.familyName}`,
-          party: term.party,
+          party: shownParty(api, term),
           title: office.title,
           level: office.level ?? "local",
           // The government by its place record's proper name ("City of McCall").

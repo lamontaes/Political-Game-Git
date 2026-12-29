@@ -987,8 +987,6 @@
   "calendar": {
     "today": "Today",
     "later": "Later",
-    "earlierDays": "Earlier days",
-    "laterDays": "Later days",
     "upcoming": "Coming up",
     "advance": "Go to this day",
     "attend": "Attend",
@@ -2508,6 +2506,7 @@
     "promised": "promised"
   },
   "writing": {
+    "percentWord": "percent",
     "file": "File it",
     "raise": "Raise",
     "lower": "Lower",
@@ -2528,7 +2527,6 @@
     "yesSoFar": "Yes so far",
     "noSoFar": "No so far",
     "haventSaid": "Haven't said",
-    "byYear": "{value} by {year}",
-    "noChange": ""
+    "byYear": "{value} by {year}"
   }
 }

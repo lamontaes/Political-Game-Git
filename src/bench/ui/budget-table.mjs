@@ -3,7 +3,7 @@
 // hand being raised or cut. It writes only the executive's priority for a line.
 import { el } from "./dom.mjs";
 import { makeButton } from "./button.mjs";
-import { budgetMoney } from "./budget-money.mjs";
+import { budgetMoney, budgetMoneyPair } from "./budget-money.mjs";
 
 const SCALE = { thousand: 1e3, million: 1e6, billion: 1e9, trillion: 1e12 };
 
@@ -98,10 +98,9 @@ export function budgetTable({ controls, stamp, load, write, leave }) {
         "span",
         { className: "bt-amount" },
         ...(change
-          ? [
-              el("s", { textContent: money(row.minor) }),
-              el("span", { textContent: money(row.minor + change) }),
-            ]
+          ? budgetMoneyPair(row.minor, row.minor + change, gov.level).map(
+              (textContent, at) => el(at ? "span" : "s", { textContent }),
+            )
           : [el("span", { textContent: money(row.minor) })]),
       ),
       ...(before === undefined
@@ -238,7 +237,7 @@ export function budgetTable({ controls, stamp, load, write, leave }) {
     return el(
       "div",
       { className: "bt-result" },
-      figure(words.wouldBe, money(would)),
+      figure(words.wouldBe, budgetMoneyPair(row.minor, would, gov.level)[1]),
       ...(before && Math.abs(more) >= 0.05
         ? [
             figure(

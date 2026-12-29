@@ -27,6 +27,7 @@ import {
   termOnSeat,
 } from "../core2/modules/offices";
 import { chamberLabel } from "./chamber-label";
+import { shownParty } from "./shown-party";
 import {
   bodyRow,
   floorCountOf,
@@ -123,10 +124,10 @@ type Office = {
  * so not among the members the page lists.
  */
 function leaderParty(api: Api, row: { id: string; officeId: string }) {
-  return (
-    seatedIn(api, row.officeId).find((term) => memberKey(term) === row.id)
-      ?.party ?? null
+  const term = seatedIn(api, row.officeId).find(
+    (term) => memberKey(term) === row.id,
   );
+  return term ? shownParty(api, term) : null;
 }
 
 type SeatRow = {
@@ -252,7 +253,9 @@ function nationalCongressCounts(api: Api, kind: string) {
         const atLargeId = seatId.replace(/:01$/, ":at-large");
         const real = termOnSeat(api, seatId) ?? termOnSeat(api, atLargeId);
         const won = worldSeatParty(api, seatId);
-        const party = real?.party ?? partyName(won?.party ?? rosterParty);
+        const party = real
+          ? shownParty(api, real)
+          : partyName(won?.party ?? rosterParty);
         total += 1;
         if (party) counts.set(party, (counts.get(party) ?? 0) + 1);
       });
@@ -424,7 +427,7 @@ function memberOf(
     seatId: row.seat.id,
     district: row.seat.district,
     name: `${holder.identity.givenName} ${holder.identity.familyName}`,
-    party: holder.party ?? null,
+    party: shownParty(api, holder),
     serviceStart: holder.serviceStart ?? holder.startDate,
     own: ownSeats.has(row.seat.id),
     ...faceInfo,

@@ -11,7 +11,10 @@ function art(entry) {
     : [];
 }
 
-export function travelScreen({ entries, labels, onPerson }) {
+export function travelScreen({ entries, labels, nothing, onPerson }) {
+  // Nowhere to go: the panel says so and shrinks to fit.
+  if (!entries.length)
+    return [el("p", { className: "travel-nothing", textContent: nothing })];
   const groups = new Map();
   for (const e of entries) {
     if (!groups.has(e.group)) groups.set(e.group, []);
@@ -28,7 +31,6 @@ export function travelScreen({ entries, labels, onPerson }) {
     el("div", { className: "travel-left" }, grid, nav),
     preview,
   );
-  if (!entries.length) return [screen];
   let group = entries.find((e) => !e.filing)?.group ?? entries[0].group;
   let start = 0,
     request = 0;

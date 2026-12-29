@@ -583,6 +583,7 @@ function drawPartyTalk(room) {
  * the box by the face their card gave.
  */
 let talkFace;
+let talkTitle = "";
 /** Who you are talking to, when someone speaks; nobody while the narrator does. */
 let talkPersonId;
 // A call or a letter: the one who rings or writes is not in the room, so the strip
@@ -593,7 +594,7 @@ function drawTalkStrip() {
   const inRoom = here.people.some((p) => p.personId === talkPersonId);
   const speaker =
     talkPersonId && !inRoom && !talkApart && talkFace
-      ? [{ personId: talkPersonId, name, face: talkFace }]
+      ? [{ personId: talkPersonId, name, face: talkFace, role: talkTitle }]
       : [];
   const speaking = talkApart
     ? []
@@ -1952,6 +1953,8 @@ async function tableUntilLeft(governmentId) {
     table.ready.catch(reject);
   });
 }
+/** Set while the day's question waits: brings its card up to date when a page closes. */
+let recheckDesk = null;
 /**
  * The duties waiting on the player, each with the buttons the server names for it. A budget is put
  * on the table first, where its lines are set; leaving the table brings the answer.
@@ -1960,12 +1963,15 @@ function atOrders() {
   return new Promise((resolve, reject) => {
     const words = controls.orders;
     const opened = new Set();
+    let shown = "";
+    const waiting = (orders) => orders.map((item) => item.entryId).join();
     const toBooks = async (governmentId) => {
       show("desk", false);
       await tableUntilLeft(governmentId);
       draw(await api("/api/orders"));
     };
     const draw = (orders) => {
+      shown = waiting(orders);
       if (!orders.length) return finish();
       const books = orders.find(
         (item) => item.governmentId && !opened.has(item.entryId),
@@ -2050,8 +2056,15 @@ function atOrders() {
       );
     };
     const finish = () => {
+      recheckDesk = null;
       show("desk", false);
       resolve();
+    };
+    // A page can answer the same duty while the card waits under it.
+    recheckDesk = async () => {
+      if ($("desk").hidden) return;
+      const orders = await api("/api/orders");
+      if (waiting(orders) !== shown) draw(orders);
     };
     api("/api/orders").then(draw).catch(reject);
   });
@@ -2460,12 +2473,15 @@ $("continue").addEventListener("click", () =>
 // The scales toggled on: the whole set of choices turns false, each a different move.
 let lying = false;
 /** Who you are talking to: their name on the box, and their bust lit on the strip above it. */
-async function setWho(personId, name, apart = false) {
+async function setWho(personId, name, apart = false, title = "") {
   // The same speaker on the next part keeps their bust: no blink on a Continue.
   const same = Boolean(personId) && personId === talkPersonId && !apart;
   talkPersonId = personId;
   talkApart = apart;
   $("talk-name").textContent = name ?? "";
+  // Their office, on its own line under the name, never joined into it.
+  talkTitle = title;
+  $("talk-name").dataset.title = title;
   if (!same) talkFace = undefined;
   show("talk-who", Boolean(name));
   drawTalkStrip();
@@ -2820,7 +2836,7 @@ async function openFiling(filedWith, contestId) {
   setBackdrop(await api("/api/goto/counter-picture?" + query));
   showTalk(true);
   setScales({ available: false });
-  setWho(clerk?.id, clerk ? clerk.name + " · " + clerk.title : filedWith);
+  setWho(clerk?.id, clerk ? clerk.name : filedWith, false, clerk?.title);
   onContinue = undefined;
   const say = (text) => ({ text, speakerId: clerk?.id });
   const mine = (text) => ({ text, speakerId: me.id });
@@ -4681,6 +4697,7 @@ const sheets = {
           ...labels,
           fileForIt: controls.localRaces.fileForIt,
           more: controls.here.more,
+          moreDates: controls.politics.more,
         },
         onPerson: (cardId) => {
           closeSheet();
@@ -5190,6 +5207,7 @@ const sheets = {
     const home = await api("/api/goto/home");
     return travelScreen({
       labels,
+      nothing: controls.who.nothingYet,
       onPerson: (personId) => {
         closeSheet();
         showPerson({ personId });
@@ -6520,6 +6538,7 @@ function closeSheet() {
     b.classList.remove("active");
   show("sheet", false);
   $("game").classList.remove("sheet-open");
+  recheckDesk?.().catch(console.error);
 }
 /** x and Escape: a page opened inside a menu (Where I stand, inside Campaign) goes back to it; a menu closes. */
 function leaveSheet() {

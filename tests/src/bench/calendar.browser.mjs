@@ -62,10 +62,14 @@ try {
   const eachPage = async (see) => {
     for (let tab = 0; tab < 4; tab += 1) {
       await tabs.nth(tab).click();
+      const seen = new Set();
       for (;;) {
+        const next = page.locator(".week-next-dates");
+        const first = await rows.first().getAttribute("data-date");
+        if (seen.has(first)) break;
+        seen.add(first);
         await see();
-        const next = page.locator(".week-tabs .week-step").nth(1);
-        if (!(await next.count()) || (await next.isDisabled())) break;
+        if (!(await next.count())) break;
         await next.click();
       }
     }

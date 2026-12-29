@@ -9,15 +9,22 @@ export async function showDay(page, date) {
   const count = await tabs.count();
   for (let tab = 0; tab < count; tab += 1) {
     await tabs.nth(tab).click();
+    // Later's one button goes round its pages; stop once it is back at the first.
+    const seen = new Set();
     for (;;) {
       if (await row.count()) {
         if (!(await row.evaluate((e) => e.classList.contains("open"))))
           await row.locator(".week-date").click();
         return row;
       }
-      // Only Later pages on; its step is off at the last page.
-      const next = page.locator(".week-tabs .week-step").nth(1);
-      if (!(await next.count()) || (await next.isDisabled())) break;
+      const next = page.locator(".week-next-dates");
+      if (!(await next.count())) break;
+      const first = await page
+        .locator(".week-row")
+        .first()
+        .getAttribute("data-date");
+      if (seen.has(first)) break;
+      seen.add(first);
       await next.click();
     }
   }

@@ -1,4 +1,4 @@
-/* global process, URL, console, document, fetch, setTimeout */
+/* global process, URL, console, document, fetch, setTimeout, NodeFilter */
 // The bill stage (legislation mocks, Nov 8): a member drafts a bill, the dev route holds its
 // floor vote, and the bill's paper then shows the floor result by name: each chamber's yes and no,
 // every name that has a card opening it.
@@ -83,7 +83,12 @@ try {
       await page.locator("#talk-next").click();
     else if (await visible("talk-leave"))
       await page.locator("#talk-leave").click();
-    else if (await visible("continue")) await page.locator("#continue").click();
+    // Look and press in one step: the button can close between the two.
+    else if (await visible("continue"))
+      await page.evaluate(() => {
+        const next = document.getElementById("continue");
+        if (next?.offsetParent) next.click();
+      });
     else if (!(await page.locator("#week").isDisabled())) break;
     await page.waitForTimeout(800);
   }
@@ -109,36 +114,55 @@ try {
   if (await draftTab.isVisible()) await draftTab.click();
   // Writing a bill opens from the board: a list of subjects beside the chosen one's page.
   await page.locator('.office-board [data-act="write-a-bill"]').first().click();
-  await page.locator(".draft-card .pick").first().waitFor();
+  // The new-bill page shows the law by subject: the measure is chosen there, and
+  // its button opens the draft on it.
+  await page.locator(".bill-start-measure").first().waitFor();
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/draft-card.png` });
   const chosen = await page.evaluate(async () => {
-    const rows = [...document.querySelectorAll(".draft-card .pick")];
-    const allowed = rows.filter(
-      (o) =>
-        o.dataset.value.startsWith("series:") &&
-        !/Not a power|preempts|levy no|restricts|bars/i.test(o.textContent),
-    );
+    const pause = () => new Promise((done) => setTimeout(done, 100));
+    const allowed = [];
+    for (const category of document.querySelectorAll(".bill-start-cat")) {
+      category.click();
+      await pause();
+      for (const row of document.querySelectorAll(".bill-start-measure"))
+        if (row.dataset.value.startsWith("series:") && !row.dataset.blocked)
+          allowed.push({
+            category: category.dataset.category,
+            value: row.dataset.value,
+            issue: row.querySelector(".bill-start-measure-name").textContent,
+            status: row.querySelector(".bill-start-measure-status").textContent,
+          });
+    }
     // The sales tax where the body may draft it (the case the merger found), else the first issue with
     // an amount in force today: staff redraft a section against the law in force, so one that is not set has nothing to redraft.
-    // A row carries what is in force today as its aside.
-    const todayOf = (option) => option.querySelector("span")?.textContent ?? "";
     const ordered = [
-      ...allowed.filter((o) => /Sales tax rate/i.test(o.textContent)),
-      ...allowed.filter((o) => !/Sales tax rate/i.test(o.textContent)),
+      ...allowed.filter((o) => /Sales tax rate/i.test(o.issue)),
+      ...allowed.filter((o) => !/Sales tax rate/i.test(o.issue)),
     ];
-    const option = ordered.find(
-      (o) => todayOf(o) && !/not set/i.test(todayOf(o)),
-    );
+    const option = ordered.find((o) => o.status && !/not set/i.test(o.status));
     // No subject with a law in force is named, never drafted around: the
     // redraft below needs one, and a body with none is a finding about the place.
-    if (!option)
-      return { none: allowed.map((o) => o.querySelector("b").textContent) };
-    option.click();
-    await new Promise((done) => setTimeout(done, 100));
+    if (!option) return { none: allowed.map((o) => o.issue) };
+    document
+      .querySelector(`.bill-start-cat[data-category="${option.category}"]`)
+      .click();
+    await pause();
+    document
+      .querySelector(`.bill-start-measure[data-value="${option.value}"]`)
+      .click();
+    await pause();
+    document.querySelector('[data-testid="bill-start-write"]').click();
+    for (
+      let i = 0;
+      i < 100 && !document.querySelector(".draft-card .writing-figure strong");
+      i++
+    )
+      await pause();
     return {
-      issue: option.querySelector("b").textContent,
-      today: document.querySelector(".draft-today").textContent,
-      unit: document.querySelector(".draft-unit").textContent,
+      issue: option.issue,
+      // What is in force now is the first figure under what it would do.
+      today: document.querySelector(".draft-card .writing-figure strong")
+        ?.textContent,
     };
   });
   assert.ok(
@@ -147,32 +171,63 @@ try {
   );
   console.log("draft card:", chosen);
   assert.ok(chosen.today, "the draft card shows nothing in force today");
-  await page.locator(".draft-card").getByLabel("The new amount").fill("2");
+  // The amount is pressed inside the bill's own sentence, then typed.
+  await page.locator(".draft-card .writing-clause .draft-lit").first().click();
+  const typed = page.locator(".draft-card .draft-type");
+  await typed.fill("2");
+  await typed.press("Enter");
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/draft-card-filled.png` });
-  await page
-    .locator(".draft-card button", { hasText: /^Draft$/ })
-    .first()
-    .click();
+  // Civic terms are underlined where the player reads them (the inline glossary).
+  await page.locator(".draft-card [data-term-key]").first().waitFor();
+  await page.locator(".draft-card .writing-actions button.primary").click();
   await page.waitForTimeout(2500);
+  // Filing answers with the new bill, its number first. The bills you carry are
+  // listed on the office's My record tab, older ones too, so pick it by number.
+  const filed = page.locator("#sheet-body", { hasText: / · Drafted/ });
+  await filed.waitFor();
+  const number = (await filed.innerText()).split(" · ")[0].trim();
+  const readMyBill = async () => {
+    await page.getByTestId("office-tab-record").click();
+    await page
+      .locator("#sheet-body .yo-record", {
+        has: page.locator("b", { hasText: `${number} ·` }),
+      })
+      .getByRole("button", { name: "Read the bill" })
+      .click();
+  };
   // Open the paper once to learn the bill's id from the request, then hold the vote.
   const asked = page.waitForRequest((r) =>
     r.url().includes("/api/bill?billId="),
   );
-  await page
-    .locator("#sheet-body button", { hasText: /Read the bill/ })
-    .first()
-    .click();
+  await readMyBill();
   const billId = new URL((await asked).url()).searchParams.get("billId");
   assert.ok(billId, "the paper names its bill");
   await page.locator(".bill-doc").waitFor();
-  // The paper's civic terms are marked wherever they appear (the inline glossary): each opens its definition.
-  const terms = await page.evaluate(() =>
-    [...document.querySelectorAll(".bill-doc [data-term-key]")].map((n) =>
-      n.getAttribute("data-term-key"),
-    ),
-  );
+  // Any civic term in the paper's own words is marked too (names, offices and field
+  // labels are not prose). A bill's wording may hold none, so this counts the misses.
+  await page.waitForTimeout(500);
+  const terms = await page.evaluate(async () => {
+    const rows = await (await fetch("/api/guide?q=")).json();
+    const words = rows.map((row) => row.term.toLowerCase());
+    const doc = document.querySelector(".bill-doc");
+    const walker = document.createTreeWalker(doc, NodeFilter.SHOW_TEXT);
+    const unmarked = [];
+    while (walker.nextNode()) {
+      const at = walker.currentNode.parentElement;
+      if (at.closest("button, [data-no-terms], [data-term-key]")) continue;
+      const text = walker.currentNode.nodeValue.toLowerCase();
+      for (const word of words)
+        if (new RegExp(`\\b${word}\\b`).test(text)) unmarked.push(word);
+    }
+    return {
+      marked: [...doc.querySelectorAll("[data-term-key]")].map((n) =>
+        n.getAttribute("data-term-key"),
+      ),
+      unmarked,
+    };
+  });
   console.log("paper terms:", JSON.stringify(terms));
-  assert.ok(terms.length > 0, "the paper marks its civic terms");
+  assert.deepEqual(terms.unmarked, [], "the paper marks its civic terms");
   // Colleagues tell the player where they stand (dev mode records it as a conversation does); the paper
   // then carries what members told the player and the aide's estimate, in words and marked as able to be wrong.
   const told = await page.evaluate(async (id) => {
@@ -229,10 +284,7 @@ try {
   // Back to the seat by its tab (a menu has no Back), and open the paper again: it now says what the aide expects.
   await page.locator('#sheet-tabs .tab[aria-pressed="true"]').click();
   await page.waitForTimeout(800);
-  await page
-    .locator("#sheet-body button", { hasText: /Read the bill/ })
-    .first()
-    .click();
+  await readMyBill();
   await page.locator(".bill-doc").waitFor();
   const paperAfter = await page.locator("#sheet-body").innerText();
   console.log("aide on the paper:", /aide/i.test(paperAfter));
@@ -298,10 +350,9 @@ try {
   // Back to the seat by its tab, and open the paper again: the floor now has a result by name.
   await page.locator('#sheet-tabs .tab[aria-pressed="true"]').click();
   await page.waitForTimeout(800);
-  await page
-    .locator("#sheet-body button", { hasText: /Read the bill/ })
-    .first()
-    .click();
+  await readMyBill();
+  // The names each way open under the bill.
+  await page.getByRole("button", { name: "How each member voted" }).click();
   await page.locator(".stage-chamber").first().waitFor();
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/bill-stage.png` });
   const floor = await page.evaluate(() =>
@@ -325,10 +376,18 @@ try {
     "each chamber names its counts and members",
   );
   // Following: the Bills tab lists the bill with where it stands and how your members voted.
+  // A prompt for the day sits over the sheet's tabs; answer it first, as a player would.
+  const pass = page
+    .locator("#desk")
+    .getByRole("button", { name: "Let it pass" });
+  if (await pass.isVisible()) await pass.click();
   await page
     .locator("#sheet-tabs")
     .getByRole("button", { name: "Bills", exact: true })
     .click();
+  // A sitting member lands on the new-bill page; the list is its Pending bills tab.
+  const pending = page.getByTestId("bills-pending");
+  await pending.click();
   // Each bill before the town, the state or Congress is a row in the list; a world with none says so.
   await page
     .locator(".roster-screen.bills .roster-row, #sheet-body .sec")
