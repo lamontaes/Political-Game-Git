@@ -90,17 +90,31 @@ function selectedProgram(gov, row, side, controls, setPriority) {
   hero.append(facts);
   illustrate(hero, row.line, side === "revenue" ? gov.level : undefined);
   const ledger = pane("entries");
+  const entry = (minor) => budgetMoney(minor, gov.level, { entry: true });
+  const sheet = side === "spending" && gov.jobsByLine?.[row.line];
+  if (sheet) {
+    for (const job of sheet.jobs)
+      ledger.append(
+        typedRow(
+          job.heads > 1 ? `${job.title}, ${job.heads}` : job.title,
+          entry(job.minor),
+        ),
+      );
+    ledger.append(
+      typedRow(controls.politics.everythingElse, entry(sheet.restMinor)),
+    );
+  }
   const prior = gov.prior?.[side]?.find((item) => item.line === row.line);
   if (side === "revenue" && row.line === "chargesAndFees") {
     for (const fee of gov.serviceFees)
       ledger.append(typedRow(fee.name, money(fee.yearlyMinor)));
   }
   ledger.append(typedRow(controls.budgetStrips.total, money(row.minor)));
-  if (row.askedMinor != null)
+  if (row.askedMinor != null && row.askedMinor !== row.minor)
     ledger.append(typedRow(controls.budgetStrips.asked, money(row.askedMinor)));
   if (prior)
     ledger.append(typedRow(controls.bill.lastYear, money(prior.minor)));
-  if (side === "spending") {
+  if (side === "spending" && !sheet) {
     const entries = gov.transactionsByLine?.[row.line] ?? [];
     if (entries.length) {
       const payments = el(
@@ -108,12 +122,12 @@ function selectedProgram(gov, row, side, controls, setPriority) {
         { open: true, className: "budget-payments" },
         label("summary", controls.politics.paidOut),
       );
-      for (const entry of entries)
+      for (const paid of entries)
         payments.append(
           typedRow(
-            entry.payeeName,
-            moneyWords(entry.amountMinor),
-            dateWords(entry.date),
+            paid.payeeName,
+            entry(paid.amountMinor),
+            dateWords(paid.date),
           ),
         );
       ledger.append(payments);
@@ -203,9 +217,7 @@ function summary(gov, controls, showLeader) {
   const tally = latest.adoptedBy?.tallies ?? [];
   if (executive || tally.length) {
     const author = pane("author");
-    // Only a budget passed in play was put forward by whoever now holds the office.
     if (executive) {
-      if (tally.length) author.append(label("h4", words.proposedBy));
       const button = makeButton({ className: "budget-leader" });
       if (executive.face)
         button.append(face(executive.face, { shape: "bust-small" }));

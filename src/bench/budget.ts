@@ -25,8 +25,12 @@ import { policyNames } from "./words";
 import {
   debtBalanceMinor,
   federalDebtOf,
+  employerGovernment,
   lineForPost,
+  treasuryParameter,
 } from "../core2/budgets-treasury";
+import { countedJobHeads, countedJobsOf } from "../core2/counted-job-heads";
+import { jobTitleSaid } from "../core2/person-work";
 import { facePlace, holderFace } from "./government";
 import type { CoreState } from "../core2/types";
 import lineNames from "../core2/data/budgets/line-names.json" with { type: "json" };
@@ -346,6 +350,63 @@ function spendingReceipts(
   return latestReceipts;
 }
 
+/** A department's largest kinds of job named on its sheet; the rest are one row. */
+const JOBS_LISTED = 3;
+
+type JobRow = { title: string; heads: number; minor: number };
+
+/**
+ * Who each government employs, by budget line and job title: how many hold the
+ * job and a year of their pay. Read from the open jobs (the people held as full
+ * records) and the counted ones (everyone else).
+ */
+function staffOf(core: CoreState) {
+  const api = coreAPI(core);
+  const byGovernment = new Map<string, Map<string, Map<string, JobRow>>>();
+  const days = treasuryParameter("daysPerYear");
+  for (const org of core.organizations.values()) {
+    const gov = employerGovernment(api, org.id);
+    if (!gov) continue;
+    const lines = byGovernment.get(gov.id) ?? new Map();
+    byGovernment.set(gov.id, lines);
+    const add = (
+      job: Parameters<typeof jobTitleSaid>[1] & {
+        readonly id: string;
+        readonly wageDailyMinor: number;
+      },
+      heads: number,
+    ) => {
+      const line = lineForPost(gov.level, job.id, org.classification);
+      const titles = lines.get(line) ?? new Map<string, JobRow>();
+      lines.set(line, titles);
+      const title = jobTitleSaid(core, job);
+      const row = titles.get(title) ?? { title, heads: 0, minor: 0 };
+      row.heads += heads;
+      row.minor += Math.round(job.wageDailyMinor * days * heads);
+      titles.set(title, row);
+    };
+    for (const jobId of core.finance.jobsByOrganization.get(org.id) ?? []) {
+      const job = core.jobs.get(jobId);
+      if (job && job.endsAt === undefined) add(job, 1);
+    }
+    for (const job of countedJobsOf(core, org.id))
+      add(job, countedJobHeads(core, job));
+  }
+  return byGovernment;
+}
+
+/**
+ * One line's sheet: its largest jobs and what is left of the line after them.
+ * Where the pay on record is more than the line, there is no sheet to add up.
+ */
+function jobSheet(titles: ReadonlyMap<string, JobRow>, lineMinor: number) {
+  const jobs = [...titles.values()]
+    .sort((a, b) => b.minor - a.minor || a.title.localeCompare(b.title))
+    .slice(0, JOBS_LISTED);
+  const restMinor = lineMinor - jobs.reduce((sum, job) => sum + job.minor, 0);
+  return restMinor < 0 ? undefined : { jobs, restMinor };
+}
+
 /** Every government over the town, its latest budget, and the player's taxes. */
 export function budgetView(core: CoreState, personId: string) {
   if (!core.modules.has("core2-budgets-v1"))
@@ -361,6 +422,7 @@ export function budgetView(core: CoreState, personId: string) {
     }
   const home = core.people.get(personId as never)?.placeId;
   const names = policyNames();
+  const staff = staffOf(core);
   return {
     // The town's own books: the government whose jurisdiction is the place the person lives in
     // (its city, or the county that runs a town with no city government), never another town's.
@@ -396,6 +458,15 @@ export function budgetView(core: CoreState, personId: string) {
         youAreExecutive: executive.has(gov.id),
         priorities: budgetPriorities(api, gov.id),
         books: booksOf(core, gov.organizationId),
+        jobsByLine: Object.fromEntries(
+          Object.entries(latest?.spendingMinor ?? {}).flatMap(
+            ([line, minor]) => {
+              const titles = staff.get(gov.id)?.get(line);
+              const sheet = titles && jobSheet(titles, minor);
+              return sheet ? [[line, sheet]] : [];
+            },
+          ),
+        ),
         departmentGroups:
           latest &&
           departmentGroups(sorted(latest.spendingMinor), prior, gov.level),

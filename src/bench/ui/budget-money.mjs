@@ -11,12 +11,14 @@ const compact = (digits) =>
   });
 const billions = compact(2);
 const millions = compact(0);
+// A payment or a job's pay keeps one decimal of a million: "$15.4 million".
+const millionsAndTenth = compact(1);
 
-export function budgetMoney(minor, level) {
+export function budgetMoney(minor, level, { entry = false } = {}) {
   const dollars = Math.round(Math.abs(minor) / 100);
   const sign = minor < 0 && dollars > 0 ? "−" : "";
   if (dollars >= 1e9) return `${sign}$${billions.format(dollars)}`;
   if (dollars >= 1e6 && (level === "state" || level === "federal"))
-    return `${sign}$${millions.format(dollars)}`;
+    return `${sign}$${(entry ? millionsAndTenth : millions).format(dollars)}`;
   return `${sign}$${whole.format(dollars)}`;
 }
