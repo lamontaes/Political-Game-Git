@@ -3872,7 +3872,8 @@ const sheets = {
             },
           ],
           spending: Object.entries(row.campaign.spentByKind ?? {})
-            .filter(([, minor]) => minor > 0)
+            // Under half a dollar would print as nothing spent.
+            .filter(([, minor]) => minor >= 50)
             .sort((a, b) => b[1] - a[1])
             .map(([kind, minor]) => ({
               label: controls.campaignActs[kind] ?? words(kind),
@@ -3888,13 +3889,17 @@ const sheets = {
             },
           })),
           others: row.donors.others
-            ? labels.others
+            ? (row.donors.others === 1 ? labels.otherOne : labels.others)
                 .replace("{n}", row.donors.others)
                 .replace("{sum}", dollars(row.donors.othersMinor))
             : "",
           steps: labels.contributeSteps.map((minor) => ({
             text: dollars(minor),
             disabled: minor > row.prices.ownMinor,
+            why: controls.campaignBoard.have.replace(
+              "{amount}",
+              dollars(row.prices.ownMinor),
+            ),
             onclick: () => give(minor),
           })),
           contributed: row.donors.ownMinor

@@ -3,7 +3,8 @@ import { bankDeposit, personOutflowsForMonth } from "../core2/budgets-treasury";
 import { addDays, makeIsoDate } from "../core2/kernel/dates";
 import { HOUSING_MODULE_ID } from "../core2/modules/housing";
 import { BUDGETS_MODULE_ID, withholdingOf } from "../core2/modules/budgets";
-import { jobTitleSaid } from "../core2/person-work";
+import { jobTitleSaid, workHeld } from "../core2/person-work";
+import { officeById, servingTermsOf } from "../core2/modules/offices";
 import { backdropFor, homeOf, workplaceOf } from "./scene";
 import {
   bankBookRows,
@@ -102,16 +103,20 @@ export function bankView(core: CoreState, personId: string) {
         cashMinor: Number(row.cashMinor),
       })),
   };
-  const person_ = (id: string) => core.people.get(id)!;
+  // The job someone holds, here or where they live, is what pays them; with
+  // none, the office they serve in is what they do.
   const workOf = (id: string) => {
-    const jobId = person_(id).jobId;
-    const job = jobId ? core.jobs.get(jobId) : undefined;
-    return job
-      ? {
-          title: jobTitleSaid(core, job),
-          employer: core.organizations.get(job.organizationId)?.name,
-        }
-      : null;
+    const held = workHeld(core, id);
+    const job = held?.jobId ? core.jobs.get(held.jobId) : undefined;
+    if (job)
+      return {
+        title: jobTitleSaid(core, job),
+        employer: core.organizations.get(job.organizationId)?.name,
+      };
+    const [term] = servingTermsOf(api, id);
+    const office = term && officeById(api, term.officeId);
+    const title = office?.title ?? held?.title;
+    return title ? { title, employer: undefined } : null;
   };
   // Where last month's money went, by the ledger's reason: every transfer the
   // household's members paid in the month just closed, as the accounts engine
@@ -139,18 +144,18 @@ export function bankView(core: CoreState, personId: string) {
       spending.set(out.reasonKey, line);
     }
   // Everyone in the house who earns, by their paychecks' own records: what
-  // the month of each one's latest payday brought home after withholding, so
-  // somebody who has just started counts. The player's own first.
+  // they brought home after withholding in the month just closed, the one the
+  // spending is read from, or, for someone who has just started, in the month
+  // of their first payday. The player's own first.
   const earners = core.modules.has(BUDGETS_MODULE_ID)
     ? [...members]
         .sort((a, b) => Number(b!.id === personId) - Number(a!.id === personId))
         .flatMap((member) => {
           const paid = withholdingOf(api, member!.id);
-          const month = paid.reduce(
-            (latest, row) =>
-              row.date.slice(0, 7) > latest ? row.date.slice(0, 7) : latest,
-            "",
-          );
+          const months = paid.map((row) => row.date.slice(0, 7));
+          const month = months.includes(closedMonth)
+            ? closedMonth
+            : months.reduce((a, b) => (b > a ? b : a), "");
           // Nobody who has had no payday since the closed month began.
           if (month < closedMonth) return [];
           const takeHomeMinor = paid

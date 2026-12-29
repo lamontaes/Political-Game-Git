@@ -1351,6 +1351,7 @@
     "spending": "Spending",
     "donors": "Donors",
     "others": "And {n} others, {sum} together",
+    "otherOne": "And 1 other, {sum}",
     "askForMoney": "Ask for money",
     "forOffice": "{name} for {office}"
   },

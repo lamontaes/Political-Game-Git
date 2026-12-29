@@ -93,6 +93,9 @@
   --panel-tint: rgba(14, 13, 11, 0.42);
   --panel-tint-inset: 4px;
   --panel-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+  /* A column's faint ground on a dark panel, and the shade under words on a painting. */
+  --wash: rgb(255 255 255 / 5%);
+  --shade: rgb(22 18 14 / 92%);
   /* Hover everywhere: a soft fill, a frame that is brightest mid-side and gone
      before the corners, and a warm halo around and inside. */
   --halo-fill: rgba(255, 248, 230, 0.07);
@@ -4252,12 +4255,6 @@ body:not(.dev) .dev-only {
 
 /* ---- Money (on framed plates): the cash large, each month's
    review as columns, where last month went as a ring with its key ---- */
-.money-figure {
-  font: 900 var(--t-fluid-40-64-0044) / 1.05 var(--name);
-  color: var(--brass-hi);
-  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.6);
-  margin: 2px 0 10px;
-}
 /* Columns side by side: each amount over its column, the month under it. */
 /* A ring of the parts of a whole, the whole in its middle, the key beside it. */
 /* The kit's chart colors, in order: muted, never navy. */
@@ -5472,7 +5469,7 @@ body:not(.dev) .dev-only {
   gap: 12px;
   min-width: 0;
   padding: 16px 20px;
-  background: rgb(255 255 255 / 5%);
+  background: var(--wash);
 }
 .money-page.campaigning > .money-account {
   grid-row: 1 / span 2;
@@ -5562,7 +5559,7 @@ body:not(.dev) .dev-only {
   flex-direction: column;
   gap: 4px;
   padding: 40px 20px 14px;
-  background: linear-gradient(transparent, rgb(22 18 14 / 92%) 40%);
+  background: linear-gradient(transparent, var(--shade) 40%);
 }
 .money-tile-words span {
   color: var(--muted);
@@ -5583,6 +5580,12 @@ body:not(.dev) .dev-only {
   justify-content: space-between;
   gap: 16px;
   margin-top: auto;
+}
+
+.strip-board .dotrows .dotrow {
+  font-family: var(--ui);
+  font-size: var(--t-ui);
+  text-transform: none;
 }
 
 /* News (Nov 8 play mock, pl-news): type on the dark panel, columns, a Briefs strip. */

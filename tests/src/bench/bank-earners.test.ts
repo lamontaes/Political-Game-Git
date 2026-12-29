@@ -1,6 +1,5 @@
 /**
- * The Money page's monthly budget counts everybody in the house who earns
- * (the owner's note on the Money drawing). In the played world, in places drawn
+ * The Money page's monthly budget counts everybody in the house who earns. In the played world, in places drawn
  * from all 56 on a seed nobody chose (BANK_EARNERS_SEED pins one).
  */
 import { randomBytes } from "node:crypto";
@@ -58,10 +57,10 @@ describe("the Money page's earners", () => {
         ).toEqual([...paid].sort());
         for (const earner of view.earners) {
           const rows = withholdingOf(api, earner.personId);
-          const month = rows
-            .map((row) => row.date.slice(0, 7))
-            .sort()
-            .at(-1)!;
+          const months = rows.map((row) => row.date.slice(0, 7)).sort();
+          const month = months.includes(view.closedMonth)
+            ? view.closedMonth
+            : months.at(-1)!;
           const gross = rows
             .filter((row) => row.date.startsWith(month))
             .reduce((total, row) => total + row.paidMinor, 0);

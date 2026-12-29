@@ -57,6 +57,7 @@ export function moneyScreen({
           ...campaign.steps.map((step, at) => {
             const node = button(step.text, `money-give-${at}`, step.onclick);
             node.disabled = step.disabled;
+            if (step.disabled) node.title = step.why;
             return node;
           }),
         ),
@@ -107,7 +108,10 @@ export function moneyScreen({
     ),
     section(
       "money-donors",
-      el("h3", { textContent: labels.donors }),
+      // Until somebody has given there is only the button.
+      ...(campaign.donors.length
+        ? [el("h3", { textContent: labels.donors })]
+        : []),
       el(
         "div",
         { className: "money-faces" },
