@@ -22,7 +22,12 @@ import {
   type FilingRow,
 } from "../core2/modules/elections";
 import { lawChain } from "../core2/modules/laws";
-import { pollingPlaceOf, resultOf, returnsOf } from "../core2/modules/voting";
+import {
+  pollingPlaceOf,
+  resultOf,
+  recountOf,
+  returnsOf,
+} from "../core2/modules/voting";
 import { corePlaceByJurisdictionId } from "../core2/place-lookup";
 import { coreAPI } from "../core2/state";
 import { addDays, makeIsoDate } from "../core2/kernel/dates";
@@ -355,19 +360,35 @@ export function electionNight(core: CoreState, personId: string) {
         value: race.mine.won ? controls.results.won : controls.results.lost,
       });
   }
-  // With one seat still being recounted, the player's own result is known if
-  // they hold a decided seat, or are too far back for the recount to reach.
+  // While a seat is being recounted, the player's own result is read from the
+  // records: a decided seat is theirs, or every seat has its count and no open
+  // recount names them.
   if (!race.settled && race.mine && race.seats > 1) {
     const own = final.find((row) => row.mine);
-    const open = final
-      .filter((row) => !row.won)
-      .sort((a, b) => b.votes - a.votes);
-    const out = own && open[1] && own.votes < open[1].votes;
-    if (own?.won || out)
+    const ids = group(race);
+    const out =
+      own &&
+      ids.every((id) => {
+        const count = resultOf(api, id);
+        if (!count) return false;
+        if (!count.recountId || count.certifiedOn) return true;
+        const recount = recountOf(api, id);
+        return (
+          recount !== null &&
+          recount.leaderId !== own.id &&
+          recount.trailingId !== own.id
+        );
+      });
+    if (own?.won || out) {
+      called.push({
+        label: controls.localRaces.seats,
+        value: count(race.seats),
+      });
       called.push({
         label: controls.results.yourRace,
         value: own.won ? controls.results.won : controls.results.lost,
       });
+    }
   }
   // Around the country: the other states' governor races that night.
   const nation = governorRacesTonight(core).filter(
