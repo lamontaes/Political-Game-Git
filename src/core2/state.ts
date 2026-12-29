@@ -2242,7 +2242,12 @@ function recordEntry(
   });
 }
 
-export function applyCoreEvent(core: CoreState, event: CoreEventInput): void {
+export function applyCoreEvent(
+  core: CoreState,
+  event: CoreEventInput,
+  deferredWitness?: PersonId,
+  stageFirst = false,
+): void {
   if (makeIsoDate(event.date) !== core.date)
     throw new Error(
       "Events enter on the current date; future inputs use the calendar queue.",
@@ -2259,9 +2264,18 @@ export function applyCoreEvent(core: CoreState, event: CoreEventInput): void {
       throw new Error(`Event names an absent person: ${id}`);
   core.eventIds.add(event.id);
   queueEventId(core, event.id);
-  retainLog(core, event);
+  // Keep the intended audience for scene scheduling, but only record actual listeners.
+  const witnesses = deferredWitness
+    ? event.witnessIds?.filter((id) => id !== deferredWitness)
+    : event.witnessIds;
+  retainLog(
+    core,
+    deferredWitness && !stageFirst
+      ? { ...event, witnessIds: witnesses }
+      : event,
+  );
   const api = coreAPI(core);
-  for (const id of new Set([...(event.witnessIds ?? []), ...event.personIds])) {
+  for (const id of new Set([...(witnesses ?? []), ...event.personIds])) {
     if (!core.people.has(id)) continue;
     api.observe(id, {
       key: `event:${event.id}:experienced`,
@@ -2280,7 +2294,7 @@ export function applyCoreEvent(core: CoreState, event: CoreEventInput): void {
       });
   }
   const learnedBy = [
-    ...new Set([...(event.witnessIds ?? []), ...event.personIds]),
+    ...new Set([...(witnesses ?? []), ...event.personIds]),
   ].filter((id) => core.people.has(id));
   const subscribers = new Set([
     ...(core.eventSubscribersByKind.get(event.kind) ?? []),

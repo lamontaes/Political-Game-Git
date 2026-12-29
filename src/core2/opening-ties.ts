@@ -138,8 +138,9 @@ export function neighborsKnownOf(
 
 export function openingTiesOf(
   core: CoreState,
-  person: PersonInput,
-  home: HouseholdInput,
+  person: Pick<PersonInput, "traits" | "id">,
+  home: Pick<HouseholdInput, "id" | "since" | "placeId" | "employment">,
+  neighborsOnly = false,
 ): PersonId[] {
   const store = residentsRuntime(core)?.store;
   if (!store || !home.since) return [];
@@ -161,6 +162,7 @@ export function openingTiesOf(
     const head = store.memberIdsOf(h)[0];
     if (head) ties.add(head);
   }
+  if (neighborsOnly) return [...ties].sort();
   const mine = home.employment?.find((row) => row.personId === person.id);
   if (mine)
     for (const h of others)

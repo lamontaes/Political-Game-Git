@@ -1,3 +1,9 @@
+import { villageOath, signOath } from "./village-oath";
+import { drawing, townArt } from "./placement";
+import { swornOffice } from "../director/swearing-in";
+import { personalCall } from "../director/pages/a004";
+import { countExchange, respondToCount } from "./group-result";
+import { playback } from "./broadcast";
 import { nextInvitation } from "../director/pages/next-invitation";
 import { ageOnDate } from "../core2/kernel/dates";
 import { composeScene } from "../director/scene";
@@ -149,16 +155,23 @@ export function storyScene(
   // A scene with a purpose plays as its exchange: the asker's open and
   // statement, the replies the player taps, the answers, to its close. Its
   // situation is the one staged (a filing's household at home, not the clerk).
-  const purpose = purposeScene(core, director, personId as PersonId, entry, {
-    ...(options.held ? { includeHeld: true } : {}),
-    next: true,
-  });
+  const finalCount = countExchange(core, director, personId, momentId);
+  const oathPage = villageOath(core, director, personId, momentId);
+  const purpose =
+    finalCount || oathPage
+      ? null
+      : purposeScene(core, director, personId as PersonId, entry, {
+          ...(options.held ? { includeHeld: true } : {}),
+          next: true,
+        });
   if (purpose?.kind === "composed" && !options.held)
     readAtDoor(core, purpose.scene, []);
   const lead =
-    purpose?.kind === "composed"
+    oathPage?.binding ??
+    finalCount?.binding ??
+    (purpose?.kind === "composed"
       ? entry.bindings.find((row) => row.typeKey === purpose.scene.typeKey)
-      : undefined;
+      : undefined);
   const scene = composeScene(
     core,
     director,
@@ -224,6 +237,9 @@ export function storyScene(
     personId,
     ...scene.presentIds.filter(
       (id) =>
+        (!oathPage ||
+          id === oathPage.view.clerk ||
+          oathPage.witnesses.includes(id)) &&
         id !== personId &&
         core.people.get(id)?.alive &&
         // An address heard is on the screen at home, not in the room: the
@@ -253,6 +269,10 @@ export function storyScene(
           momentKey: momentId,
         }
       : undefined;
+  const offer =
+    purpose?.kind === "composed" && !options.held
+      ? personalCall(core, purpose.scene)
+      : undefined;
   const talk =
     purpose?.kind === "composed"
       ? {
@@ -267,7 +287,16 @@ export function storyScene(
             ...(purpose.scene.talk.open ? [purpose.scene.talk.open] : []),
             ...(scene.speech?.opens ? [] : [purpose.scene.talk.state]),
           ].map((line) => shownLine(line, why)),
-          tree: shownNode(purpose.scene.talk.tree, why),
+          tree: shownNode(offer?.tree ?? purpose.scene.talk.tree, why),
+          ...(offer
+            ? {
+                page: "A004",
+                terms: offer.terms,
+                silence: shownLine(offer.silence),
+                opening: [shownLine(offer.opening)],
+                mayLeave: true,
+              }
+            : {}),
           // Why it is happening: the record that fired it and every fact said.
           why: { cause: purpose.scene.cause, facts: purpose.scene.facts },
         }
@@ -304,8 +333,18 @@ export function storyScene(
       }
     }
   }
+  const moment = book?.momentsById.get(entry.momentId);
+  const oath =
+    scene.typeKey === "swearing-in" &&
+    moment &&
+    ["venue", "seat"].includes(scene.setting.kind)
+      ? swornOffice(core, moment.causeId)
+      : null;
   const backdrop =
     options.room?.backdrop ??
+    (oath?.level === "county" && townArt(core).small
+      ? drawing("County-Oath")
+      : undefined) ??
     backdropFor(core, pictured, minuteOfDay, personId);
   const apart =
     scene.setting.kind === "phone" || scene.setting.kind === "letter";
@@ -315,9 +354,25 @@ export function storyScene(
   const staged = scene.speech?.montage
     ? stagedSpeech(core, scene.speech.sourceRecordIds[0]!)
     : undefined;
+  const listen = scene.speech
+    ? playback(core, personId as PersonId, scene.speech.sourceRecordIds[0]!)
+    : undefined;
   const stagedCount = staged?.parts?.length || scene.speech?.parts?.length || 1;
   return {
     momentId,
+    ...(oathPage ? { villageOath: oathPage.view } : {}),
+    ...(finalCount
+      ? {
+          groupResult: {
+            themId: finalCount.words.themId,
+            opener: finalCount.words.opener,
+            contact: finalCount.contact,
+          },
+        }
+      : {}),
+    ...(listen && !listen.closed
+      ? { listening: { id: listen.event.id, heard: listen.heard } }
+      : {}),
     place: pictured,
     backdrop,
     // A call or a letter is between two people who are not in one room: the
@@ -342,18 +397,20 @@ export function storyScene(
     // (the plan of Oct 28, section 1, which story-one-narrator.test.ts holds).
     // This replaces the Nov 8 arrival before a purpose's setup (3acdf74dfc).
     narration:
-      purpose?.kind === "composed" && purpose.scene.talk.narration.length
-        ? purpose.scene.talk.narration.map((line) => ({
-            text: line.text,
-            parts: line.parts,
-            held: !line.parts.every(shipped),
-          }))
-        : scene.narration,
+      oathPage || finalCount || offer
+        ? []
+        : purpose?.kind === "composed" && purpose.scene.talk.narration.length
+          ? purpose.scene.talk.narration.map((line) => ({
+              text: line.text,
+              parts: line.parts,
+              held: !line.parts.every(shipped),
+            }))
+          : scene.narration,
     talkToId: scene.talkToId,
     // A speech heard plays in its speaker's own words, from its record. The
     // montage may split a part on a sentence to show every cutaway (the
     // inaugural), which changes only how the same words divide per Continue.
-    ...(scene.speech
+    ...(!oathPage && !finalCount && scene.speech
       ? {
           speech:
             staged?.parts && scene.speech.montage
@@ -417,15 +474,41 @@ export function storyReply(
   personId: string,
   momentId: string,
   path: readonly number[],
-  options: { held?: boolean; typeKey?: string } = {},
+  options: { held?: boolean; typeKey?: string; offerStart?: string } = {},
 ) {
   const entry = director.ledger.people
     .get(personId)
     ?.schedule.find((row) => row.momentId === momentId);
   if (!entry) throw new Error("No scheduled moment with that id.");
-  if (entry.answered?.includes("race-lost") && (!options.typeKey || options.typeKey === "race-lost") &&
-      entry.bindings.some(b => b.typeKey === "race-lost") &&
-      !entry.replies?.some(id => id.startsWith("scene-reply:" + momentId + ":race-lost:")))
+  if (options.typeKey === "B007b") {
+    const chosen = signOath(core, director, personId, momentId, path);
+    if (!chosen) throw new Error("Not a reply the scene offers.");
+    return chosen;
+  }
+  if (
+    (!options.typeKey || options.typeKey === "swearing-in") &&
+    (entry.answered?.includes("swearing-in") ||
+      villageOath(core, director, personId, momentId))
+  )
+    throw new Error("Not a reply the scene offers.");
+  if (options.typeKey === "B003b") {
+    const chosen = respondToCount(core, director, personId, momentId, path);
+    if (!chosen) throw new Error("Not a reply the scene offers.");
+    return chosen;
+  }
+  if (
+    core.eventIds.has("B003b:" + momentId) &&
+    (!options.typeKey || ["race-lost", "race-won"].includes(options.typeKey))
+  )
+    throw new Error("Not a reply the scene offers.");
+  if (
+    entry.answered?.includes("race-lost") &&
+    (!options.typeKey || options.typeKey === "race-lost") &&
+    entry.bindings.some((b) => b.typeKey === "race-lost") &&
+    !entry.replies?.some((id) =>
+      id.startsWith("scene-reply:" + momentId + ":race-lost:"),
+    )
+  )
     throw new Error("Not a reply the scene offers.");
   const recordId = replyInScene(
     core,
@@ -438,6 +521,7 @@ export function storyReply(
       // The scene the reply was said in, so the next one of the moment
       // does not take its place partway through.
       ...(options.typeKey ? { typeKey: options.typeKey } : {}),
+      ...(options.offerStart ? { offerStart: options.offerStart } : {}),
     },
   );
   if (!recordId) throw new Error("Not a reply the scene offers.");

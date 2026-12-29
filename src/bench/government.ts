@@ -9,6 +9,7 @@ import { coreAPI } from "../core2/state";
 import { isFeeLevelSeries } from "../core2/fee-levels";
 import { AMOUNT_SERIES, lawHere } from "../core2/modules/laws";
 import { BUDGETS_MODULE_ID, governments } from "../core2/modules/budgets";
+import { purchaseTaxes } from "../core2/modules/purchase-tax";
 import { keyPeopleOf } from "../core2/modules/people";
 import { faceOf, scenePlace, type PersonFace } from "./scene";
 import {
@@ -107,6 +108,7 @@ function partyView(core: CoreState, personId: string) {
         ? {
             tieId: tie.id,
             partyId: member.id,
+            organizationId: member.organizationId,
             name: member.name,
             since: tie.since,
             agreement: partyAgreement(api, personId),
@@ -269,7 +271,10 @@ function partyFacts(core: CoreState, place: string) {
             : null,
           members: partyMemberIds(api, row.id).length,
           nextMeeting: meeting,
-          standsFor: stands,
+          standsFor: stands.map((stand) => ({
+            ...stand,
+            said: questionAbout(stand.question),
+          })),
         },
       ];
     }),
@@ -316,15 +321,38 @@ export function governmentView(core: CoreState, personId: string) {
       },
     ]);
   }
+  // The town's actual receipts, across all sales since play began. Only a
+  // registered tax or exemption can connect an issue to this account.
+  const town = core.modules.has(BUDGETS_MODULE_ID)
+    ? governments(api).find((g) => g.level === "city")
+    : undefined;
+  const tax = town
+    ? purchaseTaxes(core).get("sales-tax:" + town.id)
+    : undefined;
+  const receipts =
+    tax && tax.from <= core.date && (!tax.endedAt || tax.endedAt > core.date)
+      ? {
+          collectedMinor: tax.collectedMinor,
+          since: core.startedAt,
+          series: [
+            ...(tax.laws ?? []).map((l) => l.key),
+            ...(tax.exemptions ?? []).flatMap((e) =>
+              e.lawKey ? [e.lawKey] : [],
+            ),
+          ],
+        }
+      : null;
   const race = ownRace(core, personId);
   return {
     date: core.date,
     partySeatsByOffice,
+    receipts,
     parties: [...seatsByParty].map(([party, held]) => ({ party, seats: held })),
     partyFacts: partyFacts(core, place),
     // Every law in force here: the amounts, then each policy question a level
     // has a law on, answered yes or no.
     law: lawHere(api).map((row) => ({
+      said: questionAbout(row.series),
       series: row.series,
       yesNo:
         !AMOUNT_SERIES.includes(row.series) && !isFeeLevelSeries(row.series),

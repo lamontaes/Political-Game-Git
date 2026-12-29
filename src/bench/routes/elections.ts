@@ -10,6 +10,7 @@ import {
 } from "../election-night";
 import { campaignDay, outingScene } from "../campaign";
 import { checkInAtPolls } from "../polling-check-in";
+import { backdropFor, scenePlace } from "../scene";
 import { pollingScene } from "../polling";
 import type { Route } from "../session-state";
 import { requireCore, state } from "../session-state";
@@ -95,6 +96,21 @@ export const electionsRoutes: readonly Route[] = [
     run: async ({ send }) => {
       const visit = state.player?.pollingPlace;
       const date = visit?.record.electionDate ?? state.player?.candidateMorning;
+      const player = state.player;
+      // The held morning is a choice of destination. Nobody has arrived
+      // at the polling place, or agreed to accompany the player, yet.
+      const before = () => {
+        if (!date || !visit || !player?.personId || visit.checkIn) return;
+        const core = requireCore();
+        const { minuteOfDay } = player.morningOn(date);
+        const { place } = scenePlace(
+          core,
+          player.personId,
+          player.packet,
+          minuteOfDay,
+        );
+        return backdropFor(core, place, minuteOfDay, player.personId);
+      };
       send(
         200,
         date && state.player?.personId
@@ -110,6 +126,7 @@ export const electionsRoutes: readonly Route[] = [
               // clock stopped at to ask; the clock moves to the same moment
               // when the morning is over (`settleMorning`).
               at: state.player.morningOn(date),
+              before: before(),
               ...(visit?.checkIn ? { checkIn: checkInAtPolls(state.player) } : {}),
             }
           : null,

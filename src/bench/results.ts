@@ -1,3 +1,4 @@
+import { drawing, townArt } from "./placement";
 import { coreAPI } from "../core2/state";
 import {
   ballotOf,
@@ -363,7 +364,19 @@ export function resultsScene(core: CoreState, playerId: string) {
       reason: id === playerId ? ("you" as const) : ("household" as const),
     };
   });
-  const backdrop = backdropFor(core, place, ran ? 22 * 60 : 18 * 60);
+  const level = contestOf(
+    coreAPI(core),
+    newest.find((r) => r.mine)?.contestId ?? "",
+  )?.level;
+  const town = townArt(core);
+  const backdrop =
+    ran && place === "election-night-venue" && level
+      ? ((level === "state" || level === "federal" || town.metro
+          ? drawing("Count-Hall")
+          : town.small
+            ? drawing("Returns")
+            : undefined) ?? backdropFor(core, place, 22 * 60))
+      : backdropFor(core, place, ran ? 22 * 60 : 18 * 60);
   return {
     place,
     backdrop,

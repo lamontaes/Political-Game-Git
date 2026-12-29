@@ -1,4 +1,4 @@
-import { drawing } from "./placement";
+import { drawing, townArt } from "./placement";
 import { raceTitle } from "./race-words";
 import { coreAPI } from "../core2/state";
 import { filingClerkFor } from "../core2/modules/campaigns";
@@ -332,7 +332,13 @@ export function openBenchFilingVisit(
     /^county clerk$/i.test(clerkRow.title.trim()) &&
     clerk !== playerId
       ? drawing("County-Notices")
-      : backdropFor(core, place, minuteOfDay);
+      : clerk &&
+          clerk !== playerId &&
+          townArt(core).small &&
+          /^city clerk(?: |$)/i.test(filedWith.trim()) &&
+          /^city clerk$/i.test(clerkRow.title.trim())
+        ? drawing("Stamps-Hall")
+        : backdropFor(core, place, minuteOfDay);
   return {
     visit,
     filedWith,

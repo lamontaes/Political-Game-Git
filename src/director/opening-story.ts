@@ -1,3 +1,4 @@
+import { pendingListener } from "./listening";
 /**
  * The opening, told as a story (owner, Oct 14, 2026): the President's address
  * about the world the simulation made, that night's evening news, then the
@@ -367,22 +368,27 @@ export function recordOpeningStory(
   const story = composeOpeningStory(core, playerId);
   if (!story) return null;
   const { witnessIds, facts } = addressRecordOf(core, playerId, story);
-  applyCoreEvent(core, {
-    id: story.id,
-    date: core.date as never,
-    kind: OPENING_ADDRESS_EVENT,
-    personIds: [story.president.id],
-    witnessIds,
-    placeId: core.people.get(playerId)!.placeId,
-    source: {
-      tag: "SOURCED",
-      citation:
-        "The President's address, told by the one outline planner from the world's records (data/english/outlines.json).",
-      asOf: core.date as never,
+  applyCoreEvent(
+    core,
+    {
+      id: story.id,
+      date: core.date as never,
+      kind: OPENING_ADDRESS_EVENT,
+      personIds: [story.president.id],
+      witnessIds,
+      placeId: core.people.get(playerId)!.placeId,
+      source: {
+        tag: "SOURCED",
+        citation:
+          "The President's address, told by the one outline planner from the world's records (data/english/outlines.json).",
+        asOf: core.date as never,
+      },
+      publicRecord: true,
+      news: true,
+      facts,
     },
-    publicRecord: true,
-    news: true,
-    facts,
-  });
+    pendingListener(core, playerId, story.president.id),
+    true,
+  );
   return story;
 }

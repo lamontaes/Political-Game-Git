@@ -84,6 +84,24 @@ export async function campaignParts(ctx) {
         interview: "interview",
         party: "donor-meeting",
       };
+      if (outing === "calls") {
+        const choice = outings.find((o) => o.outing === "calls");
+        if (!choice?.ask) return;
+        return ctx.phoneScene({
+          filingId: filing.id,
+          ask: choice.ask,
+          dial: () =>
+            ctx.post(
+              "/api/campaign/day?" +
+                new URLSearchParams({
+                  filingId: filing.id,
+                  kind: "raise-money",
+                  oneCall: "1",
+                  ask: String(choice.ask.at),
+                }),
+            ),
+        });
+      }
       const result = await ctx.post(
         `/api/campaign/day?${new URLSearchParams({ filingId: filing.id, kind: kindOf[outing], ...(outletId ? { outletId } : {}) })}`,
       );
@@ -92,18 +110,6 @@ export async function campaignParts(ctx) {
       // The player didn't live to do it: there is no outing to report.
       if (!result.kind) return;
       ctx.campaignLines = (result.calls ?? []).map((call) => call.line);
-      // An evening of calls is a scene (owner: every campaign act is a scene):
-      // the player at the phones, one call per Continue, each person heard by
-      // name with what they gave or why not, then the night's total.
-      if (outing === "calls" && result.callsLine) {
-        ctx.campaignResult = result.callsLine;
-        ctx.playAsks({
-          asked: result.calls ?? [],
-          summary: result.callsLine,
-          scene: result.scene,
-        });
-        return;
-      }
       ctx.campaignResult = [
         ctx.controls.campaignOutings[outing],
         result.doorsKnocked
@@ -229,14 +235,25 @@ export async function campaignParts(ctx) {
       const b = actButton({
         label: ctx.controls.campaignOutings[choice.outing],
         // Its hours, and what the hall costs before the event or forum is booked.
-        takes: [
-          choice.hours === 1
-            ? ctx.controls.campaignOutings.hour
-            : ctx.controls.campaignOutings.hours.replace("{n}", choice.hours),
-          choice.hallMinor === undefined ? "" : moneyWords(choice.hallMinor),
-        ]
-          .filter(Boolean)
-          .join(", "),
+        takes:
+          choice.outing === "calls"
+            ? ctx.controls.campaignContact.minutesPerCall.replace(
+                "{n}",
+                choice.minutes,
+              )
+            : [
+                choice.hours === 1
+                  ? ctx.controls.campaignOutings.hour
+                  : ctx.controls.campaignOutings.hours.replace(
+                      "{n}",
+                      choice.hours,
+                    ),
+                choice.hallMinor === undefined
+                  ? ""
+                  : moneyWords(choice.hallMinor),
+              ]
+                .filter(Boolean)
+                .join(", "),
         testid: `board-${choice.outing}`,
         disabled: !choice.available,
         reason: choice.available ? "" : whyWords(choice) || T.notToday,
@@ -465,30 +482,50 @@ export async function campaignParts(ctx) {
               ]
             : []),
           // The log: each day's acts and what they did, from the campaign's records.
-          ...(log?.length
+          ...(log?.length || race.calls?.length
             ? [
                 stripSection(
                   5,
                   ctx.controls.campaignLog.title,
                   pager({
-                    items: log.map((entry) => ({
-                      label: dateWords(entry.date),
-                      value: [
-                        ctx.controls.campaignLog.acts[entry.act] ?? "",
-                        (entry.yes === undefined
-                          ? ctx.controls.campaignLog.reached
-                          : ctx.controls.campaignLog.asked
-                        ).replace("{n}", entry.reached),
-                        entry.yes === undefined
-                          ? ""
-                          : ctx.controls.campaignLog.yes.replace(
-                              "{n}",
-                              entry.yes,
+                    items: [
+                      ...(race.calls ?? [])
+                        .slice()
+                        .reverse()
+                        .map((c) => ({
+                          label: dateWords(c.date) + " · " + c.name,
+                          value: [
+                            c.givenMinor
+                              ? moneyWords(c.givenMinor)
+                              : ctx.controls.campaignContact.declined,
+                            c.dialogue?.picks.find((p) => p.at === c.replyAt)
+                              ?.text,
+                            ...(c.dialogue?.reply?.lines ?? []).map(
+                              (l) => l.text,
                             ),
-                      ]
-                        .filter(Boolean)
-                        .join(" \u00b7 "),
-                    })),
+                          ]
+                            .filter(Boolean)
+                            .join(" · "),
+                        })),
+                      ...log.map((entry) => ({
+                        label: dateWords(entry.date),
+                        value: [
+                          ctx.controls.campaignLog.acts[entry.act] ?? "",
+                          (entry.yes === undefined
+                            ? ctx.controls.campaignLog.reached
+                            : ctx.controls.campaignLog.asked
+                          ).replace("{n}", entry.reached),
+                          entry.yes === undefined
+                            ? ""
+                            : ctx.controls.campaignLog.yes.replace(
+                                "{n}",
+                                entry.yes,
+                              ),
+                        ]
+                          .filter(Boolean)
+                          .join(" \u00b7 "),
+                      })),
+                    ],
                     render: (entry) => dotRows([entry]),
                     rows: 5,
                     columns: 1,

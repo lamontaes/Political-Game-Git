@@ -1,4 +1,4 @@
-import { visitorPicture } from "./placement";
+import { townArt, visitorPicture } from "./placement";
 // "Go to": the town's places from its organizations and the art library,
 // who works there, who's there now and what the player can do there.
 import { personWorkOf } from "../core2/person-work";
@@ -278,7 +278,18 @@ export function townPlaces(
             };
           }),
           presentCount: here.length,
-          presentation: { imageUrl: backdropFor(core, place, minute).url },
+          presentation: {
+            imageUrl: destinationPicture(
+              core,
+              playerId,
+              org.id,
+              place,
+              minute,
+              full,
+              counted,
+              here,
+            ).url,
+          },
         },
       ];
     });
@@ -343,30 +354,16 @@ export function visitPlace(
       reason: id === playerId ? ("you" as const) : ("coworker" as const),
     };
   });
-  // Only people actually here can staff the register. A worker visiting
-  // their own employer does not switch to the customer's view.
-  const cashier =
-    place === "grocery-store" &&
-    present.some((id) => {
-      const jobId = core.people.get(id)?.jobId;
-      const job = jobId && core.jobs.get(jobId);
-      return (
-        job &&
-        !job.endsAt &&
-        job.organizationId === organizationId &&
-        job.occupationClassification === "occupation:cashier"
-      );
-    });
-  const visitor =
-    !full.includes(playerId) && !counted.includes(playerId)
-      ? visitorPicture(
-          org.classification ?? undefined,
-          place,
-          cashier,
-          org.name,
-        )
-      : undefined;
-  const backdrop = visitor ?? backdropFor(core, place, minute);
+  const backdrop = destinationPicture(
+    core,
+    playerId,
+    org.id,
+    place,
+    minute,
+    full,
+    counted,
+    present,
+  );
   return {
     organizationId,
     name: organizationName(org),
@@ -375,4 +372,42 @@ export function visitPlace(
     names: Object.fromEntries(ids.map((row) => [row.id, row.name])),
     ...peopleHere(core, backdrop.file, ids),
   };
+}
+
+// Travel can show the public room without filling in anyone new. On arrival,
+// use the staff actually present, including people first met on this visit.
+function destinationPicture(
+  core: CoreState,
+  playerId: string,
+  organizationId: string,
+  place: string,
+  minute: number,
+  full: readonly string[],
+  counted: readonly string[],
+  present: readonly string[],
+) {
+  const org = core.organizations.get(organizationId);
+  const staffed = (role: string) =>
+    present.some((id) => {
+      const job = core.jobs.get(core.people.get(id)?.jobId ?? "");
+      return (
+        job &&
+        !job.endsAt &&
+        job.organizationId === organizationId &&
+        job.occupationClassification === role
+      );
+    });
+  if (org && !full.includes(playerId) && !counted.includes(playerId)) {
+    const picture = visitorPicture(
+      org.classification ?? undefined,
+      place,
+      place === "grocery-store" && staffed("occupation:cashier"),
+      org.name,
+      townArt(core),
+      minute,
+      place === "office" && staffed("occupation:receptionist"),
+    );
+    if (picture) return picture;
+  }
+  return backdropFor(core, place, minute);
 }

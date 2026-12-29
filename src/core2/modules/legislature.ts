@@ -7097,7 +7097,7 @@ function executiveActionRecord(
  * of those voting) by default, the state's own share for a mayor's veto,
  * plus one where its law says so.
  */
-function overrideNeeded(
+export function overrideNeeded(
   mayorRule: ReturnType<typeof mayorVeto> | null,
 ): (members: number) => number {
   const share =
@@ -8767,9 +8767,10 @@ export function voteAmendment(api: CoreAPI, amendmentId: string): AmendmentRow {
   };
   const votes: NonNullable<AmendmentRow["votes"]>[number][] = [];
   // Whether the amendment makes the change from the law in force larger (1) or smaller (-1).
-  const today = row.struck.kind === "budget-line"
-    ? 0
-    : billForm(api, bill).sections[row.index]?.before.value;
+  const today =
+    row.struck.kind === "budget-line"
+      ? 0
+      : billForm(api, bill).sections[row.index]?.before.value;
   const sizeShift =
     today == null
       ? 0

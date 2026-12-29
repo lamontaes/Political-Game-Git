@@ -124,12 +124,15 @@ function linesOf(at: number, text: string): PageLine[] | null {
   let lead: string | undefined;
   const first = SPEAKER.exec(rest);
   const twice =
-    first && /^(?:Them|You|Him|Her): /.test(rest.slice(first[0].length));
+    first &&
+    /^(?:Them|You|Him|Her|The one counting): /.test(
+      rest.slice(first[0].length),
+    );
   if (!first || twice || NOT_A_SPEAKER.test(first[1]!)) {
     // 'If they like you: Them: ...': what comes first is a condition.
     const cut =
-      /^([^"“([]*?): (?=(?:Them|You|Him|Her): )/.exec(rest) ??
-      /^(or) (?=(?:Them|You|Him|Her): )/.exec(rest);
+      /^([^"“([]*?): (?=(?:Them|You|Him|Her|The one counting): )/.exec(rest) ??
+      /^(or) (?=(?:Them|You|Him|Her|The one counting): )/.exec(rest);
     if (!cut) return null;
     lead = cut[1]!;
     rest = rest.slice(cut[0].length);

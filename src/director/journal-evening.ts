@@ -90,7 +90,10 @@ export function eveningTelling(
 ): TellingInput | null {
   const story = director.ledger.opening;
   if (!story || story.date > through) return null;
-  if (!story.home.memberIds.includes(personId)) return null;
+  // The room roster also contains people who stopped watching.
+  const viewers = core.durableLog.get(story.id)?.witnessIds;
+  if (!story.home.memberIds.includes(personId) || !viewers?.includes(personId))
+    return null;
   // The President gave it: they didn't watch themselves on the news.
   if (story.president.id === personId) return null;
   const me = core.people.get(personId);
@@ -104,7 +107,7 @@ export function eveningTelling(
     "president-name": fact(story.president.name),
   };
   const others = story.home.memberIds
-    .filter((id) => id !== personId)
+    .filter((id) => id !== personId && viewers.includes(id))
     .map((id) => core.people.get(id))
     .filter((person) => !!person?.alive);
   // Everyone else at home watched it with them: past a few, "the whole
@@ -115,7 +118,6 @@ export function eveningTelling(
   else if (others.length) {
     const first = others.map((person) => person!.givenName);
     facts.we = fact(namesSaid([...first, SELF.subject]), named);
-    facts.us = fact(namesSaid([...first, SELF.object]), named);
   } else facts.alone = fact("yes", [story.id, personId]);
   // How many watched, in words ("five"), from the household's members.
   if (others.length)
@@ -190,6 +192,18 @@ export function eveningTelling(
   const employerSaid = employer ? employerWords(employer) : null;
   if (worker && job && employerSaid) {
     facts["housemate-worker"] = fact(worker.givenName, [worker.id, job.id]);
+    // The worker is the subject of "got home ... to watch ... with {us}".
+    // Keep the entire group for {we}, but only the worker's companions here.
+    if (!many) {
+      const companions = others.filter((person) => person!.id !== worker.id);
+      facts.us = fact(
+        namesSaid([
+          ...companions.map((person) => person!.givenName),
+          SELF.object,
+        ]),
+        [story.id, ...companions.map((person) => person!.id), personId],
+      );
+    }
     facts["housemate-employer"] = fact(employerSaid, [job.id, employer!.id]);
   }
   const letter = recordsSince(

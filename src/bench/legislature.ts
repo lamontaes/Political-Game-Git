@@ -1,8 +1,13 @@
-import { drawing } from "./placement";
+import { yesLevels } from "../core2/modules/laws-reads";
+import { policySeriesAtLevel } from "../core2/policy-answers";
+import { drawing, townArt } from "./placement";
 import { coreAPI } from "../core2/state";
 import { makeIsoDate } from "../core2/kernel/dates";
 import { AMOUNT_SERIES, lawChain, lawHere } from "../core2/modules/laws";
-import { composeBill } from "../english/bill-sections";
+import { bodyNumbering } from "../core2/legislature-bill-form";
+import { campaignParameter } from "../core2/campaign-data";
+import { billValueInForce } from "../core2/laws-bill-values";
+import { composeBill, dollars, valueWords } from "../english/bill-sections";
 import {
   billTitleOf,
   budgetSectionSaid,
@@ -16,7 +21,11 @@ import { budgetLineNames, policyNames } from "./words";
 import { FEE_LEVEL_BASELINE, isFeeLevelSeries } from "../core2/fee-levels";
 import {
   billForm,
+  billOf,
   bodyOf,
+  bodyJurisdiction,
+  localPlaceOf,
+  bodyReach,
   bodyRow,
   currentAmount,
   draftBill,
@@ -246,6 +255,111 @@ function tallyOf(votes: readonly { vote: string }[]) {
   };
 }
 
+// Render the existing section bank without numbering, sponsoring or filing a bill.
+export function draftWords(
+  core: CoreState,
+  personId: string,
+  officeId: string,
+  key: string,
+  value: number,
+) {
+  const api = coreAPI(core);
+  const seated = bodiesOf(core, personId).find((b) => b.officeId === officeId);
+  const body = bodyOf(api, officeId);
+  if (!body || !seated || !Number.isFinite(value)) return null;
+  const item = menusFor(api, seated.level, officeId)
+    .flatMap((g) => g.items)
+    .find(
+      (x) =>
+        key ===
+        (x.line
+          ? "line:" + x.line
+          : x.series
+            ? "series:" + x.series
+            : "question:" + x.question),
+    );
+  if (!item) return null;
+  const numbering = bodyNumbering(body, core.date, localPlaceOf(api, body));
+  const form = {
+    kind: numbering.kind,
+    enactingClause: numbering.enactingClause.replace(
+      "{body}",
+      body.bodyName ?? body.governmentName,
+    ),
+  };
+  if (item.line) {
+    const name = budgetLineNames()["budget-line:" + item.line] ?? item.name;
+    const titles = [-1, 0, 1].map(
+      (change) =>
+        billTitleOf({
+          form,
+          provisions: [{ kind: "budget-line", line: item.line, value: change }],
+        })?.title,
+    );
+    const [left, right] = budgetSectionSaid(name, "{amount}").split("{amount}");
+    return { titles, left, right };
+  }
+  const provision: Provision = item.series
+    ? {
+        kind: "law-amount",
+        series: item.series,
+        value,
+        unit: item.unit,
+        ...feeNaming(item.series, value),
+      }
+    : { kind: "policy-question", question: item.question!, value };
+  const prior = billValueInForce(
+    api,
+    provision,
+    bodyJurisdiction(api, officeId),
+  );
+  const madeBy = prior.row?.terms?.enactedByBill;
+  const priorBill =
+    typeof madeBy === "string" ? billOf(api, madeBy) : undefined;
+  const cite = prior.row?.terms?.cite;
+  const words = composeBill({
+    id: "",
+    number: "",
+    form,
+    provisions: [provision],
+    before: [
+      {
+        value: prior.value,
+        unit: prior.unit,
+        statute: priorBill?.number ?? (typeof cite === "string" ? cite : null),
+        statuteForm: priorBill?.form.kind,
+      },
+    ],
+    effective:
+      form.kind === "ordinance"
+        ? {
+            kind: "days-after-adoption",
+            days: campaignParameter("ordinanceEffectiveDays"),
+            date: null,
+          }
+        : null,
+  });
+  if (!words) return null;
+  const section = words.sections[0]!;
+  const token = item.series
+    ? valueWords(value, item.unit ?? prior.unit ?? undefined)
+    : "";
+  const at = token ? section.lastIndexOf(token) : -1;
+  return {
+    title: words.title,
+    shortTitle: words.shortTitle,
+    section,
+    effective: words.effective,
+    ...(at < 0
+      ? {}
+      : {
+          left: section.slice(0, at),
+          right: section.slice(at + token.length),
+          token,
+        }),
+  };
+}
+
 export function seatView(core: CoreState, personId: string) {
   if (!core.modules.has(LEGISLATURE))
     return {
@@ -334,6 +448,7 @@ export function seatAct(
      */
     risePerYear?: { percent: number; years: number; firstDate: string };
   },
+  replayBill = false,
 ) {
   const api = coreAPI(core);
   if (input.kind !== "draft") throw new Error("Unknown act from your seat.");
@@ -346,6 +461,7 @@ export function seatAct(
   // An executive's bill goes through a member (`seatAsk`), never drafted in their name.
   if ("byRequest" in body && body.byRequest)
     throw new Error("An executive asks a member (seatAsk).");
+  if (!replayBill) checkQuestion(api, body.officeId, input);
   // A budget line's amount in force today, as the writing screen shows it
   // beside the box: the player types the line's new amount, and a budget-line
   // section records the change to the line (`value`) on that amount (`of`),
@@ -496,7 +612,8 @@ export function repealFor(
     // A repeal is a draft with the value 0 (an amount zeroed, a yes-or-no
     // law answered No): the same value dev mode's Repeal button sends, and
     // the seat's draft marks it blocked where the catalog does not allow it.
-    if (hit?.allowed) return { officeId: body.officeId, body: null };
+    if (hit?.allowed && (!hit.question || hit.canRepeal))
+      return { officeId: body.officeId, body: null };
   }
   const serving = servingTermsOf(api, personId).length > 0;
   if (!serving) return { officeId: null, body: null };
@@ -611,12 +728,17 @@ export function billPaper(core: CoreState, billId: string) {
       (provision.series ? names[provision.series] : undefined) ??
       null;
     const section = form.sections[index] ?? null;
-    // A budget line says its own name and amount (rounded as people say it), not the bill's one
-    // purpose again on every line.
+    // Preserve the exact amount on a single-line bill. Keep the usual
+    // rounded wording for a full budget.
     const clause =
       composed?.sections[index] ??
       (provision.kind === "budget-line" && named
-        ? budgetSectionSaid(named, moneySaid(lineSets(provision, section)))
+        ? budgetSectionSaid(
+            named,
+            (bill.provisions.length === 1 ? dollars : moneySaid)(
+              lineSets(provision, section),
+            ),
+          )
         : purpose && named
           ? `${named}: ${purpose}`
           : (purpose ?? named));
@@ -784,16 +906,45 @@ export function bodyScene(
   const office = officeById(coreAPI(core), officeId);
   const member = !watching && body.members.some((m) => m.you);
   const council = body.kind === "council" && office && (watching || member);
+  const town = townArt(core);
+  const seat = member && office ? office.kind : undefined;
+  const jurisdiction = office?.jurisdiction;
   const backdrop =
-    council && office.seats === 7
-      ? drawing(member ? "Council-Seat" : "Council-Forward")
-      : council &&
-          place !== "council-chamber-large" &&
-          (/\bcity council\b/i.test(office.bodyName ?? "") ||
-            (/\bcommon council\b/i.test(office.bodyName ?? "") &&
-              /\bcity\b/i.test(office.governmentName)))
-        ? drawing(member ? "Prairie-Seat" : "Prairie-Floor")
-        : backdropFor(core, place, minute);
+    seat === "us-house"
+      ? drawing("House-Aisle")
+      : seat === "us-senate"
+        ? drawing("Senate-Aisle")
+        : seat === "legislature-upper" && jurisdiction === "US-MN"
+          ? drawing("Minnesota-Senate")
+          : seat === "legislature-lower" && jurisdiction === "US-MN"
+            ? drawing("Minnesota-House")
+            : seat === "legislature-lower" && jurisdiction === "US-PA"
+              ? drawing("Pennsylvania-House")
+              : seat === "legislature-lower" &&
+                  jurisdiction === "US-NE" &&
+                  place === "state-legislative-chamber-unicameral"
+                ? drawing("Norris-Chamber")
+                : body.kind === "township-board" &&
+                    town.small &&
+                    office?.seats === 5 &&
+                    (watching || member)
+                  ? drawing(member ? "Vernon-Seat" : "Vernon-Resident")
+                  : council &&
+                      town.metro &&
+                      place === "council-chamber-large" &&
+                      /\bcity\b/i.test(office.governmentName)
+                    ? drawing(member ? "Metro-Seat" : "Metro-Floor")
+                    : council && office.seats === 7
+                      ? drawing(member ? "Council-Seat" : "Council-Forward")
+                      : council &&
+                          place !== "council-chamber-large" &&
+                          (/\bcity council\b/i.test(office.bodyName ?? "") ||
+                            (/\bcommon council\b/i.test(
+                              office.bodyName ?? "",
+                            ) &&
+                              /\bcity\b/i.test(office.governmentName)))
+                        ? drawing(member ? "Prairie-Seat" : "Prairie-Floor")
+                        : backdropFor(core, place, minute);
   return {
     title: body.title,
     place,
@@ -828,6 +979,32 @@ export function bodyMembers(
  * its level can pass, with the amount in force today and whether the state
  * lets a town act (`billCatalog`, never the raw catalog file).
  */
+// The catalog may show a higher government's rule. A repeal must target
+// this body's own active row, not a parent, a future law or an ended one.
+export function canRepealQuestion(
+  api: ReturnType<typeof coreAPI>,
+  officeId: string,
+  question: string,
+) {
+  const level = bodyReach(api, officeId);
+  const jurisdiction = bodyJurisdiction(api, officeId);
+  return yesLevels(api, policySeriesAtLevel(question, level)).some(
+    (row) => row.jurisdiction === jurisdiction && row.level === level,
+  );
+}
+function checkQuestion(
+  api: ReturnType<typeof coreAPI>,
+  officeId: string,
+  input: { question?: string; value?: number },
+) {
+  if (
+    input.question &&
+    !((input.value ?? 1) > 0) &&
+    !canRepealQuestion(api, officeId, input.question)
+  )
+    throw new Error("No rule in force to repeal.");
+}
+
 function menusFor(
   api: ReturnType<typeof coreAPI>,
   bodyLevel: string,
@@ -860,7 +1037,12 @@ function menusFor(
           (row.kind === "budget-line" &&
             lineNames[`budget-line:${row.line}`]) ||
           row.name,
-        ...(row.question ? { question: row.question } : {}),
+        ...(row.question
+          ? {
+              question: row.question,
+              canRepeal: canRepealQuestion(api, officeId, row.question),
+            }
+          : {}),
         ...(row.line ? { line: row.line } : {}),
         ...(row.series ? { series: row.series } : {}),
         ...(row.unit ? { unit: row.unit } : {}),
@@ -971,9 +1153,24 @@ function askProvision(
     series?: string;
     question?: string;
     line?: string;
+    total?: number;
     value?: number;
   },
 ): Provision {
+  // New requests carry the displayed total. Older saves used a raw change.
+  if (input.line && input.total !== undefined) {
+    const before = menusFor(api, body.level, input.officeId!)
+      .flatMap((m) => m.items)
+      .find((i) => i.line === input.line)?.inForce;
+    if (before == null || !Number.isSafeInteger(input.total))
+      throw new Error("Unknown act from your seat.");
+    return {
+      kind: "budget-line",
+      line: input.line,
+      value: input.total - before,
+      of: before,
+    };
+  }
   return input.line
     ? { kind: "budget-line", line: input.line, value: input.value ?? 0 }
     : input.series
@@ -1006,14 +1203,17 @@ export function seatAskOptions(
     series?: string;
     question?: string;
     line?: string;
+    total?: number;
     value?: number;
   },
+  replayBill = false,
 ) {
   const api = coreAPI(core);
   const body = bodiesOf(core, personId).find(
     (b) => b.officeId === input.officeId && "byRequest" in b && b.byRequest,
   );
   if (!body) throw new Error("You can't send a bill to that body.");
+  if (!replayBill) checkQuestion(api, body.officeId, input);
   const ranked = likelyCarriers(api, input.officeId!, [
     askProvision(api, body, input),
   ]);
@@ -1035,16 +1235,19 @@ export function seatAsk(
     series?: string;
     question?: string;
     line?: string;
+    total?: number;
     value?: number;
     /** The member the executive chose to ask; none asks the likeliest yes. */
     memberId?: string;
   },
+  replayBill = false,
 ) {
   const api = coreAPI(core);
   const body = bodiesOf(core, personId).find(
     (b) => b.officeId === input.officeId && "byRequest" in b && b.byRequest,
   );
   if (!body) throw new Error("You can't send a bill to that body.");
+  if (!replayBill) checkQuestion(api, body.officeId, input);
   const provision = askProvision(api, body, input);
   const asked = proposeAsExecutive(api, {
     bodyOfficeId: input.officeId!,

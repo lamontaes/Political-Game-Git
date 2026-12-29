@@ -1,152 +1,142 @@
-// The Travel screen (owner, Nov 1 and Nov 7: places as pictures; mock pl-travel): the
-// places you can go in groups of picture tiles at the left, and the chosen place's
-// picture, hours, who is there, what you can do there and Go at the right.
-// The screen hands it entries; a place's details load when it is chosen.
+// Travel uses the shared sheet. The tabs are the groups the game offers in this life.
 import { el } from "./dom.mjs";
 import { makeButton } from "./button.mjs";
 import { picture } from "./picture.mjs";
-import { stripSection } from "./strips.mjs";
+import { face } from "./face.mjs";
 
-/** More tiles than this need the wide panel and shorter tiles to show without scrolling. */
-const MANY = 20;
+const PAGE = 9;
+function art(entry) {
+  return entry.picture
+    ? [picture({ src: entry.picture, className: "travel-art" })]
+    : [];
+}
 
-/** The groups, each with its heading and its tiles. */
-function grouped(entries) {
-  const groups = [];
-  for (const entry of entries) {
-    let group = groups.find((g) => g.title === entry.group);
-    if (!group) groups.push((group = { title: entry.group, entries: [] }));
-    group.entries.push(entry);
+export function travelScreen({ entries, labels, onPerson }) {
+  const groups = new Map();
+  for (const e of entries) {
+    if (!groups.has(e.group)) groups.set(e.group, []);
+    groups.get(e.group).push(e);
   }
-  return groups;
-}
-
-/** The people of interest at a place: a small section, never the screen's main part. */
-function smallPeople(title, who) {
-  const section = stripSection(3, title, who);
-  section.classList.add("travel-people");
-  return section;
-}
-
-/**
- * `entries`: [{ group, title, picture, load?, go?, home? }]. `load()` gives { facts, who, does }
- * for the detail side (`who` a node or null, `does` an array of texts) and `go` = { label, onClick }.
- * `labels`: { peopleOfInterest, whatICanDo }.
- */
-export function travelScreen({ entries, labels }) {
-  const tiles = el("div", { className: "travel-tiles" });
-  const detail = el("div", { className: "travel-detail strip-screen strips" });
-  const groups = grouped(entries);
-  // The way home is listed first while you are out, and the first place is
-  // still the one chosen: Travel opens on somewhere to go.
-  let selected = entries.find((e) => !e.home) ?? entries[0];
-  let request = 0;
-  const choose = (entry) => {
-    selected = entry;
+  const grid = el("div", { className: "travel-grid" });
+  const tabs = el("div", { className: "travel-tabs" });
+  const detail = el("div", { className: "travel-detail" });
+  const preview = el("div", { className: "travel-preview" }, detail);
+  const nav = el("div", { className: "travel-nav" }, tabs);
+  const screen = el(
+    "div",
+    { className: "travel-screen" },
+    el("div", { className: "travel-left" }, grid, nav),
+    preview,
+  );
+  if (!entries.length) return [screen];
+  let group = entries.find((e) => !e.filing)?.group ?? entries[0].group;
+  let start = 0,
+    request = 0;
+  const buttons = new Map();
+  const more = makeButton({
+    className: "travel-more",
+    textContent: labels.morePlaces,
+  });
+  more.addEventListener("click", () => {
+    start = start + PAGE >= groups.get(group).length ? 0 : start + PAGE;
     draw();
-  };
-  const drawTile = (entry) => {
-    const tile = makeButton({ className: "travel-tile" });
-    tile.setAttribute("aria-pressed", String(entry === selected));
-    if (entry.picture)
-      tile.append(picture({ src: entry.picture, className: "travel-art" }));
-    tile.append(el("b", { textContent: entry.title }));
-    tile.dataset.place = entry.title;
-    if (entry.filing) tile.dataset.filing = "true";
-    tile.addEventListener("click", () => choose(entry));
-    return tile;
-  };
-  const drawDetail = async () => {
+  });
+  function showPeople(people) {
+    const list = el("div", { className: "travel-list" });
+    for (const person of people) {
+      const card = makeButton(
+        { className: "travel-person" },
+        ...(person.face ? [face(person.face, { shape: "bust-small" })] : []),
+        el("span", { textContent: person.name }),
+      );
+      card.addEventListener("click", () => onPerson(person.personId));
+      list.append(card);
+    }
+    detail.append(el("h3", { textContent: labels.peopleOfInterest }), list);
+  }
+  async function choose(entry, tile) {
     const mine = ++request;
-    const entry = selected;
-    detail.replaceChildren();
-    if (!entry) return;
+    for (const other of grid.children)
+      other.setAttribute("aria-pressed", String(other === tile));
+    preview.replaceChildren(detail);
+    detail.replaceChildren(
+      el("div", { className: "travel-hero" }, ...art(entry)),
+      el("h2", { textContent: entry.title }),
+    );
     const info = (await entry.load?.()) ?? {};
     if (mine !== request) return;
-    // Labeled facts under the picture (Open now; how long; who is coming).
-    const facts = el("div", { className: "travel-facts" });
-    const list = info.facts ?? [];
-    for (const fact of list)
-      facts.append(
-        el(
-          "div",
-          {},
-          el("span", { textContent: fact.label }),
-          el("b", { textContent: fact.value }),
-        ),
+    if (info.minutes > 0)
+      detail.append(
+        el("div", {
+          className: "travel-time",
+          textContent: (info.minutes === 1
+            ? labels.minuteAway
+            : labels.minutesAway
+          ).replace("{n}", info.minutes),
+        }),
       );
-    detail.append(
-      el(
-        "div",
-        { className: "travel-hero" },
-        ...(entry.picture
-          ? [picture({ src: entry.picture, className: "travel-art" })]
-          : []),
-        el("h2", { textContent: entry.title }),
-      ),
-      ...(list.length ? [facts] : []),
-      ...(info.who ? [smallPeople(labels.peopleOfInterest, info.who)] : []),
-      ...(info.does?.length
-        ? [
-            stripSection(
-              2,
-              labels.whatICanDo,
-              el(
-                "ul",
-                { className: "travel-does" },
-                ...info.does.map((text) => el("li", { textContent: text })),
-              ),
-            ),
-          ]
-        : []),
-    );
+    if (info.status)
+      detail.append(
+        el("div", { className: "travel-status", textContent: info.status }),
+      );
+    if (info.does?.length) {
+      const actions = el(
+        "ul",
+        { className: "travel-does" },
+        ...info.does.map((textContent) => el("li", { textContent })),
+      );
+      actions.setAttribute("aria-label", labels.whatICanDo);
+      detail.append(actions);
+    }
+    if (info.people?.length) showPeople(info.people);
+    detail.scrollTop = 0;
     if (entry.go) {
       const go = makeButton({
-        className: "travel-go",
+        className: "travel-go action primary",
         textContent: entry.go.label,
       });
       go.dataset.testid = "place-go";
       go.addEventListener("click", entry.go.onClick);
-      detail.append(go);
+      preview.append(go);
     }
-  };
-  const draw = () => {
-    tiles.replaceChildren(
-      ...groups.map((block) =>
-        el(
-          "section",
-          {
-            className:
-              block.entries.length === 1 ? "travel-block one" : "travel-block",
-          },
-          ...(block.title
-            ? [
-                el("h3", {
-                  className: "travel-group",
-                  textContent: block.title,
-                }),
-              ]
-            : []),
-          el(
-            "div",
-            { className: "travel-grid" },
-            ...block.entries.map(drawTile),
-          ),
-        ),
-      ),
-    );
-    drawDetail();
-  };
+  }
+  function draw() {
+    for (const [name, button] of buttons)
+      button.setAttribute("aria-pressed", String(name === group));
+    const rows = groups.get(group);
+    more.remove();
+    if (rows.length > PAGE) nav.append(more);
+    const page = rows.slice(start, start + PAGE);
+    const first = page.find((e) => !e.home) ?? page[0];
+    grid.replaceChildren();
+    for (const entry of page) {
+      const tile = makeButton(
+        { className: "travel-tile" },
+        ...art(entry),
+        el("b", { textContent: entry.title }),
+      );
+      tile.dataset.place = entry.title;
+      if (entry.filing) tile.dataset.filing = "true";
+      tile.addEventListener("click", () => choose(entry, tile));
+      grid.append(tile);
+    }
+    void choose(first, grid.children[page.indexOf(first)]);
+  }
+  for (const name of [
+    group,
+    ...[...groups.keys()].filter((key) => key !== group),
+  ]) {
+    const tab = makeButton({ textContent: name });
+    if (groups.get(name).some((e) => e.filing))
+      tab.dataset.filingGroup = "true";
+    tab.addEventListener("click", () => {
+      group = name;
+      start = 0;
+      draw();
+    });
+    buttons.set(name, tab);
+    tabs.append(tab);
+  }
   draw();
-  return [
-    el(
-      "div",
-      {
-        className:
-          entries.length > MANY ? "travel-screen many" : "travel-screen",
-      },
-      el("div", { className: "travel-left" }, tiles),
-      detail,
-    ),
-  ];
+  return [screen];
 }

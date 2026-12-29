@@ -1,3 +1,4 @@
+import { talksWith } from "../director/talks";
 import { drawing, isPlacement } from "./placement";
 import { historyOf } from "../core2/past";
 import { officeById, servingTermsOf, termById } from "../core2/modules/offices";
@@ -325,6 +326,7 @@ export function backdropFor(
   minuteOfDay: number,
   personId?: string,
 ) {
+  if (place === "public-library") return drawing("Beloit-Help");
   return backdropFile(place, minuteOfDay, [
     ...(personId && homeRooms(core, personId).has(place)
       ? homeCondition(core, personId)
@@ -633,7 +635,7 @@ export function presentIds(
     const room = (backdropStaging(place)?.spots.length ?? 1) - 1;
     const counted = staff.counted.slice(0, Math.max(room - full.length, 0));
     for (const id of counted) fillInPerson(core, id);
-    return [...full, ...counted.filter(alive)].filter(id =>
+    return [...full, ...counted.filter(alive)].filter((id) =>
       isOnShift(core, id, atMinute, job.organizationId),
     );
   }
@@ -787,11 +789,43 @@ export function peopleHere(
   const people = ordered.slice(0, HERE_SHOWN);
   // A full strip of familiar faces can hide every new coworker. Reserve
   // the last spot on an attended shift. This never starts a conversation.
-  if (attendedShift && viewer && !speaker && people.length===HERE_SHOWN &&
-      people.every(p=>p.reason==="coworker" && known?.has(p.personId)) &&
-      workingNowV1(core,viewer)) {
-    const stranger = ordered.find(p=>p.reason==="coworker" && !known?.has(p.personId));
-    if(stranger)people[people.length-1]=stranger;
+  if (
+    attendedShift &&
+    viewer &&
+    !speaker &&
+    people.length === HERE_SHOWN &&
+    people.every((p) => p.reason === "coworker" && known?.has(p.personId)) &&
+    workingNowV1(core, viewer)
+  ) {
+    const stranger = ordered.find(
+      (p) => p.reason === "coworker" && !known?.has(p.personId),
+    );
+    if (stranger) people[people.length - 1] = stranger;
+  }
+  // Keep the person asked about this exact opening reachable on the
+  // first shift, only when already in the on-duty cast. Preserve a new face.
+  if (
+    attendedShift &&
+    viewer &&
+    !speaker &&
+    people.length === HERE_SHOWN &&
+    workingNowV1(core, viewer)
+  ) {
+    const job = core.people.get(viewer)?.jobId;
+    const returning = ordered.find((p) => {
+      if (p.reason !== "coworker") return false;
+      const row = talksWith(core, viewer, p.personId);
+      return (
+        row?.workReply?.startsWith("A001:") &&
+        job === `job:${row.workRecord}:${viewer}` &&
+        [...(core.work.commitmentsByPerson.get(viewer) ?? [])].some((id) => {
+          const c = core.work.commitments.get(id);
+          return c?.jobId === job && c?.startsAt === core.date;
+        })
+      );
+    });
+    if (returning && !people.includes(returning))
+      people[people.length - 2] = returning;
   }
   return { people, more: ordered.length - people.length };
 }
@@ -880,15 +914,25 @@ export function benchScene(
       ? core.organizations.get(job.organizationId)?.classification
       : undefined;
   const backdrop =
-    employer === "enterprise:lodging" &&
-    place === orgPlace(core, job?.organizationId) &&
-    job?.occupationClassification === "occupation:hotel-clerk"
-      ? drawing("Inn-Desk")
-      : employer === "enterprise:manufacturing" &&
-          job?.occupationClassification === "trade:machinist" &&
-          place === "factory-floor"
-        ? drawing("Machine-Shop")
-        : backdropFor(core, place, minute, personId);
+    employer === "enterprise:manufacturing" &&
+    place === "factory-floor" &&
+    job?.occupationClassification === "occupation:production-worker"
+      ? drawing("McLeod-Line")
+      : employer === "enterprise:food-service" &&
+          job?.occupationClassification === "occupation:cook" &&
+          ["diner", "diner-counter"].includes(place) &&
+          minute >= 660 &&
+          minute < 840
+        ? drawing("Harris-Lunch")
+        : employer === "enterprise:lodging" &&
+            place === orgPlace(core, job?.organizationId) &&
+            job?.occupationClassification === "occupation:hotel-clerk"
+          ? drawing("Inn-Desk")
+          : employer === "enterprise:manufacturing" &&
+              job?.occupationClassification === "trade:machinist" &&
+              place === "factory-floor"
+            ? drawing("Machine-Shop")
+            : backdropFor(core, place, minute, personId);
   const { people, more } = peopleHere(
     core,
     backdrop.file,

@@ -1,6 +1,7 @@
 {
   "about": "Control names for the play screen: what each choice button does and the label for what ended a skip, named like any other control. They are not lines anyone says; the English engine's words replace them when it has them.",
   "creator": {
+    "livesIn": "{age}, lives in {town}",
     "nothingToReset": "Nothing has been changed yet.",
     "nothingToUndo": "There is no change to undo yet.",
     "people": "people",
@@ -171,21 +172,7 @@
     "lodge-hall": "Lodge hall",
     "church-supper-hall": "Church hall"
   },
-  "loading": {
-    "people": "Building the town",
-    "past": "Writing everyone's past",
-    "economy": "Opening the economy",
-    "core": "Starting the world",
-    "government": "Seating the government",
-    "elections": "Opening the elections",
-    "budgets": "Opening the budgets",
-    "legislature": "Seating the legislature",
-    "cabinet": "Appointing the cabinet",
-    "workings": "Opening the press, courts and meetings",
-    "history": "Writing the country's history",
-    "warmup": "Letting the country, the state and the town run two months on their own before your first evening.",
-    "opening": "Preparing the opening"
-  },
+  "loading": {},
   "worldSettings": {
     "rows": [
       {
@@ -841,7 +828,7 @@
     "playAs": "Play as {name}"
   },
   "title": {
-    "continueAs": "Continue as {name}"
+    "keepPlaying": "Keep playing"
   },
   "levels": {
     "local": "Local",
@@ -849,6 +836,9 @@
     "federal": "Federal"
   },
   "travel": {
+    "morePlaces": "More places",
+    "minuteAway": "{n} minute away",
+    "minutesAway": "{n} minutes away",
     "memberHere": "Your party's office",
     "filing": "Filing office",
     "go": "Go to",
@@ -1102,6 +1092,24 @@
     "adopted": "Adopted",
     "elected": "Elected",
     "takesOffice": "Takes office",
+    "board": {
+      "party": "{name} Party",
+      "membership": "Membership",
+      "visit": "Go to its office",
+      "impact": "Local impact",
+      "receipts": "Town sales tax collected since {date}",
+      "leadership": "Leadership",
+      "seats": "Seats",
+      "now": "Now",
+      "count": "{n} on the {body}",
+      "delegation": "{name} · {body}",
+      "of": "{count} of {total}",
+      "priorities": "Priorities",
+      "next": "Next meeting",
+      "for": "For it",
+      "against": "Against it",
+      "unset": "Haven’t said"
+    },
     "issueFilter": {
       "level": "Level",
       "force": "In force",
@@ -1407,6 +1415,34 @@
     "none": "No life is saved yet.",
     "load": "Load"
   },
+  "campaignContact": {
+    "interview": "Interview",
+    "published": "Published",
+    "invited": "Offered",
+    "declined": "Declined",
+    "why": {
+      "no-room": "No room",
+      "not-newsworthy": "Not news",
+      "not-interested": "Declined",
+      "already-interviewed": "Already interviewed",
+      "race-over": "Race over",
+      "no-standing": "Declined",
+      "candidate-declined": "Declined"
+    },
+    "gift": {
+      "not-warm": "Declined",
+      "no-spare": "Broke",
+      "at-limit": "Maxed",
+      "small": "Declined"
+    },
+    "callsOne": "1 call",
+    "calls": "{n} calls",
+    "start": "Start",
+    "stop": "Stop",
+    "minutesPerCall": "{n} min per call",
+    "progress": "{n} of {limit} calls",
+    "raised": "{amount} raised"
+  },
   "campaignActs": {
     "volunteer": "Volunteers",
     "endorsement": "Endorsements",
@@ -1646,7 +1682,7 @@
     "front-new": "New game",
     "front-advanced": "Advanced",
     "front-pick": "Play as",
-    "cr-screen": "Start a life"
+    "cr-screen": "Who I am"
   },
   "campaignLog": {
     "title": "Log",

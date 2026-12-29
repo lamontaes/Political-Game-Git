@@ -97,6 +97,10 @@ export function lossCall({
 
 export const race: ReaderGroup = {
   facts: {
+    "race.seated-group": (m) => !!m.groupFinish,
+    "race.got-seat": (m) => m.groupFinish?.won,
+    "race.out-clear": (m) =>
+      m.groupFinish && !m.groupFinish.won && !m.groupFinish.close,
     "race.loss-call": (m) => !!lossCall(m),
     "race.petition-door": (moment) => (petitionDoor(moment) ? true : undefined),
     "race.plain-check-in": ({
@@ -128,6 +132,7 @@ export const race: ReaderGroup = {
     },
   },
   fills: {
+    "race.finish": (m) => m.groupFinish?.place,
     "race.office-said": ({ core, contestId }) =>
       contestId ? officeSaid(core, { contestId })?.text : undefined,
   },

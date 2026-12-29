@@ -1,3 +1,4 @@
+import { offeredDoor } from "./petition-visit";
 // The play server's shared state and the few helpers the route files call, in the one module both handler.ts
 // and src/bench/routes/ import (a route file never imports handler.ts). Moved by scripts/screens/split-routes.mjs.
 import type { CoreState, PersonId } from "../core2/types";
@@ -6,7 +7,6 @@ import type { Director } from "../director/ledger";
 import type { BenchPlayer } from "./player";
 import { openConversation } from "../director/conversation";
 import { type BenchFilingVisit } from "./filing";
-import { type LoadingStory } from "./loading";
 import type { openingFrames } from "./opening";
 import { openingArrivalMinute } from "../director/opening-evening";
 import { DevMode } from "./dev-mode";
@@ -18,6 +18,7 @@ import { type CampaignOuting, outingScene } from "./campaign";
 import { checkoutFacts, shoppingAtCheckout } from "./checkout";
 import { councilItems, type CouncilConversation } from "./council-talk";
 import type { WorkConversation } from "./work-talk";
+import { homeTalk, type OpeningConversation } from "./opening-talk";
 import type { CounterConversation } from "./checkout-talk";
 import type { TalkStart } from "../director/talks";
 import type { Together } from "../director/ledger";
@@ -45,7 +46,11 @@ export interface ServerState {
   /** Visits to the title since the server started; each moves the scene on. */
   titleVisits: number;
   conversation:
-    (CounterConversation & CouncilConversation & WorkConversation) | undefined;
+    | (CounterConversation &
+        CouncilConversation &
+        WorkConversation &
+        OpeningConversation)
+    | undefined;
   /** The open talk's start, until the player says something in it (director/talks.ts). */
   talkStart: TalkStart | undefined;
   filingVisit: BenchFilingVisit | undefined;
@@ -61,10 +66,6 @@ export interface ServerState {
   /** The election nights each player has watched, and the mornings they canvassed. */
   nightsWatched: Set<string>;
   canvassedOn: Set<string>;
-  /** What the loading screen plays, from the world being built (loading.ts). */
-  loadingPeek: LoadingStory | null;
-  /** The loading card's dry lines for the build in progress, with its place said in them. */
-  loadingLines: Record<string, string[]> | null;
   /** Where the build is, for the loading screen's polls. */
   buildProgress: { stage: string; done: number; total: number };
   /** The opening, prepared during loading. */
@@ -93,8 +94,6 @@ export const state: ServerState = {
   tapped: undefined,
   nightsWatched: new Set<string>(),
   canvassedOn: new Set<string>(),
-  loadingPeek: null,
-  loadingLines: null,
   buildProgress: { stage: "done", done: 0, total: 0 },
   opening: undefined,
   marker: undefined,
@@ -241,25 +240,43 @@ export function withTalkable<Scene extends Pick<BenchScene, "people">>(
     people: scene.people.map((person) => {
       const otherId = person.personId as PersonId;
       const opens = tapOpens(current, director, id, otherId, at);
+      const door =
+        opens !== "scene" &&
+        offeredDoor(current, id, otherId, at, state.outing);
       return {
         ...person,
+        ...(door ? { door: door.moment.recordId } : {}),
         talkable:
+          !!door ||
           otherId === id ||
           opens === "scene" ||
           (opens === "talk" &&
-            (counter
-              ? !!checkoutFacts(
-                  {
-                    core: current,
-                    playerId: id,
-                    themId: otherId,
-                    at,
-                    byPhone: false,
-                  },
-                  counter,
-                )?.exchange
-              : openConversation(current, id, otherId, { director, look: true })
-                  .lines.length > 0)),
+            ((!state.player?.packet &&
+              !state.visit &&
+              !at.outing &&
+              !at.meetingId &&
+              !!homeTalk(
+                current,
+                director.ledger.opening,
+                id,
+                otherId,
+                scene.people.map((p) => p.personId),
+              )) ||
+              (counter
+                ? !!checkoutFacts(
+                    {
+                      core: current,
+                      playerId: id,
+                      themId: otherId,
+                      at,
+                      byPhone: false,
+                    },
+                    counter,
+                  )?.exchange
+                : openConversation(current, id, otherId, {
+                    director,
+                    look: true,
+                  }).lines.length > 0))),
       };
     }),
   };
@@ -304,7 +321,6 @@ export function goOutWith(
 }
 
 // Where the build is, for the loading screen's polls.
-/** What the loading screen plays, from the world being built (loading.ts). */
 // The opening, prepared during loading.
 
 export const talkView = (value: ServerState["conversation"]) =>
@@ -401,6 +417,9 @@ export interface BenchRequestOptions {
   developer: boolean;
   /** Undefined for live actions. A replay uses the page that actually opened. */
   replayCheckout?: boolean;
+  replayHome?: boolean;
+  /** Only the save reader may restore a previously accepted bill. */
+  replayBill?: boolean;
 }
 
 export const NEWSPAPER_ART = /^\/art\/newspaper\/([a-z0-9-]+\.jpg)$/;

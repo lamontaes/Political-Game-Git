@@ -1,6 +1,9 @@
+import { afterSpeech, atSquare } from "../square-reaction";
 // The campaign screen's routes of the play server, moved from handler.ts by scripts/screens/split-routes.mjs.
+import { answerCall, lastCall } from "../donor-call";
 import {
   campaignView,
+  outingScene,
   runningMatePicked,
   runningMateAsked,
   playerRecord,
@@ -176,15 +179,44 @@ export const campaignRoutes: readonly Route[] = [
       request.method === "POST" && url.pathname === "/api/campaign/speech",
     run: async ({ url, send }) => {
       if (!state.player?.personId) throw new Error("Choose a resident first.");
-      send(
-        200,
-        speechGive(requireCore(), state.player.personId, {
-          filingId: url.searchParams.get("filingId") ?? "",
-          question: url.searchParams.get("question") ?? "",
-          venue: url.searchParams.get("venue") ?? "",
-        }),
+      const core = requireCore();
+      const id = state.player.personId;
+      const input = {
+        filingId: url.searchParams.get("filingId") ?? "",
+        question: url.searchParams.get("question") ?? "",
+        venue: url.searchParams.get("venue") ?? "",
+      };
+      const result = speechGive(core, id, input);
+      const reaction = afterSpeech(core, id, input, result.scene);
+      send(200, reaction ? { ...result, reaction } : result);
+    },
+  },
+  {
+    match: ({ request, url }) =>
+      (request.method === "GET" || request.method === "POST") &&
+      url.pathname === "/api/campaign/square",
+    run: async ({ request, url, send }) => {
+      const id = state.player?.personId;
+      if (!id) throw new Error("Choose a resident first.");
+      const post = request.method === "POST";
+      const response = atSquare(
+        requireCore(),
+        id,
+        post ? url.searchParams : undefined,
       );
+      if (post && !response) return send(409, { stale: true });
+      send(200, response);
       return;
+    },
+  },
+  {
+    match: ({ request, url }) =>
+      request.method === "POST" && url.pathname === "/api/campaign/reply",
+    run: async ({ url, send }) => {
+      const id = state.player?.personId;
+      if (!id) throw new Error("Choose a resident first.");
+      const answer = answerCall(requireCore(), id, url.searchParams);
+      send(answer ? 200 : 409, answer);
     },
   },
   {
@@ -202,7 +234,46 @@ export const campaignRoutes: readonly Route[] = [
         url.searchParams.get("filingId") ?? "",
         url.searchParams.get("kind") ?? "",
       );
-      const began = hours ? state.player.beginDay(hours) : undefined;
+      const oneCall =
+        url.searchParams.get("kind") === "raise-money" &&
+        url.searchParams.get("oneCall") === "1";
+      if (
+        oneCall &&
+        (!hours ||
+          (state.player.packet && state.player.packet.kind !== "complete") ||
+          state.player.pollingPlace)
+      ) {
+        send(200, { paused: true, packet: state.player.packet });
+        return;
+      }
+      const began = hours
+        ? state.player.beginDay(oneCall ? 0 : hours)
+        : undefined;
+      if (oneCall && began?.packet && began.packet.kind !== "complete") {
+        send(200, {
+          paused: true,
+          packet: began.packet,
+          names: namesFor(began.packet),
+        });
+        return;
+      }
+      if (
+        oneCall &&
+        began &&
+        !campaignDayHours(
+          requireCore(),
+          state.player.personId,
+          url.searchParams.get("filingId") ?? "",
+          "raise-money",
+        )
+      ) {
+        send(200, {
+          paused: true,
+          packet: began.packet,
+          names: namesFor(began.packet),
+        });
+        return;
+      }
       const today = state.player.packet?.at.date;
       if (hours && today !== requireCore().date)
         throw new Error("The day this is done on has not begun.");
@@ -218,21 +289,37 @@ export const campaignRoutes: readonly Route[] = [
           filingId: url.searchParams.get("filingId") ?? "",
           kind: url.searchParams.get("kind") ?? "",
           outletId: url.searchParams.get("outletId") ?? undefined,
+          oneCall,
+          minute: state.player.packet?.at.minuteOfDay,
         },
       );
       // The doors that opened and the donors on the phone have their scenes
       // now, while the player is out with them.
       const id = state.player.personId as PersonId;
       if (day.kind === "canvass") state.director?.stageDoors(requireCore(), id);
-      if (day.kind === "raise-money")
+      const dialogue =
+        oneCall && day.calls.length
+          ? lastCall(requireCore(), url.searchParams.get("filingId")!)
+          : null;
+      if (day.kind === "raise-money" && !dialogue)
         state.director?.stageCalls(requireCore(), id, met);
       // The outing's hours come off the same clock the packet reports.
       const spent = state.player.spend(day.hours) ?? began;
       send(200, {
         ...day,
+        ...(dialogue ? { dialogue } : {}),
         ...(met.length
           ? { scene: goOutWith(requireCore(), id, { kind: day.kind, met }) }
-          : {}),
+          : oneCall && day.calls.length
+            ? {
+                scene: outingScene(
+                  requireCore(),
+                  id,
+                  { kind: day.kind, met: [] },
+                  new Set(),
+                ),
+              }
+            : {}),
         ...(spent
           ? { packet: spent.packet, names: namesFor(spent.packet) }
           : {}),

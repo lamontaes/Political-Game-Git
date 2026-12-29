@@ -1,4 +1,4 @@
-import { drawing } from "./placement";
+import { drawing, townArt } from "./placement";
 import { spokenDate } from "../core2/kernel/dates";
 import { coreAPI, personOrFillIn } from "../core2/state";
 import {
@@ -63,6 +63,7 @@ import {
   outletsHere,
   type InterviewAnswer,
 } from "../core2/modules/press";
+import { readCall, donorAsk } from "./donor-call";
 import { campaignParameter } from "../core2/campaign-data";
 import { backdropFor, faceOf, homeOf, peopleHere } from "./scene";
 import { facePlace } from "./government";
@@ -277,6 +278,11 @@ export function campaignView(core: CoreState, personId: string) {
           })),
         },
         polls: polls.slice(-3),
+        calls: (campaign.callHistory ?? []).map((c, i) => ({
+          ...c,
+          name: personName(core, c.personId),
+          dialogue: readCall(core, campaign, i),
+        })),
         // Each day's acts and what they did, read from the campaign's cause rows.
         log: campaignLog(api, filing.id),
         petition: petitionView(api, filing.id),
@@ -315,6 +321,9 @@ export function campaignView(core: CoreState, personId: string) {
               outing,
               hours: choice.hours,
               available: choice.available,
+              ...(choice.kind === "raise-money"
+                ? { minutes: Math.round(oneCallHours() * 60), ask: donorAsk() }
+                : {}),
               ...(outletId ? { outletId } : {}),
               // The hall an event or a forum rents, priced before it is booked
               // (P49, P73a): the price the day's choice already holds.
@@ -991,7 +1000,11 @@ function speechScene(
   const ids = [personId, ...new Set(causes.map((row) => row.voterId))].filter(
     (id) => core.people.get(id)?.alive,
   );
-  const backdrop = backdropFor(core, place, 18 * 60);
+  const backdrop =
+    ["courthouse-square", "rally-courthouse-square"].includes(place) &&
+    townArt(core).midwest
+      ? drawing("Square-Lawn")
+      : backdropFor(core, place, 18 * 60);
   return {
     place,
     backdrop,
@@ -1081,14 +1094,30 @@ export function outingScene(
       ? doorPlaceFor(dwelling)
       : OUTING_PLACES[OUTINGS[kind] ?? "calls"]!;
   const ids = [personId, ...met].filter((id) => core.people.get(id)?.alive);
-  const backdrop =
+  const town = townArt(core);
+  const knocking =
     kind === "canvass" &&
     first &&
-    dwelling === "apartment" &&
     met[0] !== personId &&
-    core.people.get(met[0]!)?.alive
-      ? drawing("Walkup-Landing")
-      : backdropFor(core, place, minute, party ? met[0] : undefined);
+    core.people.get(met[0]!)?.alive;
+  const backdrop =
+    kind === "raise-money" && place === "phone-bank-room"
+      ? drawing("Volunteer-Calls")
+      : kind === "forum" && place === "community-room"
+        ? drawing("Rented-Forum")
+        : knocking && dwelling === "farmhouse" && town.small
+          ? drawing("Farm-Approach")
+          : knocking &&
+              dwelling === "rowhouse" &&
+              ["MD", "PA", "DE", "NJ", "DC"].includes(town.state)
+            ? drawing("Row-Stoop")
+            : kind === "canvass" &&
+                first &&
+                dwelling === "apartment" &&
+                met[0] !== personId &&
+                core.people.get(met[0]!)?.alive
+              ? drawing("Walkup-Landing")
+              : backdropFor(core, place, minute, party ? met[0] : undefined);
   return {
     place,
     backdrop,
@@ -1163,10 +1192,18 @@ export function campaignDayHours(
 }
 
 /** The player takes one of the campaign day's choices; the engine runs it and every dollar goes through its journal. */
+export const oneCallHours = () =>
+  1 / campaignParameter("playerAsksPerCallHour");
 export function campaignDay(
   core: CoreState,
   personId: string,
-  input: { filingId: string; kind: string; outletId?: string },
+  input: {
+    filingId: string;
+    kind: string;
+    outletId?: string;
+    oneCall?: boolean;
+    minute?: number;
+  },
 ) {
   const api = coreAPI(core);
   if (campaignFor(api, input.filingId).candidateId !== personId)
@@ -1197,6 +1234,9 @@ export function campaignDay(
   const countedBefore = campaignFor(api, input.filingId).countedReached ?? 0;
   const askedBefore = campaignFor(api, input.filingId).doorSignAsks ?? 0;
   const result = takeCampaignDayChoice(api, input.filingId, kind, {
+    ...(kind === "raise-money" && input.oneCall
+      ? { hours: oneCallHours(), callMinute: input.minute }
+      : {}),
     ...(input.outletId ? { outletId: input.outletId } : {}),
   });
   const opened = canvassing

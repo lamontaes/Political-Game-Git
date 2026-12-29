@@ -1,3 +1,4 @@
+import { heardFrom, keepReport } from "./address-report";
 /**
  * Conversations on the new core (M4-02). Every subject is a record the
  * speaker holds. The other person asks or tells; every choice answers that
@@ -2152,6 +2153,7 @@ function governmentNews(
   listener: Readonly<PersonState>,
 ): Subject | null {
   if (!takesStands(core, speaker.id)) return null;
+  const contact = listener.householdId !== speaker.householdId;
   // One of these a day from each person: the next waits for tomorrow.
   for (const key of heardNow)
     if (key.startsWith(`${HEARD_SUBJECT}${speaker.id}>government-news:`))
@@ -2193,6 +2195,11 @@ function governmentNews(
     let stage: string | null = null;
     let about: string | undefined;
     const office = ADDRESS_OFFICES.get(row.kind);
+    if (
+      contact &&
+      (!office || !heardFrom(core, listener.id, speaker.id, row.id))
+    )
+      continue;
     if (office) {
       // An address they heard: said by the office's role ("the governor").
       const role = (
@@ -3500,6 +3507,14 @@ export function subjectsBetween(
   // At home, the day itself: the weekday and the last time the two spent
   // together, from records. Raised last, when
   // nothing else opens the talk.
+  if (
+    listener.householdId !== speaker.householdId &&
+    core.playerId === listener.id &&
+    core.knowledgeByPerson.get(speaker.id)?.has(ADDRESS_FACT.said)
+  ) {
+    const report = governmentNews(core, speaker, listener);
+    if (report) out.push(report);
+  }
   if (listener.householdId === speaker.householdId) {
     const rent = rentDue(core, speaker);
     if (rent) out.push(rent);
@@ -6226,6 +6241,7 @@ export function noteHeard(core: CoreState, conversation: Conversation): void {
   if (conversation.look) return;
   for (const line of conversation.lines) {
     if (line.speakerId === conversation.playerId) continue;
+    keepReport(core, conversation.playerId, line);
     for (const part of [
       ...(line.wording?.parts ?? []),
       // Who said each piece, for that speaker's least recently used wording.

@@ -1,3 +1,4 @@
+import { personalCall } from "./pages/a004";
 /**
  * A scene with a purpose, as play meets it, fired by the records. The director
  * has already fired the moment from its cause record and cast it (scheduling.ts);
@@ -83,7 +84,7 @@ import {
 } from "../english/question-names";
 import { BRIBE_TYPES, bribeReads } from "./bribe-facts";
 import { floorDebateFacts } from "./floor-debate-facts";
-import { raceMargin } from "./race-margin";
+import { lastWinningPlace, raceMargin } from "./race-margin";
 import { raceReadFacts, raceTurnoutFacts } from "./race-turnout-facts";
 import { DONOR_ASK_TYPE, donorAskFacts, donorReads } from "./donor-ask-facts";
 import { voteAskFacts } from "./vote-ask-facts";
@@ -2117,8 +2118,18 @@ function composeBinding(
   const winner = said.winnerId
     ? core.people.get(said.winnerId as PersonId)
     : undefined;
-  if (winner && winner.id !== askedId)
-    facts.opponent = personFact(winner, [moment.causeId, winner.id]);
+  // Keep the official winner of this seat for the result and turnout.
+  // A candidate outside the seats measures the loss against the cutoff.
+  const outside =
+    record?.kind === "election-result" &&
+    Number(said.seats) > P.one &&
+    (JSON.parse(said.outIds ?? "[]") as string[]).includes(askedId);
+  const cutoff = outside ? lastWinningPlace(core, moment.causeId) : null;
+  const opponent = outside
+    ? cutoff && core.people.get(cutoff.id as PersonId)
+    : winner;
+  if (opponent && opponent.id !== askedId)
+    facts.opponent = personFact(opponent, [moment.causeId, opponent.id]);
   // In a race the asked won, the opponent is the one they beat: first among
   // those who missed the cut (in an at-large race the other winners were
   // seated too).
@@ -2203,7 +2214,7 @@ function composeBinding(
     }
   }
 
-  // The loser's side of the same count: how far behind the first finisher
+  // The loser's side of the same count: how far behind the last winning place
   // they ended, from the same totals, under the same key as the winner's.
   if (
     said.totals &&
@@ -2213,13 +2224,15 @@ function composeBinding(
   ) {
     const counted = JSON.parse(said.totals) as Record<string, number>;
     const own = counted[askedId];
-    const best = Math.max(P.zero, ...Object.values(counted));
+    const best = outside
+      ? cutoff?.votes
+      : Math.max(P.zero, ...Object.values(counted));
     // Left out by the count: the winner of one seat is not the loser of the
     // race's other seats.
     const left = (JSON.parse(said.outIds ?? "[]") as string[]).includes(
       askedId,
     );
-    if (left && own !== undefined && best - own > P.zero)
+    if (left && best !== undefined && own !== undefined && best - own > P.zero)
       facts.margin = {
         text: votesSaid(best - own),
         sourceRecordIds: [moment.causeId],
@@ -3845,12 +3858,23 @@ export function replyInScene(
   personId: PersonId,
   entry: ScheduleEntry,
   path: readonly number[],
-  options: { includeHeld?: boolean; typeKey?: string } = {},
+  options: {
+    includeHeld?: boolean;
+    typeKey?: string;
+    offerStart?: string;
+  } = {},
 ): string | null {
   const result = purposeScene(core, director, personId, entry, options);
   if (result?.kind !== "composed" || !path.length) return null;
   const { scene } = result;
-  let node: TreeNode | null = scene.talk.tree;
+  // Saved paths from the older offer tree retain their original meaning.
+  const offer = options.offerStart ? personalCall(core, scene) : undefined;
+  if (
+    options.offerStart &&
+    (offer?.terms.startsAt !== options.offerStart || path.length !== 1)
+  )
+    return null;
+  let node: TreeNode | null = offer?.tree ?? scene.talk.tree;
   let reply: TreeReply | undefined;
   for (const index of path) {
     reply = node ? playedNode(node).replies[index] : undefined;
@@ -3926,13 +3950,19 @@ export function replyInScene(
   const aboutQuestion = scene.facts.find((row) => row.key === "about");
   // The concession call: conceding, or refusing to that night, is marked on
   // the reply for the press to put on the public record.
-  const conceded = ending
-    ? rulesFile.concession.conceded.includes(ending.id)
-      ? "yes"
-      : rulesFile.concession.notConceded.includes(ending.id)
-        ? "no"
-        : undefined
-    : undefined;
+  // In a multiple-seat race this supporter heard an intention to call.
+  // No winner has answered. Do not publish a call from a supporter reply.
+  const groupPromise =
+    scene.typeKey === "race-lost" &&
+    Number(core.durableLog.get(scene.cause.id)?.facts?.seats) > 1;
+  const conceded =
+    ending && !groupPromise
+      ? rulesFile.concession.conceded.includes(ending.id)
+        ? "yes"
+        : rulesFile.concession.notConceded.includes(ending.id)
+          ? "no"
+          : undefined
+      : undefined;
   const promised = ending
     ? promiseReplyFacts({ ...scene, endingId: ending.id })
     : {};
@@ -3954,10 +3984,19 @@ export function replyInScene(
       ...(toAsk ? { move: theirs ?? line.move } : { beatMove: line.move }),
       ...(theirs ? { asked: line.move } : {}),
       line: line.text,
+      ...(offer
+        ? {
+            page: line.parts[0]!,
+            positionId: offer.terms.positionId,
+            offerId: offer.terms.id,
+          }
+        : {}),
       ...(stakeKind ? { stake: stakeKind } : {}),
       ...(enlists && filingId ? { enlisted: filingId } : {}),
       ...(backing ? { backing } : {}),
-      ...(ending ? { ending: ending.id, keeps: ending.keeps } : {}),
+      ...(ending && !groupPromise
+        ? { ending: ending.id, keeps: ending.keeps }
+        : {}),
       // What the last beat of the scene left (purpose-arcs.json `beats`):
       // a condition, a worry, a suggestion, a reason, a counter-offer or a
       // story, and whether the player took it up; the relation reader gives

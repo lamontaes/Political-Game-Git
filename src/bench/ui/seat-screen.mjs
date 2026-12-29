@@ -12,7 +12,7 @@ import {
 } from "./strips.mjs";
 import { pager } from "./pager.mjs";
 import { makeButton, buttonRow } from "./button.mjs";
-import { dateWords } from "../../english/plain-words.mjs";
+import { dateWords, moneyWords } from "../../english/plain-words.mjs";
 import { draftCard } from "./draft-card.mjs";
 
 /**
@@ -133,117 +133,161 @@ export async function seatRows(ctx) {
         : item.question
           ? `question:${item.question}`
           : `line:${item.line}`;
-    const draftBlock = draftCard({
-      today: String(ctx.today()).slice(0, 10),
-      words: {
-        title: seat.title ?? "",
-        issue: seat.issue ?? "",
-        today: ctx.controls.bill.today,
-        newAmount: ctx.controls.bill.newAmount,
-        draft: seat.draft ?? "",
-        addStep: seat.addStep ?? "",
-        firstStep: seat.firstStep ?? "",
-        stepDate: ctx.controls.bill.takesEffectOn,
-        risePerYear: seat.risePerYear ?? "",
-        risePercent: seat.risePercent ?? "",
-        riseYears: seat.riseYears ?? "",
-        riseFirstDate: seat.riseFirstDate ?? "",
-        riseBack: seat.riseBack ?? "",
-        riseNeedsAmount: seat.riseNeedsAmount ?? "",
-        risePercentNeeded: seat.risePercentNeeded ?? "",
-        riseYearsNeeded: seat.riseYearsNeeded ?? "",
-        riseDateNeeded: seat.riseDateNeeded ?? "",
-        none: ctx.controls.bill?.none ?? "",
-        datePicker: ctx.controls.datePicker,
-      },
-      groups: (body.menus ?? []).map((menu) => ({
-        name: menu.name,
-        items: menu.items.map((item) => ({
-          value: itemKey(item),
-          label: `${
-            item.series
-              ? ctx.policyLabel(item.series)
-              : item.question
-                ? ctx.policyLabel(item.question)
-                : item.name
-          }${item.allowed === false ? ` · ${ctx.controls.authority?.[item.reason] ?? ""}` : ""}`,
-          // What the law in force holds, as the bill's paper cites it: a
-          // yes-or-no question reads Yes or No, as the Issues tab says it.
-          today: item.charge
-            ? ctx.feeToday(item.charge)
-            : item.today?.value == null
-              ? null
-              : item.kind === "policy-question"
-                ? item.today.value
-                  ? ctx.controls.politics.yes
-                  : ctx.controls.politics.no
-                : ctx.amount(item.today.value, item.today.unit),
-          // The list's short side note: a fee's yearly take, the card's long line is `today`.
-          aside: item.charge
-            ? (ctx.controls.fees?.aside ?? "").replace(
-                "{amount}",
-                ctx.roundedMoney(Number(item.charge.yearlyMinor)),
-              )
-            : undefined,
-          unit: item.series ? ctx.amountUnit(item.unit) : item.line ? "$" : "",
-          // As the player types a fee's level, the words the paper will print.
-          say: item.charge
-            ? (typed) => ctx.amount(typed, item.unit)
-            : undefined,
-          cents: item.unit?.startsWith("minor") || Boolean(item.line),
-          blocked: item.allowed === false,
-          // A percent a year needs an amount in force above zero to start from.
-          raisable: Number(item.today?.value) > 0,
-          note:
-            item.allowed === false
-              ? (ctx.controls.authority?.[item.reason] ?? "")
-              : "",
+    const draftBlock = () =>
+      draftCard({
+        roster: async () => {
+          const level = ["state", "federal"].includes(body.level)
+            ? body.level
+            : "local";
+          const rows = await ctx.api(
+            "/api/government/bodies?" +
+              new URLSearchParams({ id: ctx.me.id, level, state: "" }),
+          );
+          return rows.legislative.find((row) => row.officeId === body.officeId);
+        },
+        preview: (key, value) =>
+          ctx.api(
+            "/api/seat/words?" +
+              new URLSearchParams({
+                officeId: body.officeId,
+                key,
+                value: String(value),
+              }),
+          ),
+        subjects: ctx.controls.politics.subjects,
+        yes: ctx.controls.politics.yes,
+        no: ctx.controls.politics.no,
+        body,
+        bill: ctx.controls.bill,
+        sponsor: body.members.find((m) => m.you)?.name ?? ctx.me.name,
+
+        today: String(ctx.today()).slice(0, 10),
+        words: {
+          title: seat.title ?? "",
+          issue: seat.issue ?? "",
+          today: ctx.controls.bill.today,
+          newAmount: ctx.controls.bill.newAmount,
+          draft: seat.draft ?? "",
+          addStep: seat.addStep ?? "",
+          firstStep: seat.firstStep ?? "",
+          stepDate: ctx.controls.bill.takesEffectOn,
+          risePerYear: seat.risePerYear ?? "",
+          risePercent: seat.risePercent ?? "",
+          riseYears: seat.riseYears ?? "",
+          riseFirstDate: seat.riseFirstDate ?? "",
+          riseBack: seat.riseBack ?? "",
+          riseNeedsAmount: seat.riseNeedsAmount ?? "",
+          risePercentNeeded: seat.risePercentNeeded ?? "",
+          riseYearsNeeded: seat.riseYearsNeeded ?? "",
+          riseDateNeeded: seat.riseDateNeeded ?? "",
+          none: ctx.controls.bill?.none ?? "",
+          datePicker: ctx.controls.datePicker,
+        },
+        groups: (body.menus ?? []).map((menu) => ({
+          name: menu.name,
+          items: menu.items.map((item) => ({
+            value: itemKey(item),
+            current: item.today?.value,
+            canRepeal: item.canRepeal,
+            display: (n) =>
+              item.line
+                ? moneyWords(n)
+                : item.question
+                  ? n
+                    ? ctx.controls.politics.yes
+                    : ctx.controls.politics.no
+                  : ctx.amount(n, item.unit),
+            label: `${
+              item.series
+                ? ctx.policyLabel(item.series)
+                : item.question
+                  ? ctx.policyLabel(item.question)
+                  : item.name
+            }${item.allowed === false ? ` · ${ctx.controls.authority?.[item.reason] ?? ""}` : ""}`,
+            // What the law in force holds, as the bill's paper cites it: a
+            // yes-or-no question reads Yes or No, as the Issues tab says it.
+            today: item.charge
+              ? ctx.feeToday(item.charge)
+              : item.today?.value == null
+                ? null
+                : item.kind === "policy-question"
+                  ? item.today.value
+                    ? ctx.controls.politics.yes
+                    : ctx.controls.politics.no
+                  : ctx.amount(item.today.value, item.today.unit),
+            // The list's short side note: a fee's yearly take, the card's long line is `today`.
+            aside: item.charge
+              ? (ctx.controls.fees?.aside ?? "").replace(
+                  "{amount}",
+                  ctx.roundedMoney(Number(item.charge.yearlyMinor)),
+                )
+              : undefined,
+            unit: item.series
+              ? ctx.amountUnit(item.unit)
+              : item.line
+                ? "$"
+                : "",
+            // As the player types a fee's level, the words the paper will print.
+            say: item.charge
+              ? (typed) => ctx.amount(typed, item.unit)
+              : undefined,
+            cents: item.unit?.startsWith("minor") || Boolean(item.line),
+            blocked: item.allowed === false,
+            // A percent a year needs an amount in force above zero to start from.
+            raisable: Number(item.today?.value) > 0,
+            note:
+              item.allowed === false
+                ? (ctx.controls.authority?.[item.reason] ?? "")
+                : "",
+          })),
         })),
-      })),
-      onDraft: (item, typed, steps = [], rise = null) => {
-        const [kind, key] = [
-          item.value.slice(0, item.value.indexOf(":")),
-          item.value.slice(item.value.indexOf(":") + 1),
-        ];
-        const params = {
-          kind: "draft",
-          officeId: body.officeId,
-          ...(kind === "series"
-            ? { series: key }
-            : kind === "line"
-              ? { line: key }
-              : { question: key }),
-          // A phase-in names each step's amount and day, or a percent a year, its years and
-          // its first day; a single bill, one amount.
-          ...(rise
-            ? {
-                risePercent: String(rise.percent),
-                riseYears: String(rise.years),
-                riseFirstDate: rise.firstDate,
-              }
-            : steps.length
+        onDraft: (item, typed, steps = [], rise = null) => {
+          const [kind, key] = [
+            item.value.slice(0, item.value.indexOf(":")),
+            item.value.slice(item.value.indexOf(":") + 1),
+          ];
+          const params = {
+            kind: "draft",
+            officeId: body.officeId,
+            ...(kind === "series"
+              ? { series: key }
+              : kind === "line"
+                ? { line: key }
+                : { question: key }),
+            // A phase-in names each step's amount and day, or a percent a year, its years and
+            // its first day; a single bill, one amount.
+            ...(rise
               ? {
-                  steps: JSON.stringify(
-                    steps.map((step) => ({
-                      value: item.cents
-                        ? Math.round(Number(step.amount) * 100)
-                        : Number(step.amount),
-                      effectiveDate: step.date,
-                    })),
-                  ),
+                  risePercent: String(rise.percent),
+                  riseYears: String(rise.years),
+                  riseFirstDate: rise.firstDate,
                 }
-              : {
-                  value: item.cents
-                    ? String(Math.round(Number(typed) * 100))
-                    : typed,
-                }),
-        };
-        // An executive's bill goes through a member the player picks: the body's members, the
-        // one the engine would ask marked as the likely yes.
-        if (body.byRequest) chooseMember(body, params);
-        else act(params);
-      },
-    });
+              : steps.length
+                ? {
+                    steps: JSON.stringify(
+                      steps.map((step) => ({
+                        value: item.cents
+                          ? Math.round(Number(step.amount) * 100)
+                          : Number(step.amount),
+                        effectiveDate: step.date,
+                      })),
+                    ),
+                  }
+                : {
+                    value: item.cents
+                      ? String(Math.round(Number(typed) * 100))
+                      : typed,
+                  }),
+          };
+          // An executive's bill goes through a member the player picks: the body's members, the
+          // one the engine would ask marked as the likely yes.
+          if (body.byRequest && params.line) {
+            params.total = params.value;
+            delete params.value;
+          }
+          return body.byRequest ? chooseMember(body, params) : act(params);
+        },
+      });
     // The body's line on the board: who sits on it, and the way in to writing
     // a bill, which takes the whole screen (a list of subjects beside the
     // chosen one's page). A menu has no Back (owner, Oct 28 and 29): the Your
@@ -254,7 +298,7 @@ export async function seatRows(ctx) {
     });
     write.dataset.act = "write-a-bill";
     write.addEventListener("click", () =>
-      ctx.$("sheet-body").replaceChildren(draftBlock),
+      ctx.$("sheet-body").replaceChildren(draftBlock()),
     );
     draftNodes.push(
       stripSection(

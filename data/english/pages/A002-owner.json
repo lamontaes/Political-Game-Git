@@ -1,0 +1,64 @@
+{
+  "opens": [
+    {
+      "at": 194,
+      "who": "Them",
+      "bits": [
+        {
+          "say": "You're here. Good."
+        }
+      ]
+    }
+  ],
+  "picks": [
+    {
+      "at": 197,
+      "bits": [
+        {
+          "say": "Hey. What should I know?"
+        }
+      ],
+      "then": [
+        {
+          "at": 198,
+          "who": "Them",
+          "bits": [
+            {
+              "say": "If you don't know something, ask. It's worse when people guess."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "at": 199,
+      "bits": [
+        {
+          "say": "I'm kind of nervous."
+        }
+      ],
+      "then": [
+        {
+          "at": 200,
+          "who": "Them",
+          "bits": [
+            {
+              "say": "Everybody is. It goes away. You just don't notice when."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "silence": [
+    {
+      "at": 206,
+      "who": "Them",
+      "bits": [
+        {
+          "say": "Well, I'm glad it was you."
+        }
+      ]
+    }
+  ]
+}

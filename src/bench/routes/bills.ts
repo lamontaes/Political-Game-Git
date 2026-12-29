@@ -115,7 +115,7 @@ export const billsRoutes: readonly Route[] = [
   {
     match: ({ request, url }) =>
       request.method === "POST" && url.pathname === "/api/bill/amend",
-    run: async ({ url, send }) => {
+    run: async ({ url, send, options }) => {
       send(
         200,
         moveOwnAmendment(
@@ -124,6 +124,7 @@ export const billsRoutes: readonly Route[] = [
           Number(url.searchParams.get("index")),
           url.searchParams.get("direction") ?? "",
           state.player?.personId,
+          options.replayBill,
         ),
       );
       return;

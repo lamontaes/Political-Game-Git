@@ -59,25 +59,27 @@
         <div id="desk-items"></div>
       </section>
 
+      <div
+        id="front-continue-bust"
+        aria-hidden="true"
+        data-testid="continue-face"
+      ></div>
       <section id="front" class="panel menu" data-testid="title-menu">
         <span data-close="front-close" data-testid="front-close"></span>
         <h1 class="title">Our Civic Duty</h1>
-        <!-- The title menu as the Oct 12 title had it (TitleScreen.tsx, 29be9982f5^). -->
         <div id="front-main">
-          <button
-            id="front-continue"
-            class="item"
-            type="button"
-            data-testid="continue"
-            disabled
-          >
-            <span
-              id="front-continue-bust"
-              class="bust"
-              data-testid="continue-face"
-            ></span
-            ><span class="continue-text"><b></b></span>
-          </button>
+          <div id="front-life" hidden>
+            <b id="front-name"></b>
+            <span id="front-place"></span>
+            <button
+              id="front-continue"
+              type="button"
+              class="action primary"
+              data-testid="continue"
+              aria-describedby="front-name front-place"
+              disabled
+            ></button>
+          </div>
           <button
             id="new-life"
             class="item"
@@ -108,7 +110,7 @@
             type="button"
             data-testid="title-patch-notes"
           >
-            <b>Patch notes</b>
+            <b>What’s new</b>
           </button>
           <!-- Quit is the desktop's; a browser tab has none to offer. -->
           <button
@@ -223,143 +225,12 @@
           <div id="pick-detail" class="mx3col"></div>
         </div>
         <!-- The creator: one screen (the Nov 8 front mock): the bust, who I am, where I'm from, how I look. -->
-        <div id="cr-screen" class="strip-screen no-gender" hidden>
-          <div class="mx3col" id="cr-who-col">
-            <section class="sec strips dp1">
-              <h3 class="sechead">Who I am</h3>
-              <div class="secbody">
-                <div id="cr-character" data-testid="creator-stage-character">
-                  <div
-                    class="group row"
-                    role="group"
-                    aria-labelledby="cr-gender-label"
-                    data-lockable="gender"
-                    data-testid="gender-choices"
-                  >
-                    <span id="cr-gender-label" class="label">I am</span>
-                    <div class="choices">
-                      <button
-                        type="button"
-                        class="action small"
-                        data-gender="female"
-                        data-testid="gender-female"
-                      >
-                        Female
-                      </button>
-                      <button
-                        type="button"
-                        class="action small"
-                        data-gender="male"
-                        data-testid="gender-male"
-                      >
-                        Male
-                      </button>
-                      <button
-                        type="button"
-                        class="action small"
-                        data-gender="nonbinary"
-                        data-testid="gender-nonbinary"
-                      >
-                        Non-binary
-                      </button>
-                    </div>
-                  </div>
-                  <div
-                    class="group"
-                    data-lockable="name"
-                    data-testid="creator-name"
-                  >
-                    <span class="label">Name</span>
-                    <label class="field"
-                      >First name
-                      <input id="cr-given" maxlength="40" autocomplete="off"
-                    /></label>
-                    <label class="field"
-                      >Last name
-                      <input id="cr-family" maxlength="40" autocomplete="off"
-                    /></label>
-                  </div>
-                  <div
-                    class="group row"
-                    role="group"
-                    aria-labelledby="cr-birthday-label"
-                    data-lockable="birthday"
-                    data-testid="creator-birthday"
-                  >
-                    <span id="cr-birthday-label" class="label">Birthday</span>
-                    <div id="cr-birthday" data-testid="start-birthday"></div>
-                  </div>
-                </div>
-              </div>
-            </section>
-            <section id="cr-place-sec" class="sec strips dp2">
-              <h3 class="sechead">Where I'm from</h3>
-              <div class="secbody">
-                <div id="cr-place" data-testid="creator-stage-place">
-                  <p
-                    id="cr-place-summary-name"
-                    class="summary-name"
-                    data-testid="creator-summary-place"
-                  ></p>
-                  <div id="cr-town-pick" data-lockable="town">
-                    <label class="field label" for="cr-town-search">Town</label>
-                    <input
-                      id="cr-town-search"
-                      type="search"
-                      autocomplete="off"
-                      role="combobox"
-                      aria-expanded="false"
-                      aria-controls="cr-towns"
-                      data-testid="place-search"
-                    />
-                    <div
-                      id="cr-towns"
-                      class="choice-plate town-plate"
-                      role="listbox"
-                      data-testid="place-choices"
-                      hidden
-                    ></div>
-                  </div>
-                </div>
-              </div>
-            </section>
-          </div>
-          <div id="cr-look-col" class="waiting">
-            <div id="cr-figure" class="mx3left">
-              <div id="cr-bust" data-testid="creator-bust"></div>
-              <p id="cr-figure-name" class="strip-name"></p>
-            </div>
-            <section class="sec strips dp3" id="cr-look-sec">
-              <h3 class="sechead">How I look</h3>
-              <div class="secbody">
-                <div id="cr-look" data-testid="creator-stage-appearance">
-                  <div
-                    id="cr-rows"
-                    data-testid="engine-appearance-controls"
-                  ></div>
-                  <div class="acts">
-                    <button
-                      id="cr-reset"
-                      class="action small"
-                      type="button"
-                      data-testid="creator-reset-appearance"
-                    >
-                      Reset appearance
-                    </button>
-                    <button
-                      id="cr-undo"
-                      class="action small"
-                      type="button"
-                      data-testid="creator-undo-appearance"
-                    >
-                      Undo
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </section>
-          </div>
-          <div id="cr-foot" class="acts">
+        <div id="cr-screen" class="strip-screen" hidden>
+          <div id="cr-figure" class="mx3left">
+            <div id="cr-tabs"></div>
+            <div id="cr-bust" data-testid="creator-bust"></div>
+            <p id="cr-figure-name" class="strip-name"></p>
+            <p id="cr-details"></p>
             <button
               id="cr-random"
               class="action small"
@@ -368,13 +239,137 @@
             >
               Randomize
             </button>
+          </div>
+          <div id="cr-who-col">
+            <div id="cr-character" data-testid="creator-stage-character">
+              <div
+                class="group"
+                data-lockable="name"
+                data-testid="creator-name"
+              >
+                <span class="label">Name</span>
+                <input
+                  id="cr-given"
+                  maxlength="40"
+                  autocomplete="off"
+                  aria-label="First name"
+                  placeholder="First name"
+                />
+                <input
+                  id="cr-family"
+                  maxlength="40"
+                  autocomplete="off"
+                  aria-label="Last name"
+                  placeholder="Last name"
+                />
+              </div>
+              <div
+                class="group row"
+                role="group"
+                aria-labelledby="cr-gender-label"
+                data-lockable="gender"
+                data-testid="gender-choices"
+              >
+                <span id="cr-gender-label" class="label">I am</span>
+                <div class="choices">
+                  <button
+                    type="button"
+                    class="action small"
+                    data-gender="female"
+                    data-testid="gender-female"
+                  >
+                    Female
+                  </button>
+                  <button
+                    type="button"
+                    class="action small"
+                    data-gender="male"
+                    data-testid="gender-male"
+                  >
+                    Male
+                  </button>
+                  <button
+                    type="button"
+                    class="action small"
+                    data-gender="nonbinary"
+                    data-testid="gender-nonbinary"
+                  >
+                    Non-binary
+                  </button>
+                </div>
+              </div>
+              <div
+                class="group row"
+                role="group"
+                aria-labelledby="cr-birthday-label"
+                data-lockable="birthday"
+                data-testid="creator-birthday"
+              >
+                <span id="cr-birthday-label" class="label">Birthday</span>
+                <div id="cr-birthday" data-testid="start-birthday"></div>
+              </div>
+            </div>
+            <div id="cr-place" data-testid="creator-stage-place">
+              <div id="cr-town-pick" data-lockable="town">
+                <label class="field label" for="cr-town-search"
+                  >Where I live</label
+                >
+                <input
+                  id="cr-town-search"
+                  type="search"
+                  autocomplete="off"
+                  role="combobox"
+                  aria-expanded="false"
+                  aria-controls="cr-towns"
+                  data-testid="place-search"
+                />
+                <div
+                  id="cr-towns"
+                  class="choice-plate town-plate"
+                  role="listbox"
+                  data-testid="place-choices"
+                  hidden
+                ></div>
+              </div>
+              <p
+                id="cr-place-summary-name"
+                class="summary-name"
+                data-testid="creator-summary-place"
+              ></p>
+            </div>
+          </div>
+          <div id="cr-look-col" class="waiting">
+            <p id="cr-look-hint">
+              Choose a gender or press Randomize to see your portrait.
+            </p>
+            <div id="cr-look" data-testid="creator-stage-appearance">
+              <div id="cr-rows" data-testid="engine-appearance-controls"></div>
+            </div>
+          </div>
+          <div id="cr-foot" class="acts">
+            <button
+              id="cr-reset"
+              class="action small"
+              type="button"
+              data-testid="creator-reset-appearance"
+            >
+              Reset appearance
+            </button>
+            <button
+              id="cr-undo"
+              class="action small"
+              type="button"
+              data-testid="creator-undo-appearance"
+            >
+              Undo
+            </button>
             <button
               id="cr-begin"
               class="action primary small"
               type="button"
               data-testid="begin"
             >
-              Begin my life
+              Start my life
             </button>
           </div>
         </div>
@@ -385,23 +380,6 @@
           role="status"
           data-testid="loading-line"
         ></p>
-      </section>
-
-      <!-- Loading worth watching: the built world's past (playLoadingStory). -->
-      <section
-        id="loading-story"
-        class="panel"
-        data-testid="loading-story"
-        hidden
-      >
-        <div id="loading-year" class="loading-year"></div>
-        <div class="loading-body">
-          <div
-            id="loading-journal"
-            class="loading-journal"
-            aria-live="polite"
-          ></div>
-        </div>
       </section>
 
       <section id="sheet" class="panel" data-testid="sheet" hidden>

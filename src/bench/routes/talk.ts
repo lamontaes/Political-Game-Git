@@ -1,3 +1,6 @@
+import { atDoor } from "../petition-visit";
+import { journalReports } from "../../director/address-report";
+import { homeTalk, homeReply } from "../opening-talk";
 // The talk screen's routes of the play server, moved from handler.ts by scripts/screens/split-routes.mjs.
 import { personOrFillIn } from "../../core2/state";
 import { openingArrivalMinute } from "../../director/opening-evening";
@@ -20,6 +23,7 @@ import type { PersonId } from "../../core2/types";
 import { composeJournal } from "../../director/journal";
 import { chapterPicture } from "../journal-pictures";
 import { SITUATION_LIBRARY } from "../../director/scheduling";
+import { doorIntroduction } from "../door-introduction";
 import { storyScene, storyPass, storyReply } from "../story";
 import { writeLineGrade } from "../grade-line";
 import { openReason, tapOpens } from "../meeting-reason";
@@ -39,6 +43,30 @@ import {
 } from "../session-state";
 
 export const talkRoutes: readonly Route[] = [
+  {
+    match: ({ request, url }) =>
+      (request.method === "GET" || request.method === "POST") &&
+      url.pathname === "/api/story/door",
+    run: async ({ request, url, send }) => {
+      const core = requireCore(),
+        id = state.player?.personId;
+      if (!id) throw new Error("Choose a resident first.");
+      const post = request.method === "POST";
+      const response =
+        state.outing?.kind === "canvass"
+          ? atDoor(
+              core,
+              id,
+              togetherNow(core, id),
+              state.outing,
+              sceneNow(core, id),
+              post ? url.searchParams : undefined,
+            )
+          : null;
+      if (post && !response) return send(409, { stale: true });
+      send(200, response);
+    },
+  },
   {
     match: ({ request, url }) =>
       request.method === "GET" && url.pathname === "/api/scene",
@@ -92,8 +120,10 @@ export const talkRoutes: readonly Route[] = [
       // them) plays now, in place of the talk; a reason with no scene here
       // opens nothing. A talk a scene opens about its own moment is that
       // scene's, never another's.
-      const afterRoll = url.searchParams.get("page") === "A003";
-      if (!afterRoll && !occasionId && state.director) {
+      const code = url.searchParams.get("page");
+      const councilPage =
+        code === "A003" || code === "A007" || code === "H128b";
+      if (!councilPage && !occasionId && state.director) {
         const me = state.player.personId as PersonId;
         const other = otherId as PersonId;
         const at = togetherNow(requireCore(), me);
@@ -117,7 +147,26 @@ export const talkRoutes: readonly Route[] = [
           return;
         }
       }
-      if (afterRoll) {
+      const atHome =
+        options.replayHome !== false &&
+        !councilPage &&
+        !occasionId &&
+        !state.visit &&
+        !state.outing &&
+        !state.player.packet &&
+        !url.searchParams.has("position") &&
+        (!url.searchParams.has("page") ||
+          url.searchParams.get("page") === "O101")
+          ? homeTalk(
+              requireCore(),
+              state.director?.ledger.opening,
+              state.player.personId,
+              otherId,
+              room,
+            )
+          : undefined;
+      if (atHome) state.conversation = atHome;
+      else if (councilPage) {
         const me = state.player.personId as PersonId;
         const scene = meetingNow(requireCore(), me);
         const opened =
@@ -131,6 +180,7 @@ export const talkRoutes: readonly Route[] = [
             scene,
             url.searchParams.get("billId") ?? "",
             url.searchParams.get("meetingId") ?? "",
+            code,
           );
         if (!opened) {
           send(200, null);
@@ -228,30 +278,37 @@ export const talkRoutes: readonly Route[] = [
     run: async ({ url, send }) => {
       if (!state.conversation) throw new Error("No conversation is open.");
       try {
-        state.conversation = state.conversation.work
-          ? workAnswer(
+        state.conversation = state.conversation.afterAddress
+          ? homeReply(
               requireCore(),
+              state.director?.ledger.opening,
               state.conversation,
               url.searchParams.get("key") ?? "",
             )
-          : state.conversation.council
-            ? answerCouncil(
+          : state.conversation.work
+            ? workAnswer(
                 requireCore(),
                 state.conversation,
-                togetherNow(requireCore(), state.conversation.playerId),
                 url.searchParams.get("key") ?? "",
               )
-            : state.conversation.checkout
-              ? respondAtCheckout(
+            : state.conversation.council
+              ? answerCouncil(
                   requireCore(),
                   state.conversation,
+                  togetherNow(requireCore(), state.conversation.playerId),
                   url.searchParams.get("key") ?? "",
                 )
-              : say(
-                  requireCore(),
-                  state.conversation,
-                  url.searchParams.get("key") ?? "",
-                );
+              : state.conversation.checkout
+                ? respondAtCheckout(
+                    requireCore(),
+                    state.conversation,
+                    url.searchParams.get("key") ?? "",
+                  )
+                : say(
+                    requireCore(),
+                    state.conversation,
+                    url.searchParams.get("key") ?? "",
+                  );
         if (
           state.talkStart &&
           (!state.conversation.work || state.conversation.work.reply)
@@ -286,7 +343,17 @@ export const talkRoutes: readonly Route[] = [
       request.method === "POST" && url.pathname === "/api/talk/silent",
     run: async ({ send }) => {
       if (!state.conversation) throw new Error("No conversation is open.");
-      if (state.conversation.work) {
+      if (state.conversation.afterAddress) {
+        if (state.conversation.choices.length) {
+          state.conversation = homeReply(
+            requireCore(),
+            state.director?.ledger.opening,
+            state.conversation,
+            null,
+          );
+          if (!state.conversation.choices.length) state.talkStart = undefined;
+        }
+      } else if (state.conversation.work) {
         if (state.conversation.work.beat)
           state.conversation = workAnswer(
             requireCore(),
@@ -425,7 +492,7 @@ export const talkRoutes: readonly Route[] = [
       // with no place on record it carries none.
       send(
         200,
-        chapters.map((chapter) => {
+        [...chapters, ...journalReports(requireCore(), who)].map((chapter) => {
           const picture = chapterPicture(requireCore(), who, chapter);
           return picture ? { ...chapter, picture } : chapter;
         }),
@@ -470,33 +537,40 @@ export const talkRoutes: readonly Route[] = [
   },
   {
     match: ({ request, url }) =>
-      request.method === "GET" && url.pathname === "/api/story",
+      (request.method === "GET" && url.pathname === "/api/story") ||
+      (request.method === "POST" && url.pathname === "/api/story/introduce"),
     run: async ({ url, send }) => {
       if (!state.player?.personId || !state.director)
         throw new Error("Choose a resident first.");
-      send(
-        200,
-        storyScene(
-          requireCore(),
-          state.director,
-          state.player.personId,
-          url.searchParams.get("momentId") ?? "",
-          // The opening day's scene is that evening at home (as /api/scene).
-          state.player.packet?.at.minuteOfDay ??
-            (state.director.ledger.opening?.date === requireCore().date
-              ? openingArrivalMinute(requireCore(), state.player.personId)
-              : 12 * 60),
-          // ?held=1 on the play page: the grading view, held lines marked;
-          // ?dev=1 in dev mode: each line says why it was placed.
-          {
-            held: url.searchParams.get("held") === "1",
-            dev: url.searchParams.get("dev") === "1",
-            ...(state.tapped?.momentId === url.searchParams.get("momentId")
-              ? { room: state.tapped }
-              : {}),
-          },
-        ),
+      const story = storyScene(
+        requireCore(),
+        state.director,
+        state.player.personId,
+        url.searchParams.get("momentId") ?? "",
+        // The opening day's scene is that evening at home (as /api/scene).
+        state.player.packet?.at.minuteOfDay ??
+          (state.director.ledger.opening?.date === requireCore().date
+            ? openingArrivalMinute(requireCore(), state.player.personId)
+            : 12 * 60),
+        // ?held=1 on the play page: the grading view, held lines marked;
+        // ?dev=1 in dev mode: each line says why it was placed.
+        {
+          held: url.searchParams.get("held") === "1",
+          dev: url.searchParams.get("dev") === "1",
+          ...(state.tapped?.momentId === url.searchParams.get("momentId")
+            ? { room: state.tapped }
+            : {}),
+        },
       );
+      const choosing = url.pathname === "/api/story/introduce";
+      const introduction = url.searchParams.has("held")
+        ? null
+        : doorIntroduction(
+            story,
+            choosing ? (url.searchParams.get("at") ?? "") : undefined,
+          );
+      if (choosing && !introduction?.chosen) return send(409, { stale: true });
+      send(200, introduction ? { ...story, introduction } : story);
       return;
     },
   },
@@ -585,6 +659,9 @@ export const talkRoutes: readonly Route[] = [
           .map(Number),
         {
           held: url.searchParams.get("held") === "1",
+          ...(url.searchParams.has("offerStart")
+            ? { offerStart: url.searchParams.get("offerStart") || "invalid" }
+            : {}),
           ...(url.searchParams.get("typeKey")
             ? { typeKey: url.searchParams.get("typeKey")! }
             : {}),
@@ -592,12 +669,13 @@ export const talkRoutes: readonly Route[] = [
       );
       // The scene's story is heard for the day: talk does not tell it again.
       // Only once the reply is taken: a press the scene doesn't offer tells nothing.
-      noteSceneHeard(
-        requireCore(),
-        state.director,
-        state.player.personId,
-        url.searchParams.get("momentId") ?? "",
-      );
+      if (!["B003b", "B007b"].includes(url.searchParams.get("typeKey") ?? ""))
+        noteSceneHeard(
+          requireCore(),
+          state.director,
+          state.player.personId,
+          url.searchParams.get("momentId") ?? "",
+        );
       send(200, replied);
       return;
     },

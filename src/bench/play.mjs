@@ -1,6 +1,7 @@
-/* global document, fetch, getComputedStyle, requestAnimationFrame, NodeFilter, URLSearchParams, setTimeout, setInterval, clearInterval, window, localStorage, ResizeObserver, MutationObserver, Image, console */
+/* global document, fetch, getComputedStyle, requestAnimationFrame, NodeFilter, URLSearchParams, setTimeout, setInterval, window, localStorage, ResizeObserver, MutationObserver, Image, console */
 // The game screen on the new core: one scene, the player card, the menus.
 // Words on screen are record data, engine text and control names only.
+import { pollCheckIn } from "./ui/poll-check-in.mjs";
 import { makeButton, buttonRow } from "./ui/button.mjs";
 import { giveReason } from "./ui/hover-reason.mjs";
 import { face as drawFace } from "./ui/face.mjs";
@@ -14,7 +15,7 @@ import {
 } from "./ui/talk-box.mjs";
 import { showToast, hideToast } from "./ui/toast.mjs";
 import { noteLines } from "./ui/office-note.mjs";
-import { loadingLines } from "./ui/loading-lines.mjs";
+import { followBuild } from "./ui/loading-lines.mjs";
 import { metricsScreen } from "./ui/metrics-screen.mjs";
 import { mountRail } from "./ui/rail.mjs";
 import { chamberHeader } from "./ui/chamber.mjs";
@@ -27,11 +28,9 @@ import {
   changesOf,
   comingByDay,
   didDays,
-  filterLaws,
   inForceByDay,
-  issueFilterScreen,
-  levelChoices,
 } from "./ui/issue-filter.mjs";
+import { partiesPage, issuesPage } from "./ui/politics-pages.mjs";
 import { splitScreen } from "./ui/split-screen.mjs";
 import { tabBar, chooseTab } from "./ui/tab.mjs";
 import { plate } from "./ui/plate.mjs";
@@ -284,6 +283,9 @@ const screenContext = {
   get plain() {
     return plain;
   },
+  get phoneScene() {
+    return phoneScene;
+  },
   get playAsks() {
     return playAsks;
   },
@@ -332,6 +334,9 @@ const screenContext = {
   get storyStop() {
     return storyStop;
   },
+  get showSquare() {
+    return showCampaignTalk;
+  },
   get talkTo() {
     return talkTo;
   },
@@ -367,10 +372,6 @@ function setClock(at) {
       timeWords(at.minuteOfDay),
     ),
   );
-}
-/** A bust: the person's round headshot (the People map's), or nothing. */
-function setFace(id, face) {
-  $(id).replaceChildren(...(face ? [drawFace(face)] : []));
 }
 // A record id as the bench stores it (person_<hex>, official:term:seat:...).
 const RECORD_ID =
@@ -470,7 +471,11 @@ function drawHere(scene, onClick) {
             words: { more: controls.here.more },
             onClick: onClick
               ? (person) =>
-                  $("talk").hidden ? hereClick?.(person) : openCard(person)
+                  !$("talk").hidden
+                    ? openCard(person)
+                    : person.door
+                      ? openDoor(person)
+                      : hereClick?.(person)
               : undefined,
             onCard: openCard,
           }),
@@ -707,8 +712,7 @@ let governmentState = "";
 let governmentBranch;
 // What the Issues tab shows: the laws at a level, in force or not, on a subject.
 const issueFilter = { level: ALL, force: ALL, subject: ALL };
-// The party whose officeholders the Parties tab shows.
-let partyTab;
+const partyView = { level: ALL };
 let guideQuery = "";
 // Each civic term and its one-line definition.
 let guideTerms = new Map();
@@ -888,8 +892,6 @@ const amountUnit = (unit) =>
           ? `$${unit.includes("/") ? `/${unit.split("/")[1]}` : ""}`
           : unit.replace(/-/g, " ");
 /** A policy question by its name on the bill catalog, else its key's last part in words. */
-// Engineering height of a party page's facts and positions, taken from the seats' pager.
-const PARTY_FACTS_PX = 225;
 const policyLabel = (question) =>
   controls.policyNames?.[question] ?? words(question);
 const controlsReady = api("/api/controls").then((value) => {
@@ -929,6 +931,7 @@ function renderPacket(value) {
 
 /** Shows the talk box or puts it away; the card's Continue stands aside while it is up. */
 function showTalk(on) {
+  $("talk-silent").hidden = false;
   show("talk", on);
   renderPacket();
 }
@@ -1336,9 +1339,14 @@ function inMeeting() {
             );
             return b;
           });
-          // This bill's own post-vote conversation, under its public tally.
+          // Only conversations available on this item at this stage.
           const after = (scene.members ?? [])
-            .filter((member) => item.afterRoll?.includes(member.key))
+            .filter(
+              (member) =>
+                item.cutTalk?.includes(member.key) ||
+                item.afterRoll?.includes(member.key) ||
+                item.vetoTalk?.includes(member.key),
+            )
             .map((member) => {
               const b = makeButton({
                 className: "action small",
@@ -1350,7 +1358,11 @@ function inMeeting() {
                 await talkTo(member.key, undefined, {
                   meetingId: scene.id,
                   billId: item.billId,
-                  page: "A003",
+                  page: item.cutTalk?.includes(member.key)
+                    ? "H128b"
+                    : item.vetoTalk?.includes(member.key)
+                      ? "A007"
+                      : "A003",
                 });
               });
               return b;
@@ -1364,7 +1376,11 @@ function inMeeting() {
               ? after.length
                 ? [after]
                 : []
-              : [speak, ...(scene.seated ? [vote] : [])],
+              : [
+                  ...(after.length ? [after] : []),
+                  speak,
+                  ...(scene.seated ? [vote] : []),
+                ],
             (billId) =>
               openBillPaper(
                 billId,
@@ -1752,6 +1768,36 @@ function electionMorning(scene) {
       show("election-day", false);
       resolve();
     };
+    const check = pollCheckIn({
+      visitId: scene?.id,
+      post,
+      buttons,
+      say,
+      clear: () => {
+        // Only a confirmed desk turn, including a resumed one, moves us here.
+        if (scene) {
+          setBackdrop(scene.backdrop);
+          drawHere(scene);
+        }
+        $("election-day-lines").replaceChildren();
+      },
+      labels: {
+        go: labels.go,
+        silent: $("talk-silent").textContent.trim(),
+        leave: controls.polling.leave,
+      },
+      paper: async () => {
+        show("election-day", false);
+        await atThePolls(scene);
+        finish();
+      },
+      leave: async () => {
+        const left = await post("/api/polling-place/leave");
+        if (!left.line) return finish();
+        say([left.line]);
+        buttons([labels.go, finish]);
+      },
+    });
     const ask = (day) => {
       say(day.ask);
       if (day.away)
@@ -1763,14 +1809,7 @@ function electionMorning(scene) {
           },
         ]);
       buttons(
-        [
-          labels.vote,
-          async () => {
-            show("election-day", false);
-            await atThePolls(scene);
-            finish();
-          },
-        ],
+        [labels.vote, check.start],
         [
           labels.stayHome,
           async () => {
@@ -1784,12 +1823,11 @@ function electionMorning(scene) {
       );
     };
     api("/api/election-day").then((day) => {
-      if (!day)
-        return (scene ? atThePolls(scene) : Promise.resolve()).then(resolve);
+      if (!day) return finish();
       setClock(day.at);
-      if (scene) {
-        setBackdrop(scene.backdrop);
-        drawHere(scene);
+      if (day.before) {
+        setBackdrop(day.before);
+        drawHere(null);
       }
       // The mock's line under the picture: the day, where it is spent, the hour.
       $("election-day-caption").textContent = [
@@ -1801,7 +1839,8 @@ function electionMorning(scene) {
         .join(" · ");
       $("election-day-lines").replaceChildren();
       say(day.lines);
-      if (day.canvass)
+      if (day.checkIn && day.checkIn.id === scene?.id) check.show(day.checkIn);
+      else if (day.canvass)
         buttons(
           [
             labels.canvass,
@@ -1844,16 +1883,27 @@ function electionNight(night) {
       : night.steps;
     let at = 0;
     const phone = night.phone;
-    const request = (action, pick) => post("/api/election-night/call?" + new URLSearchParams({
-      id: me.id, contestId: night.contestId, to: phone.contact.id, action,
-      ...(pick === undefined ? {} : { pick: String(pick) }),
-    }));
-    const speak = ({contact, view}) => {
+    const request = (action, pick) =>
+      post(
+        "/api/election-night/call?" +
+          new URLSearchParams({
+            id: me.id,
+            contestId: night.contestId,
+            to: phone.contact.id,
+            action,
+            ...(pick === undefined ? {} : { pick: String(pick) }),
+          }),
+      );
+    const speak = ({ contact, view }) => {
       show("returns", false);
       showTalk(true);
       setWho(contact.id, contact.name, true);
-      setScales({available:false});
-      const heard = lines => lines.map(line => ({text: line.text, speakerId: line.who ? contact.id : undefined}));
+      setScales({ available: false });
+      const heard = (lines) =>
+        lines.map((line) => ({
+          text: line.text,
+          speakerId: line.who ? contact.id : undefined,
+        }));
       const greeting = heard(view.opens.lines);
       let answered = false;
       const closeCall = () => {
@@ -1870,14 +1920,27 @@ function electionNight(night) {
       };
       const answerWith = async (key) => {
         if (answered) return;
-        const {answer} = await request("reply",key);
+        const { answer } = await request("reply", key);
         answered = true;
         exchange = undefined;
-        const picked = view.picks.find(p => p.at === key);
+        const picked = view.picks.find((p) => p.at === key);
         const lines = [];
-        if (picked) lines.push(talkLine({kind: picked.act ? "speech narration" : "history mine", text:picked.text, ...(picked.act ? {} : {who:$("card-name").textContent})}));
-        for (const line of answer.lines) lines.push(talkLine({kind:line.who ? "speech" : "speech narration", text:line.text}));
-        fillTalk({lines,replies:[]});
+        if (picked)
+          lines.push(
+            talkLine({
+              kind: picked.act ? "speech narration" : "history mine",
+              text: picked.text,
+              ...(picked.act ? {} : { who: $("card-name").textContent }),
+            }),
+          );
+        for (const line of answer.lines)
+          lines.push(
+            talkLine({
+              kind: line.who ? "speech" : "speech narration",
+              text: line.text,
+            }),
+          );
+        fillTalk({ lines, replies: [] });
         onContinue = closeCall;
       };
       exchange = {
@@ -1890,7 +1953,10 @@ function electionNight(night) {
         },
         leave: hangUp,
       };
-      fillTalk({lines:spokenLines(greeting),replies:replies(view.picks,p=>talkPress(() => answerWith(p.at)))});
+      fillTalk({
+        lines: spokenLines(greeting),
+        replies: replies(view.picks, (p) => talkPress(() => answerWith(p.at))),
+      });
     };
     if (phone?.view) return speak(phone);
     let busy = false;
@@ -1912,9 +1978,10 @@ function electionNight(night) {
             if (busy) return;
             busy = true;
             if (phone) await request("close");
-            else await post(
-              `/api/election-night/watched?${new URLSearchParams({ id: me.id, contestId: night.contestId })}`,
-            );
+            else
+              await post(
+                `/api/election-night/watched?${new URLSearchParams({ id: me.id, contestId: night.contestId })}`,
+              );
             show("returns", false);
             resolve();
           },
@@ -1922,7 +1989,10 @@ function electionNight(night) {
       );
       if (phone && at === steps.length - 1) {
         const next = $("returns-next");
-        const dial = makeButton({className:"action",textContent:"☎ " + phone.contact.name});
+        const dial = makeButton({
+          className: "action",
+          textContent: "☎ " + phone.contact.name,
+        });
         dial.id = "returns-dial";
         dial.onclick = async () => {
           if (busy) return;
@@ -1935,7 +2005,7 @@ function electionNight(night) {
         };
         const row = buttonRow();
         next.replaceWith(row);
-        row.append(dial,next);
+        row.append(dial, next);
       }
     };
     draw();
@@ -2083,6 +2153,12 @@ async function setWho(personId, name, apart = false) {
 }
 /** A talk's lines: what you said before, what they said before, and what is said now. */
 function spokenLines(lines) {
+  const closing = lines.at(-1);
+  if (closing?.kind === "O101-narration")
+    return [
+      ...spokenLines(lines.slice(0, -1)),
+      talkLine({ kind: "speech narration", text: closing.text }),
+    ];
   if (lines.some((line) => line.kind === "A001" || line.kind === "A002"))
     return lines.map((line) =>
       talkLine({
@@ -2180,6 +2256,61 @@ async function sayLine(key) {
     saying = false;
   }
 }
+async function openDoor(person) {
+  closeSheet();
+  const turn = await post(
+    "/api/story/door?" +
+      new URLSearchParams({
+        id: person.door,
+        other: person.personId,
+        action: "open",
+      }),
+  );
+  showCampaignTalk(turn);
+}
+function showCampaignTalk(turn) {
+  const { id, other, name, view, answer, pick, scene, door, step } = turn;
+  setBackdrop(scene.backdrop);
+  drawHere(scene);
+  showTalk(true);
+  setWho(other, name);
+  setScales({ available: false });
+  onContinue = undefined;
+  const press = async (action) => {
+    const next = await post(
+      (door ? "/api/story/door?" : "/api/campaign/square?") +
+        new URLSearchParams({ id, other, action, ...(door ? { step } : {}) }),
+    );
+    if (!next.closed) return showCampaignTalk(next);
+    exchange = undefined;
+    showTalk(false);
+    setWho(null, null);
+    if (door) return renderScene();
+    drawHere(scene, (person) => talkTo(person.personId));
+  };
+  const chosen = turn.chosen ?? view.picks.find((p) => p.at === pick);
+  const rows = (turn.lines ?? answer?.lines ?? view.opens.lines).map(
+    (line) => ({
+      text: line.text,
+      direction: !line.who,
+      speakerId: line.who ? other : undefined,
+    }),
+  );
+  if (chosen) rows.unshift({ text: chosen.text, speakerId: me.id });
+  if (answer || turn.done) {
+    exchange = undefined;
+    fillTalk({ lines: spokenLines(rows), replies: [] });
+    onContinue = () => press("continue");
+    return;
+  }
+  exchange = { silent: () => press("silent"), leave: () => press("leave") };
+  fillTalk({
+    lines: spokenLines(rows),
+    replies: replies(view.picks, (p) => talkPress(() => press(p.at))),
+  });
+  $("talk-silent").hidden = !view.silence;
+}
+
 async function talkTo(otherId, momentId, details) {
   // The menu hides the conversation, so a conversation closes it first.
   closeSheet();
@@ -2246,7 +2377,13 @@ $("talk-next").addEventListener("click", () =>
   }),
 );
 // Skip scene ends the address at once; the room is handed back as at its last Continue.
-$("talk-skip").addEventListener("click", () => talkPress(endTalk));
+let stopViewing;
+$("talk-skip").addEventListener("click", () =>
+  talkPress(async () => {
+    await stopViewing?.();
+    await endTalk();
+  }),
+);
 // One press of the talk box at a time: a second one while the first is still on its way does
 // nothing, and the buttons show it, so it can never land on the scene that comes next.
 const TALK_WAYS_ON = ["talk-next", "talk-skip", "talk-silent", "talk-leave"];
@@ -2268,6 +2405,7 @@ async function talkPress(run) {
  * stop: one that came up in the talk's own minutes plays instead.
  */
 async function endTalk() {
+  stopViewing = undefined;
   const held = packet?.kind === "stop" ? packet.pauseId : undefined;
   onContinue = undefined;
   show("talk-skip", false);
@@ -2451,37 +2589,16 @@ async function openFiling(filedWith, contestId) {
   );
 }
 
-// ---- Party: join one; the tie is read by filing and the party's loyalty ----
-function partyRows(party) {
-  const words = controls.party ?? {};
-  if (party.member) {
-    const m = party.member;
-    // What the line stands on: the registration (the tie's own record, with
-    const line = row(
-      words.member,
-      [
-        words.registered
-          .replace("{party}", m.name)
-          .replace("{date}", dateWords(m.since)),
-      ].join(" · "),
-    );
-    // The tie's record, for the checks that read it.
-    line.dataset.tieId = m.tieId;
-    line.dataset.partyId = m.partyId;
-    return [line];
-  }
-  return party.parties.map((p) => {
-    const b = makeButton({
-      textContent: `${words.join} ${p.name}`,
-    });
-    b.addEventListener("click", async () => {
-      await post(`/api/party/join?${new URLSearchParams({ partyId: p.id })}`);
-      partyTab = p.name;
-      // Back to Parties, where joining happens, to show the new membership.
-      openSheet("parties");
-    });
-    return b;
-  });
+// Read the player's own bodies. Federal counts cover the home delegation.
+async function localBodies(levels) {
+  const views = await Promise.all(
+    levels.map((level) =>
+      api(
+        "/api/government/bodies?" + new URLSearchParams({ id: me.id, level }),
+      ),
+    ),
+  );
+  return views.flatMap((v) => v.legislative);
 }
 
 /**
@@ -2519,6 +2636,99 @@ let campaignFrom;
  * with each filer by name, from the filing records, marked unopposed or
  * unfilled where that is what the records hold.
  */
+// The campaign phone uses the ordinary scene and reply controls. A press
+// makes at most one call. Closing the scene never schedules another.
+function phoneScene({ filingId, ask, dial }) {
+  closeSheet();
+  renderTalk(undefined);
+  onContinue = undefined;
+  showTalk(true);
+  setScales({ available: false });
+  const stop = { text: controls.campaignContact.stop };
+  function showTurn(person, lines, choices, choose) {
+    exchange = {
+      silent: () => {
+        exchange = undefined;
+        fillTalk({ replies: [] });
+        onContinue = endTalk;
+      },
+      leave: endTalk,
+    };
+    setWho(person?.personId ?? null, person?.name ?? null);
+    fillTalk({
+      lines: lines.map((text) =>
+        talkLine({ kind: person ? "speech" : "speech narration", text }),
+      ),
+      replies: replies([...choices, stop], (choice) =>
+        talkPress(async () => {
+          if (choice === stop) {
+            await endTalk();
+            return;
+          }
+          await choose(choice);
+        }),
+      ),
+    });
+  }
+  const ready = (lines) =>
+    showTurn(null, lines, [ask], async () => {
+      const r = await dial();
+      if (r.packet) renderPacket(r.packet);
+      const donor = r.calls?.[0];
+      if (!donor) {
+        await endTalk();
+        return;
+      }
+      if (r.scene) {
+        setBackdrop(r.scene.backdrop);
+        drawHere();
+      }
+      const d = r.dialogue;
+      const finish = (lines) => {
+        const words = [
+          ...lines,
+          controls.campaignContact.callsOne +
+            " · " +
+            controls.campaignContact.raised.replace(
+              "{amount}",
+              moneyWords(donor.givenMinor),
+            ),
+        ];
+        if (r.packet?.kind === "complete") ready(words);
+        else showTurn(null, words, [], () => {});
+      };
+      if (!d) {
+        finish([donor.line].filter(Boolean));
+        return;
+      }
+      showTurn(
+        d,
+        d.opens.lines.map((l) => l.text),
+        d.picks,
+        async (choice) => {
+          const answered = await post(
+            "/api/campaign/reply?" +
+              new URLSearchParams({
+                filingId,
+                index: String(d.index),
+                source: d.source,
+                personId: d.personId,
+                at: String(choice.at),
+              }),
+          );
+          setWho(d.personId, d.name);
+          fillTalk({
+            lines: answered.reply.lines.map((l) =>
+              talkLine({ kind: "speech", text: l.text }),
+            ),
+            replies: [],
+          });
+          onContinue = () => finish([]);
+        },
+      );
+    });
+  ready([controls.campaignOutings.calls]);
+}
 /**
  * Asking people for something, played as a scene (owner: every campaign act is
  * a scene): the place with the player at it, each person asked the next
@@ -2702,6 +2912,179 @@ async function showStory(momentId) {
     renderPacket();
   }
 }
+async function playOath(story) {
+  const a = story.villageOath;
+  await setWho(a.clerk, story.names[a.clerk]);
+  setScales({ available: false });
+  const show = (lines, choices = [], next, silent) => {
+    onContinue = next;
+    async function pass(by) {
+      await post(
+        "/api/story/pass?" +
+          new URLSearchParams({
+            momentId: story.momentId,
+            typeKey: "swearing-in",
+            by,
+          }),
+      );
+      exchange = undefined;
+      if (by === "leaving") return endTalk();
+      fillTalk({ replies: [] });
+      onContinue = endTalk;
+    }
+    exchange = choices.length
+      ? {
+          silent: silent ?? (() => pass("silence")),
+          leave: () => pass("leaving"),
+        }
+      : undefined;
+    fillTalk({
+      lines: lines.map((l) =>
+        talkLine({ kind: l.who ? "speech" : "speech narration", text: l.text }),
+      ),
+      replies: choices,
+    });
+  };
+  let sent = false;
+  let greeting = 0;
+  const closePage = () =>
+    show(
+      a.end.opens.lines,
+      replies(a.end.picks, (p) => talkPress(() => finish([p.at]))),
+      undefined,
+      () => finish([0]),
+    );
+  const finish = async (path) => {
+    if (sent) return;
+    sent = true;
+    const query = new URLSearchParams({
+      momentId: story.momentId,
+      typeKey: "B007b",
+      path: path.join("."),
+    });
+    try {
+      const out = await post("/api/story/reply?" + query);
+      if (path.length === 3) {
+        sent = false;
+        closePage();
+        return;
+      }
+      show(out.answer, [], () => endTalk());
+    } catch (e) {
+      sent = false;
+      throw e;
+    }
+  };
+  function repeat(pick, mode, index) {
+    const pieces = mode === 2 ? a.affirm : a.swear;
+    const text = pieces[index];
+    const say = () =>
+      index + 1 < pieces.length
+        ? repeat(pick, mode, index + 1)
+        : show(
+            [{ text: pieces.join(" ") }],
+            replies([{ text: "Sign" }], () =>
+              talkPress(() => finish([pick, mode, greeting])),
+            ),
+          );
+    show([{ text, who: true }], replies([{ text }], say));
+  }
+  function choose(pick) {
+    const modes = [
+      { mode: 1, text: "Swear" },
+      { mode: 2, text: "Affirm" },
+    ].filter((p) => pick !== 52 || p.mode === 2);
+    show(
+      pick ? a.answers[pick] : a.silence,
+      replies(modes, (p) => repeat(pick, p.mode, 0)),
+    );
+  }
+  const opening = () =>
+    show(
+      a.view.opens.lines,
+      replies(a.view.picks, (p) => choose(p.at)),
+      undefined,
+      a.view.silence ? () => choose(0) : undefined,
+    );
+  if (a.signed) return closePage();
+  if (!a.recognition) return opening();
+  show(
+    a.recognition.opens.lines,
+    replies(a.recognition.picks, (p) => {
+      greeting = p.at;
+      show(a.remembered[p.at], [], opening);
+    }),
+    undefined,
+    opening,
+  );
+}
+function playCount(story) {
+  const { themId, opener, contact } = story.groupResult;
+  setWho(themId, story.names[themId]);
+  setScales({ available: false });
+  let sent = false;
+  async function choose(path) {
+    if (sent) return;
+    sent = true;
+    const query = new URLSearchParams({
+      momentId: story.momentId,
+      typeKey: "B003b",
+      path: String(path),
+    });
+    const result = await post("/api/story/reply?" + query).catch((error) => {
+      sent = false;
+      throw error;
+    });
+    exchange = onContinue = undefined;
+    if (!result.answer) return endTalk();
+    const pick = contact.view.picks.find((row) => row.at === path);
+    const lines = pick
+      ? [
+          talkLine({
+            kind: "history mine",
+            who: $("card-name").textContent,
+            text: pick.text,
+          }),
+        ]
+      : [];
+    for (const line of result.answer)
+      lines.push(
+        talkLine({
+          kind: line.who ? "speech" : "speech narration",
+          text: line.text,
+        }),
+      );
+    fillTalk({ lines, replies: [] });
+    onContinue = () => endTalk();
+  }
+  const finish = () => choose(0);
+  fillTalk({
+    lines: [talkLine({ kind: "speech", text: opener.text })],
+    replies: [],
+  });
+  onContinue = () => {
+    if (!contact) return finish();
+    const { view, id } = contact;
+    setWho(id, story.names[id]);
+    exchange = {
+      silent: () => {
+        if (view.silence) return choose(197);
+        exchange = undefined;
+        fillTalk({ replies: [] });
+        onContinue = finish;
+      },
+      leave: finish,
+    };
+    fillTalk({
+      lines: view.opens.lines.map((line) =>
+        talkLine({ kind: "speech", text: line.text }),
+      ),
+      replies: replies(view.picks, (choice) =>
+        talkPress(() => choose(choice.at)),
+      ),
+    });
+  };
+}
 async function openStory(momentId) {
   const story = await api(
     `/api/story?momentId=${encodeURIComponent(momentId)}${storyFlags()}`,
@@ -2713,6 +3096,8 @@ async function openStory(momentId) {
   drawHere(story);
   showTalk(true);
   setWho(null, null);
+  if (story.villageOath) return playOath(story);
+  if (story.groupResult) return playCount(story);
   // A scene with a purpose is its own exchange; any other opens a talk.
   // The narrator sets the scene alone; Continue, then the person speaks.
   const withId = story.talk?.askerId ?? story.talkToId;
@@ -2771,12 +3156,40 @@ async function openStory(momentId) {
         replies: [],
       });
       setScales({ available: false });
-      if (at + 1 < parts.length) onContinue = () => sayPart(at + 1);
+      const part = at + 1;
+      const listen = story.listening;
+      const mark = (stop) =>
+        post(
+          "/api/broadcast?" +
+            new URLSearchParams({
+              id: listen.id,
+              part: String(part),
+              ...(stop ? { stop: "1" } : {}),
+            }),
+        );
+      const stored = listen && part > listen.heard ? mark(false) : undefined;
+      stopViewing = listen
+        ? async () => {
+            await stored;
+            if (part < parts.length) await mark(true);
+          }
+        : undefined;
+      if (part < parts.length)
+        onContinue = async () => {
+          await stored;
+          sayPart(part);
+        };
+      else if (listen)
+        onContinue = async () => {
+          await stored;
+          stopViewing = undefined;
+          return story.talk ? playExchange(story) : endTalk();
+        };
       // A floor or campaign speech is followed by its exchange: the player
       // answers the member who rose, or the candidate who comes over.
       else if (story.talk) onContinue = () => playExchange(story);
     };
-    narrateFirst(setting, () => sayPart(0));
+    narrateFirst(setting, () => sayPart(story.listening?.heard ?? 0));
     return;
   }
   if (withId) {
@@ -2799,7 +3212,43 @@ async function openStory(momentId) {
 function playExchange(story) {
   const { talk } = story;
   setWho(talk.askerId, story.names[talk.askerId], story.apart);
-  const said = [...talk.opening];
+  const passed = (by) =>
+    api(
+      `/api/story/pass?${new URLSearchParams({ momentId: story.momentId, typeKey: talk.typeKey, by })}`,
+      "POST",
+    );
+  // Use the selected opening once, then play the original resident's tree.
+  const intro = story.introduction;
+  if (intro && !intro.chosen) {
+    exchange = {
+      silent: async () => {
+        await passed("silence");
+        exchange = undefined;
+        fillTalk({ replies: [] });
+        onContinue = endTalk;
+      },
+      leave: async () => {
+        await passed("leaving");
+        await endTalk();
+      },
+    };
+    fillTalk({
+      lines: [],
+      replies: replies(intro.picks, (pick) =>
+        talkPress(async () => {
+          const next = await post(
+            "/api/story/introduce?" +
+              new URLSearchParams({ momentId: story.momentId, at: pick.at }),
+          );
+          playExchange(next);
+        }),
+      ),
+    });
+    return;
+  }
+  const said = intro?.chosen
+    ? [{ role: "asked", text: intro.chosen.text }]
+    : [...talk.opening];
   const shown = () =>
     transcript(
       said.map((line) => ({
@@ -2831,12 +3280,6 @@ function playExchange(story) {
           ),
         ]
       : [];
-  // Neither way out is a reply: the scene is over for its moment, with nothing said.
-  const passed = (by) =>
-    api(
-      `/api/story/pass?${new URLSearchParams({ momentId: story.momentId, typeKey: talk.typeKey, by })}`,
-      "POST",
-    );
   // Continue once the last line is read: a moment that staged another scene plays it.
   const endsAfter = (kept) => {
     exchange = undefined;
@@ -2848,12 +3291,64 @@ function playExchange(story) {
   };
   exchange = {
     // A writer's page says what they do with a silence; with none, they say nothing.
-    silent: () => endsAfter(passed("silence")),
+    silent: () => {
+      if (talk.page === "A004") said.push(talk.silence);
+      endsAfter(passed("silence"));
+    },
     leave: async () => {
       await passed("leaving");
       await endTalk();
     },
   };
+  if (talk.page === "A004") {
+    const t = talk.terms;
+    const labels = controls.jobs;
+    const hours = labels.weekHours
+      .replace("{hours}", String(t.weeklyMinutes / 60))
+      .replace("{from}", timeWords(t.startMinute))
+      .replace("{to}", timeWords(t.endMinute));
+    const day = dateWords(t.startsAt, { weekday: true, year: false });
+    const due = dateWords(t.deadline, { year: false });
+    const terms = [
+      t.title,
+      moneyWords(t.hourlyMinor) + " " + labels.hourly,
+      hours,
+      labels.work + " " + day,
+      controls.officeCases.by + " " + due,
+    ].join(" · ");
+    setScales({ available: false });
+    fillTalk({
+      lines: [
+        talkLine({ text: said[0].text }),
+        talkLine({ kind: "speech narration", text: terms }),
+      ],
+      replies: replies(
+        talk.tree.replies.map((reply, index) => ({
+          text: reply.line.text,
+          reply,
+          index,
+        })),
+        ({ reply, index }) =>
+          talkPress(async () => {
+            const query = new URLSearchParams({
+              momentId: story.momentId,
+              typeKey: talk.typeKey,
+              path: String(index),
+              offerStart: t.startsAt,
+            });
+            try {
+              await post("/api/story/reply?" + query);
+            } catch (error) {
+              await showStory(story.momentId);
+              throw error;
+            }
+            said.push(reply.line, ...reply.next.lines);
+            endsAfter();
+          }),
+      ),
+    });
+    return;
+  }
   const play = (node, path) => {
     const heard = [...node.lines, ...(node.end?.close ? [node.end.close] : [])];
     said.push(...heard);
@@ -3684,7 +4179,9 @@ const sheets = {
                                 });
                                 ask.dataset.testid = "ask-about-opening";
                                 ask.addEventListener("click", () =>
-                                  talkTo(o.ask.otherId, undefined, { position: o.recordId }),
+                                  talkTo(o.ask.otherId, undefined, {
+                                    position: o.recordId,
+                                  }),
                                 );
                                 return ask;
                               })(),
@@ -4493,28 +4990,18 @@ const sheets = {
             .replace("{day}", dateWords(hours.opens.date, { weekday: true }))
             .replace("{time}", timeWords(hours.opens.minuteOfDay))
         : "";
-      // Everyone named opens their card.
-      const known = new Set((p.known ?? []).map((k) => k.name));
-      const who = peopleSentence(
-        [
-          ...(p.known ?? []),
-          ...(p.present ?? []).filter((person) => !known.has(person.name)),
-        ].map((person) => ({
-          name: person.name,
-          onOpen: () => {
-            closeSheet();
-            showPerson({ personId: person.personId });
-          },
-        })),
-      );
+      const people = new Map();
+      for (const person of [...(p.known ?? []), ...(p.present ?? [])])
+        people.set(person.personId, person);
       const open = p.filing
         ? opensLine || labels.filing
         : p.presentCount
           ? labels.open
           : labels.closed;
       return {
-        facts: [{ label: labels.openLabel, value: open }],
-        who,
+        status: open,
+        minutes: p.tripMinutes,
+        people: [...people.values()],
         does: doHere(p),
       };
     };
@@ -4522,6 +5009,10 @@ const sheets = {
     const home = await api("/api/goto/home");
     return travelScreen({
       labels,
+      onPerson: (personId) => {
+        closeSheet();
+        showPerson({ personId });
+      },
       entries: [
         ...(home.away
           ? [
@@ -4530,20 +5021,7 @@ const sheets = {
                 title: labels.home,
                 home: true,
                 picture: home.picture,
-                // Who is there now, as every place says.
-                load: async () => ({
-                  who: home.who.length
-                    ? peopleSentence(
-                        home.who.map((person) => ({
-                          name: person.name,
-                          onOpen: () => {
-                            closeSheet();
-                            showPerson({ personId: person.personId });
-                          },
-                        })),
-                      )
-                    : null,
-                }),
+                load: () => ({ people: home.who }),
                 go: { label: labels.goHome, onClick: goHome },
               },
             ]
@@ -5672,151 +6150,36 @@ const sheets = {
     };
     return [await screen()];
   },
-  /**
-   * Parties, illustrated: the state's map with the player's districts and
-   * town filled in the color of the party that holds each, a legend of the
-   * parties by seats, then each party's seats as person rows (owner, Oct
-   * 28, point 20: the map that once existed, brought back).
-   */
-  async parties() {
-    const v = await api(`/api/government?id=${encodeURIComponent(me.id)}`);
-    const labels = controls.politics;
-    const party = v.party;
-    const mine = party?.member?.name;
-    // Every party the player can read about: the ones that hold office here,
-    // the ones open to join, and the player's own, each once. A party with no
-    // one in office still has its page, so its member sees the membership and
-    // a newcomer can join it.
-    const keys = [
-      ...new Set([
-        ...v.parties.map((p) => p.party),
-        ...(party?.parties ?? []).map((p) => p.name),
-        ...(mine ? [mine] : []),
-      ]),
-    ];
-    // One party's page: who holds office for it (cards, paged), and where the player stands
-    // with it (registered, or Join).
-    const partyPage = (name) => {
-      const seats = v.parties.find((p) => p.party === name)?.seats ?? [];
-      const meNodes = !party
-        ? []
-        : mine === name
-          ? partyRows(party)
-          : !mine
-            ? partyRows(party).filter(
-                (node, at) =>
-                  node.tagName === "BUTTON" && party.parties[at]?.name === name,
-              )
-            : [];
-      // What the party's records hold: its chair, its members here, the town's
-      // next party meeting and the questions it takes the strongest side on.
-      // What they do not hold is said so, never left blank.
-      const facts = v.partyFacts?.[name.trim().toLowerCase()];
-      const about = facts
-        ? [
-            stripSection(
-              1,
-              labels.partyAbout,
-              facts.chair
-                ? personCard({
-                    name: facts.chair.name,
-                    line: labels.partyChair,
-                    party: name,
-                    face: facts.chair.face,
-                    onOpen: () => {
-                      closeSheet();
-                      showPerson({ personId: facts.chair.cardId });
-                    },
-                  })
-                : row(labels.partyChair, labels.partyNone),
-              row(labels.partyMembers, String(facts.members)),
-              facts.nextMeeting
-                ? row(labels.partyNextMeeting, dateWords(facts.nextMeeting))
-                : row(labels.partyNextMeeting, labels.partyNone),
-            ),
-            stripSection(
-              2,
-              labels.partyStandsFor,
-              // Each side's label once, on its first position; the rest sit under it.
-              ...(facts.standsFor.length
-                ? [true, false].flatMap((favors) =>
-                    facts.standsFor
-                      .filter((s) => !!s.favors === favors)
-                      .map((s, at) =>
-                        row(
-                          at
-                            ? ""
-                            : favors
-                              ? labels.partyFavors
-                              : labels.partyOpposes,
-                          policyLabel(s.question),
-                        ),
-                      ),
-                  )
-                : [row(labels.partyStandsFor, labels.partyNone)]),
-            ),
-          ]
-        : [];
-      return [
-        rosterTitle(name),
-        ...about,
-        stripSection(
-          3,
-          labels.inOffice,
-          seats.length
-            ? pager({
-                items: seats,
-                render: (s) =>
-                  personCard({
-                    name: s.name,
-                    line: s.title,
-                    party: name,
-                    face: s.face,
-                    onOpen: () => {
-                      closeSheet();
-                      showPerson({ personId: s.cardId });
-                    },
-                  }),
-                rows: Math.max(
-                  1,
-                  Math.min(
-                    5,
-                    Math.floor(
-                      (viewHeight() - 420 - (facts ? PARTY_FACTS_PX : 0)) /
-                        (MEMBER_CARD_ROW + 8),
-                    ),
-                  ),
-                ),
-                columns: 2,
-                rowHeight: MEMBER_CARD_ROW,
-                gap: 8,
-              })
-            : prose(labels.noHolders ?? "", "record-empty"),
-        ),
-        ...(meNodes.length
-          ? [stripSection(4, controls.party.me, ...meNodes)]
-          : []),
-      ];
-    };
-    if (!keys.length) return [prose(labels.noParties ?? "", "record-empty")];
-    return rosterScreen({
-      title: labels.partiesTitle,
-      className: "parties-screen",
-      chosenKey: keys.includes(partyTab) ? partyTab : mine,
-      groups: [
-        {
-          entries: keys.map((name) => ({
-            key: name,
-            label: name,
-            name,
-          })),
+  async parties(gov) {
+    const [bodies, destinations] = await Promise.all([
+      localBodies(["local", "state", "federal"]),
+      gov.party?.member ? api("/api/goto?id=" + encodeURIComponent(me.id)) : [],
+    ]);
+    const office = destinations.find(
+      (d) =>
+        d.organizationId === gov.party?.member?.organizationId &&
+        d.reasons.some((r) => r.kind === "member"),
+    );
+    return [
+      partiesPage({
+        gov,
+        bodies,
+        controls,
+        office,
+        visit,
+        state: partyView,
+        dateWords,
+        policyLabel,
+        open: (personId) => {
+          closeSheet();
+          showPerson({ personId });
         },
-      ],
-      render: async (entry) => {
-        partyTab = entry.name;
-        return partyPage(entry.name);
-      },
-    });
+        join: async (partyId) => {
+          await post("/api/party/join?" + new URLSearchParams({ partyId }));
+          if (openTab === "parties") await openSheet("parties");
+        },
+      }),
+    ];
   },
   /**
    * Issues: the law in force here as cards by subject (owner, Oct 28, point
@@ -5826,10 +6189,13 @@ const sheets = {
    * it, what is coming, and who voted. No row repeats the state the filter
    * and the card already name.
    */
-  async issues() {
-    const [v, changes] = await Promise.all([
-      api(`/api/government?id=${encodeURIComponent(me.id)}`),
+  async issues(v) {
+    const [changes, bodies, campaign] = await Promise.all([
       api(`/api/changes?id=${encodeURIComponent(me.id)}`),
+      localBodies(["local"]),
+      v.filings.length
+        ? api(`/api/campaign?id=${encodeURIComponent(me.id)}`)
+        : { campaigns: [] },
     ]);
     const labels = controls.politics;
     // A policy question's law reads yes or no; every other law, its amount.
@@ -5850,19 +6216,30 @@ const sheets = {
         : (labels.issueGroupOf?.[series] ?? "fiscal");
     // An additive tax (income) is one law per level, each at its own rate:
     // the list names each level's rate, never their sum as one rate.
-    const valueText = (law) =>
-      law.text ??
-      (law.additive
-        ? law.levels
-            .filter((l) => l.row && l.row.value !== null && !l.setAside)
-            .map(
-              (l) =>
-                `${setBy(l.level)} ${lawText(law, l.row.value, l.row.unit)}`,
-            )
-            .join(" · ") || null
-        : law.value !== null && law.value !== undefined
-          ? lawText(law, law.value, law.unit)
-          : null);
+    const valueText = (law, level) => {
+      if (level !== ALL) {
+        const item = law.levels.find(
+          (l) => l.level === level && l.row && !l.setAside,
+        );
+        return item
+          ? lawText(law, item.row.value, item.row.unit)
+          : labels.coming;
+      }
+      return (
+        law.text ??
+        (law.additive
+          ? law.levels
+              .filter((l) => l.row && l.row.value !== null && !l.setAside)
+              .map(
+                (l) =>
+                  `${setBy(l.level)} ${lawText(law, l.row.value, l.row.unit)}`,
+              )
+              .join(" · ") || null
+          : law.value !== null && law.value !== undefined
+            ? lawText(law, law.value, law.unit)
+            : null)
+      );
+    };
     // What a law passed in play did (play-what-this-law-did-page): each row it
     // passed, newest first, with whom it reached by the reach records and the
     // money for each, full people by name and counted people by count; a row a
@@ -6060,11 +6437,25 @@ const sheets = {
         }
       }
       return [
-        rosterTitle(policyLabel(law.series)),
         stripSection(1, labels.inForce, ...inForce, ...statutes),
         ...(repealButtons.length ? [buttonRow(...repealButtons)] : []),
         ...(repealLines.length
           ? [stripSection(5, labels.repeal, ...repealLines)]
+          : []),
+        ...(v.receipts?.series.includes(law.series)
+          ? [
+              stripSection(
+                2,
+                labels.board.impact,
+                row(
+                  labels.board.receipts.replace(
+                    "{date}",
+                    dateWords(v.receipts.since),
+                  ),
+                  roundedMoney(v.receipts.collectedMinor),
+                ),
+              ),
+            ]
           : []),
         ...(measures.length ? [buttonRow(...measures)] : []),
         ...(coming.length ? [stripSection(2, labels.coming, ...coming)] : []),
@@ -6075,64 +6466,19 @@ const sheets = {
         ...(votes.length ? [stripSection(4, labels.votes, ...votes)] : []),
       ];
     };
-    // Three filters over the one list of laws: level, in force and subject. The list is the
-    // long-list box beside the chosen law's page (the Nov 8 mock); the filters read the law rows.
-    const fw = labels.issueFilter;
-    const order = Object.keys(labels.issueGroups ?? {});
-    const byName = (a, b) =>
-      policyLabel(a.series).localeCompare(policyLabel(b.series));
     if (!v.law.length) return [prose(labels.noIssues, "record-empty")];
-    const subjectKeys = [
-      ...new Set(v.law.map((law) => groupOf(law.series))),
-    ].sort((a, b) => order.indexOf(a) - order.indexOf(b));
-    const levelWord = (level) =>
-      (fw.levels?.[level] ?? words(level)).replaceAll(
-        "{level}",
-        v.homeState?.levelWord ?? "",
-      );
-    const choices = {
-      level: levelChoices(v.law).map((key) => [key, levelWord(key)]),
-      force: [
-        ["in", fw.inForce],
-        ["not", fw.notInForce],
-      ],
-      subject: subjectKeys.map((key) => [
-        key,
-        labels.issueGroups?.[key] ?? words(key),
-      ]),
-    };
-    const draw = (list) => {
-      const laws = filterLaws(v.law, issueFilter, groupOf).sort(byName);
-      list.replaceChildren(
-        ...(laws.length
-          ? rosterScreen({
-              title: controls.titles.issues,
-              className: "issues-laws",
-              groups: [
-                {
-                  entries: laws.map((law) => ({
-                    key: law.series,
-                    label: policyLabel(law.series),
-                    aside: valueText(law) ?? "",
-                    data: { series: law.series },
-                    law,
-                  })),
-                },
-              ],
-              render: (lawEntry) => lawPage(lawEntry.law),
-            })
-          : [prose(fw.none, "record-empty")]),
-      );
-    };
     return [
-      issueFilterScreen({
-        words: fw,
-        choices,
+      issuesPage({
+        gov: v,
+        controls,
+        bodies,
+        races: campaign.campaigns,
+        post,
         state: issueFilter,
-        draw,
-        // How many laws the Level and In force bars leave in a subject.
-        countOf: (subject) =>
-          filterLaws(v.law, { ...issueFilter, subject }, groupOf).length,
+        groupOf,
+        policyLabel,
+        valueText,
+        lawPage,
       }),
     ];
   },
@@ -6236,7 +6582,9 @@ async function openSheet(tab) {
         ]
       : []),
   );
-  const body = await sheets[tab]();
+  const body = await (tab === "parties" || tab === "issues"
+    ? sheets[tab](politics)
+    : sheets[tab]());
   // A slower, earlier request must not reopen a sheet closed meanwhile, nor draw over a page
   // opened from this one since (Politics, then Your office, then Write a bill).
   if (openTab !== tab || sheetLoads !== load) return;
@@ -6291,7 +6639,9 @@ async function openSheet(tab) {
   $("sheet").style.minWidth = "";
   $("sheet").classList.toggle(
     "fits",
-    !["calendar", "people", "watch", "bills"].includes(tab) &&
+    !["calendar", "people", "watch", "bills", "parties", "issues"].includes(
+      tab,
+    ) &&
       !$("sheet-body").classList.contains("cols") &&
       !$("sheet-body").querySelector(
         ".split-screen:not(.single.government-screen)",
@@ -6599,15 +6949,17 @@ api("/api/title").then((title) => {
   titleLife = title.life;
   titleSaves = title.saves ?? [];
   $("front-continue").disabled = !titleLife;
-  // The mock (fr-title) offers Continue only for a life that exists, by that person's name.
-  $("front-continue").hidden = !titleLife;
+  show("front-life", Boolean(titleLife));
+  show("front-continue", Boolean(titleLife));
+  $("front-name").textContent = titleLife?.name ?? "";
+  $("front-place").textContent = titleLife?.placeName ?? "";
   void controlsReady.then(() => {
-    $("front-continue").querySelector(".continue-text b").textContent = (
-      controls.title?.continueAs ?? ""
-    ).replace("{name}", titleLife?.name ?? "");
+    $("front-continue").textContent = controls.title.keepPlaying;
   });
-  // The life's own face: the look the creator saved, as every other view of the player reads it.
-  setFace("front-continue-bust", titleLife?.face);
+  if (titleLife?.face)
+    $("front-continue-bust").replaceChildren(
+      drawFace(titleLife.face, { shape: "bust", column: 590 }),
+    );
   // New game's two choices, each under its busts (the mock's fr-new): someone
   // starting out, and three who hold office.
   $("new-start-busts").replaceChildren(
@@ -6626,11 +6978,9 @@ api("/api/title").then((title) => {
  * server replays its requests (POST /api/load), then it opens as Continue does.
  */
 async function loadSavedLife(life) {
-  // The loading card, named for the life's place (fr-loading).
   frontPanel(null);
-  document.querySelector("#front > .title").textContent = life.placeName;
   const bar = document.querySelector("#front .progress");
-  const progress = followBuild(bar);
+  const progress = followBuild(bar, $("front-status"), api, true);
   try {
     return await post(`/api/load?save=${encodeURIComponent(life.saveId)}`);
   } catch (error) {
@@ -6658,7 +7008,15 @@ async function continueLife(chosen) {
   for (const id of ["rings", "card"]) show(id, true);
   $("game").classList.add("in-play");
   if (life.packet) renderPacket(life.packet);
+  if (life.homeTalk) {
+    renderTalk(life.homeTalk);
+    return;
+  }
   await refresh();
+  const square = await api("/api/campaign/square");
+  if (square?.id) return showCampaignTalk(square);
+  const door = await api("/api/story/door");
+  if (door?.id) return showCampaignTalk(door);
   // Still the opening evening: the night's paper is back on the table, read
   // from the kept opening, until living on clears it.
   const opening = await api(
@@ -6800,14 +7158,18 @@ const FRONT_OUT = {
   "front-new": () => frontPanel("front-main"),
   "front-advanced": () => frontPanel("front-new"),
   "front-pick": () => frontPanel("front-advanced"),
-  "cr-screen": () => frontPanel("front-new"),
+  "cr-screen": () => {
+    filledIn();
+    hideTowns();
+    frontPanel("front-new");
+  },
 };
 document.getElementById("front-close")?.addEventListener("click", () => {
   const here = FRONT_PANELS.find((id) => !document.getElementById(id).hidden);
   FRONT_OUT[here]?.();
 });
 show("front-close", false);
-// The game's name as the page first prints it; the loading card wears it until the world names a place.
+// Restore the title after leaving a front panel.
 const GAME_TITLE = document.querySelector("#front > .title")?.textContent ?? "";
 function frontPanel(name) {
   for (const id of FRONT_PANELS) show(id, id === name);
@@ -6818,7 +7180,8 @@ function frontPanel(name) {
   show("front-close", name !== "front-main" && name !== null);
   // Each panel is named for what it is (the Nov 8 front mock), not by the game's name.
   const title = document.querySelector("#front > .title");
-  if (title && controls.frontTitles?.[name])
+  if (name === "front-main") title.textContent = GAME_TITLE;
+  else if (title && controls.frontTitles?.[name])
     title.textContent = controls.frontTitles[name];
   // The loading card (no panel) sits in the top-left corner (owner, Oct 14).
   $("front").classList.toggle("loading", name === null);
@@ -6872,6 +7235,7 @@ let birthday = null;
 /** Draws the date picker once the creator's words are in. */
 function drawBirthday() {
   birthday = datePicker({
+    onChange: showDetails,
     labels: controls.datePicker,
     monthNames: MONTH_NAMES,
     yearsFor: async (month, day) => {
@@ -6910,6 +7274,7 @@ for (const b of document.querySelectorAll("[data-gender]"))
   b.addEventListener("click", () => pickGender(b.dataset.gender));
 async function setBirthday(b) {
   await birthday.set(b);
+  showDetails();
 }
 /** The birthday a new creator opens on: the youngest a life may begin at, 18, unless one is picked (owner, Nov 16 and 17). */
 async function defaultBirthday() {
@@ -6924,6 +7289,7 @@ async function openCreator() {
   if (!birthday) drawBirthday();
   if (!birthday.get().year) await defaultBirthday();
   attachLocks();
+  fitCreator();
   markLookButtons();
   frontPanel("cr-screen");
 }
@@ -6954,6 +7320,20 @@ function missingForBegin() {
     };
   return null;
 }
+function showDetails() {
+  if (!setup.town || !setup.start || !birthday?.get().year) return;
+  const { year, month, day } = birthday.get();
+  const [y, m, d] = setup.start.split("-").map(Number);
+  const age = y - year - Number(month > m || (month === m && day > d));
+  $("cr-details").textContent = controls.creator.livesIn
+    .replace("{age}", String(age))
+    .replace(
+      "{town}",
+      setup.town.name.endsWith(`, ${setup.state.name}`)
+        ? setup.town.name.slice(0, -setup.state.name.length - 2)
+        : setup.town.name,
+    );
+}
 function nameFigure() {
   $("cr-figure-name").textContent =
     `${$("cr-given").value.trim()} ${$("cr-family").value.trim()}`.trim();
@@ -6969,7 +7349,7 @@ async function listTowns() {
   const typed = $("cr-town-search").value.trim();
   const plate = $("cr-towns");
   if (!typed) {
-    plate.hidden = true;
+    hideTowns();
     return;
   }
   const towns = await api(
@@ -6991,32 +7371,43 @@ async function listTowns() {
           showPlaceName();
           filledIn();
           $("cr-town-search").value = "";
-          plate.hidden = true;
+          hideTowns();
         },
       ),
     ),
   );
   plate.hidden = towns.length === 0;
+  $("cr-town-search").setAttribute("aria-expanded", String(!plate.hidden));
+}
+function hideTowns() {
+  townAsk++;
+  $("cr-towns").hidden = true;
+  $("cr-town-search").setAttribute("aria-expanded", "false");
 }
 $("cr-town-search").addEventListener("input", () => void listTowns());
+$("cr-town-search").addEventListener("focus", () => {
+  if ($("cr-town-search").value) void listTowns();
+});
 document.addEventListener("pointerdown", (event) => {
-  if (!$("cr-town-pick").contains(event.target)) $("cr-towns").hidden = true;
+  if (!$("cr-screen").hidden && !$("cr-town-pick").contains(event.target))
+    hideTowns();
 });
 
-// The portrait's size in the creator (layout, not game rules): it starts at `start`
-// and is the one part that gives way, so a tall look (a man's or a nonbinary person's
-// extra rows) with a name filled in still fits the window, and a short one fills the
-// room it has (owner, Nov 17: no empty space in the creator; the CTO's catch, Nov 24:
-// the panel's top edge ran off screen).
-const PORTRAIT_COLUMN = { start: 186, least: 140, margin: 24, slack: 10 };
+// The three columns keep their proportions below the common 1440 by 900 scale.
+function fitCreator() {
+  $("front").style.setProperty(
+    "--creator-scale",
+    String(Math.min(1, viewWidth() / 1440, viewHeight() / 900)),
+  );
+}
+window.addEventListener("resize", fitCreator);
 /** Draws the portrait, keeping the one being left up until the new one has every piece, so it is never blank while the look changes (owner, Nov 16, N16-9). */
-function drawPortrait(view, tab, column) {
-  const portrait = drawFace(view.faces[tab], { shape: "bust", column });
+function drawPortrait(view, tab) {
+  const portrait = drawFace(view.faces[tab], { shape: "bust", column: 316 });
   const portraitTurn = (setup.portraitTurn = (setup.portraitTurn ?? 0) + 1);
   const arrived = portrait.querySelector(".bust-stack")?.ready;
   const put = () => {
     $("cr-bust").replaceChildren(portrait);
-    setup.portraitShown = column;
   };
   if (!arrived || !$("cr-bust").firstChild) put();
   else
@@ -7024,41 +7415,11 @@ function drawPortrait(view, tab, column) {
       if (portraitTurn === setup.portraitTurn) put();
     });
 }
-/** Resizes the portrait to the room the window leaves the panel: smaller when the panel runs past the window, larger when it has room to spare. */
-function fitPortrait(view, tab) {
-  const { least, margin } = PORTRAIT_COLUMN;
-  const shown =
-    setup.portraitShown ?? setup.portraitColumn ?? PORTRAIT_COLUMN.start;
-  const room = viewHeight() - margin - $("front").offsetHeight;
-  // The portrait keeps its size; only a window too short for the panel makes it smaller, so
-  // the panel never changes size as rows come and go (owner, Dec 1: "no jumping").
-  const next = Math.round(
-    Math.max(
-      least,
-      Math.min(
-        PORTRAIT_COLUMN.start,
-        room < 0 ? shown + room : room > 40 ? shown + room - 20 : shown,
-      ),
-    ),
-  );
-  if (next === (setup.portraitColumn ?? PORTRAIT_COLUMN.start)) return;
-  setup.portraitColumn = next;
-  // The room held for the portrait follows its size, so a short window shrinks the panel.
-  $("cr-figure").style.setProperty(
-    "--creator-portrait",
-    `${next + PORTRAIT_COLUMN.slack}px`,
-  );
-  drawPortrait(view, tab, next);
-}
-// Character appearance: the look's bust (the one every screen will draw) and
-// a row with arrows for each thing a bust shows. Below the rows both tabs
-// share, two tabs of clothes (owner, Nov 12: "two tabs, everyday and formal,
-// bust flips between them"): the bust wears the open tab's clothes.
 function showLook(view) {
   setup.recipe = view.recipe;
   setup.lookView = view;
   const tab = setup.lookTab;
-  drawPortrait(view, tab, setup.portraitColumn ?? PORTRAIT_COLUMN.start);
+  drawPortrait(view, tab);
   const row = (r) =>
     lookRow(r, {
       onPick: (id, option) => void pickLook(id, option),
@@ -7068,8 +7429,7 @@ function showLook(view) {
   const tabs = Object.entries(controls.creator.lookTabs).filter(([key]) =>
     view.rows.some((r) => r.tab === key),
   );
-  $("cr-rows").replaceChildren(
-    ...view.rows.filter((r) => !r.tab).map(row),
+  $("cr-tabs").replaceChildren(
     ...(tabs.length
       ? [
           tabBar({
@@ -7087,9 +7447,10 @@ function showLook(view) {
           }),
         ]
       : []),
-    ...view.rows.filter((r) => r.tab === tab).map(row),
   );
-  fitPortrait(view, tab);
+  $("cr-rows").replaceChildren(
+    ...view.rows.filter((r) => !r.tab || r.tab === tab).map(row),
+  );
   markLookButtons();
 }
 /** Reset and Undo are pressable only once there is a change to undo; disabled, each says why on hover. */
@@ -7127,8 +7488,9 @@ async function openLook() {
       ),
     );
 }
-/** The place chosen or drawn, named at the top of Where I'm from. */
+/** The place chosen or drawn in Where I live. */
 function showPlaceName() {
+  showDetails();
   // A town record's name may already carry its state ("Pewaukee, Wisconsin").
   $("cr-place-summary-name").textContent = setup.town.name.includes(
     setup.state.name,
@@ -7377,211 +7739,26 @@ async function openLife(life) {
   showNewsSurface(news);
 }
 
-/**
- * Loading worth watching (Lane 4, path 3): while the first scene is drawn,
- * the world just built tells its past. A year counter runs through the
- * years of your life; each year writes its lines of your story into the
- * journal. Everything comes from the
- * built world's records (/api/newlife/story, loading.ts). A click, or the
- * end of the years, finishes it. Resolves when it is done.
- */
-/** How long the loading story's last line stays before the card closes (ms). Engineering value, not a game number. */
-const LAST_LINE_MS = 2500;
-function playLoadingStory(story) {
-  const panel = $("loading-story");
-  const years = story?.years ?? [];
-  if (!years.length) return Promise.resolve();
-  const journal = $("loading-journal");
-  journal.replaceChildren();
-  show("loading-story", true);
-  // About six seconds in all, at most seven tenths of a second a year.
-  const step = Math.min(700, 6000 / years.length);
-  return new Promise((resolve) => {
-    let at = 0;
-    let shown = years[0].year;
-    let timer;
-    const finish = () => {
-      window.clearTimeout(timer);
-      panel.removeEventListener("click", finish);
-      // Every line shows whole once the story ends: a line still being
-      // written when the years run out or the player clicks is never left
-      // cut mid-word (the CTO, Nov 24: "Utah has its usual prob").
-      journal.classList.add("written");
-      $("loading-year").textContent = String(years.at(-1).year);
-      resolve();
-    };
-    panel.addEventListener("click", finish);
-    const next = () => {
-      // The last line is written whole and stays long enough to read before
-      // the card closes (pre-grade round 5, Nov 24: the card closed while
-      // "It's January 2025..." was still fading in).
-      if (at >= years.length) {
-        journal.classList.add("written");
-        timer = window.setTimeout(finish, LAST_LINE_MS);
-        return;
-      }
-      const year = years[at];
-      // The counter runs up to the year, a year at a time.
-      if (shown < year.year) {
-        shown += 1;
-        $("loading-year").textContent = String(shown);
-        timer = window.setTimeout(next, Math.min(80, step / 4));
-        return;
-      }
-      $("loading-year").textContent = String(year.year);
-      journal.append(
-        ...year.lines.map((row) => prose(row.text, "loading-line")),
-      );
-      at += 1;
-      timer = window.setTimeout(next, step);
-    };
-    next();
-  });
-}
-
-/**
- * The loading card's bar and line follow the server's build (/api/newlife/progress): a new
- * life's, or a saved life's while it loads. The server builds the world in twelve steps
- * (BuildStage in world.ts); a step is named while it runs and the bar fills one twelfth for
- * each step finished. `onStory` runs once the built world has its story to play.
- */
-/** How long a dry loading line stays before the next one (ms). Engineering value, not a game number. */
-const QUIP_MS = 3000;
-function followBuild(bar, onStory) {
-  const STEPS = [
-    "people",
-    "past",
-    "economy",
-    "core",
-    "government",
-    "elections",
-    "budgets",
-    "legislature",
-    "cabinet",
-    "workings",
-    "history",
-    "warmup",
-    "opening",
-  ];
-  show("front-status", true);
-  bar.hidden = false;
-  bar.firstElementChild.style.width = "0";
-  // A poll still in flight when the build ends leaves the line alone.
-  let built = false;
-  // The step's own dry lines (from the build's progress), one at a time, a new one every few seconds,
-  // never the same line twice in one load. Each load starts at the next place in the pool, so
-  // two loads in a row do not open on the same line.
-  let quip = { stage: "", text: "" };
-  // The pools come with the build's progress, said for the place being built.
-  let lines = {};
-  const used = new Set();
-  let started = 0;
-  try {
-    started = Number(localStorage.getItem("loading-quip-start") ?? 0) || 0;
-    localStorage.setItem("loading-quip-start", String(started + 1));
-  } catch {
-    // Private windows and blocked storage just start at the top of each pool.
-  }
-  const nextQuip = (stage) => {
-    const pool = lines[stage] ?? [];
-    const fresh = pool.filter((line) => !used.has(line));
-    if (!fresh.length) return quip.stage === stage ? quip.text : "";
-    const text = fresh[started % fresh.length];
-    used.add(text);
-    return text;
-  };
-  let lit = "";
-  const render = (stage, last) => {
-    const now = stage === "done" ? -1 : last - 1;
-    $("front-status").replaceChildren(
-      ...loadingLines(
-        STEPS.slice(0, last).map((step) => controls.loading?.[step] ?? ""),
-        now,
-        now >= 0 ? quip.text : "",
-      ),
-    );
-  };
-  const turn = setInterval(() => {
-    if (built || !lit) return;
-    quip = { stage: lit, text: nextQuip(lit) };
-    render(lit, STEPS.indexOf(lit) + 1);
-  }, QUIP_MS);
-  const poll = setInterval(async () => {
-    const p = await api("/api/newlife/progress").catch(() => undefined);
-    if (p?.story) onStory?.();
-    if (p?.lines) lines = p.lines;
-    if (!p || built) return;
-    // The step in plain words, and a bar that shows how many steps are done; no counts.
-    const at =
-      p.stage === "done" ? STEPS.length : Math.max(STEPS.indexOf(p.stage), 0);
-    bar.firstElementChild.style.width = `${Math.round((at / STEPS.length) * 100)}%`;
-    // Every step's line stays: each one the build has passed is listed in order, including any
-    // that finished between two polls, so the card reads as the loading messages, not one line.
-    const last = p.stage === "done" ? STEPS.length : at + 1;
-    lit = p.stage === "done" ? "" : p.stage;
-    // A new step opens on a new line at once.
-    if (lit && quip.stage !== lit) quip = { stage: lit, text: nextQuip(lit) };
-    render(p.stage, last);
-  }, 400);
-  return {
-    stop() {
-      clearInterval(poll);
-      clearInterval(turn);
-      built = true;
-      // Built: the bar is full and no "Ready" line is left behind.
-      bar.firstElementChild.style.width = "100%";
-      $("front-status").replaceChildren();
-    },
-  };
-}
-
 async function startLife({ custom = false, pick = false, placeKey, person }) {
   for (const id of placeControls) $(id).disabled = true;
   // The loading card: the panel holds only the progress over the scene.
   // Loading shows the player's state (owner, Nov 16): its capitol behind the
   // card, from the state chosen in the creator, or the drawn one once known.
-  // The picture is in place before the card names the town, never after it.
   if (placeKey && setup.state?.capitol)
     await showBackdrop(capitolSrc(setup.state.capitol));
   frontPanel(null);
-  // The creator already names the town: the card carries that name from the first step.
-  const chosenName = placeKey
-    ? $("cr-place-summary-name").textContent.trim()
-    : "";
-  // Before the world names a place the card wears the game's name, never the last panel's.
-  document.querySelector("#front > .title").textContent =
-    chosenName || GAME_TITLE;
   const bar = document.querySelector("#front .progress");
-  // The world's story plays once the world exists (playLoadingStory).
-  let playback = null;
-  const playStory = () =>
-    (playback ??= api("/api/newlife/story")
-      .catch(() => null)
-      .then((story) => playLoadingStory(story)));
-  const progress = followBuild(bar, playStory);
+  const progress = followBuild(bar, $("front-status"), api);
   try {
     const settings = custom ? worldSettings() : undefined;
     // Outside Custom world, a fresh seed draws the world.
     const seed = custom
       ? $("seed").value
       : setup.seed || (await api("/api/seed")).seed;
-    let life;
-    try {
-      life = await post(
-        `/api/newlife?${new URLSearchParams({ seed, date: $("date").dataset.iso, ...(placeKey ? { placeKey } : {}), ...(person ? { person: JSON.stringify(person) } : {}), ...(settings ? { settings: JSON.stringify(settings) } : {}), ...(pick ? { pick: "1" } : {}) })}`,
-      );
-    } finally {
-      progress.stop();
-    }
-    // The loading card is named for the place the world is built around (fr-loading).
-    const loadingTitle = document.querySelector("#front > .title");
-    if (loadingTitle && life.placeName)
-      loadingTitle.textContent = life.placeName;
-    if (life.capitol) $("backdrop").src = capitolSrc(life.capitol);
-    // The story plays to its end (or a click) before the life opens (Advanced has none:
-    // nobody is picked yet).
-    await playStory();
-    show("loading-story", false);
+    const life = await post(
+      `/api/newlife?${new URLSearchParams({ seed, date: $("date").dataset.iso, ...(placeKey ? { placeKey } : {}), ...(person ? { person: JSON.stringify(person) } : {}), ...(settings ? { settings: JSON.stringify(settings) } : {}), ...(pick ? { pick: "1" } : {}) })}`,
+    );
+    if (life.capitol) $("backdrop").src = life.capitol;
     // Advanced: the world is built; choose whom to play, with no address.
     if (pick) {
       await offerPlayAs(life);
@@ -7593,5 +7770,7 @@ async function startLife({ custom = false, pick = false, placeKey, person }) {
     $("front-status").textContent = error.message;
     for (const id of placeControls) $(id).disabled = false;
     frontPanel(person ? "cr-screen" : "front-new");
+  } finally {
+    progress.stop();
   }
 }

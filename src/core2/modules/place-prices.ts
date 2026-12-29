@@ -114,10 +114,11 @@ export function worldGoods(
   ceIncomeBeforeTaxesMinor: number;
 } {
   const key = `${seed}|${startedAt}`;
+  // stopgapId: SG-WORLD-prices-goods-use-from-spending
+  // Noted before the cache: every world that uses these figures records it.
+  stopgap("SG-WORLD-prices-goods-use-from-spending");
   const known = worldGoodsBySeed.get(key);
   if (known) return known;
-  // stopgapId: SG-WORLD-prices-goods-use-from-spending
-  stopgap("SG-WORLD-prices-goods-use-from-spending");
   const g = goods.goods;
   const cents = parameter("minorPerDollar");
   // This world's cents for an amount held in points of the price index, or

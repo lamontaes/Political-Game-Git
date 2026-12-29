@@ -196,6 +196,7 @@ export interface CampaignDayResult {
 }
 
 export interface CampaignDayOptions {
+  readonly callMinute?: number;
   /** For `interview`: which outlet to ask (default: the first with room). */
   readonly outletId?: string;
   /** For `interview`: the player's answers; leave out to answer later with `answerInterview`. */
@@ -1129,6 +1130,24 @@ export function takeCampaignDayChoice(
       .table("campaigns")
       .put({
         ...latest,
+        ...(!world && answers.length
+          ? {
+              callHistory: [
+                ...(latest.callHistory ?? []),
+                ...answers.map((a) => ({
+                  ...a,
+                  date,
+                  minute: options.callMinute,
+                  single: options.callMinute !== undefined,
+                  ...(a.givenMinor
+                    ? {
+                        recordId: `campaign-gift:${filingId}:${a.personId}:${date}:${a.givenMinor}`,
+                      }
+                    : {}),
+                })),
+              ],
+            }
+          : {}),
         askCursor: pool.length ? (start + steps) % pool.length : 0,
       } as unknown as ModuleRow);
     return {

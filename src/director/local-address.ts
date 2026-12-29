@@ -1,3 +1,5 @@
+import { openingHousehold } from "./opening-evening";
+import { pendingListener } from "./listening";
 /**
  * A governor's State of the State and a mayor's State of the City (owner,
  * Nov 8: addresses by "the President, and governors' and mayors'"). It is the
@@ -21,7 +23,7 @@ import { jurisdictionTermRead, type AreaRead } from "../core2/modules/laws";
 import { applyCoreEvent, coreAPI } from "../core2/state";
 import type { CoreState, PersonId } from "../core2/types";
 import type { AddressKind } from "./address-kind";
-import { ADDRESS_FACT } from "./opening-facts";
+import { ADDRESS_FACT, addressPoints } from "./opening-facts";
 import type { OpeningSentence } from "./opening-story";
 import {
   addressTelling,
@@ -413,48 +415,69 @@ export function recordLocalAddress(
   if (!story) return null;
   const spoken = speakerOf(core, level);
   const household = core.households.get(player.householdId);
-  applyCoreEvent(core, {
-    id: story.id,
-    date: core.date as never,
-    kind: DATA.levels[level].eventKind,
-    personIds: [story.speakerId],
-    witnessIds: [
-      playerId,
-      ...(household?.memberIds ?? []).filter(
-        (member) => member !== playerId && core.people.has(member),
-      ),
-    ],
-    placeId: player.placeId,
-    source: {
-      tag: "SOURCED",
-      citation: `The ${DATA.levels[level].office}'s address, told by the one outline planner from the world's records (data/english/outlines.json).`,
-      asOf: core.date as never,
-    },
-    publicRecord: true,
-    news: true,
-    facts: {
-      level,
-      [ADDRESS_FACT.speaker]: story.speakerId,
-      [ADDRESS_FACT.kind]: DATA.levels[level].subject,
-      [ADDRESS_FACT.style]: story.addressKind,
-      [ADDRESS_FACT.said]: saidFact(
-        DATA.levels[level].subject,
-        story.sentences,
-      ),
-      [ADDRESS_FACT.rememberedAt]: String(
-        story.sentences.indexOf(
-          story.sentences.find((row) => row.level === "congress") ??
-            story.sentences.find((row) => row.level === "country") ??
-            story.sentences[P.zero]!,
+  const deferred = pendingListener(core, playerId, story.speakerId);
+  const audience = deferred
+    ? openingHousehold(core, playerId)
+    : household?.memberIds;
+  const point = deferred
+    ? addressPoints({
+        address: { sentences: story.sentences },
+        points: story.points,
+      }).find((p) => p.kind === "policy")
+    : undefined;
+  applyCoreEvent(
+    core,
+    {
+      id: story.id,
+      date: core.date as never,
+      kind: DATA.levels[level].eventKind,
+      personIds: [story.speakerId],
+      witnessIds: [
+        playerId,
+        ...(audience ?? []).filter(
+          (member) => member !== playerId && core.people.has(member),
         ),
-      ),
-      ...(spoken
-        ? {
-            [ADDRESS_FACT.office]: spoken.officeWords,
-          }
-        : {}),
+      ],
+      placeId: player.placeId,
+      source: {
+        tag: "SOURCED",
+        citation: `The ${DATA.levels[level].office}'s address, told by the one outline planner from the world's records (data/english/outlines.json).`,
+        asOf: core.date as never,
+      },
+      publicRecord: true,
+      news: true,
+      facts: {
+        level,
+        [ADDRESS_FACT.speaker]: story.speakerId,
+        ...(point && point.stance
+          ? {
+              [ADDRESS_FACT.pointAbout]: point.about,
+              [ADDRESS_FACT.pointStance]: point.stance,
+              "address:point-source": "question:" + point.question,
+            }
+          : {}),
+        [ADDRESS_FACT.kind]: DATA.levels[level].subject,
+        [ADDRESS_FACT.style]: story.addressKind,
+        [ADDRESS_FACT.said]: saidFact(
+          DATA.levels[level].subject,
+          story.sentences,
+        ),
+        [ADDRESS_FACT.rememberedAt]: String(
+          story.sentences.indexOf(
+            story.sentences.find((row) => row.level === "congress") ??
+              story.sentences.find((row) => row.level === "country") ??
+              story.sentences[P.zero]!,
+          ),
+        ),
+        ...(spoken
+          ? {
+              [ADDRESS_FACT.office]: spoken.officeWords,
+            }
+          : {}),
+      },
     },
-  });
+    deferred,
+  );
   // The other side answers a governor the same day.
   if (level === "state" && spoken?.official)
     recordAddressResponse(core, story, spoken.official);

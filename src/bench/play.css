@@ -71,14 +71,9 @@
   /* The campaign board's header strip and the space around it. */
   --campaign-gap: 14px;
   --campaign-head-pad: 0 4px 12px;
-  /* The creator keeps one size: the portrait's room and the look rows' room are reserved, so the panel never moves as rows come and go. */
-  --creator-portrait: 196px;
-  --creator-rows: 412px;
   /* A creator row's lock, and a day of the date picker. */
   --lock-size: 26px;
   --date-cell: 38px;
-  /* Issues: the space between the Level and In force bars. */
-  --issues-gap: 18px;
   /* A section on a panel. */
   --section-fill: rgba(222, 200, 154, 0.085);
   --section-radius: 4px;
@@ -716,23 +711,64 @@ ol {
 #card.panel {
   border-image-width: var(--panel-edge-small);
 }
-/* The title's Continue: the life's face beside its name and place. */
-#front-continue {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+/* The title uses the saved person's own portrait, beside the menu. */
+#front-continue-bust {
+  display: none;
+  position: absolute;
+  bottom: 0;
+  right: 5%;
+  pointer-events: none;
 }
-/* Buttons in a row share one size (owner, Oct 24): every title item is as tall as Continue. */
-#front-main .item {
-  min-height: 56px;
-}
-#front-continue .bust {
-  width: 44px;
-  height: 44px;
-}
-#front-main #front-continue .continue-text,
-#front-main #front-continue .continue-text b {
+#game:has(#front:not([hidden]) #front-main:not([hidden]))
+  #front-continue-bust:not(:empty) {
   display: block;
+}
+#front-continue-bust .mxbust {
+  position: relative;
+  overflow: hidden;
+}
+#front:has(#front-main:not([hidden])),
+#front:has(#cr-screen:not([hidden])) {
+  --panel-tint: rgba(26, 21, 17, 0.9);
+}
+#front:has(#front-main:not([hidden])) {
+  left: 5.4%;
+  top: 48%;
+  width: 450px;
+  padding: 32px 36px 38px;
+}
+#front:has(#front-main:not([hidden])) > .title {
+  font-size: 38px;
+  letter-spacing: 0.01em;
+  margin: 0 0 32px;
+}
+#front-life {
+  margin: 0 0 20px;
+}
+#front-name,
+#front-place {
+  display: block;
+  overflow-wrap: anywhere;
+}
+#front-name {
+  font: 600 26px/1.3 var(--ui);
+}
+#front-place {
+  font: 600 19px/1.5 var(--ui);
+  color: var(--gold);
+}
+#front-continue {
+  width: 100%;
+  height: 48px;
+  margin: 14px 0 0;
+}
+#front-main .item {
+  min-height: 52px;
+}
+#front-main .item b {
+  font: 600 22px var(--ui);
+  letter-spacing: 0;
+  text-transform: none;
 }
 /* A bust holds the person's round headshot (ui/face.mjs), filling it. */
 .bust {
@@ -1298,97 +1334,6 @@ input[type="range"]::-moz-range-thumb {
 .field input {
   width: 170px;
 }
-/* The creator: one label column and one field column; headings, labels and the
-   fields' left edge are the same on every row. */
-#cr-character {
-  --label-col: 100px;
-}
-#cr-character .field,
-#cr-character .group.row {
-  display: grid;
-  grid-template-columns: var(--label-col) 1fr;
-  align-items: center;
-  column-gap: 12px;
-}
-#cr-character .field input {
-  width: 100%;
-}
-#cr-character .group.row > .label {
-  line-height: 1.3;
-}
-#cr-character .choices {
-  margin-top: 0;
-  gap: 8px;
-}
-#cr-character .choices .action {
-  min-width: 0;
-  margin: 0;
-  padding: 6px 10px;
-  flex: 1 1 auto;
-}
-#cr-character .group.row > :not(.label-cell):not(.choices):not(.date-picker) {
-  grid-column: 1 / -1;
-  justify-self: start;
-}
-#cr-character .choices .action {
-  white-space: nowrap;
-  padding: 6px 6px;
-}
-/* How I look's two tabs of clothes (owner, Nov 12: "two tabs, everyday and formal"),
-   on the owner's menu look: the open tab a lit brass fill, the other raised glass in
-   soft light; no rail, no ring, no bar under the open one. */
-#cr-rows .look-tabs {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
-  gap: 8px;
-  width: 100%;
-  margin: 4px 0;
-  padding: 0;
-  background: none;
-  border: 0;
-  box-shadow: none;
-}
-/* With the tabs the look has one more line: its rows sit closer so the creator still fits
-   the screen without scrolling. */
-#cr-rows .look-row {
-  padding: 0;
-}
-#cr-rows {
-  display: grid;
-  gap: 1px;
-}
-#cr-rows .look-tabs .tab {
-  min-height: 26px;
-  padding: 0 12px;
-  text-align: center;
-  color: var(--text-2);
-  background:
-    url("/ui/kit13/button-grain.svg") 0 0 / 96px 64px,
-    linear-gradient(rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02)),
-    var(--raised);
-  border: 0;
-  box-shadow:
-    0 2px 6px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 0 10px rgba(255, 255, 255, 0.04);
-}
-#cr-rows .look-tabs .tab.on,
-#cr-rows .look-tabs .tab.on:hover {
-  color: var(--iron);
-  text-shadow: none;
-  background: linear-gradient(
-    var(--brass-hi),
-    var(--gold) 55%,
-    var(--brass-lo)
-  );
-  box-shadow:
-    0 2px 6px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 248, 225, 0.6),
-    0 0 14px rgba(214, 189, 132, 0.35);
-}
-#cr-rows .look-tabs .tab.on::after {
-  content: none;
-}
 /* The main button and a picked one are lit brass with dark type (ONE-LOOK, Dec 23); no
    corner mark on any control (owner, Nov 5). */
 .action.primary,
@@ -1404,11 +1349,6 @@ input[type="range"]::-moz-range-thumb {
   border-color: transparent;
   background: var(--pick-on);
   box-shadow: none;
-}
-/* The creator's fields always show their box, empty or filled. */
-#cr-character .field input {
-  border-color: rgba(242, 237, 228, 0.28);
-  background-color: rgba(8, 8, 9, 0.45);
 }
 /* ---- Title screen ---- */
 .menu {
@@ -1437,7 +1377,7 @@ input[type="range"]::-moz-range-thumb {
 #new-life b {
   color: var(--c-white);
 }
-/* The loading bar: a plain track and a gold fill that stays inside it, one sixth for each
+/* The loading bar: a plain track and a gold fill that stays inside it, one increment for each
    step the world builds in (owner, Nov 8; the Oct 28 stray piece was the old fill's
    overhang past the frame). */
 .progress {
@@ -1456,17 +1396,38 @@ input[type="range"]::-moz-range-thumb {
 #front-status:empty {
   display: none;
 }
-/* The loading messages: every step the build has passed, the current one lit. */
-#front-status span {
-  display: block;
-  opacity: 0.55;
+/* The loading log keeps its newest whole lines visible. */
+#front.loading #front-status {
+  display: flex;
+  height: min(330px, calc(var(--vh) * 0.52));
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow: hidden;
+  font: 500 21px/1.45 var(--ui);
+  margin: 16px 0 4px;
+  color: var(--text);
 }
-#front-status span.now {
+#front.loading #front-status span {
+  flex: none;
+  opacity: 0.82;
+}
+#front.loading #front-status span:last-child {
+  color: var(--gold);
   opacity: 1;
 }
-#front-status span.quip {
-  opacity: 0.8;
-  font-style: italic;
+#front.loading .progress[aria-busy="true"] span {
+  width: 32%;
+  animation: restore-life 2s ease-in-out infinite alternate;
+}
+@keyframes restore-life {
+  to {
+    transform: translateX(210%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #front.loading .progress[aria-busy="true"] span {
+    animation: none;
+  }
 }
 /* One header treatment for every title-side panel: the gold name, a thin
    gold rule, then room before the first control. */
@@ -1484,21 +1445,17 @@ input[type="range"]::-moz-range-thumb {
 /* The title's own menu stands at the left; every panel it opens (New game,
    the creator, Advanced, Play as) sits centered over the painting, as the
    Nov 8 front mocks draw them. */
-#front:has(> div:not(#front-main):not([hidden])):not(.loading) {
+#front:has(> div:not(#front-main, #cr-screen):not([hidden])):not(.loading) {
   left: 50%;
   transform: translate(-50%, -50%);
 }
 #front.loading {
   top: 56px;
   transform: none;
-  /* The place's name ("Jericho Center, Vermont") sits on one line: the card grows to it
-     (owner, Nov 23, P31). */
-  width: max-content;
-  min-width: 400px;
-  max-width: calc(var(--vw) * 0.9);
+  width: min(530px, calc(var(--vw) * 0.84));
 }
 #front.loading > .title {
-  white-space: nowrap;
+  display: none;
 }
 #front-main .item b {
   display: inline;
@@ -1519,92 +1476,343 @@ input[type="range"]::-moz-range-thumb {
 .item.town small {
   color: var(--text-2);
 }
-/* The creator (the Oct 12 SetupScreen's steps). */
+/* Who I am. Keep one frame while the player changes clothes or adds rows. */
 #front:has(#cr-screen:not([hidden])) {
-  width: min(1180px, calc(var(--vw) * 0.94));
+  left: 50%;
+  width: 1296px;
+  padding: 26px 28px 36px;
+  transform: translate(-50%, -50%) scale(var(--creator-scale));
+}
+#front:has(#cr-screen:not([hidden])) > .title {
+  margin: 0 12px 30px;
+  letter-spacing: 0;
+  color: var(--text);
 }
 #cr-screen {
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 22px;
-  align-items: start;
-}
-#cr-look-col {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  grid-template-columns: 320px 352px minmax(0, 1fr);
+  grid-template-rows: 600px auto;
+  gap: 28px 8px;
   align-items: stretch;
 }
-/* Before a gender is picked the look's room stays, so nothing moves when the person arrives
-   (owner, Dec 1: the panel jumped). */
-#cr-look-col.waiting {
-  visibility: hidden;
+#cr-figure,
+#cr-character,
+#cr-place,
+#cr-look-col {
+  background: rgba(235, 214, 166, 0.075);
+  border-radius: var(--control-radius);
+  padding: 20px;
+  min-width: 0;
 }
 #cr-figure {
   align-items: center;
-  height: var(--creator-portrait);
-}
-#cr-rows {
-  min-height: var(--creator-rows);
-  align-content: start;
-}
-#cr-figure .strip-name {
   text-align: center;
-  /* The name stands on the portrait's faded lower chest, not under it, so a tall look
-     (a man's extra rows) with a name filled in still fits the window (owner, Nov 17:
-     no empty space in the creator; the CTO's catch, Nov 24: the panel's top ran off screen). */
-  position: relative;
-  margin-top: -44px;
+  gap: 6px;
 }
-#cr-figure .strip-name:empty {
-  display: none;
-}
-/* One row of buttons under both columns: Random draws the whole character, Begin starts the life. */
-#cr-foot {
-  grid-column: 1 / -1;
-  display: flex;
-  justify-content: space-between;
-  margin: 0;
-}
-#cr-screen .secbody {
-  padding-bottom: 8px;
-}
-/* The two columns have their room from the first frame; nothing in the panel scrolls. */
-#cr-screen.strip-screen {
-  align-items: stretch;
-}
-#cr-who-col,
-#cr-place-sec,
-#cr-place-sec .secbody,
-#cr-place {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-}
-#cr-place-sec,
-#cr-place-sec .secbody,
-#cr-place {
-  flex: 1 1 auto;
-}
-#cr-town-pick {
-  position: relative;
-}
-/* The typed town's matches: a dark glass plate under the field, a few rows, never scrolling. */
-#cr-towns {
+#cr-tabs {
   width: 100%;
 }
-#cr-screen .acts {
-  justify-content: flex-end;
+#cr-tabs .look-tabs {
+  width: 100%;
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
 }
-#cr-place-summary-name {
-  margin: 0 0 4px;
+#cr-tabs .tab {
+  flex: 1;
+  text-align: center;
 }
-#cr-place-summary-name:empty {
+#cr-screen :is(.action, .tab) {
+  margin: 0;
+  min-width: 0;
+  min-height: 40px;
+  padding: 6px 10px;
+  font: 600 18px var(--ui);
+}
+#cr-tabs .tab:not(.on),
+#cr-screen .action:not(.primary):not([aria-pressed="true"]) {
+  background: var(--control-fill);
+  color: var(--text);
+  box-shadow: none;
+}
+#cr-tabs .tab.on,
+#cr-screen #cr-tabs .tab.on:enabled:hover {
+  background: var(--pick-on);
+  color: var(--pick-ink);
+  text-shadow: none;
+}
+#cr-tabs .tab::after {
+  content: none;
+}
+#cr-screen
+  :is(.action, .tab):enabled:hover:not(.on):not([aria-pressed="true"]):not(
+    .primary
+  ) {
+  background: var(--pick-hover);
+  color: var(--text);
+}
+#cr-figure:has(#cr-bust:empty) #cr-tabs,
+#cr-figure:has(#cr-bust:empty) #cr-bust {
   display: none;
 }
-#cr-place.missing #cr-place-summary-name::before,
-#cr-screen .sec:has(.missing) .sechead {
+#cr-figure:has(#cr-bust:empty) {
+  justify-content: center;
+}
+#cr-bust {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-height: 0;
+}
+#cr-figure .strip-name {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font: 600 26px/1.15 var(--ui);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+#cr-details {
+  font: 600 18px/1.3 var(--ui);
+  color: var(--gold);
+  margin: 0 0 8px;
+}
+#cr-random {
+  width: 200px;
+}
+#cr-who-col {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 8px;
+}
+#cr-character {
+  display: grid;
+  gap: 18px;
+}
+#cr-character .group,
+#cr-town-pick {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+#cr-character [data-lockable="name"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 12px;
+}
+#cr-character [data-lockable="name"] .label-cell {
+  grid-column: 1/-1;
+}
+#cr-screen .label-cell {
+  flex-direction: row-reverse;
+  justify-content: space-between;
+}
+#cr-screen .label {
+  margin: 0;
+  font: 600 21px/1.1 var(--ui);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
+}
+#cr-character [data-lockable="birthday"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+#cr-character [data-lockable="gender"] {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+#cr-character [data-lockable="gender"] .label-cell {
+  grid-area: 1/2;
+}
+#cr-gender-label {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+#cr-character .choices {
+  margin: 0;
+  gap: 5px;
+}
+#cr-character .choices .action {
+  flex: 1 1 auto;
+  white-space: nowrap;
+  padding: 5px 6px;
+}
+#cr-screen input {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  background-color: rgba(9, 7, 4, 0.55);
+  font: 600 20px var(--ui);
+}
+#front #cr-screen input:not(:focus) {
+  border-color: transparent;
+}
+#cr-screen :is(.date-picker, .date-trigger) {
+  width: 100%;
+  text-align: center;
+}
+#cr-birthday .date-plate .action {
+  min-height: 0;
+  padding: 3px 6px;
+  font-size: 16px;
+}
+#cr-place-summary-name {
+  margin: 12px 0 0;
+  font: 600 19px var(--ui);
+  color: var(--gold);
+}
+#cr-towns {
+  position: static;
+  min-width: 0;
+  display: flex;
+  gap: 3px;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  border: 0;
+}
+#cr-towns::before {
+  content: none;
+}
+#cr-towns[hidden],
+#cr-town-pick:has(#cr-towns:not([hidden])) + p {
+  display: none;
+}
+#cr-towns .item.town {
+  padding: 6px 5px;
+  white-space: normal;
+  font: 600 18px var(--ui);
+}
+#cr-towns:has(:nth-child(5)) .item.town {
+  font-size: 16px;
+  padding: 3px 4px;
+}
+#cr-towns .item.town:is(:hover, :focus-visible) {
+  background: var(--pick-on);
+  color: var(--pick-ink);
+  text-shadow: none;
+}
+#cr-towns .item.town:is(:hover, :focus-visible) small {
+  color: inherit;
+}
+#cr-towns .town-name {
+  overflow-wrap: anywhere;
+}
+#cr-towns .town-head {
+  align-items: center;
+  gap: 4px;
+}
+#cr-towns .town-count {
+  flex: none;
+  font-size: 15px;
+}
+#cr-screen .missing .label,
+#cr-character .missing .choices .action:not([aria-pressed="true"]) {
   color: var(--red);
 }
+#cr-look-col.waiting {
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  font: 600 22px var(--ui);
+}
+#cr-look-col:not(.waiting) #cr-look-hint,
+#cr-look-col.waiting #cr-look {
+  display: none;
+}
+#cr-look-col {
+  padding: 12px 21px;
+}
+#cr-rows {
+  display: grid;
+  gap: 6px;
+}
+#cr-rows .look-row {
+  grid-template-columns: 118px 1fr var(--lock-size);
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+}
+#cr-rows .lock-toggle {
+  grid-area: 1/3;
+}
+#cr-rows .label {
+  grid-area: 1/1;
+}
+#cr-rows .look-value {
+  display: none;
+}
+#cr-rows :is(.pictures, .swatches) {
+  gap: 8px;
+}
+#cr-rows .swatch-button {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--control-radius);
+  border: none;
+}
+#cr-rows .pick-picture {
+  width: 48px;
+  height: 48px;
+}
+#cr-rows
+  :is(
+    [data-testid="engine-appearance-hair"],
+    [data-testid="engine-appearance-top"]
+  )
+  .pictures {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 6px;
+}
+#cr-rows
+  :is(
+    [data-testid="engine-appearance-hair"],
+    [data-testid="engine-appearance-top"]
+  )
+  .pick-picture {
+  width: 55px;
+  height: 55px;
+}
+#cr-rows .pictures .pick-picture {
+  background-color: rgba(235, 214, 166, 0.09);
+}
+#cr-rows .pictures .pick-picture[aria-pressed="true"] {
+  background-color: var(--pick-on);
+}
+#cr-rows .pictures .pick-picture:hover {
+  background-color: var(--pick-hover);
+}
+#cr-rows:has([data-testid="engine-appearance-body"]) {
+  gap: 4px;
+}
+#cr-rows:has([data-testid="engine-appearance-body"]) .pictures .pick-picture {
+  height: 43px;
+  width: 43px;
+}
+#front #cr-foot {
+  grid-column: 1/-1;
+  justify-content: flex-start;
+  gap: 10px;
+  margin: 0;
+}
+#cr-foot .action {
+  min-height: 46px;
+  padding: 6px 28px;
+}
+#cr-foot #cr-begin {
+  margin-left: auto;
+  width: 220px;
+}
+
 .summary {
   display: flex;
   justify-content: space-between;
@@ -1630,14 +1838,6 @@ input[type="range"]::-moz-range-thumb {
   display: flex;
   gap: 8px;
   margin-top: 6px;
-}
-/* A creator field left empty when Continue is pressed: its label and box turn
-   the warning color until it is filled, and the line at the bottom says which. */
-#cr-character .group.missing > .label {
-  color: var(--red);
-}
-#cr-character .group.missing input {
-  border-color: var(--red);
 }
 /* Every menu body that holds more than it shows scrolls inside its panel with the
    game's own scroller: a thin gold bar, never the system's. */
@@ -3820,22 +4020,6 @@ body:not(.dev) .dev-only {
   border-radius: var(--radius-pill);
   background: rgba(0, 0, 0, 0.28);
 }
-/* Travel, to its mock (pl-travel): groups of picture tiles at the left, the chosen
-   place's picture, hours, who is there and what you can do at the right. */
-#sheet-body:has(.travel-screen) {
-  max-width: none;
-}
-/* The screen keeps to its panel: at a wider floor than the panel it ran off
-   the right edge, cutting the chosen place's name, hours and button. */
-.travel-screen {
-  width: min(1000px, calc(var(--vw) * 0.88));
-  max-width: 100%;
-  display: grid;
-  grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr);
-  gap: 26px;
-  align-items: start;
-  font-family: var(--ui);
-}
 /* The patch notes, bills and elections lists are the pager's own box and scroll there; the list around it is no second
    scroll and no cap at 46% of the window (owner, Nov 23: "none of these scrollers ... when there's ample dead
    space"; the Bills list stopped at its fourth bill with the sheet's room below it empty). */
@@ -3855,63 +4039,60 @@ body:not(.dev) .dev-only {
 .roster-screen.patch-notes .roster-page {
   max-height: calc(var(--vh) - 172px);
 }
-/* A town with a long list: the panel takes the window's width, as a full reader does, and the
-   tiles are a little smaller, so forty places still show whole. The chosen place keeps its width. */
-#game.in-play #sheet.fits:has(.travel-screen.many) {
-  max-width: calc(var(--vw) - var(--gutter) - 130px);
+/* Approved Travel: nine places, the chosen destination, then the two control rows. */
+#game.in-play #sheet.fits:has(.travel-screen) {
+  right: var(--gutter);
+  bottom: 84px;
+  width: auto;
+  max-width: none;
+  padding: 20px 24px 15px;
 }
-.travel-screen.many {
-  width: var(--vw);
-  grid-template-columns: minmax(0, 1fr) 286px;
+#sheet.fits #sheet-body:has(.travel-screen) {
+  flex: 1;
+  max-width: none;
+  overflow: hidden;
 }
-.many :is(.travel-tiles, .travel-grid) {
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-}
-#sheet-body .many .travel-tile {
-  min-height: 72px;
-}
-.travel-left {
-  min-height: 0;
-}
-.travel-group {
-  margin: 12px 0 6px;
-  font: 700 var(--t-label) var(--ui);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-/* Tiles flow into as many columns as the panel holds and are short, so Travel fits its panel
-   and nothing scrolls (owner, Nov 23, C14: "the panel
-   scrolls"). */
-.travel-tiles {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  column-gap: 10px;
-}
-/* A group of one tile takes one column, so two such groups share a row. */
-.travel-block {
-  grid-column: 1 / -1;
-}
-.travel-block.one {
-  grid-column: auto;
-}
+.travel-screen,
+.travel-left,
+.travel-preview,
 .travel-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  gap: 10px;
+  min-width: 0;
+  min-height: 0;
 }
-/* A tile is as tall as its name needs, so a long one is never cut. */
+.travel-screen {
+  height: 100%;
+  grid-template-columns: minmax(0, 1.84fr) minmax(342px, 1fr);
+  gap: 16px;
+  font: 600 var(--t-ui)/1.2 var(--ui);
+}
+.travel-left,
+.travel-preview {
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 12px;
+}
+.travel-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 3px;
+}
+#sheet-body .travel-screen button {
+  margin: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font: 600 var(--t-ui)/1.12 var(--ui);
+}
 #sheet-body .travel-tile {
-  position: relative;
   display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  min-height: 84px;
-  padding: 6px 10px 8px;
+  align-items: flex-end;
+  min-width: 0;
+  min-height: 0;
+  padding: 12px 14px;
   overflow: hidden;
-  border: 1px solid transparent;
-  border-radius: var(--control-radius);
-  background: rgba(0, 0, 0, 0.3);
+  position: relative;
+  background: var(--control-fill);
+  border: 0;
   text-align: left;
 }
 .travel-art {
@@ -3921,104 +4102,134 @@ body:not(.dev) .dev-only {
   height: 100%;
   object-fit: cover;
 }
-.travel-tile b {
-  position: relative;
-  z-index: 1;
-  font: 600 var(--t-ui) var(--ui);
-  color: var(--c-fff7e2);
-  text-shadow: 0 1px 4px var(--c-black);
-}
-/* The name sits above the shade, and the shade is dark enough under it to read on a bright picture
-   (owner, Nov 23, C14: "tile names are faint on bright pictures"). */
-.travel-tile::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(transparent 30%, rgba(0, 0, 0, 0.78));
-}
-#sheet-body .travel-tile:hover,
-#sheet-body .travel-tile:focus-visible,
-#sheet-body .travel-tile[aria-pressed="true"] {
-  border-color: transparent;
-  box-shadow: var(--pick-hover-glow);
-}
-.travel-detail.strip-screen {
-  width: auto;
-  min-width: 0;
-  box-sizing: border-box;
-  align-items: stretch;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.travel-hero {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 5 / 2;
-  overflow: hidden;
-  border-radius: var(--control-radius);
-}
+.travel-tile::after,
 .travel-hero::after {
   content: "";
   position: absolute;
   inset: 0;
-  /* The shade is dark where a name that wraps to two lines begins, so the name reads on a bright
-     picture too (the look check's title rule, a lit office in a drawn world). */
   background: linear-gradient(
-    transparent 5%,
-    rgba(0, 0, 0, 0.55) 35%,
-    rgba(0, 0, 0, 0.85)
+    transparent 30%,
+    rgba(25, 18, 12, 0.18) 49%,
+    rgba(21, 15, 11, 0.94)
   );
 }
-.travel-hero h2,
-#sheet-body .travel-hero h2 {
-  position: absolute;
+.travel-tile b {
+  position: relative;
   z-index: 1;
-  left: 16px;
-  /* A long name wraps inside the picture; it never runs off its edge. */
-  right: 16px;
-  bottom: 10px;
-  margin: 0;
-  font:
-    600 var(--t-h2)/1.1 "Playfair Display",
-    Georgia,
-    serif;
+  color: var(--text);
+  text-shadow: 0 1px 4px black;
+  font-weight: 600;
+}
+#sheet-body .travel-tile:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  box-shadow:
+    0 0 0 3px #ae8d55,
+    var(--halo-glow);
+}
+.travel-nav,
+.travel-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+.travel-nav {
+  justify-content: space-between;
+  padding-inline: 3px;
+}
+#sheet-body .travel-nav button,
+#sheet-body .travel-go {
+  min-height: 40px;
+  padding: 6px 13px;
+}
+#sheet-body .travel-tabs button[aria-pressed="true"],
+#sheet-body .travel-go {
+  background: #ae8d55;
+  color: #21190f;
+}
+#sheet-body .travel-go {
+  width: calc(100% - 40px);
+  justify-self: start;
+}
+.travel-detail {
+  background: rgba(214, 190, 140, 0.08);
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding-bottom: 12px;
+}
+.travel-hero {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: calc(var(--vh) * 0.28);
+}
+/* Leave room for a second row of people in shorter windows. */
+.travel-detail:has(.travel-person:nth-child(5)) .travel-hero {
+  max-height: calc(var(--vh) * 0.2);
+}
+.travel-hero::after {
+  background: linear-gradient(transparent 55%, #302920);
+}
+#sheet-body .travel-detail h2,
+#sheet-body .travel-detail h3 {
+  font: 600 22px/1.12 var(--ui);
+  color: var(--text);
   text-transform: none;
-  letter-spacing: 0;
-  color: var(--c-fff7e2);
-  text-shadow: 0 1px 4px var(--c-black);
+  margin: 0 20px 5px;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
 }
-.travel-facts {
-  font: var(--t-ui) var(--ui);
-  color: var(--cream);
+#sheet-body .travel-detail h3 {
+  font-size: 20px;
+  margin-top: 18px;
 }
-.travel-facts span {
-  display: block;
-  font: 700 var(--t-label) var(--ui);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+.travel-time,
+.travel-status {
+  margin: 4px 20px;
+}
+.travel-time {
   color: var(--gold);
 }
 .travel-does {
-  margin: 0;
-  padding: 0 0 0 18px;
-  font: var(--t-ui) var(--ui);
-  color: var(--cream);
+  display: grid;
+  gap: 7px;
+  list-style: none;
+  margin: 14px 20px 0;
+  padding: 0;
 }
-/* People of interest: small, under the place's hours (owner, Dec 1: "it should be small"). */
-.strip-screen .travel-people .sechead {
-  font-size: var(--t-label);
+.travel-does li {
+  background: var(--control-fill);
+  padding: 9px 8px;
+  text-align: center;
 }
-.travel-people .secbody {
-  padding: 4px 14px 2px;
+.travel-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding: 0 12px;
 }
-.strip-screen .travel-people .hispeople {
-  font: 400 var(--t-ui)/1.4 var(--ui);
+.travel-list:has(> :nth-child(5)):not(:has(> :nth-child(7))) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-#sheet-body .travel-go {
-  white-space: normal;
-  text-align: left;
-  align-self: flex-start;
+#sheet-body .travel-screen .travel-person {
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2px;
+  min-width: 0;
+  font-size: 16px;
+}
+.travel-person .crop {
+  position: relative;
+  display: block;
+  width: 58px;
+  height: 58px;
+  overflow: hidden;
+  mask-image: linear-gradient(black 72%, transparent);
+}
+.travel-person span:last-child {
+  max-width: 100%;
 }
 
 /* ---- Money (on framed plates): the cash large, each month's
@@ -4162,72 +4373,6 @@ body:not(.dev) .dev-only {
     var(--raised);
   border-color: rgba(214, 189, 132, 0.55);
 }
-/* ---- Loading worth watching (Lane 4, path 3) ----
-   The built world's past while the first scene is drawn: a year counter
-   over a map that fills in and the journal writing itself. Never a scroll:
-   the journal keeps its newest lines at the foot and lets the oldest go. */
-#loading-story {
-  position: fixed;
-  /* Under the loading card at the top left, centered across the window. */
-  bottom: var(--gutter);
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 7;
-  width: min(640px, calc(var(--vw) - 2 * var(--gutter)));
-  /* The panel grows with its lines up to the cap, so a short story never
-     leaves the top half empty (the CTO, Nov 24). */
-  max-height: min(420px, calc(var(--vh) - 2 * var(--gutter) - 230px));
-  padding: 20px 24px;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  cursor: pointer;
-}
-.loading-year {
-  font: 600 var(--t-name)/1 var(--name);
-  letter-spacing: 0.04em;
-  color: var(--gold);
-  font-variant-numeric: tabular-nums;
-}
-.loading-body {
-  flex: 1;
-  min-height: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
-  gap: 24px;
-  margin-top: 14px;
-}
-.loading-journal {
-  min-height: 0;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-}
-.loading-journal p {
-  margin: 0 0 8px;
-  animation: loading-write 0.6s ease both;
-}
-.loading-journal.written p {
-  animation: none;
-}
-@keyframes loading-write {
-  from {
-    opacity: 0;
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    opacity: 1;
-    clip-path: inset(0 0 0 0);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .loading-journal p {
-    animation: none;
-  }
-}
-
 /* ---- The approved strip screens (owner, Nov 7, 2026; docs/mocks/2026-11-07-approved/):
    You, the person card, Government and Budgets. Section header strips of their own depth
    with spacing and type and no box (owner, Nov 5 and Nov 16), a bust that ends in a soft fade,
@@ -4289,7 +4434,7 @@ body:not(.dev) .dev-only {
 }
 /* A section is a filled surface with its name in a darker block: on top inside a column,
    and beside its rows only where the row runs the full width of the panel (a board of one
-   column; Agrippa's call, Dec 23). */
+   column). */
 .strip-screen .sec {
   position: relative;
   display: flex;
@@ -4704,17 +4849,6 @@ body:not(.dev) .dev-only {
   font: 500 var(--t-ui) var(--f-ui);
   letter-spacing: 0.4px;
   color: var(--muted);
-}
-
-/* The title menu as the Nov 8 front mock draws it (fr-title): no wordmark over it, the
-   items in plain type, and Continue first when a life exists. */
-#front:has(#front-main:not([hidden])) > .title {
-  display: none;
-}
-#front-main .item b {
-  font: 600 var(--t-read) var(--ui);
-  letter-spacing: 0;
-  text-transform: none;
 }
 
 /* Saved games (Nov 8 front mock, fr-saves): a strip per life, centered. */
@@ -5360,10 +5494,6 @@ body:not(.dev) .dev-only {
 #sheet-body:has(.roster-screen) {
   max-width: none;
 }
-/* The Issues subjects keep their names on one line and leave the laws beside them more room. */
-.roster-screen.issues-subjects {
-  grid-template-columns: 268px minmax(0, 1fr);
-}
 .roster-screen {
   width: 1000px;
   max-width: 100%;
@@ -5458,10 +5588,6 @@ body:not(.dev) .dev-only {
 #sheet-body .pick-list .pick[aria-pressed="true"] * {
   color: var(--pick-ink);
 }
-/* A party's page stacks its sections close, so its officeholders keep their rows. */
-.parties-screen .roster-page .secbody {
-  padding-block: 0;
-}
 #sheet-body .roster-title {
   margin: 0 0 4px;
   font:
@@ -5506,64 +5632,372 @@ body:not(.dev) .dev-only {
   min-width: 0;
 }
 
-/* Issues (pl-issues): three filters (level, in force, subject) over the laws, then the
-   long list of laws beside the chosen law's page. */
-.issues-screen {
+/* The two Politics pages share the current sheet, place tabs and row controls. */
+body:has(#sheet:not([hidden]) .politics-page) {
+  overflow: clip;
+}
+#game.in-play #sheet:has(.politics-page) {
+  left: 104px;
+  right: 24px;
+  top: 10px;
+  bottom: 36px;
+  padding: 22px 24px 14px;
+}
+#sheet-body:has(> .politics-page) {
+  max-width: none;
+  overflow: hidden;
+  margin-top: 14px;
+}
+.politics-page {
+  height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 10px;
+  font: 500 19px/1.3 var(--ui);
+  color: var(--cream);
+}
+.politics-page :is(div, nav) {
+  min-width: 0;
+  min-height: 0;
+}
+.politics-page h3 {
+  font: 600 23px/1.12 var(--ui);
+  margin: 0;
+  color: var(--cream);
+}
+.politics-places,
+.issue-stance {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.politics-page .tab-rail {
+  margin: 0;
+  flex-wrap: wrap;
+}
+.politics-page .tab {
+  padding-inline: 13px;
+}
+.party-grid,
+.party-info,
+.party-side,
+.issues-subjects,
+.issues-laws,
+.issue-detail {
+  display: grid;
+  gap: 8px;
+}
+.party-grid {
+  grid-template-columns: 24fr 45fr 31fr;
+  grid-template-rows: 28% minmax(0, 1fr);
+}
+.party-side {
+  grid-row: 1/3;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.party-info {
+  grid-template-rows: minmax(0, 1.25fr) minmax(0, 1fr);
+}
+.politics-page
+  :is(
+    .party-side,
+    .party-banner,
+    .party-seats,
+    .party-people,
+    .party-positions,
+    .party-next,
+    .issues-subjects .roster,
+    .issue-hero,
+    .issue-record,
+    .issue-stance
+  ) {
+  background: rgba(106, 92, 70, 0.23);
+  border-radius: 3px;
+  padding: 16px 19px;
+  overflow: auto;
+}
+#sheet-body .politics-page .pick-list.roster {
+  margin: 0;
+  padding: 8px;
+  max-height: none;
+  overflow: auto;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  width: 1180px;
-  max-width: 100%;
+  gap: 3px;
 }
-.issue-filter-row {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
+#sheet-body .politics-page .pick-list .pick {
+  padding: 9px 11px;
+  border-radius: 3px;
+  flex: none;
+  gap: 4px 10px;
   align-items: center;
+  min-height: 40px;
+}
+#sheet-body .politics-page .pick-list .pick b {
+  font: 600 19px/1.2 var(--ui);
+}
+#sheet-body .politics-page .pick-list .pick span {
+  font: 500 18px/1.16 var(--ui);
+  white-space: normal;
+  overflow-wrap: normal;
+}
+#sheet-body .politics-page .party-side {
+  padding: 4px;
+}
+.party-side .party-membership {
+  padding: 16px;
+  display: grid;
   gap: 12px;
 }
-.issue-filter-row > span {
-  color: var(--muted);
-  font: var(--head-font);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+.party-membership .action {
+  width: 100%;
 }
-.issue-filter-row .tab-rail {
-  margin: 0;
+#sheet-body .party-side .pick-list .pick {
+  display: grid;
+  padding: 11px 14px;
 }
-/* The subjects beside their laws (pl-issues): the roster's list, each subject with its count. */
-.issues-subjects > .roster .roster-row span {
-  min-width: 1.5em;
-  text-align: right;
+#sheet-body .party-side .pick-list .pick span {
+  text-align: left;
+  max-width: none;
 }
-/* The Level and In force bars side by side, over the subjects and laws. */
-.issues-bars {
+#sheet-body .politics-page .party-banner {
+  grid-column: 2/4;
+  background:
+    linear-gradient(90deg, #251f1bdf, #2d241c85),
+    url("/art/backdrops/county-party-office__midday.jpg") center 50% / cover;
+}
+.party-faces {
   display: flex;
+  gap: 14px;
   flex-wrap: wrap;
-  gap: var(--issues-gap);
+  margin-top: 10px;
 }
-/* The subjects and the laws stand as tall as the panel holds; the box pages inside itself
-   (ui/pager.mjs), never a scroll with free room below it (owner, Nov 23). */
-.issues-subjects > .roster,
-.issues-laws > .roster {
-  max-height: none;
-  overflow: visible;
+#sheet-body .party-person,
+#sheet-body .party-count {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  background: none;
+  box-shadow: none;
+  border: 0;
+  padding: 0;
+  color: var(--cream);
+  white-space: normal;
+}
+#sheet-body .party-person {
+  gap: 10px;
+  flex: 1 1 190px;
+  max-width: 300px;
+}
+#sheet-body .party-person .crop {
+  flex: none;
+  width: 86px;
+  height: 96px;
+}
+#sheet-body .party-person:hover,
+#sheet-body .party-count:hover {
+  background: #ffffff12;
+}
+.party-name {
+  display: grid;
+  gap: 4px;
+  font: 500 18px/1.2 var(--ui);
+  color: var(--gold);
+}
+.party-name b {
+  font: 600 20px/1.16 var(--ui);
+  color: var(--cream);
+}
+.party-people {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(186px, 1fr));
+  gap: 12px;
+  align-content: start;
+  align-items: center;
+}
+.party-people h3 {
+  grid-column: 1/-1;
+}
+.party-seats,
+.party-positions,
+.party-next {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.party-seats {
+  justify-content: space-between;
+}
+#sheet-body .politics-page .row {
+  font: 600 19px/1.24 var(--ui);
+  letter-spacing: normal;
+  text-transform: none;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
   margin: 0;
+  padding: 3px 0;
+  width: 100%;
+  color: var(--cream);
+  flex: none;
+}
+#sheet-body .politics-page .row .record-value {
+  font: 500 18px/1.24 var(--ui);
+  text-align: right;
+  color: var(--cream);
+}
+#sheet-body .party-seats .row .record-value {
+  white-space: nowrap;
+}
+#sheet-body .party-seats > .row:first-child,
+#sheet-body .party-seats > .row:first-child span {
+  color: var(--gold);
+}
+.priority b {
+  color: var(--gold);
+  font-size: 0.95em;
+}
+.party-positions .priority,
+.party-next > *,
+.party-seats > * {
+  flex: none;
+}
+.issues-subjects {
+  grid-template-columns: 20fr minmax(0, 80fr);
+  grid-template-rows: minmax(0, 1fr);
 }
 .issues-laws {
-  width: auto;
-  max-width: 100%;
-  grid-template-columns: minmax(0, 408px) minmax(250px, 1fr);
+  grid-template-columns: 42fr 57fr;
+  grid-template-rows: minmax(0, 1fr);
 }
-.issues-laws .roster-row span {
-  min-width: 1.5em;
+.issues-laws .roster img {
+  object-fit: cover;
+  width: calc(100% + 16px);
+  margin: -8px -8px 6px;
+  min-height: 0;
+  flex: 1 1 0;
+}
+#sheet-body .issues-laws .pick-list .pick {
+  padding: 10px 13px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+#sheet-body .issues-laws .pick-list .pick:has(span) {
+  grid-template-columns: minmax(0, 1fr) fit-content(46%);
+}
+#sheet-body .issues-laws .pick-list .pick span {
+  max-width: none;
   text-align: right;
 }
-/* A law's value that is long wraps inside its row, never runs out of the column. */
-.issues-laws .roster-row span {
-  white-space: normal;
-  overflow-wrap: break-word;
-  min-width: min-content;
-  max-width: 60%;
+.issue-detail {
+  grid-template-rows: minmax(72px, 1fr) minmax(0, auto) auto;
+  overflow: auto;
+}
+.politics-page .issue-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  isolation: isolate;
+  overflow: hidden;
+}
+.issue-hero img,
+.issue-hero:before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.issue-hero:before {
+  content: "";
+  background: linear-gradient(transparent 30%, #19130ff0);
+  z-index: -1;
+}
+.issue-detail.compact-art {
+  grid-template-rows: minmax(90px, 1fr) minmax(0, auto) auto;
+}
+#sheet-body .issue-record .secbody {
+  background: none;
+  padding: 8px 0;
+}
+#sheet-body .issue-record .sechead {
+  padding: 0;
+  margin: 4px 0;
+  font: 600 20px/1.2 var(--ui);
+}
+.politics-page .issue-stance {
+  padding: 12px 16px;
+  overflow: visible;
+}
+.issue-stance h3 {
+  font-size: 20px;
+}
+@media (max-height: 800px), (max-width: 1350px) {
+  .politics-page {
+    font-size: 17px;
+  }
+  #sheet-body .politics-page .pick-list .pick {
+    padding: 7px 9px;
+    min-height: 32px;
+  }
+  #sheet-body .politics-page .pick-list .pick b,
+  #sheet-body .politics-page .row {
+    font-size: 17px;
+  }
+  #sheet-body .politics-page .pick-list .pick span,
+  #sheet-body .politics-page .row .record-value {
+    font-size: 16px;
+  }
+  #sheet-body .party-person .crop {
+    width: 64px;
+    height: 72px;
+  }
+  .party-seats,
+  .party-positions,
+  .party-next {
+    gap: 6px;
+  }
+  .politics-page .tab {
+    padding-inline: 8px;
+  }
+}
+
+#sheet-body .party-seats .row > div {
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+}
+#sheet-body .issue-record .row > b:first-child {
+  max-width: 66%;
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--cream);
+}
+#sheet-body .issue-record .row > .record-value {
+  max-width: 54%;
+}
+#sheet-body .politics-page :is(.party-person, .party-count, .action) {
+  margin: 0;
+}
+#sheet-body .party-seats .row {
+  padding: 1px 0;
+}
+#sheet-body .party-positions .priority {
+  font-weight: 400;
+}
+#sheet-body .politics-page .party-next {
+  gap: 10px;
+}
+#sheet-body .politics-page .issue-stance {
+  align-content: center;
+}
+#sheet-body .politics-page .party-name span {
+  color: var(--gold);
 }
 
 /* Your office (pl-office): my seat, my desk and the budget and deals in three columns. */
@@ -6202,3 +6636,264 @@ body.color-blind .meeting-member.vote-abstain {
   font: 400 var(--t-read)/1.4 var(--ui);
   color: var(--cream);
 }
+/* Draft a bill. Scale the three columns within the existing Politics sheet. */
+#game.in-play #sheet:has(.draft-card) {
+  width: min(1312px, calc(var(--vw) - 128px));
+  left: calc(50% + 40px);
+  transform: translateX(-50%);
+  right: auto;
+  max-width: none;
+  min-width: 0;
+  bottom: auto;
+  top: 10px;
+  height: min(814px, calc(var(--vh) - 88px));
+  padding: 20px 24px;
+}
+#sheet #sheet-body:has(> .draft-card) {
+  max-width: none;
+  columns: auto;
+  display: block;
+  overflow: hidden;
+  margin-top: 14px;
+}
+.draft-card {
+  display: grid;
+  height: 100%;
+  grid-template-columns: minmax(0, 244fr) minmax(0, 690fr) minmax(0, 310fr);
+  grid-template-rows: minmax(0, 378fr) minmax(0, 42fr) minmax(0, 268fr);
+  gap: 10px;
+  color: #fbf5e6;
+  font: 500 19px/1.25 var(--ui);
+}
+.draft-card > section {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  padding: 14px 18px;
+  background: rgba(210, 184, 134, 0.073);
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+  scrollbar-color: #987c50 transparent;
+}
+.draft-card .writing-browse {
+  grid-area: 1/1/3/2;
+  padding: 0 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: hidden;
+}
+.draft-card .writing-list,
+.draft-card .writing-areas {
+  overflow: auto;
+  flex: 1;
+  scrollbar-width: thin;
+  scrollbar-color: #987c50 transparent;
+}
+.draft-card .writing-areas {
+  padding-top: 8px;
+}
+.draft-card .writing-law {
+  grid-area: 3/1;
+}
+.draft-card .writing-paper {
+  grid-area: 1/2/4/3;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 22px;
+  gap: 14px;
+  overflow: hidden;
+}
+.draft-card .writing-estimate {
+  grid-area: 1/3;
+}
+.draft-card .writing-members {
+  grid-area: 2/3/4/4;
+}
+.draft-card .writing-heading {
+  font: 600 23px/1.14 var(--ui);
+  margin: 0 0 14px;
+  color: #fbf5e6;
+}
+.draft-card .writing-list .writing-heading {
+  padding: 14px 10px 9px;
+  margin: 0;
+  color: #dcc592;
+}
+#sheet-body .draft-card button.pick {
+  text-align: left;
+  display: block;
+  width: 100%;
+  white-space: normal;
+  padding: 8px 10px;
+  min-height: 41px;
+  margin: 5px 0;
+  color: #efe6d2;
+  background: none;
+  border: none;
+  border-radius: 3px;
+  font: 500 19px/1.24 var(--ui);
+}
+#sheet-body .draft-card .pick:hover {
+  background: #53432e;
+}
+#sheet-body .draft-card .pick[aria-pressed="true"] {
+  background: #a98a55;
+  color: #17120b;
+}
+.draft-card .writing-copy {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.draft-card .writing-caption,
+.draft-card .writing-title {
+  font:
+    bold 19px/1.4 "Courier Prime",
+    "Liberation Mono",
+    monospace;
+  color: #dcc592;
+  margin: 0;
+}
+.draft-card .writing-caption {
+  text-transform: uppercase;
+}
+.draft-card .writing-editor {
+  margin-top: 28px;
+  font:
+    18px/1.5 "Courier Prime",
+    "Liberation Mono",
+    monospace;
+}
+.draft-card .writing-editor h3 {
+  font: inherit;
+  font-weight: bold;
+}
+.draft-card .draft-entry .number-box {
+  font:
+    700 20px/1.4 "Courier Prime",
+    monospace;
+  width: 185px;
+  max-width: 100%;
+  color: #f1cf87;
+  border-bottom: 2px solid #b08c4e;
+}
+.draft-card .writing-author {
+  align-self: flex-end;
+  text-align: center;
+  color: #dcc592;
+  font-size: 18px;
+}
+.draft-card .writing-author strong {
+  display: block;
+  color: #fbf5e6;
+  font:
+    italic 25px/1.3 "Andada Pro",
+    serif;
+  border-bottom: 1px solid #dcc59288;
+}
+.draft-card .writing-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+.draft-card .writing-actions .action {
+  min-width: 120px;
+}
+.draft-card .writing-figure {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 10px 0;
+}
+.draft-card .writing-figure i {
+  flex: 1;
+  border-bottom: 2px dotted #dcc59266;
+}
+.draft-card .writing-figure strong {
+  font-weight: 600;
+  margin-left: auto;
+}
+.draft-card .writing-subject {
+  color: #dcc592;
+  margin-bottom: 10px;
+}
+
+.draft-card .writing-person strong {
+  display: block;
+  font-weight: 600;
+}
+.draft-card .writing-person span {
+  font-size: 17px;
+  color: #dcc592;
+}
+.draft-card [hidden] {
+  display: none;
+}
+
+.draft-card .writing-person {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 4px;
+}
+.draft-card .writing-person .headshot {
+  width: 42px;
+  height: 42px;
+  flex: none;
+}
+.draft-card .writing-summary {
+  line-height: 1.8;
+  margin: 0 0 24px;
+}
+.draft-card .writing-value {
+  color: #f1cf87;
+  border-bottom: 2px solid #b08c4e;
+}
+.draft-card .writing-directions {
+  display: flex;
+  gap: 8px;
+}
+.draft-card .writing-list .pick {
+  scroll-margin-block: 8px;
+}
+
+.draft-card .writing-members .writing-heading {
+  margin-bottom: 8px;
+}
+@media (max-height: 860px) {
+  .draft-card .writing-members .writing-heading {
+    font-size: 19px;
+    margin-bottom: 5px;
+  }
+  .draft-card .writing-members {
+    padding: 10px 14px;
+  }
+  .draft-card .writing-person .headshot {
+    width: 34px;
+    height: 34px;
+  }
+  .draft-card .writing-person {
+    margin-bottom: 2px;
+    font-size: 17px;
+  }
+}
+
+#sheet-body .draft-card .writing-inline .writing-value {
+  display:inline; padding:0; min-width:0; min-height:0; border:0;
+  border-bottom:2px solid #b08c4e; border-radius:0;
+  background:none; color:#f1cf87; font:inherit; font-weight:bold;
+  cursor:pointer; vertical-align:baseline;
+}
+#sheet-body .draft-card .writing-inline .writing-value:hover,
+#sheet-body .draft-card .writing-inline .writing-value:focus-visible {
+  color:#17120b; background:#a98a55;
+}
+.draft-card .writing-inline .draft-entry {margin:0;vertical-align:baseline}
+.draft-card .writing-summary:empty,.draft-card .writing-short:empty,
+.draft-card .writing-closing:empty {display:none}
+.draft-card .writing-summary {margin-bottom:14px;line-height:1.6}
+.draft-card .writing-closing {margin-bottom:22px}
+.draft-card .writing-list,.draft-card .writing-areas {scroll-padding:0}

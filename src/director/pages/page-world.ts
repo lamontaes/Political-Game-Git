@@ -10,6 +10,7 @@
  */
 import type { CoreState, PersonId } from "../../core2/types";
 import type { Together } from "../ledger";
+import type { OpeningStory } from "../opening-story";
 import type { PageWorld } from "./page-talk";
 import { address } from "./world/address";
 import { audience } from "./world/audience";
@@ -40,8 +41,14 @@ export interface PageMoment {
   readonly at: Together;
   /** The contest the page is about. */
   readonly contestId?: string;
+  readonly groupFinish?: {
+    readonly won: boolean;
+    readonly close: boolean;
+    readonly place?: string;
+  };
   /** The record the page is about: a speech, an address, a filing. */
   readonly recordId?: string;
+  readonly opening?: OpeningStory;
   /** The question or budget line the page's part is about (facts.json `subjects`). */
   readonly subject?: string;
   /** They called the player, and aren't standing there. */

@@ -1,7 +1,7 @@
 // The town screen's routes of the play server, moved from handler.ts by scripts/screens/split-routes.mjs.
 import { fullName } from "../../english/said-as";
 import { townPlaces, visitPlace } from "../places";
-import { backdropFile, benchScene } from "../scene";
+import { backdropFile, benchScene, faceOf } from "../scene";
 import { officePlace } from "../filing";
 import { parameter } from "../../core2/parameters";
 import { tripHours } from "../../core2/home-distance";
@@ -40,15 +40,32 @@ export const townRoutes: readonly Route[] = [
     match: ({ request, url }) =>
       request.method === "GET" && url.pathname === "/api/goto",
     run: async ({ url, send }) => {
+      const core = requireCore();
+      const id = url.searchParams.get("id") ?? state.player?.personId ?? "";
+      const from =
+        state.visit?.organizationId ??
+        core.people.get(id as PersonId)?.householdId;
+      const minutes = parameter("minutesPerHour", core.data.parameters);
+      const places = townPlaces(core, id, state.player?.packet);
       send(
         200,
-        townPlaces(
-          requireCore(),
-          url.searchParams.get("id") ?? state.player?.personId ?? "",
-          state.player?.packet,
-        ),
+        places.map((place) => {
+          const portrait = (person: { personId: string; name: string }) => ({
+            ...person,
+            face: faceOf(core, person.personId, place.place),
+          });
+          return {
+            ...place,
+            tripMinutes: from
+              ? Math.round(
+                  tripHours(core, from, place.organizationId) * minutes,
+                )
+              : undefined,
+            known: place.known.map(portrait),
+            present: place.present.map(portrait),
+          };
+        }),
       );
-      return;
     },
   },
   {
@@ -79,7 +96,7 @@ export const townRoutes: readonly Route[] = [
         picture: there.backdrop.url,
         who: there.people
           .filter((person) => person.personId !== id)
-          .map((person) => ({ personId: person.personId, name: person.name })),
+          .map(({ personId, name, face }) => ({ personId, name, face })),
       });
       return;
     },
@@ -131,7 +148,7 @@ export const townRoutes: readonly Route[] = [
       const trip = from
         ? state.player.spend(tripHours(core, from, to))
         : undefined;
-      const visit = visitPlace(
+      const firstRoom = visitPlace(
         requireCore(),
         state.player.personId,
         url.searchParams.get("org") ?? "",
@@ -141,6 +158,16 @@ export const townRoutes: readonly Route[] = [
       const spent =
         state.player.spend(parameter("visitHours", parameters)) ?? trip;
       const arrived = state.player.packet?.at;
+      // A shift can end or start during the errand. Use the same minute as
+      // sceneNow for both the people shown and any waiting conversation.
+      const visit = arrived
+        ? visitPlace(
+            requireCore(),
+            state.player.personId,
+            firstRoom.organizationId,
+            arrived.minuteOfDay,
+          )
+        : firstRoom;
       state.visit = arrived
         ? { organizationId: visit.organizationId, date: arrived.date }
         : undefined;

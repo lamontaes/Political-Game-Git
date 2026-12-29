@@ -1,0 +1,826 @@
+{
+  "code": "B007b",
+  "text": "676289842516d0da",
+  "paragraphs": 290,
+  "left": [
+    1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 16, 22, 23, 24, 25, 26, 27, 29, 30,
+    31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 44, 45, 46, 47, 48, 49, 57, 58,
+    59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 77, 78,
+    79, 80, 81, 82, 86, 87, 88, 89, 90, 95, 97, 99, 100, 101, 102, 103, 104,
+    105, 106, 107, 108, 109, 110, 111, 113, 114, 115, 116, 117, 118, 119, 120,
+    121, 122, 123, 124, 125, 126, 127, 128, 129, 131, 132, 133, 134, 135, 136,
+    137, 138, 139, 140, 141, 142, 143, 144, 146, 147, 148, 149, 150, 151, 152,
+    153, 154, 155, 156, 157, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168,
+    169, 170, 171, 172, 173, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184,
+    185, 186, 187, 188, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200,
+    201, 202, 203, 204, 205, 206, 208, 209, 210, 211, 212, 213, 214, 215, 216,
+    217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231,
+    232, 233, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248,
+    249, 250, 251, 252, 253, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264,
+    265, 266, 267, 269, 275, 276, 277, 278, 281, 282, 283, 285, 286, 287, 288,
+    289, 290
+  ],
+  "parts": [
+    {
+      "id": "BEFORE YOU USE IT",
+      "at": 4,
+      "level": 1,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "ONE: THE MINUTE BEFORE",
+      "at": 14,
+      "level": 1,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "ONE: THE MINUTE BEFORE / THE ONE WHO TOOK YOUR PAPERS",
+      "at": 15,
+      "level": 2,
+      "notes": [],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 17,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Well, look who it is. Last time I saw you, you had "
+                },
+                {
+                  "blank": "what you really had: \"a page with no date on it,\" or \"a hundred and four signatures and a sunburn\""
+                },
+                {
+                  "say": ". "
+                },
+                {
+                  "note": "If the game doesn't know what you had, stop at \"look who it is.\"",
+                  "mark": "["
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 18,
+              "bits": [
+                {
+                  "say": "\"You remember that?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 19,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I remember all of them. I just don't get to see most of them again. "
+                    },
+                    {
+                      "note": "go to HOW IT GOES",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 20,
+              "bits": [
+                {
+                  "say": "\"Did you think I'd get it?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 21,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I try not to think about it. I've got to be the same with everybody. "
+                    },
+                    {
+                      "note": "They fix the edge of the paper so it's straight.",
+                      "mark": "("
+                    },
+                    {
+                      "say": " I'm glad it's you I know, though. "
+                    },
+                    {
+                      "note": "go to HOW IT GOES",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "ONE: THE MINUTE BEFORE / SOMEBODY YOU'VE NEVER MET",
+      "at": 28,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "ONE: THE MINUTE BEFORE / HOW IT GOES",
+      "at": 42,
+      "level": 2,
+      "notes": [],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 43,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I say a little, and you say it back. Don't try and get ahead of me. Do you want to put your hand on something?"
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 50,
+              "bits": [
+                {
+                  "say": "\"No. Just my hand's fine.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 51,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Then put it up when I tell you. "
+                    },
+                    {
+                      "note": "go to TWO",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 52,
+              "bits": [
+                {
+                  "say": "\"Can I say 'affirm'?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 53,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "You can. I'll read you that one. "
+                    },
+                    {
+                      "note": "They turn it over. It's on the back.",
+                      "mark": "("
+                    },
+                    {
+                      "say": " "
+                    },
+                    {
+                      "note": "go to TWO",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 54,
+              "bits": []
+            },
+            {
+              "at": 55,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "You don't have to. "
+                },
+                {
+                  "note": "go to TWO",
+                  "mark": "("
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "ONE: THE MINUTE BEFORE / WHO HOLDS IT",
+      "at": 56,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "TWO: THE WORDS",
+      "at": 76,
+      "level": 1,
+      "notes": [],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 83,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "That's it. You're "
+                },
+                {
+                  "blank": "the office"
+                },
+                {
+                  "say": ". "
+                },
+                {
+                  "note": "",
+                  "mark": "[",
+                  "swaps": [
+                    {
+                      "when": "If your term already started",
+                      "bits": [
+                        {
+                          "say": "\"That's it. You're sworn in.\""
+                        }
+                      ]
+                    },
+                    {
+                      "when": "If they'd know the day",
+                      "bits": [
+                        {
+                          "say": "\"That's it. You've had the job since "
+                        },
+                        {
+                          "blank": "the day"
+                        },
+                        {
+                          "say": ". Now you've sworn to it, too.\""
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 84,
+              "bits": [
+                {
+                  "say": "\"That's the whole thing?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 85,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "That's it. You can put your hand down."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 91,
+              "bits": [
+                {
+                  "say": "\"Thank you for doing this.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 92,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "You're welcome."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 93,
+              "bits": []
+            },
+            {
+              "at": 94,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "You can put your hand down now."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "THREE: WHO CAME",
+      "at": 96,
+      "level": 1,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "THREE: WHO CAME / YOUR HUSBAND, YOUR WIFE, WHOEVER YOU'RE WITH",
+      "at": 98,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "THREE: WHO CAME / A KID OF YOURS",
+      "at": 112,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "THREE: WHO CAME / YOUR MOTHER, YOUR FATHER",
+      "at": 130,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "THREE: WHO CAME / SOMEBODY WHO HELPED YOU",
+      "at": 145,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "THREE: WHO CAME / THE ONE WHO HAD IT BEFORE",
+      "at": 158,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "FOUR: NOBODY CAME",
+      "at": 174,
+      "level": 1,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "FOUR: NOBODY CAME / YOU LIVE BY YOURSELF",
+      "at": 189,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "FOUR: NOBODY CAME / AND WHEN YOU GET HOME",
+      "at": 207,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "LATER",
+      "at": 234,
+      "level": 1,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "LATER / THE SAME ONE WHO SWORE YOU IN",
+      "at": 235,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "LATER / THE KID COUNTED",
+      "at": 254,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "LATER / THE SECOND TIME YOU DO IT",
+      "at": 268,
+      "level": 2,
+      "notes": [],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 270,
+              "who": "Them",
+              "lead": "It's the same person",
+              "bits": [
+                {
+                  "say": "Do you need me to read it to you, or have you got it?"
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 271,
+              "bits": [
+                {
+                  "say": "\"I've got it.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 272,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I've still got to read it."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 273,
+              "bits": [
+                {
+                  "say": "\"Read it to me.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 274,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I'd have to anyway. I like that you asked."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 279,
+              "bits": []
+            },
+            {
+              "at": 280,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "All right. Hand up."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "WHAT CAN'T GO WITH WHAT",
+      "at": 284,
+      "level": 1,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    }
+  ],
+  "prints": [
+    null,
+    null,
+    null,
+    "4dcae681",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "dd33e4f8",
+    "9a07f7b4",
+    null,
+    "53fcee93",
+    "6b791d39",
+    "fed4f806",
+    "a3c1c26c",
+    "1ef04712",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "8f8ed6fd",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "595c70eb",
+    "f1485c03",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "6a8a6633",
+    "9db5b776",
+    "b780f0d8",
+    "51977c30",
+    "8a279f45",
+    "50c0d985",
+    "4a3f978f",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "87a19f20",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "0558cebc",
+    "215bb925",
+    "cbb301b5",
+    null,
+    null,
+    null,
+    null,
+    null,
+    "79a78522",
+    "8cbd2bf8",
+    "8a279f45",
+    "2c71707e",
+    null,
+    "be2625b7",
+    null,
+    "9c99f2c5",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "2725fe1f",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "a033d385",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "daddc295",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "3590c515",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "17b9fe40",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "73b266da",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "f10a2b24",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "f8448f98",
+    "ba7b12e9",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "e411662f",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "d96d0828",
+    null,
+    "f54b12e7",
+    "70b31d1a",
+    "ac4c9054",
+    "935dd4bd",
+    "5f8c5fae",
+    null,
+    null,
+    null,
+    null,
+    "8a279f45",
+    "25c557f8",
+    null,
+    null,
+    null,
+    "b3c7017e",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ]
+}

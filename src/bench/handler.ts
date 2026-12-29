@@ -1,7 +1,15 @@
+import { trackListening, pendingListener } from "../director/listening";
+import { hearPart } from "./broadcast";
 import type { BenchRequestOptions, Route, ServerState } from "./session-state";
-import { namesFor, requireCore, sceneNow, state } from "./session-state";
-import { artRoutes } from "./routes/art";
+import {
+  namesFor,
+  requireCore,
+  sceneNow,
+  state,
+  talkView,
+} from "./session-state";
 import { shoppingAtCheckout } from "./checkout";
+import { artRoutes } from "./routes/art";
 import { talkRoutes } from "./routes/talk";
 import { pageRoutes } from "./routes/page";
 import { governmentRoutes } from "./routes/government";
@@ -12,6 +20,7 @@ import { electionsRoutes } from "./routes/elections";
 import { campaignRoutes } from "./routes/campaign";
 import { drawAheadNow, drawAheadOn } from "./people-pack";
 import { moduleStateStores } from "../core2/module-state";
+import { wholePastCount } from "../core2/pre-start-history";
 import { fillInCount, personOrFillIn } from "../core2/state";
 import {
   parseSave,
@@ -43,7 +52,6 @@ import {
 import { gameStartDate } from "../core2/game-start";
 import { personCard } from "./card";
 import { openingFrames } from "./opening";
-import { loadingStory } from "./loading";
 import { faceOf, scenePlace } from "./scene";
 import { TITLE_ROTATE_SECONDS, titleRotation } from "./title";
 
@@ -62,8 +70,7 @@ import type { CoreState, PersonId } from "../core2/types";
 import { recordOpeningStory } from "../director/opening-story";
 import { benchProgress } from "./progress";
 import { handleDev } from "./dev-api";
-import { loadingStepLines } from "../english/loading-step-words";
-import { spoken, stateInSentence } from "../director/words";
+import { loadingLines } from "../english/loading-step-words";
 /** What the server holds before any life, for a replay to start from. */
 const EMPTY_STATE: ServerState = { ...state };
 export const serialize = (value: unknown) =>
@@ -131,6 +138,14 @@ function openTheGame(personId: string) {
   const story = recordOpeningStory(core, personId as PersonId);
   director.ledger.opening = story ?? undefined;
   state.player!.select(personId);
+  // Selection schedules the show from the person's event index. Only the
+  // schedule survives until they finish watching, not the witness credit.
+  if (story && pendingListener(core, personId, story.president.id)) {
+    const row = core.durableLog.get(story.id)!;
+    row.witnessIds = row.witnessIds?.filter((id) => id !== personId);
+    if (!row.personIds.includes(personId))
+      core.logByPerson.get(personId)?.delete(story.id);
+  }
   state.opening = story && openingFrames(core, personId, story);
   return {
     personId,
@@ -155,6 +170,21 @@ const ROUTES: readonly Route[] = [
   ...campaignRoutes,
   {
     match: ({ request, url }) =>
+      request.method === "POST" && url.pathname === "/api/broadcast",
+    run: async ({ url, send }) => {
+      if (!state.player?.personId) throw Error("No listener");
+      send(
+        200,
+        hearPart(
+          requireCore(),
+          state.player.personId as PersonId,
+          url.searchParams,
+        ),
+      );
+    },
+  },
+  {
+    match: ({ request, url }) =>
       request.method === "POST" && url.pathname === "/api/newlife",
     run: async ({ url, send }) => {
       if (state.building)
@@ -164,13 +194,11 @@ const ROUTES: readonly Route[] = [
         // The whole town, two-level (OPUS-CORE): full people for the
         // player's circle and officials, counts for everyone else.
         state.buildProgress = { stage: "people", done: 0, total: 0 };
-        state.loadingPeek = null;
         // The person chosen in the creator, read before the build: the
         // player is the resident born nearest the chosen birthday.
         const chosen = url.searchParams.get("person")
           ? readChosenPerson(url.searchParams.get("person")!)
           : undefined;
-        state.loadingLines = null;
         // Advanced: whom to play is picked once the world is built (/api/play).
         const pick = url.searchParams.get("pick") === "1";
         // Every game opens on the one start date (owner, Oct 14, 2026).
@@ -181,15 +209,6 @@ const ROUTES: readonly Route[] = [
             twoLevel: true,
             warmUpDays: OPENING_WARMUP_DAYS,
             opensLater: true,
-            // The loading card's dry lines name the place being built.
-            onPlace: (place) => {
-              state.loadingLines = loadingStepLines({
-                place: spoken(place),
-                ...(place.withinName
-                  ? { state: stateInSentence(place.withinName) }
-                  : {}),
-              });
-            },
             // Who the player is, chosen before the world's first weeks run.
             ...(chosen
               ? {
@@ -197,10 +216,6 @@ const ROUTES: readonly Route[] = [
                     applyChosenPerson(core, playerId, chosen),
                 }
               : {}),
-            onWorld: (built, id) => {
-              // The years told while it loads are the player's, who isn't picked yet in Advanced.
-              if (id && !pick) state.loadingPeek = loadingStory(built, id);
-            },
             ...(chosen
               ? {
                   playerBirthDate: chosenBirthDate(chosen),
@@ -219,6 +234,8 @@ const ROUTES: readonly Route[] = [
           },
         );
         state.core = world.core;
+        if (!replaying || url.searchParams.get("listening") === "1")
+          trackListening(world.core);
         state.director = world.director;
         state.player = new BenchPlayer(world.core, world.director);
         state.conversation = undefined;
@@ -230,8 +247,7 @@ const ROUTES: readonly Route[] = [
         state.placeName = world.place.displayName;
         state.opening = null;
         const opened = pick ? null : openTheGame(world.playerId!);
-        // Between the drawing steps the server answers the loading
-        // screen, which plays the world's story meanwhile (loading.ts).
+        // Keep progress requests responsive while the first scene is drawn.
         const breathe = () => new Promise((resolve) => setImmediate(resolve));
         // The first screen's people and the faces the first menus show
         // (the player's card: household and closest ties) are drawn during
@@ -289,6 +305,9 @@ const ROUTES: readonly Route[] = [
               saveId: state.lifeId,
               playing: true,
               packet: state.player!.packet,
+              ...(state.conversation?.afterAddress
+                ? { homeTalk: talkView(state.conversation) }
+                : {}),
             }
           : (saves.find((life) => life.personId) ?? null),
         saves: saves.filter((life) => life.personId),
@@ -310,7 +329,14 @@ const ROUTES: readonly Route[] = [
       await replayLife(found.save, options, id);
       const life = lifeCover();
       if (!life) throw new Error("The saved life did not load.");
-      send(200, { ...life, saveId: id, packet: state.player!.packet });
+      send(200, {
+        ...life,
+        saveId: id,
+        packet: state.player!.packet,
+        ...(state.conversation?.afterAddress
+          ? { homeTalk: talkView(state.conversation) }
+          : {}),
+      });
       return;
     },
   },
@@ -318,21 +344,15 @@ const ROUTES: readonly Route[] = [
     match: ({ request, url }) =>
       request.method === "GET" && url.pathname === "/api/newlife/progress",
     run: async ({ send }) => {
-      send(200, {
-        ...state.buildProgress,
-        story: state.loadingPeek !== null,
-        // The dry line pool of each step, with the start place said in it.
-        lines: state.loadingLines ?? {},
-      });
+      send(200, state.buildProgress);
       return;
     },
   },
-  // The loading screen's story, once the world exists (loading.ts).
   {
     match: ({ request, url }) =>
-      request.method === "GET" && url.pathname === "/api/newlife/story",
+      request.method === "GET" && url.pathname === "/api/loading-lines",
     run: async ({ send }) => {
-      send(200, state.loadingPeek);
+      send(200, { lines: loadingLines(Math.random) });
       return;
     },
   },
@@ -662,10 +682,23 @@ async function replayCommands(
     const reply = await benchRequest(method, recorded, {
       ...options,
       replayCheckout,
+      replayBill: true,
+      replayHome: recorded.searchParams.get("page") === "O101",
     });
     if (reply.status >= 400)
       throw new Error(`${method} ${url} answered ${reply.status}`);
   });
+}
+
+/**
+ * What a read can write the first time a card is opened: a counted person
+ * filled in, a past written out, or an engine's rows. Each only rises, so a
+ * higher sum means the read is part of the life and a replay must run it.
+ */
+function readWrites(core: CoreState): number {
+  let count = fillInCount(core) + wholePastCount(core);
+  for (const store of moduleStateStores(core).values()) count += store.writes;
+  return count;
 }
 
 /**
@@ -705,8 +738,9 @@ export async function benchRequest(
   // What the request may change: the date it ran on and who is full yet.
   const was = state.core;
   const date = state.core?.date;
-  const filled = state.core ? fillInCount(state.core) : 0;
+  const written = state.core ? readWrites(state.core) : 0;
   const before = method === "POST" ? worldMark() : [];
+  const wasHome = !!state.conversation?.afterAddress;
   const reply = await answerRequest(method, url, options, body);
   // A request the game refused, that changed nothing, is not part of the life:
   // a wrong or repeated press answers 400 and the save must not hold it as if
@@ -718,21 +752,24 @@ export async function benchRequest(
     worldMark().every((value, at) => value === before[at]);
   // Every request the player makes that can change the world is recorded:
   // every POST under /api/ but a refused one, the ones that write files (and dev mode's own, which a replay never runs), and a read that
-  // filled someone in (a person card of someone in the counts).
+  // wrote something (the card of someone in the counts, of a relative living
+  // elsewhere or of an official).
   const posted =
     !refused &&
     method === "POST" &&
     url.pathname.startsWith("/api/") &&
     !UNRECORDED.has(url.pathname) &&
     !url.pathname.startsWith("/api/dev/");
-  const filledIn =
+  const wrote =
     method === "GET" &&
     !url.pathname.startsWith("/api/dev/") &&
     state.core !== undefined &&
     state.core === was &&
-    fillInCount(state.core) > filled;
-  if ((posted || filledIn) && state.core) {
+    readWrites(state.core) > written;
+  if ((posted || wrote) && state.core) {
     const recorded = new URL(url);
+    if (url.pathname === "/api/newlife" && !replaying)
+      recorded.searchParams.set("listening", "1");
     if (
       url.pathname === "/api/talk/open" &&
       reply.status === 200 &&
@@ -752,6 +789,14 @@ export async function benchRequest(
         "page",
         state.conversation?.work?.page.code ?? "H002",
       );
+    }
+    if (
+      url.pathname === "/api/talk/open" &&
+      reply.status === 200 &&
+      state.conversation?.afterAddress &&
+      state.conversation.otherId === url.searchParams.get("otherId")
+    ) {
+      recorded.searchParams.set("page", "O101");
     }
     const command: SaveCommand = {
       date: (date ?? state.core.date) as SaveCommand["date"],
@@ -779,7 +824,25 @@ export async function benchRequest(
     if (
       state.core.date !== date ||
       state.core !== was ||
-      (posted && url.pathname === "/api/election-night/call")
+      (url.pathname.startsWith("/api/talk/") &&
+        (wasHome || state.conversation?.afterAddress)) ||
+      (posted &&
+        (url.pathname === "/api/broadcast" ||
+          url.pathname === "/api/election-night/call" ||
+          url.pathname === "/api/campaign/speech" ||
+          url.pathname === "/api/campaign/square" ||
+          url.pathname === "/api/story/door" ||
+          url.pathname === "/api/story/introduce" ||
+          url.pathname === "/api/polling-place/check-in" ||
+          url.pathname === "/api/polling-place/leave" ||
+          url.pathname === "/api/polling-place/cast" ||
+          (url.pathname === "/api/story/reply" &&
+            ["B003b", "B007b"].includes(
+              url.searchParams.get("typeKey") ?? "",
+            )) ||
+          url.pathname === "/api/campaign/reply" ||
+          (url.pathname === "/api/campaign/day" &&
+            url.searchParams.get("oneCall") === "1")))
     )
       saveLifeNow();
   }

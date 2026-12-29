@@ -8,6 +8,13 @@ import { makeButton, buttonRow } from "./button.mjs";
 import { personCard } from "./person-card.mjs";
 import { rosterScreen } from "./roster-screen.mjs";
 
+/** Campaign and Issues edit the very same filing. */
+export function recordStand(post, filingId, question, position) {
+  return post(
+    `/api/campaign/platform?${new URLSearchParams({ filingId, question, position: String(position) })}`,
+  );
+}
+
 /** The rivals an area's page has columns for; past this, those whose filings say something on the area come first. */
 const RIVAL_COLUMNS = 5;
 
@@ -109,9 +116,7 @@ export async function whereIStandPage(ctx, { race, aside }) {
         node.dataset.testid = `stand-${key}`;
         node.addEventListener("click", async () => {
           const next = held.get(stand.question) === position ? 0 : position;
-          await ctx.post(
-            `/api/campaign/platform?${new URLSearchParams({ filingId, question: stand.question, position: String(next) })}`,
-          );
+          await recordStand(ctx.post, filingId, stand.question, next);
           if (next) held.set(stand.question, next);
           else held.delete(stand.question);
           mark();

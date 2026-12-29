@@ -3,6 +3,7 @@ import { officeholders } from "../officeholders";
 import { faceOf, scenePlace } from "../scene";
 import {
   seatView,
+  draftWords,
   seatAskOptions,
   isByRequest,
   seatAsk,
@@ -225,22 +226,46 @@ export const meetingRoutes: readonly Route[] = [
       return;
     },
   },
+  {
+    match: ({ request, url }) =>
+      request.method === "GET" && url.pathname === "/api/seat/words",
+    run: async ({ url, send }) => {
+      if (!state.player?.personId) throw new Error("Choose a resident first.");
+      const q = url.searchParams;
+      send(
+        200,
+        draftWords(
+          requireCore(),
+          state.player.personId,
+          q.get("officeId") ?? "",
+          q.get("key") ?? "",
+          Number(q.get("value")),
+        ),
+      );
+    },
+  },
   // Who an executive may ask to carry the bill just drafted, the likeliest yes marked.
   {
     match: ({ request, url }) =>
       request.method === "GET" && url.pathname === "/api/seat/ask-options",
-    run: async ({ url, send }) => {
+    run: async ({ url, send, options }) => {
       if (!state.player?.personId) throw new Error("Choose a resident first.");
       const q = (key: string) => url.searchParams.get(key) ?? undefined;
       send(
         200,
-        seatAskOptions(requireCore(), state.player.personId, {
-          officeId: q("officeId"),
-          series: q("series"),
-          question: q("question"),
-          line: q("line"),
-          value: q("value") === undefined ? undefined : Number(q("value")),
-        }),
+        seatAskOptions(
+          requireCore(),
+          state.player.personId,
+          {
+            officeId: q("officeId"),
+            series: q("series"),
+            question: q("question"),
+            line: q("line"),
+            total: q("total") === undefined ? undefined : Number(q("total")),
+            value: q("value") === undefined ? undefined : Number(q("value")),
+          },
+          options.replayBill,
+        ),
       );
       return;
     },
@@ -248,57 +273,68 @@ export const meetingRoutes: readonly Route[] = [
   {
     match: ({ request, url }) =>
       request.method === "POST" && url.pathname === "/api/seat/act",
-    run: async ({ url, send }) => {
+    run: async ({ url, send, options }) => {
       if (!state.player?.personId) throw new Error("Choose a resident first.");
       const q = (key: string) => url.searchParams.get(key) ?? undefined;
       if (isByRequest(requireCore(), state.player.personId, q("officeId"))) {
         send(
           200,
-          seatAsk(requireCore(), state.player.personId, {
-            officeId: q("officeId"),
-            series: q("series"),
-            question: q("question"),
-            line: q("line"),
-            value: q("value") === undefined ? undefined : Number(q("value")),
-            memberId: q("memberId"),
-          }),
+          seatAsk(
+            requireCore(),
+            state.player.personId,
+            {
+              officeId: q("officeId"),
+              series: q("series"),
+              question: q("question"),
+              line: q("line"),
+              total: q("total") === undefined ? undefined : Number(q("total")),
+              value: q("value") === undefined ? undefined : Number(q("value")),
+              memberId: q("memberId"),
+            },
+            options.replayBill,
+          ),
         );
         return;
       }
       send(
         200,
-        seatAct(requireCore(), state.player.personId, {
-          kind: q("kind") ?? "",
-          officeId: q("officeId"),
-          series: q("series"),
-          question: q("question"),
-          line: q("line"),
-          value: q("value") === undefined ? undefined : Number(q("value")),
-          // A phase-in: each step's amount and the day it takes effect.
-          ...(q("steps")
-            ? {
-                steps: (
-                  JSON.parse(q("steps")!) as {
-                    value: number;
-                    effectiveDate: string;
-                  }[]
-                ).map((step) => ({
-                  value: Number(step.value),
-                  effectiveDate: String(step.effectiveDate),
-                })),
-              }
-            : {}),
-          // A phase-in by a percent a year.
-          ...(q("risePercent")
-            ? {
-                risePerYear: {
-                  percent: Number(q("risePercent")),
-                  years: Number(q("riseYears")),
-                  firstDate: String(q("riseFirstDate")),
-                },
-              }
-            : {}),
-        }),
+        seatAct(
+          requireCore(),
+          state.player.personId,
+          {
+            kind: q("kind") ?? "",
+            officeId: q("officeId"),
+            series: q("series"),
+            question: q("question"),
+            line: q("line"),
+            value: q("value") === undefined ? undefined : Number(q("value")),
+            // A phase-in: each step's amount and the day it takes effect.
+            ...(q("steps")
+              ? {
+                  steps: (
+                    JSON.parse(q("steps")!) as {
+                      value: number;
+                      effectiveDate: string;
+                    }[]
+                  ).map((step) => ({
+                    value: Number(step.value),
+                    effectiveDate: String(step.effectiveDate),
+                  })),
+                }
+              : {}),
+            // A phase-in by a percent a year.
+            ...(q("risePercent")
+              ? {
+                  risePerYear: {
+                    percent: Number(q("risePercent")),
+                    years: Number(q("riseYears")),
+                    firstDate: String(q("riseFirstDate")),
+                  },
+                }
+              : {}),
+          },
+          options.replayBill,
+        ),
       );
       return;
     },

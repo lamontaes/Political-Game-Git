@@ -281,6 +281,14 @@ export function wholePastOnce(
   return true;
 }
 
+/** How many passes of anyone's past have been written; it only rises. */
+export function wholePastCount(core: Readonly<CoreState>): number {
+  return Object.values(wholePasts.get(core as CoreState) ?? {}).reduce(
+    (count, passes) => count + passes.length,
+    0,
+  );
+}
+
 /** Whether a person's whole past has been written (every pass has run for them). */
 export function wholePastOpened(
   core: Readonly<CoreState>,

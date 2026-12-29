@@ -1,0 +1,969 @@
+{
+  "code": "A007",
+  "text": "68788a3c59a299e6",
+  "paragraphs": 432,
+  "left": [
+    2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23,
+    24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 35, 37, 38, 39, 40, 41, 42, 43, 44,
+    45, 46, 47, 48, 49, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64,
+    66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 77, 78, 79, 80, 81, 82, 83, 84, 85,
+    86, 87, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 101, 102, 103, 104, 105,
+    106, 107, 108, 109, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121,
+    122, 123, 124, 125, 126, 127, 128, 130, 131, 132, 133, 134, 135, 136, 137,
+    138, 139, 140, 141, 142, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153,
+    154, 155, 156, 157, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169,
+    170, 172, 175, 176, 177, 178, 179, 180, 183, 184, 188, 189, 190, 191, 192,
+    193, 194, 195, 196, 197, 198, 200, 201, 202, 203, 204, 205, 206, 207, 208,
+    209, 210, 211, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 225, 226,
+    227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 244, 245, 246, 247,
+    248, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 266,
+    268, 269, 272, 273, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289,
+    290, 292, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 307,
+    308, 309, 310, 311, 312, 313, 314, 315, 316, 318, 319, 320, 321, 322, 323,
+    324, 325, 326, 327, 328, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339,
+    340, 341, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355,
+    356, 357, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371,
+    373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 386, 388, 389,
+    390, 391, 392, 393, 394, 395, 396, 397, 398, 399, 401, 402, 403, 404, 405,
+    406, 407, 408, 409, 410, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421,
+    422, 423, 424, 425, 427, 428, 429, 430, 432
+  ],
+  "parts": [
+    {
+      "id": "THE MAYOR SAID NO (after shots 191 to 194, when it passes and gets vetoed)",
+      "at": 1,
+      "level": 1,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "IN THE ROOM",
+      "at": 20,
+      "level": 1,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "ONE: YOU BOTH VOTED FOR IT",
+      "at": 34,
+      "level": 1,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "ONE: YOU BOTH VOTED FOR IT / START",
+      "at": 36,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "ONE: YOU BOTH VOTED FOR IT / COUNTING",
+      "at": 50,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "ONE: YOU BOTH VOTED FOR IT / WHAT DO WE DO",
+      "at": 65,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "ONE: YOU BOTH VOTED FOR IT / YOU VOTED FOR IT",
+      "at": 76,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "ONE: YOU BOTH VOTED FOR IT / WHY NOT",
+      "at": 88,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "ONE: YOU BOTH VOTED FOR IT / THE DAY OF THE VOTE",
+      "at": 100,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "ONE: YOU BOTH VOTED FOR IT / IT'S OVER: IT PASSED WITHOUT THE MAYOR",
+      "at": 114,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "ONE: YOU BOTH VOTED FOR IT / IT'S OVER: IT DIDN'T",
+      "at": 129,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "ONE: YOU BOTH VOTED FOR IT / YOU CHANGED YOUR VOTE",
+      "at": 143,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "ONE: YOU BOTH VOTED FOR IT / YOU CHANGED YOUR VOTE / THE NEXT TIME THEY NEED A VOTE",
+      "at": 158,
+      "level": 3,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "TWO: YOU WERE FOR IT, AND THEY WERE AGAINST IT",
+      "at": 171,
+      "level": 1,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "TWO: YOU WERE FOR IT, AND THEY WERE AGAINST IT / START",
+      "at": 173,
+      "level": 2,
+      "notes": [],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 174,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I heard about the veto. I won't tell you I'm sorry."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 181,
+              "bits": [
+                {
+                  "say": "\"We passed it. One person shouldn't get to stop it.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 182,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "That's how it works here. You can still pass it. You only need "
+                    },
+                    {
+                      "blank": "how many more"
+                    },
+                    {
+                      "say": ". "
+                    },
+                    {
+                      "note": "If you had enough the first time, \"You've got enough, if they all stay with you.\"",
+                      "mark": "["
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 185,
+              "bits": []
+            },
+            {
+              "at": 186,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Well. I'll see you when it comes up."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "TWO: YOU WERE FOR IT, AND THEY WERE AGAINST IT / WHAT WOULD IT TAKE",
+      "at": 187,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "TWO: YOU WERE FOR IT, AND THEY WERE AGAINST IT / THE PART THEY DON'T LIKE",
+      "at": 199,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "TWO: YOU WERE FOR IT, AND THEY WERE AGAINST IT / BY WHEN",
+      "at": 212,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "TWO: YOU WERE FOR IT, AND THEY WERE AGAINST IT / IT'S OVER: IT PASSED WITHOUT THE MAYOR",
+      "at": 223,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "TWO: YOU WERE FOR IT, AND THEY WERE AGAINST IT / IT'S OVER: IT PASSED WITHOUT THE MAYOR / THEY VOTED FOR IT THIS TIME",
+      "at": 224,
+      "level": 3,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "TWO: YOU WERE FOR IT, AND THEY WERE AGAINST IT / IT'S OVER: IT PASSED WITHOUT THE MAYOR / THEY VOTED NO AGAIN",
+      "at": 238,
+      "level": 3,
+      "notes": [],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 239,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Well, you got it."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 240,
+              "bits": [
+                {
+                  "say": "\"I hope you're not mad.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 241,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "No. I said what I thought, both times."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 242,
+              "bits": [
+                {
+                  "say": "\"Will you help us get it going?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 243,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I won't get in the way. I don't know that I'd be much help."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 249,
+              "bits": []
+            },
+            {
+              "at": 250,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I'll see you at the next one."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "TWO: YOU WERE FOR IT, AND THEY WERE AGAINST IT / IT'S OVER: IT DIDN'T",
+      "at": 251,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "TWO: YOU WERE FOR IT, AND THEY WERE AGAINST IT / IT'S OVER: YOU'RE THE ONE WHO CHANGED",
+      "at": 265,
+      "level": 2,
+      "notes": [],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 267,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "You voted no. I didn't expect that."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 270,
+              "bits": [
+                {
+                  "say": "\"I read it again.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 271,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Well. I'm glad you did."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 274,
+              "bits": [
+                {
+                  "say": "\"Don't tell anybody I was wrong.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 275,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "You did it out loud. I don't have to tell anybody."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 276,
+              "bits": []
+            },
+            {
+              "at": 277,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "You don't have to tell me why."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "TWO: YOU WERE FOR IT, AND THEY WERE AGAINST IT / THE DAY THEY WROTE DOWN",
+      "at": 278,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "THREE: THEY WERE FOR IT, AND YOU WERE AGAINST IT",
+      "at": 291,
+      "level": 1,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "THREE: THEY WERE FOR IT, AND YOU WERE AGAINST IT / START",
+      "at": 293,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "THREE: THEY WERE FOR IT, AND YOU WERE AGAINST IT / CAN I TELL THEM",
+      "at": 306,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "THREE: THEY WERE FOR IT, AND YOU WERE AGAINST IT / WHICH IS IT",
+      "at": 317,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "THREE: THEY WERE FOR IT, AND YOU WERE AGAINST IT / IT'S OVER: YOU VOTED FOR IT",
+      "at": 329,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "THREE: THEY WERE FOR IT, AND YOU WERE AGAINST IT / IT'S OVER: YOU VOTED NO",
+      "at": 342,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "THREE: THEY WERE FOR IT, AND YOU WERE AGAINST IT / YOU TOLD THEM YES",
+      "at": 358,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "THREE: THEY WERE FOR IT, AND YOU WERE AGAINST IT / YOU TOLD THEM YES / THE NEXT TIME THEY ASK YOU FOR ONE",
+      "at": 372,
+      "level": 3,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "FOUR: YOU WERE BOTH AGAINST IT",
+      "at": 385,
+      "level": 1,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "FOUR: YOU WERE BOTH AGAINST IT / START",
+      "at": 387,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "FOUR: YOU WERE BOTH AGAINST IT / WHY WOULD YOU",
+      "at": 400,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "FOUR: YOU WERE BOTH AGAINST IT / IT'S OVER",
+      "at": 411,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "CAN'T GO WITH WHAT",
+      "at": 426,
+      "level": 1,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "WHAT THE GAME HAS TO KEEP",
+      "at": 431,
+      "level": 1,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    }
+  ],
+  "prints": [
+    "c5829952",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "63929937",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "01da7243",
+    null,
+    "c5a1bd65",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "c893e1e9",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "ce241078",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "8810b570",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "fe194f8d",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "3ed68759",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "f157bd1e",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "1113947d",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "210201e0",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "62c878cb",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "64652770",
+    null,
+    "c5a1bd65",
+    "2bcf7da9",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "ba1076c5",
+    "73595784",
+    null,
+    null,
+    "8a279f45",
+    "adbfd98e",
+    "84891472",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "c21460e1",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "fc5ca3c1",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "f157bd1e",
+    "ccb89e76",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "362eb406",
+    "9055846b",
+    "ce0014b6",
+    "835ee776",
+    "13c90aaf",
+    "83793ccf",
+    null,
+    null,
+    null,
+    null,
+    null,
+    "8a279f45",
+    "45f56448",
+    "1113947d",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "296dca8f",
+    null,
+    "3808710d",
+    null,
+    null,
+    "2291dd44",
+    "9c1b90de",
+    null,
+    null,
+    "b3afadd2",
+    "eda35a95",
+    "8a279f45",
+    "3d29cb09",
+    "4d91aa00",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "0476ef55",
+    null,
+    "c5a1bd65",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "12623f17",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "c380c089",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "67bfb09d",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "fa1a9db9",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "4f5843e5",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "fa675ad5",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "3e07e4d8",
+    null,
+    "c5a1bd65",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "ed0d48dc",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "0a084cf1",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "a15caba5",
+    null,
+    null,
+    null,
+    null,
+    "5352b70b",
+    null
+  ]
+}

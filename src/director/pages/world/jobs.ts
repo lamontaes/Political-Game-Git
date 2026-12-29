@@ -71,14 +71,10 @@ function listing({
 /** A002 FIVE. Only the first scheduled span on the start date of a new
  * hire. The caller supplies the actual shift room and the person tapped.
  * A school in common belongs to the earlier parts, even in different years. */
-function firstTogether({
-  core,
-  at,
-  playerId,
-  themId,
-  recordId,
-  byPhone,
-}: PageMoment) {
+function firstTogether(
+  { core, at, playerId, themId, recordId, byPhone }: PageMoment,
+  returning = false,
+) {
   if (
     !themId ||
     !recordId ||
@@ -98,7 +94,7 @@ function firstTogether({
     job.organizationId !== at.roomId ||
     core.people.get(playerId)?.jobId !== job.id ||
     !core.people.get(themId)?.alive ||
-    talksWith(core, playerId, themId)
+    (!returning && talksWith(core, playerId, themId))
   )
     return false;
   if (
@@ -124,6 +120,15 @@ function firstTogether({
     spans.some((s) => s.endMinute <= at.minuteOfDay)
   )
     return false;
+  if (returning) {
+    const row = talksWith(core, playerId, themId);
+    return (
+      !!row?.workReply?.startsWith("A001:") &&
+      !!row.workRecord &&
+      job.id === `job:${row.workRecord}:${playerId}` &&
+      ownerOfBusiness(coreAPI(core as CoreState), job.organizationId) === themId
+    );
+  }
   if (
     sharedHistory(core, playerId, themId).some(
       (row) => row.kind === "schoolmate",
@@ -142,6 +147,7 @@ export const jobs: ReaderGroup = {
     "jobs.ask-owner": (moment) => listing(moment)?.applied === false,
     "jobs.awaiting-owner": (moment) => listing(moment)?.applied === true,
     "jobs.new-coworker": firstTogether,
+    "jobs.met-owner": (moment) => firstTogether(moment, true),
   },
   fills: {
     "jobs.listed-role": (moment) => listing(moment)?.title,

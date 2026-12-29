@@ -3620,10 +3620,13 @@ function collectApplications(
   if (candidate) {
     const { player, canRefer } = candidate;
     for (const position of byPlace.get(player.placeId) ?? []) {
-      const application = store(api).table("playerApplications").get(position.id);
+      const application = store(api)
+        .table("playerApplications")
+        .get(position.id);
       if (
         application?.personId === player.personId ||
-        (canRefer && speaksForPlayer(api, position.organizationId, player.personId))
+        (canRefer &&
+          speaksForPlayer(api, position.organizationId, player.personId))
       )
         apply(position.id, player);
     }
@@ -5211,6 +5214,66 @@ export function giveControlledJobFullWeek(
   );
 }
 
+// The employer's existing hiring rule. Until the answer this is a
+// conditional date for acceptance today, never a fixed day for later answers.
+function hiringStart(api: CoreAPI) {
+  return addDays(makeIsoDate(api.state.date), 1);
+}
+
+/** A004 C only. Read exactly the terms hire would commit on this answer.
+ * A bookkeeping start on a day off cannot be promised as a first shift. */
+export function personalOfferToday(api: CoreAPI, offerId: string) {
+  const c = core(api);
+  const person = c.playerId && c.people.get(c.playerId);
+  if (
+    !person ||
+    !person.alive ||
+    person.jobId ||
+    outOfCivilianWork(api, person.id) ||
+    holdsHeldPost(c, person.id)
+  )
+    return;
+  const offer = jobOffersFor(api, person.id).find((o) => o.id === offerId);
+  if (!offer || offer.deadline < c.date) return;
+  const application = store(api)
+    .table("playerApplications")
+    .get(offer.positionId);
+  const position = store(api).table("positions").get(offer.positionId) as
+    PositionRow | undefined;
+  if (
+    application?.personId !== person.id ||
+    !position ||
+    position.status !== "open" ||
+    position.filledBy ||
+    position.offerId !== offer.id ||
+    position.offeredTo !== person.id ||
+    position.organizationId !== offer.organizationId ||
+    position.title !== offer.title ||
+    position.placeId !== person.placeId ||
+    !roleTemplate(c, position) ||
+    hirePay(api, position, person.id) !== offer.hourlyMinor ||
+    c.jobs.has(`job:${position.id}:${person.id}`)
+  )
+    return;
+  const startsAt = hiringStart(api);
+  const week = playerWorkWeek(api, startsAt);
+  const first = week.slots.find((slot) => slot.offsetDays === 0);
+  if (
+    !first ||
+    !week.slots.every(
+      (s) => s.minutes === first.minutes && s.startMinute === first.startMinute,
+    )
+  )
+    return;
+  return {
+    offer,
+    startsAt,
+    startMinute: first.startMinute,
+    endMinute: first.startMinute + first.minutes,
+    weeklyMinutes: week.weeklyMinutes,
+  };
+}
+
 function hire(
   api: CoreAPI,
   position: PositionRow,
@@ -5248,7 +5311,7 @@ function hire(
     });
   }
   const pay = hirePay(api, position, person.id);
-  const startsAt = addDays(makeIsoDate(api.state.date), 1);
+  const startsAt = hiringStart(api);
   const coworkerIds = coworkersToMeet(api, position, person.id);
   const jobId = `job:${position.id}:${person.id}`,
     commitmentId = `work-commitment:${jobId}`;

@@ -165,7 +165,7 @@ export function electionDay(
   }
   // Where the voter votes, from the voting engine's polling place record: the
   // building (the town government's own), the precinct where the town has
-  // more than one, and one of the people who work it that day.
+  // more than one. The desk introduces its own worker after arrival.
   const polls = visit?.pollingPlaceId
     ? pollingPlaceOf(api, personId, date)
     : null;
@@ -181,18 +181,13 @@ export function electionDay(
         : {}),
     });
   }
-  const workerId = polls?.pollWorkers?.ids.find((id) => id !== personId);
-  const worker = workerId ? nameOf(api, workerId) : null;
-  if (polls && workerId && worker)
-    say("poll-worker", { worker: fact(worker, polls.id, workerId) });
   const helper = own ? canvasser(api, own.filing.id, personId) : null;
   if (own && !canvassed)
     say("canvass", {
       ...(helper ? { helper: fact("yes", helper) } : {}),
       ...(helper ? { name: fact(nameOf(api, helper) ?? "", helper) } : {}),
     });
-  const withId = visit?.withIds[0];
-  const withName = withId ? nameOf(api, withId) : null;
+  // Eligible household members are not evidence of a conversation at home.
   return {
     date,
     /** Where the day is spent: the polling building where the player votes, else the town. */
@@ -208,15 +203,9 @@ export function electionDay(
     // who can vote here: with no polling visit nothing is asked and the day goes on
     // to the count (owner, Nov 9: "It just shouldn't let you do it if you can't vote.").
     ask: visit
-      ? [
-          electionDayLine(
-            "vote-ask",
-            withName && withId
-              ? { with: fact("yes"), companion: fact(withName, withId) }
-              : {},
-            moment,
-          ),
-        ].filter((line): line is Line => line !== null)
+      ? [electionDayLine("vote-ask", {}, moment)].filter(
+          (line): line is Line => line !== null,
+        )
       : [],
   };
 }

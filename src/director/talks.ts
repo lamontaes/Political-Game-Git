@@ -30,6 +30,8 @@ export interface TalkRow {
   readonly running: number;
   readonly workRecord?: string;
   readonly workReply?: string;
+  readonly inquiryReply?: string;
+  readonly inquiryRecord?: string;
 }
 
 /** When a talk starts. */
@@ -40,7 +42,10 @@ export interface TalkTime {
 
 export const talksModule: CoreModule = {
   id: TALKS_MODULE_ID,
-  state: { schemaVersion: one, tables: { talks: {}, voices: {} } },
+  state: {
+    schemaVersion: one,
+    tables: { talks: {}, voices: {}, councilVetoes: {}, councilCuts: {} },
+  },
 };
 
 const table = (api: CoreAPI) => api.moduleState(TALKS_MODULE_ID).table("talks");
@@ -112,6 +117,9 @@ export function noteTalk(
     ...(had?.workReply
       ? { workRecord: had.workRecord, workReply: had.workReply }
       : {}),
+    ...(had?.inquiryReply
+      ? { inquiryReply: had.inquiryReply, inquiryRecord: had.inquiryRecord }
+      : {}),
     times: (had?.times ?? zero) + one,
     lastDate: at.date,
     lastMinute: at.minuteOfDay,
@@ -129,5 +137,13 @@ export function keepWorkReply(
   workReply: string,
 ) {
   const row = talksWith(core, playerId, otherId);
-  if (row) table(coreAPI(core)).put({ ...row, workRecord, workReply });
+  if (row)
+    table(coreAPI(core)).put({
+      ...row,
+      ...(row.workReply?.startsWith("A001:") && workReply.startsWith("A002:")
+        ? { inquiryReply: row.workReply, inquiryRecord: row.workRecord }
+        : {}),
+      workRecord,
+      workReply,
+    });
 }

@@ -228,6 +228,18 @@ export interface CampaignRow {
   readonly spentMinor: number;
   /** Where the next turn's asks for money start in the campaign's list of people it can reach. */
   readonly askCursor?: number;
+  /** Player call receipts, in the order the campaign's cursor reached them. */
+  readonly callHistory?: readonly {
+    single?: boolean;
+    minute: number;
+    recordId?: string;
+    source?: string;
+    replyAt?: number;
+    date: string;
+    personId: string;
+    givenMinor: number;
+    why: DonationWhy;
+  }[];
   /** Where the next turn's asks to volunteer start in the same list. */
   readonly volunteerCursor?: number;
   /** Everyone who heard of the filing and weighed offering to help (each weighs once). */

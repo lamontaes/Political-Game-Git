@@ -41,7 +41,7 @@ import { snapshotExplicitControlV1 } from "../core2/life";
 import { reachScopeOf } from "../core2/law-reach/applied";
 import type { CoreAPI, CoreState } from "../core2/types";
 import { screenLine } from "../english/screen-words";
-import { billPaper, personName } from "./legislature";
+import { billPaper, personName, canRepealQuestion } from "./legislature";
 import { townSeats, officeById } from "../core2/modules/offices";
 import { deskWaiting } from "../core2/modules/office-day";
 import {
@@ -400,7 +400,15 @@ export function billStage(core: CoreState, billId: string, asId?: string) {
     })(),
     /** The yes-or-no sections an amendment may reverse (the answer struck, its opposite inserted). */
     sectionsReversible: bill.provisions
-      .map((p, i) => (p.kind === "policy-question" ? i : -1))
+      .map((p, i) =>
+        p.kind === "policy-question" &&
+        p.question &&
+        (p.value < 0 ||
+          (p.value > 0 &&
+            canRepealQuestion(api, bill.bodyOfficeId, p.question)))
+          ? i
+          : -1,
+      )
       .filter((i) => i >= 0),
     yours: {
       sits,
@@ -494,6 +502,7 @@ export function moveOwnAmendment(
   index: number,
   direction: string,
   asId?: string,
+  replayBill = false,
 ) {
   const player =
     asId ?? snapshotExplicitControlV1(core).personId ?? core.playerId;
@@ -509,6 +518,8 @@ export function moveOwnAmendment(
   if (direction === "reverse") {
     if (section?.kind !== "policy-question")
       throw new Error("Only a yes-or-no section can be reversed.");
+    if (!replayBill && !stage.sectionsReversible.includes(index))
+      throw new Error("No rule in force to repeal.");
     moveAmendment(api, {
       billId,
       movedBy: player,

@@ -1,3 +1,5 @@
+import { drawing, townArt } from "./placement";
+import { pollingPlaceOf } from "../core2/modules/voting";
 import {
   contestOf,
   filingOf,
@@ -37,7 +39,23 @@ export function pollingScene(core: CoreState, visit: PollingVisit) {
     };
   };
   const cast = [visit.record.personId, ...visit.withIds].map(name);
-  const backdrop = backdropFor(core, visit.place, POLLING_MINUTE);
+  // The voting engine records a municipal building, not a school gym.
+  const site = visit.pollingPlaceId
+    ? pollingPlaceOf(
+        coreAPI(core),
+        visit.record.personId,
+        visit.record.electionDate,
+      )
+    : null;
+  const backdrop =
+    site &&
+    site.id === visit.pollingPlaceId &&
+    site.buildingId &&
+    townArt(core).small &&
+    core.organizations.get(site.buildingId)?.classification ===
+      "service:municipal-government"
+      ? drawing("Stamps-Hall")
+      : backdropFor(core, visit.place, POLLING_MINUTE);
   // A race's paper names its district as every other screen does (raceTitle, from the contest row's
   // own district), so three commissioner races on one ballot read as three districts, not three
   // papers with one title.

@@ -70,6 +70,7 @@ export async function giveSpeechPage(ctx, { race, venues, aside }) {
     ].join(" · ");
     // A speech is seen where it was given, with the people it reached.
     ctx.closeSheet();
+    if (result.reaction) return ctx.showSquare(result.reaction);
     ctx.setBackdrop(result.scene.backdrop);
     ctx.drawHere(result.scene, (p) => ctx.talkTo(p.personId));
   });

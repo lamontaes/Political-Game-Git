@@ -1,4 +1,5 @@
 import a1 from "../../data/english/pages/A001.json" with { type: "json" };
+import ownerTalk from "../../data/english/pages/A002-owner.json" with { type: "json" };
 import a2 from "../../data/english/pages/A002.json" with { type: "json" };
 import facts from "../../data/english/pages/facts.json" with { type: "json" };
 import { ownerOfBusiness } from "../core2/business-reads";
@@ -40,8 +41,11 @@ function exchange(
   world: ReturnType<typeof pageWorld>,
 ) {
   const means = meanings.get(page.code)!;
-  const talk = part?.talks[0];
-  const needs = part && means(PART, part.at)?.needs;
+  const returning = page === shift && part?.at === 192;
+  const talk = returning ? ownerTalk : part?.talks[0];
+  const needs = returning
+    ? ["jobs.met-owner"]
+    : part && means(PART, part.at)?.needs;
   if (!talk || !needs || holds(world, needs) !== true) return;
   const view = viewTalk(talk, means, world);
   if (!view) return;
@@ -52,8 +56,13 @@ function exchange(
   };
 }
 function first(page: WrittenPage, moment: PageMoment) {
+  // A001 TWO and THREE use the straight voice. A002 FIVE uses shy.
+  const voice = moment.themId && speakerVoice(moment.core, moment.themId);
+  if (page === inquiry && voice !== 7) return;
   const world = pageWorld(moment);
-  for (const at of page === inquiry ? [142, 184] : [252]) {
+  for (const at of page === inquiry ? [142, 184] : [192, 252]) {
+    if (page === shift && at === 192 && voice !== 6 && voice !== 7) continue;
+    if (page === shift && at === 252 && voice !== 6) continue;
     const start = exchange(
       page,
       page.parts.find((p) => p.at === at),

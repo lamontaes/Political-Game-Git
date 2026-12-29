@@ -1,6 +1,13 @@
 {
   "about": "What the writers' pages ask of the game, in their words, and what each asking is in the game. `facts` can be true, false or not known; `fills` are words for a blank. A row with `missing` is something the game has no record of, and `waits` is something it has that nothing reads for the pages yet: the line that asks for it is never said, and nothing is said in its place. tests/guards/written-pages.test.ts checks every row.",
   "facts": {
+    "law.cut-open": "The seated sponsor and a member who has not said are in the room before a real budget cut.",
+    "law.cut-return": "They spoke here before this cut and both cast recorded votes.",
+    "law.cut-agreed": "Their floor vote matches the explicit request, or the sponsor’s own vote when no side was requested.",
+    "law.same-officiant": "This person administered the earlier recorded oath for this office.",
+    "race.seated-group": "The actual multiple-seat count is settled and the person counting is present.",
+    "race.got-seat": "The group of elected candidates includes the player.",
+    "race.out-clear": "The player missed the seats and the official result is not close.",
     "race.loss-call": "The losing candidate has the sole winner on the phone after choosing to call, with a settled result and no prior reply.",
     "party.after-decline": "The same chair calls about the next meeting after the player declined and did not attend this party’s previous one.",
     "race.petition-door": "The player asked this resident at this door today during the campaign's open petition.",
@@ -9,6 +16,10 @@
     "party.attended": "This meeting took place and lists the player among those there.",
     "party.endorsed": "This person personally endorsed this player for this filing.",
     "party.prior-refusal": "This person declined this player’s request on an earlier day in this contest for this filing.",
+    "law.veto-open": "The mayor publicly vetoed the sponsor's bill. The lone opponent is here before the second vote.",
+    "law.veto-against": "The same opponent voted no twice and the veto was overridden.",
+    "law.veto-changed": "The sponsor voted no on the override and the same opponent voted no twice.",
+    "law.veto-short": "The first roll had fewer yes votes than the whole council needs to override.",
     "law.first-on-bill": "The two council voters have no prior talk, shared history, bill deal, promise or private inquiry on record.",
     "law.sitting-evening": "The held council sitting is in the evening on the player clock.",
     "law.council-start": "The local count, serving term and took-office event agree on this elected player, council seat and actual start today.",
@@ -18,6 +29,7 @@
     "race.plain-check-in": "An open staffed polling visit, after Go vote, with a worker unknown to the player.",
     "jobs.ask-owner": "On site with the owner on duty about one live opening before applying.",
     "jobs.awaiting-owner": "At the same business with the owner on duty, the actual application is pending and the position unclaimed.",
+    "jobs.met-owner": "On the first shift with the owner who previously discussed this same opening with the new hire.",
     "jobs.new-coworker": "First span of a new job with an on-duty coworker, no earlier talk or common school.",
     "race.running": "The player's filing in a contest that hasn't been decided.",
     "race.one-rival": "Exactly one other person still in the race.",
@@ -107,6 +119,8 @@
     "you.mother-dead": "The player's mother in the family records has died."
   },
   "fills": {
+    "law.cut-name": "The current budget reduction’s short title on the paper.",
+    "race.finish": "The player's unshared place in this finished field.",
     "party.meeting-day": "The date on this invitation for the meeting, spoken from the day of the call.",
     "jobs.listed-role": "Title of the selected open position.",
     "jobs.applicant-name": "The applicant’s full name.",
@@ -116,6 +130,7 @@
     "race.member-said": "What somebody who holds the office is called: a council member, the mayor.",
     "race.office-said": "The office, the way a person says it.",
     "race.day-said": "The day people vote.",
+    "law.more-votes": "Extra yes votes needed from the first roll under the mayoral override rule.",
     "speech.said": "The first sentence of the part they liked most, from the delivery record.",
     "speech.said-they-oppose": "The first sentence of the part they're against, from the delivery record.",
     "president.family-name": "The President's familyName (officials record).",
@@ -178,10 +193,239 @@
     "B013:173#f16c115c": "us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit"
   },
   "rows": [
-    {"says": "(part)", "at": ["B018:44#154a2f07"], "needs": ["race.loss-call"]},
-    {"says": "You can hear them let go of a breath.", "at": ["B018:50#a540b3f2"], "shown": true},
-    {"says": "You can't get it out.", "at": ["B018:55#bd28668c"], "shown": true},
-    {"says": "They wait.", "at": ["B018:56#34fb4c58"], "shown": true},
+    {
+      "says": "(part)",
+      "at": ["H128b:271#c5a1bd65"],
+      "needs": ["law.cut-open"]
+    },
+    {
+      "says": "(part)",
+      "at": ["H128b:284#587cbe11"],
+      "needs": ["law.cut-open"]
+    },
+    {
+      "says": "(part)",
+      "at": ["H128b:295#add7d869"],
+      "needs": ["law.cut-open"]
+    },
+    {
+      "says": "(part)",
+      "at": ["H128b:321#f63381f2"],
+      "needs": ["law.cut-open"]
+    },
+    {
+      "says": "(part)",
+      "at": ["H128b:324#caa50faa"],
+      "needs": ["law.cut-open"]
+    },
+    {
+      "says": "(part)",
+      "at": ["H128b:380#9c5fda40"],
+      "needs": ["law.cut-return"]
+    },
+    {
+      "says": "(part)",
+      "at": ["H128b:386#0a084cf1"],
+      "needs": ["law.cut-return"]
+    },
+    {
+      "says": "the cut",
+      "at": ["H128b:273#4bdd9984"],
+      "fills": "law.cut-name"
+    },
+    {
+      "says": "You take the other end of the stack.",
+      "at": ["H128b:275#71173831"],
+      "shown": true
+    },
+    { "says": "They drop one.", "at": ["H128b:279#b17fa214"], "shown": true },
+    {
+      "says": "If you want it to pass. If you don't, \"What would you need, to vote no?\"",
+      "at": ["H128b:285#757dbd5d"],
+      "needs": ["law.cut-open"]
+    },
+    {
+      "says": "They try to laugh.",
+      "at": ["H128b:286#bb753680"],
+      "shown": true
+    },
+    {
+      "says": "They fold up very small.",
+      "at": ["H128b:292#a968dffd"],
+      "shown": true
+    },
+    {
+      "says": "It's a long time.",
+      "at": ["H128b:292#a968dffd"],
+      "shown": true
+    },
+    { "says": "Very quietly.", "at": ["H128b:301#23cc127d"], "shown": true },
+    {
+      "says": "If it hasn't",
+      "at": ["H128b:323#62c9ea43"],
+      "needs": ["law.cut-open"]
+    },
+    {
+      "says": "They wait for you to say it is.",
+      "at": ["H128b:332#fc67b679"],
+      "shown": true
+    },
+    {
+      "says": "next time: IT CAME UP",
+      "at": ["H128b:332#fc67b679"],
+      "goes": "NEXT TIME: IT CAME UP"
+    },
+    {
+      "says": "next time: IT CAME UP",
+      "at": ["H128b:336#6d33dca0"],
+      "goes": "NEXT TIME: IT CAME UP"
+    },
+    {
+      "says": "If they voted the way you wanted, and nobody knew they would",
+      "at": ["H128b:382#4538e898"],
+      "needs": ["law.cut-agreed"]
+    },
+    {
+      "says": "They're holding their stomach.",
+      "at": ["H128b:382#4538e898"],
+      "shown": true
+    },
+    {
+      "says": "If they voted the way you didn't want, and they'd never told you they wouldn't",
+      "at": ["H128b:384#3b2127c2"],
+      "needs": ["!law.cut-agreed"]
+    },
+    {
+      "says": "It's true. They didn't.",
+      "at": ["H128b:393#db603ac8"],
+      "needs": ["law.cut-return"]
+    },
+    {
+      "says": "You two put them away.",
+      "at": ["H128b:398#3e56526d"],
+      "shown": true
+    },
+    {
+      "says": "(part)",
+      "at": ["B007b:15#9a07f7b4"],
+      "needs": ["law.council-start"]
+    },
+    {
+      "says": "(part)",
+      "at": ["B007b:42#595c70eb"],
+      "needs": ["law.council-start"]
+    },
+    {
+      "says": "(part)",
+      "at": ["B007b:76#87a19f20"],
+      "needs": ["law.council-start"]
+    },
+    {
+      "says": "(part)",
+      "at": ["B007b:268#d96d0828"],
+      "needs": ["law.council-start"]
+    },
+    {
+      "says": "what you really had: \"a page with no date on it,\" or \"a hundred and four signatures and a sunburn\"",
+      "at": ["B007b:17#53fcee93"],
+      "missing": "No specific item or date supplied for this branch."
+    },
+    {
+      "says": "If the game doesn't know what you had, stop at \"look who it is.\"",
+      "at": ["B007b:17#53fcee93"],
+      "aside": true
+    },
+    {
+      "says": "They fix the edge of the paper so it's straight.",
+      "at": ["B007b:21#1ef04712"],
+      "shown": true
+    },
+    {
+      "says": "go to TWO",
+      "at": ["B007b:51#9db5b776"],
+      "goes": "TWO: THE WORDS"
+    },
+    {
+      "says": "They turn it over. It's on the back.",
+      "at": ["B007b:53#51977c30"],
+      "shown": true
+    },
+    {
+      "says": "go to TWO",
+      "at": ["B007b:53#51977c30"],
+      "goes": "TWO: THE WORDS"
+    },
+    {
+      "says": "go to TWO",
+      "at": ["B007b:55#50c0d985"],
+      "goes": "TWO: THE WORDS"
+    },
+    {
+      "says": "If your term already started",
+      "at": ["B007b:83#0558cebc"],
+      "needs": ["law.council-start"]
+    },
+    {
+      "says": "If they'd know the day",
+      "at": ["B007b:83#0558cebc"],
+      "missing": "Use the shorter approved ending."
+    },
+    {
+      "says": "the day",
+      "at": ["B007b:83#0558cebc"],
+      "missing": "No specific item or date supplied for this branch."
+    },
+    {
+      "says": "It's the same person",
+      "at": ["B007b:270#f54b12e7"],
+      "needs": ["law.same-officiant"]
+    },
+    {
+      "says": "(part)",
+      "at": ["B003b:142#822b6ac0"],
+      "needs": ["race.seated-group"]
+    },
+    {
+      "says": "You got one",
+      "at": ["B003b:148#ce4b3b2c"],
+      "needs": ["race.got-seat"]
+    },
+    {
+      "says": "You didn't, and it wasn't close",
+      "at": ["B003b:151#b19e26a7"],
+      "needs": ["race.out-clear"]
+    },
+    {
+      "says": "(part)",
+      "at": ["H068:186#c5a1bd65"],
+      "needs": ["race.out-clear"]
+    },
+    {
+      "says": "your place",
+      "at": ["B003b:148#ce4b3b2c"],
+      "fills": "race.finish"
+    },
+    {
+      "says": "You lost. The page for that starts here.",
+      "at": ["B003b:151#b19e26a7"],
+      "aside": true
+    },
+    {
+      "says": "(part)",
+      "at": ["B018:44#154a2f07"],
+      "needs": ["race.loss-call"]
+    },
+    {
+      "says": "You can hear them let go of a breath.",
+      "at": ["B018:50#a540b3f2"],
+      "shown": true
+    },
+    {
+      "says": "You can't get it out.",
+      "at": ["B018:55#bd28668c"],
+      "shown": true
+    },
+    { "says": "They wait.", "at": ["B018:56#34fb4c58"], "shown": true },
     {
       "says": "(part)",
       "at": ["B009b:219#6a2f0559"],
@@ -197,22 +441,101 @@
       "at": ["B009b:227#39bf48bc"],
       "fills": "party.meeting-day"
     },
-    {"at": ["O080:21#77a1ed6f"], "says": "(part)", "needs": ["race.petition-door"]},
-    {"at": ["O080:24#26e5ee82"], "says": "your street", "waits": "A street on the player's own address."},
-    {"says": "(part)", "at": ["A003:48#e86366b8"], "needs": ["law.council-carried", "law.council-both-yes", "law.first-on-bill"]},
-    {"says": "They're smiling.", "at": ["A003:55#ac6cd4ee"], "shown": true},
-    {"says": "If it isn't night, \"Long day.\"", "at": ["A003:62#22a69070"], "needs": ["law.sitting-evening"], "otherwise": "Long day."},
-    {"says": "They pick up their things.", "at": ["A003:81#3f1e8da1"], "shown": true},
+    {
+      "at": ["O080:21#77a1ed6f"],
+      "says": "(part)",
+      "needs": ["race.petition-door"]
+    },
+    {
+      "at": ["O080:24#26e5ee82"],
+      "says": "your street",
+      "waits": "A street on the player's own address."
+    },
+    {
+      "says": "(part)",
+      "at": ["A007:173#c5a1bd65"],
+      "needs": ["law.veto-open"]
+    },
+    {
+      "says": "(part)",
+      "at": ["A007:238#362eb406"],
+      "needs": ["law.veto-against"]
+    },
+    {
+      "says": "(part)",
+      "at": ["A007:265#296dca8f"],
+      "needs": ["law.veto-changed"]
+    },
+    {
+      "says": "how many more",
+      "at": ["A007:182#73595784"],
+      "fills": "law.more-votes"
+    },
+    {
+      "says": "If you had enough the first time, \"You've got enough, if they all stay with you.\"",
+      "at": ["A007:182#73595784"],
+      "needs": ["law.veto-short"],
+      "otherwise": "You've got enough, if they all stay with you."
+    },
+    {
+      "says": "(part)",
+      "at": ["A003:48#e86366b8"],
+      "needs": [
+        "law.council-carried",
+        "law.council-both-yes",
+        "law.first-on-bill"
+      ]
+    },
+    { "says": "They're smiling.", "at": ["A003:55#ac6cd4ee"], "shown": true },
+    {
+      "says": "If it isn't night, \"Long day.\"",
+      "at": ["A003:62#22a69070"],
+      "needs": ["law.sitting-evening"],
+      "otherwise": "Long day."
+    },
+    {
+      "says": "They pick up their things.",
+      "at": ["A003:81#3f1e8da1"],
+      "shown": true
+    },
 
-    {"at": ["B004b:157#bb87a028"], "says": "(part)", "needs": ["race.plain-check-in"]},
-    {"at": ["B004b:160#2239535b"], "says": "Tell them.", "shown": true},
-    {"at": ["B004b:161#790a13dd"], "says": "You sign. They hand you the ballot. go to SIX", "shown": "You sign. They hand you the ballot."},
-    {"at": ["B004b:163#5b91da44"], "says": "You tell them. They hand you the ballot. go to SIX", "shown": "You tell them. They hand you the ballot."},
-    {"at": ["B004b:165#5542d38d"], "says": "If there is one", "missing": "No record of the queue at this table."},
-    {"at": ["B004b:165#5542d38d"], "says": "You tell them. They hand you the ballot. go to SIX", "shown": "You tell them. They hand you the ballot."},
-    {"at": ["B004b:167#bc20b875"], "says": "when they close", "missing": "The active polling visit does not record closing time."},
-    {"at": ["B004b:167#bc20b875"], "says": "You go. You haven't voted yet.", "missing": "Leaving closes this visit, with no same-day return."},
-    {"at": ["B004b:169#3ffedc73"], "says": "They wait.", "shown": true},
+    {
+      "at": ["B004b:157#bb87a028"],
+      "says": "(part)",
+      "needs": ["race.plain-check-in"]
+    },
+    { "at": ["B004b:160#2239535b"], "says": "Tell them.", "shown": true },
+    {
+      "at": ["B004b:161#790a13dd"],
+      "says": "You sign. They hand you the ballot. go to SIX",
+      "shown": "You sign. They hand you the ballot."
+    },
+    {
+      "at": ["B004b:163#5b91da44"],
+      "says": "You tell them. They hand you the ballot. go to SIX",
+      "shown": "You tell them. They hand you the ballot."
+    },
+    {
+      "at": ["B004b:165#5542d38d"],
+      "says": "If there is one",
+      "missing": "No record of the queue at this table."
+    },
+    {
+      "at": ["B004b:165#5542d38d"],
+      "says": "You tell them. They hand you the ballot. go to SIX",
+      "shown": "You tell them. They hand you the ballot."
+    },
+    {
+      "at": ["B004b:167#bc20b875"],
+      "says": "when they close",
+      "missing": "The active polling visit does not record closing time."
+    },
+    {
+      "at": ["B004b:167#bc20b875"],
+      "says": "You go. You haven't voted yet.",
+      "missing": "Leaving closes this visit, with no same-day return."
+    },
+    { "at": ["B004b:169#3ffedc73"], "says": "They wait.", "shown": true },
     {
       "says": "(part)",
       "at": ["A001:142#c5a1bd65"],
