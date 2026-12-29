@@ -10,6 +10,12 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { playOpening } from "../../support/start-life.mjs";
+import {
+  closeCard,
+  faces,
+  openCard,
+  openPeople,
+} from "../../support/people-map.mjs";
 
 const browser = await chromium.launch({
   executablePath: process.env.BENCH_BROWSER ?? undefined,
@@ -83,26 +89,21 @@ try {
     await page.waitForTimeout(800);
   }
   console.log("Clock:", await page.locator("#card-clock").innerText());
-  await page
-    .locator('#rings [data-tab="people"]')
-    .first()
-    .evaluate((e) => e.click());
-  await page.locator(".roster-screen.people .roster-row").first().waitFor();
+  await openPeople(page);
   await page.waitForTimeout(1500);
   const tieCard = lastCard;
   console.log(
     `Ties on the card: ${tieCard?.ties?.length ?? "n/a"}, with a last change: ${tieCard?.ties?.filter((t) => t.latestChange).length ?? "n/a"}`,
   );
-  const rows = page.locator(".roster-screen.people .roster-row");
-  const count = await rows.count();
+  const count = await faces(page).count();
   const seen = new Map();
   let unknownLines = 0;
   for (let n = 0; n < count; n += 1) {
-    await rows.nth(n).click();
-    await page.waitForTimeout(700);
-    const card = await page.locator(".roster-screen.people").innerText();
+    await openCard(page, n);
+    const card = await page.locator("#person").innerText();
     const heading = /Who (he|she|they) (is|are)/.exec(card)?.[1];
     const line = /You don't know where (\w+) stand/.exec(card);
+    await closeCard(page);
     if (!line) continue;
     unknownLines += 1;
     assert.equal(

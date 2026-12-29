@@ -488,7 +488,6 @@
     "/titles/patchNotes": "d8ffa5d97730b01e86151a574e9fb6b2a7a5a26f1714fe4a948ffd3353aafa3e",
     "/titles/saves": "57c3c93df1b95b3dcac126c322fbb1a85e912068b158c54d3a6668980c8525e3",
     "/titles/handoff": "1752ca2aac9a700d652258758074153a30298e2af072d8a71df259439ec9a191",
-    "/titles/history": "94844ece9eb3ceee5df3dfd2fdb3ff9c516ec78bbd1c4c43c4bcad027de87d4d",
     "/billStage/committee": "a8093e8bf053aa54d0efe3b8210bce07657438843f99f2ea5c1bdbc691d87381",
     "/billStage/aide": "4f3d7da07a4a378301b5540bcab7c9ad1b3d2426430bd356a471b52f2add553c",
     "/billStage/aide-pass": "5b414272a64c4f23b2938d7ae749b84bb1c05d2abfe4afb576172a51b18791eb",
@@ -732,6 +731,23 @@
     "/localRaces/firstSteps": "ba8770cfc02c053e0ac99cf0bde7e964ea92d3b43cd3c91e463918b7d550838c",
     "/localRaces/nextEligible": "78271950ae3d51e20833dbce6a083ad892b51f206637cec4446bf932b5ab2bae",
     "/localRaces/lookAtIt": "b60e7b8ff239742c56fcaea614026434f7d449426415bfac0d5f5ec79302ed10",
-    "/budgetStrips/shortNames/healthAndHospitals": "552f75e9ed5e1db1ff571c22017f5b54dcd70e7f844a2c546add780930a53d57"
+    "/budgetStrips/shortNames/healthAndHospitals": "552f75e9ed5e1db1ff571c22017f5b54dcd70e7f844a2c546add780930a53d57",
+    "/who/nothingYet": "5beceebdcca4fddb338cfcc812c620ae58d5ee3aff002c5f55d928a22ee81b7a",
+    "/who/tabs/jobs": "25ee7988acb10d21621503dc7b4e48e6cbf9029f0b6ad0b5d1b5984a321da8c0",
+    "/who/tabs/history": "4467966011e963abb85f92e2082e89c24584a0540e47b62ee0b73aacd4e37824",
+    "/who/stretches/all": "f5062de204b97fb316f07c14e3767c73b66b1603819ed1d3f044393fdddfbb66",
+    "/who/stretches/growing": "0c7f0745bc132377fb66e945c92e66bab09debc39ab225e29899be83c93bea02",
+    "/who/stretches/year": "98597183c8c663282c3bb42f3374730701220f7caece637facee5b33cbd9f66e",
+    "/politics/unitedStates": "49dca65f362fee401292ed7ada96f96295eab1e589c52e4e66bf4aedda715fdd",
+    "/politics/noLaw": "fd0d425887dadef78014c42fc293ba7acb4e31328a850d2e18d5085d0dc91345",
+    "/politics/issueMore/fiscal": "92bb3c3d619770112c48fbcbf02714b65c5d1d3c2c62ef14a476e6c2aba84954",
+    "/returns/nation": "fe1b830ec15649ff1191f520a941db5fbecbae6941c694f34a36e5a4470e3b98",
+    "/returns/wonBy": "3a88b50eb06ea1b082d87ed15514258d304afe1f9fd05c9a33d00162a67817d9",
+    "/returns/aheadBy": "030b735daeb3adda4889d1dc8ce60b013e7ff5046bd31f9e82664585092b8f7e",
+    "/returns/notIn": "61c2895979e449dd11e86d769de6a4534f575a741412f28e0b011118be6e21e2",
+    "/returns/nextPlace": "373f15c21245efdc78d6da8287301c4ab9105f67b6a9f3fd61016f7b12a20a77",
+    "/returns/here": "12d1df2599d8c965b69330d783a7ce70b9271c8f36d0d4b4089da3febd9db718",
+    "/returns/phone": "9126b986fc96740aec23a38c7e2a5bf7e0b5a13a5aeb1dd4bb9b96f1eeedc75f",
+    "/returns/talkTo": "05391d52e1ca708921e4b80b617b3a86986dfb1a35d6058999c478496b58159a"
   }
 }

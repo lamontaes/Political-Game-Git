@@ -1063,6 +1063,21 @@
   },
   "who": {
     "age": "Age",
+    "ageBorn": "{age}, born {date}",
+    "nothingYet": "Nothing yet",
+    "tabs": {
+      "who": "Who I am",
+      "jobs": "Work and school",
+      "history": "My life"
+    },
+    "stretches": {
+      "all": "All of it",
+      "growing": "Growing up",
+      "school": "School",
+      "work": "Work",
+      "family": "Family",
+      "year": "This year"
+    },
     "born": "Born",
     "home": "Home",
     "householdHome": "Your household's home",
@@ -1081,14 +1096,19 @@
     "townPeople": "Population {n}",
     "townMoves": "{in} moved in, {out} moved out this year"
   },
-  "people": {
-    "title": "My people",
-    "household": "Home",
+  "peopleMap": {
+    "everyone": "Everyone",
+    "home": "Home",
     "family": "Family",
-    "friends": "Friends",
     "work": "Work",
-    "politics": "Town",
-    "other": "Others"
+    "town": "Town",
+    "search": "Search",
+    "myRelation": "my {relation}",
+    "livesWithMe": "lives with me",
+    "onBody": "on the {body}",
+    "worksWithMe": "works with me",
+    "workedWithMe": "worked with me",
+    "livesIn": "lives in {place}"
   },
   "news": {
     "title": "News",
@@ -1152,6 +1172,45 @@
     }
   },
   "politics": {
+    "unitedStates": "United States",
+    "noLaw": "No law",
+    "comingOn": "Coming {date}",
+    "back": "Back",
+    "billsAbout": "Bills about it",
+    "writeBill": "Write a bill",
+    "more": "More",
+    "issueMore": {
+      "fiscal": "More taxes"
+    },
+    "issueSubjects": [
+      "fiscal",
+      "labor-workforce",
+      "justice-public-safety",
+      "government-operations",
+      "health-human-services",
+      "environment-energy",
+      "housing-land-use",
+      "education",
+      "technology-privacy",
+      "transportation-infrastructure",
+      "agriculture-natural-resources",
+      "business-commerce",
+      "civil-family-community"
+    ],
+    "issueGroupAlias": {
+      "labor-commerce": "labor-workforce",
+      "budget": "fiscal",
+      "trade": "business-commerce",
+      "immigration": "justice-public-safety",
+      "justice-rights": "justice-public-safety",
+      "energy-environment": "environment-energy",
+      "health": "health-human-services",
+      "housing": "housing-land-use",
+      "government": "government-operations",
+      "emergencies": "government-operations",
+      "territories-culture": "government-operations",
+      "science-communications": "technology-privacy"
+    },
     "seats": "Seats",
     "members": "Members",
     "whoRuns": "Who runs {name}",
@@ -1338,7 +1397,12 @@
     "rollCallSponsor": "Sponsor",
     "rollCallYes": "Yes ({n})",
     "rollCallNo": "No ({n})",
-    "rollCallOpen": "How they voted"
+    "rollCallOpen": "How they voted",
+    "upcoming": "upcoming",
+    "seeAll": "see all {n}",
+    "anotherState": "another state",
+    "notChosenHere": "not chosen by voters here",
+    "usSenate": "united states senate"
   },
   "results": {
     "past": "Past",
@@ -1368,7 +1432,19 @@
     "marginBy": "by",
     "points": "points",
     "count": "The count",
-    "nation": "Elsewhere",
+    "nation": "Around the country",
+    "wonBy": "Won by {number}",
+    "aheadBy": "Ahead by {number}",
+    "tied": "Tied",
+    "partyBy": "{party} by {number}",
+    "peopleVoted": "{number} people voted",
+    "placesIn": "{number} of {all} places are in",
+    "place": "Place",
+    "notIn": "Not in yet",
+    "nextPlace": "Next place",
+    "here": "Here with me",
+    "phone": "On the phone",
+    "talkTo": "Talk to {name}",
     "call": "The call"
   },
   "money": {
@@ -1707,7 +1783,6 @@
     "guide": "Guide",
     "handoff": "Continue as",
     "news": "News",
-    "history": "Your life",
     "bills": "Bills",
     "campaign": "Campaign"
   },

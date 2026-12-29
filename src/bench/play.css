@@ -142,6 +142,7 @@
   --side-glow-far: rgba(240, 205, 135, 0.06);
   --side-light: rgba(250, 215, 150, 0.55);
   --side-tip: rgba(18, 17, 15, 0.95);
+  --clock-key: rgba(214, 190, 140, 0.17);
   /* The menu, the clock bar and a page sit together, centered on a wide window. */
   --side-left: max(16px, calc((var(--vw) - 1408px) / 2));
   --page-left: calc(var(--side-left) + var(--side-width) + 12px);
@@ -172,6 +173,14 @@
   --t-h3: 23px;
   --t-h2: 26px;
   --t-h1: 34px;
+  /* The People map's line color for each group, and its words. */
+  --people-home: #efe3c4;
+  --people-family: #dcb65c;
+  --people-work: #8fbad6;
+  --people-town: #e39a7c;
+  --people-name-size: 20px;
+  --people-line-size: 18px;
+  --people-me-size: 22px;
   /* The two panels of Ask for money, the drawing's height where it fits. */
   --phone-who-h: min(568px, 62vh);
   /* The workplace picture over a job on Find a job, and on a low window. */
@@ -219,6 +228,8 @@
     rgba(196, 160, 90, 0)
   );
   --group-font: 700 var(--t-label) var(--ui);
+  --c-17120b: #17120b;
+  --c-a98a55: #a98a55;
   --cream: #fbf5e6;
   --muted: #b9ae97;
   /* Why something can't be done, and anything the player is short of. */
@@ -648,22 +659,20 @@ ol {
   display: none;
 }
 /* A panel at the side of the room (the meeting, the desk, election
-   day, the returns) never covers the people: they stand in the room it leaves,
+   day) never covers the people: they stand in the room it leaves,
    smaller, and nobody is cut in half (owner, Nov 11: "it's being covered up by
    the menu"). A bill read there takes the whole frame, and the foot with it,
-   and the ballot stands in front of the room. */
-#game:has(:is(#election-day, #returns, #meeting, #desk):not([hidden])) #here {
+   and the ballot and returns stand in front of the room. */
+#game:has(:is(#election-day, #meeting, #desk):not([hidden])) #here {
   right: calc(
     var(--gutter) + min(560px, calc(var(--vw) - 2 * var(--gutter))) + 16px
   );
 }
-#game:has(:is(#election-day, #returns, #meeting, #desk):not([hidden]))
-  #here
-  .bust-strip {
+#game:has(:is(#election-day, #meeting, #desk):not([hidden])) #here .bust-strip {
   --bust: 96px;
 }
 /* Three stand in the room the panel leaves; the rest are the faces on it. */
-#game:has(:is(#election-day, #returns, #meeting, #desk):not([hidden]))
+#game:has(:is(#election-day, #meeting, #desk):not([hidden]))
   #here
   .busts-person
   ~ .busts-person
@@ -671,7 +680,7 @@ ol {
   ~ .busts-person {
   display: none;
 }
-#game:has(#ballot:not([hidden])) #here,
+#game:has(:is(#ballot, #returns):not([hidden])) #here,
 #game:has(:is(#meeting, #desk) .bill-board) #here {
   display: none;
 }
@@ -3090,38 +3099,9 @@ body:not(.dev) .dev-only {
    pl-people): the roster at the left and the chosen person's card beside it, the
    width of the panel; each keeps to the panel's height and scrolls inside itself
    (a menu never scrolls as a page). */
-#sheet-body:has(.roster-screen.people) {
-  display: flex;
-  overflow: hidden;
-}
-.roster-screen.people {
-  flex: 1;
-  width: auto;
-  min-height: 0;
-  grid-template-columns: 270px minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
-  align-items: stretch;
-  gap: 22px;
-}
-.roster-screen.people > .roster,
-.roster-screen.people > .roster-page {
-  min-height: 0;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(214, 189, 132, 0.4) transparent;
-}
-.roster-screen.people > .roster {
-  align-content: start;
-  max-height: none;
-  margin: 0;
-}
-.roster-screen.people > .roster-page .strip-screen {
-  grid-template-columns: 1fr;
-}
 /* The bust column is the bust's own width wherever the card stands: a card opened from Politics
    (#person) too, whose 320 px default left the 440 px bust under the name and scrolling sideways
    (Yigo, Guam, seed fee68eee). */
-.roster-screen.people > .roster-page .strip-screen:has(.mxbust),
 #person .strip-screen:has(.mxbust) {
   grid-template-columns: var(--card-bust) minmax(0, 1fr);
 }
@@ -3138,19 +3118,6 @@ body:not(.dev) .dev-only {
 }
 .strip-screen.name-beside .mx3cols.one {
   grid-template-columns: minmax(0, 1fr);
-}
-/* The person card stands the panel's full height (owner on People, Nov 16:
-   "still lots of empty space"): each column's last section reaches the
-   panel's foot, and a long story scrolls inside its own section. */
-.roster-screen.people > .roster-page:has(.strip-screen.name-beside) {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-.roster-screen.people > .roster-page > .strip-screen.name-beside {
-  flex: 1 1 auto;
-  min-height: 0;
-  align-items: stretch;
 }
 .strip-screen.name-beside .mx3left,
 .strip-screen.name-beside .mx3main,
@@ -4389,6 +4356,7 @@ body:not(.dev) .dev-only {
   );
 }
 .strip-screen .mxbust,
+.person-node .mxbust,
 .new-busts .mxbust {
   position: relative;
   width: 320px;
@@ -6180,7 +6148,7 @@ body:not(.dev) .dev-only {
   }
 }
 
-/* Elections — Coming up and Past (Agrippa, December 28). */
+/* Elections — Coming up and Past (December 28). */
 #sheet.fits #sheet-body:has(.elections-board) {
   flex: 1;
   max-width: none;
@@ -6502,8 +6470,7 @@ body:has(#sheet:not([hidden]) .politics-page) {
   margin: 0;
   color: var(--cream);
 }
-.politics-places,
-.issue-stance {
+.politics-places {
   display: flex;
   gap: 10px;
   justify-content: space-between;
@@ -6519,10 +6486,7 @@ body:has(#sheet:not([hidden]) .politics-page) {
 }
 .party-grid,
 .party-info,
-.party-side,
-.issues-subjects,
-.issues-laws,
-.issue-detail {
+.party-side {
   display: grid;
   gap: 8px;
 }
@@ -6544,11 +6508,7 @@ body:has(#sheet:not([hidden]) .politics-page) {
     .party-seats,
     .party-people,
     .party-positions,
-    .party-next,
-    .issues-subjects .roster,
-    .issue-hero,
-    .issue-record,
-    .issue-stance
+    .party-next
   ) {
   background: rgba(106, 92, 70, 0.23);
   border-radius: 3px;
@@ -6709,7 +6669,7 @@ body:has(#sheet:not([hidden]) .politics-page) {
 .party-seats > * {
   flex: none;
 }
-/* Parties · Agrippa's December 28 membership, leaders, seats and meeting panels. */
+/* Parties · December 28 membership, leaders, seats and meeting panels. */
 .parties-screen {
   width: min(100%, 1260px);
   margin-inline: auto;
@@ -6769,61 +6729,6 @@ body:has(#sheet:not([hidden]) .politics-page) {
   }
 }
 
-.issues-subjects {
-  grid-template-columns: 20fr minmax(0, 80fr);
-  grid-template-rows: minmax(0, 1fr);
-}
-.issues-laws {
-  grid-template-columns: 42fr 57fr;
-  grid-template-rows: minmax(0, 1fr);
-}
-.issues-laws .roster img {
-  object-fit: cover;
-  width: calc(100% + 16px);
-  margin: -8px -8px 6px;
-  min-height: 0;
-  flex: 1 1 0;
-}
-#sheet-body .issues-laws .pick-list .pick {
-  padding: 10px 13px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-}
-#sheet-body .issues-laws .pick-list .pick:has(span) {
-  grid-template-columns: minmax(0, 1fr) fit-content(46%);
-}
-#sheet-body .issues-laws .pick-list .pick span {
-  max-width: none;
-  text-align: right;
-}
-.issue-detail {
-  grid-template-rows: minmax(72px, 1fr) minmax(0, auto) auto;
-  overflow: auto;
-}
-.politics-page .issue-hero {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  isolation: isolate;
-  overflow: hidden;
-}
-.issue-hero img,
-.issue-hero:before {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: -2;
-}
-.issue-hero:before {
-  content: "";
-  background: linear-gradient(transparent 30%, #19130ff0);
-  z-index: -1;
-}
-.issue-detail.compact-art {
-  grid-template-rows: minmax(90px, 1fr) minmax(0, auto) auto;
-}
 #sheet-body .issue-record .secbody {
   background: none;
   padding: 8px 0;
@@ -6832,13 +6737,6 @@ body:has(#sheet:not([hidden]) .politics-page) {
   padding: 0;
   margin: 4px 0;
   font: 600 20px/1.2 var(--ui);
-}
-.politics-page .issue-stance {
-  padding: 12px 16px;
-  overflow: visible;
-}
-.issue-stance h3 {
-  font-size: 20px;
 }
 @media (max-height: 800px), (max-width: 1350px) {
   .politics-page {
@@ -6896,9 +6794,6 @@ body:has(#sheet:not([hidden]) .politics-page) {
 }
 #sheet-body .politics-page .party-next {
   gap: 10px;
-}
-#sheet-body .politics-page .issue-stance {
-  align-content: center;
 }
 #sheet-body .politics-page .party-name span {
   color: var(--gold);
@@ -6958,8 +6853,7 @@ body:has(#sheet:not([hidden]) .politics-page) {
 
 /* The ballot (pl-ballot), election night (pl-night) and election morning (pl-eday), over the
    room's picture. */
-#ballot,
-#returns {
+#ballot {
   top: calc(var(--vh) * 0.06);
   left: 50%;
   right: auto;
@@ -7135,42 +7029,341 @@ body:has(#sheet:not([hidden]) .politics-page) {
 .ballot-foot .action {
   margin-right: 0;
 }
-.night-board.strip-screen {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  width: auto;
+/* Keep the oversized backdrop inside the viewport while viewing returns. */
+#game:has(#returns:not([hidden])) {
+  overflow: clip;
 }
-.night-title {
-  margin: 0;
-  font:
-    600 var(--t-h1) "Playfair Display",
-    Georgia,
-    serif;
-  text-transform: none;
-  letter-spacing: 0;
+#returns {
+  top: 50%;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  transform: translate(-50%, -50%);
+  width: min(1232px, calc(var(--vw) - 2 * var(--gutter)));
+  max-height: var(--ballot-max-h);
+  padding: 26px 30px;
+}
+/* Election night: the race across the top, what else is known under it, who reads it at the foot. */
+.night-board {
+  display: grid;
+  gap: 8px;
+  font: 500 var(--t-read) var(--ui);
   color: var(--cream);
+}
+.night-board .gold {
+  color: var(--gold);
+  font-size: var(--t-ui);
+}
+.night-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.night-head h2 {
+  margin: 0;
+  font: 800 var(--t-h1) var(--name);
+}
+.night-section {
+  background: var(--section-fill);
+  border-radius: var(--section-radius);
+  padding: 14px 20px;
+}
+.night-section h3 {
+  margin: 0 0 8px;
+  font: 600 var(--t-h3) var(--ui);
+}
+#returns .night-who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 4px 8px;
+  background: none;
+  border: none;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+#returns button.night-who:hover,
+#returns button.night-who:focus-visible {
+  background: var(--pick-hover);
+  box-shadow: var(--pick-hover-glow);
+}
+.night-race {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(min-content, 1fr);
+}
+.night-race.many {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.night-race.many:has(> :nth-child(4):last-child) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.night-person .crop {
+  flex: 0 0 116px;
+}
+/* A small face is one size, however long the name beside it. */
+.night-who .headshot {
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+}
+.night-race.many .headshot {
+  flex-basis: 48px;
+  width: 48px;
+  height: 48px;
+}
+.night-row .headshot {
+  flex-basis: 40px;
+  width: 40px;
+  height: 40px;
+}
+.night-count b,
+.night-count .gold,
+.night-name,
+.night-section h3 {
+  white-space: nowrap;
+}
+.night-count {
+  display: grid;
+  gap: 2px;
+}
+.night-count strong {
+  font: 700 var(--t-h1) var(--ui);
+}
+.night-race.many .night-count {
+  grid-template-columns: auto auto;
+  gap: 0 12px;
+  align-items: baseline;
+}
+.night-race.many .night-count b {
+  grid-column: 1 / -1;
+}
+.night-race.many .night-count strong {
+  font-size: var(--t-h3);
 }
 .night-cols {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 22px;
-  align-items: start;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 8px;
 }
-/* The governor races elsewhere, after the call (owner, Oct 27 audit: rows past the panel's foot
-   could not be reached): the list spans the board in columns, so every state and Close fit the
-   window with nothing to scroll. */
-#returns.nation .night-cols {
+.night-cols.counting {
+  grid-auto-columns: auto;
   grid-template-columns: minmax(0, 1fr);
 }
-#returns.nation .night-cols .dotrows {
-  columns: var(--night-nation-columns);
-  column-gap: var(--night-nation-gap);
+#returns .night-with .night-who {
+  width: 100%;
+  padding-block: 1px;
 }
-#returns.nation .night-cols .dotrow {
-  break-inside: avoid;
-  white-space: nowrap;
+.night-with .crop {
+  width: 42px;
+}
+.night-with .night-count {
+  gap: 0;
+}
+.races .night-row .headshot {
+  flex-basis: 32px;
+  width: 32px;
+  height: 32px;
+}
+#returns .races .night-who {
+  padding-block: 0;
+}
+.night-rows + .night-rows {
+  margin-top: 18px;
+}
+.night-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 80px;
+  align-items: center;
+  gap: 16px;
+  color: var(--muted);
+}
+.night-row.won,
+.night-row.state {
+  color: var(--cream);
+}
+.night-row.state {
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 4px 0;
+}
+.night-states {
+  columns: 356px var(--night-nation-columns);
+  column-gap: var(--night-nation-gap);
   font-size: var(--t-ui);
+  white-space: nowrap;
+}
+.night-states .night-row {
+  gap: 6px;
+  break-inside: avoid;
+  padding-block: 1px;
+}
+.night-side > .night-row + h3 {
+  margin-top: 18px;
+}
+.night-here {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(min-content, 1fr));
+}
+#returns .night-guest {
+  flex-direction: column;
+  gap: 2px;
+  text-align: center;
+}
+.night-guest .crop {
+  width: 76px;
+}
+.night-places table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.night-places th,
+.night-places td {
+  padding: 5px 0;
+  text-align: left;
+  font-weight: 600;
+}
+.night-places th.number,
+.night-places td.number {
+  text-align: right;
+}
+.night-places th.number {
+  color: var(--gold);
+  font-size: var(--t-ui);
+}
+.night-places .less,
+.night-places .waiting td:first-child {
+  color: var(--muted);
+}
+.night-foot:not(:has(.night-said)) {
+  padding: 8px 0 0;
+  background: none;
+}
+.night-foot {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.night-reader .crop {
+  width: 80px;
+}
+.night-said {
+  flex: 1;
+  min-width: 0;
+}
+.night-said > div {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.night-said p {
+  margin: 4px 0 0;
+  font: 400 var(--t-h3)/1.3 var(--speech);
+}
+.night-buttons {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+.night-buttons .action {
+  margin-right: 0;
+}
+#returns-failed p {
+  margin: 0;
+}
+#game.sheet-open #returns,
+#game.person-open #returns {
+  visibility: hidden;
+}
+.night-result {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  white-space: nowrap;
+}
+.night-buttons {
+  align-items: center;
+}
+.night-buttons .action {
+  flex: none;
+  white-space: nowrap;
+}
+@media (max-width: 1279px) {
+  .night-head h2 {
+    font-size: var(--t-h2);
+  }
+  #returns .night-who {
+    gap: 6px;
+    padding-inline: 2px;
+  }
+  .night-with .night-family {
+    display: none;
+  }
+  .night-rows h3 {
+    font-size: var(--t-read);
+  }
+  .night-race.many .night-count {
+    column-gap: 6px;
+  }
+  .night-board {
+    font-size: var(--t-ui);
+  }
+  .night-person .crop {
+    flex-basis: 60px;
+  }
+  .night-states {
+    column-gap: 16px;
+    font-size: var(--t-label);
+  }
+  .night-section {
+    padding-inline: 10px;
+  }
+  .night-row {
+    grid-template-columns: minmax(0, 1fr) auto 64px;
+    gap: 8px;
+  }
+  #returns .night-guest {
+    padding-inline: 0;
+  }
+}
+@media (max-height: 850px) {
+  .night-board {
+    gap: 6px;
+    font-size: var(--t-ui);
+  }
+  .night-head {
+    margin-bottom: 4px;
+  }
+  .night-head h2 {
+    font-size: var(--t-h2);
+  }
+  .night-section {
+    padding-block: 8px;
+  }
+  #returns .night-person {
+    padding-block: 1px;
+  }
+  .night-person .crop {
+    flex-basis: 76px;
+  }
+  .night-race.many .night-count strong,
+  .night-said p {
+    font-size: var(--t-read);
+  }
+  .night-places td,
+  .night-places th {
+    padding-block: 2px;
+  }
+  .night-reader .crop {
+    width: 60px;
+  }
 }
 /* Election morning: the narrator's lines in italics, the choices numbered, in one dark box at
    the foot of the picture. */
@@ -8817,8 +9010,232 @@ body.less-motion *::after {
   color: var(--cream);
 }
 #game:has(#talk:not([hidden])) #card-clock {
+  white-space: nowrap;
   padding: 0;
   color: var(--gold);
+}
+
+/* ---- You and My life (ui/you-screen.mjs) ---- */
+#game.in-play #sheet.fits:has(.you-page, .life-page) {
+  width: min(1308px, calc(var(--vw) - var(--page-left) - 16px));
+  height: calc(var(--vh) - 100px);
+  min-width: 0;
+}
+#sheet-body:has(.you-page, .life-page) {
+  max-width: none;
+}
+#sheet:has(.you-page, .life-page) .sheet-head > #sheet-tabs {
+  display: flex;
+  justify-content: flex-end;
+}
+.you-page,
+.life-page {
+  display: grid;
+  height: 100%;
+  gap: 8px;
+  font-family: var(--ui);
+  color: var(--cream);
+}
+.you-page {
+  grid-template-columns: 372fr 472fr 404fr;
+}
+.you-page > * {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--radius-4);
+  background: rgba(214, 190, 140, 0.09);
+}
+.you-person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 22px 20px;
+}
+.you-person .mxbust {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-width: 100%;
+}
+.you-person h2,
+.you-person p {
+  align-self: stretch;
+  margin: 0;
+}
+.you-person h2 {
+  font:
+    600 var(--t-name)/1.32 "Playfair Display",
+    Georgia,
+    serif;
+}
+.you-role {
+  font: 700 var(--t-h3)/1.3 var(--ui);
+}
+.you-born {
+  font: 600 var(--t-ui)/1.5 var(--ui);
+  color: var(--gold);
+}
+.you-column {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 16px 20px;
+}
+@media (max-height: 800px) {
+  .you-column {
+    gap: 12px;
+    padding-block: 12px;
+  }
+  .you-page .you-column .perks {
+    gap: 7px;
+  }
+}
+.you-column h3 {
+  margin: 0 0 8px;
+  font: 700 var(--t-h3)/1.3 var(--ui);
+}
+.you-column p {
+  margin: 0;
+  font: 400 var(--t-read)/1.55 var(--ui);
+}
+.you-column .perks {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.you-column .perkname {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+.you-column .perkname b {
+  font: 700 var(--t-read) var(--ui);
+}
+.you-column .perkname span {
+  font: 600 var(--t-ui) var(--ui);
+  color: var(--gold);
+}
+.you-column .dotrow {
+  display: flex;
+  align-items: baseline;
+  font-size: var(--t-read);
+  line-height: 1.6;
+}
+.you-column .dotleader {
+  flex: 1;
+  min-width: 16px;
+}
+.you-cast {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  gap: 8px;
+}
+#sheet-body .kin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 8px;
+  background: transparent;
+  text-align: center;
+}
+.kin-face {
+  width: 76px;
+}
+.kin b {
+  font: 700 var(--t-ui)/1.3 var(--ui);
+}
+.kin i {
+  font: 600 var(--t-label)/1.3 var(--ui);
+  font-style: normal;
+  color: var(--gold);
+}
+.life-page {
+  grid-template-columns: 228px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+.life-stretches {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#sheet-body .life-stretches .action {
+  text-align: left;
+  font: 700 var(--t-read) var(--ui);
+  background: transparent;
+}
+#sheet-body .life-stretches .on {
+  background: var(--c-a98a55);
+  color: var(--c-17120b);
+}
+.life-story {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+}
+.life-head {
+  flex: 0 1 220px;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 24px 8px;
+  border-radius: var(--radius-4);
+  background-image:
+    linear-gradient(transparent 40%, rgba(24, 21, 17, 0.95)), var(--room);
+  background-size: cover;
+  background-position: center;
+}
+.life-head h2 {
+  margin: 0;
+  font:
+    700 var(--t-name)/1.2 "Cinzel",
+    Georgia,
+    serif;
+}
+.life-opening {
+  flex: none;
+  columns: 2;
+  column-gap: 40px;
+  padding: 0 24px;
+}
+.life-opening p {
+  margin: 0 0 10px;
+  font: 400 var(--t-read)/1.55 var(--ui);
+}
+.life-rows {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding: 0 24px;
+}
+.life-rows .dotrows {
+  columns: 2;
+  column-gap: 40px;
+}
+.life-rows .dotlabel {
+  white-space: nowrap;
+}
+.life-rows .dotrow {
+  break-inside: avoid;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: var(--t-read);
+  line-height: 1.7;
+}
+.life-rows .dotleader {
+  flex: 1;
+}
+.life-empty {
+  flex: 1 1 auto;
+  padding: 0 24px;
+  font-size: var(--t-read);
 }
 
 /* ==== The side menu (drawing of Dec 29): one framed column beside the clock bar. ==== */
@@ -9110,7 +9527,7 @@ body.less-motion *::after {
   align-self: end;
 }
 /* End budget detail. */
-/* Find a race — upcoming contest details, Agrippa Dec 28. */
+/* Find a race — upcoming contest details, Dec 28. */
 .find-a-race {
   --candidate-size: clamp(80px, calc(var(--vh) - 640px), 116px);
   display: grid;
@@ -9911,4 +10328,1102 @@ body.less-motion *::after {
     padding: 10px 14px;
     gap: 6px;
   }
+}
+
+/* ---- Issues (ui/issues-page.mjs), the approved drawing ---- */
+.issues-page .politics-places {
+  flex-wrap: nowrap;
+}
+.issues-page .issues-subjects {
+  display: grid;
+  grid-template-columns: minmax(248px, 248fr) 1016fr;
+  grid-template-rows: minmax(0, 1fr);
+  gap: 8px;
+}
+.issues-page .issues-laws {
+  display: grid;
+  grid-template-columns: 424fr 576fr;
+  grid-template-rows: minmax(0, 1fr);
+  gap: 8px;
+}
+.issues-page .issue-subject-list,
+.issues-page .issue-law-list,
+.issues-page .issue-hero,
+.issues-page .issue-box,
+.issues-page .record-empty {
+  background: rgba(222, 200, 154, 0.085);
+  border-radius: 4px;
+}
+#sheet-body .issues-page .pick-list.roster {
+  margin: 0;
+  padding: 8px;
+  gap: 4px;
+  overflow: hidden;
+}
+/* All thirteen subjects show: the rows give up height before one is cut off. */
+#sheet-body .issues-page .issue-subject-list .pick {
+  flex: 0 1 45px;
+  min-height: 0;
+  padding: 0 10px;
+  align-content: center;
+}
+#sheet-body .issues-page .issue-subject-list .pick b {
+  font: 500 19px/24px var(--ui);
+  white-space: nowrap;
+}
+#sheet-body .issues-page .issue-law-list .pick {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 12px;
+  padding: 0 14px;
+}
+#sheet-body .issues-page .issue-law-list .pick b {
+  flex: 1;
+  min-width: 0;
+}
+#sheet-body .issues-page .issue-law-list .pick b {
+  font: 500 20px/25px var(--ui);
+  text-align: left;
+}
+#sheet-body .issues-page .issue-law-list .pick span {
+  font: 400 19px var(--ui);
+  text-align: right;
+  white-space: nowrap;
+  max-width: none;
+}
+.issues-page .issue-list-art {
+  flex: 1 1 0;
+  margin: -8px -8px 0;
+  overflow: hidden;
+  border-radius: 4px 4px 0 0;
+}
+.issues-page .issue-list-art img,
+.issues-page .issue-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#sheet-body .issues-page .issue-more {
+  flex: none;
+  width: 100%;
+  margin-top: auto;
+}
+.issues-page .issue-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+  padding: 0;
+}
+.issues-page .issue-hero {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 6px;
+}
+.issues-page .issue-art {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 56px;
+  overflow: hidden;
+  border-radius: 4px 4px 0 0;
+}
+.issues-page .issue-art img {
+  position: absolute;
+  inset: 0;
+}
+#sheet-body .issues-page .issue-open {
+  position: absolute;
+  inset: auto 0 0;
+  margin: 0;
+  padding: 28px 20px 8px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: linear-gradient(transparent, rgba(16, 12, 8, 0.88));
+  text-align: left;
+  font: 600 23px/28px var(--ui);
+  color: var(--cream);
+  white-space: normal;
+}
+.issues-page .issue-fact {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 0 20px;
+  font: 500 19px/34px var(--ui);
+}
+.issues-page .issue-hero .issue-fact {
+  line-height: 42px;
+}
+.issues-page .issue-fact > :first-child {
+  white-space: nowrap;
+}
+.issues-page .issue-fact > :last-child {
+  font-weight: 400;
+  text-align: right;
+}
+.issues-page .issue-box {
+  flex: none;
+  padding: 14px 0 6px;
+}
+.issues-page .issue-box h3 {
+  font: 600 20px/26px var(--ui);
+  padding: 0 20px;
+}
+.issues-page .issue-box .issue-fact {
+  padding: 0 20px;
+}
+.issues-page .issue-stance {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px 12px 0;
+}
+.issues-page .issue-stance h3 {
+  padding-right: 0;
+}
+.issues-page .issue-stance .tab-rail {
+  margin: 0 0 0 auto;
+  padding: 0;
+  gap: 4px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+#sheet-body .issues-page .issue-stance .tab {
+  height: 38px;
+  min-height: 38px;
+  padding: 0 9px;
+  border-radius: 3px;
+  font: 500 17px/38px var(--ui);
+  white-space: nowrap;
+  background: rgba(214, 190, 140, 0.13);
+  color: var(--cream);
+}
+#sheet-body .issues-page .issue-stance .tab.on {
+  background: #a98a55;
+  color: #17120b;
+}
+#sheet-body .issues-page .issue-stance .issue-write {
+  min-width: 0;
+  margin-left: auto;
+  height: 38px;
+  min-height: 38px;
+  padding: 0 10px;
+  font: 500 17px var(--ui);
+  white-space: nowrap;
+}
+#sheet-body .issues-page .issue-bill {
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid #b08c4e;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+  min-height: 0;
+  font: 500 19px/25px var(--ui);
+  color: var(--cream);
+  text-align: left;
+}
+.issues-page .issue-bills .issue-fact > :first-child {
+  white-space: normal;
+}
+.issues-page .issue-bills .issue-fact > :last-child {
+  white-space: nowrap;
+}
+.issues-page .issue-record p {
+  margin: 0 20px 8px;
+}
+.issues-page .issue-slot {
+  flex: none;
+}
+.issues-page .issue-slot:empty {
+  display: none;
+}
+.issues-page .issue-acts {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 16px;
+}
+.issues-page .issue-repeals {
+  margin-right: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#sheet-body .issues-page .issue-acts .action {
+  min-width: 176px;
+}
+.issues-page .issue-detail > .issue-back {
+  align-self: flex-start;
+}
+.issues-page .issue-detail > .roster-title {
+  margin: 0 20px;
+}
+.issues-page .issue-record {
+  flex: 1 1 0;
+  overflow: auto;
+}
+
+/* The clock bar is one line (drawing of Dec 29): the town, the date and time, then the buttons.
+   In a talk it stays in two lines at the top left, the place over the time (the talk block). */
+#game.in-play:not(:has(#talk:not([hidden]))) #card {
+  flex-wrap: wrap;
+  gap: 18px;
+  min-height: 46px;
+  padding: 4px 14px 4px 20px;
+}
+#card-town {
+  margin: 0;
+  font: 500 var(--t-read) / 1.25 var(--ui);
+  color: var(--cream);
+  white-space: nowrap;
+}
+#game:has(#talk:not([hidden])) #card-town {
+  display: none;
+}
+#game.in-play:not(:has(#talk:not([hidden]))) #card-clock {
+  /* Room for the longest date, so the buttons stay put as the days pass. */
+  flex: 0 0 auto;
+  min-width: 19em;
+  padding: 0;
+  color: var(--gold);
+}
+#game.in-play:not(:has(#talk:not([hidden]))) #card .time {
+  padding: 0;
+}
+#game.in-play:not(:has(#talk:not([hidden]))) #card .time .action {
+  margin-right: 8px;
+}
+#game.in-play:not(:has(#talk:not([hidden]))) #card .time .action:last-child {
+  margin-right: 0;
+}
+/* The drawn keys are faint, cream on a light wash; the pointer lights them like any button. */
+#game.in-play:not(:has(#talk:not([hidden]))) #card .time .action:not(:hover) {
+  background: var(--clock-key);
+  color: var(--cream);
+}
+
+/* ---- Government screen ---- */
+#sheet-body:has(> .government-screen),
+#sheet-body:has(> .gov-roster-page),
+#sheet-body:has(> .gov-rollcall-page) {
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+#sheet-body:has(> .government-screen) {
+  overflow: visible;
+}
+#sheet-body:has(> .government-screen .gov-dev-wrap) {
+  overflow-y: auto;
+}
+.government-screen {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  max-width: 1252px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.gov-bands {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+}
+.gov-band {
+  display: grid;
+  grid-template-columns: var(--section-name-w) minmax(0, 1fr);
+  background: var(--section-fill);
+  border-radius: var(--section-radius);
+  overflow: hidden;
+  min-width: 0;
+}
+.gov-band-head {
+  background: var(--section-name-fill);
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 3px;
+  min-width: 0;
+}
+.gov-band-title {
+  margin: 0;
+  font: 700 var(--t-h3) / 1.18 var(--ui);
+  color: var(--cream);
+  overflow-wrap: anywhere;
+}
+.gov-band-chamber .gov-band-head {
+  padding: 10px 14px;
+}
+.gov-band-chamber .gov-band-title {
+  font-size: 0.92em;
+  line-height: 1.14;
+}
+.gov-band-sub {
+  margin: 0;
+  font: 500 var(--t-label) / 1.25 var(--ui);
+  font-size: 0.92em;
+  color: var(--muted);
+}
+.gov-band-note {
+  margin: 2px 0 0;
+  font: 400 var(--t-label) / 1.25 var(--ui);
+  font-size: 0.84em;
+  color: var(--muted);
+}
+.gov-band-body {
+  min-width: 0;
+  padding: 8px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Band heights calibrated to 1440x900 (exec 172, council 178, chamber 136, votes 140, upcoming 136). */
+.gov-band-exec {
+  height: 172px;
+}
+.gov-band-exec .gov-band-body {
+  padding: 0 16px 0 6px;
+  justify-content: stretch;
+}
+.gov-band-council {
+  height: 178px;
+}
+.gov-band-chamber {
+  height: 136px;
+}
+.gov-band-votes {
+  height: 140px;
+}
+.gov-band-votes .gov-band-body {
+  padding: 6px 16px;
+}
+.gov-band-upcoming {
+  height: 136px;
+}
+
+/* Band 1: Chief executive layout (bust center x422, bio from x516, positions from x802, optional VP right). */
+.gov-exec-grid {
+  display: grid;
+  grid-template-columns: 158px 282px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  height: 100%;
+  min-width: 0;
+}
+.gov-band-exec.has-vp .gov-exec-grid {
+  grid-template-columns: 158px 272px minmax(0, 1fr) 212px;
+}
+#sheet-body .gov-exec-bust {
+  width: 152px;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  cursor: pointer;
+}
+#sheet-body .gov-exec-bust:hover,
+#sheet-body .gov-exec-bust:focus-visible {
+  background: var(--pick-hover);
+}
+.gov-exec-bust .mxglow,
+.gov-exec-bust .mxbust {
+  max-height: 100%;
+}
+.gov-exec-bio {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding-block: 10px;
+}
+.gov-exec-name-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0;
+  font: 700 var(--t-h3) / 1.15 var(--name);
+  color: var(--cream);
+}
+.gov-exec-name-row .nm {
+  font: 700 var(--t-h3) / 1.15 var(--name);
+  color: var(--cream);
+  cursor: pointer;
+}
+.gov-exec-name-row .nm:hover,
+.gov-exec-name-row .nm:focus-visible {
+  color: var(--gold);
+}
+.gov-exec-age {
+  font: 500 var(--t-read) / 1.2 var(--ui);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.gov-exec-party {
+  margin: 0;
+  font: 700 var(--t-ui) / 1.2 var(--ui);
+  color: var(--party, var(--muted));
+}
+.gov-exec-meta {
+  margin: 0;
+  font: 400 var(--t-label) / 1.25 var(--ui);
+  font-size: 0.88em;
+  color: var(--muted);
+}
+.gov-exec-meta .nm {
+  color: var(--cream);
+  font-weight: 600;
+  cursor: pointer;
+}
+.gov-exec-positions {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  padding-block: 10px;
+}
+.gov-subhead {
+  margin: 0;
+  font: 700 var(--t-label) / 1.2 var(--ui);
+  font-size: 0.84em;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+}
+.gov-pos-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.gov-pos-item {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+  font: 400 var(--t-label) / 1.25 var(--ui);
+  font-size: 0.88em;
+}
+.gov-pos-side {
+  font-weight: 700;
+  font-size: 0.88em;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.gov-pos-side.for {
+  color: var(--signal-yes);
+}
+.gov-pos-side.against {
+  color: var(--signal-no);
+}
+.gov-pos-text {
+  color: var(--cream);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.gov-exec-vp {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+  height: 100%;
+  padding-block: 8px;
+  border-left: 1px solid var(--control-fill);
+  padding-left: 12px;
+}
+#sheet-body .gov-vp-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  height: auto;
+  padding: 6px 8px;
+  text-align: center;
+}
+.gov-vp-card .crop {
+  width: 82px;
+  height: 82px;
+}
+.gov-vp-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  min-width: 0;
+}
+.gov-vp-role {
+  font: 600 var(--t-label) / 1.15 var(--ui);
+  font-size: 0.78em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gold);
+}
+#sheet-body .gov-vp-card .member-name {
+  font: 700 var(--t-ui) / 1.2 var(--ui);
+  font-size: 0.92em;
+  color: var(--cream);
+}
+
+/* Band 2 (Town/County): Council / Board lined-up busts and names */
+.gov-council-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 6px;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+#sheet-body .gov-council-member {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: auto;
+  padding: 4px 4px;
+  text-align: center;
+  min-width: 0;
+}
+.gov-council-member .crop {
+  width: 84px;
+  height: 84px;
+  flex: none;
+}
+#sheet-body .gov-council-member .member-name {
+  font: 700 var(--t-label) / 1.12 var(--ui);
+  font-size: 0.86em;
+  color: var(--cream);
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+#sheet-body .gov-council-member .member-line {
+  font: 400 var(--t-label) / 1.12 var(--ui);
+  font-size: 0.76em;
+  color: var(--muted);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* See all button inside dark band header */
+#sheet-body .gov-see-all {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 4px 11px;
+  font: 600 var(--t-label) / 1.2 var(--ui);
+  font-size: 0.84em;
+  color: var(--cream);
+  background: var(--control-fill);
+  border-radius: var(--control-radius);
+}
+#sheet-body .gov-see-all:hover,
+#sheet-body .gov-see-all:focus-visible {
+  background: var(--pick-on);
+  color: var(--pick-ink);
+}
+
+/* Band 2 & 3 (State/Federal): Chambers */
+.gov-chamber-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(210px, 0.95fr) minmax(
+      300px,
+      1.5fr
+    );
+  gap: 12px;
+  align-items: center;
+  height: 100%;
+  min-width: 0;
+}
+.gov-chamber-seats {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.gov-chamber-seats .seat-numbers {
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.gov-chamber-leader,
+.gov-chamber-reps {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.gov-chamber-reps.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+#sheet-body .gov-chamber-person {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: auto;
+  padding: 6px 8px;
+  min-width: 0;
+}
+.gov-chamber-person .crop {
+  width: 74px;
+  height: 74px;
+}
+.gov-person-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.gov-person-role {
+  font: 600 var(--t-label) / 1.15 var(--ui);
+  font-size: 0.78em;
+  color: var(--gold);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#sheet-body .gov-chamber-person .member-name {
+  font: 700 var(--t-ui) / 1.2 var(--ui);
+  font-size: 0.94em;
+  color: var(--cream);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Band 3 (Town) / Band 4 (State/Federal): Recent votes (3 compact rows, full readable titles) */
+.gov-votes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+}
+.gov-vote-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1.1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 1px 0;
+}
+.gov-vote-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+.gov-vote-title {
+  font: 600 var(--t-ui) / 1.18 var(--ui);
+  font-size: 0.9em;
+  color: var(--cream);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gov-vote-date {
+  font: 400 var(--t-label) / 1.12 var(--ui);
+  font-size: 0.76em;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gov-vote-result {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  min-width: 0;
+  text-align: right;
+}
+.gov-vote-verdict {
+  font: 600 var(--t-label) / 1.2 var(--ui);
+  font-size: 0.86em;
+  white-space: nowrap;
+}
+.gov-vote-verdict.passed {
+  color: var(--signal-yes);
+}
+.gov-vote-verdict.failed {
+  color: var(--signal-no);
+}
+.gov-vote-note {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font: 400 var(--t-label) / 1.2 var(--ui);
+  font-size: 0.8em;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.gov-own-vote.yes {
+  color: var(--signal-yes);
+}
+.gov-own-vote.no {
+  color: var(--signal-no);
+}
+#sheet-body .gov-vote-open {
+  flex: none;
+  margin: 0;
+  padding: 3px 10px;
+  font: 600 var(--t-label) / 1.15 var(--ui);
+  font-size: 0.8em;
+  color: var(--cream);
+  background: var(--control-fill);
+  border-radius: var(--control-radius);
+  white-space: nowrap;
+}
+#sheet-body .gov-vote-open:hover,
+#sheet-body .gov-vote-open:focus-visible {
+  background: var(--pick-on);
+  color: var(--pick-ink);
+}
+.gov-vote-spacer {
+  display: inline-block;
+  width: 1px;
+}
+
+/* Band 4 (Town/County): Upcoming (next dates left, bills up right) */
+.gov-upcoming-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  width: 100%;
+  min-width: 0;
+}
+.gov-upcoming-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.gov-upcoming-row {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  font: 500 var(--t-ui) / 1.25 var(--ui);
+  font-size: 0.92em;
+  min-width: 0;
+  text-align: left;
+}
+#sheet-body .gov-upcoming-row.openable {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  width: 100%;
+  margin: 0;
+  padding: 2px 6px;
+  background: transparent;
+  border-radius: var(--control-radius);
+}
+#sheet-body .gov-upcoming-row.openable:hover,
+#sheet-body .gov-upcoming-row.openable:focus-visible {
+  background: var(--pick-hover);
+}
+.gov-upcoming-when {
+  font-weight: 700;
+  color: var(--gold);
+  white-space: nowrap;
+}
+.gov-upcoming-text {
+  color: var(--cream);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gov-empty-note {
+  margin: 0;
+  font: italic 400 var(--t-ui) / 1.3 var(--speech);
+  color: var(--muted);
+}
+.gov-empty-plate {
+  padding: 12px 0;
+}
+
+/* Bottom area tabs (y756 local, y714 state/federal) */
+.gov-area-tabs {
+  flex: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 40px;
+}
+#sheet-body .gov-area-tab {
+  min-height: 38px;
+  padding: 6px 16px;
+  margin: 0;
+  font: 600 var(--t-ui) / 1.2 var(--ui);
+  font-size: 0.94em;
+  border-radius: var(--control-radius);
+}
+.gov-area-tabs .choice-menu.gov-area-other {
+  margin: 0;
+}
+#sheet-body .gov-area-other .choice-trigger {
+  min-height: 38px;
+  padding: 6px 14px;
+  margin: 0;
+  font: 600 var(--t-ui) / 1.2 var(--ui);
+  font-size: 0.94em;
+  border-radius: var(--control-radius);
+}
+#sheet-body .gov-area-other.on .choice-trigger {
+  background: var(--pick-on);
+  color: var(--pick-ink);
+}
+
+/* Inside pages: See all roster & How they voted roll call */
+.gov-roster-page,
+.gov-rollcall-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+.gov-roster-host,
+.gov-roster-page .members-pager {
+  width: 100%;
+}
+.gov-roster-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.gov-dev-wrap {
+  margin-top: 8px;
+}
+
+/* Responsive adjustments for 1280x720 and shorter/narrower windows without breaking 1440x900 or 3440x1440 */
+@media (max-width: 1360px) {
+  .gov-band {
+    grid-template-columns: calc(var(--section-name-w) - 36px) minmax(0, 1fr);
+  }
+  .gov-exec-grid {
+    grid-template-columns: 128px 236px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .gov-band-exec.has-vp .gov-exec-grid {
+    grid-template-columns: 128px 214px minmax(0, 1fr) 172px;
+  }
+  #sheet-body .gov-exec-bust {
+    width: 124px;
+  }
+  .gov-chamber-grid {
+    grid-template-columns: minmax(170px, 0.9fr) minmax(170px, 0.85fr) minmax(
+        240px,
+        1.45fr
+      );
+    gap: 8px;
+  }
+  #sheet-body .gov-chamber-person {
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 6px;
+  }
+  .gov-chamber-person .crop {
+    width: 56px;
+    height: 56px;
+  }
+}
+@media (max-height: 780px) {
+  .government-screen {
+    gap: 6px;
+  }
+  .gov-bands {
+    gap: 4px;
+  }
+  .gov-band-exec {
+    height: 138px;
+  }
+  .gov-band-council {
+    height: 142px;
+  }
+  .gov-band-chamber {
+    height: 112px;
+  }
+  .gov-band-votes {
+    height: 116px;
+  }
+  .gov-band-upcoming {
+    height: 108px;
+  }
+  .gov-band-head {
+    padding: 8px 12px;
+  }
+  .gov-band-body {
+    padding: 4px 12px;
+  }
+  .gov-council-member .crop {
+    width: 64px;
+    height: 64px;
+  }
+  .gov-vp-card .crop {
+    width: 62px;
+    height: 62px;
+  }
+  .gov-area-tabs {
+    min-height: 34px;
+  }
+  #sheet-body .gov-area-tab,
+  #sheet-body .gov-area-other .choice-trigger {
+    min-height: 32px;
+    padding: 4px 12px;
+  }
+}
+
+/* ---- People (the approved drawing): you in the middle, a line to everyone ---- */
+/* The map takes the whole panel, as drawn. */
+#sheet-body:has(> .people-map) {
+  width: 100%;
+  max-width: none;
+  overflow: hidden;
+}
+.people-map {
+  height: calc(var(--vh) - 210px);
+  position: relative;
+  width: 100%;
+  font-family: var(--ui);
+}
+.people-chips {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+#sheet-body .people-chip {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+}
+#sheet-body .people-chip[aria-pressed="true"] {
+  background: var(--pick-on);
+  color: var(--pick-ink);
+}
+.people-mark {
+  width: 20px;
+  border-top: 4px solid var(--people-color);
+}
+.people-mark.people-home {
+  border-top-style: dashed;
+}
+.people-home {
+  --people-color: var(--people-home);
+}
+.people-family {
+  --people-color: var(--people-family);
+}
+.people-work {
+  --people-color: var(--people-work);
+}
+.people-town {
+  --people-color: var(--people-town);
+}
+.people-stage {
+  position: relative;
+}
+.people-stage > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.people-line {
+  stroke: var(--people-color);
+  stroke-width: 2.5px;
+  stroke-opacity: 0.8;
+  vector-effect: non-scaling-stroke;
+}
+.people-line.people-home {
+  stroke-dasharray: 9 8;
+}
+.people-stage > svg.lit .people-line:not(.on) {
+  stroke-opacity: 0.38;
+}
+.people-line.on {
+  stroke-width: 4px;
+  stroke-opacity: 1;
+}
+#sheet-body .people-stage .person-node {
+  position: absolute;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  white-space: normal;
+  text-align: center;
+  text-wrap: balance;
+}
+#sheet-body .people-stage .person-node.people-node {
+  width: max-content;
+  max-width: 13.6%;
+}
+.people-stage .person-node b {
+  font: 500 calc(var(--people-name-size) * var(--people-scale)) / 1.2 var(--ui);
+  color: var(--cream);
+}
+.people-stage .person-node i {
+  font: 400 calc(var(--people-line-size) * var(--people-scale)) / 1.22 var(--ui);
+  color: var(--people-color);
+}
+.people-stage .people-me b {
+  font:
+    800 calc(var(--people-me-size) * var(--people-scale)) / 1.3 "Cinzel",
+    serif;
+  text-transform: uppercase;
+}
+.people-search {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 250px;
 }

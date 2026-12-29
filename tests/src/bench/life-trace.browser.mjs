@@ -2,7 +2,7 @@
 // Dev mode: a sentence of a life story opens its record in the Trace (pool item
 // life-sentences-open-the-trace-in-dev-mode). Run against the bench (npm run bench) at 1440x900
 // in a place drawn from all 56; the run prints its seed and place. Three sentences of My life
-// ("Your life") open the Trace with dev mode on, and none takes a click with dev mode off.
+// ("My life") open the Trace with dev mode on, and none takes a click with dev mode off.
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { startLife } from "../../support/start-life.mjs";
@@ -19,10 +19,10 @@ const setDev = (on) =>
     document.body.classList.toggle("dev", value);
   }, on);
 
-/** Opens the first dock menu ("You") and its "Your life" tab. */
+/** Opens the first dock menu ("You") and its "My life" tab. */
 async function openMyLife() {
   await page.locator("#dock button").first().click();
-  await page.locator("#sheet button", { hasText: "Your life" }).first().click();
+  await page.locator("#sheet button", { hasText: "My life" }).first().click();
 }
 
 try {

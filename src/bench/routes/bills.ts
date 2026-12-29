@@ -4,6 +4,7 @@ import {
   billStage,
   billPageView,
   followedBills,
+  billsAbout,
   staffRedraft,
   keepStaffRedraft,
   moveOwnAmendment,
@@ -63,6 +64,22 @@ export const billsRoutes: readonly Route[] = [
         billPageView(
           requireCore(),
           url.searchParams.get("billId") ?? "",
+          state.player?.personId,
+        ),
+      );
+      return;
+    },
+  },
+  // The bills that would change one law, for the Issues page.
+  {
+    match: ({ request, url }) =>
+      request.method === "GET" && url.pathname === "/api/bills/about",
+    run: async ({ url, send }) => {
+      send(
+        200,
+        billsAbout(
+          requireCore(),
+          url.searchParams.get("series") ?? "",
           state.player?.personId,
         ),
       );

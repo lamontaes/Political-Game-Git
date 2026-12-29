@@ -10,6 +10,9 @@ import { coreAPI } from "../../../src/core2/state";
 import type { FilingRow } from "../../../src/core2/modules/elections";
 import {
   CAMPAIGNS_MODULE_ID,
+  CANVASS_MESSAGE_KIND,
+  campaignFor,
+  type MessageRow,
   type CauseRow,
 } from "../../../src/core2/modules/campaigns";
 import {
@@ -124,10 +127,25 @@ describe("the campaign board's log", () => {
     expect(afterOne.length, where).toBeGreaterThan(0);
     const doors = afterOne.find((e) => e.date === first && e.act === "door");
     expect(doors, `${where}: ${JSON.stringify(afterOne)}`).toBeTruthy();
-    // The line is the record: the people the door rows name, each once.
-    expect(doors!.reached, where).toBe(
-      new Set(rows.filter((r) => r.act === "door").map((r) => r.voterId)).size,
+    const campaignId = campaignFor(api, filingId).id;
+    const unnamed = (
+      api
+        .moduleState(CAMPAIGNS_MODULE_ID)
+        .table("messages")
+        .query("byContest", [race.contestId]) as unknown as MessageRow[]
+    )
+      .filter(
+        (m) =>
+          m.kind === CANVASS_MESSAGE_KIND &&
+          m.candidateId === playerId &&
+          m.date === first &&
+          m.id.startsWith(`${CANVASS_MESSAGE_KIND}:${campaignId}:${first}:`),
+      )
+      .reduce((sum, m) => sum + (m.countedWitnesses ?? 0), 0);
+    const named = new Set(
+      rows.filter((r) => r.act === "door").map((r) => r.voterId),
     );
+    expect(doors!.reached, where).toBe(named.size + unnamed);
 
     // An endorsement ask is a line too: who was asked and how many said yes, from the endorsement rows.
     campaignAct(core, playerId, { filingId, kind: "endorsement" });

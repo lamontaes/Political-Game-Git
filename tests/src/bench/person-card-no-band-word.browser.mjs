@@ -9,6 +9,12 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { playOpening } from "../../support/start-life.mjs";
+import {
+  closeCard,
+  faces,
+  openCard,
+  openPeople,
+} from "../../support/people-map.mjs";
 
 const BANDS =
   /barely know|know each other|are friendly|are close|very close|grew closer|drifted apart|grew apart/i;
@@ -84,28 +90,21 @@ try {
     await page.waitForTimeout(800);
   }
   console.log("Clock:", await page.locator("#card-clock").innerText());
-  await page
-    .locator('#rings [data-tab="people"]')
-    .first()
-    .evaluate((e) => e.click());
-  await page.locator(".roster-screen.people .roster-row").first().waitFor();
+  await openPeople(page);
   await page.waitForTimeout(1500);
   const tieCard = lastCard;
   console.log(
     `Ties on the card: ${tieCard?.ties?.length ?? "n/a"}, with a last change: ${tieCard?.ties?.filter((t) => t.latestChange).length ?? "n/a"}`,
   );
-  const rows = page.locator(".roster-screen.people .roster-row");
-  const count = await rows.count();
+  const count = await faces(page).count();
   const cards = [];
   for (let n = 0; n < count; n += 1) {
-    await rows.nth(n).click();
-    await page.waitForTimeout(700);
-    const card = await page.locator(".roster-screen.people").innerText();
+    const face = (await faces(page).nth(n).innerText()).replace(/\s+/g, " ");
+    await openCard(page, n);
+    const card = await page.locator("#person").innerText();
     assert.doesNotMatch(card, BANDS, `a band word on card ${n + 1}`);
-    cards.push({
-      row: (await rows.nth(n).innerText()).replace(/\s+/g, " "),
-      text: card,
-    });
+    cards.push({ row: face, text: card });
+    await closeCard(page);
   }
   const kin = cards.find((c) =>
     /mother|father|sister|brother|daughter|son|wife|husband/i.test(c.row),

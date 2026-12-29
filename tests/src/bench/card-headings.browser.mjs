@@ -6,6 +6,12 @@ import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
 import { playOpening } from "../../support/start-life.mjs";
+import {
+  closeCard,
+  faces,
+  openCard,
+  openPeople,
+} from "../../support/people-map.mjs";
 const SHOTS = process.env.SHOTS_DIR;
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 const browser = await chromium.launch({
@@ -57,28 +63,18 @@ try {
     } else if (!(await page.locator("#week").isDisabled())) break;
     await page.waitForTimeout(800);
   }
-  await page
-    .locator('#rings [data-tab="people"]')
-    .first()
-    .evaluate((e) => e.click());
-  await page.locator(".roster-screen.people .roster-row").first().waitFor();
+  await openPeople(page);
   await page.waitForTimeout(1500);
-  const count = await page.locator(".roster-screen.people .roster-row").count();
+  const count = await faces(page).count();
   for (let n = 0; n < count; n += 1) {
-    // The card sits beside the roster: pick each person in turn.
-    await page.locator(".roster-screen.people .roster-row").nth(n).click();
-    await page
-      .locator(".roster-screen.people .roster-page .strip-screen")
-      .waitFor();
-    await page.waitForTimeout(800);
+    // Each face opens that person's card.
+    await openCard(page, n);
     const found = await page.evaluate(() => ({
       name: document
-        .querySelector(".roster-screen.people .roster-page .strip-name")
+        .querySelector("#person-facts .strip-name")
         .textContent.trim(),
       // A strip with nothing under it is an empty heading.
-      empty: [
-        ...document.querySelectorAll(".roster-screen.people .roster-page .sec"),
-      ]
+      empty: [...document.querySelectorAll("#person-facts .sec")]
         .filter((sec) => !sec.querySelector(".secbody")?.textContent.trim())
         .map((sec) => sec.querySelector(".sechead")?.textContent.trim()),
     }));
@@ -90,6 +86,7 @@ try {
     );
     if (SHOTS && n === 0)
       await page.screenshot({ path: `${SHOTS}/card-1.png` });
+    await closeCard(page);
   }
   assert.deepEqual(errors, [], "page errors");
   console.log("ok: no empty heading on any card");

@@ -39,6 +39,8 @@ export async function giveSpeechPage(ctx, { race, venues, aside }) {
   const offered = standsSet(race).filter(
     ({ stand }) => !written || written.questions.includes(stand.question),
   );
+  if (!offered.length || !(written?.venues ?? venues)?.length)
+    return ctx.backToCampaign(filingId);
   const about = pickOne(
     offered.map(({ stand, position }) => ({
       value: stand.question,
@@ -59,19 +61,21 @@ export async function giveSpeechPage(ctx, { race, venues, aside }) {
   });
   give.dataset.testid = "speech-give";
   give.addEventListener("click", async () => {
+    if (give.disabled) return;
     give.disabled = true;
     let result;
     try {
       result = await ctx.post(
         `/api/campaign/speech?${new URLSearchParams({ filingId, question: about.chosen(), venue: where.chosen(), page: written ? "B008c-square-v2" : "B008c-square-v3" })}`,
       );
-    } finally {
+    } catch (error) {
       give.disabled = false;
+      throw error;
     }
     ctx.campaignFrom = filingId;
     ctx.campaignResult = [
       ctx.controls.campaignBoard.speech,
-      ...(result.reached
+      ...(Number.isFinite(result.reached)
         ? [ctx.controls.campaignResults.reached.replace("{n}", result.reached)]
         : []),
     ].join(" · ");
@@ -84,7 +88,9 @@ export async function giveSpeechPage(ctx, { race, venues, aside }) {
   await ctx.openInsidePage({
     title: ctx.controls.campaignBoard.speech,
     aside,
-    back: () => ctx.backToCampaign(filingId),
+    back: () => {
+      if (!give.disabled) return ctx.backToCampaign(filingId);
+    },
     build: async () => [
       el(
         "div",

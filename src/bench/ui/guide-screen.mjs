@@ -3,7 +3,7 @@
 // under that, and the groups along the foot. The words, their groups and what they mean are the
 // glossary's records; the screen hands them in.
 import { el } from "./dom.mjs";
-import { face as drawFace } from "./face.mjs";
+import { personCard } from "./person-card.mjs";
 import { makeButton } from "./button.mjs";
 import { searchBox } from "./fields.mjs";
 
@@ -85,21 +85,7 @@ export function guideScreen({
               el("h3", {
                 textContent: labels.inPlace.replace("{place}", place),
               }),
-              (() => {
-                const b = press("", "guide-holder", here.onOpen);
-                const picture = drawFace(here.face, { shape: "bust-small" });
-                picture.classList.add("guide-face");
-                b.append(
-                  picture,
-                  el(
-                    "span",
-                    {},
-                    el("b", { textContent: here.name }),
-                    el("i", { textContent: here.line }),
-                  ),
-                );
-                return b;
-              })(),
+              personCard(here, { layout: "holder" }),
             ),
           ]
         : []),
