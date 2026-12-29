@@ -17,3 +17,18 @@ export function campaignRow(title, note, ...nodes) {
     el("div", { className: "campaign-row-body" }, ...nodes),
   );
 }
+
+/** The last row: its name over the first panel, and a second panel beside it. */
+export function nextRow(title, first, second) {
+  return el(
+    "section",
+    { className: "campaign-row campaign-next" },
+    el(
+      "header",
+      { className: "campaign-row-name" },
+      el("h3", { textContent: title }),
+    ),
+    el("div", { className: "campaign-row-body" }, first),
+    second,
+  );
+}
