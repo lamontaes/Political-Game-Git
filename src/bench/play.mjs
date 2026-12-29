@@ -7225,7 +7225,9 @@ async function refreshTitle() {
   show("front-continue", Boolean(titleLife));
   show("front-saves", titleSaves.length > 0);
   $("front-name").textContent = titleLife?.name ?? "";
-  $("front-place").textContent = titleLife?.placeName ?? "";
+  // As drawn: what they hold, or where they live when they hold nothing.
+  $("front-place").textContent =
+    titleLife?.office ?? titleLife?.placeName ?? "";
   void controlsReady.then(() => {
     $("front-continue").textContent = controls.title.keepPlaying;
   });

@@ -83,7 +83,8 @@ function columnBust(record, alt, column) {
  */
 const CROPS = {
   head: { share: 0.5, top: 0.2 },
-  chest: { share: 0.3, top: 0.1 },
+  // A top alone: the head sits above the tile, so the picture is the shoulders and the clothes.
+  chest: { share: 0.46, top: -0.6 },
   // A member in a list: the head and the shoulders to the upper chest, the foot fading out in CSS.
   "bust-small": { share: 0.4, top: 0.04 },
 };

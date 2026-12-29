@@ -140,27 +140,27 @@ describe("the New game creator", () => {
     const henley = { ...hers, top: "henley", topColor: "green" };
     expect(tabbed(henley, "female")).toEqual([
       "Skin",
-      "Head",
+      "Face",
       "Hair",
       "Hair color",
       "everyday: Top",
-      "everyday: Top color",
+      "everyday: Color",
       "formal: Shirt",
       "formal: Jacket",
     ]);
     // A top painted in one color has no color row.
     expect(
       tabbed({ ...hers, top: "denim", topColor: undefined }, "female"),
-    ).not.toContain("everyday: Top color");
+    ).not.toContain("everyday: Color");
     const his = drawnAppearance("male", "seed", 0);
     expect(tabbed(his, "male")).toEqual([
       "Skin",
-      "Head",
+      "Face",
       "Hair",
       "Hair color",
-      "Facial hair",
+      "Beard",
       "everyday: Top",
-      "everyday: Top color",
+      "everyday: Color",
       "formal: Shirt",
       "formal: Tie",
       "formal: Jacket",
@@ -184,7 +184,7 @@ describe("the New game creator", () => {
     expect(steps(his, "hair-color", choices.hairColor.length).seen.size).toBe(
       choices.hairColor.length,
     );
-    // Facial hair: none, then each style.
+    // Beard: none, then each style.
     const faces = steps(his, "face", choices.face.length + 1);
     expect(faces.seen.size).toBe(choices.face.length + 1);
     expect(faces.seen.has("None")).toBe(true);
