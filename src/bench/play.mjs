@@ -1654,6 +1654,8 @@ function folderOr(panel) {
 /** Each morning the President has something waiting, the folder is on the desk. */
 async function offerFolder() {
   const minute = clockAt?.minuteOfDay ?? me.minuteOfDay ?? 0;
+  // A stop's own panel comes first; the folder never opens over it.
+  if (packet?.kind === "stop") return;
   if (!$("folder").hidden || minute >= 12 * 60) return;
   const folder = await api("/api/office/morning");
   if (folder.pages.length && folder.date !== folderShut) await atFolder(folder);
