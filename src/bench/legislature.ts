@@ -1313,7 +1313,8 @@ export function seatAskOptions(
       key: row.key,
       name: personName(core, row.key),
       party: body.members.find((m) => m.key === row.key)?.party ?? null,
-      likely: index === 0,
+      // Marked only when the engine's ranking puts one member ahead.
+      likely: index === 0 && row.total > (ranked[1]?.total ?? -Infinity),
     })),
   };
 }

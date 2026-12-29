@@ -8096,6 +8096,49 @@ body.color-blind .meeting-member.vote-abstain {
   }
 }
 
+/* ---- Who carries an executive's bill (ui/ask-member.mjs) ---- */
+.ask-member h3 {
+  margin: 0 0 12px;
+  font: 600 var(--t-h3) var(--ui);
+  color: var(--cream);
+}
+.ask-people {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 10px 14px;
+  max-height: calc(var(--vh) - 260px);
+  overflow-y: auto;
+}
+#sheet-body .ask-person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  width: 140px;
+  height: auto;
+  margin: 0;
+  padding: 8px 4px;
+  text-align: center;
+  font: var(--t-read) var(--ui);
+}
+.ask-person strong {
+  font-weight: 600;
+}
+.ask-person span {
+  font: var(--t-label) var(--ui);
+  color: var(--gold);
+}
+.ask-person:hover span {
+  color: inherit;
+}
+.ask-person .headshot {
+  width: 72px;
+  height: 72px;
+  flex: none;
+}
+
 /* ---- Saved games (ui/saves-screen.mjs) ---- */
 #game:has(#sheet.options-sheet:not([hidden]))
   :is(#front, #front-continue-bust) {

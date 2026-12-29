@@ -6,6 +6,7 @@ import { stripSection, stripBoard, deskBill, deskTitle } from "./strips.mjs";
 import { makeButton } from "./button.mjs";
 import { dateWords, moneyWords } from "../../english/plain-words.mjs";
 import { draftCard } from "./draft-card.mjs";
+import { askMember } from "./ask-member.mjs";
 import { cap } from "./bill-start-screen.mjs";
 import { billStartScreen } from "./bill-start-screen.mjs";
 import { officeToDo, yourOffice } from "./your-office.mjs";
@@ -108,28 +109,31 @@ function seatActions(ctx) {
   };
   // Who to ask to carry an executive's bill: the members, likeliest yes first and marked; a press
   // asks that member (`/api/seat/act` with `memberId`).
+  const memberRows = async (body) => {
+    const level = ["state", "federal"].includes(body.level)
+      ? body.level
+      : "local";
+    const rows = await ctx.api(
+      "/api/government/bodies?" +
+        new URLSearchParams({ id: ctx.me.id, level, state: "" }),
+    );
+    return rows.legislative.find((row) => row.officeId === body.officeId);
+  };
   const chooseMember = async (body, params) => {
     const options = await ctx.api(
       `/api/seat/ask-options?${new URLSearchParams(params)}`,
     );
+    const rows = await memberRows(body);
+    // The panel ends under the members.
+    ctx.$("sheet").classList.add("hugs");
     ctx.$("sheet-body").replaceChildren(
-      plate(
-        null,
-        line(ctx.controls.seat.askWho),
-        ...options.members.map((member) => {
-          const pick = makeButton({
-            className: "action",
-            textContent: member.likely
-              ? `${member.name} · ${ctx.controls.seat.askLikely}`
-              : member.name,
-          });
-          pick.dataset.act = "ask-member";
-          pick.addEventListener("click", () =>
-            act({ ...params, memberId: member.key }),
-          );
-          return pick;
-        }),
-      ),
+      askMember({
+        words: ctx.controls.seat.askWho,
+        likelyWords: ctx.controls.seat.askLikely,
+        members: options.members,
+        faces: new Map((rows?.members ?? []).map((m) => [m.cardId, m.face])),
+        onAsk: (memberId) => act({ ...params, memberId }),
+      }),
     );
   };
   const draftBlock = (body, key) => {
@@ -164,16 +168,7 @@ function seatActions(ctx) {
     return draftCard({
       item: law,
       money: ctx.roundedMoney,
-      roster: async () => {
-        const level = ["state", "federal"].includes(body.level)
-          ? body.level
-          : "local";
-        const rows = await ctx.api(
-          "/api/government/bodies?" +
-            new URLSearchParams({ id: ctx.me.id, level, state: "" }),
-        );
-        return rows.legislative.find((row) => row.officeId === body.officeId);
-      },
+      roster: () => memberRows(body),
       preview: (value) =>
         ctx.api(
           "/api/seat/words?" +
