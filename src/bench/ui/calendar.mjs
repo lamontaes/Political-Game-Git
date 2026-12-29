@@ -23,6 +23,7 @@ const dayIcon = (kind) =>
     "filing-deadline": "deadline",
     primary: "election",
     election: "election",
+    "takes-office": "election",
     holiday: "meeting",
   })[kind] ?? "meeting";
 
@@ -33,7 +34,7 @@ const GROUPS = [
   { key: "duty", kinds: ["duty"] },
   { key: "birthday", kinds: ["birthday", "your-birthday"] },
   { key: "deadline", kinds: ["filing-opens", "filing-deadline"] },
-  { key: "election", kinds: ["primary", "election"] },
+  { key: "election", kinds: ["primary", "election", "takes-office"] },
   { key: "meeting", kinds: ["meeting"] },
   { key: "holiday", kinds: ["holiday"] },
 ];

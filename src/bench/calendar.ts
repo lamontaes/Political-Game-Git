@@ -29,6 +29,8 @@ import {
   type FilingRow,
 } from "../core2/modules/elections";
 import controls from "./data/controls.json" with { type: "json" };
+import { resultOf } from "../core2/modules/voting";
+import { VOTING_MODULE_ID } from "../core2/voting-module-id";
 import type { CoreState, LogRecord } from "../core2/types";
 import { freshSince, storiesHeard } from "../core2/modules/news";
 
@@ -245,6 +247,23 @@ export function calendarItems(
       });
     }
   }
+  // The day an office the person has won begins, from the count's own record:
+  // the office's name on its date. A state's popular vote for President seats
+  // nobody (the electoral college does), so it dates no term.
+  if (core.modules.has(VOTING_MODULE_ID) && core.modules.has(ELECTIONS))
+    for (const contest of allContests(api) as unknown as ContestRow[]) {
+      if (contest.officeId === "office:US:president") continue;
+      const result = resultOf(api, contest.id);
+      if (result?.winnerId !== personId || !inWindow(result.takesOffice))
+        continue;
+      items.push({
+        date: result.takesOffice,
+        kind: "takes-office",
+        line: contest.title,
+        own: true,
+        recordIds: [result.id],
+      });
+    }
   const person = core.people.get(personId);
   // The person's own birthday, beside the family's, first among the day's lines.
   // Only the next one: two of your own birthdays would both sort first.
