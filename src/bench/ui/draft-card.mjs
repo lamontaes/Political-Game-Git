@@ -2,6 +2,7 @@
 import { face } from "./face.mjs";
 import { wholeRowsWithin } from "./pager.mjs";
 import { el } from "./dom.mjs";
+import { signature } from "./signature.mjs";
 import { makeButton } from "./button.mjs";
 import { numberBox } from "./fields.mjs";
 import { datePicker } from "./date-picker.mjs";
@@ -19,6 +20,7 @@ export function draftCard({
   words,
   body,
   sponsor,
+  sponsorId,
   bill,
   roster,
   subjects,
@@ -425,8 +427,7 @@ export function draftCard({
     const note = item.note ? text("p", "draft-note", item.note) : null;
     const byline = box(
       "writing-author",
-      text("strong", "", sponsor),
-      text("span", "", body.byRequest ? words.title : body.title),
+      signature({ id: sponsorId, name: sponsor }, `${sponsor}, ${body.title}`),
     );
     const paper = box(
       "writing-paper",
