@@ -15,6 +15,7 @@ import { keyPeopleOf } from "../core2/modules/people";
 import { faceOf, scenePlace, type PersonFace } from "./scene";
 import {
   officeById,
+  whoHolds,
   officesOfState,
   servingTermsOf,
   pastElections,
@@ -22,6 +23,10 @@ import {
   termById,
   townSeats,
 } from "../core2/modules/offices";
+import {
+  officeJobsOf,
+  OFFICE_DAY_MODULE_ID,
+} from "../core2/modules/office-day";
 import { choosesPresident, parsePlatform } from "../core2/modules/campaigns";
 import { federalOffices } from "../core2/modules/offices";
 import { corePlaceStateIdentities } from "../core2/place-lookup";
@@ -637,7 +642,18 @@ export function localRaces(core: CoreState) {
               "announced",
           )
         : false;
-      const cannotFile = cannotFileFor(api, core.playerId, contest.id);
+      const party = filingPartyFor(api);
+      const checks = core.playerId
+        ? checkEligibility(api, core.playerId, contest.id, party)
+        : [];
+      const cannotFile = cannotFileFor(checks);
+      const holderId = whoHolds(api, contest.seatId)?.personId;
+      const pay =
+        holderId && core.modules.has(OFFICE_DAY_MODULE_ID)
+          ? officeJobsOf(api, holderId).find(
+              (job) => job.seatId === contest.seatId && !job.endedOn,
+            )
+          : undefined;
       return {
         contestId: contest.id,
         title: raceTitle(contest.title, contest.district),
@@ -680,6 +696,16 @@ export function localRaces(core: CoreState) {
         // (the window shows those): the page says it plainly and offers no
         // filing, from the same eligibility check the clerk reads.
         cannotFile,
+        eligibility: checks
+          .filter((c) => c.rule === "minimum-age" || c.rule === "residency")
+          .map(({ rule, required, actual }) => ({ rule, required, actual })),
+        signaturesAsked: petitionNeededHere(
+          api,
+          contest,
+          filingRulesFor(api, contest, side).petition,
+          party,
+        ),
+        annualPayMinor: pay?.annualMinor ?? null,
         // The last election for the seat, from its holder's term record.
         lastTime: lastTimeOf(api, contest.id),
         filers,
@@ -779,7 +805,6 @@ function ofVotingAge(core: CoreState, personId: string): boolean {
 }
 
 /** The rules that stop a filing for reasons about the person, not the calendar. */
-const PERSON_RULES = ["residency", "minimum-age", "district-residency"];
 
 /**
  * Why the player cannot file for a race, as record data (the rule, what it
@@ -787,17 +812,14 @@ const PERSON_RULES = ["residency", "minimum-age", "district-residency"];
  * in the way.
  */
 function cannotFileFor(
-  api: CoreAPI,
-  playerId: string | null | undefined,
-  contestId: string,
+  checks: ReturnType<typeof checkEligibility>,
 ): { rule: string; required: string; actual: string; metOn?: string } | null {
-  if (!playerId) return null;
-  const unmet = checkEligibility(
-    api,
-    playerId,
-    contestId,
-    filingPartyFor(api, playerId),
-  ).find((row) => !row.met && PERSON_RULES.includes(row.rule));
+  const unmet = checks.find(
+    (row) =>
+      !row.met &&
+      row.rule !== "already-filed" &&
+      row.rule !== "filing-deadline",
+  );
   return unmet
     ? {
         rule: unmet.rule,

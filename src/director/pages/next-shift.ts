@@ -15,7 +15,7 @@ type Shift = {
   start: number;
   voice: number;
   choice: string;
-  opening: number;
+  opening?: number;
   used?: boolean;
 };
 const routes: Readonly<Record<string, Readonly<Record<string, number>>>> =
@@ -64,7 +64,34 @@ export function rememberShift(
 ) {
   const opening = routes[key]?.[choice];
   if (!opening) return;
-  const job = pair(moment);
+  reserve(moment, voice, choice, opening);
+}
+
+// A campaign conversation carries the filing as its record. Keep its
+// reservation separate from A002, tied to both jobs and this filing.
+function shiftPair(moment: PageMoment, campaign: boolean) {
+  if (!campaign) return pair(moment);
+  const recordId = moment.core.people.get(moment.playerId)?.jobId;
+  if (!recordId || !moment.recordId) return;
+  const job = pair({ ...moment, recordId });
+  if (job) return { ...job, id: job.id + ":H121:" + moment.recordId };
+}
+
+export function rememberCampaignShift(
+  moment: PageMoment,
+  voice: number,
+  choice: string,
+) {
+  reserve(moment, voice, choice);
+}
+
+function reserve(
+  moment: PageMoment,
+  voice: number,
+  choice: string,
+  opening?: number,
+) {
+  const job = shiftPair(moment, opening === undefined);
   if (!job) return;
   const { api, id, heard, mine, theirs } = job;
   if (heard.get(id)) return;
@@ -81,7 +108,15 @@ export function rememberShift(
         const start = Math.max(own.startMinute, other.startMinute);
         const until = Math.min(own.endMinute, other.endMinute);
         if (start >= until) continue;
-        heard.put({ id, date, start, until, choice, voice, opening });
+        heard.put({
+          id,
+          date,
+          start,
+          until,
+          choice,
+          voice,
+          ...(opening === undefined ? {} : { opening }),
+        });
         return;
       }
     }
@@ -93,19 +128,8 @@ export function nextShift(
   moment: PageMoment,
   voice: number,
 ): PageTalk | undefined {
-  const job = pair(moment);
-  if (!job) return;
-  const row = job.heard.get(job.id) as unknown as Shift | undefined;
-  const { date, minuteOfDay } = moment.at;
-  if (
-    !row ||
-    row.used ||
-    row.date !== date ||
-    row.voice !== voice ||
-    minuteOfDay < row.start ||
-    minuteOfDay >= row.until
-  )
-    return;
+  const row = due(moment, voice, false);
+  if (!row?.opening) return;
   const talk = parts[row.opening];
   const name = moment.core.people.get(moment.playerId)?.givenName;
   if (!talk || !name) return;
@@ -121,8 +145,29 @@ export function nextShift(
     })),
   };
 }
-export function usedShift(moment: PageMoment) {
-  const job = pair(moment);
+
+export function campaignShiftDue(moment: PageMoment, voice: number) {
+  return !!due(moment, voice, true);
+}
+
+function due(moment: PageMoment, voice: number, campaign: boolean) {
+  const job = shiftPair(moment, campaign);
+  if (!job) return;
+  const row = job.heard.get(job.id) as unknown as Shift | undefined;
+  const { date, minuteOfDay } = moment.at;
+  if (
+    !row ||
+    row.used ||
+    row.date !== date ||
+    row.voice !== voice ||
+    minuteOfDay < row.start ||
+    minuteOfDay >= row.until
+  )
+    return;
+  return row;
+}
+export function usedShift(moment: PageMoment, campaign = false) {
+  const job = shiftPair(moment, campaign);
   if (!job) return;
   const row = job.heard.get(job.id);
   if (row) job.heard.put({ ...row, id: job.id, used: true });

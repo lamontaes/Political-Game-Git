@@ -80,7 +80,7 @@ try {
   for (let week = 0; week < 60; week++) {
     const shown = await clockDate();
     // "Monday, January 20, 2025": the date without its weekday.
-    const day = shown.split(", ").slice(1).join(", ");
+    const day = shown.split(", ").slice(1, 3).join(", ");
     const at = new Date(`${day} 12:00 UTC`).toISOString().slice(0, 10);
     if (at >= own.date) {
       assert.equal(at, own.date, `the week ran past the birthday to ${shown}`);

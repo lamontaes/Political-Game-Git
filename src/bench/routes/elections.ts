@@ -1,5 +1,6 @@
 // The elections screen's routes of the play server, moved from handler.ts by scripts/screens/split-routes.mjs.
 import { callOffer, resultCall } from "../result-call";
+import { pastRaces } from "../past-elections";
 import { electionResults } from "../results";
 import {
   electionNight,
@@ -8,12 +9,17 @@ import {
   canvassedRows,
 } from "../election-night";
 import { campaignDay, outingScene } from "../campaign";
-import { backdropFor, scenePlace } from "../scene";
 import { pollingScene } from "../polling";
 import type { Route } from "../session-state";
 import { requireCore, state } from "../session-state";
 
 export const electionsRoutes: readonly Route[] = [
+  {
+    match: ({ request, url }) =>
+      request.method === "GET" && url.pathname === "/api/elections/past",
+    run: async ({ url, send }) =>
+      send(200, pastRaces(requireCore(), url.searchParams.get("id") ?? "")),
+  },
   {
     match: ({ request, url }) =>
       request.method === "GET" && url.pathname === "/api/results",
@@ -81,21 +87,6 @@ export const electionsRoutes: readonly Route[] = [
     run: async ({ send }) => {
       const visit = state.player?.pollingPlace;
       const date = visit?.record.electionDate ?? state.player?.candidateMorning;
-      const player = state.player;
-      // The held morning is a choice of destination. Nobody has arrived
-      // at the polling place, or agreed to accompany the player, yet.
-      const before = () => {
-        if (!date || !visit || !player?.personId) return;
-        const core = requireCore();
-        const { minuteOfDay } = player.morningOn(date);
-        const { place } = scenePlace(
-          core,
-          player.personId,
-          player.packet,
-          minuteOfDay,
-        );
-        return backdropFor(core, place, minuteOfDay, player.personId);
-      };
       send(
         200,
         date && state.player?.personId

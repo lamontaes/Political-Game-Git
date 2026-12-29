@@ -1,4 +1,5 @@
 // The town screen's routes of the play server, moved from handler.ts by scripts/screens/split-routes.mjs.
+import { townNameOf } from "../../core2/place-lookup";
 import { fullName } from "../../english/said-as";
 import { townPlaces, visitPlace } from "../places";
 import { backdropFile, benchScene, faceOf } from "../scene";
@@ -18,7 +19,12 @@ import controls from "../data/controls.json" with { type: "json" };
 import { storyPicture } from "../news-picture";
 import { openingFrames } from "../opening";
 import { knownCard, personCard } from "../card";
-import { personOrFillIn } from "../../core2/state";
+import { coreAPI, personOrFillIn } from "../../core2/state";
+import {
+  outletMedium,
+  outletsHere,
+  printedStoryOf,
+} from "../../core2/modules/press";
 import { openingsView } from "../openings";
 import { makeIsoDate } from "../../core2/kernel/dates";
 import type { Route } from "../session-state";
@@ -31,6 +37,36 @@ import {
   state,
   withTalkable,
 } from "../session-state";
+
+function tvDesk(core: ReturnType<typeof requireCore>) {
+  const api = coreAPI(core);
+  const stations = outletsHere(api).filter(
+    (o) => outletMedium(o.kind) === "television",
+  );
+  return (org: string, storyId?: string) => {
+    const station = stations.find((o) => o.organizationId === org);
+    if (!station) return {};
+    const live = (id: string) => core.people.get(id)?.alive;
+    let id: string | undefined;
+    if (storyId === undefined) {
+      id = station.reporterIds.find(live);
+    } else {
+      // A letter or address can make the speaker someone other than the reporter.
+      const byline = printedStoryOf(api, storyId);
+      if (
+        !byline ||
+        byline.organizationId !== org ||
+        byline.outletId !== station.id
+      )
+        return {};
+      id = byline.reporterId;
+    }
+    const person = id && core.people.get(id);
+    if (!person || !person.alive) return {};
+    const face = faceOf(core, person.id, "tv-news-studio", true);
+    return { presenter: { personId: person.id, name: fullName(person), face } };
+  };
+}
 
 export const townRoutes: readonly Route[] = [
   {
@@ -211,7 +247,15 @@ export const townRoutes: readonly Route[] = [
     match: ({ request, url }) =>
       request.method === "GET" && url.pathname === "/api/news/home",
     run: async ({ url, send }) => {
-      send(200, homePapers(requireCore(), url.searchParams.get("id") ?? ""));
+      const core = requireCore();
+      const desk = tvDesk(core);
+      send(
+        200,
+        homePapers(core, url.searchParams.get("id") ?? "").map((paper) => ({
+          ...paper,
+          ...desk(paper.id),
+        })),
+      );
     },
   },
   {
@@ -253,6 +297,7 @@ export const townRoutes: readonly Route[] = [
       // A public record names who it is about: each fact that is a person
       // or a state.
       const core = requireCore();
+      const desk = tvDesk(core);
       const reader = id ? core.people.get(id) : undefined;
       const stateNames = new Map([
         ...corePlaceStateIdentities().map(
@@ -307,6 +352,7 @@ export const townRoutes: readonly Route[] = [
             ...row,
             ...(Object.keys(names).length ? { names } : {}),
             ...(picture ? { picture } : {}),
+            ...(outlet ? desk(outlet.id, row.id) : {}),
           };
         }),
       );
@@ -362,6 +408,7 @@ export const townRoutes: readonly Route[] = [
       const core = requireCore();
       send(200, {
         ...personCard(core, url.searchParams.get("id") ?? ""),
+        town: townNameOf(core),
         at: state.player?.packet?.at
           ? {
               ...state.player.packet.at,

@@ -1099,6 +1099,21 @@
     "follow": "Follow",
     "unfollow": "Unfollow"
   },
+  "phoneWho": {
+    "title": "Ask for money",
+    "myRelation": "My {relation}",
+    "never": "Never asked",
+    "declined": "Declined",
+    "amountInMonth": "{amount} in {month}",
+    "gaveMe": {
+      "male": "He gave me",
+      "female": "She gave me",
+      "other": "They gave me"
+    },
+    "lastTalked": "The last time we talked",
+    "call": "Call {name}",
+    "more": "More people"
+  },
   "jobs": {
     "work": "Work",
     "pay": "Pay",
@@ -1248,6 +1263,7 @@
     "noLocalGovernment": "This place has no local government of its own; {state} governs it.",
     "stateFilter": "State",
     "ownState": "Your state",
+    "everythingElse": "Everything else",
     "paidOut": "Paid out",
     "seriesNames": {
       "income-tax": "Income tax rate",
@@ -1326,6 +1342,9 @@
     "rollCallOpen": "How they voted"
   },
   "results": {
+    "past": "Past",
+    "winner": "Winner",
+    "myBallot": "I voted for {name}",
     "you": "You",
     "yourRace": "Your race",
     "won": "Won",
@@ -1396,6 +1415,20 @@
     "forOffice": "{name} for {office}"
   },
   "localRaces": {
+    "onBallotDay": "On the ballot {day}",
+    "laterRaces": "Later",
+    "eligibility": "Eligibility",
+    "age": "Age",
+    "home": "Home",
+    "signatures": "Signatures",
+    "filing": "Filing",
+    "fileWith": "File with",
+    "file": "File",
+    "pay": "Pay",
+    "perYear": "{amount} a year",
+    "firstSteps": "First steps",
+    "nextEligible": "Next one I can enter",
+    "lookAtIt": "Look at it",
     "title": "On my ballot",
     "unopposed": "Unopposed",
     "noFilers": "No one has filed",
@@ -1464,6 +1497,18 @@
     "since": "{office} since {year}"
   },
   "budgetStrips": {
+    "shortNames": {
+      "schools": "Schools",
+      "police": "Police",
+      "highways": "Roads",
+      "administration": "Administration",
+      "fire": "Fire",
+      "housing": "Housing",
+      "parks": "Parks",
+      "healthAndHospitals": "Health and hospitals",
+      "higherEducation": "Colleges",
+      "corrections": "Prisons"
+    },
     "departments": "Departments",
     "comingIn": "Coming in",
     "goingOut": "Going out",
@@ -2176,5 +2221,20 @@
     "case": "Casework",
     "speak": "Speech",
     "state-of-the-city": "Yearly address"
+  },
+  "billStart": {
+    "pendingBills": "pending bills",
+    "newBill": "new bill",
+    "currentLawIn": "current law in {place}",
+    "writeBill": "write the bill",
+    "requestedBy": "requested by",
+    "sponsoredBills": "sponsored bills",
+    "withinPower": "within this body's power",
+    "simpleMajority": "simple majority ({needed} of {seats})",
+    "senateCloture": "simple majority to pass; {cloture} of {seats} to end debate",
+    "sectionOne": "1 section",
+    "sectionsMany": "{n} sections",
+    "askedToCarry": "asked to carry",
+    "promised": "promised"
   }
 }

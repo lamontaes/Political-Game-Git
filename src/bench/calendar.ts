@@ -18,6 +18,8 @@ import { snapshotExplicitControlV1 } from "../core2/player-control-state-v1";
 import { coreAPI } from "../core2/state";
 import {
   allContests,
+  checkEligibility,
+  filingPartyFor,
   atLargeGroup,
   filingOf,
   filingOfficeFor,
@@ -146,7 +148,17 @@ export function filingNotices(
     const missed =
       contest.filingDeadline < core.date && contest.electionDate >= core.date;
     // The engine's one bar: open window, the player may file, nobody has filed for them yet.
-    if (!missed && playerFilingBar(api, contest.id) !== null) continue;
+    if (
+      !missed &&
+      (playerFilingBar(api, contest.id) !== null ||
+        !checkEligibility(
+          api,
+          personId,
+          contest.id,
+          filingPartyFor(api, personId),
+        ).every((check) => check.met))
+    )
+      continue;
     const filedWith = filingOfficeFor(api, contest.id)?.filedWith;
     if (!filedWith) continue;
     const group = atLargeGroup(api, contest);
@@ -243,7 +255,16 @@ export function calendarItems(
       // The player's own calendar only: the engine answers the filing bar for the player alone.
       const fileable =
         group.kind === "filing-deadline" && personId === core.playerId
-          ? group.ids.find((id) => playerFilingBar(api, id) === null)
+          ? group.ids.find(
+              (id) =>
+                playerFilingBar(api, id) === null &&
+                checkEligibility(
+                  api,
+                  personId,
+                  id,
+                  filingPartyFor(api, personId),
+                ).every((check) => check.met),
+            )
           : undefined;
       const filedWith = fileable
         ? filingOfficeFor(api, fileable)?.filedWith

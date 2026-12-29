@@ -197,6 +197,8 @@ export interface CampaignDayResult {
 
 export interface CampaignDayOptions {
   readonly callMinute?: number;
+  /** For `raise-money`: the one person the player picked to ask. */
+  readonly askPersonId?: string;
   /** For `interview`: which outlet to ask (default: the first with room). */
   readonly outletId?: string;
   /** For `interview`: the player's answers; leave out to answer later with `answerInterview`. */
@@ -304,6 +306,11 @@ function askableFor(api: CoreAPI, campaign: CampaignRow) {
       !giftOf(api, campaign.filingId, id)
     );
   };
+}
+
+/** The people the player can pick to call today: reachable adults who haven't given. */
+export function peopleToCall(api: CoreAPI, filingId: string): string[] {
+  return peopleToAsk(api, campaignFor(api, filingId)).askable;
 }
 
 /** Who the player could ask for money today: reachable adults who haven't given. */
@@ -1098,13 +1105,21 @@ export function takeCampaignDayChoice(
     )
       askPlayerForMoney(api, filingId, playerId);
     const { pool, askable } = peopleToAsk(api, campaign, world);
+    const picked = options.askPersonId;
+    if (picked && !askable.includes(picked))
+      throw new Error("That person cannot be asked today.");
     const asks = Math.min(askable.length, asksPerSession(hours));
     // Walk the list from where the last session stopped (the campaign's own
     // cursor), skipping those who have already given.
     const start = pool.length ? (campaign.askCursor ?? 0) % pool.length : 0;
     const askedIds: string[] = [];
     let steps = 0;
-    for (; steps < pool.length && askedIds.length < asks; steps += 1) {
+    if (picked) askedIds.push(picked);
+    for (
+      ;
+      !picked && steps < pool.length && askedIds.length < asks;
+      steps += 1
+    ) {
       const id = pool[(start + steps) % pool.length]!;
       if (askable.includes(id)) askedIds.push(id);
     }
@@ -1137,7 +1152,10 @@ export function takeCampaignDayChoice(
                 ...answers.map((a) => ({
                   ...a,
                   date,
-                  minute: options.callMinute,
+                  // A sitting with no clock time records none.
+                  ...(options.callMinute === undefined
+                    ? {}
+                    : { minute: options.callMinute }),
                   single: options.callMinute !== undefined,
                   ...(a.givenMinor
                     ? {
@@ -1148,7 +1166,10 @@ export function takeCampaignDayChoice(
               ],
             }
           : {}),
-        askCursor: pool.length ? (start + steps) % pool.length : 0,
+        // A picked call leaves the list's own place where it was.
+        ...(picked
+          ? {}
+          : { askCursor: pool.length ? (start + steps) % pool.length : 0 }),
       } as unknown as ModuleRow);
     return {
       ...base,
