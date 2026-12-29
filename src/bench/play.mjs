@@ -67,6 +67,7 @@ import { watchTerms } from "./ui/term-mark.mjs";
 import { clockLines } from "./ui/room.mjs";
 import { bustStrip } from "./ui/bust-strip.mjs";
 import { tvGlass } from "./ui/tv-set.mjs";
+import { folderScreen } from "./ui/folder-screen.mjs";
 import { electionsScreen } from "./ui/elections-screen.mjs";
 import { calendarScreen } from "./ui/calendar.mjs";
 import {
@@ -1220,6 +1221,7 @@ async function refresh(scene = {}, week) {
   // notification that a law took effect?"): a law that reaches the player is
   // told by its own scene and story, which say how.
   if (await landOnFilingMorning()) return;
+  offerFolder().catch(console.error);
   if (openTab) await openSheet(openTab);
 }
 
@@ -1370,7 +1372,7 @@ const goOn = () =>
 /** The panel each office stop opens; a stop with none goes on. */
 const PANELS = {
   "office-day.meeting": inMeeting,
-  "office-day.desk": atDesk,
+  "office-day.desk": folderOr(atDesk),
   "office-day.duty": atOrders,
   "office-day.executive-order": atOrders,
   "office-day.state-of-the-state": atOrders,
@@ -1384,7 +1386,7 @@ const PANELS = {
   "office-day.budget-proposal": atOrders,
   "office-day-federal.budget-request": atOrders,
   "office-day-federal.joint-address": atOrders,
-  "office-day-federal.nomination": atNominations,
+  "office-day-federal.nomination": folderOr(atNominations),
   "office-day-federal.floor-vote": atFloor,
   "office-day-state.floor-vote": atFloor,
 };
@@ -1568,6 +1570,88 @@ function inMeeting() {
   });
 }
 // End Council wiring
+/** The morning the President last closed the folder, so it is offered once. */
+let folderShut = null;
+
+/** The President's morning folder, until it is closed or nothing is left in it. */
+function atFolder(first) {
+  return new Promise((resolve, reject) => {
+    let folder = first;
+    let open = null;
+    let choosing = false;
+    const finish = () => {
+      folderShut = folder.date;
+      show("folder", false);
+      resolve();
+    };
+    const reload = async () => {
+      folder = await api("/api/office/morning");
+      open = null;
+      choosing = false;
+      if (folder.pages.length) draw();
+      else finish();
+    };
+    const act = (path) => () => post(path).then(reload).catch(reject);
+    const draw = () =>
+      $("folder").replaceChildren(
+        folderScreen({
+          pages: folder.pages,
+          open,
+          choosing,
+          labels: controls.folder,
+          desk: controls.desk,
+          on: {
+            open: (i) => {
+              open = i;
+              draw();
+            },
+            close: () => {
+              if (open === null) return finish();
+              open = null;
+              choosing = false;
+              draw();
+            },
+            startVeto: () => {
+              choosing = true;
+              draw();
+            },
+            stopVeto: () => {
+              choosing = false;
+              draw();
+            },
+            nominate: (entry, nomineeId) =>
+              act(
+                `/api/nominations?${new URLSearchParams({ post: entry, nomineeId })}`,
+              )(),
+            sign: (billId) =>
+              act(
+                `/api/desk?${new URLSearchParams({ billId, how: "sign" })}`,
+              )(),
+            veto: (billId, reason) =>
+              act(
+                `/api/desk?${new URLSearchParams({ billId, how: "veto", reason })}`,
+              )(),
+          },
+        }),
+      );
+    draw();
+    show("folder", true);
+  });
+}
+/** A President's stop opens the folder; anyone else gets the panel for it. */
+function folderOr(panel) {
+  return async () => {
+    const folder = await api("/api/office/morning");
+    return folder.president && folder.pages.length ? atFolder(folder) : panel();
+  };
+}
+/** Each morning the President has something waiting, the folder is on the desk. */
+async function offerFolder() {
+  const minute = clockAt?.minuteOfDay ?? me.minuteOfDay ?? 0;
+  if (!$("folder").hidden || minute >= 12 * 60) return;
+  const folder = await api("/api/office/morning");
+  if (folder.pages.length && folder.date !== folderShut) await atFolder(folder);
+}
 function atDesk() {
   return new Promise((resolve, reject) => {
     const words = controls.desk ?? {};

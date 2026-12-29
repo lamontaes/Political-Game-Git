@@ -608,6 +608,23 @@
     "state-gives-no-local-tax": "The state doesn't let towns charge this tax",
     "no-state-law": "The state's law on this is not settled"
   },
+  "folder": {
+    "outOfWork": "People out of work",
+    "lastMonth": "Last month",
+    "yearAgo": "A year ago",
+    "nobody": "Nobody has the job.",
+    "names": "Names to pick from",
+    "whoVotes": "Who votes on it",
+    "senate": "The Senate",
+    "house": "The House",
+    "yesNo": "{yes} yes, {no} no",
+    "nominate": "Nominate",
+    "daysLeft": "{n} days left",
+    "toDo": "To do",
+    "signOrVeto": "Sign or veto",
+    "tally": "{yes} to {no}",
+    "close": "Close the folder"
+  },
   "desk": {
     "sign": "Sign",
     "veto": "Veto",
