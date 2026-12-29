@@ -94,6 +94,7 @@ import { travelScreen } from "./ui/travel-screen.mjs";
 
 import { meetingItem } from "./ui/meeting-item.mjs";
 import { moneyScreen } from "./ui/money-screen.mjs";
+import { callSitting } from "./ui/phone-calls.mjs";
 
 import { line, prose, heading } from "./ui/text.mjs";
 import { show, mountCloseButtons, mountPanelHeads } from "./ui/panel.mjs";
@@ -2582,38 +2583,39 @@ function phoneScene({ filingId, ask, dial }) {
       ),
     });
   }
-  const ready = (lines) =>
-    showTurn(null, lines, [ask], async () => {
-      const r = await dial();
+  const calls = callSitting({
+    labels: controls.campaignContact,
+    money: moneyWords,
+    ask,
+    dial: async (from) => {
+      const r = await dial(from);
       if (r.packet) renderPacket(r.packet);
-      const donor = r.calls?.[0];
-      if (!donor) {
-        await endTalk();
-        return;
-      }
-      if (r.scene) {
+      if (r.calls?.[0] && r.scene) {
         setBackdrop(r.scene.backdrop);
         drawHere();
       }
-      const d = r.dialogue;
-      const finish = (lines) => {
-        const words = [
-          ...lines,
-          controls.campaignContact.callsOne +
-            " · " +
-            controls.campaignContact.raised.replace(
-              "{amount}",
-              moneyWords(donor.givenMinor),
-            ),
-        ];
-        if (r.packet?.kind === "complete") ready(words);
-        else showTurn(null, words, [], () => {});
+      return r;
+    },
+    offer: (lines, choice, press) => showTurn(null, lines, [choice], press),
+    tell: (lines) => showTurn(null, lines, [], () => {}),
+    leave: endTalk,
+    // The sitting is over: its total, then Continue back to Campaign.
+    end: (lines) => {
+      exchange = undefined;
+      setWho(null, null);
+      fillTalk({
+        lines: lines.map((text) =>
+          talkLine({ kind: "speech narration", text }),
+        ),
+        replies: [],
+      });
+      onContinue = async () => {
+        await endTalk();
+        await openSheet("campaign");
       };
-      if (!d) {
-        // A settled call without an eligible page shows its count and amount only.
-        finish([]);
-        return;
-      }
+    },
+    talk: (r, done) => {
+      const d = r.dialogue;
       showTurn(
         d,
         d.opens.lines.map((l) => l.text),
@@ -2636,11 +2638,12 @@ function phoneScene({ filingId, ask, dial }) {
             ),
             replies: [],
           });
-          onContinue = () => finish([]);
+          onContinue = done;
         },
       );
-    });
-  ready([controls.campaignOutings.calls]);
+    },
+  });
+  calls([controls.campaignOutings.calls]);
 }
 /**
  * A governor's race that carries the office the law elects on its ticket: the running mate

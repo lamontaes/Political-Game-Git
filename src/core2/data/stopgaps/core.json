@@ -628,5 +628,16 @@
     "status": "resolved",
     "resolvedAt": "2026-11-10",
     "resolvedBy": "stand-in triage T7 (owner, Nov 10)"
+  },
+  {
+    "id": "SG-CORE-business-names-temporary",
+    "kind": "missing-mechanic",
+    "file": "src/core2/business-names.ts",
+    "line": 55,
+    "whatItFakes": "Business names are temporary: each kind of employer has one to five name styles, the same in every region, and a store is always a grocery.",
+    "why": "Owner, Dec 29: the names are bad; tonight's fix is temporary, and the original intent (names that vary by region, businesses that can close) is still wanted.",
+    "addedBy": "claude/business-names",
+    "addedAt": "2026-12-29",
+    "replacement": "Names that vary by region, made-up chains, and stores that are more than groceries."
   }
 ]

@@ -1,6 +1,6 @@
-import { afterSpeech, atSquare } from "../square-reaction";
+import { afterSpeech, atSquare, writtenFirstSpeech } from "../square-reaction";
 // The campaign screen's routes of the play server, moved from handler.ts by scripts/screens/split-routes.mjs.
-import { answerCall, lastCall } from "../donor-call";
+import { answerCall, lastCall, callSittingSoFar } from "../donor-call";
 import {
   campaignView,
   outingScene,
@@ -58,6 +58,14 @@ export const campaignRoutes: readonly Route[] = [
         ...view,
         campaigns: view.campaigns.map((row) => ({
           ...row,
+          // A first speech is offered only where its words are written.
+          firstSpeech: writtenFirstSpeech(
+            requireCore(),
+            id as PersonId,
+            row.filing.contestId,
+            row.campaign.platform,
+            view.venues,
+          ),
           manager:
             state.player?.personId === id
               ? managerOffer(row.filing.id)
@@ -322,11 +330,22 @@ export const campaignRoutes: readonly Route[] = [
           : null;
       if (day.kind === "raise-money" && !oneCall)
         state.director?.stageCalls(requireCore(), id, met);
+      const sitting =
+        oneCall && day.calls.length
+          ? callSittingSoFar(
+              requireCore(),
+              url.searchParams.get("filingId")!,
+              url.searchParams.has("sitting")
+                ? Number(url.searchParams.get("sitting"))
+                : undefined,
+            )
+          : null;
       // The outing's hours come off the same clock the packet reports.
       const spent = state.player.spend(day.hours) ?? began;
       send(200, {
         ...day,
         ...(dialogue ? { dialogue } : {}),
+        ...(sitting ? { sitting } : {}),
         ...(met.length
           ? { scene: goOutWith(requireCore(), id, { kind: day.kind, met }) }
           : oneCall && day.calls.length

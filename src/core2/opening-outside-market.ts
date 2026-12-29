@@ -11,8 +11,8 @@ import { makeIsoDate } from "./kernel/dates";
 /** How an outside business is named; re-exported so the past reads it through this jobs-businesses entry. */
 export {
   businessNameContext,
+  businessName,
   businessNameStyles,
-  fillBusinessName,
 } from "./business-names";
 
 import outsideMarket from "./data/outside-market.json" with { type: "json" };

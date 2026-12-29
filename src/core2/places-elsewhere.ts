@@ -13,7 +13,7 @@
 import {
   businessNameContext,
   businessNameStyles,
-  fillBusinessName,
+  businessName,
 } from "./opening-outside-market";
 import { stableHash } from "./kernel/ids";
 import { SeededRng } from "./kernel/rng";
@@ -104,12 +104,12 @@ export function townWithin(
   return town?.context.jurisdiction.id;
 }
 
-/** A family of the place, for an employer named after one: drawn from the seed, the place and the kind. */
-function familyOf(core: Readonly<CoreState>, placeId: string, kind: string) {
+/** A resident's name for an employer named after one: drawn from the seed, the place and the kind. */
+function ownerNameOf(core: Readonly<CoreState>, placeId: string, kind: string) {
   return drawCanonicalNameForGender(
     new SeededRng(`${core.seed}:elsewhere-employer:${placeId}:${kind}`),
     "unstated",
-  ).familyName;
+  );
 }
 
 /**
@@ -156,13 +156,14 @@ export function elsewhereEmployerName(
   const cut = rest.indexOf(":");
   const kind = rest.slice(0, cut);
   const placeId = known(rest.slice(cut + 1));
-  const style = businessNameStyles(kind)[0];
-  return placeId && style
-    ? fillBusinessName(
-        style,
-        businessNameContext(placeId, familyOf(core, placeId, kind)),
-      )
-    : undefined;
+  if (!placeId) return undefined;
+  const owner = ownerNameOf(core, placeId, kind);
+  return businessName(
+    kind,
+    businessNameContext(placeId, owner.familyName, owner.givenName),
+    new Set(),
+    id,
+  );
 }
 
 /**
