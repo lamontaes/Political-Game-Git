@@ -359,6 +359,12 @@
   ],
   "replaced": [
     {
+      "old": "docs/reports/money-layout/money.png",
+      "now": "nothing: the shot is not kept in Git",
+      "when": "2026-12-29",
+      "why": "A picture of the old Money page; the browser check saves its shot under test-results."
+    },
+    {
       "old": "src/bench/ui/campaign-head.mjs",
       "now": "src/bench/ui/campaign-rows.mjs",
       "when": "2026-12-29",
