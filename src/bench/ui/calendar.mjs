@@ -97,6 +97,7 @@ export function calendarScreen({
   const laterFrom = plus(weekStart, WEEKS * 7);
   let tab = 0;
   let laterPage = 0;
+  let laterPages = 1;
   /** The open day, null for the tab's own choice; then which page of its faces. */
   let selected = null;
   let facePage = 0;
@@ -250,14 +251,6 @@ export function calendarScreen({
     draw();
   };
 
-  const pageStep = (mark, label, fn, disabled) => {
-    const b = button(mark, fn, "week-step");
-    b.setAttribute("aria-label", label);
-    giveReason(b, label);
-    b.disabled = disabled;
-    return b;
-  };
-
   const rowOf = (iso, things, open) => {
     const later = tab === WEEKS;
     const isToday = iso === date;
@@ -384,7 +377,7 @@ export function calendarScreen({
           order(a, b) || Number(Boolean(b.file)) - Number(Boolean(a.file)),
       );
     let days;
-    let pages = 1;
+    laterPages = 1;
     if (tab < WEEKS)
       days = Array.from({ length: 7 }, (_, at) =>
         plus(weekStart, tab * 7 + at),
@@ -393,8 +386,8 @@ export function calendarScreen({
       const all = [
         ...new Set(comingUp(items, laterFrom).map((item) => item.date)),
       ];
-      pages = Math.max(1, Math.ceil(all.length / PAGE));
-      laterPage = Math.min(laterPage, pages - 1);
+      laterPages = Math.max(1, Math.ceil(all.length / PAGE));
+      laterPage = Math.min(laterPage, laterPages - 1);
       days = all.slice(laterPage * PAGE, (laterPage + 1) * PAGE);
     }
     // Open on the first day from today that gathers people, else on today.
@@ -408,17 +401,6 @@ export function calendarScreen({
     rows.replaceChildren(
       ...days.map((iso) => rowOf(iso, thingsOn(iso), iso === open)),
     );
-    if (pages > 1) {
-      const turn = (by) => () => {
-        laterPage += by;
-        selected = null;
-        draw();
-      };
-      tabs.prepend(
-        pageStep("‹", labels.earlierDays, turn(-1), laterPage === 0),
-        pageStep("›", labels.laterDays, turn(1), laterPage === pages - 1),
-      );
-    }
   };
 
   // The key lists the kinds the calendar has, never one with nothing to show.
@@ -442,6 +424,21 @@ export function calendarScreen({
         giveReason(toggle, shown ? labels.hide : labels.show);
         return toggle;
       }),
+      // More dates than rows: one plain button, as Travel has (owner: no
+      // arrows on lists). Past the last of them it starts again.
+      ...(laterPages > 1
+        ? [
+            button(
+              labels.moreDates,
+              () => {
+                laterPage = (laterPage + 1) % laterPages;
+                selected = null;
+                draw();
+              },
+              "action small week-next-dates",
+            ),
+          ]
+        : []),
     );
 
   function draw() {

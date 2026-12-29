@@ -4681,6 +4681,7 @@ const sheets = {
           ...labels,
           fileForIt: controls.localRaces.fileForIt,
           more: controls.here.more,
+          moreDates: controls.politics.more,
         },
         onPerson: (cardId) => {
           closeSheet();
