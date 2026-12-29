@@ -238,6 +238,10 @@
 
 /* Colors, corners and sizes that rules first typed by hand, named once (Nov 26 map, row 11). */
 :root {
+  --c-000: #000;
+  --c-17120b: #17120b;
+  --c-a98a55: #a98a55;
+  --c-efe5cf: #efe5cf;
   --c-0072b2: #0072b2;
   --c-009e73: #009e73;
   --c-0d0d0d: #0d0d0d;
@@ -1442,7 +1446,7 @@ input[type="range"]::-moz-range-thumb {
   flex-direction: column;
   justify-content: flex-start;
   overflow: hidden;
-  font: 600 20px/33px var(--ui);
+  font: 600 var(--t-read)/1.65 var(--ui);
   margin: 0;
   padding: 16px 24px;
   border-radius: 4px;
@@ -1455,7 +1459,7 @@ input[type="range"]::-moz-range-thumb {
 }
 #front.loading #front-status span:last-child {
   color: var(--cream);
-  font-size: 24px;
+  font-size: var(--t-h3);
   opacity: 1;
 }
 #front.loading .progress[aria-busy="true"] span {
@@ -7052,13 +7056,13 @@ body.color-blind .meeting-member.vote-abstain {
   display: flex;
   flex-direction: column;
   align-items: center;
-  border-radius: 4px;
+  border-radius: var(--radius-4);
   overflow: hidden;
   background: rgba(214, 190, 140, 0.09);
 }
 .save-life.latest {
   box-shadow:
-    0 0 0 3px #a98a55,
+    0 0 0 3px var(--c-a98a55),
     0 0 18px 3px rgba(240, 205, 140, 0.4);
 }
 .save-room {
@@ -7066,7 +7070,7 @@ body.color-blind .meeting-member.vote-abstain {
   inset: 0;
   background: center / cover no-repeat;
   opacity: 0.8;
-  mask-image: linear-gradient(180deg, #000 45%, transparent 72%);
+  mask-image: linear-gradient(180deg, var(--c-000) 45%, transparent 72%);
 }
 .saves-page .save-face {
   position: relative;
@@ -7079,16 +7083,16 @@ body.color-blind .meeting-member.vote-abstain {
   display: grid;
   gap: 4px;
   padding: 10px 16px 14px;
-  font: 400 18px var(--ui);
+  font: 400 var(--t-label) var(--ui);
   color: var(--cream);
 }
 .save-words b {
-  font: 600 23px var(--ui);
+  font: 600 var(--t-h3) var(--ui);
 }
 .save-role {
   font-style: normal;
   font-weight: 500;
-  font-size: 19px;
+  font-size: var(--t-ui);
   color: var(--gold2);
   min-height: 1.2em;
 }
@@ -7140,7 +7144,7 @@ body.color-blind .meeting-member.vote-abstain {
   height: 396px;
 }
 .saves-page[data-count="one"] .save-room {
-  mask-image: linear-gradient(90deg, #000 45%, transparent 68%);
+  mask-image: linear-gradient(90deg, var(--c-000) 45%, transparent 68%);
 }
 .saves-page[data-count="one"] .save-face {
   align-self: flex-end;
@@ -7151,7 +7155,7 @@ body.color-blind .meeting-member.vote-abstain {
   width: 440px;
 }
 .saves-page[data-count="one"] .save-words b {
-  font-size: 34px;
+  font-size: var(--t-h1);
 }
 .saves-page[data-count="many"] {
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -7187,12 +7191,12 @@ body.color-blind .meeting-member.vote-abstain {
   justify-content: flex-start;
   gap: 8px;
   padding: 16px 20px;
-  border-radius: 4px;
+  border-radius: var(--radius-4);
   background: rgba(214, 190, 140, 0.09);
 }
 .options-panel h3 {
   margin: 0;
-  font: 700 22px var(--ui);
+  font: 700 var(--t-h3) var(--ui);
   color: var(--cream);
 }
 .options-row {
@@ -7201,7 +7205,7 @@ body.color-blind .meeting-member.vote-abstain {
   justify-content: space-between;
   gap: 16px;
   min-height: 38px;
-  font: 600 19px var(--ui);
+  font: 600 var(--t-ui) var(--ui);
   color: var(--cream);
 }
 .options-foot {
@@ -7258,7 +7262,7 @@ body.less-motion *::after {
 .notes-builds,
 .notes-body {
   min-height: 0;
-  border-radius: 4px;
+  border-radius: var(--radius-4);
   background: rgba(214, 190, 140, 0.09);
 }
 .notes-builds {
@@ -7277,17 +7281,17 @@ body.less-motion *::after {
   gap: 2px;
   padding: 8px 14px;
   border: 0;
-  border-radius: 3px;
+  border-radius: var(--radius-3);
   background: none;
   color: var(--cream);
-  font: 500 18px var(--ui);
+  font: 500 var(--t-label) var(--ui);
 }
 #sheet .notes-build b {
-  font: 600 20px var(--ui);
+  font: 600 var(--t-read) var(--ui);
 }
 #sheet .notes-build.on {
-  background: #a98a55;
-  color: #17120b;
+  background: var(--c-a98a55);
+  color: var(--c-17120b);
 }
 .notes-main {
   display: flex;
@@ -7301,11 +7305,11 @@ body.less-motion *::after {
   overflow-y: auto;
   padding: 10px 20px;
   scrollbar-width: thin;
-  scrollbar-color: #a98a55 rgba(214, 190, 140, 0.14);
+  scrollbar-color: var(--c-a98a55) rgba(214, 190, 140, 0.14);
 }
 .notes-body h4 {
   margin: 0 0 6px;
-  font: 600 23px/32px var(--ui);
+  font: 600 var(--t-h3)/1.4 var(--ui);
   color: var(--cream);
 }
 .notes-pair {
@@ -7316,8 +7320,8 @@ body.less-motion *::after {
 }
 .notes-pair p {
   margin: 0;
-  font: 400 19px/27px var(--ui);
-  color: #efe5cf;
+  font: 400 var(--t-ui)/1.42 var(--ui);
+  color: var(--c-efe5cf);
 }
 .notes-jumps {
   display: flex;
@@ -7326,14 +7330,14 @@ body.less-motion *::after {
 #sheet .notes-jump {
   padding: 8px 14px;
   border: 0;
-  border-radius: 3px;
+  border-radius: var(--radius-3);
   background: rgba(214, 190, 140, 0.16);
   color: var(--cream);
-  font: 600 18px var(--ui);
+  font: 600 var(--t-label) var(--ui);
 }
 #sheet .notes-jump.on {
-  background: #a98a55;
-  color: #17120b;
+  background: var(--c-a98a55);
+  color: var(--c-17120b);
 }
 
 /* ---- The Guide (ui/guide-screen.mjs) ---- */
@@ -7358,7 +7362,7 @@ body.less-motion *::after {
 .guide-list {
   min-height: 0;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: var(--radius-4);
   background-color: rgba(214, 190, 140, 0.09);
 }
 .guide-list {
@@ -7373,12 +7377,12 @@ body.less-motion *::after {
   min-height: 0;
   padding: 0 10px;
   text-align: left;
-  font: 700 19px/1.2 var(--ui);
+  font: 700 var(--t-ui)/1.2 var(--ui);
   background: transparent;
 }
 #sheet-body .guide-page .on {
-  background: #a98a55;
-  color: #17120b;
+  background: var(--c-a98a55);
+  color: var(--c-17120b);
 }
 .guide-entry {
   padding: 24px;
@@ -7389,7 +7393,7 @@ body.less-motion *::after {
 }
 #sheet-body .guide-entry h2 {
   margin: 0 0 14px;
-  font: 700 38px/1.15 var(--ui);
+  font: 700 var(--t-name)/1.15 var(--ui);
   letter-spacing: 0;
   text-transform: none;
   color: var(--cream);
@@ -7398,7 +7402,7 @@ body.less-motion *::after {
   max-width: 900px;
   margin: 0 0 10px;
   font:
-    400 21px/1.45 "Alegreya",
+    400 var(--t-read)/1.45 "Alegreya",
     Georgia,
     serif;
   color: var(--text);
@@ -7423,7 +7427,7 @@ body.less-motion *::after {
 }
 #sheet-body .guide-page h3 {
   margin: 0;
-  font: 700 23px/1.3 var(--ui);
+  font: 700 var(--t-h3)/1.3 var(--ui);
   letter-spacing: 0;
   text-transform: none;
   color: var(--cream);
@@ -7445,22 +7449,22 @@ body.less-motion *::after {
 .guide-holder i {
   display: block;
   font-style: normal;
-  font-size: 20px;
+  font-size: var(--t-read);
 }
 .guide-holder i {
   color: var(--gold);
-  font-size: 17px;
+  font-size: var(--t-label);
 }
 #sheet-body .guide-tied,
 #sheet-body .guide-got {
   flex: 0 1 40px;
   min-height: 0;
-  font: 700 18px/1.2 var(--ui);
+  font: 700 var(--t-label)/1.2 var(--ui);
 }
 #sheet-body .guide-also .guide-got {
   margin-top: auto;
-  background: #a98a55;
-  color: #17120b;
+  background: var(--c-a98a55);
+  color: var(--c-17120b);
 }
 .guide-foot {
   grid-column: 1 / -1;
@@ -7476,7 +7480,7 @@ body.less-motion *::after {
 #sheet-body .guide-group {
   height: 38px;
   padding: 0 13px;
-  font: 700 17px/38px var(--ui);
+  font: 700 var(--t-label)/2.1 var(--ui);
   white-space: nowrap;
 }
 .guide-foot input {
@@ -7532,13 +7536,13 @@ body.less-motion *::after {
 }
 #talk-strip .busts-name {
   font:
-    700 23px/1.2 "Cinzel",
+    700 var(--t-h3)/1.2 "Cinzel",
     Georgia,
     serif;
   color: var(--cream);
 }
 #talk-strip .busts-role {
-  font: 700 18px/1.3 var(--ui);
+  font: 700 var(--t-label)/1.3 var(--ui);
   color: var(--gold);
 }
 @keyframes talk-in {
@@ -7554,24 +7558,24 @@ body.less-motion *::after {
 .talk-lines {
   margin: 0 0 8px;
   font:
-    400 23px/32px "Alegreya",
+    400 var(--t-h3)/1.4 "Alegreya",
     Georgia,
     serif;
 }
 .talk-lines .history {
-  font-size: 18px;
+  font-size: var(--t-label);
   line-height: 26px;
   color: var(--text-3);
 }
 .talk-lines .history-who {
   margin-right: 12px;
-  font: 700 17px var(--ui);
+  font: 700 var(--t-label) var(--ui);
 }
 #talk .replies {
   gap: 0;
 }
 #talk .reply {
-  font: 500 19px/38px var(--ui);
+  font: 500 var(--t-ui)/2 var(--ui);
   padding: 0;
   text-align: left;
 }
@@ -7624,7 +7628,7 @@ body.less-motion *::after {
 }
 #game:has(#talk:not([hidden])) #card-place {
   margin: 0;
-  font: 700 20px/1.3 var(--ui);
+  font: 700 var(--t-read)/1.3 var(--ui);
   color: var(--cream);
 }
 #game:has(#talk:not([hidden])) #card-clock {
