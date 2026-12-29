@@ -384,7 +384,8 @@ export function billStageSections(
       ),
     );
   }
-  if (stage.floor.length)
+  if (stage.floor.length) {
+    // The names each way: the opened bill keeps them behind its own button.
     sections.push(
       stripSection(
         4,
@@ -392,6 +393,8 @@ export function billStageSections(
         ...stage.floor.map((entry) => resultBlock(entry, words, onOpen)),
       ),
     );
+    sections.at(-1).classList.add("bill-roll");
+  }
   if (stage.override.length)
     sections.push(
       stripSection(

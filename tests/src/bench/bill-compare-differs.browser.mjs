@@ -82,6 +82,8 @@ try {
   let read = 0;
   let struckSeen = 0;
   for (let i = 0; i < count; i += 1) {
+    // An opened bill takes the list's place; closing it brings the list back.
+    if (i) await page.locator('[data-testid="sheet-close"]').click();
     await rows.nth(i).click();
     await page.locator(".bill-doc").waitFor();
     const compare = page

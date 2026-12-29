@@ -202,12 +202,11 @@ export function billPaper(paper) {
     }),
   );
   typed.append(sponsorLine(paper.signer, paper.sponsorSeat));
-  // The names each way, the desk and the cosponsors open under the bill. A part
-  // the player has to act in stays on the page.
-  const acts = (node) => node.querySelector("button.action:not(.small)");
-  const quiet = paper.rollCalled
-    ? (paper.stage ?? []).filter((node) => !acts(node))
-    : [];
+  // The floor vote's names open under the bill. Everything else about where it
+  // stands, the player's own votes among it, stays on the page.
+  const quiet = (paper.stage ?? []).filter((node) =>
+    node.classList.contains("bill-roll"),
+  );
   if (quiet.length) {
     const rolls = el("div", { className: "bill-rolls" }, ...quiet);
     rolls.hidden = true;
