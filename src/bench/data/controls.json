@@ -1449,8 +1449,13 @@
     "myChange": "My change"
   },
   "saves": {
-    "none": "No life is saved yet.",
-    "load": "Load"
+    "play": "Keep playing",
+    "delete": "Delete",
+    "confirm": "Delete this life?",
+    "gone": "You can’t get it back.",
+    "deleteIt": "Delete it",
+    "keep": "Keep it",
+    "newGame": "New game"
   },
   "campaignContact": {
     "interview": "Interview",

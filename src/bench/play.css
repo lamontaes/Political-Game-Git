@@ -193,9 +193,6 @@
   --donor-face: 112px;
   --t-name: 40px;
   --t-display: 58px;
-  /* The drawn pages: a big figure, and a row of a table of figures. */
-  --t-figure: 42px;
-  --t-row: 19px;
   /* The UI system's sizes. Every control reads these, so one change here
      changes every screen (src/bench/ui/README.md). */
   --control-h: 34px;
@@ -225,9 +222,6 @@
   /* The chosen tab or row and the one main button: lit brass with dark type on it. */
   --pick-on: #a98a55;
   --pick-ink: #17120b;
-  /* A change for the better, and one for the worse. */
-  --good: #a9d39a;
-  --bad: #f0a390;
   /* The heading strip over a list or a section. */
   --head-font: 700 var(--t-ui) var(--name);
   --head-wash: linear-gradient(
@@ -4921,22 +4915,6 @@ body:not(.dev) .dev-only {
   color: var(--muted);
 }
 
-/* Saved games (Nov 8 front mock, fr-saves): a strip per life, centered. */
-.saves-row .sec {
-  max-width: 340px;
-}
-.saves-row .secbody {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
-.saves-row .save-date {
-  margin: 0;
-  font: 500 var(--t-read) var(--f-ui);
-  color: var(--cream);
-}
-
 /* Options (Nov 8 front mock, fr-options): a label over its On and Off toggles. */
 .strip-screen .setting {
   display: flex;
@@ -6822,6 +6800,115 @@ body.color-blind .meeting-member.vote-abstain {
   display: none;
 }
 
+/* Metrics (owner, Nov 12 and Nov 17): the areas at the left, the area's measures beside them and
+   the chosen measure's timeline; it fills the panel and never scrolls as a page, and a long list
+   of measures scrolls inside its own column. */
+#sheet-body:has(.roster-screen.metrics) {
+  display: flex;
+  overflow: hidden;
+}
+.roster-screen.metrics {
+  flex: 1;
+  width: auto;
+  min-height: 0;
+  grid-template-columns: 230px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: stretch;
+}
+.roster-screen.metrics > .roster-page {
+  min-height: 0;
+  overflow: hidden;
+}
+.metrics-page {
+  display: grid;
+  grid-template-columns: minmax(300px, 1fr) minmax(360px, 1.3fr);
+  gap: 26px;
+  height: 100%;
+  min-height: 0;
+}
+.metric-rows,
+.metric-timeline {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(214, 189, 132, 0.4) transparent;
+}
+.metric-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pick-list .metric-row,
+#sheet-body .pick-list .metric-row {
+  flex-wrap: wrap;
+  height: auto;
+}
+.metric-row small {
+  flex: 1 0 100%;
+  font: 400 var(--t-label) var(--ui);
+  color: var(--text-2);
+}
+.trend-value,
+.trend-year {
+  font: 500 var(--t-label) var(--ui);
+  font-variant-numeric: lining-nums tabular-nums;
+  fill: var(--cream);
+}
+.trend-year {
+  fill: var(--text-2);
+}
+.metric-timeline .trend-line {
+  max-width: none;
+  margin: 14px 0 0;
+}
+/* The years table under the timeline: a row per measure, a column per year, the newest last. */
+.metrics-years {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 14px;
+}
+#sheet-body .metrics-yrow {
+  display: grid;
+  /* A column for each year the record has, and the name takes the rest. */
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: 64px;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  min-height: 0;
+  padding: 3px 8px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  text-align: left;
+  font: 400 var(--t-label) / 1.3 var(--ui);
+  color: var(--text);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+#sheet-body button.metrics-yrow {
+  cursor: pointer;
+}
+#sheet-body button.metrics-yrow:hover,
+#sheet-body button.metrics-yrow[aria-pressed="true"] {
+  background: var(--pick-hover);
+}
+#sheet-body button.metrics-yrow .metrics-ylabel {
+  color: var(--brass-hi);
+}
+.metrics-yhead {
+  font-weight: 600;
+  color: var(--text-3);
+}
+.metrics-ycell {
+  text-align: right;
+}
+.metrics-ycell.now {
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
 /* Patch notes: headed sections of short bullets (owner, Nov 16: "like real patch notes"). */
 .patch-list {
   margin: 4px 0 6px;
@@ -7118,6 +7205,138 @@ body.color-blind .meeting-member.vote-abstain {
 .draft-card .writing-list,
 .draft-card .writing-areas {
   scroll-padding: 0;
+}
+
+/* ---- Saved games (ui/saves-screen.mjs) ---- */
+#game #sheet.options-sheet:has(.saves-page) {
+  width: min(1312px, calc(var(--vw) - 2 * var(--gutter)));
+  padding: 30px 24px 22px;
+}
+.saves-page {
+  display: grid;
+  grid-template-columns: repeat(var(--across), minmax(0, 1fr));
+  gap: 8px;
+}
+.save-life {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 4px;
+  overflow: hidden;
+  background: rgba(214, 190, 140, 0.09);
+}
+.save-life.latest {
+  box-shadow:
+    0 0 0 3px #a98a55,
+    0 0 18px 3px rgba(240, 205, 140, 0.4);
+}
+.save-room {
+  position: absolute;
+  inset: 0;
+  background: center / cover no-repeat;
+  opacity: 0.8;
+  mask-image: linear-gradient(180deg, #000 45%, transparent 72%);
+}
+.saves-page .save-face {
+  position: relative;
+  align-self: flex-start;
+  margin: 24px 0 0 35px;
+}
+.save-words {
+  position: relative;
+  align-self: stretch;
+  display: grid;
+  gap: 4px;
+  padding: 10px 16px 14px;
+  font: 400 18px var(--ui);
+  color: var(--cream);
+}
+.save-words b {
+  font: 600 23px var(--ui);
+}
+.save-role {
+  font-style: normal;
+  font-weight: 500;
+  font-size: 19px;
+  color: var(--gold2);
+  min-height: 1.2em;
+}
+.save-words .acts {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+.saves-page[data-count="many"] .save-face {
+  margin: 18px 0 0 14px;
+}
+/* Keep the second row's actions and New game in view on shorter displays. */
+@media (max-height: 879px) {
+  .saves-page[data-count="many"] .save-face {
+    zoom: 0.74;
+  }
+}
+@media (max-height: 779px) {
+  .saves-page[data-count="many"] .save-face {
+    zoom: 0.54;
+  }
+}
+.saves-page[data-count="many"] .save-words {
+  grid-template-columns: auto auto;
+  grid-auto-flow: row;
+  justify-content: space-between;
+}
+.saves-page[data-count="many"] .save-words b {
+  grid-area: 1 / 1;
+}
+.saves-page[data-count="many"] .save-role {
+  grid-area: 2 / 1;
+}
+.saves-page[data-count="many"] .save-words span {
+  grid-column: 2;
+  justify-self: end;
+}
+.saves-page[data-count="many"] .save-words span:first-of-type {
+  grid-row: 1;
+}
+.saves-page[data-count="many"] .save-words span:last-of-type {
+  grid-row: 2;
+}
+.saves-page[data-count="one"] .save-life {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  height: 396px;
+}
+.saves-page[data-count="one"] .save-room {
+  mask-image: linear-gradient(90deg, #000 45%, transparent 68%);
+}
+.saves-page[data-count="one"] .save-face {
+  align-self: flex-end;
+  margin: 0 0 0 60px;
+}
+.saves-page[data-count="one"] .save-words {
+  align-self: center;
+  width: 440px;
+}
+.saves-page[data-count="one"] .save-words b {
+  font-size: 34px;
+}
+.saves-page[data-count="many"] {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.saves-page[data-count="many"] .save-life {
+  grid-column: span 2;
+}
+.saves-page[data-count="many"][data-total="5"] .save-life:nth-child(n + 4) {
+  grid-column: span 3;
+}
+.saves-foot {
+  grid-column: 1 / -1;
+}
+.saves-foot .action {
+  min-width: 284px;
 }
 
 /* ==== The drawn pages: Metrics (approved drawing, Dec 28). ==== */

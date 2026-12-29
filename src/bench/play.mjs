@@ -122,6 +122,7 @@ import {
   rosterCols,
   rosterSide,
 } from "./ui/strips.mjs";
+import { savesScreen } from "./ui/saves-screen.mjs";
 import { playAsList, playAsDetail } from "./ui/play-as.mjs";
 import { campaignParts as campaignPartsIn } from "./ui/campaign-screen.mjs";
 import { seatRows as seatRowsIn } from "./ui/seat-screen.mjs";
@@ -4917,34 +4918,38 @@ const sheets = {
     ];
   },
   /**
-   * The title's Saved games, as the Nov 8 front mock draws it (fr-saves): one strip per saved
-   * life, its name over a bust, the game's date and Load, the most recently played first.
-   * There is no Delete: a control with no effect is a defect, and nothing removes a save yet.
+   * The title's Saved games (ui/saves-screen.mjs): every saved life, to play or delete.
+   * Deleting the last one goes back to the title, which then has no Saved games button.
    */
   async saves() {
     await controlsReady;
-    const words = controls.saves;
-    if (!titleSaves.length)
-      return [plate(null, prose(words.none, "saves-none"))];
-    return titleSaves.map((life) =>
-      personCard(
-        { name: life.name, face: life.face },
-        {
-          layout: "saved",
-          note: dateWords(life.date),
-          actions: [
-            makeButton({
-              className: "action",
-              textContent: words.load,
-              onclick: () => {
-                closeSheet();
-                void continueLife(life);
-              },
-            }),
-          ],
+    return savesScreen({
+      labels: controls.saves,
+      lives: titleSaves.map((life) => ({
+        name: life.name,
+        face: life.face,
+        role: life.office,
+        picture: life.backdrop?.url,
+        place: life.placeName,
+        date: dateWords(life.date),
+        onPlay: () => {
+          closeSheet();
+          void continueLife(life);
         },
-      ),
-    );
+        onDelete: async () => {
+          await post(
+            `/api/saves/delete?save=${encodeURIComponent(life.saveId)}`,
+          );
+          await refreshTitle();
+          if (titleSaves.length) void openSheet("saves");
+          else closeSheet();
+        },
+      })),
+      onNew: () => {
+        closeSheet();
+        $("new-life").click();
+      },
+    });
   },
   /**
    * Options as the Nov 8 front mock draws it (fr-options): a strip for Seeing (Full screen
@@ -7182,7 +7187,9 @@ function rotateTitle(scenes, seconds) {
     };
   }, seconds * 1000);
 }
-api("/api/title").then((title) => {
+/** The title from the server: its painting, the life to continue and every saved life. */
+async function refreshTitle() {
+  const title = await api("/api/title");
   if (!$("front").hidden) setBackdrop(title.backdrop);
   if (title.scenes?.length > 1) rotateTitle(title.scenes, title.rotateSeconds);
   titleLife = title.life;
@@ -7190,15 +7197,17 @@ api("/api/title").then((title) => {
   $("front-continue").disabled = !titleLife;
   show("front-life", Boolean(titleLife));
   show("front-continue", Boolean(titleLife));
+  show("front-saves", titleSaves.length > 0);
   $("front-name").textContent = titleLife?.name ?? "";
   $("front-place").textContent = titleLife?.placeName ?? "";
   void controlsReady.then(() => {
     $("front-continue").textContent = controls.title.keepPlaying;
   });
-  if (titleLife?.face)
-    $("front-continue-bust").replaceChildren(
-      drawFace(titleLife.face, { shape: "bust", column: 590 }),
-    );
+  $("front-continue-bust").replaceChildren(
+    ...(titleLife?.face
+      ? [drawFace(titleLife.face, { shape: "bust", column: 590 })]
+      : []),
+  );
   // New game's two choices, each under its busts (the mock's fr-new): someone
   // starting out, and three who hold office.
   $("new-start-busts").replaceChildren(
@@ -7211,7 +7220,8 @@ api("/api/title").then((title) => {
       drawFace(face, { shape: "bust", column: 132 }),
     ),
   );
-});
+}
+void refreshTitle();
 /**
  * A saved life not in play is loaded first, behind the loading card: the
  * server replays its requests (POST /api/load), then it opens as Continue does.
