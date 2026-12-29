@@ -38,10 +38,14 @@ describe(`business names: ${key} (seed ${seed})`, () => {
     expect(new Set(picks).size).toBeGreaterThan(1);
   });
 
-  it("a town uses every ending once before it repeats one, and every name once before a name", () => {
+  it("a town uses every ending before it repeats one, county names last, and every name once before a name", () => {
     for (const kind of Object.keys(names.kinds)) {
       const all = new Set(filled(kind));
-      const endings = new Set([...all].map(last)).size;
+      // The county's name is for when nothing else is left.
+      const own = [...all].filter(
+        (name) => !name.startsWith(`${context.county} `),
+      );
+      const endings = new Set((own.length ? own : [...all]).map(last)).size;
       const taken = new Set<string>();
       const opened: string[] = [];
       for (let i = 0; i < all.size; i++) {

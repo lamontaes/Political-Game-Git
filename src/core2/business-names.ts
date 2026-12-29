@@ -48,39 +48,12 @@ const beginning = (name: string) =>
 const ending = (name: string) =>
   name.slice(name.lastIndexOf(" ") + 1).toLowerCase();
 
-/** Kinds that carry the county's name because of what they are: they don't count toward the limit. */
-const COUNTY_WIDE = [
-  "utility",
-  "information",
-  "regional-office",
-  "county-clerk",
-];
-/** The most private businesses in a town whose names start with the county's. */
-const COUNTY_NAMED_LIMIT = 2;
-
-/** Whether a town already has as many private county-named businesses as it may. */
-function countyNamesFull(
-  context: BusinessNameContext,
-  taken: ReadonlySet<string>,
-): boolean {
-  const wide = new Set(
-    COUNTY_WIDE.flatMap((kind) =>
-      businessNameStyles(kind).map((style) => fillBusinessName(style, context)),
-    ),
-  );
-  return (
-    [...taken].filter(
-      (name) => name.startsWith(`${context.county} `) && !wide.has(name),
-    ).length >= COUNTY_NAMED_LIMIT
-  );
-}
-
 /**
  * A new business's name. Each business tries its kind's styles in its own
  * order, fixed by its id, so one world always gives the same names. Of the
- * names no business in town carries, it takes the one whose first and last
- * words the town has used least, and on a tie one that does not start with the
- * county's name; a town takes no more than two private county names. When
+ * names no business in town carries, it takes one that does not start with the
+ * county's name, so county names go to the kinds that have no other style, and
+ * among those the one whose first and last words the town has used least. When
  * every style's name is taken, it takes its first choice.
  */
 // stopgapId: SG-CORE-business-names-temporary
@@ -104,18 +77,15 @@ export function businessName(
   const starts = count(beginning);
   const ends = count(ending);
   const countyNamed = (name: string) => name.startsWith(`${context.county} `);
-  const free = inOwnOrder.filter((name) => !taken.has(name));
-  const allowed =
-    !COUNTY_WIDE.includes(kind) && countyNamesFull(context, taken)
-      ? free.filter((name) => !countyNamed(name))
-      : free;
   return (
-    [...(allowed.length ? allowed : free)].sort(
-      (a, b) =>
-        starts(a) + ends(a) - (starts(b) + ends(b)) ||
-        ends(a) - ends(b) ||
-        Number(countyNamed(a)) - Number(countyNamed(b)),
-    )[0] ?? inOwnOrder[0]
+    inOwnOrder
+      .filter((name) => !taken.has(name))
+      .sort(
+        (a, b) =>
+          Number(countyNamed(a)) - Number(countyNamed(b)) ||
+          starts(a) + ends(a) - (starts(b) + ends(b)) ||
+          ends(a) - ends(b),
+      )[0] ?? inOwnOrder[0]
   );
 }
 
