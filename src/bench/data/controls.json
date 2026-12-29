@@ -2527,7 +2527,6 @@
     "yesSoFar": "Yes so far",
     "noSoFar": "No so far",
     "haventSaid": "Haven't said",
-    "byYear": "{value} by {year}",
-    "noChange": ""
+    "byYear": "{value} by {year}"
   }
 }

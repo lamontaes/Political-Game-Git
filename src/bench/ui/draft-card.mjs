@@ -198,12 +198,8 @@ export function draftCard({
     const unchanged = steps.length
       ? steps.every((s) => s.value === base)
       : value === base;
-    const reason = !ordered()
-      ? words.dateNeeded
-      : unchanged
-        ? words.noChange
-        : "";
-    file.disabled = Boolean(reason);
+    file.disabled = !ordered() || unchanged;
+    file.title = unchanged ? words.howMuch : "";
     why.textContent = ordered() ? "" : words.dateNeeded;
   };
 
