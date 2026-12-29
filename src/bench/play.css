@@ -4932,6 +4932,13 @@ body:not(.dev) .dev-only {
 }
 .budget-entries .budget-signature {
   flex: none;
+  align-self: flex-end;
+  width: 240px;
+  margin-top: auto;
+  text-align: right;
+}
+.budget-signature .signature-name {
+  font: 600 var(--t-read) / 1.2 var(--ui);
 }
 .budget-payments summary {
   cursor: pointer;
@@ -12703,4 +12710,39 @@ body.less-motion *::after {
 }
 .politics-wide .elections-board {
   width: 100%;
+}
+
+/* ---- A signature (ui/signature.mjs) ---- */
+@font-face {
+  font-family: "Dancing Script";
+  font-weight: 500;
+  src: url("/fonts/kit12/dancing-script-500.woff2") format("woff2");
+}
+.signature {
+  display: grid;
+  align-content: start;
+  width: 100%;
+  max-width: 240px;
+  min-width: 0;
+}
+.signature svg {
+  display: block;
+  width: 100%;
+  height: 56px;
+  border-bottom: 1px solid currentColor;
+}
+.signature text {
+  fill: currentColor;
+  font-family: "Dancing Script", cursive;
+  font-weight: 500;
+}
+.signature path {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.signature-name {
+  padding-top: 4px;
+  font: 400 var(--t-label) var(--ui);
 }
