@@ -18,7 +18,12 @@ import { type Game } from "../core2/saves";
 import { playerNowV1 } from "../core2/player-stops-v1";
 import { visitPlace } from "./places";
 import { meetingSceneView, waitingPeople } from "./office";
-import { type CampaignOuting, outingScene } from "./campaign";
+import {
+  type CampaignOuting,
+  outingScene,
+  partyLeft,
+  partyOuting,
+} from "./campaign";
 import type { TalkStart } from "../director/talks";
 import type { Together } from "../director/ledger";
 import { tapOpens } from "./meeting-reason";
@@ -174,14 +179,17 @@ export function whereNow(current: CoreState, id: string) {
   }
   const out = playing ? outingNow(current, id as PersonId) : undefined;
   if (out) return out;
-  return playing && state.visit && at
-    ? visitPlace(current, id, state.visit.organizationId, at.minuteOfDay)
-    : benchScene(
-        current,
-        id,
-        playing ? state.player!.packet : undefined,
-        openingAtHome(current, id),
-      );
+  const here =
+    playing && state.visit && at
+      ? visitPlace(current, id, state.visit.organizationId, at.minuteOfDay)
+      : benchScene(
+          current,
+          id,
+          playing ? state.player!.packet : undefined,
+          openingAtHome(current, id),
+        );
+  const left = playing ? partyLeft(current, id) : undefined;
+  return left ? { ...here, moneyRoom: left } : here;
 }
 
 /** The meeting holding the player's clock at its hour, by its record. */
@@ -323,7 +331,13 @@ function outingNow(current: CoreState, id: PersonId) {
         )
       : [],
   );
-  if (!waiting.size) {
+  // A donor meeting holds the player until they leave it, whoever has
+  // something to say.
+  const party =
+    outing.date === at.date &&
+    outing.kind === "donor-meeting" &&
+    !!partyOuting(current, id);
+  if (!waiting.size && !party) {
     state.outing = undefined;
     return undefined;
   }

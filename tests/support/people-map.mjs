@@ -16,7 +16,7 @@ export async function openPeople(page) {
 /** Opens the card behind the `at`th face. */
 export async function openCard(page, at) {
   await faces(page).nth(at).click();
-  await page.locator("#person-facts .strip-screen").waitFor();
+  await page.locator("#person-facts .person-sheet").waitFor();
   await page.waitForTimeout(800);
 }
 

@@ -26,7 +26,10 @@ import {
   askDonorRoom,
   campaignFor,
   contributionLimit,
+  donorMeetingFor,
   donorMeetingInvitees,
+  donorMeetingToday,
+  enterDonorRoom,
   donorReason,
   giftOf,
   openCampaigns,
@@ -264,6 +267,10 @@ describe("a donor meeting", () => {
         }),
       ).toThrow();
 
+      // Saying something moves nobody: the candidate goes into the room, and
+      // today's meeting is found again after they have been away.
+      expect(donorMeetingToday(api, candidate.id)?.step, where).toBe("kitchen");
+      expect(enterDonorRoom(api, meeting!.id).step, where).toBe("room");
       // Asking the room asks each person once, the host first, and only once.
       const [asked, payments] = campaignPayments(() =>
         askDonorRoom(api, meeting!.id),
@@ -273,6 +280,11 @@ describe("a donor meeting", () => {
         where,
       ).toEqual(present);
       expect(() => askDonorRoom(api, meeting!.id)).toThrow();
+      expect(donorMeetingFor(api, meeting!.id).gifts, where).toEqual(
+        asked.answers
+          .filter((a) => a.givenMinor > 0)
+          .map(({ personId, givenMinor }) => ({ personId, givenMinor })),
+      );
       // No venue is paid.
       const after = campaignFor(api, id);
       expect(after.spentMinor, where).toBe(before.spentMinor);

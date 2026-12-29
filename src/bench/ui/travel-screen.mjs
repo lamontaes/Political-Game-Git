@@ -94,10 +94,17 @@ export function travelScreen({ entries, labels, onPerson }) {
     if (meta.length)
       detail.append(el("div", { className: "travel-facts" }, ...meta));
     if (info.does?.length) {
+      // Each one takes you there, where the game offers it.
       const actions = el(
-        "ul",
-        { className: "travel-does" },
-        ...info.does.map((textContent) => el("li", { textContent })),
+        "div",
+        { className: "travel-does", role: "group" },
+        ...info.does.map((textContent) =>
+          makeButton({
+            className: "travel-do action",
+            textContent,
+            onclick: entry.go?.onClick,
+          }),
+        ),
       );
       actions.setAttribute("aria-label", labels.whatICanDo);
       detail.append(actions);
