@@ -9,7 +9,6 @@ import {
 } from "./strips.mjs";
 import { pager } from "./pager.mjs";
 import { moneyWords, dateWords } from "../../english/plain-words.mjs";
-import { listRow } from "./list-row.mjs";
 import { select } from "./fields.mjs";
 import { makeButton, buttonRow } from "./button.mjs";
 import { line, labeled } from "./text.mjs";
@@ -68,7 +67,7 @@ export function actRow(act, words) {
 export async function officeParts(ctx) {
   const v = await ctx.api(`/api/office?id=${encodeURIComponent(ctx.me.id)}`);
   if (!v.jobs.length && !v.stops.length && !v.unpaid.length)
-    return { seat: [], stops: [], deals: [] };
+    return { seat: [], aides: [], stops: [], deals: [] };
   const words = ctx.controls.officeStops ?? {};
   const labels = ctx.controls.officeScreen ?? {};
   const paged = (items, { rows, columns, rowHeight, className, growRows }) =>
@@ -151,64 +150,37 @@ export async function officeParts(ctx) {
         ),
       ),
     ),
-    // An open town post you appoint: the people it could go to, best first; left on the
-    // official's own choice, the first stands.
-    ...(v.heads?.length
+    ...(v.acts.length
       ? [
           stripSection(
-            2,
-            labels.heads,
+            3,
+            labels.acts,
             paged(
-              v.heads.map((head) =>
-                listRow(
-                  "office-pick",
-                  { as: "label" },
-                  `${head.title} · ${words.nameHeadPick ?? ""} `,
-                  select({
-                    options: [
-                      { value: "", label: words.ownChoice ?? "" },
-                      // Only someone who may be asked now is offered; a no stands for a while.
-                      ...head.candidates
-                        .filter((c) => c.mayAsk)
-                        .map((c) => ({
-                          value: c.id,
-                          label: (c.work && c.place
-                            ? words.row
-                            : c.place
-                              ? words.rowPlace
-                              : "{name}"
-                          )
-                            .replace("{name}", c.name)
-                            .replace("{work}", c.work ?? "")
-                            .replace("{place}", c.place ?? ""),
-                        })),
-                    ],
-                    // Picking someone asks them (brief J): the sit-down plays, and only
-                    // their yes names them.
-                    onChange: async (nomineeId) => {
-                      if (!nomineeId) return;
-                      const asked = await ctx.post(
-                        `/api/office/ask-head?${new URLSearchParams({ post: head.post, nomineeId })}`,
-                      );
-                      if (asked.packet) ctx.renderPacket(asked.packet);
-                      const moment = ctx.storyStop(asked.packet);
-                      ctx.closeSheet();
-                      // The sit-down plays with nothing over it; with no scene, back to Office.
-                      if (asked.story) await ctx.showStory(asked.story);
-                      else if (moment) await ctx.showStory(moment.recordId);
-                      else await ctx.openSheet("office");
-                    },
-                  }),
+              v.acts.map((a) =>
+                ctx.row(
+                  // A duty let go by is a line of its own; an act has a name and what came of it.
+                  a.line
+                    ? dateWords(a.date)
+                    : `${dateWords(a.date)} · ${a.heading ?? actHeading(a.kind, ctx.controls.actions, words.stateActs, words.townActs)}`,
+                  actRow(a, words),
                 ),
               ),
-              { rows: 3, columns: 1, rowHeight: 52, className: "office-paged" },
+              {
+                rows: 4,
+                columns: 1,
+                rowHeight: 48,
+                className: "office-paged",
+                growRows: true,
+              },
             ),
           ),
         ]
       : []),
-    // Your staff: the aides who serve now, and the people the staff engine would weigh for the
-    // post with its reasons; Hire runs the engine's own hire, paid from the post's budget line.
-    ...(v.aides?.serving.length || v.aides?.candidates.length
+  ];
+  // Your staff: the aides who serve now, and the people the staff engine would weigh for the
+  // post with its reasons; Hire runs the engine's own hire, paid from the post's budget line.
+  const aides =
+    v.aides?.serving.length || v.aides?.candidates.length
       ? [
           stripSection(
             2,
@@ -263,34 +235,7 @@ export async function officeParts(ctx) {
               : []),
           ),
         ]
-      : []),
-    ...(v.acts.length
-      ? [
-          stripSection(
-            3,
-            labels.acts,
-            paged(
-              v.acts.map((a) =>
-                ctx.row(
-                  // A duty let go by is a line of its own; an act has a name and what came of it.
-                  a.line
-                    ? dateWords(a.date)
-                    : `${dateWords(a.date)} · ${a.heading ?? actHeading(a.kind, ctx.controls.actions, words.stateActs, words.townActs)}`,
-                  actRow(a, words),
-                ),
-              ),
-              {
-                rows: 4,
-                columns: 1,
-                rowHeight: 48,
-                className: "office-paged",
-                growRows: true,
-              },
-            ),
-          ),
-        ]
-      : []),
-  ];
+      : [];
   // The deal to offer each colleague who votes on a bill of yours when you talk to them.
   const deals = (v.deals ?? []).map((bill) =>
     stripSection(
@@ -318,5 +263,5 @@ export async function officeParts(ctx) {
       ),
     ),
   );
-  return { seat, stops, deals };
+  return { seat, aides, stops, deals };
 }

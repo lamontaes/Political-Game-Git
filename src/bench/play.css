@@ -6904,36 +6904,6 @@ body:has(#sheet:not([hidden]) .politics-page) {
   color: var(--gold);
 }
 
-/* Your office (pl-office): my seat, my desk and the budget and deals in three columns. */
-#sheet-body:has(.office-board) {
-  max-width: none;
-}
-.strip-board.office-board {
-  width: 1080px;
-  max-width: 100%;
-}
-.office-board .board-cols {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
-}
-/* Each kind that can stop you is one row, its name and its switch, so every kind shows at once. */
-.strip-board.office-board .setting {
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin: 0;
-  padding: 0;
-}
-.strip-board.office-board .setting-label {
-  letter-spacing: normal;
-  text-transform: none;
-  white-space: nowrap;
-}
-.strip-board.office-board .setting .tab-rail {
-  flex: none;
-  margin: 0;
-  padding: 0;
-}
 .desk-bill {
   display: flex;
   flex-direction: column;
@@ -9911,4 +9881,253 @@ body.less-motion *::after {
     padding: 10px 14px;
     gap: 6px;
   }
+}
+/* Your office, as drawn: a band for each thing that waits (what it is at the dark end, who and why,
+   your answers), and the four tabs along the bottom. */
+#sheet-body:has(.office-board) {
+  max-width: none;
+}
+.yo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 1252px;
+  max-width: 100%;
+  /* The drawing's panel holds one height, however few things wait. */
+  height: 556px;
+  max-height: calc(var(--vh) - 220px);
+  min-height: 0;
+  font-family: var(--ui);
+}
+.yo .yo-board {
+  width: 100%;
+}
+.yo-list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+  overflow-y: auto;
+}
+.yo-band {
+  display: grid;
+  flex: none;
+  grid-template-columns: 206px minmax(0, 1fr) auto;
+  min-height: 124px;
+  border-radius: 4px;
+  background: linear-gradient(
+    90deg,
+    rgba(9, 7, 5, 0.5) 0 206px,
+    rgba(222, 200, 154, 0.085) 206px 100%
+  );
+}
+.yo-what {
+  padding: 18px 12px 12px 18px;
+}
+.yo-label {
+  font: 600 21px/26px var(--ui);
+  color: var(--cream);
+}
+.yo-by {
+  margin-top: 3px;
+  font: 500 18px/22px var(--ui);
+  color: var(--gold);
+}
+.yo-middle {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  min-width: 0;
+  padding: 8px 8px 8px 22px;
+}
+.yo-answers {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 16px 16px 8px;
+}
+#sheet-body .yo .yo-bt {
+  width: 172px;
+  min-height: 40px;
+  margin: 0;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 3px;
+  background: rgba(214, 190, 140, 0.17);
+  color: #f4eddc;
+  font: 500 18px var(--ui);
+  letter-spacing: normal;
+  text-transform: none;
+}
+#sheet-body .yo .yo-bt[aria-pressed="true"] {
+  background: #a98a55;
+  color: #17120b;
+}
+.yo-bill {
+  flex: 1;
+  min-width: 0;
+}
+.yo-title {
+  font: 600 23px/28px var(--ui);
+  color: var(--cream);
+}
+.yo-line {
+  margin-top: 3px;
+  font: 400 19px/26px var(--ui);
+  color: #e2d7bf;
+}
+/* A bill keeps the drawing's column beside its vote. */
+.yo-sign .yo-bill,
+.yo-vote .yo-bill {
+  flex: 0 0 412px;
+}
+.yo-figures {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 150px;
+}
+.yo-figure-name {
+  font: 500 18px/22px var(--ui);
+  color: var(--gold);
+}
+.yo-figure {
+  margin-top: 3px;
+  font: 500 20px/25px var(--ui);
+  color: var(--cream);
+}
+.yo-side {
+  flex: none;
+}
+.yo-faces {
+  display: flex;
+}
+.yo-faces .yo-face {
+  width: 62px;
+  height: 66px;
+  margin-right: -10px;
+}
+.yo-face {
+  display: block;
+  flex: none;
+  width: 84px;
+  height: 90px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, #000 74%, transparent);
+}
+.yo-face .crop {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.yo-prisoner .yo-face {
+  width: 134px;
+  height: 144px;
+}
+.yo-person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  text-align: left;
+}
+.yo-person-words {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font: 400 19px/26px var(--ui);
+  color: #e2d7bf;
+}
+.yo-person-words b {
+  font: 500 20px/25px var(--ui);
+  color: var(--cream);
+}
+.yo-pager {
+  flex: 1;
+  min-width: 0;
+}
+#sheet-body .yo .yo-pick {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 6px;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  letter-spacing: normal;
+  text-transform: none;
+}
+#sheet-body .yo .yo-pick[aria-pressed="true"] {
+  background: rgba(220, 186, 128, 0.19);
+}
+.yo-chair .yo-middle {
+  grid-column: 2 / 4;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+.yo-hearing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px auto auto;
+  align-items: center;
+  gap: 10px;
+}
+.yo-hearing .yo-title,
+.yo-hearing .yo-line {
+  font-size: 19px;
+  line-height: 25px;
+}
+.yo-hearing .yo-face {
+  width: 56px;
+  height: 58px;
+}
+.yo-committees {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 16px;
+}
+.yo-committees .yo-face {
+  width: 52px;
+  height: 54px;
+}
+.yo-tabs {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+#sheet-body .yo .yo-tabs button {
+  min-height: 38px;
+  margin: 0;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 3px;
+  background: rgba(214, 190, 140, 0.13);
+  color: #f4eddc;
+  font: 500 18px var(--ui);
+  letter-spacing: normal;
+  text-transform: none;
+}
+#sheet-body .yo .yo-tabs .yo-tab[aria-pressed="true"] {
+  background: #a98a55;
+  color: #17120b;
+}
+#sheet-body .yo .yo-tabs [data-act="write-a-bill"] {
+  margin-left: auto;
+}
+.yo-list-stops .setting {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+}
+.yo-list-stops .setting .tab-rail {
+  flex: none;
+  margin: 0;
+  padding: 0;
 }

@@ -294,6 +294,10 @@ const screenContext = {
   get me() {
     return me;
   },
+  set budgetGovernment(id) {
+    budgetGovernment = id;
+    budgetLine = undefined;
+  },
   get officeParts() {
     return officeParts;
   },
