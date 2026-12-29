@@ -7277,44 +7277,51 @@ body.color-blind .meeting-member.vote-abstain {
   color: var(--cream);
 }
 .phone-who .roster-page {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  grid-template-rows: 1fr auto;
+  display: flex;
+  flex-direction: column;
   gap: 16px;
 }
-.phone-who-face {
+.phone-who .person-record {
+  flex: 1;
+  align-self: stretch;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-content: start;
+  gap: 16px;
+}
+.person-record-face {
   display: flex;
   justify-content: center;
   align-items: flex-start;
   padding-top: 24px;
 }
-.phone-who-facts {
+.person-record-facts {
   display: flex;
   flex-direction: column;
   gap: 8px;
   padding-top: 24px;
 }
-.phone-who-facts h3,
-.phone-who-facts p {
+.person-record-facts h3,
+.person-record-facts p {
   margin: 0;
 }
-.phone-who-facts > p {
+.person-record-facts > p {
   color: var(--gold);
 }
-.phone-who-facts > :not(h3, p) {
+.person-record-facts > :not(h3, p) {
   flex-direction: column;
   align-items: flex-start;
   gap: 0;
   margin-top: 12px;
 }
-#sheet-body .phone-who-facts > :not(h3, p) {
+#sheet-body .person-record-facts > :not(h3, p) {
   color: var(--gold);
 }
-#sheet-body .phone-who-facts .record-value {
+#sheet-body .person-record-facts .record-value {
   color: var(--cream);
 }
 .phone-who-actions {
-  grid-column: 1 / -1;
+  align-self: stretch;
   display: flex;
   justify-content: flex-end;
 }

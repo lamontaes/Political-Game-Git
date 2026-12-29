@@ -3,7 +3,7 @@
 // one picked beside their record, with the button that calls them.
 import { el } from "./dom.mjs";
 import { makeButton } from "./button.mjs";
-import { face as drawFace } from "./face.mjs";
+import { personCard } from "./person-card.mjs";
 import { factRow } from "./list-row.mjs";
 import { rosterScreen } from "./roster-screen.mjs";
 import {
@@ -39,33 +39,33 @@ export function phoneWho({ title, people, today, labels, onCall }) {
       },
     });
     call.dataset.testid = "phone-who-call";
+    const more = [
+      ...(person.gave
+        ? [
+            factRow(
+              labels.gaveMe[person.gender] ?? labels.gaveMe.other,
+              gaveWords(person.gave, labels),
+            ),
+          ]
+        : []),
+      ...(person.talked
+        ? [
+            factRow(
+              labels.lastTalked,
+              dateWords(person.talked, { year: today }),
+            ),
+          ]
+        : []),
+    ];
     return [
-      el(
-        "div",
-        { className: "phone-who-face" },
-        drawFace(person.face, { shape: "bust", alt: person.name, column: 250 }),
-      ),
-      el(
-        "div",
-        { className: "phone-who-facts" },
-        el("h3", { textContent: person.name }),
-        el("p", { textContent: whoLine(person, labels) }),
-        ...(person.gave
-          ? [
-              factRow(
-                labels.gaveMe[person.gender] ?? labels.gaveMe.other,
-                gaveWords(person.gave, labels),
-              ),
-            ]
-          : []),
-        ...(person.talked
-          ? [
-              factRow(
-                labels.lastTalked,
-                dateWords(person.talked, { year: today }),
-              ),
-            ]
-          : []),
+      personCard(
+        {
+          name: person.name,
+          face: person.face,
+          line: whoLine(person, labels),
+          more,
+        },
+        { layout: "record", column: 250 },
       ),
       el("div", { className: "phone-who-actions" }, call),
     ];
