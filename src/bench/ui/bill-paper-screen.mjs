@@ -180,6 +180,45 @@ export async function openBillPaper(ctx, billId, show, back, backLabel) {
     },
   );
   if (show.draws !== mine) return;
+  const billSteps = () => {
+    const committee = view.where.committee
+      ? ctx.keyWords(view.where.committee)
+      : null;
+    const steps = [
+      view.where.filedOn && {
+        name: pageWords.filedOn,
+        details: [dateWords(view.where.filedOn), view.where.filedBy?.name],
+      },
+      committee && {
+        name: committee,
+        details: [
+          view.where.reachedChamberOn && dateWords(view.where.reachedChamberOn),
+        ],
+      },
+      ...[...stage.floor, ...stage.override].map((entry) => ({
+        name: entry.chamberTitle,
+        details: [entry.result],
+      })),
+      !stage.floor.length && {
+        name: view.where.bodyTitle,
+        details: [
+          paper.floorDate &&
+            `${floor.takenUp ?? ""} ${dateWords(paper.floorDate)}`,
+        ],
+      },
+      paper.decision && {
+        name: floor.status?.[paper.decision.status] ?? "",
+        details: [
+          paper.decision.decidedOn && dateWords(paper.decision.decidedOn),
+        ],
+      },
+    ].filter((step) => step && step.name);
+    return steps.map((step, at) => ({
+      name: step.name,
+      details: step.details.filter(Boolean),
+      now: at === steps.length - 1 && !paper.decision,
+    }));
+  };
   show(
     ...(backButton ? [backButton] : []),
     billPaper({
@@ -187,7 +226,7 @@ export async function openBillPaper(ctx, billId, show, back, backLabel) {
       title: paper.title,
       sponsor: `${words.sponsor ?? ""} ${paper.sponsor}`,
       sectionsLabel: words.sections ?? "",
-      whereLabel: words.where ?? "",
+      whereLabel: pageWords.status ?? "",
       billLabel: words.bill ?? "",
       voteLabel: words.vote ?? "",
       band,
@@ -228,26 +267,9 @@ export async function openBillPaper(ctx, billId, show, back, backLabel) {
           }).format(value / 100),
         words,
       }),
-      // Where it is: the committee or body that has it, who filed it and the days, from the page view.
-      where: {
-        heading: view.where.committee
-          ? ctx.keyWords(view.where.committee)
-          : view.where.bodyTitle,
-        rows: [
-          view.where.filedBy?.name && {
-            label: pageWords.filedBy,
-            value: view.where.filedBy.name,
-          },
-          view.where.filedOn && {
-            label: pageWords.filedOn,
-            value: dateWords(view.where.filedOn),
-          },
-          view.where.reachedChamberOn && {
-            label: pageWords.reached,
-            value: dateWords(view.where.reachedChamberOn),
-          },
-        ].filter(Boolean),
-      },
+      // Who has it, step by step: filing, the committee, the floor and the decision,
+      // from the page view's records.
+      where: { steps: billSteps() },
       views: { clean: pageWords.clean, compare: pageWords.compare },
       amendsLabel: words.amends ?? "",
       // A phase-in's later steps: what stands until the step takes effect.
@@ -303,16 +325,7 @@ export async function openBillPaper(ctx, billId, show, back, backLabel) {
         struck: view.sections[section.index]?.struck ?? null,
         amends: view.sections[section.index]?.amends?.citation ?? null,
       })),
-      lines: [
-        paper.authorityWarning,
-        paper.effective,
-        paper.floorDate
-          ? `${floor.takenUp ?? ""} ${dateWords(paper.floorDate)}`
-          : null,
-        paper.decision
-          ? `${words.decided ?? ""}: ${floor.status?.[paper.decision.status] ?? ""}${paper.decision.decidedOn ? ` · ${dateWords(paper.decision.decidedOn)}` : ""}`
-          : null,
-      ],
+      lines: [paper.authorityWarning, paper.effective],
     }),
     // Dev mode: where to introduce it, how each member votes, the margin, then act (fr-dev-bill).
     ...(devModeOn()

@@ -9363,7 +9363,7 @@ body.less-motion *::after {
   transform: none !important;
   max-height: calc(var(--vh) - 100px) !important;
 }
-#game.in-play #sheet:not(.options-sheet, .fits) {
+#game.in-play #sheet:not(.options-sheet, .fits, .hugs) {
   bottom: 90px;
   width: min(1312px, calc(var(--vw) - var(--page-left) - 16px));
 }
@@ -9700,7 +9700,7 @@ body.less-motion *::after {
   flex: 0 1 auto;
 }
 /* The Bills list as drawn: a stage named once at the dark end, its bills beside it. */
-.bill-board {
+.bill-list-board {
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -9827,12 +9827,12 @@ body.less-motion *::after {
 .bill-reading .bill-doc {
   gap: 17px;
   font:
-    19px/1.65 "Courier Prime",
-    monospace;
+    20px/1.55 "Andada Pro",
+    serif;
 }
 .bill-reading .bill-doc .prose {
   font: inherit;
-  font-weight: bold;
+  font-weight: 700;
   color: var(--gold);
 }
 .bill-reading .bill-doc > div:last-child {
@@ -9845,9 +9845,44 @@ body.less-motion *::after {
   font: inherit;
   color: var(--cream);
 }
+/* The bill's own words read plain; only Compare marks what changes. */
 .bill-reading .bill-clause u {
-  text-decoration: underline 2px #b08c4e;
-  text-underline-offset: 5px;
+  color: var(--gold);
+  text-decoration: none;
+}
+/* Who has it, a step to a block; the one it waits on is lit. */
+.bill-step-at {
+  display: flex;
+  flex-direction: column;
+  padding: 7px 10px;
+  border-radius: var(--radius-4);
+  font: 500 18px/1.3 var(--ui);
+  color: var(--gold);
+}
+.bill-step-at b {
+  font-weight: 700;
+  color: var(--cream);
+}
+.bill-step-at.now {
+  background: var(--pick-on);
+}
+.bill-step-at.now,
+.bill-step-at.now b {
+  color: var(--pick-ink);
+}
+.bill-member b,
+.bill-member small {
+  display: block;
+}
+.bill-member small {
+  color: var(--gold);
+  font-size: 17px;
+}
+/* An opened bill is as tall as what is on it. */
+#sheet:has(.bill-reading) #sheet-body,
+#sheet-body .roster-screen.bills.bill-reading {
+  flex: 0 1 auto;
+  grid-template-rows: auto;
 }
 .bill-member {
   display: flex;

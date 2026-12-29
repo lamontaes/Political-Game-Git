@@ -2163,7 +2163,8 @@
   },
   "billPage": {
     "filedBy": "Filed by",
-    "filedOn": "Filed on",
+    "status": "Status",
+    "filedOn": "Filed",
     "reached": "Taken up",
     "clean": "Clean copy",
     "compare": "Compare",

@@ -1082,10 +1082,11 @@ export function billPageView(core: CoreState, billId: string, asId?: string) {
     /** Where it is: the body it sits in, the committee that has it now, who filed it and when. */
     where: {
       // A bill one chamber passed is in the other chamber now, before that chamber's committee has it.
-      bodyTitle:
-        (here ? here.chamberTitle : waitingIn?.title) ??
-        bodyOf(api, bill.bodyOfficeId)?.bodyName ??
-        null,
+      bodyTitle: here
+        ? here.chamberTitle
+        : waitingIn
+          ? chamberLabel(undefined, waitingIn.title)
+          : bodyNameOf(api, bill.bodyOfficeId) || null,
       committee: here?.committee ?? null,
       filedBy: { id: bill.sponsorId, name: paper.sponsor },
       filedOn: bill.introduced,
