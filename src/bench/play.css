@@ -2125,16 +2125,38 @@ body:not(.dev) .dev-only {
   margin-top: 8px;
 }
 /* The talk box's controls (owner, Oct 27, 6:20 PM): with nothing to answer, one
-   Continue at the bottom left and nothing else; in a conversation, the replies
-   with Say nothing and Leave only where each is a real choice. */
+   Continue at the bottom left and nothing else; with a reply to pick, Say nothing and
+   Leave conversation side by side in the bottom right corner. */
 #talk.narration #talk-silent,
 #talk.narration #talk-leave,
 #talk.narration #talk-lie,
 #talk:not(.narration) #talk-next,
-#talk:not(.narration) #talk-skip,
-#talk.no-silent #talk-silent,
-#talk.no-leave #talk-leave {
+#talk:not(.narration) #talk-skip {
   display: none;
+}
+/* The two ways out share the last reply's row, in the corner. A clear strip the size of the
+   pair ends that reply, so one long enough to reach them gets another row and they stay put. */
+#talk:not(.narration) .acts {
+  justify-content: flex-end;
+  width: fit-content;
+  margin: calc(-1 * var(--control-h)) 0 0 auto;
+}
+#talk:not(.narration) .reply:last-child::after {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 340px;
+  height: var(--control-h);
+}
+#talk-silent,
+#talk-leave {
+  font-size: var(--t-ui);
+  /* 34 high at this type size. */
+  padding-block: 5px;
+  white-space: nowrap;
+}
+#talk-leave {
+  margin-right: 0;
 }
 /* A journal line, bottom right. */
 .journal {

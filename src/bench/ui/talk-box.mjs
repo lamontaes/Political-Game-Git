@@ -121,17 +121,9 @@ export function fillTalk({ lines, replies }) {
   if (lines) $("talk-lines").replaceChildren(...lines);
   if (replies) $("talk-choices").replaceChildren(...replies);
   // With nothing to answer (the narrator alone, or an exchange at its end) the box
-  // shows one Continue, bottom left, and nothing else (owner, Oct 27, 6:20 PM).
+  // shows one Continue, bottom left, and nothing else (owner, Oct 27, 6:20 PM); with a
+  // reply to pick, Say nothing and Leave conversation, bottom right.
   $("talk").classList.toggle("narration", !$("talk-choices").children.length);
-}
-
-/**
- * Which of the smaller controls a conversation offers beside its replies: Say nothing
- * where silence is an answer, Leave only where leaving is a real choice.
- */
-export function talkControls({ silent, leave }) {
-  $("talk").classList.toggle("no-silent", !silent);
-  $("talk").classList.toggle("no-leave", !leave);
 }
 
 /** The number keys say the reply of that number while the box is showing and no screen is open. */

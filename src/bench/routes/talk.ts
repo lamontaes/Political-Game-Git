@@ -20,7 +20,7 @@ import type { PersonId } from "../../core2/types";
 import { composeJournal } from "../../director/journal";
 import { chapterPicture } from "../journal-pictures";
 import { SITUATION_LIBRARY } from "../../director/scheduling";
-import { storyScene, storyReply } from "../story";
+import { storyScene, storyPass, storyReply } from "../story";
 import { writeLineGrade } from "../grade-line";
 import { openReason, tapOpens } from "../meeting-reason";
 import { unopenedScenes } from "../unopened-scenes";
@@ -287,7 +287,7 @@ export const talkRoutes: readonly Route[] = [
     run: async ({ send }) => {
       if (!state.conversation) throw new Error("No conversation is open.");
       if (state.conversation.work) {
-        if (state.conversation.work.beat?.view.silence)
+        if (state.conversation.work.beat)
           state.conversation = workAnswer(
             requireCore(),
             state.conversation,
@@ -539,6 +539,32 @@ export const talkRoutes: readonly Route[] = [
           momentId: url.searchParams.get("momentId") ?? undefined,
         }),
       });
+      return;
+    },
+  },
+  {
+    // Say nothing, or Leave conversation, in a scene with a purpose.
+    match: ({ request, url }) =>
+      request.method === "POST" && url.pathname === "/api/story/pass",
+    run: async ({ url, send }) => {
+      if (!state.player?.personId || !state.director)
+        throw new Error("Choose a resident first.");
+      const momentId = url.searchParams.get("momentId") ?? "";
+      storyPass(
+        state.director,
+        state.player.personId,
+        momentId,
+        url.searchParams.get("typeKey") ?? "",
+        url.searchParams.get("by") ?? "",
+      );
+      // What the scene told is heard for the day, answered or not.
+      noteSceneHeard(
+        requireCore(),
+        state.director,
+        state.player.personId,
+        momentId,
+      );
+      send(200, {});
       return;
     },
   },

@@ -183,6 +183,8 @@ export function answerCouncil(
     key === null
       ? silentTalk(talk, means, world)
       : pick && answerTalk(talk, Number(pick.key.split(":")[1]), means, world);
+  // The page has them say nothing to a silence: the talk is over.
+  if (!reply && key === null) return { ...c, choices: [] };
   if (!reply) throw new Error("Not an offered line");
   const said: ConversationLine[] = pick
     ? [

@@ -310,9 +310,6 @@ export function goOutWith(
 export const talkView = (value: ServerState["conversation"]) =>
   value && {
     otherId: value.otherId,
-    ...(value.work
-      ? { silentAllowed: value.work.beat?.view.silence === true }
-      : {}),
     lines: value.lines.map((line) => ({
       ...line,
       speaker: (() => {

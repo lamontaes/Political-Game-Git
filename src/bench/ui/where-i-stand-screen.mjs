@@ -11,6 +11,15 @@ import { rosterScreen } from "./roster-screen.mjs";
 /** The rivals an area's page has columns for; past this, those whose filings say something on the area come first. */
 const RIVAL_COLUMNS = 5;
 
+/** Each column's heading: the first name, or the full name for any two people here who share one. */
+export function columnNames(people) {
+  return people.map(({ firstName, name }) =>
+    people.filter((other) => other.firstName === firstName).length > 1
+      ? name
+      : firstName,
+  );
+}
+
 /** A stand in words: "For a lawyer for tenants facing eviction". */
 export function standWords(ctx, stand, position) {
   const side = ctx.controls.meeting;
@@ -78,14 +87,15 @@ export async function whereIStandPage(ctx, { race, aside }) {
   };
   const page = (area) => {
     const rivals = rivalsFor(area);
+    const [mine, ...theirs] = columnNames([race.you, ...rivals]);
     const table = el("div", {
       className: rivals.length ? "stand-table" : "stand-table alone",
     });
     table.style.setProperty("--rivals", String(rivals.length));
     table.append(
       el("h3", { className: "stand-area", textContent: area.label }),
-      head(race.you.firstName, race.you.face),
-      ...rivals.map((r) => head(r.firstName, r.face, r.hasCard && r.personId)),
+      head(mine, race.you.face),
+      ...rivals.map((r, i) => head(theirs[i], r.face, r.hasCard && r.personId)),
     );
     for (const stand of area.questions) {
       const buttons = [

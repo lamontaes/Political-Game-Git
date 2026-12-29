@@ -245,6 +245,13 @@ export function workAnswer(
   const pick = h.beat.view.picks.find((p) => h.page.code + ":" + p.at === key);
   const answer =
     key === null ? h.beat.silence() : pick && h.beat.answer(pick.at);
+  // The page has them say nothing to a silence: the talk is over.
+  if (!answer && key === null)
+    return {
+      ...c,
+      work: { ...h, beat: undefined, reply: undefined },
+      choices: [],
+    };
   if (!answer) throw Error("Not an offered line");
   const next = answer.goes
     ? exchange(h.page, partNamed(h.page, answer.goes), h.world)

@@ -347,6 +347,8 @@ export interface ScheduleEntry {
    * record that stages several plays each in turn, the next once one ends.
    */
   answered?: string[];
+  /** The bound scenes the player met with silence or walked out of, by type, and which it was: over, with nothing said. */
+  passed?: Record<string, "silence" | "leaving">;
   /** The reply records the player's answers wrote, for the journal to tell. */
   replies?: string[];
   coverage?: CoverageRow;

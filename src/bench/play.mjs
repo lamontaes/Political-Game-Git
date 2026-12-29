@@ -9,7 +9,6 @@ import {
   transcript,
   talkReply,
   fillTalk,
-  talkControls,
   mountTalkKeys,
   mountSpeakers,
 } from "./ui/talk-box.mjs";
@@ -1829,7 +1828,6 @@ function electionMorning(scene) {
 // with the running count; Next returns steps through them; the call ends it,
 // with the governor races elsewhere that night. Numbers and names are the
 // count's record data; the narrator's lines come from the election-day bank.
-let silentOnResult, leaveResult;
 function electionNight(night) {
   return new Promise((resolve) => {
     const labels = controls.returns ?? {};
@@ -1863,29 +1861,36 @@ function electionNight(night) {
         setWho(null, null);
         resolve();
       };
-      leaveResult = async () => {
+      const hangUp = async () => {
         if (answered) return;
         await request("leave");
         answered = true;
-        silentOnResult = leaveResult = undefined;
+        exchange = undefined;
         closeCall();
       };
-      const choose = key => talkPress(async () => {
+      const answerWith = async (key) => {
         if (answered) return;
         const {answer} = await request("reply",key);
         answered = true;
-        silentOnResult = leaveResult = undefined;
+        exchange = undefined;
         const picked = view.picks.find(p => p.at === key);
         const lines = [];
         if (picked) lines.push(talkLine({kind: picked.act ? "speech narration" : "history mine", text:picked.text, ...(picked.act ? {} : {who:$("card-name").textContent})}));
         for (const line of answer.lines) lines.push(talkLine({kind:line.who ? "speech" : "speech narration", text:line.text}));
-        talkControls({silent:false,leave:false});
         fillTalk({lines,replies:[]});
         onContinue = closeCall;
-      });
-      silentOnResult = () => choose("silent");
-      talkControls({silent:view.silence,leave:true});
-      fillTalk({lines:spokenLines(greeting),replies:replies(view.picks,p=>choose(p.at))});
+      };
+      exchange = {
+        // What the page has them say to a silence; with none, the call is over.
+        silent: () => {
+          if (view.silence) return answerWith("silent");
+          exchange = undefined;
+          fillTalk({ replies: [] });
+          onContinue = hangUp;
+        },
+        leave: hangUp,
+      };
+      fillTalk({lines:spokenLines(greeting),replies:replies(view.picks,p=>talkPress(() => answerWith(p.at)))});
     };
     if (phone?.view) return speak(phone);
     let busy = false;
@@ -2110,11 +2115,13 @@ function spokenLines(lines) {
 // talks"). What comes next (the person, the next part of a speech) waits
 // here for that Continue.
 let onContinue;
+// The scene being answered, with what each of its two ways out does
+// (`{ silent, leave }`, playExchange); none in a talk the player opened.
+let exchange;
 /** The narration alone with one Continue, then `then`; no narration, `then` at once. */
 function narrateFirst(setting, then) {
   if (!setting.length) return then();
   onContinue = then;
-  talkControls({ silent: false, leave: false });
   fillTalk({ lines: setting, replies: [] });
   setScales({ available: false });
 }
@@ -2135,6 +2142,7 @@ function setScales({ available, on }) {
 function renderTalk(value) {
   if (value?.otherId !== talk?.otherId) lying = false;
   talk = value;
+  exchange = undefined;
   showTalk(Boolean(value));
   gapButton.classList.remove("marked");
   if (!value) return;
@@ -2147,7 +2155,6 @@ function renderTalk(value) {
   // Lying, the false set stands in place of the true choices.
   const lies = value.lies ?? [];
   const choices = (lying && lies.length ? lies : value.choices).slice(0, 6);
-  talkControls({ silent: value.silentAllowed !== false, leave: true });
   fillTalk({
     lines: spokenLines(value.lines),
     replies: replies(choices, (choice) => sayLine(choice.key)),
@@ -2210,12 +2217,15 @@ gapButton.addEventListener("click", async () => {
   await post("/api/gap");
   gapButton.classList.add("marked");
 });
-$("talk-silent").addEventListener("click", async () => {
-  if (silentOnResult) return silentOnResult();
-  if (!talk) return;
-  lying = false;
-  renderTalk(await post("/api/talk/silent"));
-});
+// Say nothing stays in the talk: the silence is sent, and the other person carries on.
+$("talk-silent").addEventListener("click", () =>
+  talkPress(async () => {
+    lying = false;
+    if (exchange) await exchange.silent();
+    else if (filing) silentAtCounter();
+    else if (talk) renderTalk(await post("/api/talk/silent"));
+  }),
+);
 $("talk-lie").addEventListener("click", () => {
   if (!talk?.lies?.length) return;
   lying = !lying;
@@ -2239,7 +2249,7 @@ $("talk-next").addEventListener("click", () =>
 $("talk-skip").addEventListener("click", () => talkPress(endTalk));
 // One press of the talk box at a time: a second one while the first is still on its way does
 // nothing, and the buttons show it, so it can never land on the scene that comes next.
-const TALK_WAYS_ON = ["talk-next", "talk-skip", "talk-leave"];
+const TALK_WAYS_ON = ["talk-next", "talk-skip", "talk-silent", "talk-leave"];
 async function talkPress(run) {
   if (talkPressed) return;
   talkPressed = true;
@@ -2287,9 +2297,13 @@ async function leaveFiling() {
   await refresh();
   renderPacket();
 }
+/** Nobody has written what the clerk says to silence: they say nothing, and the visit is over. */
+function silentAtCounter() {
+  fillTalk({ replies: [] });
+}
 $("talk-leave").addEventListener("click", () =>
   talkPress(async () => {
-    if (leaveResult) return leaveResult();
+    if (exchange) return exchange.leave();
     if (filing) return leaveFiling();
     onContinue = undefined;
     const left = await post("/api/talk/leave");
@@ -2379,14 +2393,6 @@ function renderFiling(value) {
     electionOf,
     counterTurn,
   );
-  // At the counter you can walk out where that is a real choice: not beside
-  // a lone "All right." that already ends the visit. Silence is not an answer.
-  talkControls({
-    silent: false,
-    leave: !(
-      choices.length > 0 && choices.every((c) => c.action.kind === "done")
-    ),
-  });
   const buttons = replies(choices, choose);
   choices.forEach((choice, i) => {
     if (choice.action.kind !== "pick") return;
@@ -2533,7 +2539,6 @@ function playAsks({ asked: answers, summary, scene, said = [] }) {
   }
   showTalk(true);
   const step = (at) => {
-    talkControls({ silent: false, leave: false });
     setScales({ available: false });
     if (at < asked.length) {
       setWho(asked[at].personId, asked[at].name);
@@ -2744,7 +2749,6 @@ async function openStory(momentId) {
       // (America, the state, home) shows its own people in the corner, and the
       // speaker is on the box by the face their card gives, as on the set.
       setWho(story.speech.speakerId, story.names[story.speech.speakerId]);
-      talkControls({ silent: false, leave: false });
       // Heard on a broadcast: the station over the line with its small icon
       // (owner, Oct 14: "a small card in the conversation text style with a
       // tiny radio/TV icon, the station, and the line").
@@ -2782,7 +2786,6 @@ async function openStory(momentId) {
     return;
   }
   // The narrator alone is a Continue.
-  talkControls({ silent: false, leave: false });
   fillTalk({
     lines: [
       ...setting,
@@ -2811,9 +2814,6 @@ function playExchange(story) {
       },
     );
   // The path is the index of each reply chosen, from the first.
-  // The asker follows up: no walking away mid-exchange, no silence as a reply. A decision that stays
-  // open can be left before anything is said, and is asked again on another day.
-  talkControls({ silent: false, leave: talk.mayLeave });
   // Dev mode: beside the talk, why each line was placed, each record one
   // click from the Trace box.
   const trace = devModeOn() ? traceBox(controls.devTrace.trace) : null;
@@ -2831,6 +2831,29 @@ function playExchange(story) {
           ),
         ]
       : [];
+  // Neither way out is a reply: the scene is over for its moment, with nothing said.
+  const passed = (by) =>
+    api(
+      `/api/story/pass?${new URLSearchParams({ momentId: story.momentId, typeKey: talk.typeKey, by })}`,
+      "POST",
+    );
+  // Continue once the last line is read: a moment that staged another scene plays it.
+  const endsAfter = (kept) => {
+    exchange = undefined;
+    fillTalk({ lines: shown(), replies: [] });
+    onContinue = async () => {
+      await kept;
+      if (!(await nextScene(story))) await endTalk();
+    };
+  };
+  exchange = {
+    // A writer's page says what they do with a silence; with none, they say nothing.
+    silent: () => endsAfter(passed("silence")),
+    leave: async () => {
+      await passed("leaving");
+      await endTalk();
+    },
+  };
   const play = (node, path) => {
     const heard = [...node.lines, ...(node.end?.close ? [node.end.close] : [])];
     said.push(...heard);
@@ -2844,7 +2867,6 @@ function playExchange(story) {
           index,
         })),
         ({ reply, index }) => {
-          talkControls({ silent: false, leave: false });
           const chosen = [...path, index];
           // The reply is the player's: the game keeps it (purpose-scene.ts
           // replyInScene).
@@ -2854,14 +2876,7 @@ function playExchange(story) {
           );
           said.push(reply.line);
           if (reply.next) play(reply.next, chosen);
-          else {
-            fillTalk({ lines: shown(), replies: [] });
-            // Continue once the last line is read: a moment that staged another scene plays it.
-            onContinue = async () => {
-              await kept;
-              if (!(await nextScene(story))) await endTalk();
-            };
-          }
+          else endsAfter(kept);
         },
       ),
     });
