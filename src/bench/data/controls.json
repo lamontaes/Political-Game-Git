@@ -251,6 +251,15 @@
     "lifeStoryThey": "Their story",
     "herPeople": "{possessive} people",
     "theirPeople": "Their people",
+    "their": "their",
+    "our": "our",
+    "personality": "Personality",
+    "background": "Background",
+    "positions": "Positions",
+    "ourHistory": "Our history",
+    "family": "Family",
+    "familyAndStaff": "Family and staff",
+    "biography": "Biography",
     "age": "Age",
     "work": "Work",
     "place": "Home",
@@ -607,6 +616,23 @@
     "state-gives-no-local-minimum-wage": "The state gives towns no say over the minimum wage",
     "state-gives-no-local-tax": "The state doesn't let towns charge this tax",
     "no-state-law": "The state's law on this is not settled"
+  },
+  "folder": {
+    "outOfWork": "People out of work",
+    "lastMonth": "Last month",
+    "yearAgo": "A year ago",
+    "nobody": "Nobody has the job.",
+    "names": "Names to pick from",
+    "whoVotes": "Who votes on it",
+    "senate": "The Senate",
+    "house": "The House",
+    "yesNo": "{yes} yes, {no} no",
+    "nominate": "Nominate",
+    "daysLeft": "{n} days left",
+    "toDo": "To do",
+    "signOrVeto": "Sign or veto",
+    "tally": "{yes} to {no}",
+    "close": "Close the folder"
   },
   "desk": {
     "sign": "Sign",
@@ -1168,6 +1194,7 @@
     "myRelation": "my {relation}",
     "livesWithMe": "lives with me",
     "onBody": "on the {body}",
+    "inBody": "in the {body}",
     "worksWithMe": "works with me",
     "workedWithMe": "worked with me",
     "livesIn": "lives in {place}"
@@ -1297,6 +1324,15 @@
       "seats": "Seats",
       "now": "Now",
       "count": "{n} on the {body}",
+      "inOfficeHere": "{n} in office here",
+      "nobody": "Nobody in office here",
+      "theCounty": "The county",
+      "theState": "The state",
+      "theCountry": "The country",
+      "prioritiesIn": "Priorities in {town}",
+      "favors": "For",
+      "opposes": "Against",
+      "going": "Say I’ll go",
       "delegation": "{name} · {body}",
       "of": "{count} of {total}",
       "priorities": "Priorities",
@@ -1960,6 +1996,16 @@
       "adopted": "Adopted, {yes} to {no}",
       "defeated": "Defeated, {yes} to {no}"
     }
+  },
+  "billList": {
+    "seeAll": "See all {count}",
+    "fewer": "See fewer",
+    "filed": "Filed {date}",
+    "myRepresentative": "My representative",
+    "mySenator": "My senator",
+    "anotherState": "Another state",
+    "newBill": "New bill",
+    "none": "No bills pending"
   },
   "billFollow": {
     "empty": "No bill is before your town, county, state or Congress yet."

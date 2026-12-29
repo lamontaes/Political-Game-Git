@@ -89,7 +89,11 @@ export function drawMoneyRoom(room, { labels, when, move, money, people }) {
           "div",
           { className: "panel money-room-host" },
           drawFace(room.host.face, { shape: "bust" }),
-          el("strong", { textContent: room.host.name }),
+          el("strong", {
+            textContent: room.strangers[room.host.personId]
+              ? host
+              : room.host.name,
+          }),
           el("span", { textContent: room.host.role ?? "" }),
         ),
       );

@@ -1,4 +1,5 @@
 import { eveningOver, fundraiserTalk } from "./fundraiser";
+import { pronounSetOfGender, pronounWords } from "../english/pronoun-words";
 import { drawing, townArt } from "./placement";
 import { playerNowV1 } from "../core2/player-stops-v1";
 import { coreAPI, personOrFillIn } from "../core2/state";
@@ -935,13 +936,12 @@ function knows(core: CoreState, personId: string, otherId: string): boolean {
 }
 
 /** "she", "he" or "they" for someone the player has only seen. */
-function pronounOf(core: CoreState, otherId: string): "she" | "he" | "they" {
+function pronounOf(core: CoreState, otherId: string) {
   const looks = core.people.get(otherId)?.looks;
-  return looks?.pronouns === "she/her" || looks?.gender === "female"
-    ? "she"
-    : looks?.pronouns === "he/him" || looks?.gender === "male"
-      ? "he"
-      : "they";
+  return (
+    pronounWords(looks?.pronouns ?? pronounSetOfGender(looks?.gender))?.lower ??
+    "they"
+  );
 }
 
 /**
