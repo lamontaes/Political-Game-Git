@@ -7205,6 +7205,17 @@ body.color-blind .meeting-member.vote-abstain {
 .saves-page[data-count="many"] .save-face {
   margin: 18px 0 0 14px;
 }
+/* Keep the second row's actions and New game in view on shorter displays. */
+@media (max-height: 879px) {
+  .saves-page[data-count="many"] .save-face {
+    zoom: 0.74;
+  }
+}
+@media (max-height: 779px) {
+  .saves-page[data-count="many"] .save-face {
+    zoom: 0.54;
+  }
+}
 .saves-page[data-count="many"] .save-words {
   grid-template-columns: auto auto;
   grid-auto-flow: row;
