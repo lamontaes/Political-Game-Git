@@ -1,3 +1,4 @@
+import { shownParty } from "./shown-party";
 import { pageAt } from "../director/pages/spots";
 import controls from "./data/controls.json" with { type: "json" };
 import { lastTimeOf } from "./last-time";
@@ -184,7 +185,7 @@ export function stateLegislators(
       ...holderFace(core, holder, facePlace(core, core.playerId ?? undefined)),
       givenName: holder.identity.givenName,
       familyName: holder.identity.familyName,
-      party: holder.party,
+      party: shownParty(api, holder),
     },
   }));
 }
@@ -309,7 +310,14 @@ export function governmentView(core: CoreState, personId: string) {
   const api = coreAPI(core);
   const place = facePlace(core, personId);
   const filings = filingsOfPerson(api, personId);
-  const seats = townSeats(api);
+  const seats = townSeats(api).map((row) =>
+    row.holder
+      ? {
+          ...row,
+          holder: { ...row.holder, party: shownParty(api, row.holder) },
+        }
+      : row,
+  );
   // Who sets each level's law: the government its seats name ("Texas").
   const governmentOf = new Map<string, string>();
   for (const { office } of seats)
