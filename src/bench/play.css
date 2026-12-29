@@ -3094,10 +3094,11 @@ body:not(.dev) .dev-only {
   display: grid;
   gap: 6px;
 }
-/* A duty's answers sit side by side, each as wide as its words. */
+/* A duty's answers sit side by side, each as wide as its words, and take a
+   second row where the panel is not wide enough for them all. */
 #desk .acts {
-  grid-auto-flow: column;
-  grid-auto-columns: max-content;
+  display: flex;
+  flex-wrap: wrap;
 }
 /* A day with more duties than the panel is tall (a chair of nine committees): each is one row, its
    name and its answers, and the panel is as wide as the longest. */
@@ -12383,7 +12384,8 @@ body.less-motion *::after {
   grid-template-rows: minmax(28%, max-content) minmax(0, 1fr);
 }
 .parties-screen .party-info {
-  grid-template-rows: minmax(min-content, 1.25fr) minmax(0, 1fr);
+  /* The meeting panel is never shorter than what it holds. */
+  grid-template-rows: minmax(0, 1.25fr) minmax(max-content, 1fr);
 }
 @media (max-height: 850px) {
   .parties-screen .party-positions.party-positions h3 {
@@ -13270,4 +13272,18 @@ body.less-motion *::after {
   margin: 0;
   padding: 24px 0;
   text-align: center;
+}
+
+/* Parties on a short screen: the seats and meeting panels keep every row. */
+@media (max-height: 760px) {
+  #sheet-body .parties-screen :is(.party-seats, .party-next, .party-positions) {
+    padding-block: 6px;
+    gap: 4px;
+  }
+  #sheet-body .parties-screen .party-next {
+    gap: 4px;
+  }
+  #sheet-body .parties-screen .party-positions {
+    overflow: auto;
+  }
 }
