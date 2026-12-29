@@ -571,6 +571,22 @@ ol {
   -webkit-backdrop-filter: blur(7px);
   box-shadow: var(--panel-shadow);
 }
+.politics-ring-group {
+  position: relative;
+  display: inline-grid;
+}
+.politics-debate-count {
+  position: absolute;
+  z-index: 1;
+  inset-inline-end: -0.25rem;
+  inset-block-start: -0.25rem;
+  min-width: 1.5rem;
+  min-height: 1.5rem;
+  padding: 0 0.25rem;
+  border-radius: 1rem;
+  font: inherit;
+  cursor: pointer;
+}
 #here .bust-strip {
   --bust: 96px;
   --panel-edge-small: 15px;
@@ -2965,6 +2981,11 @@ body:not(.dev) .dev-only {
 #filing-note {
   right: auto;
   left: var(--gutter);
+}
+/* A week can bring both volunteers and a rival. Leave the rail usable
+   even when their names take several lines. */
+#filing-note.campaign-week {
+  left: calc(var(--gutter) + var(--rail-size) + 12px);
 }
 /* What the office came to hangs under the top middle, clear of the other two. */
 #office-note {

@@ -1,3 +1,4 @@
+import { isNight, trackReturn } from "./filing-night";
 import { isMissed } from "./missed-address";
 import { writtenScene } from "../director/written-scene";
 import { trackListening, pendingListener } from "../director/listening";
@@ -5,6 +6,7 @@ import { hearPart, seatAudience } from "./broadcast";
 import type { BenchRequestOptions, Route, ServerState } from "./session-state";
 import { isPage } from "../director/pages/spots";
 import {
+  togetherNow,
   talkView,
   namesFor,
   requireCore,
@@ -20,6 +22,7 @@ import { townRoutes } from "./routes/town";
 import { billsRoutes } from "./routes/bills";
 import { electionsRoutes } from "./routes/elections";
 import { campaignRoutes } from "./routes/campaign";
+import { campaignWeek } from "./campaign";
 import { drawAheadNow, drawAheadOn } from "./people-pack";
 import { moduleStateStores } from "../core2/module-state";
 import { wholePastCount } from "../core2/pre-start-history";
@@ -328,7 +331,9 @@ const ROUTES: readonly Route[] = [
               playing: true,
               ...returningStop(),
               ...(state.conversation &&
-              (isPage(state.conversation) || isMissed(state.conversation))
+              (isPage(state.conversation) ||
+                isNight(state.conversation) ||
+                isMissed(state.conversation))
                 ? { pageTalk: talkView(state.conversation) }
                 : {}),
               ...(state.conversation?.afterAddress
@@ -363,7 +368,9 @@ const ROUTES: readonly Route[] = [
           ? { homeTalk: talkView(state.conversation) }
           : {}),
         ...(state.conversation &&
-        (isPage(state.conversation) || isMissed(state.conversation))
+        (isPage(state.conversation) ||
+          isNight(state.conversation) ||
+          isMissed(state.conversation))
           ? { pageTalk: talkView(state.conversation) }
           : {}),
       });
@@ -393,12 +400,17 @@ const ROUTES: readonly Route[] = [
       if (!state.player) throw new Error("Generate a town first.");
       // The day goes on: the campaign's day out is over.
       state.outing = undefined;
+      const week =
+        url.searchParams.get("mode") === "week" && state.player.personId
+          ? campaignWeek(requireCore(), state.player.personId)
+          : undefined;
       const result = state.player.advance(
         url.searchParams.get("mode") ?? "day",
         url.searchParams.get("date") ?? undefined,
       );
       send(200, {
         ...result,
+        campaignWeek: week?.(),
         names: namesFor(result.packet),
         progress: benchProgress(
           requireCore(),
@@ -770,6 +782,11 @@ export async function benchRequest(
     url.pathname.startsWith("/api/") &&
     !UNRECORDED.has(url.pathname) &&
     !url.pathname.startsWith("/api/dev/");
+  if (posted && state.core && state.player?.personId) {
+    const core = state.core,
+      me = state.player.personId;
+    trackReturn(core, me, () => togetherNow(core, me));
+  }
   const wrote =
     method === "GET" &&
     !url.pathname.startsWith("/api/dev/") &&

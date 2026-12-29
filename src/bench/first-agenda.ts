@@ -12,7 +12,7 @@ import {
   relationFacts,
 } from "../director/relation-facts";
 import { swornOffice } from "../director/swearing-in";
-import page from "./data/first-agenda.json" with { type: "json" };
+import page from "../../data/english/first-agenda.json" with { type: "json" };
 
 const key = "A015:TWO";
 export function firstAgenda(core: CoreState, me: PersonId) {

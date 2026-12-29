@@ -84,6 +84,12 @@ it(`the clerk says why a second office on one ballot is refused (seed ${seed})`,
     }
     const me = pair.person.id as PersonId;
     core.playerId = me;
+    // The resident may already have filed for an election on another date.
+    const contestIds = () =>
+      filingsOfPerson(api, me)
+        .map((row) => row.contestId)
+        .sort();
+    const previous = contestIds();
     const filed = fileCandidacy(api, {
       personId: me,
       contestId: pair.first.id,
@@ -97,16 +103,16 @@ it(`the clerk says why a second office on one ballot is refused (seed ${seed})`,
       tried.push(`${where}: the law lets these two offices stand together`);
       continue;
     }
-    // The counter refuses the second filing, and only the first stands.
+    // Only the first filing is added. The refusal must preserve all others.
+    const expected = [...previous, pair.first.id].sort();
+    expect(previous, where).not.toContain(pair.second.id);
+    expect(contestIds(), where).toEqual(expected);
     const result = fileAtCounter(core, me, pair.second.id);
     expect(result.status, where).toBe("refused");
     if (result.status !== "refused") throw Error(where);
     const answer = result.unmet.map((row) => row.rule);
     expect(answer, where).toContain(RULE);
-    expect(
-      filingsOfPerson(api, me).map((row) => row.contestId),
-      where,
-    ).toEqual([pair.first.id]);
+    expect(contestIds(), where).toEqual(expected);
     process.stdout.write(
       `the second office is refused: ${where}; ${pair.first.title}, then ${pair.second.title}: ${answer.join("; ")}\n`,
     );

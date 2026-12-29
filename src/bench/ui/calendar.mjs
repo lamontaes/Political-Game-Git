@@ -90,10 +90,10 @@ export function calendarScreen({
   onAttend,
   onFile,
   held = false,
+  hidden = hiddenKinds,
 }) {
   // The kinds the player has hidden stay hidden, and the key lists the kinds
   // the calendar has (never a key for a kind with nothing to show).
-  const hidden = hiddenKinds;
   let items = every;
   let byDate = new Map();
   let ahead = [];
@@ -150,7 +150,10 @@ export function calendarScreen({
         b.disabled = true;
         every = await onAttend(item.attend, !item.attend.marked);
         rebuild();
+        drawKey();
+        drawMonth();
         drawDay();
+        drawSide();
       },
       "action small attend-meeting",
     );

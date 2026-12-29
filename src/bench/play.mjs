@@ -1,4 +1,4 @@
-/* global document, fetch, getComputedStyle, requestAnimationFrame, NodeFilter, URLSearchParams, setTimeout, setInterval, window, localStorage, ResizeObserver, MutationObserver, Image, console */
+/* global AbortController, document, fetch, getComputedStyle, requestAnimationFrame, NodeFilter, URLSearchParams, setTimeout, setInterval, window, localStorage, ResizeObserver, MutationObserver, Image, console */
 // The game screen on the new core: one scene, the player card, the menus.
 // Words on screen are record data, engine text and control names only.
 import { makeButton, buttonRow } from "./ui/button.mjs";
@@ -225,6 +225,22 @@ const screenContext = {
   get backToCampaign() {
     return backToCampaign;
   },
+  get debateView() {
+    const owner = me;
+    const person = owner?.id;
+    const load = sheetLoads;
+    const same = () => !!person && owner === me && person === me?.id;
+    return {
+      owns: (part) =>
+        same() &&
+        openTab === "campaign" &&
+        load === sheetLoads &&
+        $("sheet-body").contains(part.tab),
+      refresh: () => {
+        if (same()) void renderFilingNote();
+      },
+    };
+  },
   get campaignFrom() {
     return campaignFrom;
   },
@@ -356,13 +372,42 @@ const screenContext = {
   },
 };
 
-async function api(path, method = "GET") {
-  const response = await fetch(path, { method });
+async function api(path, method = "GET", signal) {
+  const response = await fetch(path, { method, signal });
   const value = await response.json();
   if (!response.ok) throw new Error(value.error);
   return value;
 }
 const post = (path) => api(path, "POST");
+
+function freshCalendar() {
+  return { controller: new AbortController(), hidden: new Set() };
+}
+let calendarLife = freshCalendar();
+
+async function calendarRequest(path, method, signal) {
+  signal.throwIfAborted();
+  const bar = document.createElement("progress");
+  bar.setAttribute("aria-label", controls.calendar.advance);
+  bar.style.width = "5em";
+  $("card-clock").after(bar);
+  const remove = () => bar.remove();
+  signal.addEventListener("abort", remove, { once: true });
+  try {
+    if (method === "POST") {
+      await new Promise((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(resolve)),
+      );
+      signal.throwIfAborted();
+    }
+    const value = await api(path, method, signal);
+    signal.throwIfAborted();
+    return value;
+  } finally {
+    signal.removeEventListener("abort", remove);
+    remove();
+  }
+}
 /** The player card's date, and the time under it: the only place either appears. */
 function setClock(at) {
   $("card-clock").replaceChildren(
@@ -955,23 +1000,96 @@ async function landOnFilingMorning() {
   await openSheet("campaigns");
   return true;
 }
-async function renderFilingNote() {
+// This is a receipt for one advance. A refresh, a menu or Continue
+// cannot ask for it a second time. The usual notices stay on the server.
+function showCampaignWeek(week) {
+  const parts = [];
+  if (week.joined) {
+    parts.push("+" + volunteerCount(week.joined));
+    if (week.names.length) parts.push(week.names.join(", "));
+  }
+  if (week.rivals.length) {
+    parts.push(
+      week.office
+        ? week.rivals[0] +
+            " · " +
+            controls.lifeEvents["office.filed"] +
+            " " +
+            week.office
+        : controls.person.rival + " · " + week.rivals[0],
+    );
+    if (week.rivals.length > 1)
+      parts.push(
+        controls.officeDuties.namesMore.replace(
+          "{n}",
+          String(week.rivals.length - 1),
+        ),
+      );
+  }
+  return showFilingNote({
+    week: true,
+    label: controls.titles.campaign,
+    line: parts.join(" · "),
+    open: () => backToCampaign(week.filingId),
+  });
+}
+let debateRead = 0;
+let debateOwner;
+let debatePerson;
+let debateFilings = [];
+let debateCount;
+
+function drawDebateCount() {
+  if (!debateCount) return;
+  const count =
+    me && me === debateOwner && me.id === debatePerson
+      ? debateFilings.length
+      : 0;
+  debateCount.hidden = !count;
+  debateCount.textContent = String(count);
+  const label = `${controls.debate.title} (${count})`;
+  debateCount.title = label;
+  debateCount.setAttribute("aria-label", label);
+}
+
+async function renderFilingNote(week) {
+  const read = ++debateRead;
+  const owner = me;
+  const person = owner?.id;
+  drawDebateCount();
   const [notices, offers, asks] = await Promise.all([
     api("/api/government/filing-notices").catch(() => null),
     api("/api/job/offers").catch(() => null),
     api("/api/asks").catch(() => null),
   ]);
-  // A read that failed leaves the toast as it is.
-  if (!notices || !offers || !asks) return;
-  // A job somebody has offered the player waits on their answer first.
+  if (read !== debateRead || owner !== me || person !== me?.id) return;
+  debateOwner = owner;
+  debatePerson = person;
+  debateFilings =
+    owner && asks?.debatePerson === owner.id ? (asks.debateFilings ?? []) : [];
+  drawDebateCount();
+  // Keep the existing notice on a failed read unless this advance brought
+  // its own receipt. A waiting debate still comes before that receipt.
+  if (!week && (!notices || !offers || !asks)) return;
+  const invite = week?.invitation;
   const waiting = [
-    ...offers.map((offer) => ({
+    ...(invite
+      ? [
+          {
+            key: invite.id,
+            label: controls.debate.title,
+            line: [invite.office, invite.date].filter(Boolean).join(" · "),
+            open: () => backToCampaign(invite.filingId),
+          },
+        ]
+      : []),
+    ...(offers ?? []).map((offer) => ({
       key: offer.offerId,
       label: controls.jobs.offer,
       line: [offer.title, offer.employer].filter(Boolean).join(", "),
       open: () => openSheet("jobs"),
     })),
-    ...asks.meetings.map((ask) => ({
+    ...(asks?.meetings ?? []).map((ask) => ({
       key: ask.id,
       label: controls.partyInvite.title,
       line: ask.party,
@@ -980,7 +1098,7 @@ async function renderFilingNote() {
         return openSheet("parties");
       },
     })),
-    ...asks.volunteer.map((ask) => ({
+    ...(asks?.volunteer ?? []).map((ask) => ({
       key: ask.id,
       label: controls.volunteerAsks.title,
       line: ask.candidate,
@@ -989,7 +1107,7 @@ async function renderFilingNote() {
         return openSheet("campaigns");
       },
     })),
-    ...notices.map((n) => ({
+    ...(notices ?? []).map((n) => ({
       key: `${n.contestId}:${n.stage}`,
       label: controls.localRaces.fileForIt,
       line: n.line,
@@ -998,20 +1116,30 @@ async function renderFilingNote() {
   ];
   const note = waiting.find((row) => !closedFilingNotes.has(row.key));
   if (!note) {
+    if (week) return showCampaignWeek(week);
     hideToast($("filing-note"));
     return;
   }
+  // A decision comes first. The receipt waits for it without writing to the save.
+  showFilingNote(note, week ? () => showCampaignWeek(week) : undefined);
+}
+function showFilingNote(note, dismissed) {
+  $("filing-note").classList.toggle("campaign-week", !!note.week);
   const close = () => {
-    closedFilingNotes.add(note.key);
+    if (note.key) closedFilingNotes.add(note.key);
     hideToast($("filing-note"));
   };
   $("filing-note-label").textContent = note.label;
   $("filing-note-line").textContent = note.line;
-  $("filing-note-open").onclick = () => {
+  $("filing-note-open").onclick = async () => {
     close();
-    note.open();
+    await note.open();
+    dismissed?.();
   };
-  $("filing-note-close").onclick = close;
+  $("filing-note-close").onclick = () => {
+    close();
+    dismissed?.();
+  };
   showToast($("filing-note"));
 }
 /**
@@ -1040,11 +1168,11 @@ async function renderOfficeNote() {
   $("office-note-close").onclick = () => hideToast($("office-note"));
   showToast($("office-note"));
 }
-async function refresh(scene = {}) {
+async function refresh(scene = {}, week) {
   await Promise.all([
     renderScene(scene),
     renderCard(),
-    renderFilingNote(),
+    renderFilingNote(week),
     renderOfficeNote(),
     markNews(false),
   ]);
@@ -1076,21 +1204,28 @@ async function refresh(scene = {}) {
  * One press that moves the day, and everything it leads to. The clock's buttons come back only when
  * the scene or panel it led to is on the screen, so no press goes past what it has not shown.
  */
-const act = (path) => onePress((press) => playOn(path, press));
-async function onePress(run) {
-  if (busy) return;
+const act = (path, signal) =>
+  onePress((press) => playOn(path, press, signal), signal);
+async function onePress(run, signal) {
+  if (busy || signal?.aborted) return;
   const press = (busy = Symbol("press"));
+  const release = () => {
+    if (busy === press) busy = undefined;
+  };
+  signal?.addEventListener("abort", release, { once: true });
   show("press-failed", false);
   renderPacket();
   try {
     await run(press);
   } catch (error) {
+    if (signal?.aborted) return;
     // The server holds an open stop this page does not show (a skip raced a stop another call
     // opened): take it back from the server so Continue shows. Anything else is told.
     if (!(await resyncOpenStop().catch(() => false))) tellFailed(error);
   } finally {
-    if (busy === press) busy = undefined;
-    renderPacket();
+    signal?.removeEventListener("abort", release);
+    release();
+    if (!signal?.aborted) renderPacket();
   }
 }
 /**
@@ -1106,15 +1241,18 @@ function tellFailed(error) {
 }
 const resumePath = (pauseId) =>
   `/api/resume?${new URLSearchParams({ kind: "stop", pauseId })}`;
-async function playOn(path, press) {
+async function playOn(path, press, signal) {
+  const request = signal
+    ? (route, method) => calendarRequest(route, method, signal)
+    : api;
   // Election morning still open (the page reloaded on it): the day first.
-  const polls = await api("/api/polling-place");
+  const polls = await request("/api/polling-place");
   if (polls) await electionMorning(polls);
   else {
-    const day = await api("/api/election-day");
+    const day = await request("/api/election-day");
     if (day?.away) await electionMorning(null);
   }
-  const result = await post(path);
+  const result = await request(path, "POST");
   me.names = { ...me.names, ...result.names };
   renderPacket(result.packet);
   // The clock is held (a scene, a meeting, the polls): no menu stays open over it.
@@ -1128,6 +1266,7 @@ async function playOn(path, press) {
     // Election morning: canvass if you're running, then vote or stay home
     // (or, with no ballot here, go on with the day).
     await electionMorning(result.pollingPlace);
+    signal?.throwIfAborted();
     // A Continue already spent the stop that brought the day here, so sending it again
     // is refused as stale (every election morning reached by Continue, the second
     // request of the recorded replays): take back what the server holds instead.
@@ -1139,7 +1278,7 @@ async function playOn(path, press) {
     // Casting or leaving settles the election morning. A calendar jump
     // to that morning is already complete. Only continue toward a later date.
     if (new URLSearchParams(path.split("?")[1]).get("mode") === "calendar") {
-      const held = (await api("/api/title")).life?.packet;
+      const held = (await request("/api/title")).life?.packet;
       const target = result.through;
       if (
         held &&
@@ -1150,29 +1289,32 @@ async function playOn(path, press) {
       ) {
         renderPacket(held);
         await refresh();
-        return present(held, press);
+        return present(held, press, signal);
       }
     }
-    return playOn(path, press);
+    return playOn(path, press, signal);
   }
-  await refresh();
-  await present(result.packet, press);
+  await refresh({}, result.campaignWeek);
+  await present(result.packet, press, signal);
 }
 /**
  * What a stop holds, one thing at a time: its scenes first, since somebody who comes over before a
  * meeting has to be heard before it, then its office panel, and then the day goes on.
  */
-async function present(stop, press) {
+async function present(stop, press, signal) {
+  signal?.throwIfAborted();
   let broken = false;
   for (let moment; (moment = unseenScene(stop)); broken = true) {
     if (await opened(moment)) return;
+    signal?.throwIfAborted();
     scenesShown.add(moment);
   }
   const office = officeStop(stop);
   if (office) await holdPanel(PANELS[office.reasonKey], press);
   else if (!broken) return;
+  signal?.throwIfAborted();
   if (packet?.kind !== "stop") return refresh();
-  await playOn(resumePath(packet.pauseId), press);
+  await playOn(resumePath(packet.pauseId), press, signal);
 }
 /** The next scene a stop holds that has not been on the screen yet: one stop can hold several. */
 const unseenScene = (stop) =>
@@ -4482,23 +4624,35 @@ const sheets = {
     ];
   },
   async calendar() {
+    const {
+      controller: { signal },
+      hidden,
+    } = calendarLife;
     const { date: recordDate, items } = await api(
       `/api/calendar?id=${encodeURIComponent(me.id)}`,
+      "GET",
+      signal,
     );
-    // Today is the world's day: the later of the clock's last packet and the
-    // record, so a day the world has reached never offers a jump to it.
-    const date = [clockAt?.date, recordDate].filter(Boolean).sort().at(-1);
+    signal.throwIfAborted();
+    const worldDate =
+      clockAt?.date > recordDate
+        ? (await api("/api/title", "GET", signal)).life?.packet?.at?.date
+        : undefined;
+    signal.throwIfAborted();
+    const date = worldDate && worldDate > recordDate ? worldDate : recordDate;
     const labels = controls.calendar;
     return [
       calendarScreen({
         date,
         items,
+        hidden,
         labels: { ...labels, fileForIt: controls.localRaces.fileForIt },
         held: packet?.kind === "stop",
         onFile: ({ contestId, filedWith }) => openFiling(filedWith, contestId),
         onAdvance: (day) => {
+          if (signal.aborted || busy || packet?.kind === "stop") return;
           closeSheet();
-          act(`/api/advance?mode=calendar&date=${day}`);
+          return act(`/api/advance?mode=calendar&date=${day}`, signal);
         },
         onAttend: async ({ officeId, date: day }, attend) =>
           (
@@ -6528,7 +6682,11 @@ const groupOf = (tab) =>
 // (owner, Dec 1, S41: "Politics always reopens on Government > Federal, never the tab I was on").
 let politicsLast = { for: undefined, tab: undefined };
 async function openSheet(tab) {
+  const signal =
+    tab === "calendar" ? calendarLife.controller.signal : undefined;
+  const calendarClosed = () => signal && (signal.aborted || !$("front").hidden);
   await controlsReady;
+  if (calendarClosed()) return;
   const fromRail = tab === "politics";
   if (fromRail)
     tab = (politicsLast.for === me?.id && politicsLast.tab) || "government";
@@ -6597,13 +6755,21 @@ async function openSheet(tab) {
         ]
       : []),
   );
-  const body = await (tab === "parties" || tab === "issues"
-    ? sheets[tab](politics)
-    : sheets[tab]());
-  // A slower, earlier request must not reopen a sheet closed meanwhile, nor draw over a page
-  // opened from this one since (Politics, then Your office, then Write a bill).
-  if (openTab !== tab || sheetLoads !== load) return;
-  if ($("sheet-body").firstChild !== shown) return;
+  const obsolete = () =>
+    calendarClosed() ||
+    openTab !== tab ||
+    sheetLoads !== load ||
+    $("sheet-body").firstChild !== shown;
+  let body;
+  try {
+    body = await (tab === "parties" || tab === "issues"
+      ? sheets[tab](politics)
+      : sheets[tab]());
+  } catch (error) {
+    if (signal && obsolete()) return;
+    throw error;
+  }
+  if (obsolete()) return;
   // A sheet opened from the title (Options, Patch notes) sits centered over the painting.
   $("sheet").classList.toggle(
     "options-sheet",
@@ -6818,6 +6984,26 @@ void controlsReady.then(() => {
     ],
     controls.titles,
   );
+  const politics = $("rings").querySelector('.ring[data-tab="politics"]');
+  if (politics) {
+    const group = document.createElement("span");
+    group.className = "politics-ring-group";
+    politics.replaceWith(group);
+    debateCount = document.createElement("button");
+    debateCount.type = "button";
+    debateCount.className = "politics-debate-count";
+    group.append(politics, debateCount);
+    debateCount.addEventListener("click", () => {
+      if (
+        me &&
+        me === debateOwner &&
+        me.id === debatePerson &&
+        debateFilings.length
+      )
+        void backToCampaign(debateFilings[0]);
+    });
+    drawDebateCount();
+  }
   for (const b of document.querySelectorAll("[data-tab]"))
     b.addEventListener("click", () =>
       groupOf(openTab) === b.dataset.tab && b.classList.contains("ring")
@@ -7764,6 +7950,8 @@ async function openLife(life) {
 }
 
 async function startLife({ custom = false, pick = false, placeKey, person }) {
+  calendarLife.controller.abort();
+  calendarLife = freshCalendar();
   for (const id of placeControls) $(id).disabled = true;
   // The loading card: the panel holds only the progress over the scene.
   // Loading shows the player's state (owner, Nov 16): its capitol behind the

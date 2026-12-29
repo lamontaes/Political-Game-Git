@@ -30,6 +30,9 @@ const AHEAD = 4;
 const STANDS_ON_BOARD = 3;
 
 export async function campaignParts(ctx) {
+  const view = ctx.debateView;
+  const replying = new Set();
+  const answered = new Set();
   const v = await ctx.api(`/api/campaign?id=${encodeURIComponent(ctx.me.id)}`);
   const parts = [];
   for (const race of v.campaigns) {
@@ -454,10 +457,20 @@ export async function campaignParts(ctx) {
       return node;
     };
     const debateAnswer = async (debate, path, params) => {
-      await ctx.post(
-        path + "?" + new URLSearchParams({ debateId: debate, ...params }),
-      );
-      ctx.backToCampaign(filing.id);
+      if (!view.owns(part) || replying.has(debate)) return;
+      if (answered.has(debate)) return ctx.backToCampaign(filing.id);
+      replying.add(debate);
+      try {
+        const receipt = await ctx.post(
+          path + "?" + new URLSearchParams({ debateId: debate, ...params }),
+        );
+        if (receipt?.accepted || receipt?.status === "held")
+          answered.add(debate);
+        view.refresh();
+        if (view.owns(part)) await ctx.backToCampaign(filing.id);
+      } finally {
+        replying.delete(debate);
+      }
     };
     const aheadRow = (row) => {
       if (row.kind === "petition")
@@ -509,7 +522,15 @@ export async function campaignParts(ctx) {
             ],
       };
     };
-    const election = comingUp.at(-1);
+    const election = comingUp.find((row) => row.kind === "election");
+    const slots =
+      AHEAD - Number(Boolean(election)) - Number(Boolean(race.manager));
+    const dates = comingUp
+      .filter((row) => row.kind !== "election")
+      .filter(
+        (row, index) =>
+          index < slots || (row.kind === "debate" && !row.accepted),
+      );
     const ahead = [
       ...(race.manager
         ? [
@@ -523,8 +544,8 @@ export async function campaignParts(ctx) {
             },
           ]
         : []),
-      ...comingUp.slice(0, -1).map(aheadRow),
-    ].slice(0, AHEAD - 1);
+      ...dates.map(aheadRow),
+    ];
     if (election) ahead.push(aheadRow(election));
     const log_ = log?.length || race.calls?.length;
     const mate = runningMate ? ctx.ticketSection(filing, runningMate) : null;
