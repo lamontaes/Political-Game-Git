@@ -8548,6 +8548,14 @@ body.less-motion *::after {
   padding: 0;
   color: var(--gold);
 }
+#talk-strip .busts-name,
+#talk-strip .busts-role {
+  max-width: 248px;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
 
 /* ---- You and My life (ui/you-screen.mjs) ---- */
 #game #sheet:has(.you-page, .life-page) {
