@@ -1152,7 +1152,10 @@ export function takeCampaignDayChoice(
                 ...answers.map((a) => ({
                   ...a,
                   date,
-                  minute: options.callMinute,
+                  // A sitting with no clock time records none.
+                  ...(options.callMinute === undefined
+                    ? {}
+                    : { minute: options.callMinute }),
                   single: options.callMinute !== undefined,
                   ...(a.givenMinor
                     ? {
