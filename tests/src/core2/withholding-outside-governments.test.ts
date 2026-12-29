@@ -99,6 +99,7 @@ it(`tax for a government with no treasury goes to its outside account, from ${pl
     const before = withholdingOf(api, worker.id).length;
     const start = core.date;
     withholdPay(api, {
+      paidById: [...api.state.organizations.keys()][0]!,
       id: `edge-pay:${state}`,
       personId: worker.id,
       paidMinor: 600_000,

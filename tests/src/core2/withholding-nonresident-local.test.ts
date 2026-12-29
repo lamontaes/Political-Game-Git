@@ -42,6 +42,7 @@ it(
     const table = () => api.moduleState(BUDGETS_MODULE_ID).table("withholding");
     const pay = (id: string, workplaceId: string | undefined) => {
       withholdPay(api, {
+        paidById: [...api.state.organizations.keys()][0]!,
         id,
         personId: away!.id,
         paidMinor: 400_000,

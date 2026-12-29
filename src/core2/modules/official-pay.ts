@@ -97,6 +97,8 @@ interface PayRow {
   personId: string;
   jobId: string;
   payerId: string;
+  /** The office this pay is for, in its title's words; none for a post that is no office. */
+  post?: string;
   annualMinor: number;
   citation: string;
   /** The figure's own provenance: SOURCED, or an estimate with its spread. */
@@ -361,6 +363,7 @@ function seat(api: CoreAPI, row: OfficialRow): void {
       ? `${firstJobId}:${row.termId ?? api.state.date}`
       : firstJobId;
   const source = salarySource(salary, api.state.date);
+  const post = officeTitleOf(api, row);
   // Someone already working keeps their job (many legislatures sit part
   // time) and is paid the salary besides; anyone else holds the office as
   // their job.
@@ -372,7 +375,7 @@ function seat(api: CoreAPI, row: OfficialRow): void {
       id: jobId,
       personId: row.id,
       organizationId: payerId,
-      title: officeTitleOf(api, row),
+      title: post,
       wageDailyMinor: Math.round(salary.annualMinor / 365),
       hoursDaily: 0,
       source,
@@ -382,6 +385,7 @@ function seat(api: CoreAPI, row: OfficialRow): void {
     personId: row.id,
     jobId: working ? person.jobId! : jobId,
     payerId,
+    post,
     annualMinor: salary.annualMinor,
     citation: salary.citation,
     source,
@@ -431,6 +435,8 @@ export function payOfficialPaycheck(
     readonly reasonKey: string;
     readonly source: Source;
     readonly jobId: string;
+    /** The office paid for, in its title's words; none for a post that is no office. */
+    readonly post?: string;
     readonly fromAt: string;
     readonly throughAt: string;
     /** False for a post a non-government payer funds: no treasury line records it. */
@@ -462,6 +468,8 @@ export function payOfficialPaycheck(
       id: receipt.id,
       personId: input.personId,
       paidMinor: receipt.paidMinor,
+      paidById: input.payerId,
+      post: input.post,
       fromAt: input.fromAt,
       throughAt: input.throughAt,
     });
@@ -548,6 +556,7 @@ function payMonth(api: CoreAPI): void {
           citation: `${days} days in office at ${row.annualMinor} a year${row.owedMinor ? `, with ${row.owedMinor} still owed from earlier paydays` : ""}. ${row.citation}`,
         },
         jobId: `job:office:${row.id}`,
+        post: row.post,
         fromAt: row.paidFrom,
         throughAt: addDays(makeIsoDate(through), -1),
         publicPay: row.publicPay,

@@ -2244,6 +2244,7 @@ function payStipends(api: CoreAPI): void {
           estimatedFrom: "local-office-pay-2026.json",
         },
         jobId: `office:${row.seatId}`,
+        post: row.title,
         fromAt: row.paidFrom,
         throughAt: addDays(makeIsoDate(through), -1),
       });

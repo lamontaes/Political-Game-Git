@@ -78,6 +78,7 @@ function control(seed: string) {
     storiesHeard(api, id).some((s) => s.facts?.lawId === law.id);
   const pay = (personId: string, n: string) =>
     withholdPay(api, {
+      paidById: [...api.state.organizations.keys()][0]!,
       id: `fixture:pay:${n}`,
       personId,
       paidMinor: 400_000,

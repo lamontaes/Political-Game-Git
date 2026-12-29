@@ -52,7 +52,7 @@ describe("the Money page's earners", () => {
           continue;
         }
         expect(
-          view.earners.map((earner) => earner.personId).sort(),
+          [...new Set(view.earners.map((earner) => earner.personId))].sort(),
           where,
         ).toEqual([...paid].sort());
         for (const earner of view.earners) {
@@ -61,11 +61,24 @@ describe("the Money page's earners", () => {
           const month = months.includes(view.closedMonth)
             ? view.closedMonth
             : months.at(-1)!;
-          const gross = rows
-            .filter((row) => row.date.startsWith(month))
-            .reduce((total, row) => total + row.paidMinor, 0);
+          // The line is named for who paid: the organization on the pay's own
+          // record, or the office an official is paid for.
+          const theirs = rows.filter(
+            (row) =>
+              row.date.startsWith(month) &&
+              (row.post ??
+                core.organizations.get(row.paidById as never)?.name) ===
+                earner.payer,
+          );
+          expect(theirs.length, `${where}: ${earner.payer}`).toBeGreaterThan(0);
+          const gross = theirs.reduce((total, row) => total + row.paidMinor, 0);
           expect(earner.takeHomeMinor, where).toBeGreaterThan(0);
           expect(earner.takeHomeMinor, where).toBeLessThan(gross);
+          const job = core.jobs.get(
+            core.people.get(earner.personId)!.jobId as never,
+          );
+          if (job && !rows.some((row) => row.post))
+            expect(earner.payer, where).not.toBe(job.title);
         }
         process.stdout.write(
           `bank earners: ${where}: ${view.earners.length} earners\n`,

@@ -103,21 +103,6 @@ export function bankView(core: CoreState, personId: string) {
         cashMinor: Number(row.cashMinor),
       })),
   };
-  // The job someone holds, here or where they live, is what pays them; with
-  // none, the office they serve in is what they do.
-  const workOf = (id: string) => {
-    const held = workHeld(core, id);
-    const job = held?.jobId ? core.jobs.get(held.jobId) : undefined;
-    if (job)
-      return {
-        title: jobTitleSaid(core, job),
-        employer: core.organizations.get(job.organizationId)?.name,
-      };
-    const [term] = servingTermsOf(api, id);
-    const office = term && officeById(api, term.officeId);
-    const title = office?.title ?? held?.title;
-    return title ? { title, employer: undefined } : null;
-  };
   // Where last month's money went, by the ledger's reason: every transfer the
   // household's members paid in the month just closed, as the accounts engine
   // kept them. A member's month that began mid-watch is left out, never shown
@@ -143,6 +128,11 @@ export function bankView(core: CoreState, personId: string) {
       line.ids.push(out.lastTransferId);
       spending.set(out.reasonKey, line);
     }
+  const payerName = (organizationId: string) => {
+    const payer = core.organizations.get(organizationId as never);
+    if (!payer) throw new Error(`No organization on record: ${organizationId}`);
+    return payer.name;
+  };
   // Everyone in the house who earns, by their paychecks' own records: what
   // they brought home after withholding in the month just closed, the one the
   // spending is read from, or, for someone who has just started, in the month
@@ -158,28 +148,42 @@ export function bankView(core: CoreState, personId: string) {
             : months.reduce((a, b) => (b > a ? b : a), "");
           // Nobody who has had no payday since the closed month began.
           if (month < closedMonth) return [];
-          const takeHomeMinor = paid
-            .filter((row) => row.date.startsWith(month))
-            .reduce(
-              (n, row) =>
-                n +
+          // One line for each payer: an employer, or the office an official
+          // is paid for.
+          const takeHome = new Map<string, number>();
+          for (const row of paid.filter((pay) => pay.date.startsWith(month))) {
+            const payer = row.post ?? payerName(row.paidById);
+            takeHome.set(
+              payer,
+              (takeHome.get(payer) ?? 0) +
                 row.paidMinor -
                 row.lines.reduce((tax, line) => tax + line.minor, 0),
-              0,
             );
-          const work = workOf(member!.id);
-          return [
-            {
-              personId: member!.id,
-              you: member!.id === personId,
-              name: member!.givenName,
-              employer: work?.employer ?? null,
-              title: work?.title ?? null,
-              takeHomeMinor,
-            },
-          ];
+          }
+          return [...takeHome].map(([payer, takeHomeMinor]) => ({
+            personId: member!.id,
+            you: member!.id === personId,
+            name: member!.givenName,
+            payer,
+            takeHomeMinor,
+          }));
         })
     : [];
+  // The job someone holds, here or where they live, is what pays them; with
+  // none, the office they serve in is what they do.
+  const workOf = (id: string) => {
+    const held = workHeld(core, id);
+    const job = held?.jobId ? core.jobs.get(held.jobId) : undefined;
+    if (job)
+      return {
+        title: jobTitleSaid(core, job),
+        employer: core.organizations.get(job.organizationId)?.name,
+      };
+    const [term] = servingTermsOf(api, id);
+    const office = term && officeById(api, term.officeId);
+    const title = office?.title ?? held?.title;
+    return title ? { title, employer: undefined } : null;
+  };
   const work = workOf(personId);
   const paintingAt = (place: string, viewer?: string) =>
     backdropFor(core, place, NOON, viewer).url;

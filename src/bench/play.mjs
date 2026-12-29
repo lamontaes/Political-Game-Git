@@ -3793,9 +3793,7 @@ const sheets = {
         note(labels.loanPayments, payment.paidMinor, payment.dueMinor);
     const budget = [
       ...(bank?.earners ?? []).map((earner) => ({
-        label: earner.you
-          ? (earner.title ?? earner.name)
-          : [earner.name, earner.title].filter(Boolean).join(" · "),
+        label: earner.you ? earner.payer : `${earner.name} · ${earner.payer}`,
         value: dollars(earner.takeHomeMinor),
         income: true,
       })),
@@ -3826,7 +3824,7 @@ const sheets = {
     };
     const household = dollars(bank?.cash.nowMinor ?? me.card.liquidMinor);
     // What the candidate can put in is their own money, not the household's:
-    // the buttons grey on it, so it is shown beside them when the two differ.
+    // the buttons gray out on it, so it is shown beside them when the two differ.
     const own = row && dollars(row.prices.ownMinor);
     const ownWords =
       row && controls.campaignBoard.have.replace("{amount}", own);

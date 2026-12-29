@@ -189,6 +189,8 @@
   --t-h3: 23px;
   --t-h2: 26px;
   --t-h1: 34px;
+  /* One donor's face on the Money page. */
+  --donor-face: 112px;
   --t-name: 40px;
   --t-display: 58px;
   /* The UI system's sizes. Every control reads these, so one change here
@@ -5536,7 +5538,23 @@ body:not(.dev) .dev-only {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.22;
+}
+/* The office in its own colors, darkened where the words stand. */
+.money-campaign::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    var(--shade),
+    color-mix(in srgb, var(--shade) 55%, transparent) 50%,
+    var(--shade)
+  );
+}
+.money-on-hand,
+#sheet-body .money-faces strong {
+  color: var(--gold);
 }
 .money-income {
   font-weight: 700;
@@ -5574,10 +5592,16 @@ body:not(.dev) .dev-only {
 .money-tile-words span {
   color: var(--muted);
 }
+/* Five places from the left: one donor stands in the first. */
 .money-faces {
-  display: flex;
-  justify-content: space-around;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 8px;
+}
+.money-faces .head-card .crop {
+  width: var(--donor-face);
+  max-width: 100%;
+  mask-image: linear-gradient(black 72%, transparent);
 }
 .money-faces .head-card {
   display: flex;

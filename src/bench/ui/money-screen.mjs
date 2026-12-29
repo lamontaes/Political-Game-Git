@@ -106,7 +106,10 @@ export function moneyScreen({
         "money-list",
         el("h3", { textContent: campaign.title }),
         el("p", { className: "money-figure", textContent: campaign.figure }),
-        el("span", { textContent: labels.cashOnHand }),
+        el("span", {
+          className: "money-on-hand",
+          textContent: labels.cashOnHand,
+        }),
         ...campaign.books.map((row) => factRow(row.label, row.value)),
       ),
       headed(labels.spending, campaign.spending),
@@ -121,7 +124,11 @@ export function moneyScreen({
         "div",
         { className: "money-faces" },
         ...campaign.donors.map((donor) =>
-          personCard(donor, { layout: "head", figure: donor.figure }),
+          personCard(donor, {
+            layout: "head",
+            figure: donor.figure,
+            crop: "bust-small",
+          }),
         ),
       ),
       el(
