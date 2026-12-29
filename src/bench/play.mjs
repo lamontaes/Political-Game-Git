@@ -1578,8 +1578,13 @@ function atFolder(first) {
     let folder = first;
     let open = null;
     let choosing = false;
+    // The folder lies open in the Oval Office; the room behind returns when it closes.
+    const room = $("backdrop").getAttribute("src");
+    $("backdrop").src = "/art/backdrops/oval-office__morning.jpg";
     const finish = () => {
       folderShut = folder.date;
+      $("backdrop").src = room;
+      $("game").classList.remove("folder-open");
       show("folder", false);
       resolve();
     };
@@ -1599,6 +1604,7 @@ function atFolder(first) {
           choosing,
           labels: controls.folder,
           desk: controls.desk,
+          when: `${dateWords(folder.date)}, ${timeWords(clockAt?.minuteOfDay ?? me.minuteOfDay)}`,
           on: {
             open: (i) => {
               open = i;
@@ -1634,6 +1640,7 @@ function atFolder(first) {
         }),
       );
     draw();
+    $("game").classList.add("folder-open");
     show("folder", true);
   });
 }

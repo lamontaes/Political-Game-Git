@@ -11773,29 +11773,69 @@ body.less-motion *::after {
 }
 
 /* ---- The President's morning folder (ui/folder-screen.mjs) ---- */
-#folder {
-  position: absolute;
-  z-index: 30;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: min(1240px, calc(var(--vw) - 2 * var(--gutter)));
+#game.folder-open #rings,
+#game.folder-open #card {
+  visibility: hidden;
 }
 #folder[hidden] {
   display: none;
 }
+.folder-plate {
+  position: absolute;
+  z-index: 30;
+  top: var(--gutter);
+  left: var(--gutter);
+  display: grid;
+  padding: 10px 22px;
+  border-radius: var(--radius-6);
+  background: var(--c-folder-cover);
+  color: var(--c-paper);
+  font: 500 var(--t-label) var(--ui);
+  box-shadow: var(--panel-shadow);
+}
+.folder-plate b {
+  font-size: var(--t-h3);
+}
+#folder {
+  position: absolute;
+  z-index: 30;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 .folder-cover {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-  min-height: min(462px, calc(var(--vh) - 120px));
-  padding: 22px 24px;
-  border: 28px solid var(--c-folder-cover);
-  border-width: 22px 28px 16px;
-  border-radius: var(--radius-6);
-  background: var(--c-folder);
-  box-shadow: var(--panel-shadow);
+  grid-template-columns: repeat(var(--pages), minmax(0, 360px));
+  gap: 30px;
+  width: max-content;
+  max-width: calc(var(--vw) - 2 * var(--gutter));
+  min-height: min(462px, calc(var(--vh) - 140px));
+  padding: 24px 30px;
+  border: solid var(--c-folder-cover);
+  border-width: 18px 22px 16px;
+  border-radius: 22px;
+  /* The fold down the middle, over the tan inside. */
+  background:
+    linear-gradient(
+      90deg,
+      transparent calc(50% - 26px),
+      rgba(60, 36, 12, 0.22) calc(50% - 2px),
+      rgba(60, 36, 12, 0.5) 50%,
+      rgba(255, 236, 196, 0.35) calc(50% + 3px),
+      transparent calc(50% + 26px)
+    ),
+    var(--c-folder);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 221, 170, 0.28),
+    inset 0 3px 18px rgba(60, 36, 12, 0.45),
+    0 3px 0 rgba(20, 12, 6, 0.9),
+    0 7px 0 var(--c-folder-cover),
+    0 24px 48px rgba(0, 0, 0, 0.55);
+}
+.folder-cover.opened {
+  grid-template-columns: minmax(0, 860px);
 }
 .folder-page {
   display: flex;
@@ -11805,6 +11845,8 @@ body.less-motion *::after {
   max-height: calc(var(--vh) - 160px);
   overflow-y: auto;
   padding: 22px 24px;
+  border-radius: var(--radius-4);
+  box-shadow: 0 8px 14px rgba(40, 22, 6, 0.38);
   background: var(--c-paper);
   color: var(--c-paper-ink);
   font: 400 var(--t-ui)/1.4 var(--f-type);
@@ -11812,9 +11854,6 @@ body.less-motion *::after {
 }
 .folder-page.pick {
   cursor: pointer;
-}
-.folder-page.wide {
-  grid-column: 1 / -1;
 }
 .folder-page h3,
 .folder-page p {
@@ -11825,7 +11864,7 @@ body.less-motion *::after {
   color: var(--c-paper-ink);
 }
 .folder-big {
-  font: 700 var(--t-38)/1.4 var(--f-type);
+  font: 700 var(--t-h1)/1.4 var(--f-type);
   padding-top: 24px;
 }
 .folder-faces {
@@ -11885,8 +11924,8 @@ body.less-motion *::after {
 }
 #folder .folder-close {
   position: absolute;
-  top: -16px;
-  right: -22px;
+  top: -14px;
+  right: -16px;
   z-index: 1;
   border: 0;
   background: var(--c-folder-cover);
