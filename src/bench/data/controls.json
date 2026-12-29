@@ -1600,7 +1600,10 @@
     "cantFileResidency": "You can't file for this race. It serves {required}, and your address is in {actual}.",
     "cantFileAge": "You can't file for this race yet. The age to file is {required}, and you are {actual}. You reach it on {day}.",
     "cantFile": "You can't file for this race.",
-    "countyOffice": "County office",
+    "officeOf": "{title} of {place}",
+    "officeIn": "{title}, {place}",
+    "nationalGovernment": "United States",
+    "governmentLeads": "Town|City|Village|Borough|Township",
     "refusal": {
       "not-your-office": "You can't run for this office.",
       "window-not-open": "Filing for this race hasn't opened yet.",

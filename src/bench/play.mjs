@@ -5277,10 +5277,7 @@ const sheets = {
       );
     const entryOf = (race, own) => ({
       key: race.contestId,
-      label:
-        race.officeLevel === "county"
-          ? `${race.title} · ${labels.countyOffice}`
-          : race.title,
+      label: race.title,
       // A race the player filed for says so before anything about filing:
       // its page offers no filing, so its line must not either. Every row has
       // an aside, so every row breaks alike: a race with no one filed says so.

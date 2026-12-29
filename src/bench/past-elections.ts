@@ -1,7 +1,7 @@
 import type { CoreState } from "../core2/types";
 import { coreAPI } from "../core2/state";
 import { atLargeGroup, contestOf } from "../core2/modules/elections";
-import { pastElections, townSeats } from "../core2/modules/offices";
+import { officeById, pastElections, townSeats } from "../core2/modules/offices";
 import { ballotOf, placesOf, resultOf } from "../core2/modules/voting";
 import { electionResults } from "./results";
 import { raceTitle } from "./race-words";
@@ -50,6 +50,7 @@ export function pastRaces(core: CoreState, playerId: string) {
       }),
     );
     const room = officeRoom(core, contest.officeId);
+    const total = race.candidates.reduce((sum, c) => sum + (c.votes ?? 0), 0);
     const places = new Map(
       placesOf(api, contest.id).map((p) => [p.placeId, p]),
     );
@@ -57,6 +58,8 @@ export function pastRaces(core: CoreState, playerId: string) {
       {
         key: race.contestId,
         title: race.title,
+        place: officeById(api, contest.officeId)?.governmentName ?? null,
+        district: contest.district ?? null,
         date: race.date,
         image: picture(room),
         choices: [...picked].flatMap((id) => names.get(id) ?? []),
@@ -67,6 +70,10 @@ export function pastRaces(core: CoreState, playerId: string) {
             name: c.name,
             party: c.party,
             votes: c.votes,
+            share:
+              c.votes == null || !total
+                ? null
+                : Math.round((c.votes / total) * 1000) / 10,
             won: won.has(c.id),
             face: room ? faceOf(core, c.id, room) : null,
           })),
@@ -93,6 +100,8 @@ export function pastRaces(core: CoreState, playerId: string) {
       {
         key: JSON.stringify([office.id, seat.district, holder.elected.date]),
         title: raceTitle(office.title, seat.district),
+        place: office.governmentName ?? null,
+        district: seat.district ?? null,
         date: holder.elected.date,
         image: picture(room),
         choices: [],
