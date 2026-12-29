@@ -2210,6 +2210,9 @@ body:not(.dev) .dev-only {
   min-width: 100%;
   padding: 0 0 4px 11px;
 }
+#game.in-play #card-place.at-home {
+  display: none;
+}
 #card-place:empty {
   display: none;
 }
@@ -4686,6 +4689,7 @@ body:not(.dev) .dev-only {
   padding: 0;
 }
 .strip-screen.budget-overview {
+  align-items: stretch;
   height: 100%;
   min-height: 0;
   display: flex;
@@ -4939,8 +4943,15 @@ body:not(.dev) .dev-only {
   background: #ffffff12;
 }
 
+/* The payments scroll, so the signature's place below them stays in the panel. */
 .budget-payments {
-  flex-shrink: 0;
+  flex: 1 1 0;
+  min-height: 72px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.budget-entries .budget-signature {
+  flex: none;
 }
 .budget-payments summary {
   cursor: pointer;
@@ -9881,11 +9892,32 @@ body.less-motion *::after {
   font-weight: 700;
   color: var(--gold);
 }
-.bill-reading .bill-doc > div:last-child {
-  text-align: right;
+.bill-reading .bill-doc > .bill-sponsored {
+  justify-self: end;
+  align-self: flex-end;
+  width: max-content;
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 190px;
+  text-align: center;
   font:
     italic 23px/1.25 "Andada Pro",
     serif;
+}
+.bill-sponsored small {
+  align-self: stretch;
+  border-top: 1px solid var(--gold);
+  padding-top: 4px;
+  font: 700 17px/1.3 var(--ui);
+  color: var(--gold);
+}
+/* The bill's words are white; gold marks the opening line and what changes. */
+#sheet-body .bill-reading button.bill-section {
+  font: inherit;
+  color: var(--cream);
+  text-align: left;
 }
 .bill-reading .bill-clause {
   font: inherit;
@@ -9893,8 +9925,11 @@ body.less-motion *::after {
 }
 /* The bill's own words read plain; only Compare marks what changes. */
 .bill-reading .bill-clause u {
-  color: var(--gold);
+  color: var(--cream);
   text-decoration: none;
+}
+.bill-reading .bill-changes.compare u {
+  color: var(--gold);
 }
 /* Who has it, a step to a block; the one it waits on is lit. */
 .bill-step-at {
@@ -9908,6 +9943,25 @@ body.less-motion *::after {
 .bill-step-at b {
   font-weight: 700;
   color: var(--cream);
+}
+.bill-step-at.ahead,
+.bill-step-at.ahead b {
+  color: color-mix(in srgb, var(--cream) 55%, transparent);
+}
+.bill-votes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(
+      var(--parties),
+      minmax(56px, max-content)
+    );
+  gap: 8px 6px;
+  padding: 4px 10px 8px;
+  font: 700 18px/1.3 var(--ui);
+  text-align: right;
+}
+.bill-votes span {
+  color: var(--gold);
+  text-align: left;
 }
 .bill-step-at.now {
   background: var(--pick-on);
@@ -9923,6 +9977,11 @@ body.less-motion *::after {
 .bill-member small {
   color: var(--gold);
   font-size: 17px;
+}
+/* A column longer than the page scrolls in itself; nothing is cut off. */
+#sheet-body .bill-reading .board-cols > .mx3col {
+  min-height: 0;
+  overflow-y: auto;
 }
 /* An opened bill is as tall as what is on it. */
 #sheet:has(.bill-reading) #sheet-body,
@@ -12603,4 +12662,18 @@ body.less-motion *::after {
 .signature-name {
   padding-top: 4px;
   font: 400 var(--t-label) var(--ui);
+}
+
+/* Every Politics tab is the one standard page width. */
+#game.in-play #sheet.politics-wide:not(.options-sheet) {
+  width: min(1312px, calc(var(--vw) - var(--page-left) - 16px));
+  min-width: 0;
+  max-width: none;
+}
+.politics-wide #sheet-body,
+.politics-wide #sheet-body > * {
+  max-width: none;
+}
+.politics-wide .elections-board {
+  width: 100%;
 }
