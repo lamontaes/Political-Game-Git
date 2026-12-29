@@ -1,7 +1,12 @@
 /** The Money screen reads the bank's published books and the household's claim. */
+import { organizationName } from "../director/words";
 import { bankDeposit, personOutflowsForMonth } from "../core2/budgets-treasury";
 import { addDays, makeIsoDate } from "../core2/kernel/dates";
 import { HOUSING_MODULE_ID } from "../core2/modules/housing";
+import { BUDGETS_MODULE_ID, withholdingOf } from "../core2/modules/budgets";
+import { jobTitleSaid, workHeld } from "../core2/person-work";
+import { officeById, servingTermsOf } from "../core2/modules/offices";
+import { backdropFor, homeOf, workplaceOf } from "./scene";
 import {
   bankBookRows,
   householdCreditMonths,
@@ -9,6 +14,9 @@ import {
 } from "../core2/credit-reads";
 import { coreAPI } from "../core2/state";
 import type { CoreState } from "../core2/types";
+
+/** The hour the job's and the home's paintings are shown at: midday. */
+const NOON = 12 * 60;
 
 /** How many of the credit engine's monthly rows the sheet lists. */
 // stopgapId: SG-BENCH-money-recent-months
@@ -121,6 +129,65 @@ export function bankView(core: CoreState, personId: string) {
       line.ids.push(out.lastTransferId);
       spending.set(out.reasonKey, line);
     }
+  const payerName = (organizationId: string) => {
+    const payer = core.organizations.get(organizationId as never);
+    if (!payer) throw new Error(`No organization on record: ${organizationId}`);
+    return organizationName(payer);
+  };
+  // Everyone in the house who earns, by their paychecks' own records: what
+  // they brought home after withholding in the month just closed, the one the
+  // spending is read from, or, for someone who has just started, in the month
+  // of their first payday. The player's own first.
+  const earners = core.modules.has(BUDGETS_MODULE_ID)
+    ? [...members]
+        .sort((a, b) => Number(b!.id === personId) - Number(a!.id === personId))
+        .flatMap((member) => {
+          const paid = withholdingOf(api, member!.id);
+          const months = paid.map((row) => row.date.slice(0, 7));
+          const month = months.includes(closedMonth)
+            ? closedMonth
+            : months.reduce((a, b) => (b > a ? b : a), "");
+          // Nobody who has had no payday since the closed month began.
+          if (month < closedMonth) return [];
+          // One line for each payer: an employer, or the office an official
+          // is paid for.
+          const takeHome = new Map<string, number>();
+          for (const row of paid.filter((pay) => pay.date.startsWith(month))) {
+            const payer = row.post ?? payerName(row.paidById);
+            takeHome.set(
+              payer,
+              (takeHome.get(payer) ?? 0) +
+                row.paidMinor -
+                row.lines.reduce((tax, line) => tax + line.minor, 0),
+            );
+          }
+          return [...takeHome].map(([payer, takeHomeMinor]) => ({
+            personId: member!.id,
+            you: member!.id === personId,
+            name: member!.givenName,
+            payer,
+            takeHomeMinor,
+          }));
+        })
+    : [];
+  // The job someone holds, here or where they live, is what pays them; with
+  // none, the office they serve in is what they do.
+  const workOf = (id: string) => {
+    const held = workHeld(core, id);
+    const job = held?.jobId ? core.jobs.get(held.jobId) : undefined;
+    if (job)
+      return {
+        title: jobTitleSaid(core, job),
+        employer: core.organizations.get(job.organizationId)?.name,
+      };
+    const [term] = servingTermsOf(api, id);
+    const office = term && officeById(api, term.officeId);
+    const title = office?.title ?? held?.title;
+    return title ? { title, employer: undefined } : null;
+  };
+  const work = workOf(personId);
+  const paintingAt = (place: string, viewer?: string) =>
+    backdropFor(core, place, NOON, viewer).url;
   // Assets: the deposit at the bank, and a home the household owns.
   const housing = core.modules.has(HOUSING_MODULE_ID)
     ? coreAPI(core).moduleState(HOUSING_MODULE_ID)
@@ -128,7 +195,8 @@ export function bankView(core: CoreState, personId: string) {
   const dwelling = housing
     ?.table("dwellings")
     .get(`dwelling:${person.householdId}`) as unknown as
-    { id: string; tenure: string; valueMinor?: number } | undefined;
+    | { id: string; tenure: string; valueMinor?: number; rentMinor?: number }
+    | undefined;
   const assets = [
     ...(deposit && deposit.balanceMinor > 0
       ? [
@@ -188,6 +256,23 @@ export function bankView(core: CoreState, personId: string) {
     id: bankId,
     name: organization.name,
     cash,
+    earners,
+    // The month the earners, spending and loan payments are read from.
+    closedMonth,
+    // The campaign's room, behind its figures.
+    campaignPicture: paintingAt("campaign-office-storefront"),
+    // Someone else lives here.
+    shared: members.length > 1,
+    job: work && {
+      ...work,
+      picture: paintingAt(workplaceOf(core, person)),
+    },
+    home: {
+      tenure: dwelling?.tenure ?? null,
+      valueMinor: dwelling?.valueMinor ?? null,
+      rentMinor: dwelling?.rentMinor ?? null,
+      picture: paintingAt(homeOf(core, personId, NOON), personId),
+    },
     spending: [...spending.values()],
     assets,
     debts,

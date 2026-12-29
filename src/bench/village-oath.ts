@@ -1,22 +1,14 @@
 import oath from "../../data/english/michigan-office-oath.json" with { type: "json" };
 import { isOnShift } from "../director/shift";
-const counterFilingReplyId = (filingId: string) =>
-  "scene-reply:filing-counter:" + filingId;
-import { contestOf, atLargeGroup } from "../core2/modules/elections";
-import { ballot } from "../core2/elections-reads";
+import { oathRecipient } from "../director/oath-recipient";
 import { state } from "./session-state";
 import oathPage from "../../data/english/pages/B007b.json" with { type: "json" };
 import facts from "../../data/english/pages/facts.json" with { type: "json" };
-import { applyCoreEvent, coreAPI } from "../core2/state";
+import { applyCoreEvent } from "../core2/state";
 import type { CoreState, PersonId } from "../core2/types";
-import { localClerkFor } from "../core2/modules/filing-clerk";
-import { termsOfPerson } from "../core2/offices-reads";
 import type { Director } from "../director/ledger";
-import { swornOffice, titleInSentence } from "../director/swearing-in";
-import {
-  electedCouncilStart,
-  sameOfficiant,
-} from "../director/pages/world/law";
+import { titleInSentence } from "../director/swearing-in";
+import { sameOfficiant } from "../director/pages/world/law";
 import {
   viewTalk,
   answerTalk,
@@ -63,43 +55,15 @@ export function villageOath(
     entry.stop.at.minuteOfDay !== packet.at.minuteOfDay
   )
     return;
-  const seat = swornOffice(core, recordId);
-  if (
-    seat?.stateUsps !== "MI" ||
-    seat.kind !== "council" ||
-    seat.level !== "city"
-  )
-    return;
-  const clerk = binding.roles.find((r) => r.role === "officiant")?.personIds[0];
-  if (
-    !clerk ||
-    clerk === playerId ||
-    !binding.presentIds.includes(clerk) ||
-    !core.people.get(clerk)?.alive
-  )
-    return;
-  const api = coreAPI(core),
-    office = localClerkFor(api, "municipalOffice");
-  if (office?.personId !== clerk) return;
-  const start = electedCouncilStart(
-    {
-      core,
-      playerId,
-      themId: clerk,
-      at: {
-        date: core.date,
-        minuteOfDay: packet.at.minuteOfDay,
-        outing: false,
-      },
-      byPhone: false,
-      recordId,
-    },
-    { seatedOn: seat.date },
+  const event = oathRecipient(
+    core,
+    playerId,
+    recordId,
+    binding,
+    packet.at.minuteOfDay,
   );
-  if (!start) return;
-  const earlier = termsOfPerson(api, playerId).filter(
-    (t) => t.officeId === seat.officeId && t.startDate < start.start,
-  );
+  if (!event) return;
+  const { seat, clerk, start, earlier, receipt } = event;
   const same = sameOfficiant(core, playerId, clerk, start.officeId);
   const world = {
     fact: (k: string) =>
@@ -111,22 +75,6 @@ export function villageOath(
     fill: (k: string) =>
       k === "race.office-said" ? titleInSentence(seat.title) : undefined,
   };
-  // The receipt is a successful handover. Neither an inquiry nor a matching clerk today suffices.
-  const contest = contestOf(api, start.contestId);
-  const receipt =
-    contest &&
-    atLargeGroup(api, contest)
-      .flatMap((c) => ballot(api, c.id))
-      .filter((f) => f.personId === playerId)
-      .map((f) => core.durableLog.get(counterFilingReplyId(f.id)))
-      .find(
-        (r) =>
-          r?.kind === "scene.reply" &&
-          r.facts?.filingId &&
-          r.personIds[0] === playerId &&
-          r.personIds[1] === clerk &&
-          r.date <= contest.electionDate,
-      );
   // Paragraph 17 explicitly stops after the first sentence if the item isn't known.
   const known = part(15);
   const line = known.opens[0]!;

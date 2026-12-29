@@ -2,11 +2,15 @@ import page from "../../data/english/pages/O100.json" with { type: "json" };
 import controls from "./data/controls.json" with { type: "json" };
 import { coreAPI } from "../core2/state";
 import { filingClerkFor } from "../core2/modules/campaigns";
+import { meetInTalk } from "../core2/encounters";
+import { talkHours } from "../director/conversation";
+import { TALKS_MODULE_ID, knowsPlayer } from "../director/talks";
 import { speakerVoice } from "../director/speaker-voice";
 import { workSpansOf } from "../director/shift";
 import officeHours from "./data/office-hours.json" with { type: "json" };
 import { addDays, makeIsoDate, weekdayOf } from "../core2/kernel/dates";
 import {
+  filingsInContest,
   filingOfficeFor,
   filingPartyFor,
   filingSideFor,
@@ -117,7 +121,7 @@ export function counterOpening(
 }
 
 // Only the fixed lines of the quiet counter, with the selected office filled in.
-function passage(at: number, title: string, part?: number) {
+function passage(at: number, title: string, part?: number, firstName?: string) {
   type Line = {
     at: number;
     bits: { say?: string; note?: string; blank?: string }[];
@@ -145,6 +149,8 @@ function passage(at: number, title: string, part?: number) {
             if ("say" in bit) return bit.say;
             if ("note" in bit) return bit.note;
             if ("blank" in bit && bit.blank === "the office") return title;
+            if ("blank" in bit && bit.blank === "first name" && firstName)
+              return firstName;
             throw Error("Unknown O100 field at " + at);
           })
           .join("")
@@ -154,7 +160,64 @@ function passage(at: number, title: string, part?: number) {
   throw Error("Missing O100 line " + at);
 }
 
-export function counterVisit(core: CoreState, id: string, filedWith: string) {
+// A4 shares the existing one-person counter. There is no public queue
+// count. Withhold it even for one other recorded hand-in here today.
+// Require room for the whole filing visit before this clerk goes off duty.
+function familiarGreeting(
+  core: CoreState,
+  clerkId: string,
+  filedWith: string,
+  at: CounterOpening | undefined,
+  title: string,
+) {
+  const player = core.playerId;
+  if (
+    !at ||
+    at.date !== core.date ||
+    !player ||
+    player === clerkId ||
+    !knowsPlayer(core, player, clerkId)
+  )
+    return;
+  const name = core.people.get(player)?.givenName;
+  if (!name) return;
+  const api = coreAPI(core);
+  const end =
+    at.minuteOfDay +
+    api.parameter("filingVisitHours") * api.parameter("minutesPerHour");
+  const spans = workSpansOf(core, clerkId, at.date);
+  if (
+    !(spans?.length ? spans : assumedSpans(at.date)).some(
+      (span) => span.startMinute <= at.minuteOfDay && end <= span.endMinute,
+    )
+  )
+    return;
+  if (
+    playerContests(api).some((contest) =>
+      filingsInContest(api, contest.id).some(
+        (row) =>
+          row.personId !== player &&
+          row.status !== "announced" &&
+          row.filedOn === at.date &&
+          row.filedWith === filedWith,
+      ),
+    )
+  )
+    return;
+  const read = (n: number) => passage(n, title, undefined, name);
+  return {
+    hello: read(58),
+    picks: [59, 61, 63, 65].map((n) => ({ text: read(n), reply: read(n + 1) })),
+    silent: read(69),
+  };
+}
+
+export function counterVisit(
+  core: CoreState,
+  id: string,
+  filedWith: string,
+  at?: CounterOpening,
+) {
   const api = coreAPI(core);
   const contest = playerContests(api).find((c) => c.id === id);
   const party = filingPartyFor(api);
@@ -174,7 +237,8 @@ export function counterVisit(core: CoreState, id: string, filedWith: string) {
   const clerk = filingClerkFor(api, id);
   const person = clerk && core.people.get(clerk.personId);
   // Dessa's O100 A1 and B1. A quiet clerk still owns the visit.
-  const speaks = person && [6, 7, 9].includes(speakerVoice(core, person.id));
+  const voice = person && speakerVoice(core, person.id);
+  const speaks = voice && [6, 7, 9].includes(voice);
   const line = (at: number) => passage(at, contest.title);
   return {
     party,
@@ -188,6 +252,16 @@ export function counterVisit(core: CoreState, id: string, filedWith: string) {
             title: clerk.title,
             speech: speaks
               ? {
+                  familiar:
+                    voice === 7
+                      ? familiarGreeting(
+                          core,
+                          clerk.personId,
+                          filedWith,
+                          at,
+                          contest.title,
+                        )
+                      : undefined,
                   hello: line(9),
                   inquire: line(13),
                   question: line(14),
@@ -208,4 +282,34 @@ export function counterVisit(core: CoreState, id: string, filedWith: string) {
           }
         : null,
   };
+}
+
+// Ordinary exchanges introduce the two speakers. Looking, leaving before
+// answering, and an old save with no recorded answer establish nothing.
+export function leftAfterReply(
+  core: CoreState,
+  playerId: string,
+  clerk: string,
+  contestId: string,
+  filedWith: string,
+  reply: string | null,
+) {
+  const player = core.people.get(playerId);
+  if (!player || (reply !== "10" && reply !== "12" && reply !== "13")) return;
+  const api = coreAPI(core);
+  meetInTalk(
+    api,
+    playerId,
+    clerk,
+    player.placeId,
+    talkHours(1),
+    `conversation:${playerId}:${clerk}:${core.date}:met`,
+  );
+  if (reply === "13") {
+    const id = `filing-inquiry:${playerId}:${contestId}`;
+    api
+      .moduleState(TALKS_MODULE_ID)
+      .table("heard")
+      .put({ id, clerk, filedWith, date: core.date });
+  }
 }

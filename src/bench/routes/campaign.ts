@@ -19,7 +19,12 @@ import {
   debateAccept,
 } from "../campaign";
 import type { PersonId } from "../../core2/types";
-import { counterVisit, counterOpening, fileAtCounter } from "../filing";
+import {
+  counterVisit,
+  counterOpening,
+  fileAtCounter,
+  leftAfterReply,
+} from "../filing";
 import { openingArrivalMinute } from "../../director/opening-evening";
 import { makeIsoDate } from "../../core2/kernel/dates";
 import { parameter } from "../../core2/parameters";
@@ -35,6 +40,7 @@ import {
   withTalkable,
 } from "../session-state";
 
+import { recordCounterReceipt } from "../counter-receipt";
 import { managerOffer, answerManager } from "../manager-offer";
 import { answerPlayerAsk, playerAsks } from "../player-asks";
 
@@ -225,7 +231,11 @@ export const campaignRoutes: readonly Route[] = [
       // A saved speech from before the page has no spoken steps.
       const page = url.searchParams.get("page");
       const written =
-        page === "B008c-square" || page === "B008c-square-v2" ? page : null;
+        page === "B008c-square" ||
+        page === "B008c-square-v2" ||
+        page === "B008c-square-v3"
+          ? page
+          : null;
       const scene = withTalkable(core, id, result.scene);
       const reaction = afterSpeech(core, id, input, scene, written);
       if (written) {
@@ -330,6 +340,8 @@ export const campaignRoutes: readonly Route[] = [
         send(200, { packet: began.packet, names: namesFor(began.packet) });
         return;
       }
+      // beginDay may have crossed midnight. Keep this start through spend and reopen.
+      const startMinute = shownMinute();
       const { met, ...day } = campaignDay(
         requireCore(),
         state.player.personId,
@@ -368,13 +380,19 @@ export const campaignRoutes: readonly Route[] = [
         ...(dialogue ? { dialogue } : {}),
         ...(sitting ? { sitting } : {}),
         ...(met.length
-          ? { scene: goOutWith(requireCore(), id, { kind: day.kind, met }) }
+          ? {
+              scene: goOutWith(requireCore(), id, {
+                kind: day.kind,
+                met,
+                startMinute,
+              }),
+            }
           : oneCall && day.calls.length
             ? {
                 scene: outingScene(
                   requireCore(),
                   id,
-                  { kind: day.kind, met: [] },
+                  { kind: day.kind, met: [], startMinute },
                   new Set(),
                 ),
               }
@@ -467,6 +485,21 @@ export const campaignRoutes: readonly Route[] = [
       const pending = visits.get(player);
       visits.delete(player);
       if (url.pathname === "/api/filing/leave") {
+        if (
+          pending?.plain &&
+          pending.clerk &&
+          pending.id === id &&
+          pending.filedWith === filedWith &&
+          pending.packet === player.packet
+        )
+          leftAfterReply(
+            current,
+            player.personId!,
+            pending.clerk,
+            id,
+            filedWith,
+            url.searchParams.get("reply"),
+          );
         send(200, {});
         return;
       }
@@ -532,8 +565,8 @@ export const campaignRoutes: readonly Route[] = [
         }
       }
       if (!legacy && !hand) {
-        const visit = counterVisit(current, id, filedWith);
         const packet = player.packet;
+        const visit = counterVisit(current, id, filedWith, packet?.at ?? now);
         if (
           !visit.refusal &&
           !counterOpening(current, filedWith, packet?.at ?? now)
@@ -543,6 +576,8 @@ export const campaignRoutes: readonly Route[] = [
             id,
             party: visit.party,
             clerk: visit.clerk?.id,
+            filedWith,
+            plain: !!visit.clerk?.speech && !visit.clerk.speech.familiar,
           });
         else if (!visit.refusal) {
           send(200, { waiting: true, packet });
@@ -560,6 +595,13 @@ export const campaignRoutes: readonly Route[] = [
         state.player.personId,
         url.searchParams.get("contestId") ?? "",
       );
+      if (hand)
+        recordCounterReceipt(
+          current,
+          state.player.personId,
+          pending?.clerk,
+          result,
+        );
       // Filing takes the afternoon at the counter: taking out the petition,
       // the clerk's questions, the wait. The hours come off the same clock
       // the packet reports.
@@ -641,5 +683,7 @@ const visits = new WeakMap<
     id: string;
     party: string | null | undefined;
     clerk: string | undefined;
+    filedWith: string;
+    plain: boolean;
   }
 >();

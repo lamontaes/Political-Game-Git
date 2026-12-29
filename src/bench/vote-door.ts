@@ -11,6 +11,8 @@ import { officeInSentence } from "../core2/person-work";
 import { coreAPI } from "../core2/state";
 import type { CoreState, PersonId } from "../core2/types";
 import type { Answered, Offered, TalkView } from "../director/pages/page-talk";
+import { speakerVoice } from "../director/speaker-voice";
+import { talksWith } from "../director/talks";
 
 export type VoteStep = "hello" | "about" | "listen" | "vote";
 type Page = keyof typeof words;
@@ -51,9 +53,8 @@ export function voteDoor(
     !other?.alive
   )
     return;
-  const previous =
-    !first && yes && !!pledge.firstDate && pledge.firstDate < core.date;
-  if (!first && !previous) return;
+  // A return is a previous recorded knock, not a previous promise to vote.
+  const previous = !first;
   const cause = api
     .moduleState(CAMPAIGNS_MODULE_ID)
     .table("causes")
@@ -71,13 +72,23 @@ export function voteDoor(
     cause.doorRivalId && cause.doorRivalId !== playerId
       ? core.people.get(cause.doorRivalId)
       : undefined;
-  if (!yes && !rival) return;
-  const warmer = cause.warmthAfter > cause.warmthBefore;
+  // No recorded preference is not a refusal, an undecided voter, or a yes.
+  // They can still have the writer's ordinary conversation; its vote ask
+  // is left out when the knock supplies no answer to it.
+  const asksVote = yes || !!rival;
+  // Cleo's marks: the complete D1/T1/A1-or-A7/E1 path shares these
+  // voices. A resident never changes their voice to fit a written path.
+  const voice = speakerVoice(core, themId);
+  if (![4, 6, 7].includes(voice)) return;
   // H117 D1 requires ordinary mood. Otherwise let the player begin with
   // the writer's own question instead of assigning a mood to the resident.
   const plain = other.affect.mood === other.affect.moodBaseline;
-  const start: VoteStep = previous || plain ? "hello" : "about";
-  const knows = previous || other.knownIds.has(playerId);
+  const lastTalk = talksWith(core, playerId, themId)?.lastDate;
+  const metBefore = previous && !!lastTalk && lastTalk < core.date;
+  const returningHello = metBefore && [4, 6].includes(voice);
+  const start: VoteStep =
+    returningHello || (!metBefore && plain) ? "hello" : "about";
+  const knows = metBefore || other.knownIds.has(playerId);
   const pick = (page: Page, at: number): Offered => ({
     at,
     text: words[page]
@@ -88,22 +99,36 @@ export function voteDoor(
   });
   const options = (page: Page, ...ids: number[]) =>
     ids.map((at) => pick(page, at));
+  const afterListening = (at: number) => ({
+    next: "vote" as const,
+    said: asksVote
+      ? lines("H113", at)
+      : {
+          lines: [...lines("H113", at).lines, ...lines("H117", 673).lines],
+          keeps: [],
+        },
+    done: !asksVote,
+  });
   const opens =
     start === "hello"
-      ? lines("H117", previous ? 213 : 13)
+      ? lines("H117", returningHello ? 213 : 13)
       : { lines: [], keeps: [] };
-  const view = (step: VoteStep, introduce: boolean): TalkView => {
+  const view = (
+    step: VoteStep,
+    introduce: boolean,
+    askedHow = false,
+  ): TalkView => {
     let picks: Offered[];
     switch (step) {
       case "hello":
         // D9's promise to come back needs a promise record.
-        picks = previous
+        picks = returningHello
           ? options("H117", 219, 223, 227)
           : options("H117", 15, 19, 23, 27);
         break;
       case "about":
         picks = knows
-          ? options("H113", 59, 61, 63, 65)
+          ? options("H113", ...(askedHow ? [61, 63, 65] : [59, 61, 63, 65]))
           : options("H113", 21, 23, 25, 27);
         if (introduce && !knows)
           picks = picks.map((p) => ({
@@ -113,35 +138,41 @@ export function voteDoor(
         break;
       case "listen":
         // T1's last two choices would change warmth again.
-        picks = options("H113", 94, 98);
+        // The traffic light in 100 needs a record. It is not an ordinary
+        // resident's default complaint, so its question stays out too.
+        picks = options("H113", 94);
         break;
       case "vote":
-        picks = options("H117", 320, 322, 324, 326);
+        picks = asksVote ? options("H117", 320, 322, 324, 326) : [];
         break;
     }
-    return { opens, picks, silence: step !== "about" };
+    return {
+      opens,
+      picks,
+      silence: step !== "about" && (step !== "vote" || asksVote),
+    };
   };
   const answer = (
     step: VoteStep,
     at: number | "silent",
   ): { next: VoteStep; said: Answered; done?: boolean } => {
     if (at === "silent") {
-      if (step === "listen") return { next: "vote", said: lines("H113", 116) };
+      if (step === "listen") return afterListening(116);
       return {
         next: step,
-        said: lines("H117", step === "vote" ? 330 : previous ? 233 : 33),
+        said: lines("H117", step === "vote" ? 330 : returningHello ? 233 : 33),
       };
     }
     switch (step) {
       case "hello":
         return {
-          next: at === 219 ? "vote" : "about",
+          next: "about",
           said: lines("H117", at + 2),
         };
       case "about":
         return { next: "listen", said: lines("H113", 92) };
       case "listen":
-        return { next: "vote", said: lines("H113", at + 2) };
+        return afterListening(at + 2);
       case "vote":
         return {
           next: step,
@@ -149,7 +180,9 @@ export function voteDoor(
           said: {
             lines: [
               ...(yes
-                ? lines("H117", warmer ? 338 : 332).lines
+                ? // A2's warmer answer has different marked voices from T1.
+                  // A1 remains true for this actual recorded yes.
+                  lines("H117", 332).lines
                 : lines("H117", 396).lines.map((line) => ({
                     ...line,
                     text: line.text.replace(

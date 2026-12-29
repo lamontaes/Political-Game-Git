@@ -284,6 +284,10 @@ interface WithholdingRecord {
   readonly date: string;
   readonly personId: string;
   readonly payrollReceiptId: string;
+  /** The organization that paid: the employer, the government, the business an owner's profit came from. */
+  readonly paidById: string;
+  /** The office an official's pay is for, in its title's words; none for other pay. */
+  readonly post?: string;
   readonly paidMinor: number;
   readonly periodDays: number;
   readonly yearToDateMinor: number;
@@ -2301,6 +2305,7 @@ function withhold(
     id: receipt.id,
     personId: receipt.personId,
     paidMinor: paid,
+    paidById: receipt.organizationId,
     fromAt: receipt.fromAt,
     throughAt: receipt.throughAt,
     workplaceId: api.state.organizations.get(receipt.organizationId)?.placeId,
@@ -2318,6 +2323,8 @@ export function withholdPay(
     readonly id: string;
     readonly personId: string;
     readonly paidMinor: number;
+    readonly paidById: string;
+    readonly post?: string;
     readonly fromAt: string;
     readonly throughAt: string;
     /** Pay no more than the payer's cash holds: an owner's estimated payment on profit that has not all reached them as cash. */
@@ -2373,6 +2380,8 @@ export function withholdPay(
     id: `withholding:${pay.id}`,
     payerId: pay.personId,
     payrollReceiptId: pay.id,
+    paidById: pay.paidById,
+    post: pay.post,
     paidMinor: paid,
     periodDays,
     yearToDateMinor: ytd,
@@ -2578,6 +2587,8 @@ function postWithholding(
     date: api.state.date,
     personId: input.payerId,
     payrollReceiptId: input.payrollReceiptId,
+    paidById: input.paidById,
+    ...(input.post ? { post: input.post } : {}),
     paidMinor: input.paidMinor,
     periodDays: input.periodDays,
     yearToDateMinor: input.yearToDateMinor,

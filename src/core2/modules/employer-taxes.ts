@@ -512,6 +512,7 @@ function passThrough(
     id,
     personId: ownerId,
     paidMinor: profitMinor,
+    paidById: businessId,
     fromAt: addDays(makeIsoDate(api.state.date), -QUARTER_DAYS_COUNT + 1),
     throughAt: api.state.date,
     limitToCash: true,

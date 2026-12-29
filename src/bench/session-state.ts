@@ -1,3 +1,4 @@
+import { firstAgenda } from "./first-agenda";
 import { afterAddress } from "./missed-address";
 import { offeredDoor } from "./petition-visit";
 // The play server's shared state and the few helpers the route files call, in the one module both handler.ts
@@ -183,7 +184,7 @@ export function whereNow(current: CoreState, id: string) {
 }
 
 /** The meeting holding the player's clock at its hour, by its record. */
-function heldAtMeeting(): string | undefined {
+export function heldAtMeeting(): string | undefined {
   const packet = state.player?.packet;
   return packet?.kind === "stop"
     ? packet.stop.modules.find((row) => row.reasonKey === "office-day.meeting")
@@ -197,6 +198,8 @@ export function meetingNow(current: CoreState, id: PersonId) {
   return (
     scene && {
       ...withTalkable(current, id, scene),
+      firstAgenda:
+        heldAtMeeting() === scene.id ? firstAgenda(current, id) : undefined,
       items: itemsWithTalk(current, id, togetherNow(current, id), scene),
     }
   );

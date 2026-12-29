@@ -1,3 +1,4 @@
+import { answerAgenda } from "../first-agenda";
 // The meeting screen's routes of the play server, moved from handler.ts by scripts/screens/split-routes.mjs.
 import { officeholders } from "../officeholders";
 import { faceOf, scenePlace } from "../scene";
@@ -31,9 +32,31 @@ import {
 } from "../openings";
 import { officeCases, decideCase } from "../office-cases";
 import type { Route } from "../session-state";
-import { meetingNow, requireCore, sitDown, state } from "../session-state";
+import {
+  heldAtMeeting,
+  meetingNow,
+  requireCore,
+  sitDown,
+  state,
+} from "../session-state";
 
 export const meetingRoutes: readonly Route[] = [
+  {
+    match: ({ request, url }) =>
+      request.method === "POST" && url.pathname === "/api/meeting/first",
+    run: async ({ url, send }) => {
+      if (!state.player?.personId) throw new Error("Choose a resident first.");
+      const core = requireCore(),
+        id = state.player.personId as PersonId;
+      if (
+        !heldAtMeeting() ||
+        heldAtMeeting() !== url.searchParams.get("meetingId")
+      )
+        throw new Error("A015");
+      const reply = answerAgenda(core, id, url.searchParams);
+      send(200, { ...meetingNow(core, id), agendaReply: reply });
+    },
+  },
   {
     match: ({ request, url }) =>
       request.method === "GET" &&

@@ -1,0 +1,27 @@
+{
+  "source": "ANSEL 15 TWO, The one next to you",
+  "opening": "(They lean over.) Did you read this thing?",
+  "choices": [
+    [
+      "every",
+      "Every page.",
+      "Every PAGE? (Two people look up.) Don't tell anybody. They'll all want us to."
+    ],
+    [
+      "half",
+      "I got about halfway.",
+      "That's the good half! Nothing happens after that."
+    ],
+    [
+      "supposed",
+      "Was I supposed to?",
+      "Were you SUPPOSED to? (The one who's reading stops. Everybody's looking at the two of you.) Sorry. Go ahead. Sorry."
+    ],
+    [
+      "you",
+      "Did you?",
+      "(They look at it for a while. They turn it over.) We're about to vote."
+    ],
+    ["silent", "", "You can talk! It's only me! (It isn't only them.)"]
+  ]
+}

@@ -408,36 +408,6 @@ export function journalScreen(labels) {
   ];
 }
 
-/**
- * The money board: columns of strips, each { title, figure?, rows: [{ label, value }] }, the
- * rows typed with dot leaders and the figure, when there is one, in large type above them.
- */
-export function moneyBoard({ columns }) {
-  return stripBoard({
-    columns: columns.map((sections, column) =>
-      sections.map((section, at) =>
-        stripSection(
-          Math.min(column + at + 1, 5),
-          section.title,
-          ...(section.figure
-            ? [
-                el("p", {
-                  className: "money-figure",
-                  textContent: section.figure,
-                }),
-              ]
-            : []),
-          dotRows(section.rows),
-        ),
-      ),
-    ),
-  });
-}
-
-/** The campaign board's raised figure, big. */
-export const moneyFigure = (text) =>
-  el("p", { className: "money-figure", textContent: text });
-
 /** On my desk: a list of papers, one paper a block, its title bold. */
 export const deskList = (...nodes) =>
   el("div", { className: "desk" }, ...nodes);

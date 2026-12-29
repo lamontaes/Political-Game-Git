@@ -3,6 +3,7 @@ import facts from "../../../data/english/pages/facts.json" with { type: "json" }
 import type { WrittenPage } from "./page-format";
 import { pieceText, meaningsFor, type MeaningRow } from "./page-talk";
 import { pageWorld, type PageMoment } from "./page-world";
+import type { PageWorld } from "./page-talk";
 import { delivery, heardSpeech } from "./world/speech";
 
 const pieces = (page as unknown as WrittenPage).parts.flatMap((p) => p.pieces);
@@ -50,10 +51,27 @@ function written(
     world.fact("you.gave-speech-before") !== false
   )
     return;
-  const body = moment.subject && standAt(moment.subject, position);
+  return squareLines(
+    world,
+    moment.subject,
+    position,
+    empty ? 35 : 38,
+    empty ? 172 : 168,
+  );
+}
+
+// The page supplies a way in, exactly the stand selected, and a way out.
+export function squareLines(
+  world: PageWorld,
+  subject: string | undefined,
+  position: number,
+  opening: 35 | 36 | 38,
+  closing: 167 | 168 | 172,
+) {
+  const body = subject && standAt(subject, position);
   if (!body) return;
   const lines = [];
-  for (const at of empty ? [35, body, 172] : [38, body, 168]) {
+  for (const at of [opening, body, closing]) {
     const piece = pieces.find((p) => p.at === at);
     if (!piece) return;
     const said = pieceText(piece.bits, at, means, world);

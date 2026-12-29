@@ -63,7 +63,13 @@ import {
 } from "../core2/modules/press";
 import { readCall, donorAsk } from "./donor-call";
 import { campaignParameter } from "../core2/campaign-data";
-import { campaignPrices, comingUp, lastPollOf, withMe } from "./campaign-page";
+import {
+  campaignPrices,
+  comingUp,
+  donorsOf,
+  lastPollOf,
+  withMe,
+} from "./campaign-page";
 import { backdropFile, backdropFor, faceOf, homeOf, peopleHere } from "./scene";
 import { facePlace } from "./government";
 import { questionAbout } from "../english/question-names";
@@ -299,6 +305,7 @@ export function campaignView(core: CoreState, personId: string) {
           causes.map((who) => who.candidateId),
         ),
         withMe: withMe(core, api, filing as FilingRow),
+        donors: donorsOf(core, api, filing as FilingRow),
         comingUp: contest
           ? comingUp(core, api, filing as FilingRow, contest)
           : [],
@@ -816,6 +823,7 @@ function outingPeople(
 
 /** A campaign day out: what it was, whom it met and the day. */
 export interface CampaignOuting {
+  readonly startMinute?: number;
   readonly kind: CampaignDayKind;
   readonly met: readonly string[];
   readonly date: string;
@@ -829,17 +837,17 @@ export interface CampaignOuting {
 export function outingScene(
   core: CoreState,
   personId: string,
-  { kind, met }: Omit<CampaignOuting, "date">,
+  { kind, met, startMinute }: Omit<CampaignOuting, "date">,
   /** Those of them with something to say to the player, who come first. */
   speaking: ReadonlySet<string>,
 ) {
   const first = core.people.get(met[0] ?? "")?.householdId ?? "";
   const dwelling = (first && dwellingKind(coreAPI(core), first)) || "house";
   const party = kind === "donor-meeting" && !!met[0];
-  // A house party is an evening in the living room (homeRoomByHour).
-  const minute = party ? 20 * 60 : 16 * 60;
+  const minute = startMinute ?? playerNowV1(core, personId).minuteOfDay;
+  // Use the host’s living room regardless of when guests arrive (homeRoomByHour).
   const place = party
-    ? homeOf(core, met[0]!, minute)
+    ? homeOf(core, met[0]!, 20 * 60)
     : kind === "canvass"
       ? doorPlaceFor(dwelling)
       : OUTING_PLACES[OUTINGS[kind] ?? "calls"]!;

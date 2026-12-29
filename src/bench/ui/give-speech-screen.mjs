@@ -63,7 +63,7 @@ export async function giveSpeechPage(ctx, { race, venues, aside }) {
     let result;
     try {
       result = await ctx.post(
-        `/api/campaign/speech?${new URLSearchParams({ filingId, question: about.chosen(), venue: where.chosen(), page: "B008c-square-v2" })}`,
+        `/api/campaign/speech?${new URLSearchParams({ filingId, question: about.chosen(), venue: where.chosen(), page: written ? "B008c-square-v2" : "B008c-square-v3" })}`,
       );
     } finally {
       give.disabled = false;

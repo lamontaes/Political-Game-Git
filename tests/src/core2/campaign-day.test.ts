@@ -39,6 +39,7 @@ import {
   meetingParameter,
   openMeetings,
   townHallDrives,
+  townHallQuestionPlan,
   type TownHallRow,
 } from "../../../src/core2/modules/meetings";
 import { personLean } from "../../../src/core2/campaign-views";
@@ -705,6 +706,14 @@ describe("a campaign day", () => {
     const offered = forum();
     expect(offered.available, `the venue is paid for: ${where}`).toBe(true);
     const spentBefore = campaignFor(api, id).spentMinor;
+    const plan = townHallQuestionPlan(api, { hostId: playerId, filingId: id });
+    expect(campaignFor(api, id).spentMinor, where).toBe(spentBefore);
+    expect(
+      plan.taken.every((question) =>
+        plan.attendees.some((person) => person.id === question.askedBy),
+      ),
+      where,
+    ).toBe(true);
     const [held, payments] = campaignPayments(() =>
       takeCampaignDayChoice(api, id, "forum"),
     );
@@ -743,6 +752,10 @@ describe("a campaign day", () => {
       .moduleState(MEETINGS_MODULE_ID)
       .table("townHalls")
       .get(held.townHall!.id) as unknown as TownHallRow;
+    expect(row.attendeeIds, where).toEqual(
+      plan.attendees.map((person) => person.id),
+    );
+    expect(row.questions, where).toEqual(plan.taken);
     expect(row.hostId, where).toBe(playerId);
     expect(row.filingId, where).toBe(id);
     expect(row.attendeeIds.length, `people came: ${where}`).toBeGreaterThan(0);

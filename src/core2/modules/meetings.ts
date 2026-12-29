@@ -854,17 +854,11 @@ export function townHallId(hostId: string, date: string): string {
  * promises those present heard, and each attendee's view of the host moves
  * with a recorded cause.
  */
-export function holdTownHall(
+/** Read the room and its questions before applying any of the host's answers. */
+export function townHallQuestionPlan(
   api: CoreAPI,
-  input: {
-    readonly hostId: string;
-    /** The host's campaign, if they're running: answers become promises. */
-    readonly filingId?: string;
-    /** The player's answers, by question; questions left out are declined. */
-    readonly answers?: Readonly<Record<string, number | null>>;
-    readonly calledFor?: TownHallRow["calledFor"];
-  },
-): TownHallRow {
+  input: { readonly hostId: string; readonly filingId?: string },
+) {
   const drives = takePart(
     townHallDrives(api, input.hostId, input.filingId),
     meetingParameter("townHallSize"),
@@ -880,6 +874,21 @@ export function holdTownHall(
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
     .slice(0, meetingParameter("questionsPerTownHall"))
     .map(([q]) => asked.find((a) => a.question === q)!);
+  return { attendees, taken };
+}
+
+export function holdTownHall(
+  api: CoreAPI,
+  input: {
+    readonly hostId: string;
+    /** The host's campaign, if they're running: answers become promises. */
+    readonly filingId?: string;
+    /** The player's answers, by question; questions left out are declined. */
+    readonly answers?: Readonly<Record<string, number | null>>;
+    readonly calledFor?: TownHallRow["calledFor"];
+  },
+): TownHallRow {
+  const { attendees, taken } = townHallQuestionPlan(api, input);
   const answers: readonly InterviewAnswer[] = input.answers
     ? taken.map(({ question }) => {
         const p = input.answers![question];

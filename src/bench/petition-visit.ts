@@ -7,10 +7,16 @@ import type { Answered, Offered } from "../director/pages/page-talk";
 import { shortDoor } from "../director/pages/signature";
 import type { CampaignOuting } from "./campaign";
 import { voteDoor, type VoteStep } from "./vote-door";
+import { keepVoice } from "../director/speaker-voice";
+import { noteTalk, talkStart, type TalkStart } from "../director/talks";
 
 interface Visit {
+  start?: TalkStart;
+  spoke?: boolean;
+  vote?: NonNullable<ReturnType<typeof voteDoor>>;
   voteStep?: VoteStep;
   introduce?: boolean;
+  askedHow?: boolean;
   id: string;
   other: PersonId;
   asked: boolean;
@@ -109,9 +115,14 @@ export function atDoor(
   );
   const door = person && offeredDoor(core, playerId, other, at, outing);
   if (!person || !door || door.moment.recordId !== id) return null;
-  const { vote, moment } = door;
+  const { moment } = door;
+  // Reuse the recorded circumstances at the opening. A reply updates the
+  // last-talk date, which belongs to this visit and must not change its picks.
+  const vote = v.vote ?? door.vote;
   const step = v.voteStep ?? vote?.start ?? "hello";
-  const view = vote ? vote.view(step, v.introduce ?? true) : door.view;
+  const view = vote
+    ? vote.view(step, v.introduce ?? true, v.askedHow)
+    : door.view;
   if (press) {
     if (action === (v.done ? "continue" : "leave")) {
       visiting.delete(core);
@@ -123,6 +134,9 @@ export function atDoor(
     if (v.done) return null;
     if (action === "open") {
       if (v.step) return null;
+      v.start = talkStart(core, playerId, other, at);
+      v.vote = vote;
+      if (vote && view.opens.lines.length) keepVoice(core, other);
       visiting.set(core, v);
     } else {
       const choice = view.picks.find((p) => String(p.at) === action);
@@ -133,8 +147,19 @@ export function atDoor(
       if (key === undefined) return null;
       if (vote) {
         const answer = vote.answer(step, key);
+        // The canvass records signatures and pledges. The talk ledger counts
+        // this conversation once the player actually says a line.
+        if (choice && v.start && !v.spoke) {
+          keepVoice(core, other);
+          noteTalk(core, playerId, v.start);
+          v.spoke = true;
+        }
         v.voteStep = answer.next;
-        if (step === "hello") v.introduce = key !== 15;
+        if (step === "hello") {
+          v.introduce = key !== 15;
+          // H117 D9:219 and H113 J3:59 are the same spoken question.
+          v.askedHow ||= key === 219;
+        }
         v.last = answer.said;
         v.waited = key === "silent" && answer.next === step;
         v.done = answer.done;
@@ -152,7 +177,7 @@ export function atDoor(
     v.step++;
   }
   const now = vote
-    ? vote.view(v.voteStep ?? vote.start, v.introduce ?? true)
+    ? vote.view(v.voteStep ?? vote.start, v.introduce ?? true, v.askedHow)
     : view;
   return {
     id,

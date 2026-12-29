@@ -99,6 +99,7 @@ it(`an income-tax rate returns after zero: ${place.name}, replay ${replay}`, () 
         source: person.source,
       });
       withholdPay(api, {
+        paidById: [...api.state.organizations.keys()][0]!,
         id,
         personId: person.id,
         paidMinor: 10_000_000,

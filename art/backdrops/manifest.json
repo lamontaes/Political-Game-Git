@@ -14064,6 +14064,38 @@
         "uses:shared-location",
         "batch:dec29-plains"
       ]
+    },
+    {
+      "place": "door-knocking-suburban",
+      "variant": "region-new-england-morning",
+      "file": "door-knocking-suburban__region-new-england-morning.jpg",
+      "width": 1672,
+      "height": 941,
+      "sha256": "43fe5bd7af0b684ec8ae6eeb1921af4d3bf5ecc95799b8fce74f894bde05db98",
+      "sourceFile": "door-knocking-suburban__region-new-england-morning.png",
+      "sourceSha256": "a8003013b91edd74f2bceb01df61f075cb7bf3ca3d0aa860c57f6146b8715fed",
+      "approval": "pre-alpha-placeholder-2026-12-29",
+      "tags": [
+        "kind:door-knocking-suburban",
+        "uses:shared-location",
+        "batch:dec29-porch"
+      ]
+    },
+    {
+      "place": "door-knocking-suburban",
+      "variant": "region-new-england-night",
+      "file": "door-knocking-suburban__region-new-england-night.jpg",
+      "width": 1672,
+      "height": 941,
+      "sha256": "29f482c9cedb4f30d9af279c450b1d03b7ce0da3e0a0b2c4cef1a76bfb5b4366",
+      "sourceFile": "door-knocking-suburban__region-new-england-night.png",
+      "sourceSha256": "71b131307f6137454a0f61e51d886a530359a870d9b7b874c3b43e6785fccba4",
+      "approval": "pre-alpha-placeholder-2026-12-29",
+      "tags": [
+        "kind:door-knocking-suburban",
+        "uses:shared-location",
+        "batch:dec29-porch"
+      ]
     }
   ]
 }

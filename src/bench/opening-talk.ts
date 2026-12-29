@@ -90,6 +90,7 @@ function stage(
       act: "tell",
       text: l.text,
       sourceRecordIds: [opening.id, "O101:" + l.at],
+      ...(l.who ? {} : { told: true }),
     }));
   return { talk, world, at, choices, spoken, opens: spoken(view.opens.lines) };
 }

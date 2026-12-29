@@ -5,6 +5,7 @@ import {
   firstSpeech,
   firstSpeechWritten,
 } from "../director/pages/first-speech";
+import { laterSpeech } from "../director/pages/later-speech";
 import type { PageMoment } from "../director/pages/page-world";
 import {
   pageAt,
@@ -23,6 +24,7 @@ type Scene = ReturnType<typeof speechGive>["scene"];
 interface Visit {
   moment: PageMoment;
   scene: Scene;
+  read: typeof firstSpeech;
   lines: NonNullable<ReturnType<typeof firstSpeech>>;
   step: number;
   name: string;
@@ -102,7 +104,7 @@ export function afterSpeech(
   playerId: PersonId,
   input: Parameters<typeof speechGive>[2],
   scene: Scene,
-  page: "B008c-square" | "B008c-square-v2" | null,
+  page: "B008c-square" | "B008c-square-v2" | "B008c-square-v3" | null,
 ) {
   present.delete(core);
   if (!page) return null;
@@ -141,12 +143,14 @@ export function afterSpeech(
       subject: input.question,
       delivery: { id, phase: "speaking", sentences: [], responses: [] },
     };
-    const lines = firstSpeech(moment);
+    const read = page === "B008c-square-v3" ? laterSpeech : firstSpeech;
+    const lines = read(moment);
     if (!lines) continue;
     const visit = {
       moment,
       scene,
       lines,
+      read,
       step: 0,
       name: speaker.givenName + " " + speaker.familyName,
     };
@@ -158,7 +162,12 @@ export function afterSpeech(
 
 // The first line a listener hears is not permission to speak. Only the last
 // Continue opens a conversation and records the person's voice.
+// B006b 282: one person may approach after a speech per game day.
+// Opening the talk, even if the player leaves, uses that turn. Like the
+// current paragraph, this is rebuilt by the recorded Continue requests.
+const approached = new WeakMap<CoreState, string>();
 function approach(core: CoreState, v: Visit) {
+  if (v.read === laterSpeech && approached.get(core) === core.date) return;
   const { moment, scene } = v;
   const body = v.lines[1];
   if (!moment.delivery || !moment.recordId || !body) return;
@@ -178,6 +187,7 @@ function approach(core: CoreState, v: Visit) {
       "after-speech",
     );
     if (!found || found === "none") continue;
+    approached.set(core, core.date);
     v.listener = {
       talk: openPage(core, found, ids),
       view: found.view,
@@ -212,7 +222,7 @@ export function atSquare(
     if (
       action !== "continue" ||
       press.get("step") !== String(v.step) ||
-      !firstSpeech(v.moment)
+      !v.read(v.moment)
     )
       return null;
     v.step++;
