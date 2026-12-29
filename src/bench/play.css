@@ -76,10 +76,12 @@
   --section-radius: 4px;
   /* The ballot's panel at most this tall; a longer ballot goes on to a next page. */
   --ballot-max-h: calc(var(--vh) * 0.86);
-  /* A week's row in the calendar's month: room for two things named on a day. */
-  --month-row: 96px;
-  /* A thing named on its day in the calendar's month. */
-  --t-cell: 11px;
+  /* The calendar's week: its date column, a closed day's most height, the open day, and faces. */
+  --week-date: 158px;
+  --week-row: 72px;
+  --week-open: 172px;
+  --week-face: 64px;
+  --week-face-small: 40px;
   color-scheme: dark;
   /* The one menu panel (owner, Nov 5; MENU-LOOK.md): the approved texture, 78%
      solid, about #1C1A17 under it, with its slim brass edge and small corners
@@ -2423,199 +2425,236 @@ body:not(.dev) .dev-only {
   -webkit-backdrop-filter: none;
 }
 
-/* Calendar, to its mock: a compact month of day tiles with small icons, the chosen day on
-   a plate between, Coming up paged inside its box beside them. Nothing scrolls. */
+/* Calendar, as drawn: a week in rows with faces. The rows share the panel's height and the
+   open one takes what its faces need, so nothing scrolls. */
 #sheet-body:has(.calendar-board) {
   max-width: none;
   display: flex;
+  overflow: hidden;
 }
-.calendar-month,
-.calendar-day,
-.calendar-side {
+.calendar-board {
+  flex: 1 1 560px;
   display: flex;
   flex-direction: column;
-  min-height: 0;
+  gap: 6px;
   min-width: 0;
+  min-height: 0;
 }
-.calendar-board h3 {
-  font: 600 var(--t-h3) var(--name);
-  color: var(--gold);
+.week-tabs {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+}
+#sheet-body .week-tabs button,
+#sheet-body .week-pages button {
   margin: 0;
 }
-.calendar-heading {
+#sheet-body .week-tab[aria-pressed="true"],
+.week-row.today .week-when {
+  background: var(--gold);
+  color: var(--iron);
+}
+.week-rows {
+  flex: 1;
   display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-.calendar-heading h3 {
-  min-width: 150px;
-  text-align: center;
-}
-#sheet-body .calendar-heading .month-step {
-  margin: 0;
-}
-#sheet-body .calendar-heading .today-step {
-  margin-left: auto;
-}
-#sheet-body .month {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  grid-template-rows: auto;
-  grid-auto-rows: var(--month-row);
-  gap: 0 8px;
-  min-height: 0;
-  max-height: 640px;
-}
-.month .weekday {
-  grid-row: 1;
-  height: auto;
-  font: 600 var(--t-label) var(--ui);
-  color: var(--gold);
-  text-align: center;
-  padding: 0 0 2px;
-}
-#sheet-body .month .day {
-  display: flex;
-  min-height: 0;
   flex-direction: column;
-  align-items: stretch;
-  justify-content: space-between;
+  gap: 4px;
+  min-height: 0;
+}
+.week-row {
+  flex: 1 1 0;
+  display: grid;
+  grid-template-columns: var(--week-date) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   gap: 2px;
   min-height: 0;
-  height: auto;
-  margin: 0;
-  padding: 5px 5px;
+  max-height: var(--week-row);
   overflow: hidden;
-  text-align: left;
-  font-weight: 400;
-  /* The month is days set by spacing and type: no grid lines, no boxes (owner, Nov 16). */
-  background: none;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
 }
-.month .day .num {
-  font: 600 var(--t-label) var(--ui);
+.week-row.open {
+  flex: 0 0 var(--week-open);
+  max-height: none;
 }
-.month .day.past {
+.week-row.past {
   opacity: 0.55;
 }
-.month .day.today {
-  color: var(--gold);
-  background: rgba(214, 189, 132, 0.1);
-}
-.month .day.selected {
-  background: rgba(214, 189, 132, 0.2);
-  outline: 0;
-}
-.month .day::after {
-  display: none;
-}
-/* A thing on its day: its icon, then its own line, cut to the cell's width. */
-#sheet-body .month .day {
-  justify-content: flex-start;
-}
-.month .mark {
+.week-when {
   display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px;
+  border-radius: var(--section-radius);
+  background: var(--section-fill);
+}
+.week-row.open .week-when {
+  justify-content: flex-start;
+  padding-top: 10px;
+}
+#sheet-body .week-when .week-date {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  color: inherit;
+  text-align: left;
+}
+.week-date .num {
+  font: 700 var(--t-h3) var(--ui);
+  white-space: nowrap;
+}
+.week-date .weekday {
+  font: 600 var(--t-label) var(--ui);
+}
+/* Later's dates carry a month, and a year when it is not this one: the weekday goes under. */
+#sheet-body .week-rows.later .week-date {
+  flex-direction: column;
   align-items: flex-start;
-  gap: 3px;
+  gap: 0;
+}
+.week-rows.later .week-date .num {
+  font-size: var(--t-ui);
+}
+#sheet-body .week-when .go-to-day {
+  margin: 0;
+}
+.week-pages {
+  display: flex;
+  gap: 4px;
+}
+.week-what {
+  display: flex;
+  align-items: stretch;
+  gap: 18px;
   min-width: 0;
-  font: 500 var(--t-cell) var(--ui);
-  line-height: 1.2;
+  min-height: 0;
+  padding: 0 14px;
+  border-radius: var(--section-radius);
+  background:
+    linear-gradient(90deg, var(--iron) 45%, transparent 100%),
+    var(--room, none) right center / auto 100% no-repeat,
+    var(--section-fill);
 }
-.month .mark .what {
-  display: -webkit-box;
+.week-row.open .week-what {
+  padding: 8px 14px;
+  background:
+    linear-gradient(rgba(28, 26, 23, 0.55), rgba(28, 26, 23, 0.82)),
+    var(--room, none) center / cover no-repeat,
+    var(--section-fill);
+}
+.week-row:not(.open) .calendar-entry {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
   overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
 }
-.month .mark .day-icon {
-  width: var(--t-cell);
-  height: var(--t-cell);
-  margin-top: 1px;
+.week-row.open .calendar-entry {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
 }
-.month .mark.own .what {
+/* Three or four things on the open day stand two by two. */
+.week-row.open .week-what[data-count="3"],
+.week-row.open .week-what[data-count="4"] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+}
+.week-words {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.week-kind,
+.week-more,
+.attend-starts {
+  font: 600 var(--t-label) var(--ui);
   color: var(--gold);
 }
-.month .day-icon,
-.calendar-entry .day-icon {
-  flex: none;
-  width: 16px;
-  height: 16px;
-  object-fit: contain;
-  filter: brightness(2.2);
+.week-more {
+  align-self: center;
+  white-space: nowrap;
+}
+.week-words .what {
+  overflow: hidden;
+  font: 600 var(--t-label)/1.25 var(--ui);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.week-row.open .week-words .what {
+  font-size: var(--t-ui);
 }
 .calendar-entry.own .what {
   color: var(--gold);
 }
-.calendar-day .plate {
+.week-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.week-title {
+  min-width: 0;
+}
+#sheet-body .week-head button {
+  flex: none;
+  margin: 0;
+}
+.week-faces {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  min-width: 0;
+}
+#sheet-body .day-person {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  width: 100%;
-  padding: 18px 20px;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 1 auto;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
 }
-.calendar-day .plate > .label {
-  font: 700 var(--t-label) var(--ui);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+.day-person .crop {
+  width: var(--week-face-small);
+  height: var(--week-face-small);
 }
-.calendar-day .plate h3 {
-  font-size: var(--t-h1);
+.week-row.open .day-person .crop {
+  width: var(--week-face);
+  height: var(--week-face);
 }
-.calendar-day-list {
-  min-height: 96px;
+.day-person-name {
+  max-width: 100%;
+  overflow: hidden;
+  font: 500 var(--t-label) var(--ui);
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
-.calendar-day-list .calendar-entry {
-  display: grid;
-  grid-template-columns: 20px minmax(0, 1fr);
-  align-items: start;
-  gap: 10px;
-  font: var(--t-ui)/1.35 var(--ui);
-}
-.calendar-entry .attend-starts {
-  display: block;
-  margin: 4px 0 0;
-  color: var(--muted, var(--text));
-}
-.calendar-entry .attend-meeting {
-  display: block;
-  margin: 6px 0 0;
+#sheet-body .week-more-faces {
+  align-self: center;
+  margin: 0;
 }
 .calendar-empty {
   margin: 0;
+  align-self: center;
   color: var(--muted, var(--text));
   font: var(--t-label) var(--ui);
-}
-.calendar-day .plate > .action {
-  margin: 10px 0 0;
-  width: 100%;
-}
-#sheet-body .calendar-pager .calendar-entry {
-  display: grid;
-  grid-template-columns: 76px 18px minmax(0, 1fr);
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  padding: 4px 8px;
-  text-align: left;
-  font: var(--t-label)/1.25 var(--ui);
-  background: none;
-  box-shadow: none;
-  border: 0;
-  overflow: hidden;
-}
-.calendar-entry .what {
-  text-align: left;
-}
-.calendar-entry .when {
-  white-space: nowrap;
-  font: 600 var(--t-label) var(--ui);
-  color: var(--gold);
 }
 
 /* The person card (on framed plates, owner Oct 29): their standing
@@ -4734,23 +4773,8 @@ body:not(.dev) .dev-only {
   display: none;
 }
 
-/* Calendar (Nov 8 play mock, pl-calendar): the month, then Today and Coming up, on strips. */
 .strip-board .board-cols {
   width: 100%;
-}
-.calendar-board .board-cols,
-.calendar-board .board-cols.two {
-  grid-template-columns: minmax(0, 1.38fr) minmax(300px, 1fr);
-}
-.calendar-board .calendar-day,
-.calendar-board .calendar-side {
-  display: block;
-  /* The day's panel keeps its own height, so "Coming up" never sits over its button. */
-  flex: none;
-  margin-bottom: 14px;
-}
-.calendar-board {
-  flex: 1 1 560px;
 }
 /* Dev mode's Run and Watch sit beside the month and drop below it when the sheet is narrow,
    so the month's tiles are never squeezed under each other. */

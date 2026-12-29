@@ -4592,7 +4592,11 @@ const sheets = {
       controller: { signal },
       hidden,
     } = calendarLife;
-    const { date: recordDate, items } = await api(
+    const {
+      date: recordDate,
+      weekStart,
+      items,
+    } = await api(
       `/api/calendar?id=${encodeURIComponent(me.id)}`,
       "GET",
       signal,
@@ -4608,9 +4612,18 @@ const sheets = {
     return [
       calendarScreen({
         date,
+        weekStart,
         items,
         hidden,
-        labels: { ...labels, fileForIt: controls.localRaces.fileForIt },
+        labels: {
+          ...labels,
+          fileForIt: controls.localRaces.fileForIt,
+          more: controls.here.more,
+        },
+        onPerson: (cardId) => {
+          closeSheet();
+          showPerson({ personId: cardId });
+        },
         held: packet?.kind === "stop",
         onFile: ({ contestId, filedWith }) => openFiling(filedWith, contestId),
         onAdvance: (day) => {

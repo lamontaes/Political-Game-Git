@@ -896,15 +896,15 @@
     "continue": "Continue"
   },
   "calendar": {
-    "previousMonth": "Previous month",
-    "nextMonth": "Next month",
     "today": "Today",
+    "later": "Later",
+    "earlierDays": "Earlier days",
+    "laterDays": "Later days",
     "upcoming": "Coming up",
     "advance": "Go to this day",
     "attend": "Attend",
     "attending": "Not going",
     "nothing": "Nothing is on this day.",
-    "weekdays": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
     "key": "What the calendar shows",
     "hide": "Hide these",
     "show": "Show these",
@@ -929,7 +929,8 @@
       "own-election": "Your election",
       "birthday": "Birthday",
       "your-birthday": "Your birthday",
-      "meeting": "Meeting"
+      "meeting": "Meeting",
+      "holiday": "Holiday"
     }
   },
   "officeTold": {
