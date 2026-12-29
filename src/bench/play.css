@@ -9870,13 +9870,15 @@ body.less-motion *::after {
   gap: 4px;
   overflow: hidden;
 }
+/* All thirteen subjects show: the rows give up height before one is cut off. */
 #sheet-body .issues-page .issue-subject-list .pick {
-  height: 45px;
-  min-height: 45px;
+  flex: 0 1 45px;
+  min-height: 0;
   padding: 0 10px;
+  align-content: center;
 }
 #sheet-body .issues-page .issue-subject-list .pick b {
-  font: 500 19px/45px var(--ui);
+  font: 500 19px/24px var(--ui);
   white-space: nowrap;
 }
 #sheet-body .issues-page .issue-law-list .pick {
@@ -9946,6 +9948,7 @@ body.less-motion *::after {
 #sheet-body .issues-page .issue-open {
   position: absolute;
   inset: auto 0 0;
+  margin: 0;
   padding: 28px 20px 8px;
   border: 0;
   border-radius: 0;
@@ -9987,12 +9990,44 @@ body.less-motion *::after {
 }
 .issues-page .issue-stance {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
   align-items: center;
-  padding: 12px 16px 12px 0;
+  gap: 8px;
+  padding: 12px 14px 12px 0;
+}
+.issues-page .issue-stance h3 {
+  padding-right: 0;
 }
 .issues-page .issue-stance .tab-rail {
-  margin: 0;
+  margin: 0 0 0 auto;
+  padding: 0;
+  gap: 4px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+#sheet-body .issues-page .issue-stance .tab {
+  height: 38px;
+  min-height: 38px;
+  padding: 0 9px;
+  border-radius: 3px;
+  font: 500 17px/38px var(--ui);
+  white-space: nowrap;
+  background: rgba(214, 190, 140, 0.13);
+  color: var(--cream);
+}
+#sheet-body .issues-page .issue-stance .tab.on {
+  background: #a98a55;
+  color: #17120b;
+}
+#sheet-body .issues-page .issue-stance .issue-write {
+  min-width: 0;
+  margin-left: auto;
+  height: 38px;
+  min-height: 38px;
+  padding: 0 10px;
+  font: 500 17px var(--ui);
+  white-space: nowrap;
 }
 #sheet-body .issues-page .issue-bill {
   padding: 0;
@@ -10023,12 +10058,13 @@ body.less-motion *::after {
 }
 .issues-page .issue-acts {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
   gap: 8px;
   padding: 11px 16px;
 }
 .issues-page .issue-repeals {
+  margin-right: auto;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;

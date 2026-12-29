@@ -44,7 +44,7 @@ const WRAPPED = 66;
 const LINE = 30;
 const MORE = 56;
 const PICTURE = 98;
-const AROUND = 214;
+const AROUND = 280;
 
 function row(label, value, data) {
   const button = pickRow({ label, aside: value, className: "roster-row" });
@@ -63,11 +63,15 @@ const fact = (label, value) =>
   );
 
 /** Where the player stands on a law, on the filing that speaks for them. */
-function stance(race, series, controls, post) {
+function stance(race, series, controls, post, ...more) {
   const w = controls.politics.board;
+  // A filing's leaning is a fraction; its side is its sign, as Where I stand reads it.
   const position = () =>
     String(
-      race.campaign.platform.find((s) => s.question === series)?.position ?? 0,
+      Math.sign(
+        race.campaign.platform.find((s) => s.question === series)?.position ??
+          0,
+      ),
     );
   const bar = tabBar({
     attr: "position",
@@ -102,6 +106,7 @@ function stance(race, series, controls, post) {
     "issue-box issue-stance",
     el("h3", { textContent: controls.whereIStand.title }),
     bar,
+    ...more,
   );
 }
 
@@ -279,36 +284,36 @@ export function issuesPage({
     const eligible = races.filter((r) =>
       r.stands.some((s) => s.question === law.series),
     );
+    // Write a bill ends the Where I stand row; without that row it sits below.
+    const write = () =>
+      gov.holdsOffice
+        ? [
+            makeButton({
+              className: "action primary issue-write",
+              textContent: labels.writeBill,
+              onclick: () => writeBill(law),
+            }),
+          ]
+        : [];
     const stand =
-      eligible.length === 1 && stance(eligible[0], law.series, controls, post);
+      eligible.length === 1 &&
+      stance(eligible[0], law.series, controls, post, ...write());
     const bills = box("issue-slot");
     const foot = box("issue-slot");
-    const repeals = law.levels.filter((l) => l.row && l.repeal?.officeId);
-    if (repeals.length || gov.holdsOffice)
-      foot.replaceChildren(
-        box(
-          "issue-box issue-acts",
-          box(
-            "issue-repeals",
-            ...repeals.map((l) =>
-              makeButton({
-                className: "action",
-                textContent: `${labels.repeal} · ${levels.find(([key]) => key === l.level)?.[1] ?? town}`,
-                onclick: () => writeBill(law, l.repeal.officeId),
-              }),
-            ),
-          ),
-          ...(gov.holdsOffice
-            ? [
-                makeButton({
-                  className: "action primary",
-                  textContent: labels.writeBill,
-                  onclick: () => writeBill(law),
-                }),
-              ]
-            : []),
-        ),
+    const repeals = law.levels
+      .filter((l) => l.row && l.repeal?.officeId)
+      .map((l) =>
+        makeButton({
+          className: "action",
+          textContent: `${labels.repeal} · ${levels.find(([key]) => key === l.level)?.[1] ?? town}`,
+          onclick: () => writeBill(law, l.repeal.officeId),
+        }),
       );
+    const acts = [
+      ...(repeals.length ? [box("issue-repeals", ...repeals)] : []),
+      ...(stand ? [] : write()),
+    ];
+    if (acts.length) foot.replaceChildren(box("issue-box issue-acts", ...acts));
     right.replaceChildren(
       hero,
       ...[impact, stand].filter(Boolean),
