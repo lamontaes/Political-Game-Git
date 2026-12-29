@@ -319,7 +319,7 @@ export async function seatBillStart(
     requests: v.requests ?? [],
     labels: ctx.controls.billStart ?? {},
     floorStatus: ctx.controls.floor?.status ?? {},
-    emptyText: ctx.controls.journal?.empty ?? "",
+    emptyText: ctx.controls.who?.nothingYet ?? "",
     today: String(ctx.today()).slice(0, 10),
     state,
     onWrite: (item) =>

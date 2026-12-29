@@ -88,6 +88,8 @@ const three = (nodes, rowHeight) =>
     columns: 3,
     rowHeight,
     gap: 8,
+    // A long problem wraps: the row grows with it, so no line leaves the highlight.
+    growRows: true,
     className: "yo-pager",
   });
 

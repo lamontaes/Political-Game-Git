@@ -1793,10 +1793,6 @@
       "budget": "it would take money out of the budget they have to pass"
     }
   },
-  "journal": {
-    "title": "My story",
-    "empty": "Nothing yet"
-  },
   "metrics": {
     "areas": {
       "jobs": "Jobs and pay",

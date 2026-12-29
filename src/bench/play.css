@@ -8138,6 +8138,7 @@ body.color-blind .meeting-member.vote-abstain {
 }
 .saves-page[data-count="one"] .save-words {
   align-self: center;
+  margin-top: 0;
   width: 440px;
 }
 .saves-page[data-count="one"] .save-words b {
@@ -11760,6 +11761,10 @@ body.less-motion *::after {
 }
 #sheet-body .yo .yo-tabs [data-act="write-a-bill"] {
   margin-left: auto;
+}
+/* Several bodies to write for stand together at the right. */
+#sheet-body .yo .yo-tabs [data-act="write-a-bill"] ~ [data-act="write-a-bill"] {
+  margin-left: 0;
 }
 .yo-list-stops .setting {
   flex-direction: row;

@@ -335,19 +335,6 @@ export function settingRow(label, control) {
   );
 }
 
-/** Show the saved opening or the empty Journal label. */
-export function journalScreen(labels, opening = null) {
-  return [
-    stripSection(
-      1,
-      labels.title,
-      ...(opening
-        ? opening.split("\n\n").map((textContent) => el("p", { textContent }))
-        : [el("p", { className: "intro", textContent: labels.empty })]),
-    ),
-  ];
-}
-
 /** On my desk: a list of papers, one paper a block, its title bold. */
 export const deskList = (...nodes) =>
   el("div", { className: "desk" }, ...nodes);

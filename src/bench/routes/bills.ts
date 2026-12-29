@@ -238,7 +238,8 @@ export const billsRoutes: readonly Route[] = [
     match: ({ request, url }) =>
       request.method === "GET" && url.pathname === "/api/office/facts",
     run: async ({ send }) => {
-      send(200, state.player?.personId ? officeFacts(requireCore()) : []);
+      const me = state.player?.personId;
+      send(200, me ? officeFacts(requireCore(), me) : []);
       return;
     },
   },
