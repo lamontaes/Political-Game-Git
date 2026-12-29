@@ -10125,6 +10125,8 @@ body.less-motion *::after {
   grid-template-rows: minmax(0, 1fr);
 }
 .cm-quiet .cm-list {
+  display: flex;
+  flex-direction: column;
   flex: 1;
   max-height: none;
   justify-content: flex-start;
@@ -10143,9 +10145,15 @@ body.less-motion *::after {
   flex: 0 0 auto;
   margin-top: 14px;
 }
-.cm-quiet .cm-list > .cm-result {
-  flex: 0 0 auto;
-  margin-top: 14px;
+.cm-main .cm-group {
+  flex: 1;
+  min-width: 0;
+}
+.cm-main .cm-group .cm-people {
+  margin-top: 8px;
+}
+.cm-rail .meeting-acts {
+  justify-content: flex-start;
 }
 /* A member's card opens over the meeting, which waits out of sight. */
 #game:has(#person:not([hidden])) #meeting {
