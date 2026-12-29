@@ -13038,7 +13038,8 @@ body.less-motion *::after {
   z-index: 40;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  align-content: start;
   gap: 12px 16px;
   box-sizing: border-box;
   padding: 3vh max(24px, (100% - 1238px) / 2);
@@ -13046,12 +13047,8 @@ body.less-motion *::after {
   color: var(--cream);
   font-family: var(--ui);
 }
-.bt-stamp,
-.bt-totals,
-.bt-desk {
-  border-radius: 4px;
-  border: 1px solid #a98a55;
-  background: #221d17;
+#budget-table .panel {
+  position: relative;
 }
 .bt-stamp {
   justify-self: start;
@@ -13089,6 +13086,8 @@ body.less-motion *::after {
   display: grid;
   grid-template-columns: repeat(var(--bt-across), minmax(0, 1fr));
   grid-auto-rows: minmax(0, 1fr);
+  height: min(51vh, 560px);
+  box-sizing: border-box;
   gap: 14px;
   min-height: 0;
   overflow: auto;
@@ -13109,6 +13108,7 @@ body.less-motion *::after {
   color: #231d15;
   text-align: left;
   white-space: normal;
+  container-type: inline-size;
 }
 #budget-table .bt-card.picked {
   border: 3px solid #e2c27a;
@@ -13117,14 +13117,16 @@ body.less-motion *::after {
   background: #968f82;
 }
 .bt-card > b {
+  align-self: stretch;
   min-height: 2.5em;
-  font: 500 min(var(--t-ui), 1.05vw) / 1.25 var(--speech);
+  border-bottom: 1px solid rgba(140, 70, 50, 0.45);
+  font: 500 min(var(--t-ui), 13cqw) / 1.25 var(--speech);
 }
 .bt-amount {
   display: flex;
   flex-direction: column;
   font:
-    500 min(1.25vw, 2.6vh, var(--t-h2)) / 1.3 "Dancing Script",
+    500 min(16cqw, 3vh, var(--t-h2)) / 1.3 "Dancing Script",
     var(--speech);
   white-space: nowrap;
 }
@@ -13140,6 +13142,8 @@ body.less-motion *::after {
 }
 .bt-desk {
   grid-column: 1 / -1;
+  min-height: 0;
+  overflow: auto;
   display: flex;
   align-items: flex-end;
   justify-content: flex-end;
@@ -13148,6 +13152,7 @@ body.less-motion *::after {
 }
 .bt-desk:not(.open) {
   justify-self: end;
+  align-self: end;
 }
 .bt-editor {
   display: grid;
@@ -13209,7 +13214,7 @@ body.less-motion *::after {
     padding: 4px 8px;
   }
   .bt-card > b {
-    min-height: 0;
+    min-height: 2.5em;
     font-size: 14px;
   }
   .bt-amount {
