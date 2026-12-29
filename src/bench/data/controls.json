@@ -1081,14 +1081,19 @@
     "townPeople": "Population {n}",
     "townMoves": "{in} moved in, {out} moved out this year"
   },
-  "people": {
-    "title": "My people",
-    "household": "Home",
+  "peopleMap": {
+    "everyone": "Everyone",
+    "home": "Home",
     "family": "Family",
-    "friends": "Friends",
     "work": "Work",
-    "politics": "Town",
-    "other": "Others"
+    "town": "Town",
+    "search": "Search",
+    "myRelation": "my {relation}",
+    "livesWithMe": "lives with me",
+    "onBody": "on the {body}",
+    "worksWithMe": "works with me",
+    "workedWithMe": "worked with me",
+    "livesIn": "lives in {place}"
   },
   "news": {
     "title": "News",

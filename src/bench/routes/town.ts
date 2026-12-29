@@ -19,6 +19,7 @@ import { storyPicture } from "../news-picture";
 import { openingFrames } from "../opening";
 import { knownCard, personCard } from "../card";
 import { personOrFillIn } from "../../core2/state";
+import { peopleMap } from "../people-map";
 import { openingsView } from "../openings";
 import { makeIsoDate } from "../../core2/kernel/dates";
 import type { Route } from "../session-state";
@@ -327,6 +328,13 @@ export const townRoutes: readonly Route[] = [
             : null,
       );
       return;
+    },
+  },
+  {
+    match: ({ request, url }) =>
+      request.method === "GET" && url.pathname === "/api/people-map",
+    run: async ({ url, send }) => {
+      send(200, peopleMap(requireCore(), url.searchParams.get("id") ?? ""));
     },
   },
   {

@@ -29,6 +29,9 @@ import { stripSection, nameLink } from "./strips.mjs";
  *   (Where I stand, the Money page's donors, with `figure` under the name); a
  *   button when `onOpen` is given. `crop` is the face part's shape ("head"
  *   where none; the donors take the shoulders too).
+ * - `node`: a bust with the name and line under it, or over it when `above`
+ *   (the People map); a child has the words alone, and a button when `onOpen`
+ *   is given.
  * - `beside`: a bust beside the name, then `figure` (a number about them) and
  *   the line (the Campaign page); a button when `onOpen` is given.
  */
@@ -43,6 +46,7 @@ export function personCard(
     column,
     figure,
     crop,
+    above,
   } = {},
 ) {
   if (layout === "leader") return leaderCard(person, note);
@@ -50,6 +54,7 @@ export function personCard(
     return sectionCard(person, { heading, actions, column });
   if (layout === "head") return headCard(person, figure, crop);
   if (layout === "beside") return besideCard(person, figure);
+  if (layout === "node") return nodeCard(person, column, above);
   const card = memberLayout(person, large);
   return person.more
     ? el("div", { className: "candidate" }, card, ...person.more)
@@ -133,6 +138,22 @@ function besideCard(person, figure) {
     picture,
     words,
   );
+  card.addEventListener("click", person.onOpen);
+  return card;
+}
+
+function nodeCard(person, column, above) {
+  const picture = person.face
+    ? [drawFace(person.face, { shape: "bust", alt: person.name, column })]
+    : [];
+  const words = [
+    el("b", { textContent: person.name }),
+    ...(person.line ? [el("i", { textContent: person.line })] : []),
+  ];
+  const parts = above ? [...words, ...picture] : [...picture, ...words];
+  const props = { className: "person-node new-busts" };
+  if (!person.onOpen) return el("div", props, ...parts);
+  const card = makeButton(props, ...parts);
   card.addEventListener("click", person.onOpen);
   return card;
 }

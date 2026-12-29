@@ -189,6 +189,14 @@
   --t-h3: 23px;
   --t-h2: 26px;
   --t-h1: 34px;
+  /* The People map's line color for each group, and its words. */
+  --people-home: #efe3c4;
+  --people-family: #dcb65c;
+  --people-work: #8fbad6;
+  --people-town: #e39a7c;
+  --people-name-font: 500 20px/24px var(--ui);
+  --people-line-font: 400 18px/22px var(--ui);
+  --people-me-font: 800 22px/1.3 "Cinzel", serif;
   /* The workplace picture over a job on Find a job, and on a low window. */
   --job-picture-h: 290px;
   --job-picture-h-low: 130px;
@@ -3190,38 +3198,9 @@ body:not(.dev) .dev-only {
    pl-people): the roster at the left and the chosen person's card beside it, the
    width of the panel; each keeps to the panel's height and scrolls inside itself
    (a menu never scrolls as a page). */
-#sheet-body:has(.roster-screen.people) {
-  display: flex;
-  overflow: hidden;
-}
-.roster-screen.people {
-  flex: 1;
-  width: auto;
-  min-height: 0;
-  grid-template-columns: 270px minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
-  align-items: stretch;
-  gap: 22px;
-}
-.roster-screen.people > .roster,
-.roster-screen.people > .roster-page {
-  min-height: 0;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(214, 189, 132, 0.4) transparent;
-}
-.roster-screen.people > .roster {
-  align-content: start;
-  max-height: none;
-  margin: 0;
-}
-.roster-screen.people > .roster-page .strip-screen {
-  grid-template-columns: 1fr;
-}
 /* The bust column is the bust's own width wherever the card stands: a card opened from Politics
    (#person) too, whose 320 px default left the 440 px bust under the name and scrolling sideways
    (Yigo, Guam, seed fee68eee). */
-.roster-screen.people > .roster-page .strip-screen:has(.mxbust),
 #person .strip-screen:has(.mxbust) {
   grid-template-columns: var(--card-bust) minmax(0, 1fr);
 }
@@ -3238,19 +3217,6 @@ body:not(.dev) .dev-only {
 }
 .strip-screen.name-beside .mx3cols.one {
   grid-template-columns: minmax(0, 1fr);
-}
-/* The person card stands the panel's full height (owner on People, Nov 16:
-   "still lots of empty space"): each column's last section reaches the
-   panel's foot, and a long story scrolls inside its own section. */
-.roster-screen.people > .roster-page:has(.strip-screen.name-beside) {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-.roster-screen.people > .roster-page > .strip-screen.name-beside {
-  flex: 1 1 auto;
-  min-height: 0;
-  align-items: stretch;
 }
 .strip-screen.name-beside .mx3left,
 .strip-screen.name-beside .mx3main,
@@ -8032,4 +7998,115 @@ body.less-motion *::after {
 #game:has(#talk:not([hidden])) #card-clock {
   padding: 0;
   color: var(--gold);
+}
+
+/* ---- People (the approved drawing): you in the middle, a line to everyone ---- */
+/* The map takes the whole panel, as drawn. */
+#sheet-body:has(> .people-map) {
+  width: 100%;
+  max-width: none;
+  overflow: hidden;
+}
+.people-map {
+  position: relative;
+  width: 100%;
+  font-family: var(--ui);
+}
+.people-chips {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+#sheet-body .people-chip {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+}
+#sheet-body .people-chip[aria-pressed="true"] {
+  background: var(--pick-on);
+  color: var(--pick-ink);
+}
+.people-mark {
+  width: 20px;
+  border-top: 4px solid var(--people-color);
+}
+.people-mark.people-home {
+  border-top-style: dashed;
+}
+.people-home {
+  --people-color: var(--people-home);
+}
+.people-family {
+  --people-color: var(--people-family);
+}
+.people-work {
+  --people-color: var(--people-work);
+}
+.people-town {
+  --people-color: var(--people-town);
+}
+.people-stage {
+  position: relative;
+}
+.people-stage > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.people-line {
+  stroke: var(--people-color);
+  stroke-width: 2.5px;
+  stroke-opacity: 0.8;
+  vector-effect: non-scaling-stroke;
+}
+.people-line.people-home {
+  stroke-dasharray: 9 8;
+}
+.people-line.on {
+  stroke-width: 4px;
+  stroke-opacity: 1;
+}
+#sheet-body .people-stage .person-node {
+  position: absolute;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  white-space: normal;
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: auto;
+}
+#sheet-body .people-stage .person-node.people-node {
+  width: max-content;
+  max-width: 13.6%;
+}
+.people-stage .person-node b {
+  font: var(--people-name-font);
+  color: var(--cream);
+}
+.people-stage .person-node i {
+  font: var(--people-line-font);
+  color: var(--people-color);
+}
+.people-stage .people-me b {
+  font: var(--people-me-font);
+  text-transform: uppercase;
+}
+.people-search {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 250px;
 }

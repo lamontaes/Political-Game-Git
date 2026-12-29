@@ -90,7 +90,7 @@ const leanWord = (label) =>
 import { newsBoard } from "./ui/news-board.mjs";
 import { storyHeadline } from "./ui/newspaper.mjs";
 import { openingTab } from "./ui/news-open.mjs";
-import { peopleScreen } from "./ui/people-screen.mjs";
+import { peopleMapScreen } from "./ui/people-map.mjs";
 import { ballotPaper } from "./ui/ballot-paper.mjs";
 import { electionNight as electionNightScreen } from "./ui/election-night.mjs";
 import { rosterScreen } from "./ui/roster-screen.mjs";
@@ -3924,42 +3924,13 @@ function lifeSection(lines) {
 // ---- Menus ----
 const sheets = {
   async people() {
-    const labels = controls.people;
-    const records = new Map();
-    const household = new Set(
-      (me.card.home?.members ?? []).map((p) => p.personId),
+    const map = await api(
+      `/api/people-map?${new URLSearchParams({ id: me.id })}`,
     );
-    for (const person of [
-      ...(me.card.home?.members ?? []),
-      ...(me.scene?.people ?? []),
-      // Everyone you know, not only the card's closest page.
-      ...(me.card.known ?? me.card.ties),
-    ]) {
-      if (person.personId === me.id) continue;
-      const prior = records.get(person.personId) ?? {};
-      records.set(person.personId, {
-        ...prior,
-        ...person,
-        // The groups each record puts them in (the card view's), joined.
-        groups: [
-          ...new Set([...(prior.groups ?? []), ...(person.groups ?? [])]),
-        ],
-      });
-    }
-    // Closest first within each group (the roster keeps this order).
-    const level = new Map(
-      (me.card.known ?? me.card.ties).map((t) => [t.personId, t.level]),
-    );
-    return peopleScreen({
-      people: [...records.values()].sort(
-        (a, b) =>
-          (level.get(b.personId) ?? -Infinity) -
-          (level.get(a.personId) ?? -Infinity),
-      ),
-      household,
-      labels,
-      card: (person, stillWanted, openOther) =>
-        personCardNode(person, stillWanted, openOther),
+    return peopleMapScreen({
+      ...map,
+      labels: controls.peopleMap,
+      onOpen: (personId) => showPerson({ personId }),
     });
   },
   /**
