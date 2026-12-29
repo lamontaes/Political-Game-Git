@@ -736,14 +736,6 @@
     "aides": "Your staff",
     "hire": "Hire",
     "aideRole": "Aide",
-    "reasons": {
-      "work": "Work",
-      "reach": "Lives near",
-      "workingAge": "Age for the work",
-      "known": "Knows you",
-      "family": "Family"
-    },
-    "fromKnown": "Someone you know",
     "fromApplicant": "Applied"
   },
   "officeStops": {

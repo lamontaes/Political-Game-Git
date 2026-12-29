@@ -409,7 +409,7 @@ export async function seatRows(ctx) {
     ctx,
     {
       todo: [...result, ...(await officeToDo(ctx))],
-      staff: boarded(parts.aides),
+      staff: parts.aides,
       record: boarded(
         parts.seat,
         [

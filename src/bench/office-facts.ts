@@ -179,7 +179,7 @@ function officeHours(core: CoreState, api: CoreAPI, me: string) {
 }
 
 /** The job someone holds now and who it is with; "none" for someone who holds none. */
-function workOf(core: CoreState, personId: string) {
+export function workOf(core: CoreState, personId: string) {
   const person = core.people.get(personId);
   if (!person) throw missing("the person", personId);
   const job = person.jobId ? core.jobs.get(person.jobId) : undefined;
