@@ -1,5 +1,5 @@
-import { eveningOver, fundraiserTalk } from "./fundraiser";
 import { pronounSetOfGender, pronounWords } from "../english/pronoun-words";
+import { eveningOver, fundraiserTalk } from "./fundraiser";
 import { drawing, townArt } from "./placement";
 import { playerNowV1 } from "../core2/player-stops-v1";
 import { coreAPI, personOrFillIn } from "../core2/state";

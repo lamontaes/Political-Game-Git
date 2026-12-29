@@ -113,6 +113,7 @@ export function lifeScreen({
   onPick,
   onOpen,
   trace,
+  foot,
 }) {
   const current = stretches.find((s) => s.key === chosen) ?? stretches[0];
   const head = el(
@@ -154,6 +155,7 @@ export function lifeScreen({
         ...(people.length && ["all", "family"].includes(current.key)
           ? [cast(people)]
           : []),
+        ...(foot ? [el("div", { className: "life-foot" }, foot)] : []),
       ),
     ),
   ];
