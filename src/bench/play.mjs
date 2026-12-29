@@ -124,7 +124,11 @@ import {
 } from "./ui/strips.mjs";
 import { playAsList, playAsDetail } from "./ui/play-as.mjs";
 import { campaignParts as campaignPartsIn } from "./ui/campaign-screen.mjs";
-import { seatRows as seatRowsIn } from "./ui/seat-screen.mjs";
+import {
+  seatRows as seatRowsIn,
+  seatBillStart as seatBillStartIn,
+} from "./ui/seat-screen.mjs";
+import { billsPendingWrap } from "./ui/bill-start-screen.mjs";
 import { openBillPaper as openBillPaperIn } from "./ui/bill-paper-screen.mjs";
 import { officeParts as officePartsIn } from "./ui/office-screen.mjs";
 import { personCardNode as personCardNodeIn } from "./ui/person-card-screen.mjs";
@@ -290,6 +294,9 @@ const screenContext = {
   },
   get openBillPaper() {
     return openBillPaper;
+  },
+  get openBillStart() {
+    return openBillStart;
   },
   get openSheet() {
     return openSheet;
@@ -5800,39 +5807,81 @@ const sheets = {
    * inside its box, never a scroll (owner, Oct 29). Every card opens the
    * person's card, where you act (owner, Oct 29: see and jump).
    */
-  // Bills before your state's chambers and Congress, followed from home: where each is, how
-  // your own members voted, whether it reaches your place; a card opens the bill's paper.
+  // Bills: Pending bills (followed before your state's chambers and Congress) and New bill
+  // (the Starting a bill chooser for officeholders who sit on or send bills to a body).
   async bills() {
     const words = controls.billFollow ?? {};
     const status = controls.floor?.status ?? {};
-    const list = await api("/api/bills/following");
-    if (!list.length)
-      return [stripSection(1, controls.titles.bills, prose(words.empty))];
-    // The bills a player follows, listed by where each stands, beside the
-    // chosen bill's own page (the one list-beside-page part): no button to
-    // read a bill and no Back from it.
-    const stages = [...new Set(list.map((item) => item.status))];
-    return rosterScreen({
-      title: controls.titles.bills,
-      className: "bills",
-      // The list takes the sheet's room: the pager gives rows back until the sheet fits.
-      maxRows: 20,
-      reserve: 240,
-      groups: stages.map((stage) => ({
-        title: status[stage] ?? "",
-        entries: list
-          .filter((item) => item.status === stage)
-          .map((item) => ({
-            key: item.id,
-            label: item.title,
-            // The number, the body that has the bill and, where one body numbers two sessions alike, the year.
-            aside: [item.number, item.body, item.session]
-              .filter(Boolean)
-              .join(" · "),
-          })),
-      })),
-      render: (entry, show) => void openBillPaper(entry.key, show, () => {}),
-    });
+    const [list, seat] = await Promise.all([
+      api("/api/bills/following"),
+      me?.id
+        ? api(`/api/seat?id=${encodeURIComponent(me.id)}`).catch(() => ({
+            bodies: [],
+            bills: [],
+            requests: [],
+          }))
+        : Promise.resolve({ bodies: [], bills: [], requests: [] }),
+    ]);
+    const canNew = (seat.bodies?.length ?? 0) > 0;
+    const mode = canNew ? (billsMode ?? "new") : "pending";
+    if (mode === "new") {
+      const node = await seatBillStartIn(screenContext, {
+        seat,
+        bodyOfficeId: billsBodyId,
+        state: billStartState,
+        onBody: (id) => {
+          billsBodyId = id;
+          billStartState.category = "";
+          billStartState.measure = "";
+          void openSheet("bills");
+        },
+        onPending: () => {
+          billsMode = "pending";
+          void openSheet("bills");
+        },
+        onNew: () => {},
+      });
+      if (node) return [node];
+    }
+    const pendingNodes = !list.length
+      ? [stripSection(1, controls.titles.bills, prose(words.empty))]
+      : rosterScreen({
+          title: controls.titles.bills,
+          className: "bills",
+          // The list takes the sheet's room: the pager gives rows back until the sheet fits.
+          maxRows: 20,
+          reserve: 240,
+          groups: [...new Set(list.map((item) => item.status))].map(
+            (stage) => ({
+              title: status[stage] ?? "",
+              entries: list
+                .filter((item) => item.status === stage)
+                .map((item) => ({
+                  key: item.id,
+                  label: item.title,
+                  // The number, the body that has the bill and, where one body numbers two sessions alike, the year.
+                  aside: [item.number, item.body, item.session]
+                    .filter(Boolean)
+                    .join(" · "),
+                })),
+            }),
+          ),
+          render: (entry, show) =>
+            void openBillPaper(entry.key, show, () => {}),
+        });
+    if (!canNew) return pendingNodes;
+    return [
+      billsPendingWrap({
+        content: pendingNodes,
+        labels: controls.billStart ?? {},
+        canNew: true,
+        onPending: () => {},
+        onNew: () => {
+          billsMode = "new";
+          void openSheet("bills");
+        },
+      }),
+    ];
   },
   /** Dev mode's Watch: what moved since the first dev change, month by month, and the golden path's steps. */
   async watch() {
@@ -6720,6 +6769,14 @@ const groupOf = (tab) =>
 // The Politics tab the player was last on, for this life: the rail button reopens it there
 // (owner, Dec 1, S41: "Politics always reopens on Government > Federal, never the tab I was on").
 let politicsLast = { for: undefined, tab: undefined };
+let billsMode = null;
+let billsBodyId = null;
+const billStartState = { category: "", measure: "" };
+function openBillStart(bodyOfficeId) {
+  billsMode = "new";
+  billsBodyId = bodyOfficeId ?? null;
+  return openSheet("bills");
+}
 async function openSheet(tab) {
   const signal =
     tab === "calendar" ? calendarLife.controller.signal : undefined;
@@ -6868,7 +6925,10 @@ async function openSheet(tab) {
       ),
   );
   // Bills end under their content, up to the window's height (CTO, Nov 24: the panel fits its content).
-  $("sheet").classList.toggle("hugs", tab === "bills");
+  $("sheet").classList.toggle(
+    "hugs",
+    tab === "bills" && !$("sheet-body").querySelector(".bill-start"),
+  );
   show("sheet", true);
   $("game").classList.add("sheet-open");
   fitPagers($("sheet-body"));

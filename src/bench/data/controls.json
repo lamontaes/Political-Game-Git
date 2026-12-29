@@ -2139,5 +2139,20 @@
     "case": "Casework",
     "speak": "Speech",
     "state-of-the-city": "Yearly address"
+  },
+  "billStart": {
+    "pendingBills": "pending bills",
+    "newBill": "new bill",
+    "currentLawIn": "current law in {place}",
+    "writeBill": "write the bill",
+    "requestedBy": "requested by",
+    "sponsoredBills": "sponsored bills",
+    "withinPower": "within this body's power",
+    "simpleMajority": "simple majority ({needed} of {seats})",
+    "senateCloture": "simple majority to pass; {cloture} of {seats} to end debate",
+    "sectionOne": "1 section",
+    "sectionsMany": "{n} sections",
+    "askedToCarry": "asked to carry",
+    "promised": "promised"
   }
 }
