@@ -347,7 +347,7 @@ function votes(core: CoreState, api: CoreAPI, me: string) {
     members(api, chamberNow(api, bill)).some((term) => memberKey(term) === me),
   );
   return mine.map((bill) => {
-    const { told, aide } = billStage(core, bill.id, me);
+    const { told, aide, yours } = billStage(core, bill.id, me);
     return {
       kind: "vote" as const,
       date,
@@ -358,6 +358,8 @@ function votes(core: CoreState, api: CoreAPI, me: string) {
         date,
       })),
       aide: onRecord(aide, "the aide's guess", bill.id),
+      mayChoose: yours.mayChoose,
+      chosen: yours.chosen ?? null,
       promised: promisedOn(core, api, me, bill),
     };
   });
