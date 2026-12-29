@@ -709,29 +709,6 @@ ol {
 #game:has(#person:not([hidden])) #here {
   visibility: hidden;
 }
-/* In a talk the speaker's bust sits on the plate on the talk box's top edge, and fades in
-   where it stands (owner, Nov 16; Dec 1 sitting, P53 and S16: it dropped in from the corner,
-   "jarring", and floated faded over the picture before it landed). */
-#talk-strip {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 100%;
-}
-#talk-strip .talk-speaker {
-  --bust: 190px;
-  animation: talk-in 0.3s ease-out;
-}
-@keyframes talk-in {
-  from {
-    transform: translateY(10px);
-    opacity: 0;
-  }
-  to {
-    transform: none;
-    opacity: 1;
-  }
-}
 #stage.cut {
   animation: cut 0.6s ease-out;
 }
@@ -2309,15 +2286,6 @@ body:not(.dev) .dev-only {
 }
 
 /* ---- Conversation: lower third, portraits top left, scales upper right ---- */
-/* The box sits above the dock whenever the card is wide enough to reach
-   under it (--chat-bottom, set by play.mjs from both boxes' widths). */
-.chat {
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: var(--chat-bottom, 26px);
-  width: min(680px, calc(var(--vw) - 2 * var(--gutter)));
-  padding: 13px 18px 12px;
-}
 .who {
   display: flex;
   gap: 12px;
@@ -2332,22 +2300,6 @@ body:not(.dev) .dev-only {
 }
 .talk-lines li + li {
   margin-top: 6px;
-}
-/* What was said before: a separate block above the line being said now, quieter, with a
-   rule under it and the speaker named. */
-.talk-lines .history {
-  font: 400 var(--t-label)/1.35 var(--ui);
-  color: var(--text-3);
-  padding-bottom: 8px;
-  margin-bottom: 10px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-}
-.talk-lines .history-who {
-  display: block;
-  font: 600 var(--t-label)/1.5 var(--ui);
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  color: var(--text-3);
 }
 /* A broadcast heard at home: the station over the line, with a tiny icon of
    its kind (owner, Oct 14: a small card with a radio/TV icon, the station,
@@ -2370,19 +2322,8 @@ body:not(.dev) .dev-only {
   width: 0.65em;
   border-radius: 0;
 }
-/* Several past lines stack as one block; the rule sits under the last of them. */
-.talk-lines .history:has(+ .history) {
-  padding-bottom: 0;
-  margin-bottom: 6px;
-  border-bottom: 0;
-}
-/* The other person's past lines lean left of the player's own, so the three kinds read
-   apart: your past lines, theirs, and what is said now (owner, Oct 28 sitting, 39). */
 .talk-lines .history.theirs {
   font-style: italic;
-}
-.talk-lines .history.mine {
-  padding-left: 14px;
 }
 .talk-lines .history.lying {
   color: var(--lying);
@@ -2402,51 +2343,12 @@ body:not(.dev) .dev-only {
   color: var(--text-3);
   overflow-wrap: anywhere;
 }
-.chat .acts {
-  margin-top: 8px;
-}
-/* The talk box's controls (owner, Oct 27, 6:20 PM): with nothing to answer, one
-   Continue at the bottom left and nothing else; with a reply to pick, Say nothing and
-   Leave conversation side by side in the bottom right corner. */
 #talk.narration #talk-silent,
 #talk.narration #talk-leave,
 #talk.narration #talk-lie,
 #talk:not(.narration) #talk-next,
 #talk:not(.narration) #talk-skip {
   display: none;
-}
-/* The two ways out share the last reply's row, in the corner, when it's short enough. A clear
-   strip the size of the pair stands after it, so a longer reply gets the whole width and the pair
-   goes on the row under it. Nothing you can press lies over anything else you can press. */
-#talk:not(.narration) .acts {
-  justify-content: flex-end;
-  width: fit-content;
-  margin: calc(-1 * var(--control-h)) 0 0 auto;
-}
-#talk:not(.narration) #talk-choices:not(:has(.reply-facts)) {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-}
-#talk:not(.narration) .reply:last-child {
-  width: auto;
-  max-width: 100%;
-}
-#talk:not(.narration) #talk-choices::after {
-  content: "";
-  width: 340px;
-  height: var(--control-h);
-  margin-left: auto;
-}
-#talk-silent,
-#talk-leave {
-  font-size: var(--t-ui);
-  /* 34 high at this type size. */
-  padding-block: 5px;
-  white-space: nowrap;
-}
-#talk-leave {
-  margin-right: 0;
 }
 /* ---- Menus: the rail on the left, the open screen beside it ---- */
 #sheet {
@@ -3437,10 +3339,6 @@ body:not(.dev) .dev-only {
   opacity: 0.55;
 }
 
-/* While a talk is open the player card gives up its Day and Week, so it never covers the talk's first reply. */
-#game:has(#talk:not([hidden])) .me .time {
-  display: none;
-}
 /* A list of races shares one button height whatever its names' length. */
 #talk-choices:has(.reply-facts) {
   grid-auto-rows: 1fr;
@@ -4976,15 +4874,13 @@ body:not(.dev) .dev-only {
   opacity: 0;
   transition-delay: 0s;
 }
-/* In a scene or a talk the player card and the menu buttons are gone, never dimmed (owner,
-   Nov 7); the talk box takes the stage. */
+/* In a scene or a talk the menu buttons are gone, never dimmed (owner, Nov 7); the talk box
+   takes the stage, and in a talk the card says only where and when (the talk block). */
 #game:has(
     :is(#talk, #meeting, #desk, #election-day, #returns, #ballot):not([hidden])
   )
   #rings,
-#game:has(
-    :is(#talk, #meeting, #desk, #election-day, #returns, #ballot):not([hidden])
-  )
+#game:has(:is(#meeting, #desk, #election-day, #returns, #ballot):not([hidden]))
   #card {
   display: none;
 }
@@ -7589,4 +7485,149 @@ body.less-motion *::after {
 .guide-none {
   color: var(--muted);
   font: var(--t-ui) var(--ui);
+}
+
+/* ---- Talking (the approved drawing): a wide box at the foot, who speaks inside it at the left,
+   the lines and replies beside them, the place and date at the top left ---- */
+.chat {
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 28px;
+  width: min(1232px, calc(var(--vw) - 2 * var(--gutter)));
+  min-height: 316px;
+  padding: 20px 56px 18px 282px;
+  display: flex;
+  flex-direction: column;
+}
+.chat[hidden] {
+  display: none;
+}
+#talk-strip {
+  position: absolute;
+  left: 8px;
+  bottom: 14px;
+  width: 266px;
+  display: flex;
+  justify-content: center;
+}
+/* With nobody to draw (a call, a narrator), the words take the whole box. */
+.chat:not(:has(#talk-strip .busts-person)) {
+  padding-left: 40px;
+}
+/* The speaker's name stands under the bust, so it is not said again over the lines. */
+#talk:has(#talk-strip .busts-person) #talk-who {
+  display: none;
+}
+#talk-strip .talk-speaker {
+  --bust: 208px;
+  animation: talk-in 0.3s ease-out;
+}
+#talk-strip .bust-strip,
+#talk-strip .bust-strip::before {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+#talk-strip .busts-name {
+  font:
+    700 23px/1.2 "Cinzel",
+    Georgia,
+    serif;
+  color: var(--cream);
+}
+#talk-strip .busts-role {
+  font: 700 18px/1.3 var(--ui);
+  color: var(--gold);
+}
+@keyframes talk-in {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.talk-lines {
+  margin: 0 0 8px;
+  font:
+    400 23px/32px "Alegreya",
+    Georgia,
+    serif;
+}
+.talk-lines .history {
+  font-size: 18px;
+  line-height: 26px;
+  color: var(--text-3);
+}
+.talk-lines .history-who {
+  margin-right: 12px;
+  font: 700 17px var(--ui);
+}
+#talk .replies {
+  gap: 0;
+}
+#talk .reply {
+  font: 500 19px/38px var(--ui);
+  padding: 0;
+  text-align: left;
+}
+#talk .reply::before {
+  content: counter(r);
+  display: inline-block;
+  width: 26px;
+  font-weight: 700;
+}
+#talk.narration .acts {
+  margin-top: auto;
+}
+/* The two ways out stand in the bottom right corner; the replies keep clear of them. */
+#talk:not(.narration) .acts {
+  position: absolute;
+  right: 40px;
+  bottom: 16px;
+  gap: 10px;
+}
+#talk:not(.narration) #talk-choices:not(:has(.reply-facts)) .reply:last-child {
+  width: calc(100% - 350px);
+}
+#talk-silent,
+#talk-leave {
+  font-size: var(--t-ui);
+  padding-block: 5px;
+  white-space: nowrap;
+}
+#talk-leave {
+  margin-right: 0;
+}
+#game:has(#talk:not([hidden])) #dock {
+  top: var(--gutter);
+  bottom: auto;
+  left: var(--gutter);
+}
+#game:has(#talk:not([hidden])) #card :is(.card-id .name, .time, #press-failed) {
+  display: none;
+}
+#game:has(#talk:not([hidden])) #card {
+  display: block;
+  padding: 16px 26px;
+}
+/* In a talk the card names the place as well as the time. */
+#game:has(#talk:not([hidden])) #card .card-id {
+  position: static;
+  width: auto;
+  height: auto;
+  clip-path: none;
+}
+#game:has(#talk:not([hidden])) #card-place {
+  margin: 0;
+  font: 700 20px/1.3 var(--ui);
+  color: var(--cream);
+}
+#game:has(#talk:not([hidden])) #card-clock {
+  padding: 0;
+  color: var(--gold);
 }

@@ -461,36 +461,6 @@ function row(label, value) {
   return factRow(termLabel(label), plain(value));
 }
 
-/**
- * The talk box keeps clear of the player card: when the centered box would
- * reach over the dock (a long status line widens the card), it stands above
- * the dock instead, so no reply sits under the card.
- */
-function clearDock() {
-  // Measured in the real window, placed in the scaled one.
-  const k = uiScale();
-  const game = $("game").getBoundingClientRect();
-  const dock = $("dock").getBoundingClientRect();
-  const width = Math.max(
-    ...[...document.querySelectorAll("#game .chat")].map(
-      (box) => box.offsetWidth,
-    ),
-  );
-  const left = game.left / k + (game.width / k - width) / 2;
-  $("game").style.setProperty(
-    "--chat-bottom",
-    left < dock.right / k + 8
-      ? `${Math.ceil((game.bottom - dock.top) / k + 8)}px`
-      : "",
-  );
-}
-// A box shown or resized, or the card widened, sets it again.
-const docking = new ResizeObserver(clearDock);
-docking.observe($("dock"));
-for (const box of document.querySelectorAll("#game .chat"))
-  docking.observe(box);
-window.addEventListener("resize", clearDock);
-
 /** A click on anyone on a strip opens their card (P9), through the one showPerson. */
 const openCard = (person) => showPerson({ personId: person.personId });
 /** Who is in the room now: the people the strip names, how many more, and what a click on one does. */
@@ -2342,7 +2312,7 @@ function spokenLines(lines) {
       lying: line.act === "lie",
     })),
     {
-      mineWho: $("card-name").textContent,
+      mineWho: controls.talkBox.you,
       theirWho: $("talk-name").textContent,
     },
   );
@@ -3370,7 +3340,7 @@ function playExchange(story) {
         held: line.held,
       })),
       {
-        mineWho: $("card-name").textContent,
+        mineWho: controls.talkBox.you,
         theirWho: story.names[talk.askerId],
       },
     );

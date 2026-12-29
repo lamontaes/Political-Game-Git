@@ -1426,7 +1426,8 @@
     "noLie": "There is nothing false you could say here.",
     "continue": "Continue",
     "skipScene": "Skip scene",
-    "markGap": "Mark gap"
+    "markGap": "Mark gap",
+    "you": "You"
   },
   "guide": {
     "search": "Search",
