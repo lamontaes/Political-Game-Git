@@ -4,7 +4,7 @@
    .name / .heading (Cinzel), .speech / .prose (Andada Pro), .label / .role / .when
    (Fira Sans), .replies / .reply (numbered lines), .action (a button: .primary is Continue,
    plain is Back; one size for all; the brass corner mark shows only while .active or
-   pressed), .tab-rail / .tab (the open tab a raised glass box), .nav-item, .item, .ring (an icon),
+   pressed), .tab-rail / .tab (the open tab a raised glass box), .nav-item, .item, .side-button (the side menu),
    .glyph (thin close X, return arrow), .row (a gold label and its value), .lie-scales.
    The chevron rule: a mark appears only on a static button while it is activated; never in
    radial menus, items, cards, tabs or rows. Nothing inside a menu scrolls: long screens page.
@@ -134,34 +134,17 @@
   --brass-hi: #f3dba7;
   --brass-lo: #806337;
   --key: linear-gradient(#34343a, #1d1d20);
-  /* The rail's round buttons, from the approved mock's .rbtn. */
-  --rail-size: 44px;
-  --rail-icon: 23px;
-  --rail-ink: #dcc48c;
-  --rail-ink-hover: #f6dfae;
-  --rail-ink-on: #fff3d6;
-  --rail-glass: radial-gradient(
-    circle at 50% 32%,
-    rgba(64, 60, 53, 0.96),
-    rgba(20, 19, 17, 0.96)
-  );
-  --rail-glass-on: radial-gradient(circle at 50% 32%, #8f7442, #4a3b22);
-  --rail-rest-shadow:
-    inset 0 1px 1px rgba(255, 236, 190, 0.36),
-    inset 0 -2px 4px rgba(0, 0, 0, 0.6), 0 2px 7px rgba(0, 0, 0, 0.6);
-  --rail-hover-shadow:
-    inset 0 1px 1px rgba(255, 236, 190, 0.5),
-    0 0 18px 3px rgba(232, 196, 120, 0.36),
-    inset 0 0 14px rgba(232, 196, 120, 0.18), 0 2px 7px rgba(0, 0, 0, 0.6);
-  --rail-on-shadow:
-    inset 0 1px 0 rgba(255, 236, 190, 0.35), 0 0 16px rgba(232, 196, 120, 0.38);
-  --rail-dot: #f0c96a;
-  --rail-dot-size: 9px;
-  --rail-dot-glow:
-    0 0 0 2px rgba(20, 19, 17, 0.94), 0 0 8px rgba(240, 201, 106, 0.85);
-  --rail-tip-ink: #f6efe0;
-  --rail-tip-glass: rgba(18, 17, 15, 0.95);
-  --rail-tip-glow: 0 0 14px rgba(232, 196, 120, 0.24);
+  /* The side menu (Dec 29 drawing). */
+  --side-width: 76px;
+  --side-on: #a98a55;
+  --side-on-edge: rgba(255, 232, 180, 0.35);
+  --side-glow: rgba(240, 205, 135, 0.34);
+  --side-glow-far: rgba(240, 205, 135, 0.06);
+  --side-light: rgba(250, 215, 150, 0.55);
+  --side-tip: rgba(18, 17, 15, 0.95);
+  /* The menu, the clock bar and a page sit together, centered on a wide window. */
+  --side-left: max(16px, calc((var(--vw) - 1408px) / 2));
+  --page-left: calc(var(--side-left) + var(--side-width) + 12px);
   --raised: linear-gradient(#4a4a50, #2a2a2e);
   --lying: #ffc9bd;
   /* The shared signal colors: the one place a menu reads them (color-blind mode swaps them). */
@@ -571,22 +554,6 @@ ol {
   -webkit-backdrop-filter: blur(7px);
   box-shadow: var(--panel-shadow);
 }
-.politics-ring-group {
-  position: relative;
-  display: inline-grid;
-}
-.politics-debate-count {
-  position: absolute;
-  z-index: 1;
-  inset-inline-end: -0.25rem;
-  inset-block-start: -0.25rem;
-  min-width: 1.5rem;
-  min-height: 1.5rem;
-  padding: 0 0.25rem;
-  border-radius: 1rem;
-  font: inherit;
-  cursor: pointer;
-}
 #here .bust-strip {
   --bust: 96px;
   --panel-edge-small: 15px;
@@ -774,7 +741,8 @@ ol {
 }
 /* A small panel (a note, a card in the corner) wears a smaller cut of the edge. */
 .panel.toast,
-#card.panel {
+#card.panel,
+#rings.panel {
   border-image-width: var(--panel-edge-small);
 }
 /* The title uses the saved person's own portrait, beside the menu. */
@@ -1018,39 +986,6 @@ input:focus-visible {
   border-color: transparent;
   box-shadow: none;
 }
-/* The rail's round buttons (the approved mock's .rbtn, Nov 7): dark glass with soft light, a
-   gold line icon, no hairline ring. Hover is a warm halo, the open one a lit brass fill. */
-.ring {
-  position: relative;
-  width: var(--rail-size);
-  height: var(--rail-size);
-  display: grid;
-  place-items: center;
-  padding: 0;
-  color: var(--rail-ink);
-  background: var(--rail-glass);
-  border: 0;
-  border-radius: 50%;
-  box-shadow: var(--rail-rest-shadow);
-}
-.ring svg {
-  width: var(--rail-icon);
-  height: var(--rail-icon);
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-/* Under a resting pointer on load nothing lights (play.mjs, the dock's settle). */
-#dock.settling .ring:hover {
-  color: var(--rail-ink);
-  box-shadow: var(--rail-rest-shadow);
-}
-#dock.settling .ring.active:hover {
-  color: var(--rail-ink-on);
-  box-shadow: var(--rail-on-shadow);
-}
 #dock.settling .action:hover:not(:disabled) {
   background:
     url("/ui/kit13/button-grain.svg") 0 0 / 96px 64px,
@@ -1061,23 +996,6 @@ input:focus-visible {
 }
 #dock.settling .action:hover:not(:disabled) {
   color: var(--text-strong);
-}
-/* A story the player has not read yet: a dot on the News icon. */
-.ring.unread::after {
-  content: "";
-  position: absolute;
-  top: 3px;
-  right: 3px;
-  width: var(--rail-dot-size);
-  height: var(--rail-dot-size);
-  border-radius: 50%;
-  background: var(--rail-dot);
-  box-shadow: var(--rail-dot-glow);
-}
-.ring.active {
-  color: var(--rail-ink-on);
-  background: var(--rail-glass-on);
-  box-shadow: var(--rail-on-shadow);
 }
 /* Thin light close X and return arrow. */
 .glyph {
@@ -1198,7 +1116,7 @@ input:focus-visible {
 .action,
 .tab,
 .item,
-.ring,
+.side-button,
 .lie-scales,
 #sheet-body button,
 .term {
@@ -1227,14 +1145,6 @@ input:focus-visible {
   text-shadow:
     0 0 6px rgba(232, 96, 70, 0.75),
     0 0 16px rgba(214, 88, 64, 0.35);
-}
-.ring:hover {
-  color: var(--rail-ink-hover);
-  box-shadow: var(--rail-hover-shadow);
-}
-.ring.active:hover {
-  color: var(--rail-ink-on);
-  box-shadow: var(--rail-on-shadow);
 }
 .lie-scales:hover:not(:disabled) svg {
   filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.7));
@@ -2221,16 +2131,14 @@ body:not(.dev) .dev-only {
 }
 
 /* ---- The play HUD: the player card, bottom left (the only place the date and time appear) ---- */
-/* The menu icons and the card stand in one column, bottom left: the icons
-   always above the card, however tall the card's status line makes it. */
+/* The side menu stands beside the clock bar, bottom left, their bottom edges level. */
 #dock {
   position: absolute;
-  left: var(--gutter);
-  bottom: 26px;
+  left: var(--side-left);
+  bottom: 13px;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
+  align-items: flex-end;
+  gap: 12px;
 }
 #dock > .panel {
   position: relative;
@@ -2260,11 +2168,6 @@ body:not(.dev) .dev-only {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-}
-/* An open screen is read-only: the card steps out of sight until the screen
-   closes, and keeps its place so the rail above it never moves. */
-#game.sheet-open #card {
-  visibility: hidden;
 }
 #card-clock {
   margin: 0;
@@ -2305,11 +2208,6 @@ body:not(.dev) .dev-only {
 }
 .me .time .action:last-child {
   margin-right: 0;
-}
-#rings {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
 }
 
 /* ---- Conversation: lower third, portraits top left, scales upper right ---- */
@@ -2995,7 +2893,7 @@ body:not(.dev) .dev-only {
 /* A week can bring both volunteers and a rival. Leave the rail usable
    even when their names take several lines. */
 #filing-note.campaign-week {
-  left: calc(var(--gutter) + var(--rail-size) + 12px);
+  left: var(--page-left);
 }
 /* What the office came to hangs under the top middle, clear of the other two. */
 #office-note {
@@ -4969,40 +4867,6 @@ body:not(.dev) .dev-only {
   pointer-events: none;
 }
 
-/* The rail's names (owner, Nov 8): a button's name lights beside it after a quarter second of
-   hover or focus, on the mock's dark plate with its fading frame, and a dot marks what is unread. */
-.ring[data-name]::before {
-  content: attr(data-name);
-  position: absolute;
-  left: calc(100% + 10px);
-  top: 50%;
-  transform: translateY(-50%);
-  padding: 6px 12px;
-  white-space: nowrap;
-  font: 500 var(--t-label) var(--ui);
-  color: var(--rail-tip-ink);
-  background:
-    var(--halo-line-x) top / 100% 1px no-repeat,
-    var(--halo-line-x) bottom / 100% 1px no-repeat,
-    var(--rail-tip-glass);
-  border-radius: var(--radius-3);
-  box-shadow: var(--rail-tip-glow);
-  text-shadow: none;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.14s ease 0s;
-  z-index: 8;
-}
-.ring[data-name]:hover::before,
-.ring[data-name]:focus-visible::before {
-  opacity: 1;
-  transition-delay: 0.25s;
-}
-/* Under a resting pointer the name stays down too, until the pointer moves (play.mjs, the dock's settle). */
-#dock.settling .ring[data-name]:hover::before {
-  opacity: 0;
-  transition-delay: 0s;
-}
 /* In a scene or a talk the player card and the menu buttons are gone, never dimmed (owner,
    Nov 7); the talk box takes the stage. */
 #game:has(
@@ -7585,4 +7449,100 @@ body.less-motion *::after {
 #sheet .notes-jump.on {
   background: #a98a55;
   color: #17120b;
+}
+
+/* ==== The side menu (drawing of Dec 29): one framed column beside the clock bar. ==== */
+#rings {
+  display: flex;
+  flex-direction: column;
+  width: var(--side-width);
+  padding: 12px 8px;
+}
+.side-button {
+  position: relative;
+  width: 60px;
+  height: 58px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--control-radius);
+  background: none;
+  cursor: pointer;
+}
+.side-button svg {
+  display: block;
+  width: 48px;
+  height: 48px;
+  margin: 5px 6px;
+}
+.side-button:hover {
+  background: radial-gradient(
+    closest-side,
+    var(--side-glow),
+    var(--side-glow-far)
+  );
+}
+.side-button:hover svg {
+  filter: brightness(1.08) drop-shadow(0 0 7px var(--side-light));
+}
+.side-button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+.side-button.active {
+  background: var(--side-on);
+  box-shadow: inset 0 0 0 1px var(--side-on-edge);
+}
+.side-button.active svg {
+  filter: none;
+}
+/* The name, in a small framed plate after a quarter second of hover or focus. */
+.side-button[data-name]::before {
+  content: attr(data-name);
+  position: absolute;
+  left: calc(100% + 18px);
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 6px 16px;
+  white-space: nowrap;
+  font: 600 var(--t-label) var(--ui);
+  color: var(--text-strong);
+  border: 2.5px solid transparent;
+  border-image: var(--panel-art) 64 fill / var(--panel-edge-small) stretch;
+  background: var(--side-tip) padding-box;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.14s ease 0s;
+  z-index: 8;
+}
+.side-button[data-name]:hover::before,
+.side-button[data-name]:focus-visible::before {
+  opacity: 1;
+  transition-delay: 0.25s;
+}
+/* Under a resting pointer nothing lights until the pointer moves (play.mjs, the dock's settle). */
+#dock.settling .side-button:not(.active):hover {
+  background: none;
+}
+#dock.settling .side-button:hover svg {
+  filter: none;
+}
+#dock.settling .side-button[data-name]:hover::before {
+  opacity: 0;
+  transition-delay: 0s;
+}
+/* Every page sits where the drawings put it: 10 down, lined up with the clock bar, and clear of
+   it below. */
+#game.in-play #sheet:not(.options-sheet) {
+  left: var(--page-left) !important;
+  right: auto !important;
+  top: 10px !important;
+  transform: none !important;
+  max-height: calc(var(--vh) - 100px) !important;
+}
+#game.in-play #sheet:not(.options-sheet, .fits) {
+  bottom: 90px;
+  width: min(1312px, calc(var(--vw) - var(--page-left) - 16px));
+}
+#game.in-play #sheet.fits:not(.options-sheet) {
+  max-width: min(1312px, calc(var(--vw) - var(--page-left) - 16px));
 }

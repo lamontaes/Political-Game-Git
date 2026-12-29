@@ -41,12 +41,12 @@ try {
 
   // The rail's menus: each one closes on one Escape.
   const tabs = await page
-    .locator("#rings .ring[data-tab]")
+    .locator("#rings .side-button[data-tab]")
     .evaluateAll((els) => els.map((e) => e.dataset.tab));
   assert.ok(tabs.length >= 3, `the rail has menus (${tabs.join(", ")})`);
   for (const tab of tabs) {
     await page
-      .locator(`#rings .ring[data-tab="${tab}"]`)
+      .locator(`#rings .side-button[data-tab="${tab}"]`)
       .first()
       .evaluate((e) => e.click());
     await page.locator("#sheet").waitFor({ state: "visible" });

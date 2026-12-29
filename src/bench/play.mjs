@@ -1039,41 +1039,18 @@ function showCampaignWeek(week) {
     open: () => backToCampaign(week.filingId),
   });
 }
-let debateRead = 0;
-let debateOwner;
-let debatePerson;
-let debateFilings = [];
-let debateCount;
-
-function drawDebateCount() {
-  if (!debateCount) return;
-  const count =
-    me && me === debateOwner && me.id === debatePerson
-      ? debateFilings.length
-      : 0;
-  debateCount.hidden = !count;
-  debateCount.textContent = String(count);
-  const label = `${controls.debate.title} (${count})`;
-  debateCount.title = label;
-  debateCount.setAttribute("aria-label", label);
-}
+let filingNoteRead = 0;
 
 async function renderFilingNote(week) {
-  const read = ++debateRead;
+  const read = ++filingNoteRead;
   const owner = me;
   const person = owner?.id;
-  drawDebateCount();
   const [notices, offers, asks] = await Promise.all([
     api("/api/government/filing-notices").catch(() => null),
     api("/api/job/offers").catch(() => null),
     api("/api/asks").catch(() => null),
   ]);
-  if (read !== debateRead || owner !== me || person !== me?.id) return;
-  debateOwner = owner;
-  debatePerson = person;
-  debateFilings =
-    owner && asks?.debatePerson === owner.id ? (asks.debateFilings ?? []) : [];
-  drawDebateCount();
+  if (read !== filingNoteRead || owner !== me || person !== me?.id) return;
   // Keep the existing notice on a failed read unless this advance brought
   // its own receipt. A waiting debate still comes before that receipt.
   if (!week && (!notices || !offers || !asks)) return;
@@ -1180,7 +1157,6 @@ async function refresh(scene = {}, week) {
     renderCard(),
     renderFilingNote(week),
     renderOfficeNote(),
-    markNews(false),
   ]);
   // When your character dies, carry on as someone connected to them.
   if (me.card && me.card.alive === false) {
@@ -2252,22 +2228,6 @@ $("hour").addEventListener("click", () => {
   hideDaysNotes();
   return act("/api/wait?hours=1");
 });
-// Stories News held when it was last open: a dot on the rail's News icon until it is read.
-// The first count a life is opened with is already read: a reload starts with
-// nothing unread, and only what arrives after it lights the dot (P12).
-let seenNews;
-async function newsCount() {
-  const rows = await api(`/api/news?id=${encodeURIComponent(me.id)}`);
-  // Only what News has to show: a record with no headline lights no dot.
-  return rows.filter(storyHeadline).length;
-}
-async function markNews(read) {
-  const count = await newsCount();
-  if (read || seenNews === undefined) seenNews = count;
-  document
-    .querySelector('#rings [data-tab="news"]')
-    ?.classList.toggle("unread", count > seenNews);
-}
 $("continue").addEventListener("click", () =>
   passPanel ? passPanel() : goOn(),
 );
@@ -6718,6 +6678,27 @@ async function openSheet(tab) {
   openTab = tab;
   sheetBack = undefined;
   const load = (sheetLoads += 1);
+  // The menu button lights and the frame and title show at the press; what goes in the page
+  // loads after (CTO, Dec 29).
+  const pressed = groupOf(tab);
+  for (const b of document.querySelectorAll("[data-tab]"))
+    b.classList.toggle(
+      "active",
+      b.dataset.tab === (railOf[pressed] ?? pressed),
+    );
+  $("sheet-title").textContent = controls.titles[pressed];
+  if (!$("front").hidden) {
+    // The title's own pages (Options, Patch notes) keep their centered panel.
+  } else {
+    if (sheetBodyTab === undefined) {
+      $("sheet-body").replaceChildren();
+      $("sheet").classList.remove("fits", "hugs", "strip-sheet");
+    }
+    if (groupOf(sheetBodyTab) !== pressed) $("sheet-tabs").replaceChildren();
+    $("sheet").classList.toggle("options-sheet", tab === "options");
+    show("sheet", true);
+    $("game").classList.add("sheet-open");
+  }
   // A tab switched to shows nothing of the tab it left while it loads: what stayed on the page would
   // still be clickable under the new tab's name. The panel keeps its size, so it does not jump.
   if (sheetBodyTab && sheetBodyTab !== tab) {
@@ -6730,10 +6711,7 @@ async function openSheet(tab) {
   // What the sheet shows now: a page opened from it while this loads is the player's, and stays.
   const shown = $("sheet-body").firstChild;
   if (tab !== "news") newsShowing = null;
-  if (tab === "news") {
-    markNews(true);
-    hideNewsToast();
-  }
+  if (tab === "news") hideNewsToast();
   show("tip", false);
   const group = groupOf(tab);
   const politics =
@@ -6973,10 +6951,9 @@ function fitPagersNow(root, waits = 30) {
     }
   });
 }
-// The rail over the player card: a column of round icons, News among them; it is
-// the one menu, Who you are among them, the Guide its own entry (owner, Oct 28,
-// point 23: not a tab in Politics). The card under it shows only the date
-// and time (owner, Oct 27: "the time and date on the bottom"; no second picture).
+// The side menu beside the clock bar: one framed column, the one menu, Who you are among its
+// buttons and the Guide its own entry (owner, Oct 28, point 23: not a tab in Politics). The
+// clock bar shows only the date and time (owner, Oct 27: "the time and date on the bottom").
 // The rail is named from the controls file, so it is mounted once that loads.
 void controlsReady.then(() => {
   mountRail(
@@ -6994,29 +6971,9 @@ void controlsReady.then(() => {
     ],
     controls.titles,
   );
-  const politics = $("rings").querySelector('.ring[data-tab="politics"]');
-  if (politics) {
-    const group = document.createElement("span");
-    group.className = "politics-ring-group";
-    politics.replaceWith(group);
-    debateCount = document.createElement("button");
-    debateCount.type = "button";
-    debateCount.className = "politics-debate-count";
-    group.append(politics, debateCount);
-    debateCount.addEventListener("click", () => {
-      if (
-        me &&
-        me === debateOwner &&
-        me.id === debatePerson &&
-        debateFilings.length
-      )
-        void backToCampaign(debateFilings[0]);
-    });
-    drawDebateCount();
-  }
   for (const b of document.querySelectorAll("[data-tab]"))
     b.addEventListener("click", () =>
-      groupOf(openTab) === b.dataset.tab && b.classList.contains("ring")
+      groupOf(openTab) === b.dataset.tab && b.classList.contains("side-button")
         ? closeSheet()
         : openSheet(b.dataset.tab),
     );

@@ -46,7 +46,7 @@ try {
   );
   const close = page.locator("#sheet-close");
   if (await close.isVisible()) await close.click();
-  await page.locator('.ring[data-tab="politics"]').click();
+  await page.locator('.side-button[data-tab="politics"]').click();
   await page.locator("#sheet:not([hidden])").waitFor();
   await page.locator('#sheet-tabs [data-tab="campaigns"]').click();
   await page.locator("#sheet-body .roster-row").first().waitFor();

@@ -90,7 +90,7 @@ try {
     (r) => new URL(r.url()).pathname === "/api/goto",
   );
   await page.locator("#sheet-close").click();
-  await page.locator('.ring[data-tab="travel"]').click();
+  await page.locator('.side-button[data-tab="travel"]').click();
   await page.locator(".travel-tile").first().waitFor();
   const places = [
     ...(await (await served).json()).map((place) => place.name),
