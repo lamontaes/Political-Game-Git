@@ -43,6 +43,7 @@ import {
   readFileSync,
   readdirSync,
   statSync,
+  unlinkSync,
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
@@ -55,9 +56,10 @@ import {
   OPENING_WARMUP_DAYS,
 } from "./world";
 import { gameStartDate } from "../core2/game-start";
-import { personCard } from "./card";
+import { personCard, servingOffices } from "./card";
 import { openingFrames } from "./opening";
-import { faceOf, scenePlace } from "./scene";
+import { setNumericDates } from "../english/plain-words.mjs";
+import { backdropFor, faceOf, scenePlace } from "./scene";
 import { TITLE_ROTATE_SECONDS, titleRotation } from "./title";
 
 /** When this game was opened, so the title's paintings and New game's people differ each launch. */
@@ -348,6 +350,37 @@ const ROUTES: readonly Route[] = [
   },
   {
     match: ({ request, url }) =>
+      request.method === "POST" && url.pathname === "/api/date-style",
+    run: async ({ url, send }) => {
+      // Options: how this player reads a date. The server words dates too.
+      setNumericDates(url.searchParams.get("numeric") === "1");
+      send(200, { numeric: url.searchParams.get("numeric") === "1" });
+    },
+  },
+  {
+    match: ({ request, url }) =>
+      request.method === "POST" && url.pathname === "/api/saves/now",
+    run: async ({ send }) => {
+      if (!saveLifeNow()) throw new Error("No life is open to save.");
+      send(200, { saved: true });
+    },
+  },
+  {
+    match: ({ request, url }) =>
+      request.method === "POST" && url.pathname === "/api/saves/delete",
+    run: async ({ url, send }) => {
+      // Only a save the folder lists can be removed. Deleting the life in play
+      // empties the server too, or the next write would bring its file back.
+      const id = url.searchParams.get("save") ?? "";
+      if (!savedLives().some((life) => life.id === id))
+        throw new Error("No such saved life.");
+      unlinkSync(savePath(id));
+      if (id === state.lifeId) emptyBench();
+      send(200, { deleted: id });
+    },
+  },
+  {
+    match: ({ request, url }) =>
       request.method === "POST" && url.pathname === "/api/load",
     run: async ({ url, options, send }) => {
       // A saved life loaded: its requests replayed into this server, so the
@@ -563,6 +596,9 @@ const UNRECORDED = new Set([
   "/api/gap",
   "/api/load",
   "/api/devmode",
+  "/api/saves/now",
+  "/api/saves/delete",
+  "/api/date-style",
 ]);
 
 /**
@@ -589,6 +625,12 @@ function lifeCover(): SaveCover | undefined {
   const personId = core ? state.player?.personId : undefined;
   const person = personId ? core!.people.get(personId) : undefined;
   if (!core || !personId) return undefined;
+  const room = scenePlace(core, personId).place;
+  const minuteOfDay =
+    state.player!.packet?.at.minuteOfDay ??
+    state.opening?.home?.minuteOfDay ??
+    0;
+  const office = servingOffices(core, personId)[0];
   return {
     personId,
     name: `${person?.givenName ?? ""} ${person?.familyName ?? ""}`,
@@ -598,13 +640,12 @@ function lifeCover(): SaveCover | undefined {
     ),
     // The player's one face, as every screen in play draws it (older head
     // and gray hair past 65), never the creator's look drawn a second way.
-    face: faceOf(core, personId, scenePlace(core, personId).place),
+    face: faceOf(core, personId, room),
+    ...(office ? { office } : {}),
+    backdrop: backdropFor(core, room, minuteOfDay, personId),
     placeName: state.placeName,
     date: core.date,
-    minuteOfDay:
-      state.player!.packet?.at.minuteOfDay ??
-      state.opening?.home?.minuteOfDay ??
-      0,
+    minuteOfDay,
   };
 }
 

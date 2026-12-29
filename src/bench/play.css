@@ -191,6 +191,10 @@
   --t-h1: 34px;
   /* The two panels of Ask for money, the drawing's height where it fits. */
   --phone-who-h: min(568px, 62vh);
+  /* The workplace picture over a job on Find a job, and on a low window. */
+  --job-picture-h: 290px;
+  --job-picture-h-low: 130px;
+  --job-label-w: 150px;
   /* One donor's face on the Money page. */
   --donor-face: 112px;
   --t-name: 40px;
@@ -710,29 +714,6 @@ ol {
 #game:has(#person:not([hidden])) #talk,
 #game:has(#person:not([hidden])) #here {
   visibility: hidden;
-}
-/* In a talk the speaker's bust sits on the plate on the talk box's top edge, and fades in
-   where it stands (owner, Nov 16; Dec 1 sitting, P53 and S16: it dropped in from the corner,
-   "jarring", and floated faded over the picture before it landed). */
-#talk-strip {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 100%;
-}
-#talk-strip .talk-speaker {
-  --bust: 190px;
-  animation: talk-in 0.3s ease-out;
-}
-@keyframes talk-in {
-  from {
-    transform: translateY(10px);
-    opacity: 0;
-  }
-  to {
-    transform: none;
-    opacity: 1;
-  }
 }
 #stage.cut {
   animation: cut 0.6s ease-out;
@@ -1463,12 +1444,15 @@ input[type="range"]::-moz-range-thumb {
 /* The loading log keeps its newest whole lines visible. */
 #front.loading #front-status {
   display: flex;
-  height: min(330px, calc(var(--vh) * 0.52));
+  height: min(460px, calc(var(--vh) * 0.56));
   flex-direction: column;
   justify-content: flex-start;
   overflow: hidden;
-  font: 500 21px/1.45 var(--ui);
-  margin: 16px 0 4px;
+  font: 600 20px/33px var(--ui);
+  margin: 0;
+  padding: 16px 24px;
+  border-radius: 4px;
+  background: rgba(214, 190, 140, 0.09);
   color: var(--text);
 }
 #front.loading #front-status span {
@@ -1476,7 +1460,8 @@ input[type="range"]::-moz-range-thumb {
   opacity: 0.82;
 }
 #front.loading #front-status span:last-child {
-  color: var(--gold);
+  color: var(--cream);
+  font-size: 24px;
   opacity: 1;
 }
 #front.loading .progress[aria-busy="true"] span {
@@ -1513,13 +1498,25 @@ input[type="range"]::-moz-range-thumb {
   left: 50%;
   transform: translate(-50%, -50%);
 }
+/* The loading page, the jokes alone (the approved drawing): centered, the place over them
+   when it is known, the bar under them. */
 #front.loading {
-  top: 56px;
-  transform: none;
-  width: min(530px, calc(var(--vw) * 0.84));
+  top: 196px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(640px, calc(var(--vw) * 0.84));
+  display: flex;
+  flex-direction: column;
 }
 #front.loading > .title {
+  color: var(--cream);
+}
+#front.loading > .title:empty {
   display: none;
+}
+#front.loading > .progress {
+  order: 1;
+  margin: 28px 0 0;
 }
 #front-main .item b {
   display: inline;
@@ -2295,15 +2292,6 @@ body:not(.dev) .dev-only {
 }
 
 /* ---- Conversation: lower third, portraits top left, scales upper right ---- */
-/* The box sits above the dock whenever the card is wide enough to reach
-   under it (--chat-bottom, set by play.mjs from both boxes' widths). */
-.chat {
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: var(--chat-bottom, 26px);
-  width: min(680px, calc(var(--vw) - 2 * var(--gutter)));
-  padding: 13px 18px 12px;
-}
 .who {
   display: flex;
   gap: 12px;
@@ -2318,22 +2306,6 @@ body:not(.dev) .dev-only {
 }
 .talk-lines li + li {
   margin-top: 6px;
-}
-/* What was said before: a separate block above the line being said now, quieter, with a
-   rule under it and the speaker named. */
-.talk-lines .history {
-  font: 400 var(--t-label)/1.35 var(--ui);
-  color: var(--text-3);
-  padding-bottom: 8px;
-  margin-bottom: 10px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-}
-.talk-lines .history-who {
-  display: block;
-  font: 600 var(--t-label)/1.5 var(--ui);
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  color: var(--text-3);
 }
 /* A broadcast heard at home: the station over the line, with a tiny icon of
    its kind (owner, Oct 14: a small card with a radio/TV icon, the station,
@@ -2356,19 +2328,8 @@ body:not(.dev) .dev-only {
   width: 0.65em;
   border-radius: 0;
 }
-/* Several past lines stack as one block; the rule sits under the last of them. */
-.talk-lines .history:has(+ .history) {
-  padding-bottom: 0;
-  margin-bottom: 6px;
-  border-bottom: 0;
-}
-/* The other person's past lines lean left of the player's own, so the three kinds read
-   apart: your past lines, theirs, and what is said now (owner, Oct 28 sitting, 39). */
 .talk-lines .history.theirs {
   font-style: italic;
-}
-.talk-lines .history.mine {
-  padding-left: 14px;
 }
 .talk-lines .history.lying {
   color: var(--lying);
@@ -2388,51 +2349,12 @@ body:not(.dev) .dev-only {
   color: var(--text-3);
   overflow-wrap: anywhere;
 }
-.chat .acts {
-  margin-top: 8px;
-}
-/* The talk box's controls (owner, Oct 27, 6:20 PM): with nothing to answer, one
-   Continue at the bottom left and nothing else; with a reply to pick, Say nothing and
-   Leave conversation side by side in the bottom right corner. */
 #talk.narration #talk-silent,
 #talk.narration #talk-leave,
 #talk.narration #talk-lie,
 #talk:not(.narration) #talk-next,
 #talk:not(.narration) #talk-skip {
   display: none;
-}
-/* The two ways out share the last reply's row, in the corner, when it's short enough. A clear
-   strip the size of the pair stands after it, so a longer reply gets the whole width and the pair
-   goes on the row under it. Nothing you can press lies over anything else you can press. */
-#talk:not(.narration) .acts {
-  justify-content: flex-end;
-  width: fit-content;
-  margin: calc(-1 * var(--control-h)) 0 0 auto;
-}
-#talk:not(.narration) #talk-choices:not(:has(.reply-facts)) {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-}
-#talk:not(.narration) .reply:last-child {
-  width: auto;
-  max-width: 100%;
-}
-#talk:not(.narration) #talk-choices::after {
-  content: "";
-  width: 340px;
-  height: var(--control-h);
-  margin-left: auto;
-}
-#talk-silent,
-#talk-leave {
-  font-size: var(--t-ui);
-  /* 34 high at this type size. */
-  padding-block: 5px;
-  white-space: nowrap;
-}
-#talk-leave {
-  margin-right: 0;
 }
 /* ---- Menus: the rail on the left, the open screen beside it ---- */
 #sheet {
@@ -2485,12 +2407,6 @@ body:not(.dev) .dev-only {
 .options-sheet #sheet-body {
   flex: 0 1 auto;
   max-width: none;
-}
-/* Patch notes: a long list of builds beside a long page of notes. It takes the window's whole
-   height (owner, Nov 23, P1: "why are there 4 scroll wheel bars?" with free space under it), and
-   only the list's own box and the page scroll in it. */
-#game #sheet.options-sheet:has(.roster-screen.patch-notes) {
-  height: calc(var(--vh) - 2 * var(--gutter));
 }
 .option-status:empty {
   display: none;
@@ -3429,10 +3345,6 @@ body:not(.dev) .dev-only {
   opacity: 0.55;
 }
 
-/* While a talk is open the player card gives up its Day and Week, so it never covers the talk's first reply. */
-#game:has(#talk:not([hidden])) .me .time {
-  display: none;
-}
 /* A list of races shares one button height whatever its names' length. */
 #talk-choices:has(.reply-facts) {
   grid-auto-rows: 1fr;
@@ -4096,20 +4008,9 @@ body:not(.dev) .dev-only {
 /* The patch notes, bills and elections lists are the pager's own box and scroll there; the list around it is no second
    scroll and no cap at 46% of the window (owner, Nov 23: "none of these scrollers ... when there's ample dead
    space"; the Bills list stopped at its fourth bill with the sheet's room below it empty). */
-.roster-screen:is(.patch-notes, .bills, .elections-screen) > .pick-list.roster {
+.roster-screen:is(.bills, .elections-screen) > .pick-list.roster {
   max-height: none;
   overflow: visible;
-}
-/* Patch notes run long: their page scrolls inside its own box, never the sheet. */
-.roster-screen.patch-notes .roster-page {
-  max-height: calc(100vh - 250px);
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(214, 189, 132, 0.4) transparent;
-}
-/* Patch notes hold the whole window: the page runs to the panel's foot. */
-.roster-screen.patch-notes .roster-page {
-  max-height: calc(var(--vh) - 172px);
 }
 /* Approved Travel: nine places, the chosen destination, then the two control rows. */
 #game.in-play #sheet.fits:has(.travel-screen) {
@@ -4310,25 +4211,6 @@ body:not(.dev) .dev-only {
 /* A ring of the parts of a whole, the whole in its middle, the key beside it. */
 /* The kit's chart colors, in order: muted, never navy. */
 
-/* Jobs and study (on framed plates): the workplace's painting
-   across the top of the job plate, the title in the name type. */
-.job-picture {
-  width: 100%;
-  aspect-ratio: 3 / 1;
-  object-fit: cover;
-  border: 1px solid rgba(156, 131, 80, 0.6);
-  border-radius: var(--control-radius);
-  margin: 0 0 10px;
-}
-.job-plate .heading {
-  font: 800 var(--t-fluid-20-28-002) / 1.15 var(--name);
-  margin: 0;
-}
-.job-plate .job-employer {
-  margin: 2px 0 10px;
-  color: var(--text-2);
-}
-
 /* Budget (on framed plates): the government, its year and total
    in the name type; three plates in a row; the rings' keys carry amounts. */
 .budget-adopted {
@@ -4336,54 +4218,6 @@ body:not(.dev) .dev-only {
   color: var(--text-2);
 }
 
-/* The Guide, to its mock (pl-guide): the words in a list, the chosen word's article in strips. */
-#sheet-body:has(.guide-screen) {
-  max-width: none;
-}
-.guide-screen {
-  width: 940px;
-  max-width: 100%;
-  font-family: var(--ui);
-}
-.guide-controls {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
-}
-.roster-screen.guide {
-  width: auto;
-}
-.roster-screen.guide > .roster-page.strip-screen {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-#sheet-body .guide-term {
-  margin: 0;
-  font:
-    600 var(--t-name)/1.1 "Playfair Display",
-    Georgia,
-    serif;
-  text-transform: none;
-  letter-spacing: 0.3px;
-  color: var(--cream);
-}
-.guide-related {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.guide-none {
-  color: var(--muted);
-  font: var(--t-ui) var(--ui);
-}
-
-/* Patch notes: the release's name is its picker; its changes one card a
-   row, the chosen change wider beside them in the reading type. */
-.patch-notes .split-body {
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-}
 .member-line b {
   font-weight: inherit;
 }
@@ -4917,22 +4751,6 @@ body:not(.dev) .dev-only {
   color: var(--muted);
 }
 
-/* Saved games (Nov 8 front mock, fr-saves): a strip per life, centered. */
-.saves-row .sec {
-  max-width: 340px;
-}
-.saves-row .secbody {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
-.saves-row .save-date {
-  margin: 0;
-  font: 500 var(--t-read) var(--f-ui);
-  color: var(--cream);
-}
-
 /* Options (Nov 8 front mock, fr-options): a label over its On and Off toggles. */
 .strip-screen .setting {
   display: flex;
@@ -5043,15 +4861,13 @@ body:not(.dev) .dev-only {
   opacity: 0;
   transition-delay: 0s;
 }
-/* In a scene or a talk the player card and the menu buttons are gone, never dimmed (owner,
-   Nov 7); the talk box takes the stage. */
+/* In a scene or a talk the menu buttons are gone, never dimmed (owner, Nov 7); the talk box
+   takes the stage, and in a talk the card says only where and when (the talk block). */
 #game:has(
     :is(#talk, #meeting, #desk, #election-day, #returns, #ballot):not([hidden])
   )
   #rings,
-#game:has(
-    :is(#talk, #meeting, #desk, #election-day, #returns, #ballot):not([hidden])
-  )
+#game:has(:is(#meeting, #desk, #election-day, #returns, #ballot):not([hidden]))
   #card {
   display: none;
 }
@@ -6623,10 +6439,6 @@ body:has(#sheet:not([hidden]) .politics-page) {
   box-shadow: var(--pick-hover-glow);
 }
 
-.roster-screen.guide .sec {
-  width: 100%;
-}
-
 /* Advanced: the world's start and settings in strips (the Nov 8 front mock, fr-world). */
 #front:has(#front-advanced:not([hidden])) {
   width: min(900px, calc(var(--vw) * 0.94));
@@ -6926,19 +6738,6 @@ body.color-blind .meeting-member.vote-abstain {
   font-weight: 700;
   color: var(--text-strong);
 }
-
-/* Patch notes: headed sections of short bullets (owner, Nov 16: "like real patch notes"). */
-.patch-list {
-  margin: 4px 0 6px;
-  padding: 0 0 0 20px;
-  list-style: disc;
-  color: var(--gold);
-}
-.patch-list li {
-  margin: 0 0 6px;
-  font: 400 var(--t-read)/1.4 var(--ui);
-  color: var(--cream);
-}
 /* Draft a bill. Scale the three columns within the existing Politics sheet. */
 #game.in-play #sheet:has(.draft-card) {
   width: min(1312px, calc(var(--vw) - 128px));
@@ -7223,6 +7022,1018 @@ body.color-blind .meeting-member.vote-abstain {
 .draft-card .writing-list,
 .draft-card .writing-areas {
   scroll-padding: 0;
+}
+
+/* ---- Saved games (ui/saves-screen.mjs) ---- */
+#game #sheet.options-sheet:has(.saves-page) {
+  width: min(1312px, calc(var(--vw) - 2 * var(--gutter)));
+  padding: 30px 24px 22px;
+}
+.saves-page {
+  display: grid;
+  grid-template-columns: repeat(var(--across), minmax(0, 1fr));
+  gap: 8px;
+}
+.save-life {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 4px;
+  overflow: hidden;
+  background: rgba(214, 190, 140, 0.09);
+}
+.save-life.latest {
+  box-shadow:
+    0 0 0 3px #a98a55,
+    0 0 18px 3px rgba(240, 205, 140, 0.4);
+}
+.save-room {
+  position: absolute;
+  inset: 0;
+  background: center / cover no-repeat;
+  opacity: 0.8;
+  mask-image: linear-gradient(180deg, #000 45%, transparent 72%);
+}
+.saves-page .save-face {
+  position: relative;
+  align-self: flex-start;
+  margin: 24px 0 0 35px;
+}
+.save-words {
+  position: relative;
+  align-self: stretch;
+  display: grid;
+  gap: 4px;
+  padding: 10px 16px 14px;
+  font: 400 18px var(--ui);
+  color: var(--cream);
+}
+.save-words b {
+  font: 600 23px var(--ui);
+}
+.save-role {
+  font-style: normal;
+  font-weight: 500;
+  font-size: 19px;
+  color: var(--gold2);
+  min-height: 1.2em;
+}
+.save-words .acts {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+.saves-page[data-count="many"] .save-face {
+  margin: 18px 0 0 14px;
+}
+/* Keep the second row's actions and New game in view on shorter displays. */
+@media (max-height: 879px) {
+  .saves-page[data-count="many"] .save-face {
+    zoom: 0.74;
+  }
+}
+@media (max-height: 779px) {
+  .saves-page[data-count="many"] .save-face {
+    zoom: 0.54;
+  }
+}
+.saves-page[data-count="many"] .save-words {
+  grid-template-columns: auto auto;
+  grid-auto-flow: row;
+  justify-content: space-between;
+}
+.saves-page[data-count="many"] .save-words b {
+  grid-area: 1 / 1;
+}
+.saves-page[data-count="many"] .save-role {
+  grid-area: 2 / 1;
+}
+.saves-page[data-count="many"] .save-words span {
+  grid-column: 2;
+  justify-self: end;
+}
+.saves-page[data-count="many"] .save-words span:first-of-type {
+  grid-row: 1;
+}
+.saves-page[data-count="many"] .save-words span:last-of-type {
+  grid-row: 2;
+}
+.saves-page[data-count="one"] .save-life {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  height: 396px;
+}
+.saves-page[data-count="one"] .save-room {
+  mask-image: linear-gradient(90deg, #000 45%, transparent 68%);
+}
+.saves-page[data-count="one"] .save-face {
+  align-self: flex-end;
+  margin: 0 0 0 60px;
+}
+.saves-page[data-count="one"] .save-words {
+  align-self: center;
+  width: 440px;
+}
+.saves-page[data-count="one"] .save-words b {
+  font-size: 34px;
+}
+.saves-page[data-count="many"] {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.saves-page[data-count="many"] .save-life {
+  grid-column: span 2;
+}
+.saves-page[data-count="many"][data-total="5"] .save-life:nth-child(n + 4) {
+  grid-column: span 3;
+}
+.saves-foot {
+  grid-column: 1 / -1;
+}
+.saves-foot .action {
+  min-width: 284px;
+}
+
+/* ---- Find a job (the approved drawing): the openings, the chosen one under
+   its workplace's picture, the filters below ---- */
+.find-job {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-height: 0;
+  font-family: var(--ui);
+}
+.find-job > .roster-screen {
+  width: 100%;
+  grid-template-columns: minmax(0, 520fr) minmax(0, 736fr);
+  gap: 8px;
+  align-items: stretch;
+}
+.find-job .roster,
+.find-job .roster-page {
+  min-width: 0;
+  padding: 10px 12px;
+  background: var(--wash);
+}
+/* The list starts level with the picture and runs the page's height. */
+#sheet-body .find-job .pick-list.roster {
+  margin: 0;
+  max-height: none;
+  height: auto;
+}
+#sheet-body .find-job .pick-list .pick {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  column-gap: 12px;
+  row-gap: 0;
+}
+.find-job .pick small {
+  grid-column: 1;
+  grid-row: 2;
+  font: var(--pick-aside-font);
+  color: var(--gold);
+}
+.find-job .pick span {
+  grid-column: 2;
+  grid-row: 2;
+  color: var(--cream);
+}
+.find-job .roster-page {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+/* The supervisor's card stands at its own height, its face inside it. */
+#sheet-body .find-job .campaign-person {
+  flex: 0 0 auto;
+  align-self: flex-start;
+  height: auto;
+  max-width: none;
+}
+.find-job-head {
+  position: relative;
+  height: var(--job-picture-h);
+  overflow: hidden;
+}
+.find-job-head img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.find-job-head-words {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  padding: 36px 16px 10px;
+  background: linear-gradient(transparent, var(--shade) 70%);
+}
+.find-job-head-words h3 {
+  margin: 0;
+}
+.find-job-head-words span {
+  color: var(--gold);
+}
+/* A fact's gold label in one column, its value beside it. */
+.find-job-facts > :not(.acts) {
+  display: grid;
+  grid-template-columns: var(--job-label-w) minmax(0, 1fr);
+  justify-items: start;
+  text-align: left;
+  color: var(--gold);
+}
+#sheet-body .find-job-facts .record-value {
+  color: var(--cream);
+}
+.find-job-actions,
+.find-job-filters {
+  display: flex;
+  gap: 8px;
+}
+.find-job-actions {
+  justify-content: flex-end;
+  margin-top: auto;
+}
+/* Leaving the job held now stands at the other end of Apply's line. */
+.find-job-actions > [data-testid="leave-job"] {
+  margin-right: auto !important;
+}
+#sheet-body .find-job-actions .action,
+#sheet-body .find-job-filters .action {
+  margin: 0;
+}
+#sheet-body .find-job-filters .action[aria-pressed="true"] {
+  background: var(--pick-on);
+  color: var(--pick-ink);
+}
+@media (max-height: 800px) {
+  .find-job-head {
+    height: var(--job-picture-h-low);
+  }
+}
+#sheet-body .find-job .campaign-person-words span {
+  color: var(--gold);
+}
+
+/* ---- Options (ui/options-screen.mjs) ---- */
+#game #sheet.options-sheet:has(.options-page) {
+  width: min(1312px, calc(var(--vw) - 2 * var(--gutter)));
+  max-width: none;
+  min-width: 0;
+  padding: 30px 24px 22px;
+}
+.options-page {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 8px;
+}
+.options-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 16px 20px;
+  border-radius: 4px;
+  background: rgba(214, 190, 140, 0.09);
+}
+.options-panel h3 {
+  margin: 0;
+  font: 700 22px var(--ui);
+  color: var(--cream);
+}
+.options-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 38px;
+  font: 600 19px var(--ui);
+  color: var(--cream);
+}
+.options-foot {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 20px;
+  margin-top: 16px;
+}
+.options-foot .action {
+  min-width: 284px;
+}
+.options-gap {
+  flex: 1;
+}
+body.less-motion *,
+body.less-motion *::before,
+body.less-motion *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+/* One line each, and the choice not taken keeps a faint box, as drawn. */
+.options-row .tab-rail {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  gap: 6px;
+}
+#sheet .options-row .tab:not(.on) {
+  background: rgba(214, 190, 140, 0.16);
+}
+
+/* ---- Patch notes (ui/patch-notes-screen.mjs) ---- */
+#game #sheet.options-sheet:has(.notes-page) {
+  width: min(1312px, calc(var(--vw) - 2 * var(--gutter)));
+  height: min(806px, calc(var(--vh) - 2 * var(--gutter)));
+  max-width: none;
+  min-width: 0;
+  padding: 30px 24px 22px;
+}
+#sheet #sheet-body:has(.notes-page) {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+.notes-page {
+  display: grid;
+  grid-template-columns: 252px minmax(0, 1fr);
+  gap: 8px;
+  height: 100%;
+  min-height: 0;
+}
+.notes-builds,
+.notes-body {
+  min-height: 0;
+  border-radius: 4px;
+  background: rgba(214, 190, 140, 0.09);
+}
+.notes-builds {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 12px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+#sheet .notes-build {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: var(--cream);
+  font: 500 18px var(--ui);
+}
+#sheet .notes-build b {
+  font: 600 20px var(--ui);
+}
+#sheet .notes-build.on {
+  background: #a98a55;
+  color: #17120b;
+}
+.notes-main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+}
+.notes-body {
+  position: relative;
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 20px;
+  scrollbar-width: thin;
+  scrollbar-color: #a98a55 rgba(214, 190, 140, 0.14);
+}
+.notes-body h4 {
+  margin: 0 0 6px;
+  font: 600 23px/32px var(--ui);
+  color: var(--cream);
+}
+.notes-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 36px;
+  margin-bottom: 14px;
+}
+.notes-pair p {
+  margin: 0;
+  font: 400 19px/27px var(--ui);
+  color: #efe5cf;
+}
+.notes-jumps {
+  display: flex;
+  gap: 8px;
+}
+#sheet .notes-jump {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 3px;
+  background: rgba(214, 190, 140, 0.16);
+  color: var(--cream);
+  font: 600 18px var(--ui);
+}
+#sheet .notes-jump.on {
+  background: #a98a55;
+  color: #17120b;
+}
+
+/* ==== The drawn pages: Metrics (approved drawing, Dec 28). ==== */
+/* The panel is 1312 by 806 at the stage's 900 height, centered on a wide screen and clear of the
+   rail on a narrow one; the date, the place and the time stay on screen under it. */
+#game.in-play #sheet.fits.strip-sheet:has(.metrics-screen) {
+  left: max(104px, calc((var(--vw) - 1312px) / 2));
+  right: auto;
+  top: 10px;
+  bottom: auto;
+  width: 1312px;
+  max-width: calc(var(--vw) - 104px - var(--gutter));
+  /* A short window keeps the date strip clear under the panel. */
+  height: min(806px, calc(var(--vh) - 104px));
+  max-height: none;
+}
+#game #sheet:has(.metrics-screen) #sheet-body {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+#game.sheet-open:has(.metrics-screen) #card {
+  visibility: visible;
+}
+#game.sheet-open:has(.metrics-screen) #card .card-id {
+  position: static;
+  width: auto;
+  height: auto;
+  clip-path: none;
+}
+#game.sheet-open:has(.metrics-screen) #card-name {
+  display: none;
+}
+.metrics-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  min-height: 0;
+  font-family: var(--ui);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.metrics-main {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+  min-height: 0;
+}
+.metrics-page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  overflow: auto;
+}
+.metrics-areas,
+.metrics-cards > *,
+.metrics-report,
+.metrics-chart,
+.metrics-table,
+.metrics-group {
+  border-radius: var(--section-radius);
+  background: var(--section-fill);
+}
+/* A tile is the shared section; its body takes no box of its own. */
+.metrics-screen .secbody {
+  display: contents;
+}
+/* A table inside an area's section has that section's fill, not a second one. */
+.metrics-screen .metrics-group .metrics-table {
+  background: none;
+}
+.metrics-areas {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 4px;
+  width: 238px;
+  padding: 8px;
+}
+#sheet-body .metrics-area,
+#sheet-body .metrics-level {
+  min-height: 0;
+  margin: 0;
+  border: 0;
+  border-radius: var(--control-radius);
+  box-shadow: none;
+  font: 500 var(--t-read) / 1.2 var(--ui);
+  color: var(--text-strong);
+}
+#sheet-body .metrics-area {
+  height: 66px;
+  padding: 0 14px;
+  background: none;
+  text-align: left;
+}
+.metrics-levels {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  /* 44 in from the panel's edge, clear of its corner. */
+  padding-left: 16px;
+}
+#sheet-body .metrics-level {
+  height: 38px;
+  padding: 0 13px;
+  background: var(--section-fill);
+  font-size: var(--t-label);
+}
+#sheet-body .metrics-area[aria-pressed="true"],
+#sheet-body .metrics-level[aria-pressed="true"],
+#sheet-body button.metrics-row[aria-pressed="true"],
+#sheet-body .metrics-area[aria-pressed="true"]:is(:hover, :focus-visible),
+#sheet-body .metrics-level[aria-pressed="true"]:is(:hover, :focus-visible),
+#sheet-body button.metrics-row[aria-pressed="true"]:is(:hover, :focus-visible) {
+  background: var(--pick-on);
+  color: var(--pick-ink);
+}
+.metrics-cards {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  min-height: 146px;
+}
+.metrics-card {
+  display: flex;
+  /* A long name takes width from its neighbors before it takes a second line. */
+  flex: 1 1 auto;
+  flex-direction: column;
+  padding: 10px 18px;
+  min-width: 0;
+}
+.metrics-card b {
+  font: 600 var(--t-figure) / 1.19 var(--ui);
+  color: var(--text-strong);
+  white-space: nowrap;
+}
+.metrics-card b small {
+  font-size: var(--t-read);
+  font-weight: 500;
+}
+.metrics-card span {
+  font: 500 var(--t-label) / 1.333 var(--ui);
+  color: var(--text-strong);
+}
+.metrics-card i {
+  font: 400 var(--t-label) / 1.278 var(--ui);
+  color: var(--brass-hi);
+}
+.metrics-change {
+  font: 500 normal var(--t-label) / 1.278 var(--ui);
+  color: var(--text-strong);
+}
+.metrics-change.good {
+  color: var(--good);
+}
+.metrics-change.bad {
+  color: var(--bad);
+}
+.metrics-report p {
+  margin: 0;
+}
+.metrics-report {
+  flex: none;
+  min-height: 84px;
+  margin: 0;
+  padding: 13px 18px;
+  font: 400 var(--t-read) / 1.45 var(--speech);
+  color: var(--text);
+}
+.metrics-chart {
+  flex: none;
+  height: 238px;
+  padding: 14px 0 0;
+}
+.metrics-chart h3,
+.metrics-group > h3 {
+  margin: 0;
+  font: 600 var(--t-h3) / 1.3 var(--ui);
+  color: var(--text-strong);
+}
+.metrics-chart h3 {
+  padding: 0 18px;
+}
+.metrics-chart .trend-line {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  margin: 0;
+}
+.metrics-chart .trend-value,
+.metrics-chart .trend-year {
+  font: 600 var(--t-label) var(--ui);
+  fill: var(--text-strong);
+}
+.metrics-chart .trend-year {
+  fill: var(--brass-hi);
+}
+.metrics-table {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 6px 8px;
+}
+#sheet-body .metrics-row {
+  display: flex;
+  flex: none;
+  align-items: center;
+  width: 100%;
+  height: 37px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--control-radius);
+  background: none;
+  box-shadow: none;
+  text-align: left;
+  font: 400 var(--t-row) / 1.947 var(--ui);
+  color: var(--text);
+  white-space: nowrap;
+}
+.metrics-name {
+  flex: 1;
+  padding-left: 10px;
+  font-weight: 500;
+  color: var(--text-strong);
+}
+.metrics-name u {
+  text-decoration: none;
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 2px;
+}
+#sheet-body button.metrics-row {
+  cursor: pointer;
+}
+#sheet-body button.metrics-row[aria-pressed="true"] .metrics-name,
+#sheet-body button.metrics-row[aria-pressed="true"] .metrics-cell {
+  color: inherit;
+}
+#sheet-body button.metrics-row[aria-pressed="true"] u {
+  border-color: transparent;
+}
+.metrics-cell {
+  width: 112px;
+  padding-right: 14px;
+  text-align: right;
+  color: var(--text);
+}
+.metrics-cell.now {
+  font-weight: 600;
+  color: var(--text-strong);
+}
+#sheet-body .metrics-head {
+  font-weight: 500;
+}
+.metrics-head .metrics-cell {
+  color: var(--brass-hi);
+}
+.metrics-head .metrics-cell.now {
+  color: var(--text-strong);
+}
+/* The state and the country: a year line over one block for each area. */
+.metrics-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+.metrics-groups > .metrics-head {
+  padding: 0 8px 0 246px;
+}
+.metrics-group {
+  display: flex;
+  gap: 8px;
+}
+.metrics-group > h3 {
+  flex: none;
+  width: 238px;
+  padding: 14px 18px;
+}
+/* At 720 high every row of the first table still shows. */
+@media (max-height: 800px) {
+  #sheet-body .metrics-row {
+    height: 30px;
+  }
+  .metrics-report {
+    min-height: 0;
+  }
+}
+
+/* ---- The Guide (ui/guide-screen.mjs) ---- */
+#game #sheet:has(.guide-page) {
+  width: auto !important;
+  right: var(--gutter) !important;
+  max-width: 1308px !important;
+  min-width: 0 !important;
+}
+#sheet-body:has(.guide-page) {
+  max-width: none;
+}
+.guide-page {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 356fr) minmax(0, 284fr) 38px;
+  gap: 8px;
+  height: min(698px, calc(var(--vh) - 2 * var(--gutter) - 104px));
+  font-family: var(--ui);
+}
+.guide-page section,
+.guide-list {
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: rgba(214, 190, 140, 0.09);
+}
+.guide-list {
+  grid-row: 1 / 3;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+}
+#sheet-body .guide-list .guide-word {
+  flex: 0 1 45px;
+  min-height: 0;
+  padding: 0 10px;
+  text-align: left;
+  font: 700 19px/1.2 var(--ui);
+  background: transparent;
+}
+#sheet-body .guide-page .on {
+  background: #a98a55;
+  color: #17120b;
+}
+.guide-entry {
+  padding: 24px;
+  background-image:
+    linear-gradient(rgba(30, 25, 20, 0.76), rgba(30, 25, 20, 0.76)), var(--room);
+  background-size: cover;
+  background-position: center;
+}
+#sheet-body .guide-entry h2 {
+  margin: 0 0 14px;
+  font: 700 38px/1.15 var(--ui);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--cream);
+}
+.guide-entry p {
+  max-width: 900px;
+  margin: 0 0 10px;
+  font:
+    400 21px/1.45 "Alegreya",
+    Georgia,
+    serif;
+  color: var(--text);
+}
+.guide-entry .guide-short {
+  font-weight: 700;
+}
+.guide-under {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  min-height: 0;
+}
+.guide-under[data-boxes="1"] {
+  grid-template-columns: 1fr;
+}
+.guide-under section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 20px;
+}
+#sheet-body .guide-page h3 {
+  margin: 0;
+  font: 700 23px/1.3 var(--ui);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--cream);
+}
+#sheet-body .guide-holder {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0;
+  text-align: left;
+  background: transparent;
+}
+.guide-face {
+  flex: none;
+  width: 120px;
+  height: 140px;
+}
+.guide-holder b,
+.guide-holder i {
+  display: block;
+  font-style: normal;
+  font-size: 20px;
+}
+.guide-holder i {
+  color: var(--gold);
+  font-size: 17px;
+}
+#sheet-body .guide-tied,
+#sheet-body .guide-got {
+  flex: 0 1 40px;
+  min-height: 0;
+  font: 700 18px/1.2 var(--ui);
+}
+#sheet-body .guide-also .guide-got {
+  margin-top: auto;
+  background: #a98a55;
+  color: #17120b;
+}
+.guide-foot {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.guide-groups {
+  display: flex;
+  gap: 8px;
+}
+#sheet-body .guide-group {
+  height: 38px;
+  padding: 0 13px;
+  font: 700 17px/38px var(--ui);
+  white-space: nowrap;
+}
+.guide-foot input {
+  width: 160px;
+}
+.guide-none {
+  color: var(--muted);
+  font: var(--t-ui) var(--ui);
+}
+
+/* ---- Talking (the approved drawing): a wide box at the foot, who speaks inside it at the left,
+   the lines and replies beside them, the place and date at the top left ---- */
+.chat {
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 28px;
+  width: min(1232px, calc(var(--vw) - 2 * var(--gutter)));
+  min-height: 316px;
+  padding: 20px 56px 18px 282px;
+  display: flex;
+  flex-direction: column;
+}
+.chat[hidden] {
+  display: none;
+}
+#talk-strip {
+  position: absolute;
+  left: 8px;
+  bottom: 14px;
+  width: 266px;
+  display: flex;
+  justify-content: center;
+}
+/* With nobody to draw (a call, a narrator), the words take the whole box. */
+.chat:not(:has(#talk-strip .busts-person)) {
+  padding-left: 40px;
+}
+/* The speaker's name stands under the bust, so it is not said again over the lines. */
+#talk:has(#talk-strip .busts-person) #talk-who {
+  display: none;
+}
+#talk-strip .talk-speaker {
+  --bust: 208px;
+  animation: talk-in 0.3s ease-out;
+}
+#talk-strip .bust-strip,
+#talk-strip .bust-strip::before {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+#talk-strip .busts-name {
+  font:
+    700 23px/1.2 "Cinzel",
+    Georgia,
+    serif;
+  color: var(--cream);
+}
+#talk-strip .busts-role {
+  font: 700 18px/1.3 var(--ui);
+  color: var(--gold);
+}
+@keyframes talk-in {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.talk-lines {
+  margin: 0 0 8px;
+  font:
+    400 23px/32px "Alegreya",
+    Georgia,
+    serif;
+}
+.talk-lines .history {
+  font-size: 18px;
+  line-height: 26px;
+  color: var(--text-3);
+}
+.talk-lines .history-who {
+  margin-right: 12px;
+  font: 700 17px var(--ui);
+}
+#talk .replies {
+  gap: 0;
+}
+#talk .reply {
+  font: 500 19px/38px var(--ui);
+  padding: 0;
+  text-align: left;
+}
+#talk .reply::before {
+  content: counter(r);
+  display: inline-block;
+  width: 26px;
+  font-weight: 700;
+}
+#talk.narration .acts {
+  margin-top: auto;
+}
+/* The two ways out stand in the bottom right corner; the replies keep clear of them. */
+#talk:not(.narration) .acts {
+  position: absolute;
+  right: 40px;
+  bottom: 16px;
+  gap: 10px;
+}
+#talk:not(.narration) #talk-choices:not(:has(.reply-facts)) .reply:last-child {
+  width: calc(100% - 350px);
+}
+#talk-silent,
+#talk-leave {
+  font-size: var(--t-ui);
+  padding-block: 5px;
+  white-space: nowrap;
+}
+#talk-leave {
+  margin-right: 0;
+}
+#game:has(#talk:not([hidden])) #dock {
+  top: var(--gutter);
+  bottom: auto;
+  left: var(--gutter);
+}
+#game:has(#talk:not([hidden])) #card :is(.card-id .name, .time, #press-failed) {
+  display: none;
+}
+#game:has(#talk:not([hidden])) #card {
+  display: block;
+  padding: 16px 26px;
+}
+/* In a talk the card names the place as well as the time. */
+#game:has(#talk:not([hidden])) #card .card-id {
+  position: static;
+  width: auto;
+  height: auto;
+  clip-path: none;
+}
+#game:has(#talk:not([hidden])) #card-place {
+  margin: 0;
+  font: 700 20px/1.3 var(--ui);
+  color: var(--cream);
+}
+#game:has(#talk:not([hidden])) #card-clock {
+  padding: 0;
+  color: var(--gold);
 }
 
 /* ---- Ask for money (the approved drawing): who to call, and the one picked ---- */

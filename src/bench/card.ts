@@ -321,7 +321,7 @@ function officeSlotsOf(core: CoreState, officeId: string) {
 }
 
 /** The offices a person serves in now, by title. */
-function servingOffices(core: CoreState, personId: string): string[] {
+export function servingOffices(core: CoreState, personId: string): string[] {
   return servingTermsOf(coreAPI(core), personId).flatMap((term) => {
     const title = officeTitle(core, term.officeId);
     return title ? [title] : [];

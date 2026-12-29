@@ -109,7 +109,7 @@ try {
   // The screen fades in; the picture is taken once it has.
   await page.waitForTimeout(800);
   await shot("you");
-  for (const tab of ["jobs", "history"]) {
+  for (const tab of ["history"]) {
     await page.locator(`[data-tab="${tab}"]:visible`).first().click();
     await page.waitForTimeout(800);
     seen[tab] = await faceIn("#sheet-body .mxbust");
@@ -149,7 +149,7 @@ try {
   console.log("Faces:", seen, "open ms:", ms);
   const own = seen.you;
   assert.ok(own, "You shows no face");
-  for (const where of ["jobs", "history", "continue", "saved"])
+  for (const where of ["history", "continue", "saved"])
     assert.equal(seen[where], own, `${where} shows a face other than You's`);
   if (seen.talk)
     assert.ok(

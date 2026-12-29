@@ -9,6 +9,7 @@ import { openLaws } from "../../../src/core2/modules/laws";
 import { openOffices, whoHolds } from "../../../src/core2/modules/offices";
 import {
   allContests,
+  atLargeGroup,
   ELECTIONS_MODULE_ID,
   openElections,
 } from "../../../src/core2/modules/elections";
@@ -26,6 +27,7 @@ import {
 import { stableHash } from "../../../src/core2/kernel/ids";
 import { runModuleCalendar } from "../../../src/core2/module-calendar";
 import { electionResults } from "../../../src/bench/results";
+import { registerControlledPersonV1 } from "../../../src/core2/player-control-state-v1";
 
 // Two candidate pairs in the same drawn Michigan town, one for each
 // position of the lot winner in the ID ordering of an equal count.
@@ -111,6 +113,113 @@ it.each([0, 1])(
       runModuleCalendar(core, api);
       expect(whoHolds(api, race.seatId)?.personId).toBe(winner);
       expect(tie()).toMatchObject({ method: "lot", winnerId: winner });
+    } finally {
+      setBookkeeping(before);
+    }
+  },
+);
+
+it.each([
+  { player: 1, fourth: 5, outcome: "settled" },
+  { player: 3, fourth: 5, outcome: "offered" },
+  { player: 1, fourth: 22, outcome: "automatic" },
+])(
+  "compares third with fourth in a three-seat race ($outcome)",
+  { timeout: 300_000 },
+  ({ player, fourth, outcome }) => {
+    const before = setBookkeeping(false);
+    try {
+      const seed = "21dc54dd-d4b5-4ccc-908b-a7074a9983c2";
+      const core = createLifeCore(
+        buildPopulation({ seed, placeKey: "2649740", startedAt: "2025-01-20" }),
+      );
+      openLaws(core);
+      openOffices(core, seed, core.date);
+      openElections(core);
+      openCampaigns(core);
+      openParties(core);
+      openVoting(core);
+      const api = coreAPI(core);
+      const race = allContests(api).find(
+        (c) =>
+          c.family === "municipalOffice" &&
+          c.title === "Council member" &&
+          atLargeGroup(api, c).length === 3,
+      )!;
+      const seats = atLargeGroup(api, race);
+      const field = electorateRoll(api)
+        .filter((v) => v.target === "person")
+        .map((v) => v.id)
+        .sort()
+        .slice(10, 14);
+      const me = field[player]!;
+      core.playerId = me;
+      registerControlledPersonV1(core, me);
+      const filings = api.moduleState(ELECTIONS_MODULE_ID).table("filings");
+      for (const id of field)
+        filings.put({
+          id: "test:" + id,
+          contestId: seats[0]!.id,
+          personId: id,
+          platform: [],
+          filedOn: core.date,
+          filedWith: "clerk",
+          status: "on-ballot",
+        });
+      advanceDate(core, makeIsoDate(race.electionDate));
+      const marks = [90, 56, 22, fourth].flatMap((n, i) =>
+        Array<string>(n).fill(field[i]!),
+      );
+      const voters = electorateRoll(api)
+        .map((row) => row.id)
+        .sort();
+      expect(voters.length).toBeGreaterThanOrEqual(marks.length);
+      for (const [i, id] of voters.entries())
+        castBallot(api, id, seats[0]!.id, marks[i] ?? null);
+      const results = seats.map((s) => holdElection(api, s.id));
+      const counts = seats.flatMap((s) => recountOf(api, s.id) ?? []);
+      const screen = () =>
+        electionResults(core, me).find((r) =>
+          seats.some((s) => s.id === r.contestId),
+        )!;
+      const winners = results.map((r) => r.winnerCandidateId);
+      if (outcome === "settled") {
+        expect(counts).toHaveLength(0);
+        expect(new Set(winners)).toEqual(new Set(field.slice(0, 3)));
+      } else {
+        expect(counts).toHaveLength(1);
+        const count = counts[0]!;
+        expect(count.base).toBe(marks.length);
+        expect(screen()).toMatchObject({ settled: false, winners: [] });
+        if (outcome === "offered") {
+          expect(count).toMatchObject({
+            kind: "requested",
+            status: "offered",
+            margin: 17,
+            leaderId: field[2],
+            trailingId: me,
+          });
+          return;
+        }
+        expect(count).toMatchObject({
+          kind: "automatic",
+          status: "open",
+          margin: 0,
+        });
+        expect(new Set([count.leaderId, count.trailingId])).toEqual(
+          new Set(field.slice(2)),
+        );
+        expect(new Set(winners)).toEqual(
+          new Set([field[0], field[1], count.leaderId]),
+        );
+        advanceDate(core, makeIsoDate(count.ends));
+        runModuleCalendar(core, api);
+        expect(recountOf(api, count.contestId)?.status).toBe("confirmed");
+      }
+      expect(screen().settled).toBe(true);
+      expect(new Set(screen().winners.map((w) => w.id))).toEqual(
+        new Set(winners),
+      );
     } finally {
       setBookkeeping(before);
     }

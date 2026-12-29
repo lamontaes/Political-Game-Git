@@ -25,8 +25,6 @@ import { stripSection, nameLink } from "./strips.mjs";
  * - `section`: a strip section headed `heading` (the name where none),
  *   holding a bust, then the name and line when a heading is given, then
  *   `more` and `actions` as a row of buttons (Play as).
- * - `saved`: a saved life, its own strip screen: the name over a bust,
- *   `note` (the game's date) and `actions` (Load).
  * - `head`: the head over the name, at the top of a column of what they say
  *   (Where I stand, the Money page's donors, with `figure` under the name); a
  *   button when `onOpen` is given. `crop` is the face part's shape ("head"
@@ -55,18 +53,6 @@ export function personCard(
   if (layout === "head") return headCard(person, figure, crop);
   if (layout === "beside") return besideCard(person, figure);
   if (layout === "record") return recordCard(person, column);
-  if (layout === "saved")
-    return el(
-      "div",
-      { className: "strip-screen strip-wrap strips ol-g saves-row" },
-      sectionCard(
-        {
-          ...person,
-          more: [el("p", { className: "save-date", textContent: note })],
-        },
-        { actions, column },
-      ),
-    );
   const card = memberLayout(person, large);
   return person.more
     ? el("div", { className: "candidate" }, card, ...person.more)

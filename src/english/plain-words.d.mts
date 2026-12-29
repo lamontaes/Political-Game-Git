@@ -15,3 +15,6 @@ export declare function moneyWords(
   minor: number,
   options?: { rounded?: boolean },
 ): string;
+/** The player's choice in Options: "2/3" in place of "February 3". */
+export declare function setNumericDates(on: boolean): void;
+export declare function numericDatesOn(): boolean;

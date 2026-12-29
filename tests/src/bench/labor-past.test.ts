@@ -18,6 +18,7 @@ import { drawPlace } from "../../../scripts/core2-year/place";
 import { placeReferencePopulation } from "../../../src/core2/gov-rules/place-population";
 import { corePlaceByKey } from "../../../src/core2/place-lookup";
 import { metricsView } from "../../../src/bench/metrics";
+import { metricsRows } from "../../support/metrics-rows";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { advanceCore } from "../../../src/core2/life";
@@ -64,10 +65,7 @@ describe("the town's labor market a year before the start", () => {
         view: ReturnType<typeof metricsView>,
         section: string,
         key: string,
-      ) =>
-        view.sections
-          .find((s) => s.key === section)
-          ?.rows.find((r) => r.key === key);
+      ) => metricsRows(view, section).find((r) => r.key === key);
       const opening = metricsView(core, world.placeId);
       const employed = row(opening, "city", "employed")!;
       const seekers = row(opening, "city", "seekers")!;
