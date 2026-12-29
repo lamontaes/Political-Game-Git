@@ -83,6 +83,16 @@ export async function campaignParts(ctx) {
       log,
       runningMate,
     } = race;
+    const managerAnswer = (move, label) =>
+      makeButton({
+        textContent: label,
+        onclick: async () => {
+          await ctx.post(
+            `/api/campaign/manager?${new URLSearchParams({ filingId: filing.id, offer: race.manager.id, move })}`,
+          );
+          await ctx.backToCampaign(filing.id);
+        },
+      });
     const goOut = async (outing, outletId) => {
       ctx.campaignFrom = filing.id;
       const kindOf = {
@@ -439,13 +449,21 @@ export async function campaignParts(ctx) {
           ...(runningMate ? [ctx.ticketSection(filing, runningMate)] : []),
         ],
         [
-          // The inbox: only requests a record holds (a debate the outlet invited you to),
-          // answered here; no heading when there is none.
-          ...(debates?.length
+          // The inbox is empty until a person or an outlet actually asks.
+          ...(race.manager || debates?.length
             ? [
                 stripSection(
                   3,
                   T.inbox,
+                  ...(race.manager
+                    ? [
+                        ctx.row(race.manager.name, T.manager),
+                        buttonRow(
+                          managerAnswer("agree", ctx.controls.debate.accept),
+                          managerAnswer("decline", ctx.controls.debate.decline),
+                        ),
+                      ]
+                    : []),
                   ...debates.map((debate) =>
                     debateCard({
                       words: ctx.controls.debate,

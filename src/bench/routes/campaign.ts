@@ -33,7 +33,17 @@ import {
   withTalkable,
 } from "../session-state";
 
+import { managerOffer, answerManager } from "../manager-offer";
+
 export const campaignRoutes: readonly Route[] = [
+  {
+    match: ({ request, url }) =>
+      request.method === "POST" && url.pathname === "/api/campaign/manager",
+    run: async ({ url, send }) => {
+      const answered = answerManager(url.searchParams);
+      send(answered ? 200 : 409, { answered });
+    },
+  },
   {
     match: ({ request, url }) =>
       request.method === "GET" && url.pathname === "/api/campaign",
@@ -44,21 +54,22 @@ export const campaignRoutes: readonly Route[] = [
       // morning's own screen has the last doors to knock on.
       const held =
         state.player?.personId === id && state.player.electionMorningOpen;
-      send(
-        200,
-        held
-          ? {
-              ...view,
-              campaigns: view.campaigns.map((row) => ({
-                ...row,
-                outings: row.outings.map((outing) => ({
-                  ...outing,
-                  available: false,
-                })),
-              })),
-            }
-          : view,
-      );
+      send(200, {
+        ...view,
+        campaigns: view.campaigns.map((row) => ({
+          ...row,
+          manager:
+            state.player?.personId === id
+              ? managerOffer(row.filing.id)
+              : undefined,
+          outings: held
+            ? row.outings.map((outing) => ({
+                ...outing,
+                available: false,
+              }))
+            : row.outings,
+        })),
+      });
       return;
     },
   },

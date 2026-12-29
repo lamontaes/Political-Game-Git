@@ -159,23 +159,28 @@ function openTheGame(personId: string) {
         : director.openingScene(personId as PersonId).momentId,
   };
 }
-/** Resume a still-unanswered written call. A job already taken or declined
- * via Jobs and school has no open offer and must not ring a second time. */
-function pendingCall() {
+/** A reply survives replay, but the stop is still held until Continue.
+ * Only project the scenes still due. Keep the original packet for resume. */
+function returningStop() {
   const { core, director, player } = state;
   const person = player?.personId,
     packet = player?.packet;
-  if (!core || !director || !person || packet?.kind !== "stop") return;
+  if (!core || !director || !person || packet?.kind !== "stop")
+    return { packet };
   const book = director.ledger.people.get(person);
-  for (const row of packet.stop.modules) {
-    if (row.moduleId !== "p13-story-director") continue;
+  let pendingCall: string | undefined;
+  const modules = packet.stop.modules.filter((row) => {
+    if (row.moduleId !== "p13-story-director") return true;
     const entry = book?.schedule.find((item) => item.momentId === row.recordId);
-    if (
-      entry?.bindings.some((b) => b.typeKey === "job-offer") &&
-      writtenScene(core, director, person, entry)?.offer
-    )
-      return entry.momentId;
-  }
+    if (!entry?.bindings.some((b) => b.typeKey === "job-offer")) return true;
+    const scene = writtenScene(core, director, person, entry);
+    if (scene?.offer) pendingCall ??= entry.momentId;
+    return Boolean(scene) || !entry.answered?.includes("job-offer");
+  });
+  return {
+    pendingCall,
+    packet: { ...packet, stop: { ...packet.stop, modules } },
+  };
 }
 const ROUTES: readonly Route[] = [
   ...artRoutes,
@@ -323,8 +328,7 @@ const ROUTES: readonly Route[] = [
               ...playing,
               saveId: state.lifeId,
               playing: true,
-              pendingCall: pendingCall(),
-              packet: state.player!.packet,
+              ...returningStop(),
               ...(state.conversation && isPage(state.conversation)
                 ? { pageTalk: talkView(state.conversation) }
                 : {}),
@@ -355,8 +359,7 @@ const ROUTES: readonly Route[] = [
       send(200, {
         ...life,
         saveId: id,
-        pendingCall: pendingCall(),
-        packet: state.player!.packet,
+        ...returningStop(),
         ...(state.conversation?.afterAddress
           ? { homeTalk: talkView(state.conversation) }
           : {}),
