@@ -8,7 +8,6 @@ import { advanceCore } from "../../../src/core2/life";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { coreAPI } from "../../../src/core2/state";
 import type { PersonId } from "../../../src/core2/types";
-import { composeScene } from "../../../src/director/scene";
 
 // A homecoming stages the `return` scene from the justice engine's release
 // record (Lives, Nov 8, 2026). Terms run past a year, so a release is rare in

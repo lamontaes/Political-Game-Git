@@ -63,11 +63,6 @@ import type { StanceListener } from "../../../src/core2/stance-listeners";
 import { countedHouseholdsByPlace } from "../../../src/core2/modules/residents";
 import { lawChain } from "../../../src/core2/modules/laws";
 import type { CoreState, PersonId } from "../../../src/core2/types";
-import {
-  CONVERSATION_DATA,
-  openConversation,
-  subjectsBetween,
-} from "../../../src/director/conversation";
 
 const seed =
   process.env.EFFECTS_END_TO_END_SEED || randomBytes(8).toString("hex");

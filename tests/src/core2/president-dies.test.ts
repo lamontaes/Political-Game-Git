@@ -129,9 +129,14 @@ describe(`the successor is the President (seed ${seed})`, () => {
     oneStory(api, at);
     expect(officialIds(api, "US:vice-president"), at).not.toContain(vice);
     // Their page counts their years as President from the day they rose.
-    const page = JSON.stringify(knownCard(world.core, world.playerId!, vice!));
-    expect(page, at).toMatch(/president since 2025/i);
-    expect(page, at).not.toMatch(/ president since (?!2025)/i);
+    const page = knownCard(world.core, world.playerId!, vice!).history.map(
+      (row) => `${row.label}: ${row.value}`,
+    );
+    const president = page.filter((row) => /\bpresident\b/i.test(row));
+    expect(
+      president.some((row) => row.includes("2025") && !/vice/i.test(row)),
+      `${at}: ${page.join(" | ")}`,
+    ).toBe(true);
     // A speech that cites the late President doesn't stand them in the room.
     expect(
       namedInParts(

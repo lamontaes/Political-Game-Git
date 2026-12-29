@@ -14,7 +14,6 @@ import {
   ELECTIONS_MODULE_ID,
   fileCandidacy,
   filingsInContest,
-  filingOfficeFor,
   filingsOfPerson,
   holdsAnotherSeatOnBody,
   playerContests,

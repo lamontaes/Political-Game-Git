@@ -37,7 +37,6 @@ import { resultOf } from "../../../src/core2/modules/voting";
 import { campaignDayChoices } from "../../../src/core2/campaign-day";
 import { gatherSignatures } from "../../support/campaign-petition-kit";
 import { campaignDay, campaignView } from "../../../src/bench/campaign";
-import { filedHere } from "../../../src/bench/filing";
 import { townResidentsByCash } from "../../support/resident-adults-test-kit";
 
 const runSeed =

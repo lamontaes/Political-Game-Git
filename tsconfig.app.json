@@ -50,8 +50,7 @@
     "src",
     "scripts/core2/**/*.ts",
     "scripts/bench/**/*.ts",
-    "scripts/director/**/*.ts",
-    "scripts/english/**/*.ts"
+    "scripts/director/**/*.ts"
   ],
   "exclude": [
     "src/**/*.test.ts",

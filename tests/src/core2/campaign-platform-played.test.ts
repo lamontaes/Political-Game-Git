@@ -96,7 +96,6 @@ import {
 import {
   checkEligibility,
   ELECTIONS_MODULE_ID,
-  filingOfficeFor,
   playerContests,
   type ContestRow,
   type FilingRow,

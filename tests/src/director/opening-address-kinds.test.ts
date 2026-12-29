@@ -16,9 +16,6 @@ import { TERM_MEASURES } from "../../../src/core2/term-read";
 import { composeOpeningStory } from "../../../src/director/opening-story";
 import { ADDRESS_KINDS } from "../../../src/director/address-kind";
 import { composeLocalAddress } from "../../../src/director/local-address";
-import { composeCampaignSpeech } from "../../../src/director/local-speeches";
-import { townSeats } from "../../../src/core2/modules/offices";
-import { headsLocalExecutive } from "../../../src/core2/offices-executives";
 
 // A kind in `mute` says nothing, so the fallback is seen whatever its bank
 // holds. Off, the planner reads the banks as they are.
@@ -199,17 +196,4 @@ describe("the State of the Union and the State of the State are told through the
         `${where}: ${local.text}`,
       ).toBe(true);
   });
-});
-
-describe("the mayor's address and the campaign speech are told through the one outline planner", () => {
-  const pieceOf = (kind: string) => (piece: string) =>
-    partsOf(kind).some((part) => part.key === piece);
-  const seat = townSeats(coreAPI(core)).find((row) =>
-    headsLocalExecutive(row.office.kind),
-  );
-  /** The player's campaign speech for the town's executive seat, where the platform gives one. */
-  const campaign = () =>
-    seat && world.playerId
-      ? composeCampaignSpeech(core, world.playerId, seat.office.id, null)
-      : null;
 });

@@ -1,6 +1,4 @@
 import { randomBytes } from "node:crypto";
-import { appendFileSync } from "node:fs";
-import type { TreeNode } from "../../../src/director/scene-talk";
 import { expect, it } from "vitest";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { drawPlace } from "../../../scripts/core2-year/place";
@@ -11,7 +9,6 @@ import { billCatalog, provisionFor } from "../../../src/core2/bill-catalog";
 import { advanceCore } from "../../../src/core2/life";
 import {
   executiveOf,
-  floorDateOf,
   memberKey,
   members,
   proposalRight,
@@ -20,7 +17,6 @@ import {
 import { townSeats } from "../../../src/core2/modules/offices";
 import { coreAPI } from "../../../src/core2/state";
 import type { PersonId } from "../../../src/core2/types";
-import { purposeScene } from "../../../src/director/purpose-scene";
 
 // An executive who may not introduce a bill in their own name asks the member
 // most inclined to carry it, and the member decides. The legislature records

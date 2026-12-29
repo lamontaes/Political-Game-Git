@@ -228,7 +228,6 @@
         "tests/src/core2/empty-race.test.ts",
         "tests/src/core2/exit-poll-counted.test.ts",
         "tests/src/core2/federal-office-age.test.ts",
-        "tests/src/core2/filing-clerk-post.test.ts",
         "tests/src/core2/filing-label-follows-the-views.test.ts",
         "tests/src/core2/filing-rule-office.test.ts",
         "tests/src/core2/filing-window.test.ts",
@@ -1532,10 +1531,7 @@
       "id": "director",
       "name": "The story director",
       "entry": ["src/director/*.ts"],
-      "paths": [
-        "src/director/**",
-        "tests/src/core2/speech-afterward-pledge.test.ts"
-      ]
+      "paths": ["src/director/**"]
     },
     {
       "id": "english",

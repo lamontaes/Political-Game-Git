@@ -9,9 +9,7 @@ import { townSeats } from "../../../src/core2/modules/offices";
 import { coreAPI } from "../../../src/core2/state";
 import { OUTCOME_WEB_MODULE_ID } from "../../../src/core2/outcome-web-model";
 import { TERM_MEASURES } from "../../../src/core2/term-read";
-import { questionAbout } from "../../../src/english/question-names";
 import type { PersonId } from "../../../src/core2/types";
-import { purposeScene } from "../../../src/director/purpose-scene";
 
 // A protest in the town is the town's officials' scene (owner, Nov 8: "if
 // it's bad, you show up to a protest"): someone in it stands up to an

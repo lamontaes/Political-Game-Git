@@ -379,15 +379,6 @@ jobs:
           mkdir -p "$UI_LOOK_SHOTS"
           node tests/src/bench/volunteer-shift.browser.mjs "$UI_LOOK_SHOTS"
 
-      - name: Read the Journal and the papers once each
-        if: always()
-        timeout-minutes: 8
-        env:
-          SHOT_DIR: ${{ runner.temp }}/ui-look-shots
-        run: |
-          mkdir -p "$SHOT_DIR"
-          node tests/src/bench/journal-news-no-repeat.browser.mjs
-
       # Pictures only: Your office from a seat, which a new game's player never holds. It asserts
       # nothing, and a stop here never fails the job.
       - name: Picture Your office from a seat

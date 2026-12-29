@@ -11,7 +11,6 @@ import {
   considerBribe,
 } from "../../../src/core2/modules/corruption";
 import { coreAPI } from "../../../src/core2/state";
-import { purposeScene } from "../../../src/director/purpose-scene";
 import { townResidentsByCash } from "../../support/resident-adults-test-kit";
 
 // The one offering money says what they want (Words lead, Nov 14: "the

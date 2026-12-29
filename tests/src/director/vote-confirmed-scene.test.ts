@@ -9,7 +9,6 @@ import { memberKey, members } from "../../../src/core2/modules/legislature";
 import { townSeats } from "../../../src/core2/modules/offices";
 import { coreAPI } from "../../../src/core2/state";
 import type { PersonId } from "../../../src/core2/types";
-import { purposeScene } from "../../../src/director/purpose-scene";
 
 // A vote traded in committee comes due on the floor. When a holdout traded
 // their vote for their own section at the committee's markup, the legislature

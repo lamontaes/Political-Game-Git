@@ -8,7 +8,6 @@ import { advanceCore } from "../../../src/core2/life";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { coreAPI } from "../../../src/core2/state";
 import type { PersonId } from "../../../src/core2/types";
-import { composeScene } from "../../../src/director/scene";
 
 // A relative far away marries or splits and the player hears of it (owner,
 // Nov 1: "EVERY. LIFE. IS. SIMULATED."; the Nov 8 lives rulings): the

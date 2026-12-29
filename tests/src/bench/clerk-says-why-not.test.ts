@@ -18,7 +18,6 @@ import { advanceCore } from "../../../src/core2/life";
 import {
   checkEligibility,
   fileCandidacy,
-  filingOfficeFor,
   openContests,
   playerContests,
 } from "../../../src/core2/modules/elections";

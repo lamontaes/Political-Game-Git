@@ -5,8 +5,8 @@
  * they may enter and plays to election day through the bench player. The
  * morning offers a canvass and the choice to vote; staying home casts no
  * ballot; that night the returns come in place by place to the call, citing
- * the count's record; and the scene that follows (a concession call or the
- * victory night) writes the player's reply as a record.
+ * the count's record; and a scene (a concession call or the victory night)
+ * is staged after it.
  * Seed from GOLDEN_PATH_SEED (random when unset), printed with the place.
  */
 import { randomBytes } from "node:crypto";
@@ -26,19 +26,17 @@ import { ballotOf, pollingPlaceOf } from "../../../src/core2/modules/voting";
 import { coreAPI } from "../../../src/core2/state";
 import { campaignDay } from "../../../src/bench/campaign";
 import {
-  canvassedLine,
+  canvassedRows,
   electionDay,
   electionNight,
-  stayedHomeLine,
 } from "../../../src/bench/election-night";
 import { fileForOffice } from "../../../src/bench/government";
 import { BenchPlayer } from "../../../src/bench/player";
-import { storyReply } from "../../../src/bench/story";
 import { buildBenchWorld } from "../../../src/bench/world";
 
 const seed = process.env.GOLDEN_PATH_SEED || randomBytes(8).toString("hex");
 
-it("election morning offers a canvass and the vote, staying home casts nothing, and the night's returns end in a scene that writes back", () => {
+it("election morning offers a canvass and the vote, staying home casts nothing, and the night's returns end in a scene", () => {
   const tried: string[] = [];
   for (let draw = 0; draw < 8; draw += 1) {
     const place = drawPlace(`${seed}:${draw}`, "election-day");
@@ -138,34 +136,13 @@ it("election morning offers a canvass and the vote, staying home casts nothing, 
       day.lines.some((line) => line.sourceRecordIds.includes(filed.id)),
       `${where}: the morning cites ${filed.id}`,
     ).toBe(true);
-    // The morning says where the voter votes, from the voting engine's
-    // polling place record: its building by name, the precinct where the town
-    // has several, and one of the people working it.
+    // The day is spent at the building the voting engine's polling place record names.
     expect(visit.pollingPlaceId, `${where}: a polling place`).toBeTruthy();
     const polls = pollingPlaceOf(api, playerId!, visit.record.electionDate)!;
     const building = core.organizations.get(polls.buildingId as EntityId);
-    if (building) {
-      const where_ = day.lines.find((line) =>
-        line.text.includes(building.name),
-      );
-      expect(
-        where_,
-        `${where}: the morning names ${building.name}`,
-      ).toBeTruthy();
-      expect(where_!.sourceRecordIds, where).toContain(polls.id);
-    }
-    if (polls.precincts > 1)
-      expect(
-        day.lines.some((line) =>
-          line.text.includes(`precinct ${polls.precinct}`),
-        ),
-        `${where}: the morning names precinct ${polls.precinct}`,
-      ).toBe(true);
-    console.log(
-      `election-day: polling place ${polls.id} (precinct ${polls.precinct} of ${polls.precincts}), "${day.lines.map((l) => l.text).join(" ")}"`,
-    );
+    if (building) expect(day.where, where).toBe(building.name);
     expect(day.canvass, `${where}: a candidate canvasses`).not.toBeNull();
-    expect(day.ask.length, where).toBeGreaterThan(0);
+    expect(day.away, where).toBe(false);
     // The same morning for the same person with no polling visit (they live outside the town
     // the count reads): nothing is asked, and the day goes on to the count.
     const away = electionDay(
@@ -176,35 +153,20 @@ it("election morning offers a canvass and the vote, staying home casts nothing, 
       visit.record.electionDate,
     );
     expect(away.away, where).toBe(true);
-    expect(
-      away.ask,
-      `${where}: a vote is offered to someone who cannot vote`,
-    ).toEqual([]);
     const canvass = campaignDay(core, playerId!, {
       filingId: day.canvass!.filingId,
       kind: "canvass",
     });
-    const canvassed = canvassedLine(
-      core,
-      playerId!,
-      visit.record.electionDate,
-      day.canvass!.filingId,
-      canvass,
-    );
-    expect(canvassed?.text, where).toBeTruthy();
-    console.log(
-      `election-day: morning "${day.lines.map((l) => l.text).join(" ")}" / canvass "${canvassed?.text}" (${canvass.doorsKnocked} doors) / ask "${day.ask[0]?.text}"`,
-    );
+    expect(
+      canvassedRows(canvass).map((row) => row.value),
+      where,
+    ).toEqual([
+      canvass.doorsKnocked.toLocaleString("en-US"),
+      canvass.reached.toLocaleString("en-US"),
+    ]);
 
     // Staying home: no ballot cast for the player.
-    const home = stayedHomeLine(
-      core,
-      playerId!,
-      visit.record.electionDate,
-      visit.record.contestIds,
-    );
     player.leavePolls();
-    expect(home?.text, where).toBeTruthy();
     // Leaving the polls begins election day, unless a scene that morning holds
     // the clock first: a Day then lands on it. A Day pressed once it has begun
     // would end on that night's returns, and the Week below would be the next
@@ -245,16 +207,19 @@ it("election morning offers a canvass and the vote, staying home casts nothing, 
     expect(core.durableLog.has(night!.recordId as EntityId), where).toBe(true);
     expect(night!.steps.length, where).toBeGreaterThanOrEqual(2);
     const call = night!.steps.at(-1)!;
+    // The call carries the count's own totals: every candidate, none below their last board.
+    const before = night!.steps.at(-2)!;
+    for (const row of call.totals)
+      expect(
+        row.votes,
+        `${where}: ${row.name} at the call`,
+      ).toBeGreaterThanOrEqual(
+        before.totals.find((other) => other.name === row.name)!.votes,
+      );
     expect(
-      call.lines.some((line) => line.sourceRecordIds.includes(night!.recordId)),
-      `${where}: the call cites ${night!.recordId}`,
-    ).toBe(true);
-    console.log(
-      `election-day: night ${night!.steps.length} steps; ${night!.steps
-        .flatMap((s) => s.lines.map((l) => l.text))
-        .slice(0, 4)
-        .join(" / ")} … ${call.lines.map((l) => l.text).join(" ")}`,
-    );
+      call.rows.length,
+      `${where}: the call names who won`,
+    ).toBeGreaterThan(0);
 
     // The scene after the call: a concession call or the victory night.
     const scene = director!.ledger.people
@@ -268,10 +233,8 @@ it("election morning offers a canvass and the vote, staying home casts nothing, 
         ),
       );
     expect(scene, `${where}: a concession or victory scene`).toBeDefined();
-    const reply = storyReply(core, director!, playerId!, scene!.momentId, [0]);
-    expect(core.durableLog.has(reply.recordId as EntityId), where).toBe(true);
     console.log(
-      `election-day: ${night!.mine?.won ? "won" : "lost"}; scene ${scene!.bindings[0]!.typeKey} reply ${reply.recordId}`,
+      `election-day: ${night!.mine?.won ? "won" : "lost"}; scene ${scene!.bindings[0]!.typeKey}`,
     );
     return;
   }

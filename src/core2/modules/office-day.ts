@@ -167,7 +167,7 @@ export interface MeetingRow {
   readonly audience?: string;
   /**
    * People who said they would come to this meeting with the player (a
-   * friend's ask, src/director/promises.ts): they are there at its hour,
+   * friend's promise): they are there at its hour,
    * whether or not the player comes, and the public-meeting record names them.
    */
   readonly with?: readonly string[];

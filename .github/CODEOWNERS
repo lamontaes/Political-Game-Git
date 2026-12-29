@@ -235,7 +235,6 @@
 /tests/src/core2/empty-race.test.ts @lamontaes
 /tests/src/core2/exit-poll-counted.test.ts @lamontaes
 /tests/src/core2/federal-office-age.test.ts @lamontaes
-/tests/src/core2/filing-clerk-post.test.ts @lamontaes
 /tests/src/core2/filing-label-follows-the-views.test.ts @lamontaes
 /tests/src/core2/filing-rule-office.test.ts @lamontaes
 /tests/src/core2/filing-window.test.ts @lamontaes
@@ -1528,7 +1527,6 @@
 # The story director (director)
 /src/director/** @lamontaes
 /tests/src/director/** @lamontaes
-/tests/src/core2/speech-afterward-pledge.test.ts @lamontaes
 
 # The English engine (english)
 /src/english/** @lamontaes

@@ -8,7 +8,6 @@ import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import {
   ELECTIONS_MODULE_ID,
-  filingOfficeFor,
   filingRequirements,
   openContests,
   type ContestRow,

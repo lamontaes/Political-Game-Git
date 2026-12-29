@@ -78,7 +78,6 @@ export function meetOverTalk(
 /** A story the player reads in which someone took a public stand tells them where that someone stands (view-learned.ts). */
 export const beliefsModule: CoreModule = {
   id: "beliefs",
-  state: { schemaVersion: P.one, tables: {} },
   onStoryHeard(api, personId, story) {
     learnFromStory(api, personId as PersonId, story as Story);
   },

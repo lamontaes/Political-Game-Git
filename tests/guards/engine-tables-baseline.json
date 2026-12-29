@@ -48,10 +48,6 @@
     "src/bench/map.ts": {
       "elections": 1
     },
-    "src/bench/printed-words.ts": {
-      "dynamic": 1,
-      "jobs-businesses": 1
-    },
     "src/bench/reached.ts": {
       "elections": 2,
       "news": 1
@@ -207,24 +203,12 @@
     "src/director/arc-variant.ts": {
       "dynamic": 3
     },
-    "src/director/bring-it-up.ts": {
-      "elections": 1
-    },
-    "src/director/cause-facts.ts": {
-      "elections": 2,
-      "offices": 2
-    },
     "src/director/circumstance.ts": {
       "news": 1
     },
     "src/director/civic-roles.ts": {
       "elections": 2,
       "news": 1
-    },
-    "src/director/constituent-help-facts.ts": {
-      "governing": 1,
-      "homes": 1,
-      "jobs-businesses": 1
     },
     "src/director/conversation.ts": {
       "bodies": 1,
@@ -234,40 +218,14 @@
       "news": 1,
       "offices": 2
     },
-    "src/director/custody-facts.ts": {
-      "justice": 2
-    },
-    "src/director/door-facts.ts": {
-      "elections": 1
-    },
     "src/director/doors.ts": {
       "elections": 2
     },
     "src/director/family-stake.ts": {
       "elections": 1
     },
-    "src/director/journal.ts": {
-      "bodies": 1,
-      "offices": 2
-    },
-    "src/director/law-names.ts": {
-      "bodies": 1,
-      "laws": 2
-    },
     "src/director/life-news.ts": {
       "jobs-businesses": 1
-    },
-    "src/director/local-speeches.ts": {
-      "elections": 1
-    },
-    "src/director/purpose-scene.ts": {
-      "bodies": 3,
-      "budgets": 1,
-      "elections": 9,
-      "jobs-businesses": 1,
-      "laws": 1,
-      "news": 2,
-      "offices": 1
     },
     "src/director/race-turnout-facts.ts": {
       "elections": 1
@@ -275,17 +233,10 @@
     "src/director/school.ts": {
       "people": 1
     },
-    "src/director/sitting-ties.ts": {
-      "elections": 1,
-      "offices": 1
-    },
     "src/director/speech-outline.ts": {
       "jobs-businesses": 2,
       "laws": 2,
       "offices": 5
-    },
-    "src/director/veto-talk.ts": {
-      "governing": 2
     },
     "src/director/who-they-are.ts": {
       "governing": 1,

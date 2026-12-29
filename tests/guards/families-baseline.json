@@ -4,7 +4,6 @@
     "src/bench/campaign.ts": 1,
     "src/bench/card.ts": 1,
     "src/bench/dev-mode.ts": 3,
-    "src/bench/printed-words.ts": 1,
     "src/bench/race-words.ts": 1,
     "src/bench/words.ts": 1,
     "src/bench/world.ts": 8,
@@ -43,9 +42,6 @@
     "src/core2/world-transfer.ts": 1,
     "src/director/conversation.ts": 1,
     "src/director/ledger.ts": 2,
-    "src/director/opening-story.ts": 2,
-    "src/english/mined/conversation-bank.ts": 1,
-    "src/english/mined/journal-bank.ts": 1,
-    "src/english/mined/scene-bank.ts": 2
+    "src/director/opening-story.ts": 2
   }
 }

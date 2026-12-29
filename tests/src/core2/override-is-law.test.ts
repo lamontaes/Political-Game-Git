@@ -41,7 +41,6 @@ import { townSeats, vacateSeat } from "../../../src/core2/modules/offices";
 import { coreAPI } from "../../../src/core2/state";
 import type { CoreState } from "../../../src/core2/types";
 import { minimumWageExempt } from "../../../src/core2/wage-floor";
-import { voteStandFacts } from "../../../src/director/vote-stand-facts";
 import { playDays } from "../../support/office-play";
 
 const seed =

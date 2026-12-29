@@ -18,7 +18,6 @@ import {
   ordersView,
 } from "../../../src/bench/office";
 import { postStanding } from "../../../src/core2/modules/serve-asks";
-import type { PersonId } from "../../../src/core2/types";
 import { BenchPlayer } from "../../../src/bench/player";
 import { buildBenchWorld } from "../../../src/bench/world";
 

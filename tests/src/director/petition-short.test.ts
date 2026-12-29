@@ -26,19 +26,11 @@ import { expect, it } from "vitest";
 import { fileForOffice, governmentView } from "../../../src/bench/government";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
-import { campaignParameter } from "../../../src/core2/campaign-data";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { advanceToRaceFiling } from "../../support/gov-test-clock";
-import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
-import { advanceCore } from "../../../src/core2/life";
-import {
-  PETITION_SHORT_EVENT,
-  petitionShiftYield,
-  signaturesToGather,
-} from "../../../src/core2/modules/campaigns";
+import { PETITION_SHORT_EVENT } from "../../../src/core2/modules/campaigns";
 import {
   ELECTIONS_MODULE_ID,
-  petitionOf,
   type ContestRow,
   type FilingRow,
 } from "../../../src/core2/modules/elections";
@@ -46,12 +38,6 @@ import { coreAPI } from "../../../src/core2/state";
 import type { PersonId } from "../../../src/core2/types";
 import controls from "../../../src/bench/data/controls.json" with { type: "json" };
 import { DevMode } from "../../../src/bench/dev-mode";
-import {
-  purposeScene,
-  replyInScene,
-} from "../../../src/director/purpose-scene";
-import { composeScene } from "../../../src/director/scene";
-import type { TreeNode } from "../../../src/director/scene-talk";
 
 const PLACE = "3972242";
 const SEED = "scan-3";
@@ -119,128 +105,6 @@ function filer(seed: string = SEED, helped = false) {
 }
 
 const toldId = (filingId: string) => `${PETITION_SHORT_EVENT}:${filingId}`;
-
-/** Lines under a node, with the reply that led to each. */
-function lines(node: TreeNode | null, path: string[], out: string[]): void {
-  if (!node) return;
-  for (const line of node.lines)
-    out.push(`${path.join(" > ")} => ${line.text}`);
-  if (node.end?.close)
-    out.push(`${path.join(" > ")} => ${node.end.close.text}`);
-  for (const reply of node.replies) {
-    out.push(`${path.join(" > ")} ? ${reply.line.text}`);
-    lines(reply.next, [...path, `"${reply.line.text}"`], out);
-  }
-}
-
-type Case = ReturnType<typeof filer>;
-
-/**
- * Plays days until the record is written, or the deadline passes. A player
- * with `helped` says yes to the offers of help that come (the game's own
- * manager-offer and offer-help scenes), as a player who wants a helper would;
- * the others leave every offer unanswered.
- */
-function playToTold(world: Case): string | undefined {
-  const { core, api, director, me, filing } = world;
-  const petition = petitionOf(api, filing.id)!;
-  const answered = new Set<string>();
-  while (core.date <= petition.due && !core.durableLog.has(toldId(filing.id))) {
-    advanceCore(core, addDays(makeIsoDate(core.date), 1));
-    if (!world.helped) continue;
-    const book = director.ledger.people.get(me)!;
-    for (const entry of book.schedule)
-      for (const binding of entry.bindings) {
-        if (!["manager-offer", "offer-help"].includes(binding.typeKey))
-          continue;
-        const key = `${entry.momentId}:${binding.typeKey}`;
-        if (answered.has(key)) continue;
-        const result = purposeScene(core, director, me, entry, {
-          typeKey: binding.typeKey,
-        });
-        if (result?.kind !== "composed") continue;
-        const yes = result.scene.talk.tree.replies.findIndex(
-          (r) => r.line.move === "agree",
-        );
-        if (yes < 0) continue;
-        answered.add(key);
-        const said = result.scene.talk.tree.replies[yes]!;
-        write(
-          `Played ask on ${core.date} (${binding.typeKey}): ${core.people.get(result.scene.askerId)!.givenName} offers. Opener: ${result.scene.talk.state.text}\nYou say: "${said.line.text}" => ${said.next?.lines.map((l) => l.text).join(" ") ?? ""}\n`,
-        );
-        replyInScene(core, director, me, entry, [yes], {
-          typeKey: binding.typeKey,
-        });
-      }
-  }
-  return core.durableLog.has(toldId(filing.id)) ? core.date : undefined;
-}
-
-function stagedEntry(world: Case) {
-  const { director, me } = world;
-  const book = director.ledger.people.get(me)!;
-  return book.schedule.find((entry) => {
-    const moment = book.momentsById.get(entry.momentId);
-    return (
-      moment &&
-      entry.bindings.some((b) => b.typeKey === "petition-short") &&
-      moment.causeId === toldId(world.filing.id)
-    );
-  });
-}
-
-/** Tells the player, writes the arithmetic and the whole talk to the played file, returns the composed scene. */
-function told(world: Case, label: string, seed: string = SEED) {
-  const { core, api, director, me, filing } = world;
-  const petition = petitionOf(api, filing.id)!;
-  const gather = signaturesToGather(api, filing.id);
-  const day = playToTold(world);
-  expect(day, `${PLACE} ${seed} ${label}: told as short`).toBeDefined();
-  const record = core.durableLog.get(toldId(filing.id))!;
-  const f = record.facts as Readonly<Record<string, string>>;
-  expect(f.tellerKind, `${seed} ${label}: told by`).toBe(
-    world.helped ? "helper" : "clerk",
-  );
-  write(
-    `## ${label}: ${PLACE} ${seed}, needed ${petition.needed}, a campaign gathers ${gather}, due ${petition.due}. A canvass shift adds ${petitionShiftYield()} (${campaignParameter("playerCanvassHours")} hours x ${campaignParameter("doorsPerCanvasserHour")} doors an hour x ${campaignParameter("petitionSignOpenness")} sign).\nTold on ${day} by ${f.tellerKind} ${f.tellerId}: ${f.signed} signed of ${f.gathers}, ${f.daysLeft} days left, the days after the next turn can add ${f.canAddAfterNextTurn} against a gap of ${Number(f.gathers) - Number(f.signed)}.\n`,
-  );
-  const entry = stagedEntry(world);
-  if (!entry) {
-    const book = director.ledger.people.get(me)!;
-    const mine = book.schedule.filter(
-      (e) => book.momentsById.get(e.momentId)?.causeId === toldId(filing.id),
-    );
-    throw new Error(
-      `${label}: not staged; entries ${JSON.stringify(mine.map((e) => ({ outcome: e.outcome, coverage: e.coverage, closed: e.closed, heldBack: e.heldBack, bindings: e.bindings.map((b) => b.typeKey) })))}; moments ${book.moments.filter((m) => m.causeId === toldId(filing.id)).length}`,
-    );
-  }
-  const result = purposeScene(core, director, me, entry!, {
-    typeKey: "petition-short",
-  });
-  expect(result?.kind, result?.kind === "skipped" ? result.reason : "").toBe(
-    "composed",
-  );
-  if (result?.kind !== "composed") throw new Error("not composed");
-  const staged = composeScene(core, director, me, entry);
-  write(
-    `Lead (${staged?.setting.kind}): ${staged?.narration.map((line) => line.text).join(" ") || "(none)"}`,
-  );
-  const all: string[] = [];
-  lines(result.scene.talk.tree, [], all);
-  write(
-    `Narration: ${result.scene.talk.narration.map((line) => line.text).join(" ") || "(none)"}\nOpener: ${result.scene.talk.state.text}\n\n${all.join("\n")}\n`,
-  );
-  return { entry: entry!, scene: result.scene, record, day: day! };
-}
-
-/**
- * Seed scan-1 of this town is a world where a volunteer fills the petition on their own
- * (found by a script outside the test: of scan-1 to scan-16, 10 are filled by volunteers and
- * 6 told short on Train a2cbd213, 9 and 7 on f26c10de, 10 and 6 on b6c9feab21, so the rate
- * held and only the seed moved). It was scan-25 until the Train's opening-savings folds moved
- * who volunteers in that world; the petition is on pace by play, with nothing written by the test.
- */
-const ON_PACE_SEED = "scan-1";
 
 it("dev mode brings on the offer and traces what the engine read", () => {
   const { core, director, filing } = filer();

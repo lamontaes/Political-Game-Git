@@ -14,7 +14,6 @@
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
-import { storyReply, storyScene } from "../../../src/bench/story";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { billCatalog, provisionFor } from "../../../src/core2/bill-catalog";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
@@ -28,7 +27,6 @@ import {
   memberKey,
   members,
   scheduleVote,
-  votesOn,
 } from "../../../src/core2/modules/legislature";
 import { townSeats } from "../../../src/core2/modules/offices";
 import { coreAPI, fillInPerson } from "../../../src/core2/state";
@@ -37,9 +35,8 @@ import type { CoreEventInput, PersonId } from "../../../src/core2/types";
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 /** Places drawn at most: a small town has no body of three held seats, so the search is wide. */
 const DRAWS = 24;
-const MOST_TURNS = 12;
 
-it(`a sponsor's two asks on one evening, written by the engine, play in one stop and reach their roll calls (seed ${seed})`, () => {
+it(`a sponsor's two asks on one evening, written by the engine, come in one stop (seed ${seed})`, () => {
   setBookkeeping(false);
   const tried: string[] = [];
   for (let draw = 0; draw < DRAWS; draw += 1) {
@@ -138,66 +135,25 @@ it(`a sponsor's two asks on one evening, written by the engine, play in one stop
         list.some((ask) => row.momentId.includes(ask.id)),
     );
     expect(entry, `${where}: no stop for the asks on ${eve}`).toBeTruthy();
-    const played: { unit: string; causeId: string; replyId: string }[] = [];
-    for (let turn = 0; turn < MOST_TURNS; turn += 1) {
-      const shown = storyScene(
-        core,
-        director,
-        player as PersonId,
-        entry!.momentId,
-        20 * 60,
-      );
-      const unit = shown.talk?.typeKey;
-      if (!unit || played.some((row) => row.unit === unit)) break;
-      const agree = shown.talk!.tree.replies.findIndex(
-        (reply: { line: { move: string } }) => reply.line.move === "agree",
-      );
-      const kept = storyReply(
-        core,
-        director,
-        player as PersonId,
-        entry!.momentId,
-        [Math.max(0, agree)],
-        { typeKey: unit },
-      );
-      const record = core.durableLog.get(kept.recordId)!;
-      played.push({
-        unit,
-        causeId: String(record.facts?.causeId),
-        replyId: kept.recordId,
-      });
-    }
-    // One stop, each bill answered on its own record.
+    // One stop for both, each bill bound to it on its own record.
+    const stops = book.schedule.filter(
+      (row) =>
+        row.outcome !== "journal-line" &&
+        list.some((ask) => row.momentId.includes(ask.id)) &&
+        row.bindings.length,
+    );
+    expect(stops.length, where).toBe(1);
     expect(
-      played.map((row) => row.causeId).sort(),
-      `${where}: ${played.map((row) => row.unit).join(", ")}`,
+      [
+        book.momentsById.get(stops[0]!.momentId)!.causeId,
+        ...stops[0]!.bindings.flatMap((row) =>
+          (row.joined ?? []).map((joined) => joined.causeId),
+        ),
+      ].sort(),
+      where,
     ).toEqual(list.map((ask) => ask.id).sort());
-    // Each bill's roll call reads the answer given about it.
-    advanceCore(core, sitting);
-    const rolls: string[] = [];
-    for (const ask of list) {
-      const billId = String(ask.facts!.billId);
-      const vote = votesOn(api, billId).find(
-        (v) => v.memberId === player && !(v as { override?: boolean }).override,
-      );
-      expect(
-        vote,
-        `${where}: ${billId} has no roll call for the player`,
-      ).toBeTruthy();
-      const reply = played.find((row) => row.causeId === ask.id)!;
-      const move = String(core.durableLog.get(reply.replyId)!.facts?.move);
-      if (move === "agree") {
-        expect(vote!.vote, `${where}: ${billId}`).toBe("yes");
-        expect(vote!.position.replyIds, `${where}: ${billId}`).toContain(
-          reply.replyId,
-        );
-      }
-      rolls.push(
-        `${billId}: answered ${move} (${reply.replyId}), at the roll ${vote!.vote}`,
-      );
-    }
     process.stdout.write(
-      `ONE EVENING STAGED ${where}\n  ${eve}: ${sponsor} asks ${player} about ${list.length} bills in one stop ${entry!.momentId}\n  played ${played.map((row) => row.unit).join(" then ")}\n  ${rolls.join("\n  ")}${tried.length ? `\n  passed over: ${tried.join("; ")}` : ""}\n`,
+      `ONE EVENING STAGED ${where}\n  ${eve}: ${sponsor} asks ${player} about ${list.length} bills in one stop ${entry!.momentId}${tried.length ? `\n  passed over: ${tried.join("; ")}` : ""}\n`,
     );
     return;
   }

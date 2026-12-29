@@ -6,8 +6,6 @@ import { gameStartDate } from "../../../src/core2/game-start";
 import { ageOnDate, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { coreAPI } from "../../../src/core2/state";
 import type { CoreState, PersonId } from "../../../src/core2/types";
-import sceneBank from "../../../data/english/parts/scene-talk.json" with { type: "json" };
-import { purposeScene } from "../../../src/director/purpose-scene";
 import { DevMode } from "../../../src/bench/dev-mode";
 import { BenchPlayer } from "../../../src/bench/player";
 import { buildBenchWorld, NoPlayerHereError } from "../../../src/bench/world";

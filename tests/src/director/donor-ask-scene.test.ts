@@ -28,7 +28,6 @@ import { filingClerkFor } from "../../../src/core2/modules/filing-clerk";
 import { lawChain } from "../../../src/core2/modules/laws";
 import { coreAPI } from "../../../src/core2/state";
 import type { PersonId } from "../../../src/core2/types";
-import { purposeScene } from "../../../src/director/purpose-scene";
 
 // A campaign's gift from someone else is a public record (campaign-gift,
 // naming the candidate and the donor, the amount, its share of what others

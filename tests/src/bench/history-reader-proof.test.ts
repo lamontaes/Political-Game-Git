@@ -23,7 +23,6 @@ import {
   type HistoryScope,
 } from "../../../src/core2/past";
 import type { CoreState, PersonId } from "../../../src/core2/types";
-import { openConversation } from "../../../src/director/conversation";
 import { coreAPI } from "../../../src/core2/state";
 import { LAW_ENACTED } from "../../../src/core2/modules/laws";
 import { BILL_INTRODUCED } from "../../../src/core2/modules/legislature";
@@ -39,8 +38,6 @@ import {
 import { heardItems } from "../../../src/bench/calendar";
 import { knownCard } from "../../../src/bench/card";
 import { nationStories } from "../../../src/bench/nation-news";
-import { openingArrivalMinute } from "../../../src/director/opening-evening";
-import { roomIds } from "../../../src/bench/scene";
 import { BenchPlayer } from "../../../src/bench/player";
 
 // The owner, Nov 25: "THE JOURNAL, DIRECTOR, PERSON CARDS, ETC ALL PULL FROM

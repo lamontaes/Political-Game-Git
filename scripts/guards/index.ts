@@ -149,13 +149,6 @@ export const GUARDS: readonly Guard[] = [
     command: vitest("tests/guards/test-in-a-shard.test.ts"),
   },
   {
-    id: "bring-it-up-lean",
-    rule: "A race's result brought up in talk is read on one path, and a line that claims a ballot or a shared side plays only where that path sets the fact; no line says a figure, a place or a first name.",
-    readMore:
-      "tests/guards/bring-it-up-lean.test.ts, its header; src/director/bring-it-up.ts",
-    command: vitest("tests/guards/bring-it-up-lean.test.ts"),
-  },
-  {
     id: "day-zero",
     rule: "Day one in motion: the day-zero file is well formed, its known-red list only shrinks, and every module has answered what its records hold on day zero.",
     readMore: "skill simulation; src/core2/data/opening/day-zero.json",
