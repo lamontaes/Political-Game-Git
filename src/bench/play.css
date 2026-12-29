@@ -142,6 +142,7 @@
   --side-glow-far: rgba(240, 205, 135, 0.06);
   --side-light: rgba(250, 215, 150, 0.55);
   --side-tip: rgba(18, 17, 15, 0.95);
+  --clock-key: rgba(214, 190, 140, 0.17);
   /* The menu, the clock bar and a page sit together, centered on a wide window. */
   --side-left: max(16px, calc((var(--vw) - 1408px) / 2));
   --page-left: calc(var(--side-left) + var(--side-width) + 12px);
@@ -7984,12 +7985,53 @@ body.less-motion *::after {
   right: auto !important;
   top: 10px !important;
   transform: none !important;
-  max-height: calc(var(--vh) - 100px) !important;
+  max-height: calc(var(--vh) - 94px) !important;
 }
 #game.in-play #sheet:not(.options-sheet, .fits) {
-  bottom: 90px;
+  bottom: 84px;
   width: min(1312px, calc(var(--vw) - var(--page-left) - 16px));
 }
 #game.in-play #sheet.fits:not(.options-sheet) {
   max-width: min(1312px, calc(var(--vw) - var(--page-left) - 16px));
+}
+
+/* The clock bar is one line (drawing of Dec 29): the town, the date and time, then the buttons.
+   In a talk it stays in two lines at the top left, the place over the time (the talk block). */
+#game.in-play:not(:has(#talk:not([hidden]))) #card {
+  flex-wrap: wrap;
+  gap: 18px;
+  min-height: 46px;
+  padding: 4px 14px 4px 20px;
+}
+#card-town {
+  margin: 0;
+  font: 500 var(--t-read) / 1.25 var(--ui);
+  color: var(--cream);
+  white-space: nowrap;
+}
+#game:has(#talk:not([hidden])) #card-town,
+#game:has(#talk:not([hidden])) .clock-join,
+#game.in-play:not(:has(#talk:not([hidden]))) #card-clock br {
+  display: none;
+}
+#game.in-play:not(:has(#talk:not([hidden]))) #card-clock {
+  /* Room for the longest date, so the buttons stay put as the days pass. */
+  flex: 0 0 auto;
+  min-width: 19em;
+  padding: 0;
+  color: var(--gold);
+}
+#game.in-play:not(:has(#talk:not([hidden]))) #card .time {
+  padding: 0;
+}
+#game.in-play:not(:has(#talk:not([hidden]))) #card .time .action {
+  margin-right: 8px;
+}
+#game.in-play:not(:has(#talk:not([hidden]))) #card .time .action:last-child {
+  margin-right: 0;
+}
+/* The drawn keys are faint, cream on a light wash; the pointer lights them like any button. */
+#game.in-play:not(:has(#talk:not([hidden]))) #card .time .action:not(:hover) {
+  background: var(--clock-key);
+  color: var(--cream);
 }
