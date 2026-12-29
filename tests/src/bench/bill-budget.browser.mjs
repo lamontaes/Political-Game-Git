@@ -1,6 +1,6 @@
 /* global process, URL, console, document, fetch */
 // The governor's state budget (legislation, Nov 8): the player steps in as the governor, the day the budget
-// is due opens the Budgets screen on the state's books, a line is raised there, closing it brings the
+// is due puts the state's budget on the table, a card is raised there, leaving the table brings the
 // question, and sending the budget closes the panel.
 // BENCH_SEED and BENCH_PLACEKEY replay a world; SHOTS_DIR saves the screen.
 // Run against a fresh bench: node tests/src/bench/bill-budget.browser.mjs
@@ -96,8 +96,8 @@ try {
   // Play days until the evening before a floor day holds the player for a bill.
   let held = false;
   for (let day = 0; day < 400 && !held; day += 1) {
-    // The budget's day opens the Budgets screen on its own.
-    if (await visible("sheet")) {
+    // The budget's day puts the budget on the table on its own.
+    if (await visible("budget-table")) {
       held = true;
       break;
     }
@@ -190,13 +190,14 @@ try {
   }
   assert.ok(held, "the state budget held the governor within 400 days");
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/budget.png` });
-  // Raise the open line, see the change on the page, then close the books.
-  const raise = page.locator('#sheet button[aria-label^="Increase"]').first();
-  assert.ok(await raise.count(), "the books open on lines that can be raised");
-  await raise.click();
-  await page.locator("#sheet", { hasText: /My change\s*\+\$/ }).waitFor();
+  // Raise a card by an amount, see it struck through and written anew, then leave the table.
+  await page.locator(".bt-card").first().click();
+  await page.locator('[data-testid="bt-field"]').fill("1 million");
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/budget-raised.png` });
-  await page.locator('[data-testid="sheet-close"]').click();
+  await page.locator('[data-testid="bt-write"]').click();
+  await page.locator(".bt-card .bt-amount s").first().waitFor();
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/budget-written.png` });
+  await page.locator('[data-testid="bt-leave"]').click();
   const send = page.locator("#desk-items .action", {
     hasText: /^Send the budget$/,
   });
