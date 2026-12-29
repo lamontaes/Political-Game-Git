@@ -1,4 +1,5 @@
 import { yesLevels } from "../core2/modules/laws-reads";
+import { servingOffices } from "./card";
 import { policySeriesAtLevel } from "../core2/policy-answers";
 import { drawing, townArt } from "./placement";
 import { coreAPI } from "../core2/state";
@@ -1025,13 +1026,21 @@ export function bodyMembers(
   watching = false,
 ) {
   const body = roomBody(core, personId, officeId, watching);
-  return (body?.members ?? []).map((m) => ({
-    key: m.key,
-    name: m.name,
-    party: m.party ?? null,
-    you: m.you,
-    face: faceOf(core, m.key.replace(/^official:/, ""), place),
-  }));
+  return (body?.members ?? []).map((m) => {
+    const id = m.key.replace(/^official:/, "");
+    return {
+      key: m.key,
+      name: m.name,
+      // The name under a face, as the drawing puts it: the family name.
+      short: core.people.get(id as never)?.familyName ?? null,
+      // Every member is named by the office they hold, not only those the
+      // room's strip of faces had space for.
+      title: servingOffices(core, id)[0] ?? null,
+      party: m.party ?? null,
+      you: m.you,
+      face: faceOf(core, id, place),
+    };
+  });
 }
 
 /**

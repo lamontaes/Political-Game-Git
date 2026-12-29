@@ -238,9 +238,9 @@ export function meetingSceneView(
         ),
         // A resident has no vote and cannot adjourn.
         seated: !watching,
-        // A resident reads the body by its own name, as the Calendar says it
+        // The room is named for the body, as the Calendar says it
         // (the seat's title names one member, not the body).
-        ...(watching ? { title: bodyName } : {}),
+        ...(bodyName ? { title: bodyName } : {}),
       };
     })(),
   };

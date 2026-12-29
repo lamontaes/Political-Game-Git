@@ -5721,6 +5721,12 @@
       "now": "data/english/inaugural.json",
       "when": "2026-12-23",
       "why": "The President's opening speech is written whole; its one-line pieces are gone."
+    },
+    {
+      "old": "src/bench/ui/people-screen.mjs",
+      "now": "src/bench/ui/people-map.mjs",
+      "when": "2026-12-29",
+      "why": "People is a map of everyone you know, not a list beside a card."
     }
   ]
 }
