@@ -1,5 +1,4 @@
 import { expect, it } from "vitest";
-import { wordPrintedStory } from "../../../../src/bench/archive-words";
 import { buildBenchWorld } from "../../../../src/bench/world";
 import { drawPlace } from "../../../../scripts/core2-year/place";
 import { setBookkeeping } from "../../../../src/core2/bookkeeping";
@@ -125,14 +124,6 @@ it("a protest whose people decide to found a group becomes one that the interest
       1,
     );
     expect(monthsToFound, `${where}: months to found`).toBeLessThanOrEqual(6);
-    const worded = wordPrintedStory(core, {
-      id: `printed:test:${record.id}`,
-      kind: "press.printed",
-      date: record.date,
-      topic: record.topic,
-      facts: { sourceRecordId: record.id },
-    } as never);
-    expect(worded, `${where}: the movement is worded`).toBeTruthy();
     process.stdout.write(
       `  ${group.id} founded after ${monthsToFound} months (${group.memberPersonIds!.length} members, organizer ${group.lobbyistId}): ${worded!.headline} / ${worded!.lede}\n`,
     );

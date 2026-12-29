@@ -20,7 +20,6 @@ import { preStartWindow, runPreStart } from "../core2/pre-start";
 import { warmUpOpening } from "../core2/player-warm-up";
 import { defaultPreStart } from "../core2/saves";
 import { createDirector, type Director } from "../director/ledger";
-import { wordPrintedStory } from "./archive-words";
 import {
   CLIMATE_MODULE,
   WORLD_MODULES,
@@ -722,11 +721,8 @@ function* benchWorldStages(
     );
   yield "core";
   options.onOpening?.(opening);
-  // A talk at home can raise a printed story by its headline, in the words
-  // the paper's own screen prints it with.
   const director = createDirector({
     watch: [],
-    storyWords: wordPrintedStory,
     // A purpose stop opens only when its talk can be worded, as play words it.
     purposeWords: (state, self, personId, entry, { moment, keep }) => {
       const scene = purposeScene(state, self, personId, entry, {

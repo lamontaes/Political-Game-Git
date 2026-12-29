@@ -5,12 +5,8 @@ import {
   ordersDecide,
   ordersView,
 } from "../../../src/bench/office";
-import { personName } from "../../../src/bench/legislature";
-import { wordPrintedStory } from "../../../src/bench/archive-words";
 import { BenchPlayer } from "../../../src/bench/player";
 import { buildBenchWorld } from "../../../src/bench/world";
-import headlines from "../../../data/english/parts/headlines.json" with { type: "json" };
-import news from "../../../data/english/parts/news.json" with { type: "json" };
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { storyPass, storyScene } from "../../../src/bench/story";
@@ -43,28 +39,6 @@ import {
   purposeScene,
   replyInScene,
 } from "../../../src/director/purpose-scene";
-
-// The governor's briefing room (owner, Oct 14: the engine never declares for the player; Nov 15
-// build-out step 8). A disaster record lands in the state of a governor the player plays: the
-// executive engine keeps the offer and writes the emergency-offered record, the director stages the
-// emergency-briefing scene from it with the heads of the departments the disaster touches in the
-// room, and the player's answer in the scene is read by the executive engine (the same declaration
-// the engine writes for any other governor). Draw and wait: a place from all 56 whose county's
-// exposure builds a disaster that begins within the world's first four weeks, under a governor with
-// the emergency power. The disaster is the disasters engine's own, reached by playing the days to it.
-/** Every wording a word list holds for an emergency that ran out, filled with who and what it was about. */
-const lapsedWordings = (
-  bank: { parts: readonly unknown[] },
-  choice: string,
-  said: Readonly<Record<string, string>>,
-) =>
-  (bank.parts as { text: string; uses?: { move: string; choice: string }[] }[])
-    .filter((part) =>
-      part.uses?.some(
-        (use) => use.move === "emergency-lapsed" && use.choice === choice,
-      ),
-    )
-    .map((part) => part.text.replace(/\{(\w+)\}/g, (_, slot) => said[slot]!));
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(16).toString("hex");
 const MONTHS = 2;
@@ -396,32 +370,6 @@ describe(`the governor's briefing room (seed ${seed})`, () => {
     expect(lapsed?.publicRecord, where).toBe(true);
     expect(lapsed?.personIds, where).toEqual(
       governor.personId ? [governor.personId] : [],
-    );
-    // The paper's words for it report the act not taken and do not say why. The press's own
-    // choice to print a record is its reporters' (not staged here); this words the real record.
-    const worded = wordPrintedStory(core, {
-      id: `story:${lapsed!.id}`,
-      kind: "press.printed",
-      date: lapsed!.date,
-      facts: { sourceRecordId: lapsed!.id },
-    } as never);
-    const headline = worded?.headline ?? "";
-    const said = {
-      name: personName(core, governorId),
-      disaster: String(hazard.facts?.incidentType)
-        .toLowerCase()
-        .replace(/\//g, " or "),
-    };
-    console.log(
-      `emergency-briefing: printed "${headline}" / "${worded?.lede ?? ""}"`,
-    );
-    // Any wording the game's own lists hold for it, said of this governor and this disaster.
-    expect(lapsedWordings(headlines, "headline", said), where).toContain(
-      headline,
-    );
-    // No headline alone: the story also prints its lede.
-    expect(lapsedWordings(news, "lede", said), where).toContain(
-      worded?.lede ?? "",
     );
     expect(
       api.moduleState(EXECUTIVE_MODULE_ID).table("emergencies").rows().length,

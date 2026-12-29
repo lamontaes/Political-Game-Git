@@ -29,7 +29,6 @@ import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import { coreAPI } from "../../../src/core2/state";
-import { wordPrintedStory } from "../../../src/bench/archive-words";
 import { recordOutletOf } from "../../../src/core2/modules/press";
 import { buildBenchWorld } from "../../../src/bench/world";
 
@@ -110,11 +109,6 @@ for (const seed of Object.keys(DAYS))
       if (!source.startsWith("police-log:")) continue;
       const outlet = story.outletId;
       printedBy.set(source, (printedBy.get(source) ?? new Set()).add(outlet));
-      const worded = wordPrintedStory(core, story as never);
-      appendFileSync(
-        path.join(tmpdir(), "printed-police-log-one-outlet-proof.txt"),
-        `${where}: TEXT ${source} in ${outlet} vsUsual ${wire.get(source)?.vsUsual ?? "none"}: ${worded?.headline} | ${(worded?.paragraphs ?? [worded?.lede ?? ""]).join(" ")}\n`,
-      );
     }
     if (seed !== "s12")
       expect(printedBy.size, `${where}: no log printed`).toBeGreaterThan(0);

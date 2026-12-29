@@ -14,11 +14,7 @@ import {
 } from "./mined/conversation-bank";
 import bringItUpJson from "../../data/english/parts/bring-it-up.json" with { type: "json" };
 import conversationJson from "../../data/english/parts/conversation.json" with { type: "json" };
-import headlinesJson from "../../data/english/parts/headlines.json" with { type: "json" };
 import journalJson from "../../data/english/parts/journal.json" with { type: "json" };
-import newsJson from "../../data/english/parts/news.json" with { type: "json" };
-import newscastJson from "../../data/english/parts/newscast.json" with { type: "json" };
-import noticeJson from "../../data/english/parts/notice.json" with { type: "json" };
 import outlineCallJson from "../../data/english/parts/outline-call.json" with { type: "json" };
 import outlineLocalJson from "../../data/english/parts/outline-local.json" with { type: "json" };
 import outlineThemeJson from "../../data/english/parts/outline-theme.json" with { type: "json" };
@@ -41,23 +37,7 @@ const BANKS: Record<
     parts: RawPiece[];
     slots?: Record<string, string>;
   },
-  headlines: headlinesJson as unknown as {
-    parts: RawPiece[];
-    slots?: Record<string, string>;
-  },
   journal: journalJson as unknown as {
-    parts: RawPiece[];
-    slots?: Record<string, string>;
-  },
-  news: newsJson as unknown as {
-    parts: RawPiece[];
-    slots?: Record<string, string>;
-  },
-  newscast: newscastJson as unknown as {
-    parts: RawPiece[];
-    slots?: Record<string, string>;
-  },
-  notice: noticeJson as unknown as {
     parts: RawPiece[];
     slots?: Record<string, string>;
   },

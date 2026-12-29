@@ -34,7 +34,6 @@ import { seatWinner, townSeats } from "../../../src/core2/modules/offices";
 import { coreAPI } from "../../../src/core2/state";
 import type { PersonId } from "../../../src/core2/types";
 import { composeJournal } from "../../../src/director/journal";
-import { wordPrintedStory } from "../../../src/bench/archive-words";
 
 it("a bill left on the mayor's desk past its deadline becomes law, and the record and the Journal say it was never signed", () => {
   const place = drawPlace("desk-c:0", "desk-report-mayor");
@@ -121,22 +120,6 @@ it("a bill left on the mayor's desk past its deadline becomes law, and the recor
     moment,
     `${where}: the player has no moment for the lapse`,
   ).toBeTruthy();
-
-  // Where the press prints the act (it weighs an ordinary bill's act by who
-  // it involves, so a week's bigger stories may outrank it), the paper words
-  // it as a law without the signature, from that record, never as a signing.
-  const worded = wordPrintedStory(core, {
-    id: `press.printed:desk-unsigned-test:${record!.id}`,
-    kind: "press.printed",
-    date: record!.date,
-    facts: { sourceRecordId: record!.id },
-  } as unknown as Parameters<typeof wordPrintedStory>[1]);
-  process.stdout.write(
-    `DESK-UNSIGNED paper ${where}: ${JSON.stringify([worded?.headline, worded?.lede])}\n`,
-  );
-  expect(worded?.headline, where).toMatch(/without|unsigned/);
-  expect(worded?.headline, where).not.toMatch(/\bsigns\b|\bvetoes\b/);
-  expect(`${worded?.lede ?? ""}`, where).toMatch(/without/);
 
   // Nothing tells it as a signature: the Journal's signed lines and the
   // paper's signed pieces need the "signed" stage, which a lapse never is.

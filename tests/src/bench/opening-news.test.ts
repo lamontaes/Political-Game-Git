@@ -23,9 +23,7 @@ it(`the opening night's paper is the news engine's stories, in a drawn place (se
   });
   const api = coreAPI(core);
   const stories = api.moduleState("news").table("stories");
-  const paper = heardItems(core, playerId!).filter(
-    (row) => "headline" in row || "lede" in row,
-  );
+  const paper = heardItems(core, playerId!);
   for (const row of paper)
     expect(stories.get(row.id), `${where}: ${row.id}`).toBeTruthy();
   // Someone who reads no paper hears none, by the news engine's own rule.

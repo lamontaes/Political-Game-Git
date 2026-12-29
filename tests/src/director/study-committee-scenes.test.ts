@@ -25,7 +25,6 @@ import {
   purposeScene,
   replyInScene,
 } from "../../../src/director/purpose-scene";
-import { wordPrintedStory } from "../../../src/bench/archive-words";
 
 // A study committee (legislature.ts referToStudy and reportStudy: a bill that
 // fails narrowly goes to a committee of its sponsor and the opponents nearest
@@ -278,16 +277,6 @@ it(`the paper tells a study committee, and its members are spoken to when it for
           lines.push(
             `${typeKey.toUpperCase()} ${here}\n  ${scene.talk.narration.map((l) => l.text).join(" ")}\n  ${scene.talk.state.text}\n  you: ${root.map((l) => l.text).join(" | ")}\n  facts: ${scene.facts.map((f) => f.key).join(", ")}\n  reply ${replyId} keeps ${reply?.facts?.keeps} (${reply?.facts?.ending})`,
           );
-          // The paper tells the same event.
-          const told = wordPrintedStory(core, {
-            id: `printed:test:${cause!.id}`,
-            kind: "press.printed",
-            date: cause!.date,
-            topic: cause!.topic,
-            facts: { sourceRecordId: cause!.id },
-          } as never);
-          expect(told, `${here}: the paper tells it`).toBeTruthy();
-          lines.push(`  paper: ${told!.headline} / ${told!.lede}`);
         }
         packet = resumePlayerV1(core, {
           kind: "stop",

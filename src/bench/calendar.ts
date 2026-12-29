@@ -13,7 +13,7 @@ import {
 import { officeById, townSeats } from "../core2/modules/offices";
 import { executiveRow } from "../core2/offices-executives";
 import { officeDutyItems } from "./office-duties";
-import { wordArchiveStory, wordPrintedStory } from "./archive-words";
+import { outletOf } from "./outlets";
 import { snapshotExplicitControlV1 } from "../core2/player-control-state-v1";
 import { coreAPI } from "../core2/state";
 import {
@@ -464,15 +464,16 @@ export function heardItems(core: CoreState, personId: string) {
   const since = freshSince(coreAPI(core));
   return storiesHeard(coreAPI(core), personId)
     .slice(0, 30)
-    .map((story) => ({
-      id: story.id,
-      date: story.date,
-      kind: story.kind,
-      fresh: story.date >= since,
-      facts: story.facts,
-      staffing: staffingNews(core, story.facts),
-      // A story archived before day one, or printed since, in the English
-      // engine's words.
-      ...(wordArchiveStory(core, story) ?? wordPrintedStory(core, story)),
-    }));
+    .map((story) => {
+      const outlet = story.outletId && outletOf(core, story.outletId);
+      return {
+        id: story.id,
+        date: story.date,
+        kind: story.kind,
+        fresh: story.date >= since,
+        facts: story.facts,
+        staffing: staffingNews(core, story.facts),
+        ...(outlet ? { outlet } : {}),
+      };
+    });
 }

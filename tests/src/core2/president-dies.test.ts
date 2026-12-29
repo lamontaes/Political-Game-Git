@@ -6,7 +6,6 @@
  */
 import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { wordPrintedStory } from "../../../src/bench/archive-words";
 import { knownCard } from "../../../src/bench/card";
 import { namedInParts } from "../../../src/bench/montage";
 import { OPENING_WARMUP_DAYS, buildBenchWorld } from "../../../src/bench/world";
@@ -17,7 +16,7 @@ import {
   latestApproval,
   presidentElection,
 } from "../../../src/core2/modules/national-opinion";
-import type { CoreAPI, CoreState } from "../../../src/core2/types";
+import type { CoreAPI } from "../../../src/core2/types";
 import {
   OFFICES_MODULE_ID,
   seatWinner,
@@ -100,7 +99,7 @@ function isPresident(api: CoreAPI, rises: string, at: string) {
 }
 
 /** The paper on the day tells the succession once, by its own record. */
-function oneStory(api: CoreAPI, at: string, inOffice = true) {
+function oneStory(api: CoreAPI, at: string) {
   const rose = successions(api).find((row) => row.seatId === SEAT)!;
   const wire = api.moduleState(PRESS_MODULE_ID).table("wire");
   expect(wire.get(rose.id), `${at}: the story of it`).toBeTruthy();
@@ -114,28 +113,6 @@ function oneStory(api: CoreAPI, at: string, inOffice = true) {
     wire.get(facts.vacatedBy!),
     `${at}: a story that the seat is empty`,
   ).toBeFalsy();
-  // The story names the office they rose to, and says who died in it.
-  const story = wordPrintedStory(api.state as CoreState, {
-    id: "printed",
-    kind: "press.printed",
-    date: api.state.date,
-    facts: { sourceRecordId: rose.id },
-  })!;
-  const name = (id: string) => {
-    const { givenName, familyName } = api.state.people.get(id)!;
-    return `${givenName} ${familyName}`;
-  };
-  const said = [story.headline, ...(story.paragraphs ?? [story.lede])].join(
-    " | ",
-  );
-  process.stdout.write(`${at}: ${said}\n`);
-  expect(said, at).toContain(name(rose.successorId));
-  expect(said, at).toContain("President");
-  expect(said, at).not.toContain("Vice President");
-  expect(/acting President/.test(said), at).toBe(rose.acting);
-  expect(/now President/.test(said), at).toBe(!rose.acting);
-  if (inOffice) expect(said, at).toContain(name(rose.previousId!));
-  expect(/died|dies|death/.test(said), at).toBe(inOffice);
 }
 
 describe(`the successor is the President (seed ${seed})`, () => {
@@ -262,7 +239,7 @@ describe(`the successor is the President (seed ${seed})`, () => {
         const early = coreAPI(core);
         rises = officialIds(early, "US:vice-president")[0]!;
         die(early, officialIds(early, "US:president"));
-        oneStory(early, "the weeks before day one", false);
+        oneStory(early, "the weeks before day one");
       },
     });
     const api = coreAPI(fresh.core);

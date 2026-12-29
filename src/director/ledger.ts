@@ -128,32 +128,9 @@ interface Change {
   pressed?: true;
 }
 
-/**
- * How a printed story is said: its headline, as the screen that prints the
- * paper words it, citing the story and the record it was printed from. Given
- * by whoever builds the director; a director without it raises no story by
- * its headline.
- */
-export type StoryWords = (
-  core: CoreState,
-  story: {
-    readonly id: string;
-    readonly kind: string;
-    readonly date: string;
-    readonly facts: Readonly<Record<string, unknown>>;
-  },
-) => {
-  readonly headline?: string;
-  /** The headline as a person says it in talk (a bill by what it does). */
-  readonly spoken?: string;
-  readonly sourceRecordIds: readonly string[];
-} | null;
-
 export interface Director {
   module: CoreModule;
   ledger: Ledger;
-  /** How a printed story is said, when the director was given it. */
-  storyWords?: StoryWords;
   /** Snapshot every watched person; call once after the core is created. */
   start(core: Readonly<CoreState>): void;
   /**
@@ -342,7 +319,6 @@ export function createDirector(
   options: {
     watch: readonly PersonId[];
     data?: DirectorData;
-    storyWords?: StoryWords;
     /**
      * What a purpose scene says: every sentence the one it is with may say, or
      * why the records given cannot word it; null for a moment with no such
@@ -2719,7 +2695,6 @@ export function createDirector(
   const self: Director = {
     module,
     ledger,
-    ...(options.storyWords ? { storyWords: options.storyWords } : {}),
     whileWarming(run) {
       if (started)
         throw new Error("Warm the world before the director starts.");

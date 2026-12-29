@@ -16,8 +16,8 @@
   {
     "id": "SG-SCREENS-news-opens-on-town-paper",
     "kind": "partial-model",
-    "file": "src/bench/archive-words.ts",
-    "line": 175,
+    "file": "src/bench/outlets.ts",
+    "line": 47,
     "whatItFakes": "News puts first the local outlets the player follows this week (press.ts followersOf), else the town's paper of record (townOutlet), and keeps that order while the game is open; the press settles who follows what weekly by lean, so a player who changes papers sees the change only after reopening the game, and nothing records that a household subscribes.",
     "why": "play-nov8-news-opens-on-a-different-paper-each-time asks News to open on the paper the household follows and keep it while the game is open; the press keeps followers per person, settled weekly, not a household subscription that holds.",
     "addedBy": "play-nov8-news-opens-on-a-different-paper-each-time",

@@ -10,7 +10,6 @@
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
 import { buildBenchWorld } from "../../../src/bench/world";
-import { wordPrintedStory } from "../../../src/bench/archive-words";
 import { seatAct, seatView } from "../../../src/bench/legislature";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
@@ -161,16 +160,12 @@ it(`what a member tells a reporter about their bill is in the paper's story (see
       tried.push(`${here}: not printed`);
       continue;
     }
-    const words = wordPrintedStory(core, story);
-    const body2 = (words?.paragraphs ?? [words?.lede ?? ""]).join(" ");
-    const name = `${member.givenName} ${member.familyName}`;
-    if (comment.quote) expect(body2, here).toContain(comment.quote);
-    else
-      expect(body2, here).toMatch(
-        new RegExp(`${name} (declined to|would not) comment`),
-      );
-    expect(words!.sourceRecordIds, here).toContain(replyId);
-    shown.push(`${here} (${move}): ${story.id}: ${words!.headline} / ${body2}`);
+    // The paper has the member's words, or that they would not give any, from
+    // the reply's own record.
+    expect(comment.replyId, here).toBe(replyId);
+    shown.push(
+      `${here} (${move}): ${story.id}: ${comment.quote ?? "declined"}`,
+    );
   }
   process.stdout.write(
     `MEMBER COMMENTS PRINTED\n${shown.join("\n")}\nTRIED ${tried.join("; ")}\n`,

@@ -2374,7 +2374,7 @@ function printedHeard(
   listenerId: PersonId,
   refused?: (subject: Subject) => void,
 ): Subject | null {
-  if (!director?.storyWords || !core.modules.has(NEWS_MODULE_ID)) return null;
+  if (!director || !core.modules.has(NEWS_MODULE_ID)) return null;
   const since = addDays(makeIsoDate(core.date), -recentDays());
   // The two people's recorded acts are read once for the stories walked here.
   const acts: ActMemo = new Map();
@@ -2530,15 +2530,6 @@ function printedSubject(
     // Raised only where the story is tied to the speaker or the hearer.
     const tie = storyTie(core, story, tellerId, listenerId, acts);
     const sponsor = storySponsor(core, story);
-    // Told by its question, never by its headline: the story's words are
-    // only cited when the paper has them. Writing them is the costly step, so
-    // it is done only for a subject that is kept (tied) or handed to the
-    // refusal trace; an untied one nobody reads is never worded.
-    const said =
-      tie || refused
-        ? director?.storyWords?.(core as CoreState, story)
-        : undefined;
-    const cited = [story.id, ...(said?.sourceRecordIds ?? [])];
     return {
       id: `news:${story.id}`,
       kind: "news",
@@ -2554,7 +2545,7 @@ function printedSubject(
         },
         ...stakeMarks(stake, "their-"),
         // A printed story, told by what it is about (never its headline).
-        story: { text: "yes", sourceRecordIds: cited },
+        story: { text: "yes", sourceRecordIds: [story.id] },
         // What it reports, where its row holds it (storyEvent).
         ...(reported
           ? {

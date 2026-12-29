@@ -11,8 +11,6 @@ import { expect, it } from "vitest";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { BenchPlayer } from "../../../src/bench/player";
 import { DevMode } from "../../../src/bench/dev-mode";
-import { printedFacts } from "../../../src/bench/printed-words";
-import { wordPrintedStory } from "../../../src/bench/archive-words";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { coreAPI } from "../../../src/core2/state";
@@ -98,14 +96,9 @@ it(`a month's approval poll is printed nationally and read by name (${PLACE.name
     .moduleState(NEWS_MODULE_ID)
     .table("stories")
     .get(found!.storyId) as unknown as PrintedStory;
-  const facts = printedFacts(core, story);
-  expect(facts?.kind, where).toBe("approval");
-  expect(facts?.facts.percent?.text, where).toBe(`${poll!.facts?.pct}%`);
-  // The News page words it from the bank: a headline, and the percent once,
-  // in the lede.
-  const worded = wordPrintedStory(core, story);
-  expect(worded?.headline, `${where}: worded`).toBeTruthy();
-  expect(worded!.headline, where).not.toContain("%");
+  // The story carries the poll it was printed from, with its number on it.
+  expect(story.facts.sourceRecordId, where).toBe(pollId);
+  expect(Number(poll!.facts?.pct), where).toBeGreaterThan(0);
   // Dev mode's trace of the story: who it reached, and the read it made.
   const trace = dev.trace(found!.storyId);
   const reach = trace.children.find(
@@ -123,6 +116,6 @@ it(`a month's approval poll is printed nationally and read by name (${PLACE.name
   ).toBe(true);
   const first = core.people.get(readers[0]!)!;
   process.stdout.write(
-    `APPROVAL POLL ${where}: "${worded!.headline}" ${pollId} ${poll!.facts?.pct}% ${poll!.facts?.direction}; ${found!.storyId}; ${found!.readId} names ${readers.length}, first ${first.givenName} ${first.familyName}; reach ${JSON.stringify(reach!.value)}\n`,
+    `APPROVAL POLL ${where} ${pollId} ${poll!.facts?.pct}% ${poll!.facts?.direction}; ${found!.storyId}; ${found!.readId} names ${readers.length}, first ${first.givenName} ${first.familyName}; reach ${JSON.stringify(reach!.value)}\n`,
   );
 }, 100_000);

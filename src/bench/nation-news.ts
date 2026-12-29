@@ -4,8 +4,7 @@
  * same records; Nov 5: other places keep only the result; the CTO, Nov 6:
  * tell the ones that matter to this reader by reach and ties, no hand cap).
  * Nothing is stored for it: the laws come from the one history reader (the
- * record of each law taking effect), and the English engine words each law
- * from its row when the paper opens.
+ * record of each law taking effect).
  *
  * A law is told when its reach (its state's share of the nation's people,
  * `state-reach.json`) times one plus the reader's ties to that state (family
@@ -20,7 +19,6 @@ import { corePlaceStateIdentities } from "../core2/place-lookup";
 import { placeStateKey } from "../core2/place-map";
 import { historyOf } from "../core2/past";
 import type { CoreState } from "../core2/types";
-import { wordNationLaw } from "./archive-words";
 
 interface LawRow {
   readonly id: string;
@@ -123,30 +121,19 @@ export function nationStories(
   heading: string,
   readerId?: string,
 ) {
-  const names = new Map(
-    corePlaceStateIdentities().map((row) => [row.jurisdictionKey, row.name]),
-  );
   const bar = parameter("nationNewsReachBar", core.data.parameters);
   const outlet = { id: "nation", name: heading, layout: "broadsheet" };
   const stories = [];
   for (const law of nationLaws(core)) {
     if (nationScore(core, readerId, law.jurisdiction) < bar) continue;
-    const words = wordNationLaw(core, {
+    stories.push({
       id: law.id,
-      series: law.series,
       date: law.effectiveDate,
-      stateName: names.get(law.jurisdiction)!,
+      kind: "nation.law",
+      fresh: true,
+      facts: { series: law.series, jurisdiction: law.jurisdiction },
+      outlet,
     });
-    if (words)
-      stories.push({
-        id: law.id,
-        date: law.effectiveDate,
-        kind: "nation.law",
-        fresh: true,
-        facts: {},
-        ...words,
-        outlet,
-      });
   }
   return stories;
 }

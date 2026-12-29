@@ -1856,8 +1856,10 @@
     "why": "Words gave the numbered and at-large lines (Nov 1, 23:06 and 23:11); the bank has no piece that says a district by its own name or a ward, and the pool item elections-past-race-names-the-district asks only for those two.",
     "addedBy": "governing lead",
     "addedAt": "2026-11-01",
-    "replacement": "A news and a headline piece for a district named by place and one for a ward, worded by Words, reading the seat's districtName and its office's seatTerm, so every district seat's story names its seat.",
-    "status": "open"
+    "replacement": "Resolved Dec 28, 2026 by deletion: the race stories this described are out of the game (owner, Dec 28).",
+    "status": "resolved",
+    "resolvedAt": "2026-12-28",
+    "resolvedBy": "old lines out"
   },
   {
     "id": "SG-GOV-county-petition-even-districts",

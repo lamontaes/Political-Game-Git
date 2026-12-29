@@ -585,10 +585,7 @@ function hideDaysNotes() {
  */
 async function nightsNews(personId) {
   const rows = await api(`/api/news?id=${encodeURIComponent(personId)}`);
-  const stories = rows
-    .filter((r) => r.fresh !== false)
-    .filter((r) => r.headline || r.lede)
-    .filter(storyHeadline);
+  const stories = rows.filter((r) => r.fresh !== false).filter(storyHeadline);
   return { stories, outlet: stories[0]?.outlet };
 }
 function showNewsSurface(news) {

@@ -1073,7 +1073,6 @@
   "news": {
     "title": "News",
     "nation": "Nation",
-    "noStoryText": "The paper ran this story as a headline only; the full account has not come in.",
     "desk": "Around town",
     "followsNone": "You don't follow a paper or a station.",
     "follow": "Follow",

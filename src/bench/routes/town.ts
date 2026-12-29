@@ -10,10 +10,8 @@ import {
   followsAnyOutlet,
   followChoices,
   followOutlet,
-  wordOwnResult,
-} from "../archive-words";
+} from "../outlets";
 import { heardItems, newsItems } from "../calendar";
-import { ownRace } from "../results";
 import { corePlaceStateIdentities } from "../../core2/place-lookup";
 import { nationStories } from "../nation-news";
 import controls from "../data/controls.json" with { type: "json" };
@@ -221,13 +219,6 @@ export const townRoutes: readonly Route[] = [
       const heard: { id: string; date: string }[] = id
         ? heardItems(requireCore(), id)
         : [];
-      // Your own race's result, among what you heard by its date.
-      const race = id ? ownRace(requireCore(), id) : null;
-      const own = race && wordOwnResult(requireCore(), race, id!);
-      if (own) {
-        const at = heard.findIndex((row) => row.date < own.date);
-        heard.splice(at < 0 ? heard.length : at, 0, own);
-      }
       const seen = new Set(heard.map((row) => row.id));
       // A public record names who it is about: each fact that is a person
       // or a state.
@@ -250,7 +241,7 @@ export const townRoutes: readonly Route[] = [
           ...nationStories(core, controls.news.nation, id ?? undefined),
         ].map((row) => {
           // The player's own paper: an outlet of the place they live in, which
-          // News opens on (homePapers in archive-words.ts).
+          // News opens on (homePapers in outlets.ts).
           const outlet = (row as { outlet?: { id: string } }).outlet;
           if (outlet && reader)
             row = {
@@ -272,15 +263,14 @@ export const townRoutes: readonly Route[] = [
             const state = stateNames.get(value);
             if (state) names[value] = state;
           }
-          // A story the paper can lead with carries the picture of what it
-          // is about, chosen from its own record.
-          const told = row as { headline?: string; lede?: string };
+          // A story a paper printed carries the picture of what it is about,
+          // chosen from its own record.
           const picture =
-            (told.headline || told.lede) && facts
+            outlet && facts
               ? storyPicture(
                   core,
                   facts,
-                  (row as { sourceRecordIds?: string[] }).sourceRecordIds ?? [],
+                  [facts.sourceRecordId].filter((x) => typeof x === "string"),
                 )
               : null;
           return {

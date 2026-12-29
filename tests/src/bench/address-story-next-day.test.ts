@@ -17,7 +17,6 @@ import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import { coreAPI } from "../../../src/core2/state";
-import { wordPrintedStory } from "../../../src/bench/archive-words";
 import { buildBenchWorld } from "../../../src/bench/world";
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
@@ -30,7 +29,7 @@ interface PrintedRow {
   facts: Record<string, unknown>;
 }
 
-it("prints a governor's and a mayor's address the day after, naming what was said", () => {
+it("prints a governor's and a mayor's address the day after", () => {
   setBookkeeping(false);
   const passedOver: string[] = [];
   let checked = 0;
@@ -72,11 +71,6 @@ it("prints a governor's and a mayor's address the day after, naming what was sai
         told[0]!.date <= addDays(makeIsoDate(date), 1),
         `${where}: ${id} first printed ${told[0]!.date}, the day after is ${addDays(makeIsoDate(date), 1)}`,
       ).toBe(true);
-      const worded = wordPrintedStory(core, told[0]!);
-      const said = (worded?.paragraphs ?? []).join(" ");
-      expect(said, `${where}: the story of ${id} names a line said`).toMatch(
-        /["“]/,
-      );
     }
     checked += 1;
     process.stdout.write(
