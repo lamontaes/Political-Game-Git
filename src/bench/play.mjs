@@ -3916,10 +3916,12 @@ function kinOfMine() {
   return (me.card.home?.members ?? []).map((member) => ({
     name: member.name,
     face: member.face,
-    line: controls.who.myRelation.replace(
-      "{relation}",
-      member.relation.toLowerCase(),
-    ),
+    line: member.relation
+      ? controls.who.myRelation.replace(
+          "{relation}",
+          member.relation.toLowerCase(),
+        )
+      : null,
     onOpen: () => {
       closeSheet();
       showPerson(member);
