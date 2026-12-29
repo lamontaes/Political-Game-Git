@@ -180,32 +180,78 @@ export async function openBillPaper(ctx, billId, show, back, backLabel) {
     },
   );
   if (show.draws !== mine) return;
+  const stands = ctx.controls.billStage ?? {};
+  const personRow = (memberId, name, under) => {
+    const f = portraits.get(memberId);
+    const row = el(
+      "div",
+      { className: "bill-member" },
+      ...(f ? [face(f)] : []),
+      el(
+        "div",
+        {},
+        el("b", { textContent: name }),
+        el("small", { textContent: under.filter(Boolean).join(", ") }),
+      ),
+    );
+    // A name and a seat, not prose: no glossary underline.
+    row.dataset.noTerms = "";
+    return row;
+  };
+  const mineBy = (voted) =>
+    (view.yourMembers ?? []).filter((m) => Boolean(m.vote) === voted);
+  const decides = paper.decision
+    ? []
+    : [
+        ...mineBy(false).map((m) =>
+          personRow(m.memberId, m.name, [
+            m.title,
+            {
+              for: stands.toldFor,
+              against: stands.toldAgainst,
+              open: stands.toldOpen,
+            }[m.told],
+          ]),
+        ),
+        ...(view.executive?.name
+          ? [
+              personRow(view.executive.memberId, view.executive.name, [
+                view.executive.title,
+              ]),
+            ]
+          : []),
+      ];
   const billSteps = () => {
     const committee = view.where.committee
       ? ctx.keyWords(view.where.committee)
       : null;
-    const steps = [
+    // A committee that hasn't voted still has the bill; its chamber is ahead.
+    const inCommittee =
+      committee && !stage.committees.at(-1)?.votes.length && !paper.decision;
+    const voted = stage.floor.some((e) => e.chamber === view.atChamber);
+    const floorStep = {
+      name: view.where.bodyTitle,
+      details: [
+        paper.floorDate &&
+          `${floor.takenUp ?? ""} ${dateWords(paper.floorDate)}`,
+      ],
+    };
+    const done = [
       view.where.filedOn && {
         name: pageWords.filedOn,
         details: [dateWords(view.where.filedOn), view.where.filedBy?.name],
       },
+      ...[...stage.floor, ...stage.override].map((entry) => ({
+        name: entry.chamberTitle,
+        details: [entry.result],
+      })),
       committee && {
         name: committee,
         details: [
           view.where.reachedChamberOn && dateWords(view.where.reachedChamberOn),
         ],
       },
-      ...[...stage.floor, ...stage.override].map((entry) => ({
-        name: entry.chamberTitle,
-        details: [entry.result],
-      })),
-      !stage.floor.length && {
-        name: view.where.bodyTitle,
-        details: [
-          paper.floorDate &&
-            `${floor.takenUp ?? ""} ${dateWords(paper.floorDate)}`,
-        ],
-      },
+      !voted && !inCommittee && !paper.decision && floorStep,
       paper.decision && {
         name: floor.status?.[paper.decision.status] ?? "",
         details: [
@@ -213,48 +259,42 @@ export async function openBillPaper(ctx, billId, show, back, backLabel) {
         ],
       },
     ].filter((step) => step && step.name);
-    return steps.map((step, at) => ({
-      name: step.name,
-      details: step.details.filter(Boolean),
-      now: at === steps.length - 1 && !paper.decision,
-    }));
+    const ahead = [
+      ...(inCommittee && !voted ? [floorStep] : []),
+      ...(view.ahead ?? []).map((name) => ({ name, details: [] })),
+      ...(view.executive?.title
+        ? [{ name: view.executive.title, details: [view.executive.name] }]
+        : []),
+    ];
+    return [
+      ...done.map((step, at) => ({
+        ...step,
+        now: at === done.length - 1 && !paper.decision,
+      })),
+      ...ahead.map((step) => ({ ...step, ahead: true })),
+    ].map((step) => ({ ...step, details: step.details.filter(Boolean) }));
   };
   show(
     ...(backButton ? [backButton] : []),
     billPaper({
       spoken: paper.spoken,
       title: paper.title,
-      sponsor: `${words.sponsor ?? ""} ${paper.sponsor}`,
+      sponsor: paper.sponsor,
+      sponsorSeat: view.sponsorSeat,
       sectionsLabel: words.sections ?? "",
       whereLabel: pageWords.status ?? "",
       billLabel: words.bill ?? "",
-      voteLabel: words.vote ?? "",
       band,
       stage: [...receipts, ...stageNodes],
-      people: (view.yourMembers ?? []).map((m) => {
-        const f = portraits.get(m.memberId),
-          w = ctx.controls.billStage;
-        const v = m.vote
-          ? w[m.vote]
-          : { for: w.toldFor, against: w.toldAgainst, open: w.toldOpen }[
-              m.told
-            ];
-        return el(
-          "div",
-          { className: "bill-member" },
-          ...(f ? [face(f)] : []),
-          el(
-            "div",
-            {},
-            el("b", { textContent: m.name }),
-            el("small", {
-              textContent: [m.title, v].filter(Boolean).join(" · "),
-            }),
-          ),
-        );
-      }),
-      peopleLabel: pageWords.yourMembers,
+      people: decides,
+      peopleLabel: pageWords.decides,
+      // My own members who have voted, with how.
+      voted: mineBy(true).map((m) =>
+        personRow(m.memberId, m.name, [m.title, stands[m.vote]]),
+      ),
+      votedLabel: pageWords.yourMembers,
       estimateLabel: (law ? words.estimateDone : words.estimate) ?? "",
+      currentLawLabel: pageWords.currentLaw,
       // The budget lines the bill sets, this year beside last year's.
       extra: billFigures({
         view,
@@ -276,47 +316,32 @@ export async function openBillPaper(ctx, billId, show, back, backLabel) {
       untilLabel: words.untilThen ?? "",
       // Each chamber's result as the English engine words it, from the stage view, then the floor's
       // vote by party and those who cast none, from the page view.
-      votes: [...stage.floor, ...stage.override].map((entry) => {
-        const round = stage.override.includes(entry) ? "override" : "floor";
-        const tally = view.tallies.find(
-          (t) => t.stage === round && t.chamber === entry.chamber,
-        );
-        return {
-          big: entry.result,
-          text: entry.chamberTitle,
-          rows: [
-            ...(tally?.byParty ?? []).map((row) => ({
-              label: row.party ? ctx.keyWords(row.party) : pageWords.noParty,
-              value: `${row.yes} ${pageWords.to} ${row.no}`,
-            })),
-            ...(tally?.notVoting
-              ? [{ label: pageWords.notVoting, value: String(tally.notVoting) }]
-              : []),
-          ],
-          // The player's own members in this chamber and the vote each cast
-          // (the page view's yourMembers): a name, then the vote.
-          members: (() => {
-            const votes = new Map(
-              [...entry.yes, ...entry.no, ...entry.other].map((cast) => [
-                cast.memberId,
-                cast.vote,
-              ]),
-            );
-            const mine = (view.yourMembers ?? [])
-              .filter(
-                (m) => m.chamber === entry.chamber && votes.has(m.memberId),
-              )
-              .map((m) => ({ ...m, vote: votes.get(m.memberId) }));
-            return {
-              label: mine.length > 1 ? pageWords.yourMembers : pageWords.yours,
-              rows: mine.map((m) => ({
-                label: m.name,
-                value: ctx.controls.billStage?.[m.vote] ?? "",
-              })),
-            };
-          })(),
-        };
-      }),
+      votes: [
+        stage.override.at(-1) ??
+          stage.floor.find((e) => e.chamber === view.lastVoted) ??
+          stage.floor.at(-1),
+      ]
+        .filter(Boolean)
+        .map((entry) => {
+          const round = stage.override.includes(entry) ? "override" : "floor";
+          const tally = view.tallies.find(
+            (t) => t.stage === round && t.chamber === entry.chamber,
+          );
+          const parties = tally?.byParty ?? [];
+          return {
+            title: `${entry.chamberTitle}, ${entry.yes.length} ${pageWords.to} ${entry.no.length}`,
+            parties: parties.map((row) =>
+              row.party ? ctx.keyWords(row.party)[0] : pageWords.noParty,
+            ),
+            rows: parties.length
+              ? [
+                  [stands.yes, parties.map((row) => row.yes)],
+                  [stands.no, parties.map((row) => row.no)],
+                  [pageWords.notVoting, parties.map((row) => row.none)],
+                ]
+              : [],
+          };
+        }),
       blank: ctx.billEstimate(paper, { estimate: {} }, law),
       sections: paper.sections.map((section) => ({
         text: section.text ?? paper.title,

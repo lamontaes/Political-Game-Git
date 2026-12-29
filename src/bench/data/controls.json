@@ -1731,7 +1731,6 @@
     "upSince": "Up {amount} since last year",
     "downSince": "Down {amount} since last year",
     "sameAsLast": "Same as last year",
-    "proposedBy": "Proposed by",
     "bodyVote": "{body} vote",
     "vote": "Vote",
     "toCount": "{yes} to {no}",
@@ -2254,6 +2253,8 @@
     "compare": "Compare",
     "to": "to",
     "notVoting": "Didn't vote",
+    "decides": "Next votes",
+    "currentLaw": "Current law",
     "noParty": "No party",
     "yours": "Your member",
     "yourMembers": "Your members"

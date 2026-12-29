@@ -5,9 +5,8 @@
 import { el } from "./dom.mjs";
 import { makeButton } from "./button.mjs";
 import { makeCard } from "./card.mjs";
-import { bold, line, prose, heading } from "./text.mjs";
+import { bold, line, prose } from "./text.mjs";
 import { stripSection, typedRow } from "./strips.mjs";
-import { noteLine } from "./list-row.mjs";
 import { tabBar, chooseTab } from "./tab.mjs";
 
 /**
@@ -42,8 +41,19 @@ const estimateOf = (estimate) => [
   ...estimate.lines.filter(Boolean).map((text) => line(text)),
 ];
 
-const sponsorLine = (text) => {
-  const node = line(text);
+// "Section 1." in bold, then its words.
+const numbered = (text) => {
+  const [, number, words] = /^(Section \d+\.)?\s*([\s\S]*)$/.exec(text);
+  return number ? [el("b", { textContent: number }), " ", words] : [words];
+};
+
+const sponsorLine = (name, seat) => {
+  const node = el(
+    "div",
+    { className: "bill-sponsored" },
+    el("span", { textContent: name }),
+    ...(seat ? [el("small", { textContent: seat })] : []),
+  );
   node.dataset.noTerms = "";
   return node;
 };
@@ -52,8 +62,8 @@ const sponsorLine = (text) => {
  * The paper as the legislation mock draws it (docs/mocks/2026-11-08-legislation/, "Following a
  * bill"): three columns, where it is on the left, the bill typed on the paper in the middle, the
  * estimate and the vote on the right. `paper`: { spoken, title, sponsor, sectionsLabel, whereLabel,
- * billLabel, estimateLabel, voteLabel, sections: [{ text, estimate: { prose, lines } }], lines:
- * [text] (where it is), votes: [{ big, text }] (each chamber's result, then its details),
+ * billLabel, estimateLabel, sections: [{ text, estimate: { prose, lines } }], lines:
+ * [text] (where it is), votes: [{ title, parties, rows: [[label, counts]] }] (each chamber's vote by party),
  * blank: { prose, lines } (the estimate shown when the bill has no sections), extra: [node]
  * (figures under the estimate), where: { steps: [{ name, details, now }] }, views: { clean, compare }
  * (the toggle's names), amendsLabel, and each section's `inserted`, `struck` and `amends` (the
@@ -95,7 +105,13 @@ export function billPaper(paper) {
   );
   // The estimate's strip shows only when the records give it something to say: a section with no
   // figure and no step leaves no heading over an empty card.
-  const estimateStrip = stripSection(4, paper.estimateLabel, aside);
+  // With a figure the law sets today, the box is the current law beside the bill's.
+  const current = paper.sections.some((s) => s.estimate.compare);
+  const estimateStrip = stripSection(
+    4,
+    current ? paper.currentLawLabel : paper.estimateLabel,
+    aside,
+  );
   const fitEstimate = () => {
     estimateStrip.hidden = !aside.childElementCount;
   };
@@ -108,7 +124,8 @@ export function billPaper(paper) {
   // Clean copy shows the bill's alone (the views are the same records, drawn two ways).
   const views = paper.views;
   const changes = el("div", { className: "bill-changes" });
-  const drawChanges = (compare) =>
+  const drawChanges = (compare) => {
+    changes.classList.toggle("compare", compare);
     changes.replaceChildren(
       ...paper.sections.flatMap((section) => {
         if (!section.inserted) return [];
@@ -119,7 +136,7 @@ export function billPaper(paper) {
           ...(compare && section.struck
             ? [el("s", { textContent: section.struck }), " "]
             : []),
-          el("u", { textContent: section.inserted }),
+          el("u", {}, ...numbered(section.inserted)),
         );
         clause.setAttribute("role", "button");
         clause.addEventListener("click", () => showEstimate(section));
@@ -136,6 +153,7 @@ export function billPaper(paper) {
         ];
       }),
     );
+  };
   let viewBar = "";
   if (views) {
     drawChanges(false);
@@ -169,7 +187,6 @@ export function billPaper(paper) {
     "div",
     { className: "bill-doc ink" },
     ...(viewBar ? [viewBar] : []),
-    heading(paper.spoken, "h2"),
     prose(paper.title),
     // A field and a name, not prose: the glossary does not underline the label (CTO, Nov 24:
     // "Sponsor is underlined like a link").
@@ -179,38 +196,42 @@ export function billPaper(paper) {
     // typed clause is listed here, so every section can be clicked once.
     ...(listed.length ? [bold(paper.sectionsLabel)] : []),
     ...listed.map((section) => {
-      const open = makeButton({
-        className: "action bill-section",
-        textContent: section.text,
-      });
+      const open = makeButton({ className: "action bill-section" });
+      open.append(...numbered(section.text));
       open.addEventListener("click", () => showEstimate(section));
       return open;
     }),
   );
-  typed.append(sponsorLine(paper.sponsor));
+  typed.append(sponsorLine(paper.sponsor, paper.sponsorSeat));
   const where = [
     ...(paper.where?.steps ?? []).map((step) =>
       el(
         "div",
-        { className: step.now ? "bill-step-at now" : "bill-step-at" },
+        {
+          className: `bill-step-at${step.now ? " now" : ""}${step.ahead ? " ahead" : ""}`,
+        },
         el("b", { textContent: step.name }),
         ...step.details.map((text) => el("span", { textContent: text })),
       ),
     ),
     ...paper.lines.filter(Boolean).map((text) => line(text)),
   ];
-  const votes = (paper.votes ?? []).flatMap((vote) => [
-    el("p", { className: "lbig", textContent: vote.big }),
-    ...(vote.text ? [line(vote.text)] : []),
-    ...(vote.rows ?? []).map((row) => typedRow(row.label, row.value)),
-    // The player's own members: a small label, then each name with their vote.
-    ...(vote.members?.rows.length
-      ? [
-          noteLine(vote.members.label),
-          ...vote.members.rows.map((row) => typedRow(row.label, row.value)),
-        ]
-      : []),
-  ]);
+  // Each chamber's vote, by party.
+  const votes = (paper.votes ?? []).map((vote) => {
+    const table = el("div", { className: "bill-votes" });
+    table.style.setProperty("--parties", vote.parties.length);
+    if (vote.rows.length)
+      table.append(
+        el("span"),
+        ...vote.parties.map((party) => el("b", { textContent: party })),
+      );
+    for (const [label, counts] of vote.rows)
+      table.append(
+        el("span", { textContent: label }),
+        ...counts.map((count) => el("strong", { textContent: count })),
+      );
+    return stripSection(2, vote.title, table);
+  });
   return el(
     "div",
     { className: "strip-screen strip-board strips ol-g bill-board" },
@@ -232,10 +253,10 @@ export function billPaper(paper) {
         "div",
         { className: "mx3col" },
         stripSection(1, paper.whereLabel, ...where),
+        estimateStrip,
         // Where the bill stands and what the player may do about it (the
         // committee, the floor, staff, their vote), under where it is.
         ...(paper.stage ?? []),
-        estimateStrip,
       ),
       el(
         "div",
@@ -245,11 +266,14 @@ export function billPaper(paper) {
       el(
         "div",
         { className: "mx3col" },
+        ...votes,
+        ...(paper.voted?.length
+          ? [stripSection(2, paper.votedLabel, ...paper.voted)]
+          : []),
         ...(paper.people?.length
           ? [stripSection(2, paper.peopleLabel, ...paper.people)]
           : []),
         ...(paper.extra ?? []),
-        ...(votes.length ? [stripSection(2, paper.voteLabel, ...votes)] : []),
       ),
     ),
   );
