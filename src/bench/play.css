@@ -1461,12 +1461,15 @@ input[type="range"]::-moz-range-thumb {
 /* The loading log keeps its newest whole lines visible. */
 #front.loading #front-status {
   display: flex;
-  height: min(330px, calc(var(--vh) * 0.52));
+  height: min(460px, calc(var(--vh) * 0.56));
   flex-direction: column;
   justify-content: flex-start;
   overflow: hidden;
-  font: 500 21px/1.45 var(--ui);
-  margin: 16px 0 4px;
+  font: 600 20px/33px var(--ui);
+  margin: 0;
+  padding: 16px 24px;
+  border-radius: 4px;
+  background: rgba(214, 190, 140, 0.09);
   color: var(--text);
 }
 #front.loading #front-status span {
@@ -1474,7 +1477,8 @@ input[type="range"]::-moz-range-thumb {
   opacity: 0.82;
 }
 #front.loading #front-status span:last-child {
-  color: var(--gold);
+  color: var(--cream);
+  font-size: 24px;
   opacity: 1;
 }
 #front.loading .progress[aria-busy="true"] span {
@@ -1511,13 +1515,25 @@ input[type="range"]::-moz-range-thumb {
   left: 50%;
   transform: translate(-50%, -50%);
 }
+/* The loading page, the jokes alone (the approved drawing): centered, the place over them
+   when it is known, the bar under them. */
 #front.loading {
-  top: 56px;
-  transform: none;
-  width: min(530px, calc(var(--vw) * 0.84));
+  top: 196px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(640px, calc(var(--vw) * 0.84));
+  display: flex;
+  flex-direction: column;
 }
 #front.loading > .title {
+  color: var(--cream);
+}
+#front.loading > .title:empty {
   display: none;
+}
+#front.loading > .progress {
+  order: 1;
+  margin: 28px 0 0;
 }
 #front-main .item b {
   display: inline;

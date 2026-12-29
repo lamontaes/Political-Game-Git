@@ -7257,6 +7257,7 @@ void restoreDateStyle().then(refreshTitle);
  */
 async function loadSavedLife(life) {
   frontPanel(null);
+  document.querySelector("#front > .title").textContent = life.placeName ?? "";
   const bar = document.querySelector("#front .progress");
   const progress = followBuild(bar, $("front-status"), api, true);
   try {
@@ -7468,6 +7469,8 @@ function frontPanel(name) {
     title.textContent = controls.frontTitles[name];
   // The loading card (no panel) sits in the top-left corner (owner, Oct 14).
   $("front").classList.toggle("loading", name === null);
+  // The loading page is headed by the place, once a caller names one.
+  if (name === null) title.textContent = "";
 }
 // What the creator has chosen so far (the Oct 12 SetupScreen's setup).
 const setup = {
@@ -8035,6 +8038,11 @@ async function startLife({ custom = false, pick = false, placeKey, person }) {
   if (placeKey && setup.state?.capitol)
     await showBackdrop(capitolSrc(setup.state.capitol));
   frontPanel(null);
+  if (placeKey && setup.town)
+    document.querySelector("#front > .title").textContent =
+      setup.town.name.endsWith(`, ${setup.state.name}`)
+        ? setup.town.name
+        : `${setup.town.name}, ${setup.state.name}`;
   const bar = document.querySelector("#front .progress");
   const progress = followBuild(bar, $("front-status"), api);
   try {
