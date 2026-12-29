@@ -82,6 +82,16 @@ describe(`business names: ${key} (seed ${seed})`, () => {
     );
   });
 
+  it("the county's name is left for the kinds that have no other style", () => {
+    const taken = new Set<string>();
+    for (const kind of Object.keys(names.kinds)) {
+      const own = filled(kind).some((name) => !name.startsWith("Lake County "));
+      const name = businessName(kind, context, taken, `${kind}-0`)!;
+      taken.add(name);
+      if (own) expect(name, kind).not.toMatch(/^Lake County /);
+    }
+  });
+
   it("every business in a generated opening is named from its kind's styles", () => {
     const input = generatedOpening(
       { seed, key },
