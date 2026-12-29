@@ -4604,6 +4604,7 @@ export function holdElection(api: CoreAPI, contestId: string): ResultRow {
   const takesOffice = termStartsOn(api, contest);
   let cutoffWinner: string | null = null;
   const result = keepCount(api, {
+    seats,
     id: contestId,
     date,
     candidates: filings.map((f) => f.personId),
@@ -5341,6 +5342,8 @@ function keepCount(
     readonly stateKey: string;
     /** The office, as the race's records name it. */
     readonly office: string;
+    /** Number elected from this field, one unless the ballot pools seats. */
+    readonly seats?: number;
     /** False for a count that follows another's (a ticket office's): that race's recount is its own. */
     readonly recount?: boolean;
   },
@@ -5391,7 +5394,7 @@ function keepCount(
   const recount =
     input.recount === false
       ? null
-      : openRecount(api, result, input.stateKey, input.office);
+      : openRecount(api, result, input.stateKey, input.office, input.seats);
   if (!recount) return result;
   // A recount holds the result until it ends: the winner is seated no
   // earlier than the day it is certified.
@@ -5473,6 +5476,7 @@ function openRecount(
   result: ResultRow,
   stateKey: string,
   office: string,
+  seats = 1,
 ): RecountRow | null {
   if (!result.winnerCandidateId) return null;
   const rule = recountRuleFor(stateKey);
@@ -5481,22 +5485,27 @@ function openRecount(
   // stopgapId: SG-GOV-recount-one-rule-per-place
   api.stopgap("SG-GOV-recount-one-rule-per-place");
   const ranked = rankTotals(result.totals);
-  // Equal votes sort by ID for display. For a resolved tie use the
-  // recorded winner as the leader against another tied candidate. A
-  // lower finisher or another seat in a pooled race gets no such move.
-  if (tiedFirst(ranked) && ranked[0]![0] !== result.winnerCandidateId) {
+  // Compare the last seat with the first candidate outside it. Keep every
+  // mark in the denominator, including the ones cast for higher finishers.
+  const cut = seats - 1;
+  const last = ranked[cut];
+  const outside = ranked[seats];
+  if (!last || !outside || last[1] <= 0) return null;
+  if (last[1] === outside[1]) {
+    // Only the seat whose law resolved a pooled tie may open its recount.
     const tie = api
       .moduleState(ELECTIONS_MODULE_ID)
       .table("ties")
       .get(`tie:${result.contestId}`) as unknown as TieRow | undefined;
+    if (seats > 1 && tie?.winnerId !== result.winnerCandidateId) return null;
     if (tie?.winnerId === result.winnerCandidateId) {
       const index = ranked.findIndex(
-        ([id, votes]) => id === tie.winnerId && votes === ranked[0]![1],
+        ([id, votes]) => id === tie.winnerId && votes === last[1],
       );
-      if (index > 0) ranked.unshift(ranked.splice(index, 1)[0]!);
+      if (index > cut) ranked.splice(cut, 0, ranked.splice(index, 1)[0]!);
     }
   }
-  const margin = countMargin(ranked, rule);
+  const margin = countMargin(ranked, rule, seats);
   if (!margin || margin.leaderId !== result.winnerCandidateId) return null;
   const automatic = insideRecountMargin(rule.automatic, margin);
   if (!automatic && !insideRecountMargin(rule.request, margin)) return null;

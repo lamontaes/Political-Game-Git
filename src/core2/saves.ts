@@ -89,6 +89,10 @@ export interface SaveCover {
   minuteOfDay: number;
   /** The player's face as every screen draws it. */
   face?: unknown;
+  /** The office the player holds that day, in the card's words. */
+  office?: string;
+  /** The painting of the room the player is in. */
+  backdrop?: unknown;
 }
 
 export interface Game {

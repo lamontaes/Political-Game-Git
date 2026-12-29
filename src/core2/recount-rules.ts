@@ -41,14 +41,16 @@ export interface CountMargin {
   readonly cast: number;
 }
 
-/** A count's margin between its top two, as the place's rule measures it; null with fewer than two on the count. */
+/** The margin between the last winner and first candidate out, under the place's rule. */
 export function countMargin(
   ranked: readonly (readonly [string, number])[],
   rule: Pick<RecountRule, "marginOf">,
+  seats = 1,
 ): CountMargin | null {
-  if (ranked.length < 2) return null;
-  const [leaderId, first] = ranked[0]!;
-  const [trailingId, second] = ranked[1]!;
+  if (!Number.isInteger(seats) || seats < 1 || ranked.length <= seats)
+    return null;
+  const [leaderId, first] = ranked[seats - 1]!;
+  const [trailingId, second] = ranked[seats]!;
   const cast = ranked.reduce((n, [, votes]) => n + votes, 0);
   if (!first) return null;
   const base =
