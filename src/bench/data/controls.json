@@ -1612,7 +1612,6 @@
     "kitchen": "{host}’s kitchen",
     "elsewhere": "In the living room",
     "goIn": "Go into the living room",
-    "ask": "Ask the room for money",
     "leave": "Leave conversation",
     "back": "Back to {host}’s",
     "raised": "Raised {money}",

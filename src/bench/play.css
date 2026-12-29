@@ -11536,7 +11536,6 @@ body.less-motion *::after {
   display: none;
 }
 /* A talk has its own card up there, and an open page covers the room. */
-#game:has(#talk:not([hidden])) .money-room-title,
 #game.sheet-open .money-room-title,
 #game:has(#front:not([hidden])) .money-room-title {
   display: none;

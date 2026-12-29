@@ -517,14 +517,53 @@ function drawHere(scene, onClick) {
     when: $("card-clock").innerText,
     money: moneyWords,
     people: here.people,
-    move: async (name, meetingId) => {
-      await post(
-        `/api/campaign/party/${name}?${new URLSearchParams({ meetingId })}`,
-      );
-      await renderScene();
-    },
+    move: moveAtParty,
   });
   drawTalkStrip();
+  drawPartyTalk(scene?.moneyRoom);
+}
+async function moveAtParty(name, meetingId, more) {
+  await post(
+    `/api/campaign/party/${name}?${new URLSearchParams({ meetingId, ...more })}`,
+  );
+  await renderScene();
+}
+/** The evening's talk, on the one talk box; put away when the evening has none. */
+let partyTalking = false;
+function drawPartyTalk(room) {
+  const value = room?.talk;
+  if (!value) {
+    if (!partyTalking) return;
+    partyTalking = false;
+    exchange = undefined;
+    onContinue = undefined;
+    showTalk(false);
+    setWho(null, null);
+    return;
+  }
+  partyTalking = true;
+  showTalk(true);
+  setScales({ available: false });
+  setWho(value.speakerId, value.name);
+  const say = (choiceId) => moveAtParty("say", room.meetingId, { choiceId });
+  const leave = () => moveAtParty("leave", room.meetingId);
+  exchange = { silent: () => say(value.silent), leave };
+  // After the last reply, Continue walks into the room, or puts the box away.
+  onContinue = value.choices.length
+    ? undefined
+    : room.step === "kitchen"
+      ? () => moveAtParty("room", room.meetingId)
+      : async () => drawPartyTalk({ ...room, talk: undefined });
+  fillTalk({
+    lines: transcript(value.lines, {
+      mineWho: controls.talkBox.you,
+      theirWho: value.name,
+    }),
+    replies: replies(value.choices, (choice) =>
+      talkPress(() => say(choice.key)),
+    ),
+  });
+  $("talk-silent").hidden = !value.silent;
 }
 /**
  * The speaker of a talk: their bust on the talk box. The rest of the room stay in
