@@ -682,7 +682,7 @@ function closeCards() {
 document.addEventListener("keydown", (event) => {
   if (event.key !== "Escape") return;
   if (!$("person").hidden) {
-    closePerson();
+    dismissPerson();
     return;
   }
   if (!$("tip").hidden) {
@@ -3530,12 +3530,22 @@ function endOnWholeLine(body) {
   const height = parseFloat(getComputedStyle(body).height);
   body.style.maxHeight = `${height - (layoutRoom - Math.floor(foot))}px`;
 }
-async function showPerson(person) {
+/** Where Close on the card goes back to, when a screen opened it. */
+let personBack;
+/** Closes the card the player is reading, back to the screen it came from. */
+function dismissPerson() {
+  const back = personBack;
+  closePerson();
+  back?.();
+}
+async function showPerson(person, back) {
   const request = ++personRequest;
   const opener = document.activeElement;
   const card = await personCardNode(person, () => request === personRequest);
   if (!card) return;
   personOpener = opener;
+  // A name followed from card to card keeps the first way back.
+  if ($("person").hidden) personBack = back;
   closeSheet();
   $("person-name").textContent = card.name;
   $("person-facts").replaceChildren(card.node);
@@ -3552,7 +3562,7 @@ async function showPerson(person) {
   );
   $("person-close").focus();
 }
-$("person-close").addEventListener("click", closePerson);
+$("person-close").addEventListener("click", dismissPerson);
 // The name over a talk opens that person's card, by pointer or key.
 $("talk-name").setAttribute("role", "button");
 $("talk-name").tabIndex = 0;
@@ -3841,7 +3851,7 @@ const sheets = {
     return peopleMapScreen({
       ...map,
       labels: controls.peopleMap,
-      onOpen: (personId) => showPerson({ personId }),
+      onOpen: (personId) => showPerson({ personId }, () => openSheet("people")),
     });
   },
   /**
