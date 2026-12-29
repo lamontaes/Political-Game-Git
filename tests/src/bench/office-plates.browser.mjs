@@ -83,7 +83,8 @@ try {
       const body = document.getElementById("sheet-body");
       return body.scrollHeight > body.clientHeight + 1;
     });
-  // The seat: office, pay and next meeting, each a row of "My seat" on the office board.
+  // The seat: office, pay and next meeting, each a row of "My seat" on the My record tab.
+  await page.getByTestId("office-tab-record").click();
   const seat = await page
     .locator(".office-board .dotrows .dotrow")
     .allInnerTexts();

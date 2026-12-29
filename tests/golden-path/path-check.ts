@@ -36,6 +36,7 @@ import { officeholders } from "../../src/bench/officeholders";
 import { drawPlace } from "./place";
 import { campaignDayChoices } from "../../src/core2/modules/campaigns";
 import {
+  askDonorRoom,
   CAMPAIGNS_MODULE_ID,
   campaignFor,
   candidatePlatform,
@@ -562,6 +563,12 @@ function stand(enterable: Enterable): {
     week.doors += out.doorsKnocked;
     week.reached += out.reached;
     week.raised += out.raisedMinor;
+    // The evening raises nothing until the candidate asks the room.
+    if (out.donorMeetingId)
+      week.raised += askDonorRoom(
+        coreAPI(w.core),
+        out.donorMeetingId,
+      ).raisedMinor;
     if (kind === "event") week.events += 1;
     if (kind === "forum") week.forums += 1;
     if (kind === "donor-meeting") week.donorMeetings += 1;

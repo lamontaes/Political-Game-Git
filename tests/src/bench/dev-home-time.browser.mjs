@@ -8,6 +8,12 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { startLife } from "../../support/start-life.mjs";
 import { devModeOn } from "../../support/dev-setup.mjs";
+import {
+  closeCard,
+  faces,
+  openCard,
+  openPeople,
+} from "../../support/people-map.mjs";
 
 const shots = process.argv[2];
 const browser = await chromium.launch({
@@ -43,27 +49,22 @@ try {
   // The people the player knows, from People: the first whose home the
   // town keeps shows its home-time row on their card.
   let found = false;
-  await page
-    .locator('#rings [data-tab="people"]')
-    .first()
-    .evaluate((e) => e.click());
-  const rows = page.locator(".roster-screen.people .roster-row");
-  await rows
-    .first()
-    .waitFor()
-    .catch(async (e) => {
-      if (shots)
-        await page.screenshot({ path: `${shots}/dev-home-time-no-roster.png` });
-      throw e;
-    });
-  const count = Math.min(12, await rows.count());
+  await openPeople(page).catch(async (e) => {
+    if (shots)
+      await page.screenshot({ path: `${shots}/dev-home-time-no-map.png` });
+    throw e;
+  });
+  const count = Math.min(12, await faces(page).count());
   for (let i = 0; i < count && !found; i += 1) {
-    await rows.nth(i).click();
-    const card = page.locator(".roster-screen.people .roster-page");
+    await openCard(page, i);
+    const card = page.locator("#person");
     await card.locator(".dev-records").first().waitFor();
     await page.waitForTimeout(800);
     const link = card.locator(".dev-records .id", { hasText: "home-time:" });
-    if (!(await link.count())) continue;
+    if (!(await link.count())) {
+      await closeCard(page);
+      continue;
+    }
     const records = (await card.locator(".dev-records").allInnerTexts()).join(
       "\n",
     );

@@ -1,4 +1,4 @@
-/* global URLSearchParams, requestAnimationFrame */
+/* global URLSearchParams */
 // Moved out of src/bench/play.mjs by scripts/screens/split-client.mjs: seatRows takes the page's context first.
 import { plate } from "./plate.mjs";
 import { line } from "./text.mjs";
@@ -8,13 +8,13 @@ import {
   deskList,
   deskBill,
   deskTitle,
-  peopleSentence,
 } from "./strips.mjs";
 import { pager } from "./pager.mjs";
-import { makeButton, buttonRow } from "./button.mjs";
+import { makeButton } from "./button.mjs";
 import { dateWords, moneyWords } from "../../english/plain-words.mjs";
 import { draftCard } from "./draft-card.mjs";
 import { billStartScreen } from "./bill-start-screen.mjs";
+import { officeToDo, yourOffice } from "./your-office.mjs";
 
 const itemKey = (item) =>
   item.series
@@ -339,28 +339,6 @@ export async function seatBillStart(
   });
 }
 
-/**
- * Once the board is on the page, `nodes` go to the foot of its shortest column, so no column runs
- * past the panel while another stands half empty (seven stops, two bills and the way in to a third
- * in one column, Healdsburg, California). A column holding only them already keeps them.
- */
-function intoShortestColumn(board, nodes, tries = 0) {
-  requestAnimationFrame(() => {
-    if (!board.isConnected) {
-      if (tries < 60) intoShortestColumn(board, nodes, tries + 1);
-      return;
-    }
-    const height = (column) =>
-      [...column.children]
-        .filter((child) => !nodes.includes(child))
-        .reduce((sum, child) => sum + child.getBoundingClientRect().height, 0);
-    const [shortest] = [...board.querySelectorAll(".board-cols > .mx3col")]
-      .map((column) => ({ column, height: height(column) }))
-      .sort((a, b) => a.height - b.height);
-    shortest.column.append(...nodes);
-  });
-}
-
 export async function seatRows(ctx) {
   const v = await ctx.api(`/api/seat?id=${encodeURIComponent(ctx.me.id)}`);
   const parts = await ctx.officeParts();
@@ -371,18 +349,15 @@ export async function seatRows(ctx) {
       ctx.me.names = { ...ctx.me.names, [m.key]: m.name };
     const write = makeButton({
       className: "action",
-      textContent: seat.title ?? "",
+      textContent:
+        // More than one body to write for: the button names which.
+        v.bodies.length > 1
+          ? `${seat.title ?? ""} · ${body.title}`
+          : (seat.title ?? ""),
     });
     write.dataset.act = "write-a-bill";
     write.addEventListener("click", () => ctx.openBillStart(body.officeId));
-    draftNodes.push(
-      stripSection(
-        2,
-        body.title,
-        line(body.members.map((m) => m.name).join(" · ")),
-        buttonRow(write),
-      ),
-    );
+    draftNodes.push(write);
   }
   const floor = ctx.controls.floor;
   const labels = ctx.controls.officeScreen ?? {};
@@ -422,80 +397,45 @@ export async function seatRows(ctx) {
   const result = ctx.seatResult
     ? [plate(null, line(ctx.seatResult), ...ctx.seatText.map((t) => line(t)))]
     : [];
-  // Office hours: the residents' cases the cases engine opened for this official, each with the
-  // two answers the engine offers; a decision runs the engine's own `handleCase`.
-  const caseWords = ctx.controls.officeCases ?? {};
-  const open = await ctx
-    .api(`/api/office/cases?id=${encodeURIComponent(ctx.me.id)}`)
-    .catch(() => []);
-  const cases = open.length
-    ? [
-        stripSection(
-          1,
-          labels.officeHours,
-          ...open.map((c) => {
-            const answer = (decision, text) => {
-              const b = makeButton({ textContent: text });
-              b.addEventListener("click", async () => {
-                await ctx.post(
-                  `/api/office/case?${new URLSearchParams({ caseId: c.id, decision })}`,
-                );
-                ctx.openSheet("office");
-              });
-              return b;
-            };
-            return deskBill(
-              peopleSentence([
-                {
-                  name: c.name,
-                  onOpen: () => {
-                    ctx.closeSheet();
-                    ctx.showPerson({ personId: c.personId });
-                  },
-                },
-              ]),
-              line(
-                `${caseWords.problems?.[c.problem] ?? ""} · ${caseWords.by} ${dateWords(c.respondBy)}`,
-              ),
-              buttonRow(
-                answer("help", caseWords.help),
-                answer("decline", caseWords.decline),
-              ),
-            );
-          }),
-        ),
-      ]
-    : [];
-  const board = stripBoard({
-    className: "office-board",
-    columns: [
-      parts.seat,
-      [
-        ...parts.stops,
-        ...result,
-        ...(desk.length
-          ? [
-              stripSection(
-                1,
-                labels.onMyDesk,
-                desk.length > 3
-                  ? pager({
-                      items: desk,
-                      render: (node) => node,
-                      rows: 3,
-                      columns: 1,
-                      rowHeight: 110,
-                      gap: 10,
-                    })
-                  : deskList(...desk),
-              ),
-            ]
-          : []),
-        ...(left.length ? [stripSection(3, labels.left, ...left)] : []),
-      ],
-      [...cases, ...parts.deals, ...draftNodes],
-    ],
-  });
-  intoShortestColumn(board, draftNodes);
-  return [board];
+  // The other tabs' sections stand in the strip columns they are styled for.
+  const boarded = (...columns) => [
+    stripBoard({
+      className: "yo-board",
+      columns: columns.filter((column) => column.length),
+    }),
+  ];
+  return yourOffice(
+    ctx,
+    {
+      todo: [...result, ...(await officeToDo(ctx))],
+      staff: boarded(parts.aides),
+      record: boarded(
+        parts.seat,
+        [
+          ...(desk.length
+            ? [
+                stripSection(
+                  1,
+                  labels.onMyDesk,
+                  desk.length > 3
+                    ? pager({
+                        items: desk,
+                        render: (node) => node,
+                        rows: 3,
+                        columns: 1,
+                        rowHeight: 110,
+                        gap: 10,
+                      })
+                    : deskList(...desk),
+                ),
+              ]
+            : []),
+          ...(left.length ? [stripSection(3, labels.left, ...left)] : []),
+        ],
+        parts.deals,
+      ),
+      stops: boarded(parts.stops),
+    },
+    draftNodes,
+  );
 }
