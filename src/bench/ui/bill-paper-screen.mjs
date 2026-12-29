@@ -1,5 +1,7 @@
 /* global URLSearchParams */
 // Moved out of src/bench/play.mjs by scripts/screens/split-client.mjs: openBillPaper takes the page's context first.
+import { line } from "./text.mjs";
+import { stripSection } from "./strips.mjs";
 import { makeButton } from "./button.mjs";
 import { billStageSections } from "./bill-stage.mjs";
 import { billPaper } from "./bill-paper.mjs";
@@ -58,6 +60,23 @@ export async function openBillPaper(ctx, billId, show, back, backLabel) {
     })
     .catch(() => null);
   const floor = ctx.controls.floor ?? {};
+  const paid = view.highwayReceipts;
+  const receipts = paid
+    ? [
+        stripSection(
+          2,
+          ctx.controls.politics.paidOut + " · " + moneyWords(paid.amountMinor),
+          line(
+            paid.from === paid.through
+              ? dateWords(paid.from)
+              : dateWords(paid.from) + " – " + dateWords(paid.through),
+          ),
+          ...paid.recipients.map(({ name, amountMinor }) =>
+            line(name + " · " + moneyWords(amountMinor)),
+          ),
+        ),
+      ]
+    : [];
   // A bill opened inside the meeting or the desk returns to it; a menu has no Back
   // (owner, Oct 29: "continue and back needs to be removed from every single menu"):
   // a menu's bill closes with the menu's tabs and close control.
@@ -166,7 +185,7 @@ export async function openBillPaper(ctx, billId, show, back, backLabel) {
       billLabel: words.bill ?? "",
       voteLabel: words.vote ?? "",
       band,
-      stage: stageNodes,
+      stage: [...receipts, ...stageNodes],
       estimateLabel: (law ? words.estimateDone : words.estimate) ?? "",
       // The budget lines the bill sets, this year beside last year's.
       extra: billFigures({

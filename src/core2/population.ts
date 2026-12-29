@@ -574,17 +574,17 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
   const startedAt = makeIsoDate(options.startedAt);
   const cohortsOn = makeIsoDate(options.cohortsOn ?? options.startedAt);
   const place = selectedPlace(options, target);
-  // A town smaller than the target opens at its real size (its Census
-  // reference population); a size asked for by name is kept as asked.
+  // Record the draw before whole households, the player's age and the
+  // warm-up can change the headcount. A custom size is its own request.
   const real = place.sourceGeoid
     ? placeReferencePopulation(place.sourceGeoid, options.seed)?.value
     : undefined;
-  const minimumPeople =
+  const wholeTown =
     options.minimumPeople === undefined &&
     real !== undefined &&
-    real >= p("one")
-      ? Math.min(target, real)
-      : target;
+    real >= p("one") &&
+    real <= target;
+  const minimumPeople = wholeTown ? real : target;
   const town = place.context.jurisdiction.id;
   // The floor the opening's pay rests on is the minimum wage the starting law
   // gives on the start date (dollars an hour), not a later year's rate.
@@ -1701,6 +1701,7 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
         ? "recorded-geography-or-declared-county-equivalent"
         : "not-established",
       householdMixBasis: mix.basis,
+      ...(wholeTown ? { wholeTownPlaceId: town } : {}),
       referencePopulation: String(
         place.sourceGeoid
           ? (placeReferencePopulation(place.sourceGeoid, options.seed)?.value ??

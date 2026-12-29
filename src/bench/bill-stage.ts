@@ -1,3 +1,4 @@
+import { highwayReceipts } from "./highway-receipts";
 // Where a bill is and who did what: the committee's record by name, what each member has
 // told the player, each chamber's floor result by name, and the override. The bill screens
 // (ui/bill-stage.mjs) read this; every fact is a record read from the one legislature
@@ -1010,6 +1011,7 @@ export function billPageView(core: CoreState, billId: string, asId?: string) {
   return {
     id: bill.id,
     number: spokenDesignation(bill.number, bill.form.kind),
+    highwayReceipts: highwayReceipts(api, bill),
     name: paper.title,
     level: reach.level,
     stage: stage.stage,

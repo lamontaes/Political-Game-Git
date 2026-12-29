@@ -5100,6 +5100,16 @@ function racePlaces(
   // barred share and election laws.
   const scale = (1 - change.barred) / Math.max(1e-9, 1 - change.openingBarred);
   const { places, home } = basePlaces(api, contest);
+  // In a whole-town draw the local roll already covers today's residents.
+  // A decline since opening leaves no unrepresented voters to add back.
+  if (
+    !places.length &&
+    contest.family === "municipalOffice" &&
+    api.state.placeMetadata.wholeTownPlaceId === townPlaceId &&
+    (residentsRuntime(api.state as CoreState)?.input.weights?.[townPlaceId] ??
+      1) === 1
+  )
+    return [];
   // A ward holds an equal share of the town's other people.
   const rest = Math.round(
     restOfTown(api, known) / Math.max(1, wardsOf(api, contest)),

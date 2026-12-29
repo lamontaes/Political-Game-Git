@@ -38,12 +38,22 @@ describe("a place is drawn in its region's own character", () => {
           expect(backdropFor(town(key), place, 12 * 60).variant, key).toBe(
             variant,
           );
-          // By night a place painted at night is shown at night.
-          const night = manifest.backdrops.some(
-            (row) => row.place === place && row.variant === "night",
-          );
-          if (night)
-            expect(backdropFor(town(key), place, 0).variant).toBe("night");
+          // Use the region at this hour when painted, otherwise the venue's own light.
+          for (const [minute, light] of [
+            [8 * 60, "morning"],
+            [0, "night"],
+          ] as const) {
+            const pictures = manifest.backdrops.filter(
+              (row) => row.place === place,
+            );
+            const expected =
+              pictures.find((row) => row.variant === `${variant}-${light}`) ??
+              pictures.find((row) => row.variant === light);
+            if (expected)
+              expect(backdropFor(town(key), place, minute).file, key).toBe(
+                expected.file,
+              );
+          }
         }
       }
     }

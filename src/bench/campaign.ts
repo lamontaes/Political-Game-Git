@@ -1,4 +1,5 @@
 import { drawing, townArt } from "./placement";
+import { playerNowV1 } from "../core2/player-stops-v1";
 import { coreAPI, personOrFillIn } from "../core2/state";
 import {
   answerDonationAsk,
@@ -63,7 +64,7 @@ import {
 import { readCall, donorAsk } from "./donor-call";
 import { campaignParameter } from "../core2/campaign-data";
 import { campaignPrices, comingUp, lastPollOf, withMe } from "./campaign-page";
-import { backdropFor, faceOf, homeOf, peopleHere } from "./scene";
+import { backdropFile, backdropFor, faceOf, homeOf, peopleHere } from "./scene";
 import { facePlace } from "./government";
 import { questionAbout } from "../english/question-names";
 import { fullName } from "../english/said-as";
@@ -724,21 +725,36 @@ function askScene(core: CoreState, personId: string, place: string) {
   };
 }
 
+/** Both Midwest speech venues use the same square in the light at the start. */
+export function speechBackdrop(
+  core: CoreState,
+  place: string,
+  minuteOfDay: number,
+) {
+  if (
+    ["courthouse-square", "rally-courthouse-square"].includes(place) &&
+    townArt(core).midwest
+  ) {
+    const square = backdropFile("rally-courthouse-square", minuteOfDay, [
+      "region-midwest",
+    ]);
+    return square.variant === "midday" ? drawing("Square-Lawn") : square;
+  }
+  return backdropFor(core, place, minuteOfDay);
+}
+
 /** The speech where it was given: the candidate up front, the people it reached around them. */
 function speechScene(
   core: CoreState,
   personId: string,
   place: string,
   causes: readonly CauseRow[],
+  minuteOfDay: number,
 ) {
   const ids = [personId, ...new Set(causes.map((row) => row.voterId))].filter(
     (id) => core.people.get(id)?.alive,
   );
-  const backdrop =
-    ["courthouse-square", "rally-courthouse-square"].includes(place) &&
-    townArt(core).midwest
-      ? drawing("Square-Lawn")
-      : backdropFor(core, place, 18 * 60);
+  const backdrop = speechBackdrop(core, place, minuteOfDay);
   return {
     place,
     backdrop,
@@ -973,11 +989,12 @@ export function campaignDay(
       : {}),
     ...(input.outletId ? { outletId: input.outletId } : {}),
   });
-  const opened = canvassing
-    ? result.causeIds.length +
-      (campaignFor(api, input.filingId).countedReached ?? 0) -
-      countedBefore
-    : 0;
+  const opened =
+    kind === "canvass"
+      ? result.causeIds.length +
+        (campaignFor(api, input.filingId).countedReached ?? 0) -
+        countedBefore
+      : 0;
   const signAsks = canvassing
     ? (campaignFor(api, input.filingId).doorSignAsks ?? 0) - askedBefore
     : 0;
@@ -1009,7 +1026,7 @@ export function campaignDay(
     kind: result.kind,
     hours: result.hours,
     doorsKnocked: result.doorsKnocked,
-    reached: result.causeIds.length,
+    reached: kind === "canvass" ? opened : result.causeIds.length,
     /** Signatures the doors brought in, while the petition circulates; null otherwise. */
     signed,
     /** Doors that opened on a petition outing (everyone asked to sign); null otherwise. */
@@ -1039,6 +1056,7 @@ export function speechGive(
   core: CoreState,
   personId: string,
   input: { filingId: string; question: string; venue: string },
+  minuteOfDay = playerNowV1(core, personId).minuteOfDay,
 ) {
   const api = coreAPI(core);
   const campaign = campaignFor(api, input.filingId);
@@ -1057,7 +1075,7 @@ export function speechGive(
   });
   return {
     ...summary(causes),
-    scene: speechScene(core, personId, input.venue, causes),
+    scene: speechScene(core, personId, input.venue, causes, minuteOfDay),
   };
 }
 
@@ -1084,7 +1102,7 @@ export function playerRecord(core: CoreState, personId: string) {
       date: vote.date,
       // A vote on a bill the legislature still holds shows its number; an old
       // measure with no bill number shows its title and date only.
-      number: numberOf(vote.measureId) ?? null,
+      number: numberOf(vote.billId) ?? numberOf(vote.measureId) ?? null,
       question: vote.stance.question,
       position: Math.sign(vote.stance.position),
       passed: vote.passed,

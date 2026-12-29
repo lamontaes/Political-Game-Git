@@ -952,12 +952,13 @@ async function landOnFilingMorning() {
   return true;
 }
 async function renderFilingNote() {
-  const [notices, offers] = await Promise.all([
+  const [notices, offers, asks] = await Promise.all([
     api("/api/government/filing-notices").catch(() => null),
     api("/api/job/offers").catch(() => null),
+    api("/api/asks").catch(() => null),
   ]);
   // A read that failed leaves the toast as it is.
-  if (!notices || !offers) return;
+  if (!notices || !offers || !asks) return;
   // A job somebody has offered the player waits on their answer first.
   const waiting = [
     ...offers.map((offer) => ({
@@ -965,6 +966,24 @@ async function renderFilingNote() {
       label: controls.jobs.offer,
       line: [offer.title, offer.employer].filter(Boolean).join(", "),
       open: () => openSheet("jobs"),
+    })),
+    ...asks.meetings.map((ask) => ({
+      key: ask.id,
+      label: controls.partyInvite.title,
+      line: ask.party,
+      open: () => {
+        partyView.party = ask.party;
+        return openSheet("parties");
+      },
+    })),
+    ...asks.volunteer.map((ask) => ({
+      key: ask.id,
+      label: controls.volunteerAsks.title,
+      line: ask.candidate,
+      open: () => {
+        electionsFocus = ask.id;
+        return openSheet("campaigns");
+      },
     })),
     ...notices.map((n) => ({
       key: `${n.contestId}:${n.stage}`,
@@ -2451,12 +2470,14 @@ async function openFiling(filedWith, contestId) {
       await finish();
     },
   };
-  const prompt = (rows, text, press) => {
+  const speech = clerk?.speech;
+  const prompt = (rows, actions, silent) => {
     fillTalk({
       lines: spokenLines(rows),
-      replies: replies([{ text }], () => talkPress(press)),
+      replies: replies(actions, (choice) => talkPress(choice.press)),
     });
-    $("talk-silent").hidden = true;
+    $("talk-silent").hidden = !silent;
+    exchange.silent = silent;
   };
   const hand = async () => {
     const filed = await act("hand");
@@ -2473,32 +2494,71 @@ async function openFiling(filedWith, contestId) {
         ],
         filed,
       );
-    const receipt = [
-      $("card-name").textContent,
-      visit.title,
-      dateWords(filing.filedOn),
-      filing.status === "on-ballot" ? controls.localRaces.youFiled : null,
-    ]
-      .filter(Boolean)
-      .join(" · ");
-    done(
+    const accepted = filing.status === "on-ballot";
+    const petition = filed.result.petition;
+    const board = controls.campaignBoard;
+    const receipt = {
+      text: [
+        $("card-name").textContent,
+        visit.title,
+        dateWords(filing.filedOn),
+        accepted ? controls.localRaces.youFiled : null,
+        !accepted && petition
+          ? board.signatures + " " + petition.signed + "/" + petition.needed
+          : null,
+        !accepted && petition
+          ? board.signaturesHeld.replace("{date}", dateWords(petition.due))
+          : null,
+      ]
+        .filter(Boolean)
+        .join(" · "),
+      told: true,
+    };
+    if (!speech || !accepted)
+      return done([...(speech ? [say(speech.look)] : []), receipt], filed);
+
+    // B1 only after the real ballot decision. No second hand-in or extra time.
+    exchange = { leave: () => finish(filed) };
+    const answer = (text, response) => ({
+      text,
+      press: () => done([mine(text), ...response, receipt], filed),
+    });
+    prompt(
+      [say(speech.look), say(speech.accepted), receipt],
       [
-        ...(clerk ? [say(clerk.look), say(clerk.accepted)] : []),
-        { text: receipt, told: true },
+        answer(speech.check, [
+          say(speech.sure),
+          { text: speech.lookAgain, told: true },
+          say(speech.checked),
+        ]),
+        answer(speech.thanks, [say(speech.welcome)]),
       ],
-      filed,
+      () => done([say(speech.silent), receipt], filed),
     );
   };
-  if (!clerk)
-    return prompt([{ text: visit.title, told: true }], visit.hand, hand);
-  prompt([say(clerk.hello)], clerk.ask, () =>
-    prompt([mine(clerk.ask), say(clerk.papers)], clerk.yes, () =>
+  const submit = { text: visit.hand, press: hand };
+  const title = { text: visit.title, told: true };
+  if (!speech) return prompt([title], [submit]);
+  const ask = (text, question) => ({
+    text,
+    press: () =>
       prompt(
-        [mine(clerk.yes), { text: visit.title, told: true }],
-        visit.hand,
-        hand,
+        [mine(text), say(question)],
+        [
+          {
+            text: speech.yes,
+            press: () => prompt([mine(speech.yes), title], [submit]),
+          },
+        ],
       ),
-    ),
+  });
+  prompt(
+    [say(speech.hello)],
+    [
+      ask(speech.ask, speech.papers),
+      ask(speech.inquire, speech.question),
+      submit,
+    ],
   );
 }
 
@@ -4922,11 +4982,13 @@ const sheets = {
     });
   },
   async campaigns() {
-    const [v, ballot, asked] = await Promise.all([
-      api(`/api/government?id=${encodeURIComponent(me.id)}`),
-      api("/api/government/local-races"),
-      api("/api/campaign/asks").catch(() => ({ asks: [] })),
-    ]);
+    const [v, ballot, asked, { volunteer, volunteerAnswers }] =
+      await Promise.all([
+        api(`/api/government?id=${encodeURIComponent(me.id)}`),
+        api("/api/government/local-races"),
+        api("/api/campaign/asks").catch(() => ({ asks: [] })),
+        api("/api/asks"),
+      ]);
     // stopgapId: SG-PLAY-campaign-ask-on-screen
     // A candidate who knows you asking for money (play-campaign-ask-reaches-player):
     // what they asked, the sum you'd give by your own reasons, and your answer.
@@ -4978,6 +5040,41 @@ const sheets = {
         ),
         buttonRow(dollarsIn, answer("give"), answer("decline")),
         status,
+      ];
+    };
+    // A campaign asking for the player's evenings: who, for what, and a yes or a no.
+    const volunteerPage = (ask) => {
+      const words = controls.volunteerAsks;
+      const reply = (move, textContent) =>
+        makeButton({
+          className: move === "agree" ? "action primary" : "action",
+          textContent,
+          onclick: async (e) => {
+            const buttons =
+              e.currentTarget.parentElement.querySelectorAll("button");
+            for (const button of buttons) button.disabled = true;
+            try {
+              await post(
+                `/api/asks/answer?${new URLSearchParams({ id: ask.id, move })}`,
+              );
+              if (openTab === "campaigns") electionsFocus = ask.id;
+              await refresh();
+            } finally {
+              for (const button of buttons) button.disabled = false;
+            }
+          },
+        });
+      return [
+        rosterTitle(ask.candidate),
+        stripSection(
+          1,
+          ask.answer === "asked" ? words.title : words.yes,
+          row(controls.campaignAsks.race, ask.race),
+          row(words.asked, dateWords(ask.date, { year: today() })),
+        ),
+        ask.answer === "asked"
+          ? buttonRow(reply("agree", words.yes), reply("decline", words.no))
+          : row(controls.askAnswers.label, controls.askAnswers[ask.answer]),
       ];
     };
     const labels = controls.localRaces;
@@ -5383,6 +5480,34 @@ const sheets = {
             },
           ]
         : []),
+      ...(volunteer.length
+        ? [
+            {
+              title: controls.volunteerAsks.title,
+              entries: volunteer.map((ask) => ({
+                key: ask.id,
+                label: ask.candidate,
+                aside: ask.race,
+                data: { ask: ask.id },
+                volunteer: ask,
+              })),
+            },
+          ]
+        : []),
+      ...(volunteerAnswers.length
+        ? [
+            {
+              title: controls.volunteerAsks.yes,
+              entries: volunteerAnswers.map((ask) => ({
+                key: ask.id,
+                label: ask.candidate,
+                aside: controls.askAnswers[ask.answer],
+                data: { answer: ask.id },
+                volunteer: ask,
+              })),
+            },
+          ]
+        : []),
       // One list, no headings over it (owner, Nov 24): the offices the player
       // runs for come first, each with when they can file, then the rest of the
       // ballot by election day; a race's page says its day.
@@ -5418,15 +5543,17 @@ const sheets = {
       // The list fills the sheet, so a list that scrolls is never beside free room.
       reserve: 217,
       render: async (entry) =>
-        entry.ask
-          ? askPage(entry.ask)
-          : [
-              ...racePage(entry.race),
-              ...(filed.has(entry.race.contestId) ||
-              entry.race.lastTime?.winnerId === me.id
-                ? recordSection(await api(`/api/campaign/record?id=${me.id}`))
-                : []),
-            ],
+        entry.volunteer
+          ? volunteerPage(entry.volunteer)
+          : entry.ask
+            ? askPage(entry.ask)
+            : [
+                ...racePage(entry.race),
+                ...(filed.has(entry.race.contestId) ||
+                entry.race.lastTime?.winnerId === me.id
+                  ? recordSection(await api(`/api/campaign/record?id=${me.id}`))
+                  : []),
+              ],
     });
   },
   /**
@@ -5993,10 +6120,14 @@ const sheets = {
     return [await screen()];
   },
   async parties(gov) {
-    const [bodies, destinations] = await Promise.all([
-      localBodies(["local", "state", "federal"]),
-      gov.party?.member ? api("/api/goto?id=" + encodeURIComponent(me.id)) : [],
-    ]);
+    const [{ meetings, meetingAnswers }, bodies, destinations] =
+      await Promise.all([
+        api("/api/asks"),
+        localBodies(["local", "state", "federal"]),
+        gov.party?.member
+          ? api("/api/goto?id=" + encodeURIComponent(me.id))
+          : [],
+      ]);
     const office = destinations.find(
       (d) =>
         d.organizationId === gov.party?.member?.organizationId &&
@@ -6005,6 +6136,11 @@ const sheets = {
     return [
       partiesPage({
         gov,
+        invitations: [...meetings, ...meetingAnswers],
+        answer: async (id, move) => {
+          await post(`/api/asks/answer?${new URLSearchParams({ id, move })}`);
+          await refresh();
+        },
         bodies,
         controls,
         office,

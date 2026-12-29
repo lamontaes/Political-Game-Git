@@ -2,6 +2,7 @@ import page from "../../data/english/pages/O100.json" with { type: "json" };
 import controls from "./data/controls.json" with { type: "json" };
 import { coreAPI } from "../core2/state";
 import { filingClerkFor } from "../core2/modules/campaigns";
+import { speakerVoice } from "../director/speaker-voice";
 import { workSpansOf } from "../director/shift";
 import officeHours from "./data/office-hours.json" with { type: "json" };
 import { addDays, makeIsoDate, weekdayOf } from "../core2/kernel/dates";
@@ -116,23 +117,30 @@ export function counterOpening(
 }
 
 // Only the fixed lines of the quiet counter, with the selected office filled in.
-function passage(at: number, title: string) {
+function passage(at: number, title: string, part?: number) {
   type Line = {
     at: number;
     bits: { say?: string; note?: string; blank?: string }[];
   };
   const parts: {
-    talks: { opens: Line[]; picks: (Line & { then: Line[] })[] }[];
+    talks: {
+      opens: Line[];
+      picks: (Line & { then: Line[] })[];
+      silence?: Line[] | null;
+    }[];
   }[] = page.parts;
-  for (const part of parts)
-    for (const talk of part.talks) {
+  for (const section of parts)
+    for (const talk of section.talks) {
       const line = [
         ...talk.opens,
+        ...(talk.silence ?? []),
         ...talk.picks,
         ...talk.picks.flatMap((p) => p.then),
       ].find((r) => r.at === at);
       if (line)
-        return line.bits
+        return (
+          part === undefined ? line.bits : line.bits.slice(part, part + 1)
+        )
           .map((bit) => {
             if ("say" in bit) return bit.say;
             if ("note" in bit) return bit.note;
@@ -140,7 +148,8 @@ function passage(at: number, title: string) {
             throw Error("Unknown O100 field at " + at);
           })
           .join("")
-          .replace(/^"|"$/g, "");
+          .replace(/^"|"$/g, "")
+          .trim();
     }
   throw Error("Missing O100 line " + at);
 }
@@ -164,6 +173,8 @@ export function counterVisit(core: CoreState, id: string, filedWith: string) {
     };
   const clerk = filingClerkFor(api, id);
   const person = clerk && core.people.get(clerk.personId);
+  // Dessa's O100 A1 and B1. A quiet clerk still owns the visit.
+  const speaks = person && [6, 7, 9].includes(speakerVoice(core, person.id));
   const line = (at: number) => passage(at, contest.title);
   return {
     party,
@@ -175,12 +186,25 @@ export function counterVisit(core: CoreState, id: string, filedWith: string) {
             id: clerk.personId,
             name: person.givenName + " " + person.familyName,
             title: clerk.title,
-            hello: line(9),
-            ask: line(10),
-            papers: line(11),
-            yes: line(12),
-            look: line(19),
-            accepted: line(138),
+            speech: speaks
+              ? {
+                  hello: line(9),
+                  inquire: line(13),
+                  question: line(14),
+                  ask: line(10),
+                  papers: line(11),
+                  yes: line(12),
+                  look: line(19),
+                  accepted: line(138),
+                  check: line(141),
+                  sure: passage(142, contest.title, 0),
+                  lookAgain: passage(142, contest.title, 1),
+                  checked: passage(142, contest.title, 2),
+                  thanks: line(145),
+                  welcome: line(146),
+                  silent: line(148),
+                }
+              : null,
           }
         : null,
   };

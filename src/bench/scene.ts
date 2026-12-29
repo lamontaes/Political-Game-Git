@@ -564,7 +564,11 @@ export function backdropFile(
 ) {
   const wanted = lightAt(minuteOfDay);
   const rows = manifest.backdrops.filter((row) => row.place === place);
-  // A condition is painted in midday light: by another light the room is
+  // Choose an exact condition and light before the single-light paintings.
+  const litCondition = conditions
+    .map((c) => rows.find((r) => r.variant === `${c}-${wanted}`))
+    .find((r) => r !== undefined);
+  // A plain condition is painted in midday light: by another light the room is
   // shown in that light when it has one, in its condition when it doesn't.
   const condition =
     wanted === "midday" || !rows.some((r) => r.variant === wanted)
@@ -573,6 +577,7 @@ export function backdropFile(
           .find((r) => r !== undefined)
       : undefined;
   const row =
+    litCondition ??
     condition ??
     rows.find((r) => r.variant === wanted) ??
     rows.find((r) => r.variant === "midday") ??

@@ -48,6 +48,21 @@
     "poll": "Last poll",
     "asked": "{n} asked"
   },
+  "askAnswers": {
+    "label": "Answer",
+    "yes": "Accepted",
+    "no": "Declined"
+  },
+  "volunteerAsks": {
+    "title": "Asking you to volunteer",
+    "asked": "Asked",
+    "yes": "Volunteer",
+    "no": "Decline"
+  },
+  "partyInvite": {
+    "title": "Party invitation",
+    "no": "Decline"
+  },
   "campaignAsks": {
     "title": "Asking you for money",
     "race": "Running for",
@@ -1753,6 +1768,7 @@
     "nobodyYet": "Nobody yet",
     "saidYes": "{n} said yes",
     "have": "I have {amount}",
+    "pollRate": "{price} each, up to {n}",
     "myPoll": "My poll in {month}",
     "people": "{n} people",
     "notSure": "{n} not sure yet",

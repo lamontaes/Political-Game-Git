@@ -33,9 +33,9 @@ export function amountPage(
   const T = ctx.controls.campaignBoard;
   const title = ctx.controls.campaignActs[kind];
   const box = numberBox({
-    value: 0,
+    value: "",
     min: 0,
-    step: 1,
+    step: 0.01,
     label: `${title}, ${ctx.controls.campaignContribute.dollars}`,
   });
   const send = makeButton({
@@ -45,11 +45,27 @@ export function amountPage(
     disabled: true,
   });
   send.dataset.testid = `campaign-${kind}`;
-  const minor = () => Math.round(Number(box.value) * 100);
+  // The zero is a hint. A click to its left must not multiply the first entry by ten.
+  box.placeholder = "0";
+  box.max = String(haveMinor / 100);
+  const minor = () => Math.round(box.valueAsNumber * 100);
+  const valid = () =>
+    box.validity.valid && minor() >= (eachMinor ?? 1) && minor() <= haveMinor;
   box.addEventListener("input", () => {
-    send.disabled = !(minor() >= (eachMinor ?? 1) && minor() <= haveMinor);
+    send.disabled = !valid();
   });
-  send.addEventListener("click", () => onSpend(minor()));
+  send.addEventListener("click", async () => {
+    if (send.disabled || !valid()) return;
+    // A second click while the board redraws must not post another purchase.
+    send.disabled = box.disabled = true;
+    try {
+      await onSpend(minor());
+    } catch (error) {
+      box.disabled = false;
+      send.disabled = !valid();
+      throw error;
+    }
+  });
   return page(ctx, {
     race,
     aside,

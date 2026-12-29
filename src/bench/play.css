@@ -564,6 +564,9 @@ ol {
 }
 #here .bust-strip {
   --bust: 96px;
+  --panel-edge-small: 15px;
+  --here-pad-top: 8px;
+  --here-pad-bottom: 8px;
 }
 :is(#here, #talk-strip) .bust-strip::before {
   content: "";
@@ -579,7 +582,19 @@ ol {
 /* Captions grow down from level faces. The corner shares the panel art,
    but only the speaker on the talk box gets the brass light. */
 #here .busts-row {
-  align-items: flex-start;
+  align-items: stretch;
+}
+#here .busts-person {
+  padding-top: 6px;
+}
+#here .busts-person[role="button"] {
+  outline: 1px solid rgba(255, 248, 230, 0.38);
+  outline-offset: 2px;
+  border-radius: var(--control-radius);
+}
+#here .busts-person[role="button"]:is(:hover, :focus-visible) {
+  outline: 2px solid var(--text);
+  background: rgba(255, 255, 255, 0.06);
 }
 #here .busts-more {
   align-self: center;
@@ -5909,6 +5924,13 @@ body:has(#sheet:not([hidden]) .politics-page) {
 .party-people h3 {
   grid-column: 1/-1;
 }
+.party-invite {
+  display: flex;
+  align-items: center;
+}
+.party-invite span {
+  flex: 1;
+}
 .party-seats,
 .party-positions,
 .party-next {
@@ -6158,11 +6180,14 @@ body:has(#sheet:not([hidden]) .politics-page) {
   top: 50%;
   transform: translate(-50%, -50%);
   width: min(1232px, calc(var(--vw) - 2 * var(--gutter)));
-  max-height: var(--ballot-max-h);
+  height: var(--ballot-max-h);
   padding: 26px 30px;
 }
 .ballot-paper {
   display: grid;
+  height: 100%;
+  min-height: 0;
+  grid-template-rows: auto minmax(0, 1fr) auto;
   gap: 20px;
   font: 500 var(--t-read) var(--ui);
   color: var(--cream);
@@ -6195,7 +6220,8 @@ body:has(#sheet:not([hidden]) .politics-page) {
   display: grid;
   grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
   gap: 8px;
-  min-height: 368px;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
 }
 .ballot-sheet {
   position: relative;
@@ -6288,6 +6314,12 @@ body:has(#sheet:not([hidden]) .politics-page) {
   font-size: var(--t-ui);
   text-wrap: balance;
   color: var(--gold);
+}
+/* Only the candidate details scroll. Keep the ballot actions in place on hover. */
+.ballot-know {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(214, 189, 132, 0.4) transparent;
 }
 .ballot-know h3 {
   margin-top: 18px;

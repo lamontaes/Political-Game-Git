@@ -156,6 +156,12 @@ export async function campaignParts(ctx) {
       const result = await ctx.post(
         `/api/campaign/act?${new URLSearchParams({ filingId: filing.id, kind, ...extra })}`,
       );
+      // The candidate paid one amount. Show what moved, not a tally of donor replies.
+      if (kind === "contribute") {
+        const paid = result.answers[0].givenMinor;
+        ctx.campaignResult = `${ctx.controls.campaignActs.contribute}: ${moneyWords(paid)}`;
+        return ctx.backToCampaign(filing.id);
+      }
       ctx.campaignResult =
         result.setAsideMinor !== undefined
           ? `${ctx.controls.campaignActs[kind]}: ${moneyWords(result.setAsideMinor)}`
@@ -166,7 +172,7 @@ export async function campaignParts(ctx) {
               : result.endorsements !== undefined
                 ? ctx.endorsementCount(result.endorsements)
                 : result.contacted !== undefined
-                  ? `${ctx.controls.campaignActs[kind] ?? ""}: ${result.contacted} · ${Object.entries(
+                  ? `${ctx.controls.campaignActs[kind] ?? ""}: ${result.contacted} · ${pollCost(result.contacted)} · ${Object.entries(
                       result.answers,
                     )
                       .map(
@@ -211,6 +217,15 @@ export async function campaignParts(ctx) {
         ? [ctx.campaignResult, ...ctx.campaignLines].filter(Boolean)
         : [];
     const { prices, poll, withMe, comingUp } = race;
+    // Keep the requested sample unchanged. Only completed interviews are paid.
+    const pollCost = (n) => dollars(n * prices.pollEachMinor);
+    const pollLimit = Math.min(
+      pollSample,
+      Math.floor(
+        (prices.cashMinor + (campaign.pollFundMinor ?? 0)) /
+          prices.pollEachMinor,
+      ),
+    );
     const day = (date) => dateWords(date, { year: false });
     const openCard = (personId) => () => {
       ctx.closeSheet();
@@ -250,7 +265,12 @@ export async function campaignParts(ctx) {
           el("b", {
             textContent: say(T.myPoll, { month: monthName(poll.date) }),
           }),
-          el("span", { textContent: say(T.people, { n: poll.contacted }) }),
+          el("span", {
+            textContent: [
+              say(T.people, { n: poll.contacted }),
+              pollCost(poll.contacted),
+            ].join(" · "),
+          }),
           el("span", { textContent: say(T.notSure, { n: poll.undecided }) }),
         ]
       : signatures
@@ -367,7 +387,10 @@ export async function campaignParts(ctx) {
       }),
       buy({
         kind: "poll",
-        takes: dollars(prices.pollMinor),
+        takes: say(T.pollRate, {
+          price: dollars(prices.pollEachMinor),
+          n: pollLimit,
+        }),
         needMinor: prices.pollEachMinor,
         testid: "board-poll",
         onclick: () => act("poll", { sampleSize: String(pollSample) }),

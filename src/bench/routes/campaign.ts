@@ -1,3 +1,4 @@
+import { keepVoice } from "../../director/speaker-voice";
 import { afterSpeech, atSquare, writtenFirstSpeech } from "../square-reaction";
 // The campaign screen's routes of the play server, moved from handler.ts by scripts/screens/split-routes.mjs.
 import { answerCall, lastCall, callSittingSoFar } from "../donor-call";
@@ -28,12 +29,14 @@ import {
   goOutWith,
   namesFor,
   requireCore,
+  shownMinute,
   sitDown,
   state,
   withTalkable,
 } from "../session-state";
 
 import { managerOffer, answerManager } from "../manager-offer";
+import { answerPlayerAsk, playerAsks } from "../player-asks";
 
 export const campaignRoutes: readonly Route[] = [
   {
@@ -127,6 +130,24 @@ export const campaignRoutes: readonly Route[] = [
       return;
     },
   },
+  // A party's invitation and a campaign's ask for evenings: each waits on the player's own press.
+  {
+    match: ({ request, url }) =>
+      request.method === "GET" && url.pathname === "/api/asks",
+    run: async ({ send }) => {
+      send(200, playerAsks());
+      return;
+    },
+  },
+  {
+    match: ({ request, url }) =>
+      request.method === "POST" && url.pathname === "/api/asks/answer",
+    run: async ({ url, send }) => {
+      if (answerPlayerAsk(url.searchParams)) send(200, playerAsks());
+      else send(400, { error: "Nothing is waiting on that answer." });
+      return;
+    },
+  },
   {
     match: ({ request, url }) =>
       request.method === "GET" && url.pathname === "/api/campaign/asks",
@@ -200,7 +221,7 @@ export const campaignRoutes: readonly Route[] = [
         question: url.searchParams.get("question") ?? "",
         venue: url.searchParams.get("venue") ?? "",
       };
-      const result = speechGive(core, id, input);
+      const result = speechGive(core, id, input, shownMinute());
       // A saved speech from before the page has no spoken steps.
       const page = url.searchParams.get("page");
       const written =
@@ -527,6 +548,7 @@ export const campaignRoutes: readonly Route[] = [
           send(200, { waiting: true, packet });
           return;
         }
+        if (visit.clerk?.speech) keepVoice(current, visit.clerk.id);
         send(200, {
           ...visit,
           ...(opens && packet ? { packet, names: namesFor(packet) } : {}),

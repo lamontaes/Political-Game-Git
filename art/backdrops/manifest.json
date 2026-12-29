@@ -13920,6 +13920,150 @@
       "sourceSha256": "d390b10d1a873c99b6ee63e09fcdf2aa2d553064d37a27f793024e377e7a543c",
       "approval": "cto-brief-2026-10-29 people-pack-v4 (owner checks by eye before merge)",
       "tags": ["kind:oval-address-standard", "uses:shared-location"]
+    },
+    {
+      "place": "rally-courthouse-square",
+      "variant": "region-new-england-midday",
+      "file": "rally-courthouse-square__region-new-england-midday.jpg",
+      "width": 1672,
+      "height": 941,
+      "sha256": "f7ef61867bd2abdb8cf98e96288d4a4820d6143416bd44bc6748bf8bd6c3aa0a",
+      "sourceFile": "rally-courthouse-square__region-new-england-midday.png",
+      "sourceSha256": "8d0fe60cb42b90fb029d291bed464fb5efe9f349106e4b00060052905104536a",
+      "approval": "pre-alpha-placeholder-2026-12-29",
+      "tags": [
+        "kind:rally-courthouse-square",
+        "uses:shared-location",
+        "batch:dec29-newengland"
+      ]
+    },
+    {
+      "place": "rally-courthouse-square",
+      "variant": "region-new-england-morning",
+      "file": "rally-courthouse-square__region-new-england-morning.jpg",
+      "width": 1672,
+      "height": 941,
+      "sha256": "57a77f57619832ba11ba387434fa0b7d472fe1b22f06ce89a89f3763b54a55fe",
+      "sourceFile": "rally-courthouse-square__region-new-england-morning.png",
+      "sourceSha256": "29726dfbfd4fae850a902a41b3c54babb90a0a64ab2b2871d9db1c867a0ccd7e",
+      "approval": "pre-alpha-placeholder-2026-12-29",
+      "tags": [
+        "kind:rally-courthouse-square",
+        "uses:shared-location",
+        "batch:dec29-newengland"
+      ]
+    },
+    {
+      "place": "rally-courthouse-square",
+      "variant": "region-new-england-night",
+      "file": "rally-courthouse-square__region-new-england-night.jpg",
+      "width": 1672,
+      "height": 941,
+      "sha256": "48b9b68e46d494bf465dbfd9f5a78d3a91f8e07026f710c774a48bd57c72b97a",
+      "sourceFile": "rally-courthouse-square__region-new-england-night.png",
+      "sourceSha256": "834d649ff22a2c44fde5f9f762e3ec4ddcd0202bf40e3a2d65478bff476e129a",
+      "approval": "pre-alpha-placeholder-2026-12-29",
+      "tags": [
+        "kind:rally-courthouse-square",
+        "uses:shared-location",
+        "batch:dec29-newengland"
+      ]
+    },
+    {
+      "place": "rally-courthouse-square",
+      "variant": "region-midwest-morning",
+      "file": "rally-courthouse-square__region-midwest-morning.jpg",
+      "width": 1672,
+      "height": 941,
+      "sha256": "c318190464c2b42e171b6eb287da743f56def93a15a2b0b6c216e442d7df482e",
+      "sourceFile": "rally-courthouse-square__region-midwest-morning.png",
+      "sourceSha256": "aed15865900c0c03f9a93dee2b7c371a501983a2ddd4541e2b58882229bca779",
+      "approval": "pre-alpha-placeholder-2026-12-29",
+      "tags": [
+        "kind:rally-courthouse-square",
+        "uses:shared-location",
+        "batch:dec29-midwest"
+      ]
+    },
+    {
+      "place": "rally-courthouse-square",
+      "variant": "region-midwest-night",
+      "file": "rally-courthouse-square__region-midwest-night.jpg",
+      "width": 1672,
+      "height": 941,
+      "sha256": "9b55c70a60938205b9a7fb88de4875ea7624ea563b25e112e83d5c2526ac3595",
+      "sourceFile": "rally-courthouse-square__region-midwest-night.png",
+      "sourceSha256": "c5e687c7fcf9c4441e4c6d36661245e65e72961f534934a7c95506b271c8251a",
+      "approval": "pre-alpha-placeholder-2026-12-29",
+      "tags": [
+        "kind:rally-courthouse-square",
+        "uses:shared-location",
+        "batch:dec29-midwest"
+      ]
+    },
+    {
+      "place": "rally-town-square",
+      "variant": "region-new-england-morning",
+      "file": "rally-town-square__region-new-england-morning.jpg",
+      "width": 1672,
+      "height": 941,
+      "sha256": "f55b0fc6429d3e677c4b60c22a5067a1304c2e880a01910119dc233e460366eb",
+      "sourceFile": "rally-town-square__region-new-england-morning.png",
+      "sourceSha256": "10ec2e4a1e0a66debe69b1ecba7c7f07b673baf915597d08ec9975b3e31e3548",
+      "approval": "pre-alpha-placeholder-2026-12-29",
+      "tags": [
+        "kind:rally-town-square",
+        "uses:shared-location",
+        "batch:dec29-towngreen"
+      ]
+    },
+    {
+      "place": "rally-town-square",
+      "variant": "region-new-england-night",
+      "file": "rally-town-square__region-new-england-night.jpg",
+      "width": 1672,
+      "height": 941,
+      "sha256": "5180c19906a76e6b49f96815a3e6a820cf1fa853620407fda60f2efd20524b14",
+      "sourceFile": "rally-town-square__region-new-england-night.png",
+      "sourceSha256": "782bb9b6ba345d042bebc28201e1dfd44f3caac7f40e6bdc1f777c51503f92c9",
+      "approval": "pre-alpha-placeholder-2026-12-29",
+      "tags": [
+        "kind:rally-town-square",
+        "uses:shared-location",
+        "batch:dec29-towngreen"
+      ]
+    },
+    {
+      "place": "rally-town-square",
+      "variant": "region-plains-morning",
+      "file": "rally-town-square__region-plains-morning.jpg",
+      "width": 1672,
+      "height": 941,
+      "sha256": "3f660ada8e9725730eb2eee53bb8b1a8a1ccc93752d31975e9d627ba3fc95473",
+      "sourceFile": "rally-town-square__region-plains-morning.png",
+      "sourceSha256": "087f57954ae1238db42a7762859da1850556357c184919852cbd9d1ecda06c36",
+      "approval": "pre-alpha-placeholder-2026-12-29",
+      "tags": [
+        "kind:rally-town-square",
+        "uses:shared-location",
+        "batch:dec29-plains"
+      ]
+    },
+    {
+      "place": "rally-town-square",
+      "variant": "region-plains-night",
+      "file": "rally-town-square__region-plains-night.jpg",
+      "width": 1672,
+      "height": 941,
+      "sha256": "0914b5b0ebfeacdae7f2ac4cd95a742f18381edfaefaab4efcbd7b5894bacdf4",
+      "sourceFile": "rally-town-square__region-plains-night.png",
+      "sourceSha256": "8e75e094169148aa11e2234695b78978694331a67457e15f8c9a6961b042860b",
+      "approval": "pre-alpha-placeholder-2026-12-29",
+      "tags": [
+        "kind:rally-town-square",
+        "uses:shared-location",
+        "batch:dec29-plains"
+      ]
     }
   ]
 }

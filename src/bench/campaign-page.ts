@@ -13,7 +13,7 @@ import {
   unitPrice,
 } from "../core2/modules/campaigns";
 import type { ContestRow, FilingRow } from "../core2/modules/elections";
-import { petitionOf } from "../core2/modules/elections";
+import { petitionCirculating, petitionOf } from "../core2/modules/elections";
 import { debatesIn, DEBATE_ACCEPTED_EVENT } from "../core2/modules/meetings";
 import { outletsHere } from "../core2/modules/press";
 import { capitalized } from "../english/plain-words.mjs";
@@ -144,7 +144,7 @@ export function comingUp(
     (item) => item.kind === "meeting" && item.attend,
   );
   const rows = [
-    ...(petition && petition.due >= core.date
+    ...(petition && petitionCirculating(api, filing.id)
       ? [{ kind: "petition" as const, date: petition.due }]
       : []),
     ...debatesIn(api, contest.id)

@@ -89,6 +89,8 @@ export function partiesPage({
   join,
   policyLabel,
   dateWords,
+  invitations = [],
+  answer,
 }) {
   const words = controls.politics,
     w = words.board,
@@ -107,7 +109,9 @@ export function partiesPage({
     bodies.map((b) => b.level),
   );
   if (!levels.some(([k]) => k === state.level)) state.level = ALL;
-  if (!names.includes(state.party)) state.party = member?.name ?? names[0];
+  // A party that has asked the player to a meeting opens first.
+  if (!names.includes(state.party))
+    state.party = invitations[0]?.party ?? member?.name ?? names[0];
   const panel = box("party-grid");
   const board = page(
     "parties-screen",
@@ -276,11 +280,12 @@ export function partiesPage({
         ),
       );
     if (!facts?.standsFor.length) positions.append(words.partyNone);
-    const next = box(
-      "party-next",
-      title(w.next),
-      facts?.nextMeeting ? dateWords(facts.nextMeeting) : words.partyNone,
-    );
+    const when = el("span", {
+      textContent: facts?.nextMeeting
+        ? dateWords(facts.nextMeeting)
+        : words.partyNone,
+    });
+    const next = box("party-next", title(w.next), when);
     if (office && member?.name === name)
       next.append(
         makeButton({
@@ -289,6 +294,37 @@ export function partiesPage({
           onclick: () => visit(office.organizationId),
         }),
       );
+    // Asked to this meeting: the yes and the no sit on the date's own line.
+    const invited = invitations.find((row) => row.party === name);
+    if (invited && invited.answer !== "asked") {
+      when.replaceWith(
+        factRow(dateWords(invited.date), controls.askAnswers[invited.answer]),
+      );
+    } else if (invited) {
+      const reply = (move, textContent) =>
+        makeButton({
+          className: move === "agree" ? "action primary" : "action",
+          textContent,
+          onclick: async (e) => {
+            const buttons =
+              e.currentTarget.parentElement.querySelectorAll("button");
+            for (const button of buttons) button.disabled = true;
+            try {
+              await answer(invited.id, move);
+            } finally {
+              for (const button of buttons) button.disabled = false;
+            }
+          },
+        });
+      when.replaceWith(
+        box(
+          "party-invite",
+          el("span", { textContent: dateWords(invited.date) }),
+          reply("agree", controls.calendar.attend),
+          reply("decline", controls.partyInvite.no),
+        ),
+      );
+    }
     if (facts) next.append(factRow(words.partyMembers, String(facts.members)));
     panel.replaceChildren(
       box(
