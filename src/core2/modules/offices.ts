@@ -103,7 +103,7 @@ import {
 } from "./elections";
 
 /** A House seat's district code from its id (`seat:<state>:us-house:<district>`), null at large. */
-export function seatDistrict(seatId: string): string | null {
+function seatDistrict(seatId: string): string | null {
   const code = seatId.split(":").at(-1) ?? "";
   return /^\d+$/.test(code) ? code : null;
 }

@@ -282,6 +282,8 @@ export async function openBillPaper(ctx, billId, show, back, backLabel) {
       signer: { id: view.sponsor.id, name: view.sponsor.name },
       sponsorSeat: view.sponsorSeat,
       rollsLabel: pageWords.rolls,
+      // Somebody has voted: only then are there names each way to open.
+      rollCalled: stage.floor.length + stage.committees.length > 0,
       sectionsLabel: words.sections ?? "",
       whereLabel: pageWords.status ?? "",
       billLabel: words.bill ?? "",

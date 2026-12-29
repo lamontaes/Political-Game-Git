@@ -50,7 +50,8 @@ const numbered = (text) => {
 
 // The sponsor's own hand (ui/signature.mjs), over their seat.
 const sponsorLine = (person, seat) => {
-  const node = signature(person, seat || person.name);
+  const node = signature(person, person.name);
+  if (seat) node.append(el("small", { textContent: seat }));
   node.classList.add("bill-sponsored");
   node.dataset.noTerms = "";
   return node;
@@ -204,7 +205,9 @@ export function billPaper(paper) {
   // The names each way, the desk and the cosponsors open under the bill. A part
   // the player has to act in stays on the page.
   const acts = (node) => node.querySelector("button.action:not(.small)");
-  const quiet = (paper.stage ?? []).filter((node) => !acts(node));
+  const quiet = paper.rollCalled
+    ? (paper.stage ?? []).filter((node) => !acts(node))
+    : [];
   if (quiet.length) {
     const rolls = el("div", { className: "bill-rolls" }, ...quiet);
     rolls.hidden = true;
@@ -233,6 +236,8 @@ export function billPaper(paper) {
     ...paper.lines.filter(Boolean).map((text) => line(text)),
   ];
   // Each chamber's vote, by party.
+  // Names and offices, not prose: no glossary underline on a step.
+  for (const node of where) node.dataset.noTerms = "";
   const votes = (paper.votes ?? []).map((vote) => {
     const table = el("div", { className: "bill-votes" });
     table.style.setProperty("--parties", vote.parties.length);
@@ -272,7 +277,7 @@ export function billPaper(paper) {
         estimateStrip,
         // Where the bill stands and what the player may do about it (the
         // committee, the floor, staff, their vote), under where it is.
-        ...(paper.stage ?? []).filter(acts),
+        ...(paper.stage ?? []).filter((node) => !quiet.includes(node)),
       ),
       el(
         "div",

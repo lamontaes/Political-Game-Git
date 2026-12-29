@@ -9851,11 +9851,16 @@ body.less-motion *::after {
   justify-self: end;
   align-self: flex-end;
   margin-left: auto;
-  width: 240px;
+  width: 320px;
+  max-width: 100%;
   text-align: center;
   color: var(--cream);
 }
 .bill-sponsored .signature-name {
+  font: 700 18px/1.3 var(--ui);
+  color: var(--cream);
+}
+.bill-sponsored small {
   font: 700 17px/1.3 var(--ui);
   color: var(--gold);
 }
