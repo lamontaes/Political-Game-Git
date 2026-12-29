@@ -17,6 +17,7 @@ import { drawMoneyRoom } from "./ui/money-room.mjs";
 import { showToast, hideToast } from "./ui/toast.mjs";
 import { noteLines } from "./ui/office-note.mjs";
 import { followBuild } from "./ui/loading-lines.mjs";
+import { budgetTable } from "./ui/budget-table.mjs";
 import { budgetOverview } from "./ui/budget-overview.mjs";
 import { metricsScreen } from "./ui/metrics-screen.mjs";
 import { mountRail } from "./ui/rail.mjs";
@@ -1914,27 +1915,34 @@ function atNominations() {
     api("/api/nominations").then(draw).catch(reject);
   });
 }
-/** The Budgets screen on one government's books, until the player closes it. */
-async function budgetsUntilClosed(governmentId) {
-  budgetSide = "spending";
-  budgetGovernment = governmentId;
-  budgetLine = undefined;
-  await openSheet("budgets");
-  await new Promise((resolve) => {
-    const watch = new MutationObserver(() => {
-      if (!$("sheet").hidden) return;
-      watch.disconnect();
-      resolve();
+/** The budget on the table for one government, until the player leaves it. */
+async function tableUntilLeft(governmentId) {
+  await new Promise((resolve, reject) => {
+    const table = budgetTable({
+      controls,
+      stamp: $("card-clock").textContent,
+      load: async () => {
+        const books = await api(`/api/budget?id=${encodeURIComponent(me.id)}`);
+        const gov = books.governments.find((row) => row.id === governmentId);
+        if (!gov?.latest) throw new Error("No budget for " + governmentId);
+        return gov;
+      },
+      write: (line, change) =>
+        post(
+          `/api/budget/priority?${new URLSearchParams({ governmentId, line, change: String(change) })}`,
+        ),
+      leave: () => {
+        table.node.remove();
+        resolve();
+      },
     });
-    watch.observe($("sheet"), {
-      attributes: true,
-      attributeFilter: ["hidden"],
-    });
+    $("game").append(table.node);
+    table.ready.catch(reject);
   });
 }
 /**
- * The duties waiting on the player, each with the buttons the server names for it. A budget opens
- * on the Budgets screen first, where its lines are set; closing that brings the answer.
+ * The duties waiting on the player, each with the buttons the server names for it. A budget is put
+ * on the table first, where its lines are set; leaving the table brings the answer.
  */
 function atOrders() {
   return new Promise((resolve, reject) => {
@@ -1942,7 +1950,7 @@ function atOrders() {
     const opened = new Set();
     const toBooks = async (governmentId) => {
       show("desk", false);
-      await budgetsUntilClosed(governmentId);
+      await tableUntilLeft(governmentId);
       draw(await api("/api/orders"));
     };
     const draw = (orders) => {

@@ -2045,6 +2045,30 @@
     "front-pick": "Play as",
     "cr-screen": "Who I am"
   },
+  "budgetTable": {
+    "office": {
+      "city": "Mayor’s office",
+      "county": "County executive’s office",
+      "state": "Governor’s office",
+      "federal": "Oval Office"
+    },
+    "short": "Short",
+    "leftOver": "Left over",
+    "nothing": "Nothing",
+    "now": "{amount} now",
+    "raise": "Raise it",
+    "cut": "Cut it",
+    "by": "by",
+    "amount": "Amount",
+    "percent": "Percent",
+    "writeDown": "Write it down",
+    "putBack": "Put it back",
+    "wouldBe": "It would be",
+    "moreThanLast": "More than last year",
+    "lessThanLast": "Less than last year",
+    "percentOf": "{n} percent",
+    "leave": "Leave conversation"
+  },
   "campaignLog": {
     "title": "What I've done",
     "all": "All of it",

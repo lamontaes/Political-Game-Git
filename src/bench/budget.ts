@@ -212,7 +212,12 @@ function headsOf(
   const api = coreAPI(core);
   const heads = new Map<
     string,
-    { name: string; title: string; face: ReturnType<typeof holderFace>["face"] }
+    {
+      personId: string;
+      name: string;
+      title: string;
+      face: ReturnType<typeof holderFace>["face"];
+    }
   >();
   const place = facePlace(core, viewerId);
   for (const row of appointmentsIn(api, governmentId)) {
