@@ -12,6 +12,7 @@ import {
   mountTalkKeys,
   mountSpeakers,
 } from "./ui/talk-box.mjs";
+import { drawMoneyRoom } from "./ui/money-room.mjs";
 import { showToast, hideToast } from "./ui/toast.mjs";
 import { noteLines } from "./ui/office-note.mjs";
 import { followBuild } from "./ui/loading-lines.mjs";
@@ -502,6 +503,13 @@ function drawHere(scene, onClick) {
         ]
       : []),
   );
+  drawMoneyRoom(scene?.moneyRoom, {
+    labels: controls.moneyRoom,
+    when: $("card-clock").innerText,
+    money: moneyWords,
+    ask: (meetingId) =>
+      post(`/api/campaign/ask-room?${new URLSearchParams({ meetingId })}`),
+  });
   drawTalkStrip();
 }
 /**

@@ -2,8 +2,8 @@
  * A donor meeting (campaign-like-real-races, phase A; owner, Oct 29: "donor
  * meetings... it's not just door knocking, it's raising money"): a house
  * party at the candidate's warmest backer's home, where the candidate meets
- * the room, speaks, and asks each person there for money through the
- * engine's own ask. Run as a campaign day choice in a random place drawn
+ * the room, speaks, and, only when they choose to, asks each person there
+ * for money through the engine's own ask. Run as a campaign day choice in a random place drawn
  * from all 56.
  */
 import { describe, expect, it } from "vitest";
@@ -23,12 +23,14 @@ import {
 } from "../../../src/core2/modules/elections";
 import {
   CAMPAIGN_MONEY_KINDS,
+  askDonorRoom,
   campaignFor,
   contributionLimit,
   donorMeetingInvitees,
   donorReason,
   giftOf,
   openCampaigns,
+  recordDonorMeetingStep,
 } from "../../../src/core2/modules/campaigns";
 import { openParties } from "../../../src/core2/modules/parties";
 import { openPress } from "../../../src/core2/modules/press";
@@ -156,7 +158,7 @@ function file(
 }
 
 describe("a donor meeting", () => {
-  it("asks each person in the host's room for money and names every gift", () => {
+  it("asks the host's room for money only when told to, and names every gift", () => {
     const { core, api, residents, where } = world();
     {
       const candidate = residents.find((p) => p.id === CANDIDATE_ID);
@@ -207,7 +209,8 @@ describe("a donor meeting", () => {
       const before = campaignFor(api, id);
 
       const keptBefore = new Set(core.durableLog.keys());
-      const [day, payments] = campaignPayments(() =>
+      const known = new Set(candidate.knownIds);
+      const [day, early] = campaignPayments(() =>
         takeCampaignDayChoice(api, id, "donor-meeting"),
       );
       const meeting = day.donorMeeting;
@@ -228,38 +231,65 @@ describe("a donor meeting", () => {
           .map((r) => r.actionId),
         `host ${hostId} weighed once: ${where}`,
       ).toEqual(["campaigns.volunteer:yes"]);
-      // The room: the host and the guests who came, each one invited and
-      // each asked once, the host first.
+      // The room: the host and the guests who came, each one invited.
       for (const guest of meeting!.guestIds)
         expect(invited.has(guest), `guest ${guest} invited: ${where}`).toBe(
           true,
         );
+      // Opening the evening asks nobody, moves no money and meets nobody.
+      expect(early, where).toEqual([]);
+      expect(day.answers, where).toEqual([]);
+      expect(day.raisedMinor, where).toBe(0);
+      expect(campaignFor(api, id).raisedMinor, where).toBe(before.raisedMinor);
+      expect(new Set(candidate.knownIds), where).toEqual(known);
+      expect(core.durableLog.get(meeting!.id), where).toBeUndefined();
+
+      // Everyone hears the line; only whoever spoke is met.
+      const present = [hostId, ...meeting!.guestIds];
+      const strangers = meeting!.guestIds.filter((g) => !known.has(g));
+      const [spoken, silent] = strangers;
+      if (!spoken || !silent)
+        throw new Error(`fewer than two strangers came: ${where}`);
+      recordDonorMeetingStep(api, meeting!.id, {
+        choiceId: "test-step",
+        heardIds: present,
+        spokeIds: [spoken],
+      });
+      expect(candidate.knownIds.has(spoken), where).toBe(true);
+      expect(candidate.knownIds.has(silent), where).toBe(false);
+      expect(() =>
+        recordDonorMeetingStep(api, meeting!.id, {
+          choiceId: "test-step",
+          heardIds: [candidate.id],
+          spokeIds: [],
+        }),
+      ).toThrow();
+
+      // Asking the room asks each person once, the host first, and only once.
+      const [asked, payments] = campaignPayments(() =>
+        askDonorRoom(api, meeting!.id),
+      );
       expect(
-        day.answers.map((a) => a.personId),
+        asked.answers.map((a) => a.personId),
         where,
-      ).toEqual([hostId, ...meeting!.guestIds]);
-      // The candidate met everyone in the room.
-      for (const personId of [hostId, ...meeting!.guestIds])
-        expect(candidate.knownIds.has(personId), where).toBe(true);
+      ).toEqual(present);
+      expect(() => askDonorRoom(api, meeting!.id)).toThrow();
       // No venue is paid.
       const after = campaignFor(api, id);
       expect(after.spentMinor, where).toBe(before.spentMinor);
       expect(after.raisedMinor - before.raisedMinor, where).toBe(
-        day.raisedMinor,
+        asked.raisedMinor,
       );
       expect(after.donorMeetingHostIds, where).toContain(hostId);
 
       // Every giver is a named gift row, within the legal limit, on the
       // journal and in the public record.
       const limit = contributionLimit(api, filing.contestId).minor;
-      const givers = day.answers.filter((a) => a.givenMinor > 0);
-      expect(day.giftIds, where).toEqual(
-        givers.map((a) => `${id}|${a.personId}`),
-      );
+      const givers = asked.answers.filter((a) => a.givenMinor > 0);
       // Everyone who kept their money did so for a reason their own records
       // hold: no reason to back the candidate, or no cash past their cushion.
       const cushionDays = campaignParameter("caseCushionMonths") * 30;
-      for (const answer of day.answers) {
+      for (const answer of asked.answers) {
         expect(answer.why === "gave", where).toBe(answer.givenMinor > 0);
         const person = core.people.get(answer.personId)!;
         const reason = donorReason(api, id, answer.personId);
@@ -311,7 +341,7 @@ describe("a donor meeting", () => {
       expect(record?.facts?.hostId, where).toBe(hostId);
       expect(record?.facts?.came, where).toBe(String(meeting!.guestIds.length));
       expect(record?.facts?.gave, where).toBe(String(givers.length));
-      expect(record?.facts?.raisedMinor, where).toBe(String(day.raisedMinor));
+      expect(record?.facts?.raisedMinor, where).toBe(String(asked.raisedMinor));
       expect(record?.facts?.donorIds, where).toBe(
         givers.map((a) => a.personId).join(","),
       );

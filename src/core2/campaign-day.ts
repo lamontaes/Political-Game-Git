@@ -6,7 +6,7 @@
  *
  * Nothing here is a new mechanic. Each choice runs an engine's own act
  * (`knockDoors`, `holdEvent`, the meetings engine's `holdTownHall`,
- * `requestInterview`, `askForDonation`, `holdDonorMeeting`) with the player's
+ * `requestInterview`, `askForDonation`, `openDonorMeeting`) with the player's
  * own hours; availability is read from the records the engines keep (doors
  * knocked, the campaign's cash, the town halls held, the press desk's week, the gifts
  * already given). No choice is decided by a roll. Choices carry ids and
@@ -30,7 +30,7 @@ import {
   townDoorCount,
   giftOf,
   donorMeetingHost,
-  holdDonorMeeting,
+  openDonorMeeting,
   hostCircle,
   holdEvent,
   knockDoors,
@@ -1159,24 +1159,19 @@ export function takeCampaignDayChoice(
     };
   }
 
+  // The evening opens; the room is asked only when the candidate asks it
+  // (`askDonorRoom`).
   if (choice === "donor-meeting") {
     const hostId = offered.hostId;
-    const meeting = hostId ? holdDonorMeeting(api, filingId, hostId) : null;
+    const meeting = hostId ? openDonorMeeting(api, filingId, hostId) : null;
     if (!meeting) throw new Error("No donor meeting could be held");
     spendTime();
     return {
       ...base,
-      causeIds: meeting.causes.map((c) => c.id),
-      asked: meeting.answers.length,
-      giftIds: meeting.answers
-        .filter((a) => a.givenMinor > 0)
-        .map((a) => `${filingId}|${a.personId}`),
-      answers: meeting.answers,
-      raisedMinor: meeting.raisedMinor,
       donorMeeting: {
         id: meeting.id,
         hostId: meeting.hostId,
-        guestIds: meeting.guestIds,
+        guestIds: meeting.presentIds.filter((id) => id !== meeting.hostId),
       },
     };
   }

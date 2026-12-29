@@ -1436,6 +1436,11 @@
     "share": "Share of the vote",
     "percent": "percent"
   },
+  "moneyRoom": {
+    "title": "Asking for money at {host}’s",
+    "ask": "Ask the room for money",
+    "raised": "Raised {money}"
+  },
   "here": {
     "more": "and {count} more"
   },

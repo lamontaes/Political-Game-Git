@@ -1,4 +1,11 @@
 import { handedIn } from "../filing-night";
+import {
+  askDonorRoom,
+  campaignFor,
+  donorMeetingFor,
+} from "../../core2/modules/campaigns";
+import { coreAPI } from "../../core2/state";
+import { fullName } from "../../english/said-as";
 import { keepVoice } from "../../director/speaker-voice";
 import { afterSpeech, atSquare, writtenFirstSpeech } from "../square-reaction";
 // The campaign screen's routes of the play server, moved from handler.ts by scripts/screens/split-routes.mjs.
@@ -403,6 +410,34 @@ export const campaignRoutes: readonly Route[] = [
           : {}),
       });
       return;
+    },
+  },
+  // Ask the room for money: the player's own press, once a meeting.
+  {
+    match: ({ request, url }) =>
+      request.method === "POST" && url.pathname === "/api/campaign/ask-room",
+    run: async ({ url, send }) => {
+      if (!state.player?.personId) throw new Error("Choose a resident first.");
+      const core = requireCore();
+      const api = coreAPI(core);
+      const meeting = donorMeetingFor(
+        api,
+        url.searchParams.get("meetingId") ?? "",
+      );
+      if (
+        campaignFor(api, meeting.filingId).candidateId !== state.player.personId
+      )
+        throw new Error("That is not your evening.");
+      const asked = askDonorRoom(api, meeting.id);
+      send(200, {
+        raisedMinor: asked.raisedMinor,
+        gifts: asked.answers
+          .filter((answer) => answer.givenMinor > 0)
+          .map((answer) => ({
+            name: fullName(core.people.get(answer.personId)!),
+            givenMinor: answer.givenMinor,
+          })),
+      });
     },
   },
   {

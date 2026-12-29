@@ -616,6 +616,8 @@ export const CAMPAIGNS_MODULE: CoreModule = {
       promises: { indexes: { byCandidate: { fields: ["candidateId"] } } },
       /** What a campaign has said so far, a count per platform question, one row a filing (`nextTopic`); kept while its race is open (`closeRace`). */
       emphasis: {},
+      /** The candidate's donor meetings, one row each, with the steps said at them; cleared at race close. */
+      donorMeetings: { indexes: { byFiling: { fields: ["filingId"] } } },
       /**
        * Each resident's "yes" at a campaign's door, one row a voter and
        * candidate in a contest, kept while the contest is open: a closed
@@ -5078,7 +5080,7 @@ const HOST_DECISION = {
  * toward giving a campaign their time times the decision's calibrated weight
  * (`decisionLean` times `decisionTraitWeight`, the trait-decisions module's
  * pure read). The same sum `leanedYes` settles when the host is asked in
- * `holdDonorMeeting`; reading it here saves no `person.weighed` record, so the
+ * `openDonorMeeting`; reading it here saves no `person.weighed` record, so the
  * day's choices name a host without recording a decision nobody was asked.
  */
 function hostScore(
@@ -5105,7 +5107,7 @@ function hostScore(
  * keep a relationship with) who have not hosted for this campaign yet, the
  * warmest backer by `hostScore`. A read: nobody is asked here and nothing is
  * kept; the host's own yes is weighed and recorded once, when the meeting is
- * held (`holdDonorMeeting`). Null when nobody's reasons are above zero. Ties
+ * held (`openDonorMeeting`). Null when nobody's reasons are above zero. Ties
  * go to the lower id.
  */
 export function donorMeetingHost(
@@ -5274,25 +5276,69 @@ function nextTopic(
 }
 
 /**
- * A donor meeting: a house party at a supporter's home. The host
- * (`donorMeetingHost`) gives their evening and invites their own circle and
- * the campaign's list (`donorMeetingInvitees`); each guest comes by the same
- * rule as a candidate's event (`comes`), with their tie to the host as the
- * invitation's pull (`donorMeetingHostTieWeight`), and the campaign's
- * volunteers come. The candidate meets everyone there they did not know (the
- * encounter engine's meeting, at the host's home), speaks to the room on
- * the question it is next behind on (`nextTopic`: a face-to-face
- * speech, heard and retold as one), and the evening ends by asking each person there, the
- * host first, through `donationAnswer`: the gift rows, the journal and the
- * public `campaign-gift` record follow from it. No venue is paid; the host's
- * hours are recorded. While the petition circulates, the room is asked to
- * sign. Null when the candidate or the host cannot be there.
+ * One donor meeting: a house party at a supporter's home, held in steps. The
+ * evening opens in the kitchen, goes on in the room, and nobody is asked for
+ * money until the candidate asks the room.
  */
-export function holdDonorMeeting(
+export interface DonorMeetingRow extends ModuleRow {
+  /** The meeting's id (`campaign-donor-meeting:...`), its event's id once the room is asked. */
+  readonly id: string;
+  readonly filingId: string;
+  readonly hostId: string;
+  /** The host's household: the home the evening is in. */
+  readonly roomId: string;
+  readonly date: string;
+  readonly step: "kitchen" | "room" | "asked";
+  readonly invitedIds: readonly string[];
+  /** Who is there: the host first, then the guests who came. */
+  readonly presentIds: readonly string[];
+  readonly steps: readonly DonorMeetingStep[];
+}
+
+/** One thing said at the meeting: the line chosen, who heard it and who spoke. */
+export interface DonorMeetingStep {
+  readonly choiceId: string;
+  readonly heardIds: readonly string[];
+  readonly spokeIds: readonly string[];
+}
+
+export function donorMeetingFor(
+  api: CoreAPI,
+  meetingId: string,
+): DonorMeetingRow {
+  const row = table(api, "donorMeetings").get(meetingId) as unknown as
+    DonorMeetingRow | undefined;
+  if (!row) throw new Error(`No donor meeting ${meetingId}`);
+  return row;
+}
+
+/** The meeting a host opened today, if any. */
+export function donorMeetingToday(
+  api: CoreAPI,
+  hostId: string,
+): DonorMeetingRow | null {
+  for (const row of table(api, "donorMeetings").rows()) {
+    const meeting = row as unknown as DonorMeetingRow;
+    if (meeting.hostId === hostId && meeting.date === api.state.date)
+      return meeting;
+  }
+  return null;
+}
+
+/**
+ * Open a donor meeting. The host (`donorMeetingHost`) gives their evening and
+ * invites their own circle and the campaign's list (`donorMeetingInvitees`);
+ * each guest comes by the same rule as a candidate's event (`comes`), with
+ * their tie to the host as the invitation's pull
+ * (`donorMeetingHostTieWeight`), and the campaign's volunteers come. The
+ * host's hours are recorded. No venue is paid, nobody is met and nobody is
+ * asked for anything. Null when the candidate or the host cannot be there.
+ */
+export function openDonorMeeting(
   api: CoreAPI,
   filingId: string,
   hostId: string,
-): DonorMeetingResult | null {
+): DonorMeetingRow | null {
   const campaign = campaignFor(api, filingId);
   const candidate = api.state.people.get(campaign.candidateId);
   const host = api.state.people.get(hostId);
@@ -5324,21 +5370,94 @@ export function holdDonorMeeting(
       comes(api, campaign, guest, pull * hostTie(api, host, guest))
     );
   });
-  const room = [hostId, ...guestIds];
-  const id = `campaign-donor-meeting:${filingId}:${date}:${hostId}`;
-  // The candidate meets everyone in the room they did not know, at the
-  // host's home: the evening's hours shared among them.
+  const row = {
+    id: `campaign-donor-meeting:${filingId}:${date}:${hostId}`,
+    filingId,
+    hostId,
+    roomId: host.householdId,
+    date,
+    step: "kitchen",
+    invitedIds,
+    presentIds: [hostId, ...guestIds],
+    steps: [],
+  } as unknown as DonorMeetingRow;
+  table(api, "donorMeetings").put(row);
+  api.recordActivityTime(
+    hostId,
+    "campaign",
+    campaignParameter("donorMeetingHostHours") * 60,
+    {
+      tag: "SOURCED",
+      citation: `Campaign ${campaign.id} donor meeting at home:${host.householdId}`,
+      asOf: date,
+    },
+  );
+  const latest = campaignFor(api, filingId);
+  save(api, {
+    ...latest,
+    donorMeetingHostIds: [...(latest.donorMeetingHostIds ?? []), hostId],
+  });
+  return row;
+}
+
+/**
+ * Record one step of a donor meeting. Whoever spoke is someone the candidate
+ * has now met, if they did not know them (the encounter engine's meeting, at
+ * the host's home, the evening's hours shared among the room). Hearing
+ * something said is not meeting.
+ */
+export function recordDonorMeetingStep(
+  api: CoreAPI,
+  meetingId: string,
+  step: DonorMeetingStep,
+): DonorMeetingRow {
+  const meeting = donorMeetingFor(api, meetingId);
+  if (meeting.step === "asked")
+    throw new Error(`The room has been asked already: ${meetingId}`);
+  const present = new Set(meeting.presentIds);
+  for (const id of [...step.heardIds, ...step.spokeIds])
+    if (!present.has(id)) throw new Error(`${id} is not at ${meetingId}`);
+  const candidate = api.state.people.get(
+    campaignFor(api, meeting.filingId).candidateId,
+  )!;
   const hours = campaignParameter("playerDonorMeetingHours");
-  for (const personId of room)
+  for (const personId of step.spokeIds)
     if (!candidate.knownIds.has(personId))
       api.meet(candidate.id, personId, {
-        placeId: host.householdId,
-        sourceId: id,
+        placeId: meeting.roomId,
+        sourceId: meetingId,
         cause: ENCOUNTERS.causes.metOnVisit,
-        hours: hours / room.length,
+        hours: hours / meeting.presentIds.length,
       });
+  const row = {
+    ...meeting,
+    step: "room",
+    steps: [...meeting.steps, step],
+  } as unknown as DonorMeetingRow;
+  table(api, "donorMeetings").put(row);
+  return row;
+}
+
+/**
+ * Ask the room for money, once. The candidate speaks on the question it is
+ * next behind on (`nextTopic`: a face-to-face speech, heard and retold as
+ * one) and asks each person there, the host first, through `donationAnswer`:
+ * the gift rows, the journal and the public `campaign-gift` record follow
+ * from it. While the petition circulates, the room is asked to sign.
+ */
+export function askDonorRoom(
+  api: CoreAPI,
+  meetingId: string,
+): DonorMeetingResult {
+  const meeting = donorMeetingFor(api, meetingId);
+  if (meeting.step === "asked")
+    throw new Error(`The room has been asked already: ${meetingId}`);
+  const { filingId, hostId, invitedIds, presentIds: room } = meeting;
+  const campaign = campaignFor(api, filingId);
+  const date = api.state.date;
+  const guestIds = room.filter((id) => id !== hostId);
   const topic = nextTopic(api, campaign, "speech");
-  const venue = `home:${host.householdId}`;
+  const venue = `home:${meeting.roomId}`;
   const causes = makeStatements(api, {
     filingId,
     venue,
@@ -5348,16 +5467,6 @@ export function holdDonorMeeting(
     weight: campaignParameter("speechWeight"),
     faceToFace: true,
   });
-  api.recordActivityTime(
-    hostId,
-    "campaign",
-    campaignParameter("donorMeetingHostHours") * 60,
-    {
-      tag: "SOURCED",
-      citation: `Campaign ${campaign.id} donor meeting at ${venue}`,
-      asOf: date,
-    },
-  );
   if (petitionCirculating(api, filingId))
     for (const personId of room)
       askToSign(api, filingId, api.state.people.get(personId)!, "event");
@@ -5366,16 +5475,15 @@ export function holdDonorMeeting(
     ...donationAnswer(api, filingId, personId),
   }));
   const raisedMinor = answers.reduce((t, a) => t + a.givenMinor, 0);
-  const latest = campaignFor(api, filingId);
-  save(api, {
-    ...latest,
-    donorMeetingHostIds: [...(latest.donorMeetingHostIds ?? []), hostId],
-  });
+  table(api, "donorMeetings").put({
+    ...meeting,
+    step: "asked",
+  } as unknown as ModuleRow);
   const donorIds = answers
     .filter((a) => a.givenMinor > 0)
     .map((a) => a.personId);
   api.emit({
-    id,
+    id: meetingId,
     date,
     kind: "campaign-donor-meeting",
     personIds: [campaign.candidateId, hostId],
@@ -5391,7 +5499,7 @@ export function holdDonorMeeting(
       contestId: campaign.contestId,
       candidateId: campaign.candidateId,
       hostId,
-      householdId: host.householdId,
+      householdId: meeting.roomId,
       invited: String(invitedIds.length),
       came: String(guestIds.length),
       gave: String(donorIds.length),
@@ -5407,7 +5515,15 @@ export function holdDonorMeeting(
         : {}),
     },
   });
-  return { id, hostId, invitedIds, guestIds, causes, answers, raisedMinor };
+  return {
+    id: meetingId,
+    hostId,
+    invitedIds,
+    guestIds,
+    causes,
+    answers,
+    raisedMinor,
+  };
 }
 
 /**
@@ -8646,7 +8762,10 @@ export function closeRace(api: CoreAPI, contestId: string): void {
   ]) as unknown as { id: string; personId: string }[];
   const doors = table(api, "doors");
   const emphasis = table(api, "emphasis");
+  const donorMeetings = table(api, "donorMeetings");
   for (const filing of filings) {
+    for (const row of donorMeetings.query("byFiling", [filing.id]))
+      donorMeetings.remove(row.id);
     for (const row of doors.query("byCampaign", [filing.id]))
       doors.remove(row.id);
     emphasis.remove(filing.id);
