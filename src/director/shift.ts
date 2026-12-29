@@ -13,6 +13,7 @@ export function isOnShift(
   personId: string,
   minute: number,
   organizationId?: string,
+  jobId?: string,
 ): boolean {
   try {
     return workSpansOnDateV1(coreAPI(core), {
@@ -20,6 +21,7 @@ export function isOnShift(
       date: core.date,
     }).owners.some(
       (owner) =>
+        (jobId === undefined || owner.job.id === jobId) &&
         (organizationId === undefined ||
           owner.organizationId === organizationId) &&
         owner.spans.some(

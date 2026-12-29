@@ -6,6 +6,7 @@ import {
   racesOf,
   raceVotes,
   resultOf,
+  type ResultRow,
   worldRacesOpen,
 } from "../core2/modules/voting";
 import {
@@ -65,6 +66,43 @@ const EXIT_POLL_WORDS: Readonly<Record<string, string>> = {
   declined: controls.results.declined,
 };
 
+type SeatCount = Pick<
+  ResultRow,
+  "winnerId" | "winnerCandidateId" | "recountId" | "certifiedOn"
+>;
+
+/** The count assigns seats, including a tie settled by local law. A missing
+ * decision at the cutoff or an open recount holds the call for the group.
+ * Keys on the tally can be ballot aliases for the people actually seated. */
+export function settledSeats(
+  counts: readonly (SeatCount | null)[],
+  totals: ResultRow["totals"],
+) {
+  const winners = new Map<string, string>();
+  for (const row of counts) {
+    if (!row || (row.recountId && !row.certifiedOn)) return null;
+    if (!row.winnerId) continue;
+    const key = row.winnerCandidateId ?? row.winnerId;
+    if (!(key in totals) || winners.has(key)) return null;
+    winners.set(key, row.winnerId);
+  }
+  // An unopposed single-seat candidate can be returned without a poll.
+  // At large, a seat with no candidate receiving votes can stay vacant.
+  const votes = Object.values(totals);
+  const eligible =
+    counts.length === 1 && votes.length === 1
+      ? 1
+      : votes.filter((n) => n > 0).length;
+  const needed = Math.min(counts.length, eligible);
+  if (
+    !needed ||
+    winners.size !== needed ||
+    new Set(winners.values()).size !== needed
+  )
+    return null;
+  return winners;
+}
+
 /**
  * Election night: every race held so far, newest night first and, within a
  * night, the player's own race first, then the races on their ballot, and
@@ -92,21 +130,12 @@ export function electionResults(core: CoreState, playerId: string) {
     const name = (id: string) => candidateName(api, id);
     const ballot = ballotOf(api, contest.id, playerId);
     const ran = playerId in result.totals;
-    // One race, one result: at large, the player won if the count seated
-    // them in any of the race's seats.
-    const won =
-      ran &&
-      atLargeGroup(api, contest).some(
-        (seat) => resultOf(api, seat.id)?.winnerId === playerId,
-      );
-    // Everyone the count seated in this race, in votes order: one name for one seat, every seat's
-    // winner for an at-large race (S50: the call named one of three).
-    const seated = new Set(
-      atLargeGroup(api, contest).flatMap((seat) => {
-        const id = resultOf(api, seat.id)?.winnerId;
-        return id ? [id] : [];
-      }),
+    const group = atLargeGroup(api, contest);
+    const seated = settledSeats(
+      group.map((seat) => resultOf(api, seat.id)),
+      result.totals,
     );
+    const won = seated ? [...seated.values()].includes(playerId) : null;
     out.push({
       contestId: contest.id,
       title: raceTitle(contest.title, contest.district),
@@ -115,6 +144,8 @@ export function electionResults(core: CoreState, playerId: string) {
       district: contest.district ?? null,
       /** The player ran in it, and whether they won. */
       mine: ran ? { won } : null,
+      seats: group.length,
+      settled: seated !== null,
       candidates: Object.entries(result.totals)
         .map(([id, votes]) => ({
           id,
@@ -126,13 +157,13 @@ export function electionResults(core: CoreState, playerId: string) {
         .sort((a, b) => b.votes - a.votes),
       /** One name on the ballot: nobody ran against them. */
       unopposed: Object.keys(result.totals).length === 1,
-      winner: result.winnerId ? name(result.winnerId) : null,
+      winner: seated && result.winnerId ? name(result.winnerId) : null,
       /** Everyone the count seated in the race, most votes first. */
       winners: Object.entries(result.totals)
-        .filter(([id]) => seated.has(id))
+        .filter(([id]) => seated?.has(id))
         .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-        .map(([id]) => ({ id, name: name(id) })),
-      takesOffice: result.takesOffice,
+        .map(([id]) => ({ id: seated!.get(id)!, name: name(id) })),
+      takesOffice: seated ? result.takesOffice : null,
       /** Every ballot cast in the race: the town's and the rest of its electorate's. */
       electorate: result.electorate,
       /** Where the race was won: each place's leader, with the votes cast there. */
@@ -224,6 +255,13 @@ export function ownRace(core: CoreState, personId: string) {
     contest: row,
     result: resultOf(api, row.id),
   }));
+  if (
+    !settledSeats(
+      seats.map((s) => s.result),
+      newest.result.totals,
+    )
+  )
+    return null;
   const seated = seats.find((seat) => seat.result?.winnerId === personId);
   const { contest, result } =
     seated && seated.result

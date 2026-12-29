@@ -1266,11 +1266,42 @@ export function contestPassed(api: CoreAPI, contestId: string): boolean {
   return !!contest && contest.electionDate < api.state.date;
 }
 
+/** The counter starts with the candidate's actual party tie. An explicit null stays independent. */
+export function filingPartyFor(
+  api: CoreAPI,
+  personId = (api.state as CoreState).playerId,
+): string | null {
+  if (!personId || !api.state.modules.has(PARTIES_MODULE_ID)) return null;
+  const id = partyTie(api, personId)?.partyId;
+  return id ? (partiesHere(api).find((p) => p.id === id)?.name ?? null) : null;
+}
+
+/** Read the selected side without moving the contest or its primary. */
+export function filingForParty(
+  api: CoreAPI,
+  contest: ContestRow,
+  party: string | null,
+) {
+  const side = filingSideFor(api, contest, party);
+  const deadline = filingDeadlineFor(api, contest, side);
+  return { side, deadline };
+}
+
 /** Contests whose filing is open today, soonest deadline first. */
-export function openContests(api: CoreAPI): readonly ContestRow[] {
+export function openContests(
+  api: CoreAPI,
+  party?: string | null,
+): readonly ContestRow[] {
   const today = api.state.date;
   return (table(api, "contests").rows() as unknown as ContestRow[])
     .map((c) => syncIncumbent(api, c))
+    .map((c) => {
+      if (party === undefined) return c;
+      const { deadline } = filingForParty(api, c, party);
+      return deadline === c.filingDeadline
+        ? c
+        : { ...c, filingDeadline: deadline };
+    })
     .filter(
       (c) =>
         c.filingDeadline >= today &&
@@ -1428,6 +1459,7 @@ export function playerFilingBar(
    * leaves it out: she offers the race and says why she can't take it.
    */
   ownFilings = true,
+  party = filingPartyFor(api),
 ): PlayerFilingBar | null {
   const contest = table(api, "contests").get(contestId) as unknown as
     ContestRow | undefined;
@@ -1439,10 +1471,13 @@ export function playerFilingBar(
   const seat = seatById(api, contest.seatId) as
     { coversTown?: boolean; district?: string | null } | undefined;
   if (seat?.coversTown === false) return "not-your-town";
-  const takes = (other: ContestRow) =>
-    announcing
-      ? other.filingDeadline >= api.state.date
-      : filingWindowOpen(other, api.state.date);
+  const takes = (other: ContestRow) => {
+    const { deadline } = filingForParty(api, other, party);
+    return (
+      api.state.date <= deadline &&
+      (announcing || api.state.date >= filingWindowOpens(other))
+    );
+  };
   if (!takes(contest))
     return api.state.date < filingWindowOpens(contest)
       ? "window-not-open"
@@ -1596,7 +1631,7 @@ export function playerMayFileFor(api: CoreAPI, contestId: string): boolean {
 /** The contests the player may file for today: the filing screen's choices. */
 export function playerContests(api: CoreAPI): readonly ContestRow[] {
   const localKinds = townLocalKinds(api);
-  return openContests(api).filter((contest) =>
+  return openContests(api, filingPartyFor(api)).filter((contest) =>
     playerMayFileWith(api, contest.id, localKinds),
   );
 }
@@ -1709,13 +1744,15 @@ export function racesOpenTo(
       .map((row) => row.contestId),
   );
   const localKinds = townLocalKinds(api);
-  return openContests(api).filter(
+  const party = filingPartyFor(api, personId);
+  return openContests(api, party).filter(
     (row) =>
-      playerFilingBar(api, row.id, localKinds, false, false) === null &&
+      playerFilingBar(api, row.id, localKinds, false, false, party) === null &&
       !standingIn.has(row.id) &&
       !holdsAnotherSeatOnBody(api, row, personId) &&
       (filedWith === undefined ||
-        filingOfficeFor(api, row.id).filedWith === filedWith),
+        filingOfficeFor(api, row.id, filingSideFor(api, row, party))
+          .filedWith === filedWith),
   );
 }
 

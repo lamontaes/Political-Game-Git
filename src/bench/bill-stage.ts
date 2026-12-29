@@ -9,6 +9,7 @@ import { composeBill } from "../english/bill-sections";
 import { spokenDesignation } from "../english/bill-names";
 import {
   amendmentsOn,
+  billEnding,
   billForm,
   billJurisdiction,
   billOf,
@@ -183,7 +184,13 @@ export function billStage(core: CoreState, billId: string, asId?: string) {
         );
         const no = youFirst(cast.filter((row) => row.vote === "no").map(named));
         // The result in words from the English engine's bank, by the roll call's own counts.
-        const carried = yes.length > no.length;
+        const ending = override ? billEnding(api, bill.id) : undefined;
+        const threshold = ending?.how === "vetoed"
+          ? ending.override?.find((tally) => tally.chamber === chamber)
+          : undefined;
+        const carried = threshold
+          ? threshold.yes >= threshold.needed
+          : yes.length > no.length;
         const key = carried
           ? override
             ? "passed"
@@ -460,6 +467,22 @@ export function chooseOwnVote(
   return billStage(core, billId, player);
 }
 
+/** Budget lines already store a signed change in cents. Other amounts store levels. */
+function revisedSectionValue(
+  section: Provision,
+  today: number,
+  direction: "lower" | "raise",
+) {
+  const scale = direction === "lower" ? 0.5 : 2;
+  if (section.kind === "budget-line") {
+    const delta = Math.sign(section.value) * Math.round(Math.abs(section.value) * scale);
+    if (!Number.isSafeInteger(delta) || today + delta < 0)
+      throw new Error("That amendment would exceed the available amount.");
+    return delta;
+  }
+  return Math.round((today + scale * (section.value - today)) * 100) / 100;
+}
+
 /**
  * The player moves an amendment on one section: "lower" splits the difference between the
  * law in force and the bill's amount, "raise" doubles the bill's change from the law in
@@ -497,12 +520,7 @@ export function moveOwnAmendment(
   const today = billForm(api, bill).sections[index]?.before.value;
   if (!section || section.kind === "policy-question" || today == null)
     throw new Error("That section has no amount to move.");
-  const value =
-    Math.round(
-      (direction === "lower"
-        ? (today + section.value) / 2
-        : today + 2 * (section.value - today)) * 100,
-    ) / 100;
+  const value = revisedSectionValue(section, today, direction);
   if (value === section.value)
     throw new Error("The amendment would change nothing.");
   moveAmendment(api, {
@@ -624,7 +642,7 @@ export function staffRedraft(
   const today = billForm(api, bill).sections[index]?.before.value;
   if (!section || section.kind === "policy-question" || today == null)
     throw new Error("That section has no amount to redraft.");
-  const value = Math.round(((today + section.value) / 2) * 100) / 100;
+  const value = revisedSectionValue(section, today, "lower");
   if (value === section.value)
     throw new Error("Staff would change nothing in that section.");
   const inserted: Provision = { ...section, value };

@@ -1,3 +1,157 @@
-import type { ReaderGroup } from "../page-world";
+import { ownerOfBusiness } from "../../../core2/business-reads";
+import { hasApplied, positionOf } from "../../../core2/jobs-reads";
+import { openingsAt } from "../../../core2/modules/jobs";
+import { jobTitleSaid } from "../../../core2/person-work";
+import { fullName } from "../../../english/said-as";
 
-export const jobs: ReaderGroup = { facts: {}, fills: {} };
+import { schoolsAttended, sharedHistory } from "../../../core2/past";
+import { coreAPI } from "../../../core2/state";
+import type { CoreState } from "../../../core2/types";
+import { workSpansOnDateV1 } from "../../../core2/work-spans-v1";
+import { isOnShift } from "../../shift";
+import { talksWith } from "../../talks";
+import type { PageMoment, ReaderGroup } from "../page-world";
+
+/** A001 TWO and THREE require the person in charge. An offer messenger
+ * or a coworker with seniority is not evidence that they run the business. */
+function listing({
+  core,
+  at,
+  byPhone,
+  themId,
+  playerId,
+  recordId,
+}: PageMoment) {
+  if (
+    !recordId ||
+    !themId ||
+    !at.roomId ||
+    at.outing ||
+    at.meetingId ||
+    byPhone ||
+    at.date !== core.date ||
+    core.playerId !== playerId ||
+    themId === playerId ||
+    !core.people.get(themId)?.alive
+  )
+    return;
+  const api = coreAPI(core as CoreState);
+  const row = positionOf(api, recordId);
+  if (
+    !row ||
+    row.status !== "open" ||
+    row.filledBy ||
+    row.offeredTo ||
+    row.offerId ||
+    row.openedAt > at.date ||
+    row.placeId !== core.people.get(playerId)?.placeId ||
+    row.organizationId !== at.roomId ||
+    ownerOfBusiness(api, at.roomId) !== themId ||
+    !isOnShift(core as CoreState, themId, at.minuteOfDay, at.roomId) ||
+    talksWith(core, playerId, themId)
+  )
+    return;
+  // A001 requires the pay to distinguish two otherwise identical listings.
+  // Don't say an ambiguous title before the page can give that distinction.
+  if (
+    openingsAt(api, at.roomId).some(
+      (other) =>
+        other.id !== row.id &&
+        other.title === row.title &&
+        other.hourlyMinor !== row.hourlyMinor,
+    )
+  )
+    return;
+  return {
+    title: jobTitleSaid(core as CoreState, row),
+    applied: hasApplied(api, row.id),
+  };
+}
+
+/** A002 FIVE. Only the first scheduled span on the start date of a new
+ * hire. The caller supplies the actual shift room and the person tapped.
+ * A school in common belongs to the earlier parts, even in different years. */
+function firstTogether({
+  core,
+  at,
+  playerId,
+  themId,
+  recordId,
+  byPhone,
+}: PageMoment) {
+  if (
+    !themId ||
+    !recordId ||
+    !at.roomId ||
+    themId === playerId ||
+    byPhone ||
+    at.meetingId ||
+    at.outing ||
+    at.date !== core.date
+  )
+    return false;
+  const job = core.jobs.get(recordId);
+  if (
+    !job ||
+    job.endsAt ||
+    job.personId !== playerId ||
+    job.organizationId !== at.roomId ||
+    core.people.get(playerId)?.jobId !== job.id ||
+    !core.people.get(themId)?.alive ||
+    talksWith(core, playerId, themId)
+  )
+    return false;
+  if (
+    !isOnShift(core as CoreState, themId, at.minuteOfDay, at.roomId) ||
+    !isOnShift(core as CoreState, playerId, at.minuteOfDay, at.roomId)
+  )
+    return false;
+  const owner = workSpansOnDateV1(coreAPI(core as CoreState), {
+    controlledPersonId: playerId,
+    date: at.date,
+  }).owners.find((o) => o.job.id === job.id);
+  if (!owner) return false;
+  const { commitment, spans } = owner;
+  if (
+    (commitment.heldSince ?? commitment.startsAt) !== at.date ||
+    commitment.startsAt <= core.startedAt ||
+    !spans.some(
+      (s) =>
+        s.originDate === at.date &&
+        s.startMinute <= at.minuteOfDay &&
+        at.minuteOfDay < s.endMinute,
+    ) ||
+    spans.some((s) => s.endMinute <= at.minuteOfDay)
+  )
+    return false;
+  if (
+    sharedHistory(core, playerId, themId).some(
+      (row) => row.kind === "schoolmate",
+    )
+  )
+    return false;
+  const schools = new Set(
+    schoolsAttended(core, playerId).map((row) => row.schoolId),
+  );
+  return !schoolsAttended(core, themId).some((row) =>
+    schools.has(row.schoolId),
+  );
+}
+export const jobs: ReaderGroup = {
+  facts: {
+    "jobs.ask-owner": (moment) => listing(moment)?.applied === false,
+    "jobs.awaiting-owner": (moment) => listing(moment)?.applied === true,
+    "jobs.new-coworker": firstTogether,
+  },
+  fills: {
+    "jobs.listed-role": (moment) => listing(moment)?.title,
+    "jobs.applicant-name": ({ core, playerId }) => {
+      const p = core.people.get(playerId);
+      return p ? fullName(p) : undefined;
+    },
+    "jobs.new-hire-name": ({ core, playerId }) =>
+      core.people.get(playerId)?.givenName,
+    "jobs.coworker-name": ({ core, themId }) =>
+      themId ? core.people.get(themId)?.givenName : undefined,
+  },
+};

@@ -1,3 +1,4 @@
+import { drawing } from "./placement";
 import { raceTitle } from "./race-words";
 import { coreAPI } from "../core2/state";
 import { filingClerkFor } from "../core2/modules/campaigns";
@@ -12,7 +13,7 @@ import {
   filingOfficeFor,
   filingSideFor,
   filingsOfPerson,
-  openContests,
+  filingPartyFor,
   playerContests,
   racesOpenTo,
   type RequirementCheck,
@@ -104,17 +105,21 @@ function overlayFor(
   contestId: string,
 ): FilingOverlay {
   const api = coreAPI(core);
-  const contest = openContests(api).find((row) => row.id === contestId)!;
+  const contest = contestOf(api, contestId)!;
   const parties = core.modules.has(PARTIES_MODULE_ID) ? partiesHere(api) : [];
-  const tie = parties.length ? partyTie(api, playerId) : null;
+  const party = filingPartyFor(api, playerId);
   return {
     contestId,
     title: raceTitle(contest.title, contest.district),
-    filingDeadline: contest.filingDeadline,
-    checks: checkEligibility(api, playerId, contestId),
+    filingDeadline: filingDeadlineFor(
+      api,
+      contest,
+      filingSideFor(api, contest, party),
+    ),
+    checks: checkEligibility(api, playerId, contestId, party),
     questions: contestPositions(api, contest),
     parties: parties.map((row) => row.name),
-    party: parties.find((row) => row.id === tie?.partyId)?.name ?? null,
+    party,
   };
 }
 
@@ -319,7 +324,15 @@ export function openBenchFilingVisit(
       reason: "clerk",
     });
   }
-  const backdrop = backdropFor(core, place, minuteOfDay);
+  // Some filing rules name several possible offices. Require the actual
+  // county clerk at this counter as well as an unambiguous destination.
+  const backdrop =
+    clerk &&
+    /^county clerk$/i.test(filedWith.trim()) &&
+    /^county clerk$/i.test(clerkRow.title.trim()) &&
+    clerk !== playerId
+      ? drawing("County-Notices")
+      : backdropFor(core, place, minuteOfDay);
   return {
     visit,
     filedWith,
@@ -393,12 +406,18 @@ export function chooseAtCounter(
   const api = coreAPI(core);
   const action = choice.action;
   if (action.kind === "pick") {
+    const party = filingPartyFor(api, state.visit.playerId);
+    const contest = contestOf(api, action.contestId)!;
     const visit = pickContest(
       core,
       state.visit,
       action.contestId,
-      filingOfficeFor(api, action.contestId),
-      checkEligibility(api, state.visit.playerId, action.contestId),
+      filingOfficeFor(
+        api,
+        action.contestId,
+        filingSideFor(api, contest, party),
+      ),
+      checkEligibility(api, state.visit.playerId, action.contestId, party),
     );
     return {
       ...state,
@@ -489,7 +508,9 @@ export function counterOpening(
 ): CounterOpening | null {
   const api = coreAPI(core);
   const contest = playerContests(api).find(
-    (row) => filingOfficeFor(api, row.id).filedWith === filedWith,
+    (row) =>
+      filingOfficeFor(api, row.id, filingSideFor(api, row, filingPartyFor(api)))
+        .filedWith === filedWith,
   );
   const clerk = contest ? filingClerkFor(api, contest.id) : null;
   // Looks a fortnight ahead: no week is without a day the office is open.

@@ -1,0 +1,869 @@
+{
+  "code": "A001",
+  "text": "cd5b6d74c365734c",
+  "paragraphs": 264,
+  "left": [
+    2, 3, 4, 5, 6, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23,
+    25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 40, 41, 42, 43, 44,
+    45, 46, 47, 48, 49, 50, 51, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 65,
+    66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 77, 79, 80, 81, 82, 83, 84, 85, 86,
+    87, 88, 89, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 103, 104, 105,
+    106, 107, 108, 109, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121,
+    122, 123, 124, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137,
+    138, 139, 145, 146, 147, 148, 149, 157, 158, 159, 160, 161, 162, 163, 164,
+    165, 166, 169, 172, 173, 174, 175, 180, 181, 189, 190, 191, 192, 195, 196,
+    197, 205, 206, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 225, 226,
+    227, 228, 229, 230, 231, 232, 233, 234, 236, 238, 239, 240, 241, 242, 243,
+    244, 245, 246, 247, 248, 249, 250, 251, 253, 254, 255, 256, 257, 258, 259,
+    260, 262, 263, 264
+  ],
+  "parts": [
+    {
+      "id": "ASKING ABOUT A JOB, IN PERSON (shots 39 to 41)",
+      "at": 1,
+      "level": 1,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "ONE: SOMEBODY WHO WORKS THERE AND DOESN'T HIRE",
+      "at": 7,
+      "level": 1,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "ONE: SOMEBODY WHO WORKS THERE AND DOESN'T HIRE / START",
+      "at": 9,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "ONE: SOMEBODY WHO WORKS THERE AND DOESN'T HIRE / WHAT IT'S LIKE",
+      "at": 24,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "ONE: SOMEBODY WHO WORKS THERE AND DOESN'T HIRE / THEN YOU WAIT",
+      "at": 39,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "ONE: SOMEBODY WHO WORKS THERE AND DOESN'T HIRE / I JUST MET YOU",
+      "at": 52,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "ONE: SOMEBODY WHO WORKS THERE AND DOESN'T HIRE / ONE MORE THING",
+      "at": 64,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "ONE, AGAIN: SOMEBODY WHO WANTS YOU TO TAKE IT",
+      "at": 76,
+      "level": 1,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "ONE, AGAIN: SOMEBODY WHO WANTS YOU TO TAKE IT / START",
+      "at": 78,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "ONE, AGAIN: SOMEBODY WHO WANTS YOU TO TAKE IT / WE'RE SHORT",
+      "at": 90,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "ONE, AGAIN: SOMEBODY WHO WANTS YOU TO TAKE IT / YOU'RE GOING TO GET IT",
+      "at": 102,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "ONE, AGAIN: SOMEBODY WHO WANTS YOU TO TAKE IT / NEXT TIME: YOU GOT IT",
+      "at": 114,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "ONE, AGAIN: SOMEBODY WHO WANTS YOU TO TAKE IT / NEXT TIME: SOMEBODY ELSE GOT IT",
+      "at": 125,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "TWO: THE ONE WHO DOES THE HIRING",
+      "at": 140,
+      "level": 1,
+      "notes": [
+        {
+          "at": 141,
+          "text": "Has to be true: the game says this person decides, or runs the place. The job's open. You haven't put in for it. They say it straight, and they've got other things to do."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "TWO: THE ONE WHO DOES THE HIRING / START",
+      "at": 142,
+      "level": 2,
+      "notes": [],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 143,
+              "who": "You",
+              "bits": [
+                {
+                  "say": "Can I ask you about the "
+                },
+                {
+                  "blank": "job"
+                },
+                {
+                  "say": "?"
+                }
+              ]
+            },
+            {
+              "at": 144,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Go ahead."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 150,
+              "bits": [
+                {
+                  "say": "\"Would you hire me?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 151,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I don't know you. Put your name in, and I'll look at it with the rest of them. "
+                    },
+                    {
+                      "note": "go to WHY DO YOU WANT IT",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 152,
+              "bits": [
+                {
+                  "say": "\"Never mind. I'll read the listing.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 153,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "That's what it's there for."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 154,
+              "bits": []
+            },
+            {
+              "at": 155,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "It's all on the listing. Come back if you think of something."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "TWO: THE ONE WHO DOES THE HIRING / HAVE YOU GOT IT",
+      "at": 156,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "TWO: THE ONE WHO DOES THE HIRING / WHY DO YOU WANT IT",
+      "at": 167,
+      "level": 2,
+      "notes": [],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 168,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Why do you want it?"
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 170,
+              "bits": [
+                {
+                  "say": "\"I need the money.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 171,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "That's a reason. Most people dress it up. "
+                    },
+                    {
+                      "note": "Keep it.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 176,
+              "bits": [
+                {
+                  "say": "\"It's the one that's open.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 177,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "note": "They almost laugh.",
+                      "mark": "("
+                    },
+                    {
+                      "say": " Well, it's open. "
+                    },
+                    {
+                      "note": "Keep it.",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 178,
+              "bits": [
+                {
+                  "say": "\"Do I have to have a reason?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 179,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "No. I was only asking."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": null
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "THREE: YOU PUT IN FOR IT, AND YOU HAVEN'T HEARD",
+      "at": 182,
+      "level": 1,
+      "notes": [
+        {
+          "at": 183,
+          "text": "Has to be true: you put in. Nobody's been picked. This is the one who does the hiring. If you've already talked about it, use the line that says so. This is the one the two testers needed."
+        }
+      ],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "THREE: YOU PUT IN FOR IT, AND YOU HAVEN'T HEARD / START",
+      "at": 184,
+      "level": 2,
+      "notes": [],
+      "talks": [
+        {
+          "opens": [
+            {
+              "at": 185,
+              "who": "You",
+              "bits": [
+                {
+                  "say": "I put in for the "
+                },
+                {
+                  "blank": "job"
+                },
+                {
+                  "say": ". I wanted to make sure you got it."
+                }
+              ]
+            },
+            {
+              "at": 186,
+              "who": "Them",
+              "lead": "If you've never talked",
+              "bits": [
+                {
+                  "say": "What's the name?"
+                }
+              ]
+            },
+            {
+              "at": 187,
+              "who": "You",
+              "bits": [
+                {
+                  "blank": "First and last name."
+                }
+              ]
+            },
+            {
+              "at": 188,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I've got it. I haven't picked anybody yet."
+                }
+              ]
+            }
+          ],
+          "picks": [
+            {
+              "at": 193,
+              "bits": [
+                {
+                  "say": "\"Is there anything else I can do?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 194,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "No. You've done your part. "
+                    },
+                    {
+                      "note": "go to WHILE YOU WAIT",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 198,
+              "bits": [
+                {
+                  "say": "\"You could've called me.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 199,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "To say what? I haven't got anything to tell you yet. "
+                    },
+                    {
+                      "note": "go to WHILE YOU WAIT",
+                      "mark": "("
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 200,
+              "bits": []
+            },
+            {
+              "at": 201,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "That's where it is. If it's you, I'll be in touch."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "THREE: YOU PUT IN FOR IT, AND YOU HAVEN'T HEARD / WHILE YOU WAIT",
+      "at": 202,
+      "level": 2,
+      "notes": [],
+      "talks": [
+        {
+          "opens": [],
+          "picks": [
+            {
+              "at": 203,
+              "bits": [
+                {
+                  "say": "\"Should I keep looking?\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 204,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Yes. I would."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 207,
+              "bits": [
+                {
+                  "say": "\"I'd take it today.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 208,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "I believe you. It isn't today."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 209,
+              "bits": [
+                {
+                  "say": "\"Okay. Thank you.\""
+                }
+              ],
+              "then": [
+                {
+                  "at": 210,
+                  "who": "Them",
+                  "bits": [
+                    {
+                      "say": "Sure."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "silence": [
+            {
+              "at": 211,
+              "bits": []
+            },
+            {
+              "at": 212,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "I've got to get back to this."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pieces": []
+    },
+    {
+      "id": "THREE: YOU PUT IN FOR IT, AND YOU HAVEN'T HEARD / ANOTHER OFFER",
+      "at": 213,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "THREE: YOU PUT IN FOR IT, AND YOU HAVEN'T HEARD / WHERE",
+      "at": 224,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "FOUR: SOMEBODY ELSE GOT IT",
+      "at": 235,
+      "level": 1,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "FOUR: SOMEBODY ELSE GOT IT / START",
+      "at": 237,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "FOUR: SOMEBODY ELSE GOT IT / THAT'S ALL THERE IS",
+      "at": 252,
+      "level": 2,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    },
+    {
+      "id": "CAN'T GO IN THE SAME GAME, OR THE SAME DAY",
+      "at": 261,
+      "level": 1,
+      "notes": [],
+      "talks": [],
+      "pieces": []
+    }
+  ],
+  "prints": [
+    "18245e8b",
+    null,
+    null,
+    null,
+    null,
+    null,
+    "a6b74a3e",
+    null,
+    "c5a1bd65",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "e118cdda",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "201edd5e",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "d5b80725",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "30e1fb05",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "45e37161",
+    null,
+    "c5a1bd65",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "f9136216",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "646b314a",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "04277a6b",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "9d4b9217",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "9f3c439d",
+    "914ea804",
+    "c5a1bd65",
+    "658cd3a2",
+    "bab2b68c",
+    null,
+    null,
+    null,
+    null,
+    null,
+    "565dd33f",
+    "9df3e22c",
+    "5ab2f3ab",
+    "b1eb081d",
+    "8a279f45",
+    "04d2bf48",
+    "4180ce0f",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "f12955b5",
+    "7cc5fb3d",
+    null,
+    "c6ba9a6e",
+    "7ac48ed1",
+    null,
+    null,
+    null,
+    null,
+    "8010a0f2",
+    "96c03ceb",
+    "4dac1609",
+    "9f4665fa",
+    null,
+    null,
+    "7c02e8f4",
+    "fb6f2ceb",
+    "c5a1bd65",
+    "41cd9d6e",
+    "5c56df4f",
+    "e3a5c6e9",
+    "1a108ba9",
+    null,
+    null,
+    null,
+    null,
+    "0f764727",
+    "d16d2c52",
+    null,
+    null,
+    null,
+    "b3b2e3ba",
+    "5629328a",
+    "8a279f45",
+    "4d9fd983",
+    "a49ee62f",
+    "1290ed8a",
+    "b4239365",
+    null,
+    null,
+    "1d9b5fb4",
+    "d5b5f700",
+    "3681e856",
+    "56b6bff3",
+    "8a279f45",
+    "7afb443b",
+    "59256a9b",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "f4b16349",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "e401ea22",
+    null,
+    "c5a1bd65",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "d811b454",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "aa0490aa",
+    null,
+    null,
+    null
+  ]
+}

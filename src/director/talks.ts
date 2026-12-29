@@ -28,6 +28,8 @@ export interface TalkRow {
   readonly lastMinute: number;
   /** How many have come one right after another, up to the last one. */
   readonly running: number;
+  readonly workRecord?: string;
+  readonly workReply?: string;
 }
 
 /** When a talk starts. */
@@ -38,7 +40,7 @@ export interface TalkTime {
 
 export const talksModule: CoreModule = {
   id: TALKS_MODULE_ID,
-  state: { schemaVersion: one, tables: { talks: {} } },
+  state: { schemaVersion: one, tables: { talks: {}, voices: {} } },
 };
 
 const table = (api: CoreAPI) => api.moduleState(TALKS_MODULE_ID).table("talks");
@@ -107,9 +109,25 @@ export function noteTalk(
     playerId,
     otherId,
     knewBefore: had?.knewBefore ?? knewBefore,
+    ...(had?.workReply
+      ? { workRecord: had.workRecord, workReply: had.workReply }
+      : {}),
     times: (had?.times ?? zero) + one,
     lastDate: at.date,
     lastMinute: at.minuteOfDay,
     running: had && justTalked(had, at) ? had.running + one : one,
   });
+}
+
+/** An accepted work reply is scoped to the person and the selected job.
+ * Follow-ups change the answer, never the number of talks. */
+export function keepWorkReply(
+  core: CoreState,
+  playerId: PersonId,
+  otherId: PersonId,
+  workRecord: string,
+  workReply: string,
+) {
+  const row = talksWith(core, playerId, otherId);
+  if (row) table(coreAPI(core)).put({ ...row, workRecord, workReply });
 }

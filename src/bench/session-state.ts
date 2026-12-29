@@ -4,7 +4,7 @@ import type { CoreState, PersonId } from "../core2/types";
 import { fullName } from "../english/said-as";
 import type { Director } from "../director/ledger";
 import type { BenchPlayer } from "./player";
-import { type Conversation, openConversation } from "../director/conversation";
+import { openConversation } from "../director/conversation";
 import { type BenchFilingVisit } from "./filing";
 import { type LoadingStory } from "./loading";
 import type { openingFrames } from "./opening";
@@ -15,6 +15,10 @@ import { playerNowV1 } from "../core2/player-stops-v1";
 import { visitPlace } from "./places";
 import { meetingSceneView, waitingPeople } from "./office";
 import { type CampaignOuting, outingScene } from "./campaign";
+import { checkoutFacts, shoppingAtCheckout } from "./checkout";
+import { councilItems, type CouncilConversation } from "./council-talk";
+import type { WorkConversation } from "./work-talk";
+import type { CounterConversation } from "./checkout-talk";
 import type { TalkStart } from "../director/talks";
 import type { Together } from "../director/ledger";
 import { tapOpens } from "./meeting-reason";
@@ -40,7 +44,8 @@ export interface ServerState {
   placeName: string;
   /** Visits to the title since the server started; each moves the scene on. */
   titleVisits: number;
-  conversation: Conversation | undefined;
+  conversation:
+    (CounterConversation & CouncilConversation & WorkConversation) | undefined;
   /** The open talk's start, until the player says something in it (director/talks.ts). */
   talkStart: TalkStart | undefined;
   filingVisit: BenchFilingVisit | undefined;
@@ -179,7 +184,11 @@ function heldAtMeeting(): string | undefined {
 /** The meeting the player is at, as its screen draws it: whoever has a vote to talk over can be tapped. */
 export function meetingNow(current: CoreState, id: PersonId) {
   const scene = meetingSceneView(current, id, shownMinute() ?? 18 * 60);
-  return scene && withTalkable(current, id, scene);
+  if (!scene) return null;
+  return {
+    ...withTalkable(current, id, scene),
+    items: councilItems(current, id, togetherNow(current, id), scene),
+  };
 }
 
 /** The room the player is standing in, for a scene a tap opens there. */
@@ -221,6 +230,12 @@ export function withTalkable<Scene extends Pick<BenchScene, "people">>(
   const { director } = state;
   if (!director) return scene;
   const at = togetherNow(current, id);
+  const visit = state.visit && {
+    ...state.visit,
+    presentIds: scene.people.map((p) => p.personId as PersonId),
+  };
+  const counter =
+    visit && shoppingAtCheckout(current, id, visit) ? visit : undefined;
   return {
     ...scene,
     people: scene.people.map((person) => {
@@ -232,8 +247,19 @@ export function withTalkable<Scene extends Pick<BenchScene, "people">>(
           otherId === id ||
           opens === "scene" ||
           (opens === "talk" &&
-            openConversation(current, id, otherId, { director, look: true })
-              .lines.length > 0),
+            (counter
+              ? !!checkoutFacts(
+                  {
+                    core: current,
+                    playerId: id,
+                    themId: otherId,
+                    at,
+                    byPhone: false,
+                  },
+                  counter,
+                )?.exchange
+              : openConversation(current, id, otherId, { director, look: true })
+                  .lines.length > 0)),
       };
     }),
   };
@@ -281,9 +307,12 @@ export function goOutWith(
 /** What the loading screen plays, from the world being built (loading.ts). */
 // The opening, prepared during loading.
 
-export const talkView = (value: Conversation | undefined) =>
+export const talkView = (value: ServerState["conversation"]) =>
   value && {
     otherId: value.otherId,
+    ...(value.work
+      ? { silentAllowed: value.work.beat?.view.silence === true }
+      : {}),
     lines: value.lines.map((line) => ({
       ...line,
       speaker: (() => {
@@ -373,6 +402,8 @@ export function gapMarker(): DevMode {
 export interface BenchRequestOptions {
   /** The bench's dev-only route (build) answers only when set. */
   developer: boolean;
+  /** Undefined for live actions. A replay uses the page that actually opened. */
+  replayCheckout?: boolean;
 }
 
 export const NEWSPAPER_ART = /^\/art\/newspaper\/([a-z0-9-]+\.jpg)$/;

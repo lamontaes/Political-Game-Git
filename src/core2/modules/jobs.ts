@@ -3614,20 +3614,20 @@ function collectApplications(
       continue;
     if (findingReady(seeker)) consider(seeker, nearby);
   }
-  // The person the player controls, out of work and of working age, is
-  // considered for every opening near them; an employer that picks them makes
-  // an offer, and the player answers it.
-  const player = openToOffers(api);
-  // Only where someone at the employer knows them (owner, Oct 27: an offer
-  // comes through a person; Nov 16: "I didn't even apply for one"): a person
-  // the player knows or is kin to, on that employer's staff, speaks for them.
-  if (player)
-    for (const position of byPlace.get(player.placeId) ?? [])
+  // The person the player controls can apply to a particular opening even
+  // after the age when employers stop seeking them out through staff.
+  const candidate = openToOffers(api);
+  if (candidate) {
+    const { player, canRefer } = candidate;
+    for (const position of byPlace.get(player.placeId) ?? []) {
+      const application = store(api).table("playerApplications").get(position.id);
       if (
-        speaksForPlayer(api, position.organizationId, player.personId) ||
-        store(api).table("playerApplications").get(position.id)
+        application?.personId === player.personId ||
+        (canRefer && speaksForPlayer(api, position.organizationId, player.personId))
       )
         apply(position.id, player);
+    }
+  }
   // Counted seekers apply by the same rule as full people, each record for the household it stands for.
   const counted = store(api)
     .table("countedSeekers")
@@ -4819,11 +4819,11 @@ function speaksForPlayer(
 }
 
 /**
- * The person the player controls as an applicant this week: out of work, of
- * working age, at home in town, with no offer waiting on them. They decide
+ * The person the player controls as an applicant this week: out of work, old
+ * enough to work, at home in town, with no offer waiting on them. They decide
  * nothing by applying; an offer is the employer's act.
  */
-function openToOffers(api: CoreAPI): SeekerRow | undefined {
+function openToOffers(api: CoreAPI) {
   const c = core(api),
     person = c.playerId ? c.people.get(c.playerId) : undefined,
     [young, old] = jobsData.workingAge as [number, number];
@@ -4837,12 +4837,12 @@ function openToOffers(api: CoreAPI): SeekerRow | undefined {
   const age =
     daysBetweenText(person.birthDate, c.date) /
     api.parameter("jobsDaysPerYear");
-  if (age < young || age >= old) return undefined;
+  if (age < young) return undefined;
   if (
     store(api).table("offers").query("byPerson", [person.id, "pending"]).length
   )
     return undefined;
-  return {
+  const player: SeekerRow = {
     id: person.id,
     personId: person.id,
     placeId: person.placeId,
@@ -4851,6 +4851,7 @@ function openToOffers(api: CoreAPI): SeekerRow | undefined {
     reasonKey: jobsData.reasons.offered,
     referenceHourlyMinor: lastPay(api, person.id),
   };
+  return { player, canRefer: age < old };
 }
 
 /**
@@ -5170,6 +5171,15 @@ function playerWorkWeek(api: CoreAPI, anchor: string) {
     slots,
     weeklyMinutes: slots.reduce((sum, slot) => sum + slot.minutes, 0),
   };
+}
+
+/** The offer and hire read the same player week, regardless of the
+ * previous worker's part-time hours or overtime. */
+export function playerOfferHours(api: CoreAPI): number {
+  return (
+    playerWorkWeek(api, api.state.date).weeklyMinutes /
+    api.parameter("minutesPerHour")
+  );
 }
 
 /**

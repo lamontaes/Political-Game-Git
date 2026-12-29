@@ -207,8 +207,9 @@ export async function openBillPaper(ctx, billId, show, back, backLabel) {
       // Each chamber's result as the English engine words it, from the stage view, then the floor's
       // vote by party and those who cast none, from the page view.
       votes: [...stage.floor, ...stage.override].map((entry) => {
+        const round = stage.override.includes(entry) ? "override" : "floor";
         const tally = view.tallies.find(
-          (t) => t.stage === "floor" && t.chamber === entry.chamber,
+          (t) => t.stage === round && t.chamber === entry.chamber,
         );
         return {
           big: entry.result,
@@ -225,9 +226,15 @@ export async function openBillPaper(ctx, billId, show, back, backLabel) {
           // The player's own members in this chamber and the vote each cast
           // (the page view's yourMembers): a name, then the vote.
           members: (() => {
-            const mine = (view.yourMembers ?? []).filter(
-              (m) => m.chamber === entry.chamber && m.vote,
+            const votes = new Map(
+              [...entry.yes, ...entry.no, ...entry.other].map((cast) => [
+                cast.memberId,
+                cast.vote,
+              ]),
             );
+            const mine = (view.yourMembers ?? [])
+              .filter((m) => m.chamber === entry.chamber && votes.has(m.memberId))
+              .map((m) => ({ ...m, vote: votes.get(m.memberId) }));
             return {
               label: mine.length > 1 ? pageWords.yourMembers : pageWords.yours,
               rows: mine.map((m) => ({

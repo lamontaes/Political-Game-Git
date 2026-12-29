@@ -38,7 +38,9 @@ import {
   filingRulesFor,
   filingsInContest,
   filingsOfPerson,
-  filingWindowOpen,
+  filingPartyFor,
+  filingForParty,
+  filingWindowOpens,
   playerContests,
   notYourOfficeWhy,
   playerFilingBar,
@@ -447,7 +449,12 @@ function nextFiling(core: CoreState) {
   const today = core.date;
   const opensOn = (c: ContestRow) =>
     c.filingOpens && c.filingOpens > today ? c.filingOpens : today;
+  const party = filingPartyFor(api);
   const next = (allContests(api) as unknown as ContestRow[])
+    .map((c) => ({
+      ...c,
+      filingDeadline: filingForParty(api, c, party).deadline,
+    }))
     .filter((c) => c.filingDeadline >= today)
     .sort(
       (a, b) =>
@@ -458,7 +465,11 @@ function nextFiling(core: CoreState) {
   return {
     contestId: next.id,
     title: next.title,
-    filedWith: filingOfficeFor(api, next.id).filedWith,
+    filedWith: filingOfficeFor(
+      api,
+      next.id,
+      filingForParty(api, next, party).side,
+    ).filedWith,
     filingOpens: opensOn(next),
     filingDeadline: next.filingDeadline,
     primaryDate: next.primaryDate,
@@ -563,7 +574,12 @@ export function localRaces(core: CoreState) {
           };
         })
         .sort((a, b) => (a.name ?? "").localeCompare(b.name ?? ""));
-      const office = filingOfficeFor(api, contest.id);
+      const { side, deadline } = filingForParty(
+        api,
+        contest,
+        filingPartyFor(api),
+      );
+      const office = filingOfficeFor(api, contest.id, side);
       const bar = playerFilingBar(api, contest.id);
       // The player's announcement for this race, while it waits for its
       // window (owner, Nov 17: "Run now, file on the date").
@@ -582,14 +598,15 @@ export function localRaces(core: CoreState) {
         seats: group.length,
         contestIds: group.map((seat) => seat.id),
         electionDate: contest.electionDate,
-        filingDeadline: contest.filingDeadline,
+        filingDeadline: deadline,
         // The day filing opens, from the contest's record: null where the
         // place's records give no opening day.
         filingOpens: contest.filingOpens ?? null,
-        filingClosed: contest.filingDeadline < core.date,
+        filingClosed: deadline < core.date,
         // Filing is open today: the office takes a filing for it, by the
         // elections engine's one window (`filingWindowOpen`).
-        filingOpen: filingWindowOpen(contest, core.date),
+        filingOpen:
+          core.date >= filingWindowOpens(contest) && core.date <= deadline,
         // Where a filing for it is made, for the hot link to the office.
         filedWith: office?.filedWith ?? null,
         // Whether the player may run for it (the offices the player runs
@@ -728,9 +745,12 @@ function cannotFileFor(
   contestId: string,
 ): { rule: string; required: string; actual: string; metOn?: string } | null {
   if (!playerId) return null;
-  const unmet = checkEligibility(api, playerId, contestId).find(
-    (row) => !row.met && PERSON_RULES.includes(row.rule),
-  );
+  const unmet = checkEligibility(
+    api,
+    playerId,
+    contestId,
+    filingPartyFor(api, playerId),
+  ).find((row) => !row.met && PERSON_RULES.includes(row.rule));
   return unmet
     ? {
         rule: unmet.rule,
@@ -830,7 +850,9 @@ export function fileForOffice(
 ) {
   const api = coreAPI(core);
   // One reason per real cause, from the clerk's own check.
-  const bar = playerFilingBar(api, contestId);
+  const party =
+    choices.party === undefined ? filingPartyFor(api, personId) : choices.party;
+  const bar = playerFilingBar(api, contestId, undefined, false, true, party);
   // Only the three bars a player's page shows have words; the others (another district's seat, another town's office, a second seat of a body already filed for) are never listed as a race to file, so a caller gets the generic words.
   if (bar)
     throw new Error(
@@ -844,6 +866,6 @@ export function fileForOffice(
     personId,
     contestId,
     ...(choices.platform?.length ? { platform: choices.platform } : {}),
-    party: choices.party ?? null,
+    party,
   });
 }

@@ -1,6 +1,24 @@
 {
   "about": "What the writers' pages ask of the game, in their words, and what each asking is in the game. `facts` can be true, false or not known; `fills` are words for a blank. A row with `missing` is something the game has no record of, and `waits` is something it has that nothing reads for the pages yet: the line that asks for it is never said, and nothing is said in its place. tests/guards/written-pages.test.ts checks every row.",
   "facts": {
+    "race.loss-call": "The losing candidate has the sole winner on the phone after choosing to call, with a settled result and no prior reply.",
+    "party.after-decline": "The same chair calls about the next meeting after the player declined and did not attend this party’s previous one.",
+    "race.petition-door": "The player asked this resident at this door today during the campaign's open petition.",
+    "party.invitation-pending": "The chair is waiting for this player’s answer to this dated invitation.",
+    "party.accepted": "The player accepted this meeting invitation.",
+    "party.attended": "This meeting took place and lists the player among those there.",
+    "party.endorsed": "This person personally endorsed this player for this filing.",
+    "party.prior-refusal": "This person declined this player’s request on an earlier day in this contest for this filing.",
+    "law.first-on-bill": "The two council voters have no prior talk, shared history, bill deal, promise or private inquiry on record.",
+    "law.sitting-evening": "The held council sitting is in the evening on the player clock.",
+    "law.council-start": "The local count, serving term and took-office event agree on this elected player, council seat and actual start today.",
+    "law.council-open": "This council member is present for the still open agenda item.",
+    "law.council-carried": "This item carried on the public floor roll at this sitting.",
+    "law.council-both-yes": "Both distinct, seated speakers voted yes on this item's public floor roll.",
+    "race.plain-check-in": "An open staffed polling visit, after Go vote, with a worker unknown to the player.",
+    "jobs.ask-owner": "On site with the owner on duty about one live opening before applying.",
+    "jobs.awaiting-owner": "At the same business with the owner on duty, the actual application is pending and the position unclaimed.",
+    "jobs.new-coworker": "First span of a new job with an on-duty coworker, no earlier talk or common school.",
     "race.running": "The player's filing in a contest that hasn't been decided.",
     "race.one-rival": "Exactly one other person still in the race.",
     "race.sets-this": "The office in this race decides the question the speech is on.",
@@ -89,6 +107,11 @@
     "you.mother-dead": "The player's mother in the family records has died."
   },
   "fills": {
+    "party.meeting-day": "The date on this invitation for the meeting, spoken from the day of the call.",
+    "jobs.listed-role": "Title of the selected open position.",
+    "jobs.applicant-name": "The applicant’s full name.",
+    "jobs.new-hire-name": "The new hire’s given name.",
+    "jobs.coworker-name": "The coworker’s given name.",
     "you.name": "The player's name.",
     "race.member-said": "What somebody who holds the office is called: a council member, the mayor.",
     "race.office-said": "The office, the way a person says it.",
@@ -155,6 +178,106 @@
     "B013:173#f16c115c": "us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit"
   },
   "rows": [
+    {"says": "(part)", "at": ["B018:44#154a2f07"], "needs": ["race.loss-call"]},
+    {"says": "You can hear them let go of a breath.", "at": ["B018:50#a540b3f2"], "shown": true},
+    {"says": "You can't get it out.", "at": ["B018:55#bd28668c"], "shown": true},
+    {"says": "They wait.", "at": ["B018:56#34fb4c58"], "shown": true},
+    {
+      "says": "(part)",
+      "at": ["B009b:219#6a2f0559"],
+      "needs": ["party.invitation-pending"]
+    },
+    {
+      "says": "You said no last time",
+      "at": ["B009b:227#39bf48bc"],
+      "needs": ["party.after-decline"]
+    },
+    {
+      "says": "the day",
+      "at": ["B009b:227#39bf48bc"],
+      "fills": "party.meeting-day"
+    },
+    {"at": ["O080:21#77a1ed6f"], "says": "(part)", "needs": ["race.petition-door"]},
+    {"at": ["O080:24#26e5ee82"], "says": "your street", "waits": "A street on the player's own address."},
+    {"says": "(part)", "at": ["A003:48#e86366b8"], "needs": ["law.council-carried", "law.council-both-yes", "law.first-on-bill"]},
+    {"says": "They're smiling.", "at": ["A003:55#ac6cd4ee"], "shown": true},
+    {"says": "If it isn't night, \"Long day.\"", "at": ["A003:62#22a69070"], "needs": ["law.sitting-evening"], "otherwise": "Long day."},
+    {"says": "They pick up their things.", "at": ["A003:81#3f1e8da1"], "shown": true},
+
+    {"at": ["B004b:157#bb87a028"], "says": "(part)", "needs": ["race.plain-check-in"]},
+    {"at": ["B004b:160#2239535b"], "says": "Tell them.", "shown": true},
+    {"at": ["B004b:161#790a13dd"], "says": "You sign. They hand you the ballot. go to SIX", "shown": "You sign. They hand you the ballot."},
+    {"at": ["B004b:163#5b91da44"], "says": "You tell them. They hand you the ballot. go to SIX", "shown": "You tell them. They hand you the ballot."},
+    {"at": ["B004b:165#5542d38d"], "says": "If there is one", "missing": "No record of the queue at this table."},
+    {"at": ["B004b:165#5542d38d"], "says": "You tell them. They hand you the ballot. go to SIX", "shown": "You tell them. They hand you the ballot."},
+    {"at": ["B004b:167#bc20b875"], "says": "when they close", "missing": "The active polling visit does not record closing time."},
+    {"at": ["B004b:167#bc20b875"], "says": "You go. You haven't voted yet.", "missing": "Leaving closes this visit, with no same-day return."},
+    {"at": ["B004b:169#3ffedc73"], "says": "They wait.", "shown": true},
+    {
+      "says": "(part)",
+      "at": ["A001:142#c5a1bd65"],
+      "needs": ["jobs.ask-owner", "!talk.know-each-other"]
+    },
+    {
+      "says": "(part)",
+      "at": ["A001:167#f12955b5"],
+      "needs": ["jobs.ask-owner", "!talk.know-each-other"]
+    },
+    {
+      "says": "(part)",
+      "at": ["A001:184#c5a1bd65"],
+      "needs": ["jobs.awaiting-owner", "!talk.know-each-other"]
+    },
+    {
+      "says": "(part)",
+      "at": ["A001:202#a49ee62f"],
+      "needs": ["jobs.awaiting-owner", "!talk.know-each-other"]
+    },
+    { "says": "job", "at": ["A001:143#658cd3a2"], "fills": "jobs.listed-role" },
+    { "says": "job", "at": ["A001:185#41cd9d6e"], "fills": "jobs.listed-role" },
+    { "says": "Keep it.", "at": ["A001:171#7ac48ed1"], "keeps": "A001:170" },
+    { "says": "Keep it.", "at": ["A001:177#96c03ceb"], "keeps": "A001:176" },
+    {
+      "says": "They almost laugh.",
+      "at": ["A001:177#96c03ceb"],
+      "shown": true
+    },
+    {
+      "says": "If you've never talked",
+      "at": ["A001:186#5c56df4f"],
+      "needs": ["!talk.know-each-other"]
+    },
+    {
+      "says": "First and last name.",
+      "at": ["A001:187#e3a5c6e9"],
+      "fills": "jobs.applicant-name"
+    },
+    {
+      "says": "(part)",
+      "at": ["A002:252#8b39fba0"],
+      "needs": ["jobs.new-coworker", "!talk.know-each-other"]
+    },
+    {
+      "says": "first name",
+      "at": ["A002:255#3dc6a55f"],
+      "fills": "jobs.new-hire-name"
+    },
+    {
+      "says": "Their name",
+      "at": ["A002:256#7380e940"],
+      "fills": "jobs.coworker-name"
+    },
+    {
+      "says": "Go do your own work.",
+      "at": ["A002:261#9dcde690"],
+      "shown": true
+    },
+    { "says": "They nod.", "at": ["A002:262#7ad79bc3"], "shown": true },
+    {
+      "says": "Neither of you says anything.",
+      "at": ["A002:264#483db9ed"],
+      "shown": true
+    },
     {
       "says": "your name",
       "fills": "you.name"

@@ -10,7 +10,11 @@ import {
   sayNothing,
   noteSceneHeard,
 } from "../../director/conversation";
-import { noteTalk, talkStart } from "../../director/talks";
+import { openWork, workAnswer } from "../work-talk";
+import { shoppingAtCheckout } from "../checkout";
+import { openCouncil, answerCouncil } from "../council-talk";
+import { openCheckout, respondAtCheckout } from "../checkout-talk";
+import { noteTalk, talkStart, keepWorkReply } from "../../director/talks";
 import { parameter } from "../../core2/parameters";
 import type { PersonId } from "../../core2/types";
 import { composeJournal } from "../../director/journal";
@@ -24,6 +28,7 @@ import { pollingScene } from "../polling";
 import type { Route } from "../session-state";
 import {
   gapMarker,
+  meetingNow,
   namesFor,
   requireCore,
   roomNow,
@@ -50,8 +55,11 @@ export const talkRoutes: readonly Route[] = [
   {
     match: ({ request, url }) =>
       request.method === "POST" && url.pathname === "/api/talk/open",
-    run: async ({ url, send }) => {
+    run: async ({ url, send, options }) => {
       if (!state.player?.personId) throw new Error("Choose a resident first.");
+      // Replays omit scene reads. Expire yesterday's visit before resolving the room.
+      if (state.visit && state.player.packet?.at.date !== state.visit.date)
+        state.visit = undefined;
       const otherId = url.searchParams.get("otherId") ?? "";
       if (!personOrFillIn(requireCore(), otherId)?.alive)
         throw new Error("Talk to a living resident.");
@@ -84,7 +92,8 @@ export const talkRoutes: readonly Route[] = [
       // them) plays now, in place of the talk; a reason with no scene here
       // opens nothing. A talk a scene opens about its own moment is that
       // scene's, never another's.
-      if (!occasionId && state.director) {
+      const afterRoll = url.searchParams.get("page") === "A003";
+      if (!afterRoll && !occasionId && state.director) {
         const me = state.player.personId as PersonId;
         const other = otherId as PersonId;
         const at = togetherNow(requireCore(), me);
@@ -108,29 +117,86 @@ export const talkRoutes: readonly Route[] = [
           return;
         }
       }
-      state.conversation = openConversation(
-        requireCore(),
-        state.player.personId,
-        otherId,
-        state.director
-          ? {
-              director: state.director,
-              presentIds: room,
-              ...(occasionId ? { occasionId } : {}),
-              ...(minuteOfDay !== undefined ? { minuteOfDay } : {}),
-              // The place the player came to, so a goodbye knows it is said
-              // at the speaker's work.
-              ...(state.visit
-                ? { visitOrganizationId: state.visit.organizationId }
-                : {}),
-            }
-          : {},
-      );
+      if (afterRoll) {
+        const me = state.player.personId as PersonId;
+        const scene = meetingNow(requireCore(), me);
+        const opened =
+          !occasionId &&
+          scene &&
+          openCouncil(
+            requireCore(),
+            me,
+            otherId as PersonId,
+            togetherNow(requireCore(), me),
+            scene,
+            url.searchParams.get("billId") ?? "",
+            url.searchParams.get("meetingId") ?? "",
+          );
+        if (!opened) {
+          send(200, null);
+          return;
+        }
+        state.conversation = opened;
+      } else {
+        const position = url.searchParams.get("position");
+        const workPage = position === null ? "A002" : "A001";
+        const explicitWork =
+          position !== null || url.searchParams.get("page") === workPage;
+        // A named job or saved work page must never turn into a different question.
+        const work =
+          !occasionId &&
+          state.director &&
+          (explicitWork ||
+            (!state.visit && options.replayCheckout === undefined))
+            ? openWork(
+                requireCore(),
+                state.player.personId as PersonId,
+                otherId as PersonId,
+                position,
+              )
+            : undefined;
+        state.conversation =
+          work || explicitWork
+            ? work
+            : options.replayCheckout !== false &&
+                !occasionId &&
+                state.director &&
+                state.visit &&
+                shoppingAtCheckout(
+                  requireCore(),
+                  state.player.personId as PersonId,
+                  state.visit,
+                )
+              ? openCheckout(
+                  requireCore(),
+                  state.player.personId as PersonId,
+                  otherId as PersonId,
+                )
+              : openConversation(
+                  requireCore(),
+                  state.player.personId,
+                  otherId,
+                  state.director
+                    ? {
+                        director: state.director,
+                        presentIds: room,
+                        ...(occasionId ? { occasionId } : {}),
+                        ...(minuteOfDay !== undefined ? { minuteOfDay } : {}),
+                        // The place the player came to, so a goodbye knows it is said
+                        // at the speaker's work.
+                        ...(state.visit
+                          ? { visitOrganizationId: state.visit.organizationId }
+                          : {}),
+                      }
+                    : {},
+                );
+      }
       // A talk with no line is no talk (owner, Nov 1), on every road: a scene,
       // the room, a workplace visit. Nothing opens, and the screen hands the
       // room back.
-      if (!state.conversation.lines.length) {
+      if (!state.conversation?.lines.length) {
         state.conversation = undefined;
+        state.talkStart = undefined;
         send(200, null);
         return;
       }
@@ -162,13 +228,43 @@ export const talkRoutes: readonly Route[] = [
     run: async ({ url, send }) => {
       if (!state.conversation) throw new Error("No conversation is open.");
       try {
-        state.conversation = say(
-          requireCore(),
-          state.conversation,
-          url.searchParams.get("key") ?? "",
-        );
-        if (state.talkStart)
+        state.conversation = state.conversation.work
+          ? workAnswer(
+              requireCore(),
+              state.conversation,
+              url.searchParams.get("key") ?? "",
+            )
+          : state.conversation.council
+            ? answerCouncil(
+                requireCore(),
+                state.conversation,
+                togetherNow(requireCore(), state.conversation.playerId),
+                url.searchParams.get("key") ?? "",
+              )
+            : state.conversation.checkout
+              ? respondAtCheckout(
+                  requireCore(),
+                  state.conversation,
+                  url.searchParams.get("key") ?? "",
+                )
+              : say(
+                  requireCore(),
+                  state.conversation,
+                  url.searchParams.get("key") ?? "",
+                );
+        if (
+          state.talkStart &&
+          (!state.conversation.work || state.conversation.work.reply)
+        )
           noteTalk(requireCore(), state.conversation.playerId, state.talkStart);
+        if (state.conversation.work?.reply)
+          keepWorkReply(
+            requireCore(),
+            state.conversation.playerId,
+            state.conversation.otherId,
+            state.conversation.work.recordId,
+            state.conversation.work.reply,
+          );
         state.talkStart = undefined;
       } catch (error) {
         // A press of a reply the talk has already moved past (a second press
@@ -190,7 +286,32 @@ export const talkRoutes: readonly Route[] = [
       request.method === "POST" && url.pathname === "/api/talk/silent",
     run: async ({ send }) => {
       if (!state.conversation) throw new Error("No conversation is open.");
-      state.conversation = sayNothing(requireCore(), state.conversation);
+      if (state.conversation.work) {
+        if (state.conversation.work.beat?.view.silence)
+          state.conversation = workAnswer(
+            requireCore(),
+            state.conversation,
+            null,
+          );
+        state.talkStart = undefined;
+      } else if (state.conversation.council) {
+        if (state.conversation.choices.length)
+          state.conversation = answerCouncil(
+            requireCore(),
+            state.conversation,
+            togetherNow(requireCore(), state.conversation.playerId),
+            null,
+          );
+        state.talkStart = undefined;
+      } else if (state.conversation.checkout) {
+        if (state.conversation.choices.length)
+          state.conversation = respondAtCheckout(
+            requireCore(),
+            state.conversation,
+            null,
+          );
+        state.talkStart = undefined;
+      } else state.conversation = sayNothing(requireCore(), state.conversation);
       send(200, talkView(state.conversation));
       return;
     },

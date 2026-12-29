@@ -1,6 +1,7 @@
 import type { BenchRequestOptions, Route, ServerState } from "./session-state";
 import { namesFor, requireCore, sceneNow, state } from "./session-state";
 import { artRoutes } from "./routes/art";
+import { shoppingAtCheckout } from "./checkout";
 import { talkRoutes } from "./routes/talk";
 import { pageRoutes } from "./routes/page";
 import { governmentRoutes } from "./routes/government";
@@ -302,10 +303,10 @@ const ROUTES: readonly Route[] = [
       // A saved life loaded: its requests replayed into this server, so the
       // same world, day and household come back (saves.ts).
       const id = url.searchParams.get("save") ?? "";
+      // Flush before reading, including when reloading the active life.
+      saveLifeNow();
       const found = savedLives().find((life) => life.id === id);
       if (!found) throw new Error("No such saved life.");
-      // The life in play is written first: what it did since its last day is kept.
-      saveLifeNow();
       await replayLife(found.save, options, id);
       const life = lifeCover();
       if (!life) throw new Error("The saved life did not load.");
@@ -607,30 +608,61 @@ export async function replayLife(
   options: BenchRequestOptions = { developer: true },
   lifeId?: string,
 ): Promise<Pick<Game, "skipped" | "upgradedFrom">> {
+  if (replaying) throw new Error("The saved life did not load.");
   emptyBench();
   replaying = lifeId ?? "replay";
+  let result: Pick<Game, "skipped" | "upgradedFrom">;
   try {
-    return await replayCommands(save, options);
+    result = await replayCommands(save, options);
+    // A failed replay must never acquire the original file's id, including
+    // when a later quit, load or date change would otherwise write it.
+    if (
+      lifeId &&
+      (result.skipped.length ||
+        !state.life ||
+        state.life.commands.length !== save.commands.length ||
+        state.core?.date !== save.savedAt ||
+        (save.cover && save.cover.personId !== state.player?.personId))
+    )
+      throw new Error("The saved life did not load.");
+  } catch (error) {
+    emptyBench();
+    throw error;
   } finally {
     replaying = undefined;
-    if (lifeId && state.life) {
-      state.lifeId = lifeId;
-      saveLifeNow();
-    }
   }
+  if (lifeId) {
+    state.lifeId = lifeId;
+    saveLifeNow();
+  }
+  return result;
 }
 
 async function replayCommands(
   save: SaveV1,
   options: BenchRequestOptions,
 ): Promise<Pick<Game, "skipped" | "upgradedFrom">> {
+  let index = 0;
   return replaySave(save, async (command) => {
+    index++;
     const { method, url } = command.payload as { method: string; url: string };
-    const reply = await benchRequest(
-      method,
-      new URL(url, "http://bench"),
-      options,
-    );
+    const recorded = new URL(url, "http://bench");
+    // A work question in an older save must keep its original answer.
+    // The first private H002 example identified the page only on its answer.
+    let replayCheckout = false;
+    if (recorded.pathname === "/api/talk/open") {
+      const next = save.commands[index]?.payload as
+        { url?: string } | undefined;
+      const answer = new URL(next?.url ?? "/", "http://bench");
+      replayCheckout =
+        recorded.searchParams.get("page") === "H002" ||
+        (answer.pathname === "/api/talk/say" &&
+          answer.searchParams.get("key")?.startsWith("H002:") === true);
+    }
+    const reply = await benchRequest(method, recorded, {
+      ...options,
+      replayCheckout,
+    });
     if (reply.status >= 400)
       throw new Error(`${method} ${url} answered ${reply.status}`);
   });
@@ -679,9 +711,10 @@ export async function benchRequest(
   // A request the game refused, that changed nothing, is not part of the life:
   // a wrong or repeated press answers 400 and the save must not hold it as if
   // it had been done.
+  const emptyTap = url.pathname === "/api/talk/open" && reply.body === "null";
   const refused =
     method === "POST" &&
-    reply.status >= 400 &&
+    (reply.status >= 400 || emptyTap) &&
     worldMark().every((value, at) => value === before[at]);
   // Every request the player makes that can change the world is recorded:
   // every POST under /api/ but a refused one, the ones that write files (and dev mode's own, which a replay never runs), and a read that
@@ -699,10 +732,31 @@ export async function benchRequest(
     state.core === was &&
     fillInCount(state.core) > filled;
   if ((posted || filledIn) && state.core) {
+    const recorded = new URL(url);
+    if (
+      url.pathname === "/api/talk/open" &&
+      reply.status === 200 &&
+      (((state.conversation?.checkout || state.conversation?.work) &&
+        state.conversation.otherId === url.searchParams.get("otherId")) ||
+        (emptyTap &&
+          options.replayCheckout !== false &&
+          state.player &&
+          state.visit &&
+          shoppingAtCheckout(
+            state.core,
+            state.player.personId as PersonId,
+            state.visit,
+          )))
+    ) {
+      recorded.searchParams.set(
+        "page",
+        state.conversation?.work?.page.code ?? "H002",
+      );
+    }
     const command: SaveCommand = {
       date: (date ?? state.core.date) as SaveCommand["date"],
       kind: BENCH_REQUEST,
-      payload: { method, url: `${url.pathname}${url.search}` },
+      payload: { method, url: `${recorded.pathname}${recorded.search}` },
     };
     if (url.pathname === "/api/newlife" && state.core !== was) {
       // A new life is a new save file; a replayed one keeps its own.
@@ -722,7 +776,12 @@ export async function benchRequest(
     } else if (state.life?.core === state.core)
       state.life.commands.push(command);
     // Written after every request that moved the date (and a new life).
-    if (state.core.date !== date || state.core !== was) saveLifeNow();
+    if (
+      state.core.date !== date ||
+      state.core !== was ||
+      (posted && url.pathname === "/api/election-night/call")
+    )
+      saveLifeNow();
   }
   return reply;
 }

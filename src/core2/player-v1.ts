@@ -388,6 +388,13 @@ function readyChoice(
   for (const owner of day.owners) {
     if (!owner.spans.length || day.preparedIds.has(owner.commitment.id))
       continue;
+    // A player can leave the job after the day opened, before its shift.
+    // Retire only that cancelled choice. No attendance or paid work was recorded.
+    const ended = core.jobs.get(owner.job.id)?.endsAt;
+    if (ended !== undefined && ended <= day.date) {
+      day.preparedIds.add(owner.commitment.id);
+      continue;
+    }
     const first = Math.min(...owner.spans.map((span) => span.startMinute));
     if (s.at.date !== day.date || s.at.minuteOfDay < first) continue;
     const actual = core.work.commitments.get(owner.commitment.id);
@@ -906,4 +913,19 @@ export function retirePlayerV1(core: CoreState): void {
 export function playerClockAtRestV1(core: CoreState): boolean {
   const s = sessions.get(core);
   return !s || (!s.pending && !s.day && !s.busy && s.at.minuteOfDay === 0);
+}
+
+/** Work is committed at the end of the shift. Before then the live choice
+ * is the evidence the worker actually attended, not just a scheduled slot. */
+export function workingNowV1(core: CoreState, personId: string) {
+  const s = sessions.get(core);
+  if (!s || s.personId !== personId || s.at.date !== core.date || !s.day ||
+      s.day.date !== s.at.date || !core.data.work) return false;
+  const attendance = core.data.work.attendanceAction.effect;
+  return s.day.work.some(({ owner, decision }) =>
+    owner.job.id === core.people.get(personId)?.jobId &&
+    decision.selected?.definition.effect === attendance &&
+    owner.spans.some((span) => span.date === s.at.date &&
+      span.startMinute <= s.at.minuteOfDay && s.at.minuteOfDay < span.endMinute),
+  );
 }

@@ -73,6 +73,8 @@ export interface PollingContest {
 
 /** The visit as the screen plays it: the ballot, who goes along, what is marked. */
 export interface PollingVisit {
+  /** Check-in is separate from the ballot and survives a replay of the visit. */
+  readonly checkIn?: { workerId: PersonId; step: "ask" | "silent" | number };
   readonly record: PollingVisitRecord;
   /** The situation type the scene is (`polling-place`) and the place's picture. */
   readonly situationKey: string;

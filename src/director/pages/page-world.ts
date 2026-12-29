@@ -18,6 +18,7 @@ import { filing } from "./world/filing";
 import { home } from "./world/home";
 import { jobs } from "./world/jobs";
 import { law } from "./world/law";
+import { party } from "./world/party";
 import { pay } from "./world/pay";
 import { president } from "./world/president";
 import { prices } from "./world/prices";
@@ -63,6 +64,7 @@ export const READER_GROUPS: Readonly<Record<string, ReaderGroup>> = {
   home,
   jobs,
   law,
+  party,
   pay,
   president,
   prices,

@@ -1,3 +1,4 @@
+import { drawing } from "./placement";
 import { coreAPI } from "../core2/state";
 import { makeIsoDate } from "../core2/kernel/dates";
 import { AMOUNT_SERIES, lawChain, lawHere } from "../core2/modules/laws";
@@ -778,7 +779,21 @@ export function bodyScene(
     name: m.name,
     reason: m.you ? ("you" as const) : ("official" as const),
   }));
-  const backdrop = backdropFor(core, place, minute);
+  // Use the chamber's full seat count, never the number on this ballot.
+  // A candidacy or certification by itself is not a seat at the table.
+  const office = officeById(coreAPI(core), officeId);
+  const member = !watching && body.members.some((m) => m.you);
+  const council = body.kind === "council" && office && (watching || member);
+  const backdrop =
+    council && office.seats === 7
+      ? drawing(member ? "Council-Seat" : "Council-Forward")
+      : council &&
+          place !== "council-chamber-large" &&
+          (/\bcity council\b/i.test(office.bodyName ?? "") ||
+            (/\bcommon council\b/i.test(office.bodyName ?? "") &&
+              /\bcity\b/i.test(office.governmentName)))
+        ? drawing(member ? "Prairie-Seat" : "Prairie-Floor")
+        : backdropFor(core, place, minute);
   return {
     title: body.title,
     place,

@@ -37,6 +37,7 @@ import { addDays, makeIsoDate } from "../core2/kernel/dates";
 import type { EntityId } from "../core2/kernel/brands";
 import type { CoreAPI, CoreState, PersonId } from "../core2/types";
 import type { Director } from "../director/ledger";
+import controls from "./data/controls.json" with { type: "json" };
 import { nameList } from "./race-words";
 import {
   electionResults,
@@ -303,12 +304,16 @@ export function electionNight(core: CoreState, personId: string) {
     moment("open"),
   );
   // The places report in the order the count kept: smallest first.
-  const places = returnsOf(api, race.contestId)?.reports ?? [];
+  const places = (returnsOf(api, race.contestId)?.reports ?? []).filter(
+    (row) => row.cast > 0 && Object.values(row.votes).some((n) => n > 0),
+  );
   const board = (running: Readonly<Record<string, number>>) =>
-    race.candidates.map((row) => ({
-      name: row.name,
-      votes: running[row.id] ?? 0,
-    }));
+    race.candidates
+      .map((row) => ({
+        name: row.name,
+        votes: running[row.id] ?? 0,
+      }))
+      .sort((a, b) => b.votes - a.votes || a.name.localeCompare(b.name));
   steps.push({ lines: open ? [open] : [], totals: board({}) });
   if (!race.unopposed)
     places.forEach((row, index) => {
@@ -358,44 +363,46 @@ export function electionNight(core: CoreState, personId: string) {
       steps.push({ lines, totals: board(row.running) });
     });
   // The call: the count's own totals, every ballot in the race.
-  const winnerName = result.winnerId ? nameOf(api, result.winnerId) : null;
   const callLines: Line[] = [];
-  const winner = winnerName ? fact(winnerName, recordId) : null;
-  // More than one seat in the race: the bank's pieces for it read how many and who (S50).
-  const seatedNames = race.winners.map((row) => fact(row.name, row.id));
-  const several = seatedNames.length > 1;
-  const call = winner
-    ? electionDayLine(
+  if (race.settled && race.seats > 1) {
+    // The spoken call and personal reaction both describe one winner.
+    // Use existing results labels and the complete count instead.
+    const ids = [recordId, ...race.winners.map((row) => row.id)];
+    const field = (label: string, value: string) => {
+      callLines.push({
+        text: [label, value].join(" · "),
+        sourceRecordIds: ids,
+      });
+    };
+    field(controls.localRaces.seats, count(race.seats));
+    field(controls.results.won, nameList(race.winners.map((row) => row.name)));
+    if (race.mine)
+      field(
+        controls.results.yourRace,
+        race.mine.won ? controls.results.won : controls.results.lost,
+      );
+  } else if (race.settled && result.winnerId) {
+    const winnerName = nameOf(api, result.winnerId);
+    if (winnerName) {
+      const winner = fact(winnerName, recordId);
+      const call = electionDayLine(
         race.unopposed ? "returns-unopposed" : "returns-call",
-        {
-          winner,
-          office,
-          cast: fact(count(race.electorate), recordId),
-          ...(several
-            ? {
-                seats: fact(count(seatedNames.length), recordId),
-                winners: fact(
-                  nameList(seatedNames.map((row) => row.text)),
-                  recordId,
-                ),
-                several: fact("yes", recordId),
-              }
-            : {}),
-        },
+        { winner, office, cast: fact(count(race.electorate), recordId) },
         moment("call"),
-      )
-    : null;
-  if (call) callLines.push(call);
-  if (race.mine) {
-    const mine = electionDayLine(
-      "returns-mine",
-      {
-        [race.mine.won ? "won" : "lost"]: fact("yes", recordId),
-        ...(winner ? { winner } : {}),
-      },
-      moment("mine"),
-    );
-    if (mine) callLines.push(mine);
+      );
+      if (call) callLines.push(call);
+      if (race.mine) {
+        const mine = electionDayLine(
+          "returns-mine",
+          {
+            [race.mine.won ? "won" : "lost"]: fact("yes", recordId),
+            winner,
+          },
+          moment("mine"),
+        );
+        if (mine) callLines.push(mine);
+      }
+    }
   }
   // Around the country: the other states' governor races that night.
   const nation = governorRacesTonight(core).filter(
@@ -424,6 +431,7 @@ export function electionNight(core: CoreState, personId: string) {
     title: race.title,
     date: race.date,
     mine: race.mine,
+    settled: race.settled,
     steps,
     nation: {
       lines: elsewhere ? [elsewhere] : [],

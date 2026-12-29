@@ -1,3 +1,4 @@
+import { drawing } from "./placement";
 import { spokenDate } from "../core2/kernel/dates";
 import { coreAPI, personOrFillIn } from "../core2/state";
 import {
@@ -1080,7 +1081,14 @@ export function outingScene(
       ? doorPlaceFor(dwelling)
       : OUTING_PLACES[OUTINGS[kind] ?? "calls"]!;
   const ids = [personId, ...met].filter((id) => core.people.get(id)?.alive);
-  const backdrop = backdropFor(core, place, minute, party ? met[0] : undefined);
+  const backdrop =
+    kind === "canvass" &&
+    first &&
+    dwelling === "apartment" &&
+    met[0] !== personId &&
+    core.people.get(met[0]!)?.alive
+      ? drawing("Walkup-Landing")
+      : backdropFor(core, place, minute, party ? met[0] : undefined);
   return {
     place,
     backdrop,

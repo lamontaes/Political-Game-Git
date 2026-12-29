@@ -116,7 +116,7 @@ import { contractSaid } from "../english/contract-words";
 import {
   JOBS_MODULE_ID,
   JOB_OFFERED_EVENT,
-  jobById,
+  playerOfferHours,
   staffCount,
 } from "../core2/modules/jobs";
 import conversationRules from "./data/conversation-rules.json" with { type: "json" };
@@ -971,7 +971,6 @@ function composeBinding(
       ? (jobs?.table("positions").get(offer.positionId) as
           | {
               id: string;
-              templateJobId?: string;
               replacesPersonId?: string;
             }
           | undefined)
@@ -979,19 +978,10 @@ function composeBinding(
     if (position) {
       const at = [moment.causeId, position.id];
       const api = coreAPI(core as CoreState);
-      // Full people's jobs and counted workers' by one rule (two tiers).
-      const template = position.templateJobId
-        ? jobById(api, position.templateJobId)
-        : undefined;
-      // A job's hours are kept as a calendar day's share of the week; people
-      // say the week ("40 hours a week").
-      if (template && template.hoursDaily > P.zero)
-        facts.hours = {
-          text: String(
-            Math.round(template.hoursDaily * api.parameter("daysPerWeek")),
-          ),
-          sourceRecordIds: [...at, template.id],
-        };
+      facts.hours = {
+        text: String(playerOfferHours(api)),
+        sourceRecordIds: [...at, said.offerId!],
+      };
       const before = position.replacesPersonId
         ? core.people.get(position.replacesPersonId as PersonId)
         : undefined;

@@ -21,6 +21,7 @@ import { storyPicture } from "../news-picture";
 import { openingFrames } from "../opening";
 import { knownCard, personCard } from "../card";
 import { personOrFillIn } from "../../core2/state";
+import { askAtWork } from "../work-talk";
 import { openingsView } from "../openings";
 import { makeIsoDate } from "../../core2/kernel/dates";
 import type { Route } from "../session-state";
@@ -328,7 +329,15 @@ export const townRoutes: readonly Route[] = [
     match: ({ request, url }) =>
       request.method === "GET" && url.pathname === "/api/openings",
     run: async ({ url, send }) => {
-      send(200, openingsView(requireCore(), url.searchParams.get("id") ?? ""));
+      const id = url.searchParams.get("id") ?? "";
+      const core = requireCore();
+      const { openings } = openingsView(core, id);
+      send(200, {
+        openings: openings.map((row) => ({
+          ...row,
+          ask: askAtWork(core, id, row.recordId),
+        })),
+      });
       return;
     },
   },

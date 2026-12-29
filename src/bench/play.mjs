@@ -1337,13 +1337,34 @@ function inMeeting() {
             );
             return b;
           });
+          // This bill's own post-vote conversation, under its public tally.
+          const after = (scene.members ?? [])
+            .filter((member) => item.afterRoll?.includes(member.key))
+            .map((member) => {
+              const b = makeButton({
+                className: "action small",
+                textContent: member.name,
+              });
+              b.addEventListener("click", async () => {
+                b.disabled = true;
+                show("meeting", false);
+                await talkTo(member.key, undefined, {
+                  meetingId: scene.id,
+                  billId: item.billId,
+                  page: "A003",
+                });
+              });
+              return b;
+            });
           // Anyone in the room speaks, at any board; only the seated vote.
           return billBlock(
             item,
             scene.members ?? [],
             // A bill a committee already failed stays listed, with nothing to press.
             item.takenUp || item.status !== "drafted"
-              ? []
+              ? after.length
+                ? [after]
+                : []
               : [speak, ...(scene.seated ? [vote] : [])],
             (billId) =>
               openBillPaper(
@@ -1808,6 +1829,7 @@ function electionMorning(scene) {
 // with the running count; Next returns steps through them; the call ends it,
 // with the governor races elsewhere that night. Numbers and names are the
 // count's record data; the narrator's lines come from the election-day bank.
+let silentOnResult, leaveResult;
 function electionNight(night) {
   return new Promise((resolve) => {
     const labels = controls.returns ?? {};
@@ -1823,6 +1845,50 @@ function electionNight(night) {
       ? [...night.steps, { nation: night.nation }]
       : night.steps;
     let at = 0;
+    const phone = night.phone;
+    const request = (action, pick) => post("/api/election-night/call?" + new URLSearchParams({
+      id: me.id, contestId: night.contestId, to: phone.contact.id, action,
+      ...(pick === undefined ? {} : { pick: String(pick) }),
+    }));
+    const speak = ({contact, view}) => {
+      show("returns", false);
+      showTalk(true);
+      setWho(contact.id, contact.name, true);
+      setScales({available:false});
+      const heard = lines => lines.map(line => ({text: line.text, speakerId: line.who ? contact.id : undefined}));
+      const greeting = heard(view.opens.lines);
+      let answered = false;
+      const closeCall = () => {
+        showTalk(false);
+        setWho(null, null);
+        resolve();
+      };
+      leaveResult = async () => {
+        if (answered) return;
+        await request("leave");
+        answered = true;
+        silentOnResult = leaveResult = undefined;
+        closeCall();
+      };
+      const choose = key => talkPress(async () => {
+        if (answered) return;
+        const {answer} = await request("reply",key);
+        answered = true;
+        silentOnResult = leaveResult = undefined;
+        const picked = view.picks.find(p => p.at === key);
+        const lines = [];
+        if (picked) lines.push(talkLine({kind: picked.act ? "speech narration" : "history mine", text:picked.text, ...(picked.act ? {} : {who:$("card-name").textContent})}));
+        for (const line of answer.lines) lines.push(talkLine({kind:line.who ? "speech" : "speech narration", text:line.text}));
+        talkControls({silent:false,leave:false});
+        fillTalk({lines,replies:[]});
+        onContinue = closeCall;
+      });
+      silentOnResult = () => choose("silent");
+      talkControls({silent:view.silence,leave:true});
+      fillTalk({lines:spokenLines(greeting),replies:replies(view.picks,p=>choose(p.at))});
+    };
+    if (phone?.view) return speak(phone);
+    let busy = false;
     const draw = () => {
       // The page of the races elsewhere lays its rows across the board (play.css, #returns.nation).
       $("returns").classList.toggle("nation", Boolean(steps[at].nation));
@@ -1838,7 +1904,10 @@ function electionNight(night) {
               draw();
               return;
             }
-            await post(
+            if (busy) return;
+            busy = true;
+            if (phone) await request("close");
+            else await post(
               `/api/election-night/watched?${new URLSearchParams({ id: me.id, contestId: night.contestId })}`,
             );
             show("returns", false);
@@ -1846,6 +1915,23 @@ function electionNight(night) {
           },
         }),
       );
+      if (phone && at === steps.length - 1) {
+        const next = $("returns-next");
+        const dial = makeButton({className:"action",textContent:"☎ " + phone.contact.name});
+        dial.id = "returns-dial";
+        dial.onclick = async () => {
+          if (busy) return;
+          busy = true;
+          try {
+            speak(await request("dial"));
+          } finally {
+            busy = false;
+          }
+        };
+        const row = buttonRow();
+        next.replaceWith(row);
+        row.append(dial,next);
+      }
     };
     draw();
     show("returns", true);
@@ -1992,6 +2078,21 @@ async function setWho(personId, name, apart = false) {
 }
 /** A talk's lines: what you said before, what they said before, and what is said now. */
 function spokenLines(lines) {
+  if (lines.some((line) => line.kind === "A001" || line.kind === "A002"))
+    return lines.map((line) =>
+      talkLine({
+        kind: line.direction
+          ? "narration"
+          : line.speakerId === me.id
+            ? "history mine"
+            : "speech",
+        text: line.text,
+        who:
+          line.speakerId === me.id && !line.direction
+            ? $("card-name").textContent
+            : undefined,
+      }),
+    );
   return transcript(
     lines.map((line) => ({
       text: line.text,
@@ -2046,7 +2147,7 @@ function renderTalk(value) {
   // Lying, the false set stands in place of the true choices.
   const lies = value.lies ?? [];
   const choices = (lying && lies.length ? lies : value.choices).slice(0, 6);
-  talkControls({ silent: true, leave: true });
+  talkControls({ silent: value.silentAllowed !== false, leave: true });
   fillTalk({
     lines: spokenLines(value.lines),
     replies: replies(choices, (choice) => sayLine(choice.key)),
@@ -2072,7 +2173,7 @@ async function sayLine(key) {
     saying = false;
   }
 }
-async function talkTo(otherId, momentId) {
+async function talkTo(otherId, momentId, details) {
   // The menu hides the conversation, so a conversation closes it first.
   closeSheet();
   lying = false;
@@ -2080,7 +2181,7 @@ async function talkTo(otherId, momentId) {
   // From a scene, the talk is about the scene's moment.
   const occasion = momentId ? `&momentId=${encodeURIComponent(momentId)}` : "";
   const opened = await post(
-    `/api/talk/open?otherId=${encodeURIComponent(otherId)}${occasion}`,
+    `/api/talk/open?otherId=${encodeURIComponent(otherId)}${occasion}${details ? "&" + new URLSearchParams(details) : ""}`,
   );
   // A scene that waited for the two of you to meet plays in place of the talk.
   if (opened?.sceneMomentId) {
@@ -2110,6 +2211,7 @@ gapButton.addEventListener("click", async () => {
   gapButton.classList.add("marked");
 });
 $("talk-silent").addEventListener("click", async () => {
+  if (silentOnResult) return silentOnResult();
   if (!talk) return;
   lying = false;
   renderTalk(await post("/api/talk/silent"));
@@ -2187,6 +2289,7 @@ async function leaveFiling() {
 }
 $("talk-leave").addEventListener("click", () =>
   talkPress(async () => {
+    if (leaveResult) return leaveResult();
     if (filing) return leaveFiling();
     onContinue = undefined;
     const left = await post("/api/talk/leave");
@@ -3558,6 +3661,20 @@ const sheets = {
                           labels.pay,
                           `${moneyWords(o.hourlyMinor)} ${labels.hourly}`,
                         ),
+                        ...(o.ask
+                          ? [
+                              (() => {
+                                const ask = makeButton({
+                                  textContent: o.ask.text,
+                                });
+                                ask.dataset.testid = "ask-about-opening";
+                                ask.addEventListener("click", () =>
+                                  talkTo(o.ask.otherId, undefined, { position: o.recordId }),
+                                );
+                                return ask;
+                              })(),
+                            ]
+                          : []),
                         (() => {
                           const apply = makeButton({
                             textContent: o.applied

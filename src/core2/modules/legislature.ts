@@ -2641,7 +2641,7 @@ export function billSections(
     const before: BillSection["before"] =
       p.kind === "budget-line"
         ? {
-            value: inForce.value,
+            value: p.of ?? inForce.value,
             unit: "minor",
             shape: null,
             lawId: null,
@@ -8767,7 +8767,9 @@ export function voteAmendment(api: CoreAPI, amendmentId: string): AmendmentRow {
   };
   const votes: NonNullable<AmendmentRow["votes"]>[number][] = [];
   // Whether the amendment makes the change from the law in force larger (1) or smaller (-1).
-  const today = billForm(api, bill).sections[row.index]?.before.value;
+  const today = row.struck.kind === "budget-line"
+    ? 0
+    : billForm(api, bill).sections[row.index]?.before.value;
   const sizeShift =
     today == null
       ? 0

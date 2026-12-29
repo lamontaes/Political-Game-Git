@@ -18,10 +18,11 @@ const kept = (moment: PageMoment) =>
 
 /** The address the page is about, and the minute it aired, where the record has one. */
 function address({ core, recordId }: PageMoment) {
-  const event = recordId === undefined ? undefined : core.events.get(recordId);
+  const event =
+    recordId === undefined ? undefined : core.durableLog.get(recordId);
   if (!event)
     throw new Error("This page is about an address, and none was given.");
-  const aired = event.facts[ADDRESS_FACT.airsAtMinute];
+  const aired = event.facts?.[ADDRESS_FACT.airsAtMinute];
   return {
     date: event.date,
     aired: aired === undefined ? undefined : Number(aired),

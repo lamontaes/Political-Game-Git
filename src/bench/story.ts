@@ -1,3 +1,4 @@
+import { nextInvitation } from "../director/pages/next-invitation";
 import { ageOnDate } from "../core2/kernel/dates";
 import { composeScene } from "../director/scene";
 import { SITUATION_LIBRARY } from "../director/scheduling";
@@ -276,6 +277,38 @@ export function storyScene(
           why: { cause: purpose.scene.cause, facts: purpose.scene.facts },
         }
       : null;
+  if (
+    talk?.typeKey === "party-meeting-invite" &&
+    !options.held &&
+    scene.setting.kind === "phone"
+  ) {
+    const written = nextInvitation({
+      core,
+      playerId: personId as PersonId,
+      themId: talk.askerId,
+      recordId: talk.why.cause.id,
+      byPhone: true,
+      at: { date: core.date, minuteOfDay, outing: false },
+    });
+    if (written) {
+      const spoken = talk.opening.find(
+        (line) => line.speakerId === talk.askerId,
+      );
+      if (spoken) {
+        const opening = {
+          speaker: spoken.speaker,
+          speakerId: talk.askerId,
+          role: spoken.role,
+          move: spoken.move,
+          text: written.text,
+          held: false,
+          parts: [],
+          page: { code: "B009b", at: written.at },
+        };
+        talk.opening = [opening];
+      }
+    }
+  }
   const backdrop =
     options.room?.backdrop ??
     backdropFor(core, pictured, minuteOfDay, personId);
@@ -378,6 +411,10 @@ export function storyReply(
     .get(personId)
     ?.schedule.find((row) => row.momentId === momentId);
   if (!entry) throw new Error("No scheduled moment with that id.");
+  if (entry.answered?.includes("race-lost") && (!options.typeKey || options.typeKey === "race-lost") &&
+      entry.bindings.some(b => b.typeKey === "race-lost") &&
+      !entry.replies?.some(id => id.startsWith("scene-reply:" + momentId + ":race-lost:")))
+    throw new Error("Not a reply the scene offers.");
   const recordId = replyInScene(
     core,
     director,

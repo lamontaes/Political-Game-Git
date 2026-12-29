@@ -1,3 +1,134 @@
-import type { ReaderGroup } from "../page-world";
+import { officeSaid } from "../../cause-facts";
+import { petitionDoor } from "../petition-door";
+import type { PageMoment, ReaderGroup } from "../page-world";
+import type { CoreState } from "../../../core2/types";
+import { coreAPI } from "../../../core2/state";
+import {
+  recountOf,
+  resultOf,
+  VOTING_MODULE_ID,
+} from "../../../core2/modules/voting";
 
-export const race: ReaderGroup = { facts: {}, fills: {} };
+/** B018 starts here only once the player has chosen to call and the winner
+ * is on the line. A count alone never starts or completes a call.
+ * Restrict this first exchange to single-seat races with direct person IDs. */
+export function lossCall({
+  core,
+  playerId,
+  themId,
+  recordId,
+  contestId,
+  byPhone,
+  at,
+  subject,
+}: PageMoment) {
+  if (
+    !byPhone ||
+    subject !== "outgoing" ||
+    !themId ||
+    themId === playerId ||
+    !contestId ||
+    !recordId ||
+    at.date !== core.date ||
+    !core.modules.has(VOTING_MODULE_ID) ||
+    !core.people.get(playerId)?.alive ||
+    !core.people.get(themId)?.alive
+  )
+    return;
+  const event = core.durableLog.get(recordId);
+  if (
+    event?.kind !== "election-result" ||
+    event.date !== at.date ||
+    event.facts?.contestId !== contestId ||
+    event.facts.winnerId !== themId ||
+    event.facts.seats ||
+    !event.personIds.includes(playerId) ||
+    !event.personIds.includes(themId)
+  )
+    return;
+  const api = coreAPI(core as CoreState);
+  const result = resultOf(api, contestId);
+  if (
+    !result ||
+    result.date !== event.date ||
+    result.contestId !== contestId ||
+    result.recountId ||
+    recountOf(api, contestId) ||
+    result.winnerId !== themId ||
+    result.winnerCandidateId !== themId ||
+    (result.certifiedOn && result.certifiedOn > at.date)
+  )
+    return;
+  const theirVotes = result.totals[themId],
+    yourVotes = result.totals[playerId];
+  if (
+    theirVotes === undefined ||
+    yourVotes === undefined ||
+    Object.entries(result.totals).some(
+      ([id, n]) => id !== themId && n >= theirVotes,
+    )
+  )
+    return;
+  for (const id of core.logByPerson.get(playerId) ?? []) {
+    const e = core.durableLog.get(id);
+    if (
+      e?.kind === "scene.reply" &&
+      e.facts?.causeId === recordId &&
+      (e.facts.typeKey === "race-lost" || e.facts.conceded)
+    )
+      return;
+  }
+  for (const said of ["yes", "no"])
+    if (
+      core.durableLog.has(
+        "concession:" + contestId + ":" + playerId + ":" + said,
+      )
+    )
+      return;
+  return {
+    recordId,
+    contestId,
+    playerId,
+    winnerId: themId,
+    yourVotes,
+    theirVotes,
+  };
+}
+
+export const race: ReaderGroup = {
+  facts: {
+    "race.loss-call": (m) => !!lossCall(m),
+    "race.petition-door": (moment) => (petitionDoor(moment) ? true : undefined),
+    "race.plain-check-in": ({
+      core,
+      playerId,
+      themId,
+      at,
+      byPhone,
+      recordId,
+    }) => {
+      if (
+        byPhone ||
+        !at.roomId ||
+        !themId ||
+        recordId !== playerId + ":" + at.date
+      )
+        return undefined;
+      const voter = core.people.get(playerId);
+      const worker = core.people.get(themId);
+      if (!voter?.alive || !worker?.alive || voter.id === worker.id)
+        return false;
+      return (
+        !worker.knownIds.has(playerId) &&
+        !voter.knownIds.has(themId) &&
+        !worker.familyIds.has(playerId) &&
+        !voter.familyIds.has(themId) &&
+        voter.householdId !== worker.householdId
+      );
+    },
+  },
+  fills: {
+    "race.office-said": ({ core, contestId }) =>
+      contestId ? officeSaid(core, { contestId })?.text : undefined,
+  },
+};

@@ -83,7 +83,9 @@ export const artRoutes: readonly Route[] = [
         backdropPath(url.pathname.slice("/art/backdrops/".length)),
       );
       response.writeHead(200, {
-        "Content-Type": "image/jpeg",
+        "Content-Type": url.pathname.endsWith(".png")
+          ? "image/png"
+          : "image/jpeg",
         "Cache-Control": "max-age=3600",
       });
       response.end(content);

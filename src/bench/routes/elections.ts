@@ -1,4 +1,5 @@
 // The elections screen's routes of the play server, moved from handler.ts by scripts/screens/split-routes.mjs.
+import { callOffer, resultCall } from "../result-call";
 import { electionResults } from "../results";
 import {
   electionNight,
@@ -8,6 +9,7 @@ import {
   stayedHomeLine,
 } from "../election-night";
 import { campaignDay, outingScene } from "../campaign";
+import { checkInAtPolls } from "../polling-check-in";
 import { pollingScene } from "../polling";
 import type { Route } from "../session-state";
 import { requireCore, state } from "../session-state";
@@ -24,6 +26,13 @@ export const electionsRoutes: readonly Route[] = [
       return;
     },
   },
+  {
+    match: ({ request, url }) => request.method === "POST" && url.pathname === "/api/election-night/call",
+    run: async ({url,send}) => {
+      const response=resultCall(url);
+      send(response ? 200 : 400, response ?? { unavailable: true });
+    },
+  },
   // Election night: the newest night's race, its returns place by place
   // and the call, once per race until the player has watched it.
   {
@@ -35,13 +44,13 @@ export const electionsRoutes: readonly Route[] = [
       // The director's scene of the player's own result, staged that night
       // once the returns close (resultMomentOf).
       const result =
-        night && state.director
+        night?.settled && state.director
           ? resultMomentOf(state.director, id, night.recordId)
           : null;
       send(
         200,
         night && !state.nightsWatched.has(`${id}|${night.contestId}`)
-          ? { ...night, resultMomentId: result }
+          ? { ...night, resultMomentId: result, phone: state.player?.personId === id ? callOffer(night) : undefined }
           : null,
       );
       return;
@@ -57,6 +66,25 @@ export const electionsRoutes: readonly Route[] = [
       );
       send(200, { ok: true });
       return;
+    },
+  },
+  {
+    match: ({ request, url }) =>
+      request.method === "POST" && url.pathname === "/api/polling-place/check-in",
+    run: async ({ url, send }) => {
+      const player = state.player;
+      const visit = player?.pollingPlace;
+      if (!player || !visit || url.searchParams.get("id") !== visit.record.id)
+        return send(409, { stale: true });
+      const step = visit.checkIn?.step ?? "arrive";
+      const action = url.searchParams.get("action");
+      if (String(step) !== url.searchParams.get("step") ||
+          (step !== "arrive" && visit.checkIn?.workerId !== url.searchParams.get("workerId")) ||
+          !action || (step === "arrive") !== (action === "go"))
+        return send(409, { stale: true });
+      const checkIn = checkInAtPolls(player, action);
+      if (!checkIn && action !== "go") return send(409, { stale: true });
+      send(200, { checkIn });
     },
   },
   // Election morning: what the day holds, the canvass for a candidate,
@@ -82,6 +110,7 @@ export const electionsRoutes: readonly Route[] = [
               // clock stopped at to ask; the clock moves to the same moment
               // when the morning is over (`settleMorning`).
               at: state.player.morningOn(date),
+              ...(visit?.checkIn ? { checkIn: checkInAtPolls(state.player) } : {}),
             }
           : null,
       );

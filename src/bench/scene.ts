@@ -1,3 +1,4 @@
+import { drawing, isPlacement } from "./placement";
 import { historyOf } from "../core2/past";
 import { officeById, servingTermsOf, termById } from "../core2/modules/offices";
 import { roleWord } from "./card";
@@ -17,6 +18,7 @@ import { fullName } from "../english/said-as";
 import { residentsRuntime } from "../core2/modules/residents";
 import { HOUSING_MODULE_ID, dwellingKind } from "../core2/modules/housing";
 import type { PlayerPacketV1 } from "../core2/player-v1";
+import { workingNowV1 } from "../core2/player-v1";
 import scenePlaces from "./data/scene-places.json" with { type: "json" };
 import figureRules from "./data/whole-figures.json" with { type: "json" };
 import { bustOf, type FigurePerson } from "./whole-figures";
@@ -454,6 +456,7 @@ function doing(
   personId: string,
   packet: PlayerPacketV1 | undefined,
 ): { actionId: string; targetId?: string } | undefined {
+  if (workingNowV1(core, personId)) return { actionId: "work-shift" };
   if (packet?.kind === "choice" && packet.choiceKind === "committed")
     return { actionId: "work-shift" };
   const ids = historyOf(
@@ -630,7 +633,9 @@ export function presentIds(
     const room = (backdropStaging(place)?.spots.length ?? 1) - 1;
     const counted = staff.counted.slice(0, Math.max(room - full.length, 0));
     for (const id of counted) fillInPerson(core, id);
-    return [...full, ...counted.filter(alive)];
+    return [...full, ...counted.filter(alive)].filter(id =>
+      isOnShift(core, id, atMinute, job.organizationId),
+    );
   }
   // A bedroom is someone's own room: nobody is drawn in it unless the records
   // put them there, and an act's target is not placed by the room's picture.
@@ -743,6 +748,7 @@ export function peopleHere(
   }[],
   /** Whose speech it is: first in the strip. */
   speaker?: string,
+  attendedShift = false,
 ): { people: BenchScenePerson[]; more: number } {
   const place = placeOfBackdrop(backdropFile);
   const viewer = ids.find((entry) => entry.reason === "you")?.id;
@@ -779,6 +785,14 @@ export function peopleHere(
     present.filter((person) => rank(person) === group),
   );
   const people = ordered.slice(0, HERE_SHOWN);
+  // A full strip of familiar faces can hide every new coworker. Reserve
+  // the last spot on an attended shift. This never starts a conversation.
+  if (attendedShift && viewer && !speaker && people.length===HERE_SHOWN &&
+      people.every(p=>p.reason==="coworker" && known?.has(p.personId)) &&
+      workingNowV1(core,viewer)) {
+    const stranger = ordered.find(p=>p.reason==="coworker" && !known?.has(p.personId));
+    if(stranger)people[people.length-1]=stranger;
+  }
   return { people, more: ordered.length - people.length };
 }
 
@@ -858,7 +872,23 @@ export function benchScene(
   );
   const working = isWorkShift(why);
   const ids = [personId, ...roomIds(core, personId, packet, openingEvening)];
-  const backdrop = backdropFor(core, place, minute, personId);
+  // A scheduled span alone never turns an errand into a work scene.
+  const jobId = working ? core.people.get(personId)?.jobId : undefined;
+  const job = jobId ? core.jobs.get(jobId) : undefined;
+  const employer =
+    job && !job.endsAt && isOnShift(core, personId, minute, job.organizationId)
+      ? core.organizations.get(job.organizationId)?.classification
+      : undefined;
+  const backdrop =
+    employer === "enterprise:lodging" &&
+    place === orgPlace(core, job?.organizationId) &&
+    job?.occupationClassification === "occupation:hotel-clerk"
+      ? drawing("Inn-Desk")
+      : employer === "enterprise:manufacturing" &&
+          job?.occupationClassification === "trade:machinist" &&
+          place === "factory-floor"
+        ? drawing("Machine-Shop")
+        : backdropFor(core, place, minute, personId);
   const { people, more } = peopleHere(
     core,
     backdrop.file,
@@ -875,6 +905,8 @@ export function benchScene(
               : "household";
       return { id, name: `${person.givenName} ${person.familyName}`, reason };
     }),
+    undefined,
+    working,
   );
   return {
     place,
@@ -911,6 +943,7 @@ export function dutyScene(
 }
 
 export function backdropPath(file: string): URL {
+  if (isPlacement(file)) return new URL(file, BACKDROP_DIR);
   if (!/^[a-z0-9-]+__[a-z-]+\.jpg$/.test(file))
     throw new Error("Unknown backdrop.");
   return new URL(file, BACKDROP_DIR);

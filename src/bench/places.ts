@@ -1,3 +1,4 @@
+import { visitorPicture } from "./placement";
 // "Go to": the town's places from its organizations and the art library,
 // who works there, who's there now and what the player can do there.
 import { personWorkOf } from "../core2/person-work";
@@ -342,7 +343,30 @@ export function visitPlace(
       reason: id === playerId ? ("you" as const) : ("coworker" as const),
     };
   });
-  const backdrop = backdropFor(core, place, minute);
+  // Only people actually here can staff the register. A worker visiting
+  // their own employer does not switch to the customer's view.
+  const cashier =
+    place === "grocery-store" &&
+    present.some((id) => {
+      const jobId = core.people.get(id)?.jobId;
+      const job = jobId && core.jobs.get(jobId);
+      return (
+        job &&
+        !job.endsAt &&
+        job.organizationId === organizationId &&
+        job.occupationClassification === "occupation:cashier"
+      );
+    });
+  const visitor =
+    !full.includes(playerId) && !counted.includes(playerId)
+      ? visitorPicture(
+          org.classification ?? undefined,
+          place,
+          cashier,
+          org.name,
+        )
+      : undefined;
+  const backdrop = visitor ?? backdropFor(core, place, minute);
   return {
     organizationId,
     name: organizationName(org),
