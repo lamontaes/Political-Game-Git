@@ -2,12 +2,7 @@
 // Moved out of src/bench/play.mjs by scripts/screens/split-client.mjs: seatRows takes the page's context first.
 import { plate } from "./plate.mjs";
 import { line } from "./text.mjs";
-import {
-  stripSection,
-  stripBoard,
-  deskBill,
-  deskTitle,
-} from "./strips.mjs";
+import { stripSection, stripBoard, deskBill, deskTitle } from "./strips.mjs";
 import { makeButton } from "./button.mjs";
 import { dateWords, moneyWords } from "../../english/plain-words.mjs";
 import { draftCard } from "./draft-card.mjs";
