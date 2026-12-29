@@ -13264,3 +13264,10 @@ body.less-motion *::after {
   letter-spacing: 0;
   font-size: 19px;
 }
+
+/* Travel with nowhere to go (ui/travel-screen.mjs). */
+.travel-nothing {
+  margin: 0;
+  padding: 24px 0;
+  text-align: center;
+}

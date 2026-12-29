@@ -5190,6 +5190,7 @@ const sheets = {
     const home = await api("/api/goto/home");
     return travelScreen({
       labels,
+      nothing: controls.who.nothingYet,
       onPerson: (personId) => {
         closeSheet();
         showPerson({ personId });
