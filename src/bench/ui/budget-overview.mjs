@@ -60,19 +60,12 @@ function choice(row, selected, open, level) {
 }
 function movement(row, controls, level) {
   if (row.changeMinor == null) return null;
-  if (row.changeMinor === 0) return controls.bill.unchanged;
-  const template =
-    row.changeMinor > 0 ? controls.bill.increased : controls.bill.decreased;
-  const percent =
-    row.changePct == null
-      ? ""
-      : new Intl.NumberFormat("en-US", {
-          style: "percent",
-          maximumFractionDigits: 1,
-        }).format(Math.abs(row.changePct) / 100);
-  return template
-    .replace("{amount}", budgetMoney(Math.abs(row.changeMinor), level))
-    .replace(" ({pct})", percent ? ` (${percent})` : "");
+  const words = controls.budgetStrips;
+  if (row.changeMinor === 0) return words.sameAsLast;
+  return (row.changeMinor > 0 ? words.upSince : words.downSince).replace(
+    "{amount}",
+    budgetMoney(Math.abs(row.changeMinor), level),
+  );
 }
 function selectedProgram(gov, row, side, controls, setPriority) {
   const head = row.headRecord;
@@ -85,8 +78,7 @@ function selectedProgram(gov, row, side, controls, setPriority) {
     amount("strong", row.minor, gov.level),
   );
   const delta = movement(row, controls, gov.level);
-  if (delta)
-    facts.append(label("small", controls.bill.sinceLastYear + " · " + delta));
+  if (delta) facts.append(label("small", delta));
   hero.append(facts);
   illustrate(hero, row.line);
   const ledger = pane("entries");
@@ -169,7 +161,7 @@ function summary(gov, controls, showLeader) {
   const money = (minor) => budgetMoney(minor, gov.level);
   const totals = pane(
     "totals",
-    label("h3", gov.name),
+    label("h3", words.budgetOf[gov.level] ?? gov.name),
     label(
       "small",
       dateWords(latest.startsOn, { month: "short" }) +
@@ -180,24 +172,32 @@ function summary(gov, controls, showLeader) {
   for (const [name, key] of [
     [controls.politics.spending, "spendingMinor"],
     [controls.politics.revenue, "revenueMinor"],
-    [words.balance, "balanceMinor"],
+    [latest.balanceMinor < 0 ? words.shortfall : words.surplus, "balanceMinor"],
   ]) {
     const figure = el("div", { className: "budget-figure" }, label("b", name));
     if (prior)
       figure.append(
-        label("small", controls.bill.lastYear + " " + money(prior[key])),
+        label(
+          "small",
+          controls.bill.lastYear +
+            " " +
+            money(key === "balanceMinor" ? Math.abs(prior[key]) : prior[key]),
+        ),
       );
-    figure.append(amount("strong", latest[key], gov.level));
+    const sum = key === "balanceMinor" ? Math.abs(latest[key]) : latest[key];
+    figure.append(amount("strong", sum, gov.level));
     totals.append(figure);
   }
-  if (books) totals.append(typedRow(words.savings, money(books.cashMinor)));
+  if (books) totals.append(typedRow(words.reserves, money(books.cashMinor)));
   if (gov.debtMinor !== undefined)
-    totals.append(typedRow(controls.money.debts, money(gov.debtMinor)));
+    totals.append(typedRow(words.debt, money(gov.debtMinor)));
   const side = pane("summary", totals);
   const tally = latest.adoptedBy?.tallies ?? [];
   if (executive || tally.length) {
     const author = pane("author");
+    // Only a budget passed in play was put forward by whoever now holds the office.
     if (executive) {
+      if (tally.length) author.append(label("h4", words.proposedBy));
       const button = makeButton({ className: "budget-leader" });
       if (executive.face)
         button.append(face(executive.face, { shape: "bust-small" }));
@@ -213,13 +213,18 @@ function summary(gov, controls, showLeader) {
       author.append(button);
     }
     if (tally.length) {
-      author.append(label("h4", words.adoptedBy));
       for (const vote of tally)
-        author.append(typedRow(vote.title, `${vote.yes} – ${vote.no}`));
-      if (latest.adoptedOn)
         author.append(
-          typedRow(controls.politics.adopted, dateWords(latest.adoptedOn)),
+          typedRow(
+            // One chamber needs no name beside its vote; two do.
+            tally.length === 1
+              ? words.vote
+              : words.bodyVote.replace("{body}", vote.title),
+            words.toCount.replace("{yes}", vote.yes).replace("{no}", vote.no),
+          ),
         );
+      if (latest.adoptedOn)
+        author.append(typedRow(words.passed, dateWords(latest.adoptedOn)));
     }
     side.append(author);
   }
