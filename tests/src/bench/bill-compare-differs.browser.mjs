@@ -100,10 +100,7 @@ try {
       }),
     );
     if (!sections.length) continue;
-    const title = await page
-      .locator(".bill-doc h2, .bill-doc h3")
-      .first()
-      .innerText();
+    const title = await page.locator("#sheet-title").first().innerText();
     if (SHOTS && sections.some((s) => s.struck === s.added))
       await page.screenshot({ path: `${SHOTS}/compare-same.png` });
     for (const s of sections) {

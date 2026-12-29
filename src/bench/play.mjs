@@ -422,6 +422,12 @@ async function calendarRequest(path, method, signal) {
     remove();
   }
 }
+// The card's place line. At home it repeats the town shown beside it, so the clock
+// bar leaves it out there (play.css).
+function showPlace(name) {
+  $("card-place").textContent = name;
+  $("card-place").classList.toggle("at-home", name === me.placeName);
+}
 /** The player card's date, and the time under it: the only place either appears. */
 function setClock(at) {
   $("card-clock").replaceChildren(
@@ -729,7 +735,7 @@ async function renderCard() {
   clockAt = card.at ?? clockAt;
   me.names = { ...me.names, [me.id]: card.name };
   $("card-name").textContent = card.name;
-  $("card-place").textContent = me.placeName;
+  showPlace(me.placeName);
   $("card-town").textContent = card.town;
   setClock(clockAt ?? { date: today(), minuteOfDay: me.minuteOfDay ?? 0 });
 }
@@ -3685,7 +3691,7 @@ async function visit(organizationId) {
   setBackdrop(v.backdrop);
   drawHere(v, (p) => talkTo(p.personId));
   me.scene = v;
-  $("card-place").textContent = v.name;
+  showPlace(v.name);
   // The visit's hour moved the clock: the card shows the new time.
   if (v.packet) renderPacket(v.packet);
   // Someone here was waited on by a scene: it plays now.
@@ -3698,7 +3704,7 @@ async function goHome() {
   renderTalk(undefined);
   const v = await post("/api/goto/home");
   me.names = { ...me.names, ...(v.names ?? {}) };
-  $("card-place").textContent = me.placeName;
+  showPlace(me.placeName);
   if (v.packet) renderPacket(v.packet);
   await renderScene();
 }
