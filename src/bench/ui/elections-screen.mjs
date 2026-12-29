@@ -39,6 +39,19 @@ function table(header, rows) {
   );
 }
 
+/** "Won by 39,404" where one winner's count and the next one's are both on record; else "Won". */
+function wonWords(race, winner, labels) {
+  const others = race.candidates.filter((c) => !c.won);
+  const counted =
+    race.candidates.filter((c) => c.won).length === 1 &&
+    others.length > 0 &&
+    winner.votes != null &&
+    others.every((c) => c.votes != null);
+  if (!counted) return labels.results.won;
+  const margin = winner.votes - Math.max(...others.map((c) => c.votes));
+  return labels.results.wonBy.replace("{margin}", count(margin));
+}
+
 function pastDetail(race, labels) {
   const banner = section(
     "past-candidates",
@@ -72,7 +85,7 @@ function pastDetail(race, labels) {
             c.votes != null && words("strong", count(c.votes)),
             // Each one's share of every vote cast for the office.
             c.share != null && words("span", `${c.share}%`),
-            c.won && words("b", labels.results.won),
+            c.won && words("b", wonWords(race, c, labels)),
           ),
         ),
       ),
@@ -107,11 +120,17 @@ function pastDetail(race, labels) {
     ...(race.history.length
       ? [
           table(
-            ["", labels.results.winner],
+            ["", labels.results.winner, ""],
             race.history
               .slice()
               .sort((a, b) => b.date.localeCompare(a.date))
-              .map((e) => [monthWords(e.date), e.holder]),
+              .map((e) => [
+                e.date.slice(0, 4),
+                e.holder,
+                Number.isFinite(e.share)
+                  ? `${(e.share * 100).toFixed(1)}%`
+                  : "",
+              ]),
           ),
         ]
       : []),

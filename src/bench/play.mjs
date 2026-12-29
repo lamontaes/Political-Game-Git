@@ -5363,7 +5363,14 @@ const sheets = {
       filed.has(race.contestId)
         ? labels.youFiled
         : race.filers.length
-          ? labels.running.replace("{n}", race.filers.length)
+          ? race.seats > 1
+            ? labels.seatsRunning
+                .replace("{seats}", race.seats)
+                .replace(
+                  "{running}",
+                  labels.running.replace("{n}", race.filers.length),
+                )
+            : labels.running.replace("{n}", race.filers.length)
           : labels.noFilers;
     const nextRace =
       ballot.races.find(
@@ -5482,34 +5489,45 @@ const sheets = {
       aside:
         (filed.has(race.contestId)
           ? status(race)
-          : // An announced race says so only until its window opens: then the row says File for it.
-            race.announced &&
-              !(race.filingOpen && race.playerMayFile && race.filedWith)
-            ? labels.youAnnounced
-            : // Old enough only after this race's filing closes: filing never
-              // opens for them in this race, so its line names no filing day.
-              own && race.cannotFile?.metOn && tooYoungFor(race)
-              ? race.filers.length
-                ? status(race)
-                : ""
-              : own && race.cannotFile?.metOn
-                ? `${labels.filingOpens} ${dateWords(
-                    race.filingOpens && race.filingOpens > race.cannotFile.metOn
-                      ? race.filingOpens
-                      : race.cannotFile.metOn,
-                    { year: today() },
-                  )}`
-                : own && race.bar === "window-not-open" && race.filingOpens
-                  ? `${labels.filingOpens} ${dateWords(race.filingOpens, { year: today() })}`
-                  : own &&
-                      race.playerMayFile &&
-                      race.filingOpen &&
-                      !race.cannotFile
-                    ? labels.fileForIt
-                    : race.filers.length
-                      ? status(race)
-                      : "") || labels.noFilers,
-      data: { contest: race.contestId },
+          : race.filingClosed
+            ? labels.filingClosedOn.replace(
+                "{date}",
+                dateWords(race.filingDeadline, { year: today() }),
+              )
+            : // An announced race says so only until its window opens: then the row says File for it.
+              race.announced &&
+                !(race.filingOpen && race.playerMayFile && race.filedWith)
+              ? labels.youAnnounced
+              : // Old enough only after this race's filing closes: filing never
+                // opens for them in this race, so its line names no filing day.
+                own && race.cannotFile?.metOn && tooYoungFor(race)
+                ? race.filers.length
+                  ? status(race)
+                  : ""
+                : own && race.cannotFile?.metOn
+                  ? `${labels.filingOpens} ${dateWords(
+                      race.filingOpens &&
+                        race.filingOpens > race.cannotFile.metOn
+                        ? race.filingOpens
+                        : race.cannotFile.metOn,
+                      { year: today() },
+                    )}`
+                  : own && race.bar === "window-not-open" && race.filingOpens
+                    ? `${labels.filingOpens} ${dateWords(race.filingOpens, { year: today() })}`
+                    : own &&
+                        race.playerMayFile &&
+                        race.filingOpen &&
+                        !race.cannotFile
+                      ? labels.fileForIt
+                      : race.filers.length
+                        ? status(race)
+                        : "") || labels.noFilers,
+      data: {
+        contest: race.contestId,
+        ...(race.filingClosed && !filed.has(race.contestId)
+          ? { closed: "1" }
+          : {}),
+      },
       race,
     });
     const groups = [

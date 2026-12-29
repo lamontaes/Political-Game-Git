@@ -6330,7 +6330,7 @@ body:not(.dev) .dev-only {
 .past-candidate {
   min-height: 132px;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
 }
 .past-candidate .crop {
@@ -12676,4 +12676,78 @@ body.less-motion *::after {
 }
 .politics-wide .elections-board {
   width: 100%;
+}
+#sheet.politics-wide #sheet-body .elections-periods button {
+  background-color: rgba(214, 190, 140, 0.13);
+}
+#sheet.politics-wide #sheet-body .elections-periods button.on {
+  background-color: var(--pick-on);
+}
+/* A race whose filing has closed reads so, in the list and beside Filing. */
+.elections-board .roster [data-closed]:not(.on) b {
+  color: var(--muted);
+}
+.elections-board .roster [data-closed]:not(.on) span,
+.elections-board .race-closed {
+  color: #e89a84;
+}
+/* Three or more running stand side by side, set a size down, before the box scrolls. */
+@media (min-width: 1101px) {
+  .find-a-race .race-candidates-list:has(article:nth-child(3)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px 14px;
+  }
+  .find-a-race .race-candidates-list:has(article:nth-child(3)) p {
+    font-size: var(--t-label);
+    line-height: 1.25;
+    margin: 2px 0;
+  }
+  #sheet-body
+    .find-a-race
+    .race-candidates-list:has(article:nth-child(3))
+    .campaign-person {
+    --candidate-size: 84px;
+  }
+}
+/* A short window: smaller faces and tighter rows, so Pay and the last button stay in view. */
+@media (max-height: 760px) {
+  .find-a-race {
+    --candidate-size: 52px;
+    /* The facts take what they need; the people running get the rest. */
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  #sheet-body
+    .find-a-race
+    .race-candidates-list:has(article:nth-child(3))
+    .campaign-person {
+    --candidate-size: 52px;
+  }
+  .find-a-race .race-candidates,
+  .find-a-race .race-details {
+    padding: 6px 16px;
+    font-size: 14px;
+  }
+  .find-a-race h3 {
+    margin: 0 0 4px;
+    font-size: 17px;
+  }
+  .find-a-race .race-candidates-list p,
+  .find-a-race .race-candidates-list:has(article:nth-child(3)) p {
+    font-size: 13px;
+    line-height: 1.2;
+    margin: 1px 0;
+  }
+  .find-a-race .race-fact {
+    min-height: 25px;
+  }
+  .find-a-race .race-first-steps h3:not(:first-child) {
+    margin-top: 2px;
+  }
+  .find-a-race .race-first-steps > b {
+    margin-bottom: 2px;
+  }
+  #sheet-body .find-a-race .race-details button {
+    min-height: 26px;
+    padding-block: 2px;
+  }
 }
