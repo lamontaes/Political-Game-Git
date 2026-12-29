@@ -105,6 +105,23 @@ export function settledSeats(
 }
 
 /**
+ * In a race for several seats, the seats whose own count is final, by ballot
+ * key. A recount on one seat leaves the others decided.
+ */
+export function declaredSeats(
+  counts: readonly (SeatCount | null)[],
+  totals: ResultRow["totals"],
+) {
+  const winners = new Map<string, string>();
+  for (const row of counts) {
+    if (!row?.winnerId || (row.recountId && !row.certifiedOn)) continue;
+    const key = row.winnerCandidateId ?? row.winnerId;
+    if (key in totals) winners.set(key, row.winnerId);
+  }
+  return winners;
+}
+
+/**
  * Election night: every race held so far, newest night first and, within a
  * night, the player's own race first, then the races on their ballot, and
  * whether they won it.
@@ -369,6 +386,7 @@ export function resultsScene(core: CoreState, playerId: string) {
     ? contestOf(coreAPI(core), ownRace.contestId)?.level
     : undefined;
   const town = townArt(core);
+  // The count is at night, wherever the player watches it.
   const backdrop =
     ran && place === "election-night-venue" && level
       ? ((level === "state" || level === "federal" || town.metro
@@ -376,7 +394,7 @@ export function resultsScene(core: CoreState, playerId: string) {
           : town.small
             ? drawing("Returns")
             : undefined) ?? backdropFor(core, place, 22 * 60))
-      : backdropFor(core, place, ran ? 22 * 60 : 18 * 60);
+      : backdropFor(core, place, 22 * 60);
   return {
     place,
     backdrop,

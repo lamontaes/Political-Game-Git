@@ -38,6 +38,7 @@ import {
   placeWords,
   resultsScene,
   settledSeats,
+  declaredSeats,
 } from "./results";
 
 /** A row of the night's page: what it is, and the record's value. */
@@ -201,6 +202,14 @@ export function electionNight(core: CoreState, personId: string) {
             current.totals,
           )
         : null;
+    const declared =
+      !seated && current && r.seats > 1
+        ? declaredSeats(
+            group(r).map((id) => resultOf(api, id)),
+            current.totals,
+          )
+        : null;
+    const winner = seated ?? declared;
     const cut = r.candidates[r.seats - 1]?.votes ?? 0;
     const tied = !seated && cut > 0 && r.candidates[r.seats]?.votes === cut;
     const by =
@@ -208,7 +217,7 @@ export function electionNight(core: CoreState, personId: string) {
         ? r.candidates[0]!.votes - r.candidates[1]!.votes
         : 0;
     return r.candidates.map(({ id, name, votes }) => {
-      const person = seated?.get(id) ?? id;
+      const person = winner?.get(id) ?? id;
       const cardId = core.people.has(person)
         ? person
         : core.people.has(id)
@@ -220,7 +229,9 @@ export function electionNight(core: CoreState, personId: string) {
         votes,
         cardId,
         face: cardId ? faceOf(core, cardId, "") : null,
-        won: seated?.has(id) || undefined,
+        won: winner?.has(id) || undefined,
+        // The player's own name, marked where a long list could hide it.
+        mine: (r.seats > 1 && person === personId) || undefined,
         by: seated?.has(id) && by > 0 ? by : undefined,
         tied: (tied && votes === cut) || undefined,
       };
@@ -344,6 +355,20 @@ export function electionNight(core: CoreState, personId: string) {
         value: race.mine.won ? controls.results.won : controls.results.lost,
       });
   }
+  // With one seat still being recounted, the player's own result is known if
+  // they hold a decided seat, or are too far back for the recount to reach.
+  if (!race.settled && race.mine && race.seats > 1) {
+    const own = final.find((row) => row.mine);
+    const open = final
+      .filter((row) => !row.won)
+      .sort((a, b) => b.votes - a.votes);
+    const out = own && open[1] && own.votes < open[1].votes;
+    if (own?.won || out)
+      called.push({
+        label: controls.results.yourRace,
+        value: own.won ? controls.results.won : controls.results.lost,
+      });
+  }
   // Around the country: the other states' governor races that night.
   const nation = governorRacesTonight(core).filter(
     (row) => row.date === race.date,
@@ -354,10 +379,11 @@ export function electionNight(core: CoreState, personId: string) {
     in: places.length,
     places: [],
     waiting: [],
-    totals: final.map(({ id, name, votes, won, by, tied }) => ({
+    totals: final.map(({ id, name, votes, won, by, tied, mine }) => ({
       id,
       name,
       votes,
+      ...(mine ? { mine } : {}),
       ...(won ? { won } : {}),
       ...(by ? { by } : {}),
       ...(tied ? { tied } : {}),

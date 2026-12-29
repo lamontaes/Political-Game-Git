@@ -11636,10 +11636,9 @@ body.less-motion *::after {
   font: 700 20px/1.3 var(--ui);
   color: var(--cream);
 }
-/* Keep the receipt off the side menu and the first guest's face. */
+/* Top left, beside the side menu so the receipt never runs into it. */
 #game.in-play .money-room-title:not(:has(+ .money-room-host)) {
   left: var(--page-left);
-  top: 210px;
 }
 .money-room-title span {
   font-size: var(--t-ui);
@@ -12604,4 +12603,21 @@ body.less-motion *::after {
 }
 .politics-wide .elections-board {
   width: 100%;
+}
+
+/* The player's own name in a race for several seats. */
+#returns .night-who.mine,
+.night-row.mine {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+  border-radius: var(--section-radius);
+}
+
+/* A talk at a money evening keeps one plate: the evening's own, top left. */
+#game:has(#talk:not([hidden])):has(.money-room-title) #card {
+  display: none;
+}
+#game.in-play:has(#talk:not([hidden]))
+  .money-room-title:not(:has(+ .money-room-host)) {
+  left: var(--gutter);
 }
