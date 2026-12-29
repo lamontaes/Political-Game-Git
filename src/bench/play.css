@@ -7768,7 +7768,7 @@ body.less-motion *::after {
 .you-page,
 .life-page {
   display: grid;
-  height: min(690px, calc(var(--vh) - 2 * var(--gutter) - 104px));
+  height: min(690px, calc(var(--vh) - 2 * var(--gutter) - 128px));
   gap: 8px;
   font-family: var(--ui);
   color: var(--cream);
