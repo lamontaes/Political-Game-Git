@@ -102,6 +102,7 @@ export interface CountedGroup extends GroupKey {
 /** What engines read about someone still counted, from the group's columns. */
 export interface CountedFacts {
   readonly id: PersonId;
+  readonly givenName: string;
   readonly familyName: string;
   readonly placeId: string;
   readonly birthDate: IsoDate;
@@ -532,6 +533,7 @@ export class CountedStore {
     const jobId = this.jobId[member];
     return {
       id: this.ids[member]!,
+      givenName: this.given[member]!,
       familyName: this.family[member]!,
       placeId: this.strings[this.placeIx[member]!]!,
       birthDate: this.born[member]! as IsoDate,

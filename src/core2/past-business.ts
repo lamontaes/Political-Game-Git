@@ -120,8 +120,13 @@ export function buildPastClosures(
     const name =
       businessName(
         closure.kindId,
-        businessNameContext(town.townPlaceId, owner.familyName),
+        businessNameContext(
+          town.townPlaceId,
+          owner.familyName,
+          owner.givenName,
+        ),
         taken,
+        `past-closure:${town.townPlaceId}:${i + 1}`,
       ) ?? owner.familyName;
     taken.add(name);
     return {

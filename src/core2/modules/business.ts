@@ -2430,18 +2430,23 @@ function found(
   api.addOrganization({
     id,
     placeId: market.placeId,
-    // A location carries its business's name; a new business takes the first
-    // of its kind's name styles that no business in town already carries.
+    // A location carries its business's name; a new business is named by
+    // `businessName`.
     name:
       parentName ??
       businessName(
         kindId,
-        businessNameContext(market.placeId, founder.familyName),
+        businessNameContext(
+          market.placeId,
+          founder.familyName,
+          founder.givenName,
+        ),
         new Set(
           [...c.organizations.values()]
             .filter((row) => row.placeId === market.placeId)
             .map((row) => row.name),
         ),
+        id,
       ) ??
       founder.familyName,
     kind: "employer",
