@@ -8,9 +8,9 @@ import {
   campaignFor,
   endorsementsOf,
   freeMinor,
+  lastOwnPoll,
   townShareOfRace,
   unitPrice,
-  type PollRow,
 } from "../core2/modules/campaigns";
 import type { ContestRow, FilingRow } from "../core2/modules/elections";
 import { petitionOf } from "../core2/modules/elections";
@@ -23,8 +23,6 @@ import { calendarItems } from "./calendar";
 import { outletSaid } from "./office-duties";
 import { faceOf } from "./scene";
 import { facePlace } from "./government";
-
-const CAMPAIGNS = "core2-campaigns-v1";
 
 /** Someone on the page: their name, their work in words and their face. */
 export interface CampaignPerson {
@@ -91,14 +89,7 @@ export function lastPollOf(
   filing: FilingRow,
   candidateIds: readonly string[],
 ) {
-  const poll = (
-    api
-      .moduleState(CAMPAIGNS)
-      .table("polls")
-      .query("byContest", [filing.contestId]) as unknown as PollRow[]
-  )
-    .filter((row) => row.campaignId === campaignFor(api, filing.id).id)
-    .at(-1);
+  const poll = lastOwnPoll(api, filing.id);
   if (!poll) return null;
   const named = Object.fromEntries(
     candidateIds.map((id) => [id, poll.answers[id] ?? 0]),

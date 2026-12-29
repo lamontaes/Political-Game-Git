@@ -29,6 +29,8 @@ import { stripSection, nameLink } from "./strips.mjs";
  *   `note` (the game's date) and `actions` (Load).
  * - `head`: the head over the name, at the top of a column of what they say
  *   (Where I stand); a button when `onOpen` is given.
+ * - `beside`: a bust beside the name, then `figure` (a number about them) and
+ *   the line (the Campaign page); a button when `onOpen` is given.
  */
 export function personCard(
   person,
@@ -39,12 +41,14 @@ export function personCard(
     note,
     actions = [],
     column,
+    figure,
   } = {},
 ) {
   if (layout === "leader") return leaderCard(person, note);
   if (layout === "section")
     return sectionCard(person, { heading, actions, column });
   if (layout === "head") return headCard(person);
+  if (layout === "beside") return besideCard(person, figure);
   if (layout === "saved")
     return el(
       "div",
@@ -119,6 +123,29 @@ function leaderCard(person, note) {
       ...(note ? [el("p", { className: "intro", textContent: note })] : []),
     ),
   );
+}
+
+function besideCard(person, figure) {
+  const picture = drawFace(person.face, { shape: "bust-small" });
+  picture.classList.add("campaign-face");
+  const words = el(
+    "span",
+    { className: "campaign-person-words" },
+    el("b", { textContent: person.name }),
+    ...(figure === undefined
+      ? []
+      : [el("strong", { textContent: String(figure) })]),
+    ...(person.line ? [el("span", { textContent: person.line })] : []),
+  );
+  if (!person.onOpen)
+    return el("div", { className: "campaign-person" }, picture, words);
+  const card = makeButton(
+    { className: "action campaign-person" },
+    picture,
+    words,
+  );
+  card.addEventListener("click", person.onOpen);
+  return card;
 }
 
 function headCard(person) {

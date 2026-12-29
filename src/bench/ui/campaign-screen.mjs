@@ -4,7 +4,8 @@ import { line } from "./text.mjs";
 import { makeButton } from "./button.mjs";
 import { amountPage, everyonePage } from "./campaign-ask-screen.mjs";
 import { dotRows } from "./strips.mjs";
-import { campaignRow, campaignPerson } from "./campaign-rows.mjs";
+import { campaignRow } from "./campaign-rows.mjs";
+import { personCard } from "./person-card.mjs";
 import {
   moneyWords,
   dateWords,
@@ -69,7 +70,7 @@ export async function campaignParts(ctx) {
         return ctx.phoneScene({
           filingId: filing.id,
           ask: choice.ask,
-          dial: () =>
+          dial: (sitting) =>
             ctx.post(
               "/api/campaign/day?" +
                 new URLSearchParams({
@@ -77,6 +78,7 @@ export async function campaignParts(ctx) {
                   kind: "raise-money",
                   oneCall: "1",
                   ask: String(choice.ask.at),
+                  ...(sitting === undefined ? {} : { sitting }),
                 }),
             ),
         });
@@ -228,12 +230,14 @@ export async function campaignParts(ctx) {
     );
     const runners = (list) =>
       list.map((who) =>
-        campaignPerson({
-          face: who.face,
-          name: who.name,
-          figure: poll?.named[who.candidateId],
-          onclick: who.hasCard ? openCard(who.candidateId) : undefined,
-        }),
+        personCard(
+          {
+            face: who.face,
+            name: who.name,
+            onOpen: who.hasCard ? openCard(who.candidateId) : undefined,
+          },
+          { layout: "beside", figure: poll?.named[who.candidateId] },
+        ),
       );
     const signatures = petition?.needed
       ? (petition.signed >= petition.needed
@@ -394,16 +398,19 @@ export async function campaignParts(ctx) {
     ];
     const withCards = (people) =>
       people.map((person) =>
-        campaignPerson({
-          face: person.face,
-          name: person.name,
-          detail: {
-            manager: T.manager,
-            volunteer: T.volunteer,
-            supports: T.supports,
-          }[person.as],
-          onclick: openCard(person.personId),
-        }),
+        personCard(
+          {
+            face: person.face,
+            name: person.name,
+            line: {
+              manager: T.manager,
+              volunteer: T.volunteer,
+              supports: T.supports,
+            }[person.as],
+            onOpen: openCard(person.personId),
+          },
+          { layout: "beside" },
+        ),
       );
     const change = makeButton({
       className: "action",

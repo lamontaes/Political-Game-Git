@@ -48,6 +48,24 @@ export function readCall(
     replyAt ?? call.replyAt,
   );
 }
+/**
+ * One sitting's calls so far, from the call history: how many, and what they
+ * gave. `from` is the sitting's first call; without it the sitting is the last.
+ */
+export function callSittingSoFar(
+  core: CoreState,
+  filingId: string,
+  from?: number,
+) {
+  const history = campaignFor(coreAPI(core), filingId).callHistory ?? [];
+  const start = from ?? history.length - 1;
+  const rows = history.slice(start);
+  return {
+    from: start,
+    calls: rows.length,
+    raisedMinor: rows.reduce((sum, row) => sum + row.givenMinor, 0),
+  };
+}
 export function lastCall(core: CoreState, filingId: string) {
   const c = campaignFor(coreAPI(core), filingId);
   const index = (c.callHistory?.length ?? 0) - 1;
