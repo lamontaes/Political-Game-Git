@@ -1065,6 +1065,8 @@
     "age": "Age",
     "ageBorn": "{age}, born {date}",
     "nothingYet": "Nothing yet",
+    "startedStage": "Started {stage} school",
+    "myRelation": "My {relation}",
     "tabs": {
       "who": "Who I am",
       "jobs": "Work and school",

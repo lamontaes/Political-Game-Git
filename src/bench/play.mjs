@@ -3894,6 +3894,14 @@ async function ownHistory() {
   );
   return card.history ?? [];
 }
+/** A record's words without its year: what happened, and who or where by name. */
+function lifeSentence(line, labels) {
+  if (line.key === "school.stage")
+    return labels.startedStage.replace("{stage}", line.named.toLowerCase());
+  if (!line.named) return line.label;
+  const joiner = /\b(in|to|at|with|of)$/i.test(line.label) ? " " : ", ";
+  return `${line.label}${joiner}${line.named}`;
+}
 /** The Journal's written opening for the player, or null where there is none to show. */
 async function journalOpening() {
   const response = await fetch("/api/journal/opening");
@@ -3908,7 +3916,10 @@ function kinOfMine() {
   return (me.card.home?.members ?? []).map((member) => ({
     name: member.name,
     face: member.face,
-    line: member.relation,
+    line: controls.who.myRelation.replace(
+      "{relation}",
+      member.relation.toLowerCase(),
+    ),
     onOpen: () => {
       closeSheet();
       showPerson(member);
@@ -4283,12 +4294,19 @@ const sheets = {
   },
   // My life: your own dated records, the same rows a person's card shows, by stretch of life.
   async history() {
-    const [lines, opening] = await Promise.all([
+    const [records, opening] = await Promise.all([
       ownHistory(),
       journalOpening(),
     ]);
     const labels = controls.who;
     const year = today().slice(0, 4);
+    const lines = [...records]
+      .sort((a, b) => a.date.localeCompare(b.date))
+      .map((line) => ({
+        ...line,
+        year: line.years.join(", "),
+        text: lifeSentence(line, labels),
+      }));
     const of = (...kinds) => lines.filter((line) => kinds.includes(line.kind));
     const picks = {
       all: lines,

@@ -947,6 +947,9 @@ function historyRows(lines: readonly HistoryLine[]) {
       const years = [line.date.slice(0, 4), ...(line.again ?? [])];
       return {
         date: line.date,
+        key: line.key,
+        named,
+        years,
         label,
         value: [named, ...years].filter(Boolean).join(", "),
         kind: line.key.split(".")[0]!,
