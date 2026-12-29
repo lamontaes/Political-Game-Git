@@ -1,8 +1,8 @@
 import { applyCoreEvent } from "../core2/state";
-import { openConversation } from "../director/conversation";
-import { lossCall } from "../director/pages/world/race";
-import { winnerOnLine } from "./loss-call";
+import { answerTo, keepsAt, pageAt } from "../director/pages/spots";
+import { keepVoice } from "../director/speaker-voice";
 import { electionNight, resultMomentOf } from "./election-night";
+import { fullName } from "../english/said-as";
 import { state, requireCore } from "./session-state";
 
 type Night = NonNullable<ReturnType<typeof electionNight>>;
@@ -49,18 +49,20 @@ function context(night: Night) {
       roomId: night.scene.place,
     },
   };
-  if (!lossCall(moment)) return;
-  const key = "B018:" + recordId + ":" + playerId;
+  const page = pageAt(moment, "result-call");
+  if (!page || page === "none") return;
+  const key = page.spot.page + ":" + recordId + ":" + playerId;
   const receipt = core.durableLog.get(key);
   if (entry.answered?.includes("race-lost") && !receipt) return;
   const contact = {
     id: themId,
-    name: winner.givenName + " " + winner.familyName,
+    name: fullName(winner),
   };
   return {
     core,
     entry,
     moment,
+    page,
     contact,
     key,
     receipt,
@@ -70,9 +72,7 @@ function context(night: Night) {
 }
 
 function connected(c: NonNullable<ReturnType<typeof context>>) {
-  const opened = winnerOnLine(c.moment);
-  if (!opened?.view) return;
-  return { contact: c.contact, view: opened.view };
+  return { contact: c.contact, view: c.page.view };
 }
 
 export function callOffer(night: Night) {
@@ -111,7 +111,7 @@ export function resultCall(url: URL) {
   const facts = {
     causeId: night.recordId,
     contestId: night.contestId,
-    page: "B018",
+    page: c.page.spot.page,
     caller: moment.playerId,
     recipient: moment.themId,
     clockDate: c.clock.date,
@@ -126,25 +126,20 @@ export function resultCall(url: URL) {
   }
   if (action === "dial") {
     if (c.receipt) return null;
-    const phone = openConversation(core, moment.playerId, moment.themId, {
-      byPhone: true,
-      phoneOpeningOnly: true,
-    });
-    const first = phone.lines[0];
-    const pickedUp =
-      phone.byPhone &&
-      phone.otherId === moment.themId &&
-      first?.speakerId === moment.themId &&
-      first.kind === "greet";
-    const open = pickedUp ? connected(c) : undefined;
+    const open = connected(c);
     if (!open) return null;
     applyCoreEvent(core, {
       ...event,
       id: key,
       kind: "election.call",
-      facts: { ...facts, connected: "yes", opening: "48" },
+      facts: {
+        ...facts,
+        connected: "yes",
+        opening: String(c.page.view.opens.lines[0]!.at),
+      },
     });
     entry.answered = [...(entry.answered ?? []), "race-lost"];
+    keepVoice(core, moment.themId);
     return open;
   }
   if (c.receipt?.facts?.connected !== "yes") return null;
@@ -160,15 +155,13 @@ export function resultCall(url: URL) {
   }
   if (action !== "reply") return null;
   const pick = q.get("pick");
-  if (!pick || !["49", "51", "53", "55", "silent"].includes(pick)) return null;
-  const choice = pick === "silent" ? "silent" : Number(pick);
-  const offered = connected(c);
-  const response = winnerOnLine(moment, choice);
-  if (!offered || !response?.answer) return null;
-  const line = offered.view.picks.find((x) => x.at === choice);
+  const choice = pick === "silent" ? null : Number(pick);
+  const line = c.page.view.picks.find((x) => x.at === choice);
+  if (choice !== null && !line) return null;
+  const answer = answerTo(c.page, choice);
+  if (!pick || !answer) return null;
   const id = key + ":reply";
   if (core.eventIds.has(id)) return null;
-  const acknowledged = choice === 49 || choice === 53;
   applyCoreEvent(core, {
     ...event,
     id,
@@ -178,12 +171,12 @@ export function resultCall(url: URL) {
       typeKey: "race-lost",
       callId: key,
       pick,
-      answer: String(response.answer.lines[0]!.at),
+      answer: String(answer.lines[0]!.at),
       ...(line && !line.act ? { line: line.text } : {}),
-      ...(acknowledged ? { conceded: "yes" } : {}),
+      ...(keepsAt(c.page, "conceded", choice) ? { conceded: "yes" } : {}),
     },
   });
   entry.replies = [...(entry.replies ?? []), id];
   state.nightsWatched.add(watched);
-  return { contact, answer: response.answer, recordId: id };
+  return { contact, answer, recordId: id };
 }

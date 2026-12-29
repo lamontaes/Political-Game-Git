@@ -1,0 +1,72 @@
+{
+  "about": "The twelve ways somebody talks (the page V001), as leans of a person's own traits: 1 is all the way toward a trait's high end, -1 all the way toward its low end (src/core2/people-trait-definitions.ts), and a trait left out doesn't matter to it. A person talks the way that fits their traits best, out of the ways nobody at their home or work already talks. `upToAge` is the page's own rule for 10. The leans are a reading of the page's descriptions, not measured.",
+  "page": "V001",
+  "ways": [
+    {
+      "voice": 1,
+      "about": "Talks fast, and gets loud",
+      "leans": { "sociability": 1, "deliberation": 1 }
+    },
+    {
+      "voice": 2,
+      "about": "Always sorry",
+      "leans": { "conflict": -1, "risk": -1, "sociability": 0 }
+    },
+    {
+      "voice": 3,
+      "about": "Careful",
+      "leans": { "deliberation": -1, "reliability": 1, "conflict": -0.5 }
+    },
+    {
+      "voice": 4,
+      "about": "Easy",
+      "leans": {
+        "conflict": -1,
+        "risk": 0.5,
+        "deliberation": 0.5,
+        "reliability": -0.5
+      }
+    },
+    {
+      "voice": 5,
+      "about": "Tells you a story",
+      "leans": { "sociability": 1, "deliberation": -0.5 }
+    },
+    {
+      "voice": 6,
+      "about": "Shy",
+      "leans": { "sociability": -1, "conflict": -0.5 }
+    },
+    {
+      "voice": 7,
+      "about": "Says it straight",
+      "leans": { "conflict": 1, "sociability": -0.5 }
+    },
+    {
+      "voice": 8,
+      "about": "Takes care of you",
+      "leans": { "sociability": 0.5, "reliability": 1, "conflict": -0.5 }
+    },
+    {
+      "voice": 9,
+      "about": "Checks everything",
+      "leans": { "deliberation": -1, "risk": -1, "conflict": 0.5 }
+    },
+    {
+      "voice": 10,
+      "about": "Young",
+      "leans": { "deliberation": 0.5, "reliability": -0.5 },
+      "upToAge": 25
+    },
+    {
+      "voice": 11,
+      "about": "Old-fashioned",
+      "leans": { "reliability": 1, "risk": -0.5, "sociability": 0 }
+    },
+    {
+      "voice": 12,
+      "about": "Always selling",
+      "leans": { "sociability": 1, "risk": 1 }
+    }
+  ]
+}

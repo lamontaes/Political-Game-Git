@@ -1,8 +1,7 @@
 /**
  * The game's policies as the bill catalog lists them
  * (src/core2/data/legislature/bill-catalog.json): subject, topic, id, plain
- * name, kind and the levels that can act on each. Read by the coverage map
- * (scripts/story/coverage.ts) and the issues guard
+ * name, kind and the levels that can act on each. Read by the issues guard
  * (tests/guards/english/element-issues.test.ts).
  */
 import { readFileSync } from "node:fs";

@@ -14,48 +14,94 @@
           "text": "How it goes together. One WAY IN. Then the thing you picked. If you picked two, one from IN BETWEEN, and then the second. Then one WAY OUT. That's the whole speech. It ought to take about as long as it takes to eat half a sandwich."
         },
         {
-          "at": 6,
-          "text": "What has to be true"
-        },
-        {
-          "at": 7,
-          "text": "- You picked it, and which way: MORE or LESS, FOR or AGAINST. The game knows. Use only what you picked."
-        },
-        {
-          "at": 8,
-          "text": "- It's something [the office] gets a say in."
-        },
-        {
-          "at": 9,
-          "text": "- Say the name of it first. WHY and SHORT don't always say what they're about. If the one you're using doesn't, one plain sentence goes in front of it: \"I'd spend more on the parks.\" \"We give some of our money to other governments, and I'd give them less.\" Nobody ought to have to guess."
-        },
-        {
-          "at": 10,
-          "text": "- Three ways to say each one. PLAIN is for somebody who isn't trying to be funny. It says what you'd do and one reason. WHY says it like somebody who's been thinking about it all week. SHORT is for when nobody's stopping. You pick which."
-        },
-        {
-          "at": 11,
-          "text": "- There are no numbers in here, and nobody's name, and nothing that's already passed. If the game really has one of those, the line in square brackets is where it goes. If it doesn't, leave that line out."
-        },
-        {
-          "at": 12,
-          "text": "- Nothing in here says the roads are bad or the jail's full. It says what you'd do, and why. Whether it's bad is up to the world."
-        },
-        {
-          "at": 13,
-          "text": "- Both sides of every one are written by somebody trying to win. If one sounds dumber than the other, that's my mistake. Tell me."
-        },
-        {
-          "at": 14,
-          "text": "- What you say up here is what people hold you to. The game keeps the thing and which way. It doesn't keep a number, or a day, because you didn't give one."
-        },
-        {
           "at": 15,
           "text": "[here]: the town, the county, whatever it is. [the job]: the office."
         }
       ],
       "talks": [],
-      "pieces": []
+      "pieces": [],
+      "lists": [
+        {
+          "at": 6,
+          "cue": [
+            {
+              "say": "What has to be true"
+            }
+          ],
+          "lines": [
+            {
+              "at": 7,
+              "bits": [
+                {
+                  "say": "You picked it, and which way: MORE or LESS, FOR or AGAINST. The game knows. Use only what you picked."
+                }
+              ]
+            },
+            {
+              "at": 8,
+              "bits": [
+                {
+                  "say": "It's something "
+                },
+                {
+                  "blank": "the office"
+                },
+                {
+                  "say": " gets a say in."
+                }
+              ]
+            },
+            {
+              "at": 9,
+              "bits": [
+                {
+                  "say": "Say the name of it first. WHY and SHORT don't always say what they're about. If the one you're using doesn't, one plain sentence goes in front of it: \"I'd spend more on the parks.\" \"We give some of our money to other governments, and I'd give them less.\" Nobody ought to have to guess."
+                }
+              ]
+            },
+            {
+              "at": 10,
+              "bits": [
+                {
+                  "say": "Three ways to say each one. PLAIN is for somebody who isn't trying to be funny. It says what you'd do and one reason. WHY says it like somebody who's been thinking about it all week. SHORT is for when nobody's stopping. You pick which."
+                }
+              ]
+            },
+            {
+              "at": 11,
+              "bits": [
+                {
+                  "say": "There are no numbers in here, and nobody's name, and nothing that's already passed. If the game really has one of those, the line in square brackets is where it goes. If it doesn't, leave that line out."
+                }
+              ]
+            },
+            {
+              "at": 12,
+              "bits": [
+                {
+                  "say": "Nothing in here says the roads are bad or the jail's full. It says what you'd do, and why. Whether it's bad is up to the world."
+                }
+              ]
+            },
+            {
+              "at": 13,
+              "bits": [
+                {
+                  "say": "Both sides of every one are written by somebody trying to win. If one sounds dumber than the other, that's my mistake. Tell me."
+                }
+              ]
+            },
+            {
+              "at": 14,
+              "bits": [
+                {
+                  "say": "What you say up here is what people hold you to. The game keeps the thing and which way. It doesn't keep a number, or a day, because you didn't give one."
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "FOR THE BUTTONS",

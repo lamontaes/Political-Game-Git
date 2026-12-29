@@ -1,5 +1,7 @@
+import oath from "../../data/english/michigan-office-oath.json" with { type: "json" };
 import { isOnShift } from "../director/shift";
-import { counterFilingReplyId } from "../director/filing-visit";
+const counterFilingReplyId = (filingId: string) =>
+  "scene-reply:filing-counter:" + filingId;
 import { contestOf, atLargeGroup } from "../core2/modules/elections";
 import { ballot } from "../core2/elections-reads";
 import { state } from "./session-state";
@@ -29,8 +31,6 @@ const part = (n: number) =>
   (oathPage as unknown as WrittenPage).parts.find((p) => p.at === n)!.talks[0]!;
 const how = part(42),
   done = part(76);
-const source =
-  "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-Article-XI-1";
 // Michigan Constitution, Art XI §1. MCL 64.5(6) authorizes the village clerk.
 // Do not substitute an elected colleague or an unverified filing officer.
 export function villageOath(
@@ -159,14 +159,12 @@ export function villageOath(
       core.people.get(id)?.alive &&
       !isOnShift(core, id, packet.at.minuteOfDay),
   );
-  const wording = (verb: string) => [
-    "I do solemnly " + verb,
-    "that I will support the Constitution of the United States",
-    "and the constitution of this state,",
-    "and that I will faithfully discharge",
-    "the duties of the office of " + titleInSentence(seat.title),
-    "according to the best of my ability.",
-  ];
+  const wording = (form: "swear" | "affirm") =>
+    oath.phrases.map((phrase) =>
+      phrase
+        .replace("{form}", form)
+        .replace("{office}", () => titleInSentence(seat.title)),
+    );
   return {
     entry,
     binding,
@@ -286,7 +284,7 @@ export function signOath(
         : {}),
       witnesses: JSON.stringify(a.witnesses),
     },
-    source: { tag: "SOURCED", citation: source, asOf: core.date },
+    source: { tag: "SOURCED", citation: oath.source, asOf: core.date },
   });
 
   entry.replies = [...(entry.replies ?? []), id];

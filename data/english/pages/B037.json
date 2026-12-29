@@ -70,30 +70,53 @@
       "id": "BEFORE YOU USE IT / WHOSE HELP YOU NEED MOST",
       "at": 17,
       "level": 2,
-      "notes": [
+      "notes": [],
+      "talks": [],
+      "pieces": [],
+      "lists": [
         {
           "at": 18,
-          "text": "Whoever it is, they're the one standing next to you at your first speech, and they're the one with the list a week later. It's one person all the way through."
-        },
-        {
-          "at": 19,
-          "text": "- Somebody already said they'd help. On WAYS INTO RUNNING, that's FOUR, FIVE, SIX or TEN. On DECIDING TO RUN, it's ONE or TEN. Don't go looking for another one. Start at WHAT YOU NEED on DEEP four."
-        },
-        {
-          "at": 20,
-          "text": "- Somebody in your family could run it, and wants to. DEEP twenty-seven."
-        },
-        {
-          "at": 21,
-          "text": "- Somebody you know ran once. FOUR on DECIDING TO RUN, or THE ONE WHO RAN ONCE on another page. What comes back is IT'S THE BAD WEEK."
-        },
-        {
-          "at": 22,
-          "text": "- A friend, or somebody in your family. DEEP four, from \"Would you help me?\""
+          "cue": [
+            {
+              "say": "Whoever it is, they're the one standing next to you at your first speech, and they're the one with the list a week later. It's one person all the way through."
+            }
+          ],
+          "lines": [
+            {
+              "at": 19,
+              "bits": [
+                {
+                  "say": "Somebody already said they'd help. On WAYS INTO RUNNING, that's FOUR, FIVE, SIX or TEN. On DECIDING TO RUN, it's ONE or TEN. Don't go looking for another one. Start at WHAT YOU NEED on DEEP four."
+                }
+              ]
+            },
+            {
+              "at": 20,
+              "bits": [
+                {
+                  "say": "Somebody in your family could run it, and wants to. DEEP twenty-seven."
+                }
+              ]
+            },
+            {
+              "at": 21,
+              "bits": [
+                {
+                  "say": "Somebody you know ran once. FOUR on DECIDING TO RUN, or THE ONE WHO RAN ONCE on another page. What comes back is IT'S THE BAD WEEK."
+                }
+              ]
+            },
+            {
+              "at": 22,
+              "bits": [
+                {
+                  "say": "A friend, or somebody in your family. DEEP four, from \"Would you help me?\""
+                }
+              ]
+            }
+          ]
         }
-      ],
-      "talks": [],
-      "pieces": []
+      ]
     },
     {
       "id": "BEFORE YOU USE IT / WHO DOESN'T WANT YOU TO",
@@ -169,38 +192,70 @@
         {
           "at": 38,
           "text": "How it gets out. One of the three asks, \"Can I tell people?\" That's Z5 on TELLING SOMEBODY, and it's the last thing in that talk. If you say no and they can't hold it, IT WAS ME on another page comes back. Or you got your hair cut, and that's ELEVEN on TELLING PEOPLE."
-        },
-        {
-          "at": 39,
-          "text": "Who says so. One person, one time, before your first speech. Use one that's true."
-        },
-        {
-          "at": 40,
-          "text": "- Anybody you've only seen around: THEY THINK YOU'RE SOMEBODY ELSE, THEY'VE GOT A LIST, THEY DON'T VOTE, THEY LIKE THE ONE WHO'S IN THERE or THEY DON'T THINK MUCH OF IT, on another page."
-        },
-        {
-          "at": 41,
-          "text": "- Your boss, when there isn't any rule: ARE YOU STILL COMING IN, on another page."
-        },
-        {
-          "at": 42,
-          "text": "- A little kid at home, when there's another grown-up there: ARE YOU GOING TO BE ON MONEY or DO I HAVE TO MOVE, on another page."
-        },
-        {
-          "at": 43,
-          "text": "- The bartender: ELEVEN on DECIDING TO RUN."
-        },
-        {
-          "at": 44,
-          "text": "- The one who was getting a dog license: TWELVE on TELLING PEOPLE."
-        },
-        {
-          "at": 45,
-          "text": "- The one who calls because they've got you down for the wrong party: D11 on FILING."
         }
       ],
       "talks": [],
-      "pieces": []
+      "pieces": [],
+      "lists": [
+        {
+          "at": 39,
+          "cue": [
+            {
+              "say": "Who says so. One person, one time, before your first speech. Use one that's true."
+            }
+          ],
+          "lines": [
+            {
+              "at": 40,
+              "bits": [
+                {
+                  "say": "Anybody you've only seen around: THEY THINK YOU'RE SOMEBODY ELSE, THEY'VE GOT A LIST, THEY DON'T VOTE, THEY LIKE THE ONE WHO'S IN THERE or THEY DON'T THINK MUCH OF IT, on another page."
+                }
+              ]
+            },
+            {
+              "at": 41,
+              "bits": [
+                {
+                  "say": "Your boss, when there isn't any rule: ARE YOU STILL COMING IN, on another page."
+                }
+              ]
+            },
+            {
+              "at": 42,
+              "bits": [
+                {
+                  "say": "A little kid at home, when there's another grown-up there: ARE YOU GOING TO BE ON MONEY or DO I HAVE TO MOVE, on another page."
+                }
+              ]
+            },
+            {
+              "at": 43,
+              "bits": [
+                {
+                  "say": "The bartender: ELEVEN on DECIDING TO RUN."
+                }
+              ]
+            },
+            {
+              "at": 44,
+              "bits": [
+                {
+                  "say": "The one who was getting a dog license: TWELVE on TELLING PEOPLE."
+                }
+              ]
+            },
+            {
+              "at": 45,
+              "bits": [
+                {
+                  "say": "The one who calls because they've got you down for the wrong party: D11 on FILING."
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "THE NEW PARTS",
@@ -4253,54 +4308,101 @@
       "id": "TEN PEOPLE, TO SEE IF IT CHANGES",
       "at": 480,
       "level": 1,
-      "notes": [
+      "notes": [],
+      "talks": [],
+      "pieces": [],
+      "lists": [
         {
           "at": 481,
-          "text": "I made up ten and went down the lists with each one. All ten got a different three."
-        },
-        {
-          "at": 482,
-          "text": "- Forty-one, married, a girl who's eight, the statehouse. He's against it. DEEP two. A friend, on DEEP four. A sister who found out from somebody else."
-        },
-        {
-          "at": 483,
-          "text": "- Twenty-three, lives with her mother, the town council. DO I WAIT UP. The friend who said \"I'd help you.\" A father who votes for the other party."
-        },
-        {
-          "at": 484,
-          "text": "- Fifty-two, divorced, lives alone, the county. WHO GETS YOUR MAIL. Somebody who ran once. The ex."
-        },
-        {
-          "at": 485,
-          "text": "- Thirty-five, married, a boy in kindergarten, mayor. WHO'S PICKING THEM UP. A brother who wants to run it. A boss who's got to ask."
-        },
-        {
-          "at": 486,
-          "text": "- Twenty-nine, a girl who's six, just the two of them, the school board. I'D VOTE FOR ME. The lady with the kitchen table. A father who never had much."
-        },
-        {
-          "at": 487,
-          "text": "- Twenty-eight, a roommate, the House. THERE ARE PEOPLE IN THE KITCHEN. Somebody from the party. The chair, who wants them to wait."
-        },
-        {
-          "at": 488,
-          "text": "- Seventy-one, his wife's gone, lives alone, the council. WHO GETS YOUR MAIL. A grown daughter who wants to run it. Nobody's against it, so it's an old friend he never told."
-        },
-        {
-          "at": 489,
-          "text": "- Forty-six, a boy in tenth grade, just the two of them, the county. THERE'S ONE BY MY SCHOOL. A friend. The friend who wanted it, too."
-        },
-        {
-          "at": 490,
-          "text": "- Thirty-nine, married, no kids, governor. THE ONE THING. A sister who wants to run it. The chair."
-        },
-        {
-          "at": 491,
-          "text": "- Sixty, lives alone, nobody next door, no family. Nobody at home, nobody helping, nobody against it. the man with the keys, and the six names on the sheet."
+          "cue": [
+            {
+              "say": "I made up ten and went down the lists with each one. All ten got a different three."
+            }
+          ],
+          "lines": [
+            {
+              "at": 482,
+              "bits": [
+                {
+                  "say": "Forty-one, married, a girl who's eight, the statehouse. He's against it. DEEP two. A friend, on DEEP four. A sister who found out from somebody else."
+                }
+              ]
+            },
+            {
+              "at": 483,
+              "bits": [
+                {
+                  "say": "Twenty-three, lives with her mother, the town council. DO I WAIT UP. The friend who said \"I'd help you.\" A father who votes for the other party."
+                }
+              ]
+            },
+            {
+              "at": 484,
+              "bits": [
+                {
+                  "say": "Fifty-two, divorced, lives alone, the county. WHO GETS YOUR MAIL. Somebody who ran once. The ex."
+                }
+              ]
+            },
+            {
+              "at": 485,
+              "bits": [
+                {
+                  "say": "Thirty-five, married, a boy in kindergarten, mayor. WHO'S PICKING THEM UP. A brother who wants to run it. A boss who's got to ask."
+                }
+              ]
+            },
+            {
+              "at": 486,
+              "bits": [
+                {
+                  "say": "Twenty-nine, a girl who's six, just the two of them, the school board. I'D VOTE FOR ME. The lady with the kitchen table. A father who never had much."
+                }
+              ]
+            },
+            {
+              "at": 487,
+              "bits": [
+                {
+                  "say": "Twenty-eight, a roommate, the House. THERE ARE PEOPLE IN THE KITCHEN. Somebody from the party. The chair, who wants them to wait."
+                }
+              ]
+            },
+            {
+              "at": 488,
+              "bits": [
+                {
+                  "say": "Seventy-one, his wife's gone, lives alone, the council. WHO GETS YOUR MAIL. A grown daughter who wants to run it. Nobody's against it, so it's an old friend he never told."
+                }
+              ]
+            },
+            {
+              "at": 489,
+              "bits": [
+                {
+                  "say": "Forty-six, a boy in tenth grade, just the two of them, the county. THERE'S ONE BY MY SCHOOL. A friend. The friend who wanted it, too."
+                }
+              ]
+            },
+            {
+              "at": 490,
+              "bits": [
+                {
+                  "say": "Thirty-nine, married, no kids, governor. THE ONE THING. A sister who wants to run it. The chair."
+                }
+              ]
+            },
+            {
+              "at": 491,
+              "bits": [
+                {
+                  "say": "Sixty, lives alone, nobody next door, no family. Nobody at home, nobody helping, nobody against it. the man with the keys, and the six names on the sheet."
+                }
+              ]
+            }
+          ]
         }
-      ],
-      "talks": [],
-      "pieces": []
+      ]
     },
     {
       "id": "WHAT COMES OUT",

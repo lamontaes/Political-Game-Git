@@ -58,6 +58,16 @@ export const talk: ReaderGroup = {
     "talk.know-each-other": (moment) =>
       knowsPlayer(moment.core, moment.playerId, them(moment)),
     "talk.met-once-or-twice": metOnceOrTwice,
+    "talk.hardly-know": (moment) => {
+      const row = kept(moment);
+      if (row) return !row.knewBefore && row.times <= rules.littleAtMost;
+      return !knowsPlayer(moment.core, moment.playerId, them(moment));
+    },
+    "talk.still-here": ({ at, ...moment }) => {
+      const row = kept({ at, ...moment });
+      if (!row || row.lastDate !== at.date) return false;
+      return at.since === undefined ? undefined : row.lastMinute >= at.since;
+    },
     "talk.came-back": (moment) => {
       const row = kept(moment);
       return !!row && justTalked(row, moment.at);

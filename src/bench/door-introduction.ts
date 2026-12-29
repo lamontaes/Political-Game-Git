@@ -9,7 +9,13 @@ import type { storyScene } from "./story";
 // and any signature are still the canvass's, once, at this door.
 const spoken = new WeakMap<CoreState, Map<string, number>>();
 export function doorIntroduction(
-  story: ReturnType<typeof storyScene>,
+  story: Omit<ReturnType<typeof storyScene>, "talk"> & {
+    talk?: {
+      typeKey: "door-signature";
+      opening: readonly { role: string; held?: boolean }[];
+      askerId: string;
+    };
+  },
   pick?: string,
 ) {
   const { player, core, director, outing, tapped } = state;

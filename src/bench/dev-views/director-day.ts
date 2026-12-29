@@ -5,13 +5,13 @@
  * returns one person's schedule entries for one day, read from the one ledger the director writes
  * (`ledger.people.get(id).schedule`), with no copy: for each moment its cause record, outcome, the
  * types bound, the types held back with the reason the director gave, the reason a waiting scene
- * closed as a journal line, and, for a scene that stages, the bank piece its first line opened on and
- * the facts that filled it (read from the scene as the director composes it). Counts by outcome and
+ * closed as a journal line, and, for a scene that stages, the writers' page its first line is from and
+ * the paragraph. Counts by outcome and
  * by reason come from the same rows. The board's columns (director-board-picks-a-few: candidates,
  * first failed gate, reads, scores, picks) are fields on the same row object, read from the entry's
  * `board`, not a second route; counts by cut come from them. The player and the date of the world are the defaults. Reads only; spends no game time.
  */
-import { composeScene } from "../../director/scene";
+import { writtenScene } from "../../director/written-scene";
 import type { PersonId } from "../../core2/types";
 import type { DevView } from "../dev-views";
 import { unopenedScenes } from "../unopened-scenes";
@@ -29,7 +29,7 @@ const view: DevView = {
     closed: "Closed as a journal line",
     unopened: "Never seen, it did not open",
     firstLine: "First line opened on",
-    filledBy: "Filled by",
+    paragraph: "Paragraph",
     nothing: "The director weighed no moments this day.",
     trace: "Trace",
     byOutcome: "Moments by outcome",
@@ -37,7 +37,7 @@ const view: DevView = {
     outcomes: {
       "scene-now": "A scene now",
       "scene-waiting": "A scene waiting",
-      "journal-line": "A journal line",
+      "journal-line": "No scene",
     },
     reasons: {
       "season-cap": "The scene's season was full",
@@ -62,8 +62,7 @@ const view: DevView = {
       "not-received": "Its receive rule refuses this cast",
       joined: "Taken into a sitting already staged today",
       "switched-off": "The player switched off this office stop",
-      silent: "No one in it speaks and nothing is chosen",
-      "nothing-said": "Its talk says nothing past its opener",
+      silent: "Nobody has written what it says",
       skipping: "Time is skipped, and only a scene met where you are stops it",
       "no-room": "The life has no room left in its year",
       outscored: "Another candidate was felt more",
@@ -99,11 +98,11 @@ const view: DevView = {
           for (const card of entry.board?.cards ?? [])
             if (card.cut) bump(byCut, card.cut);
           for (const offer of entry.board?.offers ?? []) bump(byCut, offer.cut);
-          // The first line as the director composes it from the same entry: the bank piece it
-          // opened on and the facts that filled it. A scene set to the day alone has no piece.
-          const arrival =
+          // The page the scene opens on. A speech is the record's own and has no page.
+          const opens =
             entry.bindings.length && entry.outcome !== "journal-line"
-              ? composeScene(core, mode.director!, personId!, entry)?.arrival
+              ? writtenScene(core, mode.director!, personId!, entry)?.lines[0]
+                  ?.page
               : undefined;
           return {
             momentId: entry.momentId,
@@ -139,12 +138,7 @@ const view: DevView = {
                   offers: entry.board.offers ?? [],
                 }
               : null,
-            firstLine: arrival
-              ? {
-                  piece: arrival.parts?.[0] ?? null,
-                  facts: [...(arrival.usedFactKeys ?? [])],
-                }
-              : null,
+            firstLine: opens ?? null,
           };
         });
       return {

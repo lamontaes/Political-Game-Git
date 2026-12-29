@@ -11,6 +11,7 @@ import type {
   Bit,
   NoteBit,
   PageLine,
+  PageList,
   PagePart,
   PagePick,
   PagePiece,
@@ -26,7 +27,11 @@ type OpenTalk = {
   picks: (Omit<PagePick, "then"> & { then: PageLine[] })[];
   silence: PageLine[] | null;
 };
-type OpenPart = Omit<Open<PagePart>, "talks"> & { talks: OpenTalk[] };
+type OpenList = Omit<PageList, "lines"> & { lines: PageLine[] };
+type OpenPart = Omit<Open<PagePart>, "talks" | "lists"> & {
+  talks: OpenTalk[];
+  lists: OpenList[];
+};
 
 /** Headings over paragraphs that say how the page was tried, not what is said. */
 const LEFT_HEADINGS = /^TRIED IT OUT\b/;
@@ -41,8 +46,11 @@ const NAME =
 const SPEAKER = new RegExp(`^(${NAME}): `);
 /** What stands where a speaker's name would, and isn't one. */
 const NOT_A_SPEAKER =
-  /^(If|Or|Plain|Has|What|Don['’]t|Goes|Use|Needs|When|Nobody|A few|A lot|Only|More|Less|It['’]s|It isn['’]t|There['’]s)\b/;
+  /^(If|Or|Plain|Has|What|Don['’]t|Goes|Use|Needs|When|Nobody|A few|A lot|Only|More|Less|It['’]s|It isn['’]t|There['’]s)\b|\b(?:are|is|remember)$/;
 const THE_ONES = /^(Them|You|Him|Her)$/;
+
+/** Where the page says which way of talking a part is written in. */
+const VOICE = /^Voices?:? ((?:\d+(?:,? (?:or|and) |, )?)+)\.?$/i;
 
 /** Splits text into what is said, what is blank and what is noted. */
 export function bitsOf(text: string): Bit[] {
@@ -120,6 +128,13 @@ function linesOf(at: number, text: string): PageLine[] | null {
       { at, bits: bitsOf(seen[1]!.trimEnd()) },
       ...linesOf(at, text.slice(seen[0].length))!,
     ];
+  // A direction in its own sentences can precede the speaker in the same paragraph.
+  const direction = /^(You [^:()[\]]+\.) (?=Them: )/.exec(text);
+  if (direction)
+    return [
+      told(at, direction[1]!),
+      ...linesOf(at, text.slice(direction[0].length))!,
+    ];
   let rest = text;
   let lead: string | undefined;
   const first = SPEAKER.exec(rest);
@@ -186,6 +201,17 @@ const PICK = /^(\d+)\. (.*)$/;
 const PICK_BULLET = /^- You: (.*)$/;
 const SILENCE = /^If you say nothing:(?: (.*))?$/;
 
+const BULLET = /^- (?!You: )/;
+/** A paragraph with a list right under it, unless it's a line somebody says. */
+function isCue(line: string, next: string | undefined): boolean {
+  if (!next || !BULLET.test(next) || BULLET.test(line)) return false;
+  const who = SPEAKER.exec(line)?.[1];
+  return (
+    !(who && THE_ONES.test(who)) &&
+    ![PIECE, PICK, SILENCE].some((other) => other.test(line))
+  );
+}
+
 export function readPage(
   code: string,
   lines: readonly string[],
@@ -199,6 +225,7 @@ export function readPage(
   let talk: OpenTalk | null = null;
   let into: PageLine[] | null = null;
   let leftSection = 0;
+  let list: OpenList | null = null;
 
   const startTalk = () => {
     talk = { opens: [], picks: [], silence: null };
@@ -216,6 +243,8 @@ export function readPage(
   lines.forEach((line, index) => {
     const at = index + 1;
     const heading = /^(#+) (.*)$/.exec(line);
+    const under = list;
+    list = null;
     if (heading) {
       const level = heading[1]!.length;
       path.length = level - 1;
@@ -233,6 +262,7 @@ export function readPage(
         notes: [],
         talks: [],
         pieces: [],
+        lists: [],
       };
       parts.push(part);
       talk = null;
@@ -241,6 +271,30 @@ export function readPage(
     }
     if (!part || leftSection || leave.includes(at)) {
       left.push(at);
+      return;
+    }
+    const voices = VOICE.exec(line)?.[1]?.match(/\d+/g);
+    if (voices) {
+      part.voices = voices.map(Number);
+      part.notes.push({ at, text: line });
+      return;
+    }
+    if (under && BULLET.test(line)) {
+      const text = line.slice(2);
+      // Quoted, or the page's own mark for saying nothing: the player's turn,
+      // and what's under it answers that.
+      if (/^["“]/.test(text) || /^S\.(?: |$)/.test(text)) {
+        list = { at, bullet: true, cue: bitsOf(text), lines: [] };
+        part.lists.push(list);
+      } else {
+        under.lines.push({ at, bits: bitsOf(text) });
+        list = under;
+      }
+      return;
+    }
+    if (!talk && isCue(line, lines[index + 1])) {
+      list = { at, cue: bitsOf(line), lines: [] };
+      part.lists.push(list);
       return;
     }
     const piece = PIECE.exec(line);
@@ -301,6 +355,13 @@ export function readPage(
       into.push(told(at, line));
       return;
     }
+    // A section note can name its opening voices inline. Stop before
+    // instructions about later parts or cross-references to other pages.
+    const mark =
+      /\[Way of talking(?:, by its number on HOW SOMEBODY TALKS\. (?:START|FIVE))?: (\d+), [A-Z ]+(?:, or (\d+), [A-Z ]+)?[.,]/.exec(
+        line,
+      );
+    if (mark) part.voices = mark.slice(1).filter(Boolean).map(Number);
     part.notes.push({ at, text: line });
   });
   const page = {
@@ -308,7 +369,10 @@ export function readPage(
     text,
     paragraphs: lines.length,
     left,
-    parts: parts as unknown as PagePart[],
+    parts: parts.map(({ lists, ...part }) => ({
+      ...part,
+      ...(lists.length ? { lists } : {}),
+    })) as unknown as PagePart[],
   };
   return { ...page, prints: printsOf(page) };
 }
@@ -343,6 +407,10 @@ export function pageLines(
     put(part.at, `${"#".repeat(part.level)} ${part.id.split(" / ").pop()}`);
     for (const note of part.notes) put(note.at, note.text);
     for (const piece of part.pieces) put(piece.at, piecewords(piece));
+    for (const list of part.lists ?? []) {
+      put(list.at, (list.bullet ? "- " : "") + wordsOf(list.cue));
+      for (const row of list.lines) put(row.at, `- ${line(row)}`);
+    }
     for (const talk of part.talks) {
       for (const row of talk.opens) put(row.at, line(row));
       talk.picks.forEach((pick, n) => {

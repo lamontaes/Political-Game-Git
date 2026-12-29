@@ -131,7 +131,18 @@ function saidRecord(
 export function saidOf(
   facts: Readonly<Record<string, unknown>> | undefined,
 ): readonly SaidSentence[] {
-  return saidRecord(facts)?.sentences ?? [];
+  const rows = saidRecord(facts)?.sentences ?? [];
+  // A saved address can refer to retired pieces. Never stage a partial
+  // sentence or an empty Continue, or shift the remembered line's index.
+  return rows.every(
+    (row) =>
+      row.pieces.length &&
+      row.pieces.every(
+        (key) => inauguralSentence(key) !== undefined || TEXT_OF.has(key),
+      ),
+  )
+    ? rows
+    : [];
 }
 
 /**

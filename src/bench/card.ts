@@ -13,12 +13,7 @@ import {
   officeInSentence,
   personWorkOf,
 } from "../core2/person-work";
-import {
-  ageInYears,
-  ageOnDate,
-  daysBetween,
-  makeIsoDate,
-} from "../core2/kernel/dates";
+import { ageOnDate, daysBetween, makeIsoDate } from "../core2/kernel/dates";
 import { reachOn } from "../core2/modules/laws";
 import { coreAPI, personOrFillIn } from "../core2/state";
 import { currentCloseness, lastMetOnRow } from "../core2/closeness";
@@ -36,27 +31,10 @@ import { PAST_MODULE_ID } from "../core2/past-module";
 const BIRTHPLACE = "birthplace";
 import { publicKnowledgeOf } from "../core2/past-public";
 import type { CoreState, PersonId, PersonState, PlaceId } from "../core2/types";
-import {
-  partText,
-  screenLine,
-  screenPick,
-  screenWays,
-} from "../english/screen-words";
-import {
-  articleFor,
-  employerIsGovernment,
-  employerSaid,
-  framedByAge,
-  withArticle,
-} from "../english/journal-words";
+import { employerIsGovernment, employerSaid } from "../english/name-words";
 import controls from "./data/controls.json" with { type: "json" };
-import {
-  pronounSetOfGender,
-  pronounWords,
-  type PronounWords,
-} from "../english/pronoun-words";
-import { joinList } from "../english/bill-names";
-import { capitalized, monthWords } from "../english/plain-words.mjs";
+import { pronounSetOfGender, pronounWords } from "../english/pronoun-words";
+import { capitalized } from "../english/plain-words.mjs";
 import { fullName } from "../english/said-as";
 import { spanSaid } from "../english/span-words";
 import {
@@ -78,7 +56,7 @@ import {
   PEOPLE_MIND_VERSION,
 } from "../core2/people-trait-definitions";
 import { VIEWS_MODULE_ID, viewOf } from "../core2/modules/views";
-import { viewKey, viewQuestionKey } from "../director/view-learned";
+import { viewKey } from "../director/view-learned";
 import { questionAbout } from "../english/question-names";
 import {
   PERSON_MOVED_IN,
@@ -223,19 +201,15 @@ export function personCard(core: CoreState, personId: string) {
       // town the person lives in, the way their card's summary says it.
       ...(outsideWork
         ? {
-            title:
-              screenLine(
-                "person-history",
-                "person-history.summary.work.outside",
-                {
-                  place:
-                    corePlaceByJurisdictionId(person.placeId as never)
-                      ?.displayName ?? "",
-                },
-              )?.replace(/\.$/, "") ?? job.title,
+            title: controls.person.workOutside.replace(
+              "{place}",
+              corePlaceByJurisdictionId(person.placeId as never)?.displayName ??
+                "",
+            ),
             employer: undefined,
           }
         : { title: jobTitleSaid(core, job), employer }),
+      hourlyMinor: job.hourlyMinor,
       wageDailyMinor: job.wageDailyMinor,
       // The week the job's own commitment runs: its hours and the day's start and end,
       // read from the record (the Jobs screen words them).
@@ -244,11 +218,6 @@ export function personCard(core: CoreState, personId: string) {
       // (the jobs engine's read; the Jobs screen words it).
       leave: jobLeaveBlock(coreAPI(core), person.id),
     },
-    // Why a grown person holds no job, told to them on Who you are (path 10):
-    // who in the home earns, from the household's members and their jobs'
-    // records (a partner first, then a parent, then anyone else at home),
-    // or that nobody there draws a wage. Null with a job, or under voting age.
-    noJob: job ? null : noJobLine(core, person, relationOf),
     liquidMinor: person.liquidMinor,
     // The town's size and this year's moves (path 10), from the records.
     town: townMoves(core, person.placeId),
@@ -345,26 +314,10 @@ function officeTitle(core: CoreState, officeId: string): string | null {
   return officeRecord(core, officeId)?.title ?? null;
 }
 
-/**
- * An office said two ways for the card's sentences: `office`, the title for a
- * race ("won the race for council member"), and `seat`, the seat a person
- * holds in it, which takes "a" when the office's own record holds more than
- * one seat ("a council member") and none when it is the only one ("mayor").
- * An office with no record is said by its title alone.
- */
-function officeSlots(
-  title: string,
-  seats?: number,
-): { office: string; seat: string } {
-  const office = inSentence(title);
-  const seat = (seats ?? 0) > 1 ? `${articleFor(office)} ${office}` : office;
-  return { office, seat };
-}
-
-/** An office's slots from its record, or null when the record names no office. */
+/** An office's title as a row names it, from its record; null when the record names no office. */
 function officeSlotsOf(core: CoreState, officeId: string) {
-  const record = officeRecord(core, officeId);
-  return record?.title ? officeSlots(record.title, record.seats) : null;
+  const title = officeTitle(core, officeId);
+  return title ? { office: inSentence(title) } : null;
 }
 
 /** The offices a person serves in now, by title. */
@@ -517,61 +470,6 @@ function historyLines(
 }
 
 /**
- * Who a past partner is to the reader, when the record names them as the
- * other parent of the person's children: "your father" to one of those
- * children, "my children's father" on the player's own card, "his
- * children's mother" to anyone else ("daughter's" or "son's" for one child).
- * Empty
- * when the record names no other parent.
- */
-function parentSaid(
-  core: CoreState,
-  viewerId: string,
-  person: {
-    readonly id: string;
-    readonly looks?: Readonly<Record<string, string>>;
-  },
-  partnerId: unknown,
-): string {
-  if (typeof partnerId !== "string" || !partnerId) return "";
-  const partner =
-    core.people.get(partnerId as PersonId) ??
-    core.husks.get(partnerId as PersonId);
-  const gender = partner?.looks?.gender;
-  const role =
-    gender === "male" ? "father" : gender === "female" ? "mother" : "parent";
-  // Their children together, by each child's family record (the one reader
-  // of family facts).
-  const parentOf = (child: PersonState, id: string) =>
-    ["parent", "other-parent"].includes(
-      familyFactsOf(child).get(id as PersonId)?.relation ?? "",
-    );
-  const children = [...core.people.values()].filter(
-    (child) => parentOf(child, partnerId) && parentOf(child, person.id),
-  );
-  if (children.some((child) => child.id === viewerId)) return `your ${role}`;
-  const only = children.length === 1 ? children[0]! : undefined;
-  const sex = only?.looks?.gender;
-  const whose = only
-    ? sex === "female"
-      ? "daughter's"
-      : sex === "male"
-        ? "son's"
-        : "child's"
-    : "children's";
-  // Their own children: "my" on the player's card, else his, her or their.
-  const own =
-    person.id === viewerId
-      ? "my"
-      : person.looks?.gender === "male"
-        ? "his"
-        : person.looks?.gender === "female"
-          ? "her"
-          : "their";
-  return `${own} ${whose} ${role}`;
-}
-
-/**
  * One life event as a line of the story: the bank's key for its kind and the
  * slots its record can fill. Null for an event the story does not tell (one
  * the bank has no piece for, or whose names its record cannot give).
@@ -659,24 +557,13 @@ function lineOf(
             ? "widowed"
             : "died"
           : event.what;
-      // The children's other parent is said as who they are to the reader.
-      const parent = parentSaid(core, viewerId, other, facts.partnerId);
-      return make(
-        parent ? `partner.${what}.parent` : `partner.${what}`,
-        parent ? { name, parent } : { name },
-      );
+      return make(`partner.${what}`, { name });
     }
     case "child/born": {
       const childId = facts.childId ?? partner;
       const name = personName(childId);
       if (!name) return null;
-      // A child is born by their first name, inside the family's own story
-      // (lead, Nov 11: "Jeremiah was born in 1996.").
-      const child = core.people.get(String(childId ?? ""))?.givenName ?? name;
-      return make(childId === viewerId ? "child.you" : "child.born", {
-        name,
-        child,
-      });
+      return make("child.born", { name });
     }
     case "loss/died": {
       // A parent's death, from the fact (a name and a relation); a death in play, from the
@@ -696,9 +583,8 @@ function lineOf(
         : make("loss.died", { name });
     }
     case "death/died":
-      // The person's own death, last in their story; the sentence waits for Story's pieces
-      // (a line with no piece is not told).
-      return make("death.died", { cause: String(facts.causeOfDeath ?? "") });
+      // The person's own death, last in their life.
+      return make("death.died", {});
     case "school/started": {
       const school = schools.get(event.id);
       if (school)
@@ -869,7 +755,7 @@ function lineOf(
     case "politics/won": {
       if (!facts.office) return null;
       const office = String(facts.office).replace(/-/g, " ");
-      const said = officeSlots(office);
+      const said = { office: inSentence(office) };
       // The term that election won, when they serve in it now: its first day,
       // and the seat as its office record counts it.
       const term = servingTermsOf(coreAPI(core), other.id).find(
@@ -904,7 +790,7 @@ function lineOf(
       const office =
         officeSlotsOf(core, String(facts.officeId ?? "")) ??
         (facts.office
-          ? officeSlots(String(facts.office).replace(/-/g, " "))
+          ? { office: inSentence(String(facts.office).replace(/-/g, " ")) }
           : null);
       if (!office) return null;
       // By how they reached it; a seat whose way in the records do not say is told as
@@ -946,54 +832,6 @@ export interface HistoryLine {
 const inSentence = officeInSentence;
 
 /**
- * One of a kind's wordings for a record, by the English engine's own stable
- * pick for that record (the same record reads the same each time the card
- * opens), passing over any the story has used and any whose slots the record
- * cannot fill.
- */
-function pickWay(
-  ways: readonly string[],
-  used: ReadonlySet<string>,
-  recordId: string,
-  slots: Readonly<Record<string, string>>,
-  part = "",
-): { key: string; text: string } | null {
-  return screenPick(
-    "person-history",
-    ways.filter((key) => !used.has(key)),
-    slots,
-    { momentKey: `${recordId}${part}`, sourceIds: [recordId] },
-  );
-}
-
-/** Who a card's story is about, and the form its sentences take. */
-interface Teller {
-  /** Said of someone (third person), in the they form, or to the player of their own life. */
-  readonly form: "third" | "they" | "you" | "first";
-  /** Their full name, said in the story's first sentence. */
-  readonly name: string;
-  /** Their recorded pronouns, for the third-person form. */
-  readonly words: PronounWords | null;
-  /** Their birth date, for the age a sentence opens on ("At 14, ..."). */
-  readonly born?: string;
-}
-
-/** The teller for one person's card, as the viewer reads it. */
-function tellerOf(
-  viewerId: string,
-  personId: string,
-  name: string,
-  pronouns: string | undefined,
-  born?: string,
-): Teller {
-  const birth = born ? { born } : {};
-  if (viewerId === personId)
-    return { form: "you", name, words: null, ...birth };
-  const words = pronounWords(pronouns);
-  return { form: words ? "third" : "they", name, words, ...birth };
-}
-
-/**
  * The earlier line of work elsewhere that `line` continues: the same place (or
  * both of unknown place), with no move between them.
  */
@@ -1011,33 +849,12 @@ function lastElsewhere(
   return undefined;
 }
 
-/** The stretch of life an age falls in, for the bank's `when.band.<stretch>` openings. */
-export function stretchOfLife(age: number): string {
-  if (age <= 12) return "child";
-  if (age <= 19) return "teens";
-  if (age >= 80) return "late";
-  return ["twenties", "thirties", "forties", "fifties", "sixties", "seventies"][
-    Math.floor(age / 10) - 2
-  ]!;
-}
-
-/**
- * The most years between two lines of one stretch of life (TUNABLE: a stretch
- * is the run of a life told together; a longer silence starts the next).
- */
-const STRETCH_GAP_YEARS = 3;
-
-/** The most later terms a run names by year before it is said whole. */
-const TERMS_NAMED = 2;
-
 /** The office lines of a run of terms, by how the first was reached. */
 const OFFICE_KEYS = ["office.elected", "office.appointed", "office.entered"];
 
 /**
- * The card's lines folded as the story tells them: a run of terms or of spells
- * at one employer is one line, and more than two jobs are one line standing
- * where the last job began, so a long career is never told as if it were one
- * moment (CTO, Nov 24, C10: "five jobs at 18").
+ * The card's lines with a run of terms in one office, or of spells at one
+ * employer, folded into one row that names every year.
  */
 export function foldLines(lines: readonly HistoryLine[]) {
   // Terms in the same office, one after another, fold into the first.
@@ -1086,318 +903,53 @@ export function foldLines(lines: readonly HistoryLine[]) {
     }
     folded.push({ ...line });
   }
-  // More than two jobs are one sentence, never a list of facts: the earlier employers as a
-  // spoken list, then the job held now or last. It stands where the first job stood and
-  // names every job's record.
-  const spells = folded.filter((line) => line.key === "work.spell");
-  const last = spells.at(-1);
-  const earlier = [
-    ...new Set(
-      spells
-        .slice(0, -1)
-        .map((line) => line.slots.employer!)
-        .filter((employer) => employer !== last?.slots.employer),
-    ),
-  ];
-  if (spells.length > 2 && last && earlier.length) {
-    const records = spells.flatMap((line) => [
-      line.recordId,
-      ...(line.later ?? []),
-    ]);
-    // It stands where the last job began, with that job's day, so the years the
-    // career spans are never folded onto the first job's age.
-    last.key = "work.history";
-    last.slots = {
-      year: last.date.slice(0, 4),
-      employers: joinList(earlier, "and"),
-      employer: last.slots.employer!,
-    };
-    last.later = records.filter((id) => id !== last.recordId);
-    delete last.again;
-    for (const line of spells.slice(0, -1))
-      folded.splice(folded.indexOf(line), 1);
-  }
   return folded;
 }
 
+/** The slots a row names, in the order a reader looks for them: who or what first, then where. */
+const NAMED = [
+  "name",
+  "school",
+  "employer",
+  "office",
+  "place",
+  "here",
+  "offense",
+  "stage",
+  "span",
+] as const;
+
 /**
- * The card's story, oldest first (owner, Nov 1: "Elected legislator, it needs
- * to be told like a story. How many times do I have to say that?"): each
- * record a sentence of a short biography from the bank, the first naming
- * them and the rest using their recorded pronouns, or said to the player of
- * their own life. A run of terms in one office is one sentence ("won
- * election as state representative, and won it again in 1988 and 1990"),
- * and one school is said once. A year is said only where a bank piece has a slot for it.
+ * A life as dated rows, oldest first: what happened (the screen's own label
+ * for the record's kind), who or where by name, and the year. Each row stands
+ * on its records; the same record told twice is one row.
  */
-function tellHistory(lines: readonly HistoryLine[], teller: Teller) {
-  const folded = foldLines(lines);
-  // The player's own life is told in the first person (the bank's `.i` pieces).
-  const voice = teller.form === "you" ? "i" : teller.form;
-  const said = new Set<string>();
-  let named = false;
-  // Each kind has several wordings; a story never uses one twice, and a kind
-  // told before is told the second time as a second time ("again").
-  const used = new Set<string>();
-  const kinds = new Set<string>();
-  // A screen tells the story in paragraphs by kind (`lifeGroups`), so the
-  // line before is the one before in the same paragraph.
-  const groupOf = (kind: string) =>
-    controls.lifeGroups.findIndex((kinds) => kinds.includes(kind));
-  const before = new Map<
-    number,
-    { year: string; when: string | undefined; framed: boolean }
-  >();
-  // The folded lines in stretches of life: a stage of life ending (they come
-  // of age), a gap of years, or a move to another place closes one; the
-  // lines of one stretch are told as one telling, by one opener.
-  const stage = (line: HistoryLine) =>
-    teller.born && line.date > teller.born
-      ? stretchOfLife(ageInYears(teller.born, line.date))
-      : undefined;
-  const stretchOf = new Map<HistoryLine, number>();
-  let stretches = 0;
-  folded.forEach((line, i) => {
-    const prev = folded[i - 1];
-    if (
-      prev &&
-      (stage(prev) !== stage(line) ||
-        Number(line.date.slice(0, 4)) - Number(prev.date.slice(0, 4)) >
-          STRETCH_GAP_YEARS ||
-        line.key.startsWith("moved."))
-    )
-      stretches += 1;
-    stretchOf.set(line, stretches);
-  });
-  let lastStretch = -1;
-  const told = folded.flatMap((line) => {
-    // The same record twice (a move the person's own facts and the moves
-    // engine both keep, a school started twice) is said once.
-    const key =
-      line.key === "school.started" || line.key === "school.joined"
-        ? `school:${line.slots.school}`
-        : `${line.date.slice(0, 4)} ${line.key} ${JSON.stringify(line.slots)}`;
-    if (said.has(key)) return [];
-    said.add(key);
-    // Only a stretch's first sentence tells when; the rest follow it.
-    const stretchNo = stretchOf.get(line)!;
-    const opens = stretchNo !== lastStretch;
-    lastStretch = stretchNo;
-    // Two or three terms name their years; a longer run is said whole.
-    const again = !line.again?.length
-      ? line.key
-      : line.again.length > TERMS_NAMED
-        ? `${line.key}-always`
-        : `${line.key}-again`;
-    // The first sentence names them; the rest use their pronouns, or the
-    // they form when their record holds none.
-    const first = teller.form !== "you" && !named;
-    const form = first ? "third" : voice;
-    // Their stretch of life then ("in their forties"), said by the bank, for
-    // a sentence that tells when by it where the year is not the point.
-    const lived =
-      teller.born && line.date > teller.born
-        ? ageInYears(teller.born, line.date)
-        : undefined;
-    const stretch =
-      lived !== undefined && lived > 0 ? stretchOfLife(lived) : undefined;
-    const stretchWay =
-      opens && stretch !== undefined
-        ? pickWay(
-            ["third", "they", "i"].includes(voice)
-              ? [
-                  ...screenWays(
-                    "person-history",
-                    `person-history.then.${stretch}.${voice}`,
-                  ),
-                  ...screenWays(
-                    "person-history",
-                    `person-history.then.${stretch}.any`,
-                  ),
-                ]
-              : [],
-            new Set(),
-            line.recordId,
-            { their: teller.words?.possessive ?? "their" },
-            ":then",
-          )
-        : null;
-    const slots = {
-      ...line.slots,
-      ...(stretchWay ? { then: stretchWay.text } : {}),
-      ...(line.again?.length ? { years: joinList(line.again, "and") } : {}),
-      // The subject of a sentence about them, from their record's pronouns
-      // (subject is capitalized, as it opens its sentence: the they form says "They", the player's own life "I").
-      who: first
-        ? teller.name
-        : (teller.words?.subject ?? (voice === "i" ? "I" : "They")),
-      whom: first ? teller.name : (teller.words?.object ?? ""),
-      their: teller.words?.possessive ?? (first ? "their" : ""),
-    };
-    // A kind said the same in every form (a child born, by name) keeps one
-    // set of wordings under `.any`.
-    const waysOf = (kind: string) => {
-      const own = screenWays(
-        "person-history",
-        `person-history.story.${kind}.${form}`,
-      );
-      return own.length
-        ? own
-        : screenWays("person-history", `person-history.story.${kind}.any`);
-    };
-    const second = kinds.has(again) ? waysOf(`${again}-second`) : [];
-    const allWays = second.length ? second : waysOf(again);
-    // With the stretch of life known, a wording that tells time by it is
-    // said before one that names the year.
-    const byStretch = stretchWay
-      ? allWays.filter((key) =>
-          partText("person-history", key).includes("{then}"),
-        )
-      : [];
-    // A sentence that follows its stretch's first says no time of its own.
-    const noTime = (key: string) =>
-      !/\{(?:year|then)\}/.test(partText("person-history", key));
-    const ownTimeless = opens ? [] : allWays.filter(noTime);
-    // A they or first-person kind with no time-free wording of its own takes
-    // the third form's, which read the same ({who} is filled for every form).
-    const timeless =
-      opens || ownTimeless.length || voice === "third"
-        ? ownTimeless
-        : screenWays(
-            "person-history",
-            `person-history.story.${again}.third`,
-          ).filter(noTime);
-    const ways = byStretch.length
-      ? byStretch
-      : timeless.length
-        ? timeless
-        : allWays;
-    const wording = pickWay(ways, used, line.recordId, slots);
-    if (!wording) return [];
-    used.add(wording.key);
-    kinds.add(again);
-    let text = wording.text;
-    // A sentence that says no time of its own opens on one: the year, the
-    // same year as the line before, or their age then.
-    const year = line.date.slice(0, 4);
-    const group = groupOf(line.key.split(".")[0]!);
-    const last = before.get(group);
-    const lastYear = last?.year;
-    const lastWhen = last?.when;
-    let framed = false;
-    let whenKey: string | undefined;
-    // Not after a line that opened on a time, unless a year or more went by,
-    // and never on a sentence that says how long ("worked for seven years").
-    const gap = lastYear ? Number(year) - Number(lastYear) : Infinity;
-    const frame =
-      opens &&
-      !/\{(?:years?|span|then)\}/.test(
-        partText("person-history", wording.key),
-      ) &&
-      (!last?.framed || gap > 1);
-    if (frame) {
-      // Their age then, said as a stretch of life ("in their teens") where
-      // the birth is known; the year stays as another way to open.
-      const age =
-        teller.born && line.date > teller.born
-          ? ageInYears(teller.born, line.date)
-          : undefined;
-      const whens = (
-        year === lastYear
-          ? ["person-history.when.same-year"]
-          : [
-              "person-history.when.year",
-              // Only after the first sentence: "Then in 2008, ...".
-              ...(lastYear !== undefined
-                ? [
-                    "person-history.when.then-year",
-                    "person-history.when.later-year",
-                  ]
-                : []),
-              ...(age !== undefined && age > 0
-                ? [
-                    "person-history.when.age",
-                    "person-history.when.age-years",
-                    // After the first sentence, which opens on the name.
-                    ...(lastYear !== undefined &&
-                    ["third", "they", "i"].includes(voice)
-                      ? [
-                          ...screenWays(
-                            "person-history",
-                            `person-history.when.band.${stretchOfLife(age)}.${voice}`,
-                          ),
-                          ...screenWays(
-                            "person-history",
-                            `person-history.when.band.${stretchOfLife(age)}.any`,
-                          ),
-                        ]
-                      : []),
-                  ]
-                : []),
-            ]
-      ).filter((key) => key !== lastWhen);
-      const when = pickWay(
-        whens,
-        new Set(),
-        line.recordId,
-        {
-          year,
-          age: String(age ?? ""),
-          their: teller.words?.possessive ?? "their",
-        },
-        ":when",
-      );
-      if (when) {
-        // The engine's one joiner: the opening's stop becomes a comma and
-        // the sentence goes on in lower case, unless it opens on a name.
-        text = framedByAge(
-          { text: when.text, sourceRecordIds: [line.recordId] },
-          { text, sourceRecordIds: [line.recordId] },
-          first ? { name: { text: teller.name } } : {},
-        ).text;
-        whenKey = when.key;
-        framed = true;
-      }
-    }
-    before.set(group, { year, when: whenKey ?? lastWhen, framed });
-    // The story names them in the first sentence that says who it is about.
-    if (first && partText("person-history", wording.key).includes("{who}"))
-      named = true;
-    // The kind of record (born, school, work, office...) picks the
-    // group a screen tells it in: the key's first part.
-    return [
-      {
+function historyRows(lines: readonly HistoryLine[]) {
+  const labels = controls.lifeEvents as Readonly<Record<string, string>>;
+  const told = new Set<string>();
+  return foldLines(lines)
+    .map((line) => {
+      const label = labels[line.key];
+      if (!label) throw new Error(`No label for the life record ${line.key}.`);
+      const slot = NAMED.find((key) => line.slots[key]);
+      const named = slot ? capitalized(line.slots[slot]!) : "";
+      const years = [line.date.slice(0, 4), ...(line.again ?? [])];
+      return {
         date: line.date,
-        text,
-        kind: line.key.split(".")[0],
+        label,
+        value: [named, ...years].filter(Boolean).join(", "),
+        kind: line.key.split(".")[0]!,
         recordId: line.recordId,
-        // Every record the sentence tells: a run's later terms too.
+        // Every record the row stands on: a run's later terms too.
         records: [line.recordId, ...(line.later ?? [])],
-        // The bank piece that worded it, so a story can be checked for variety.
-        piece: wording.key,
-        // The stretch of life it is told in, one telling for all its lines.
-        stretch: stretchNo,
-      },
-    ];
-  });
-  // One telling for each stretch: its sentences in order, every record kept.
-  return told.reduce<
-    ((typeof told)[number] & {
-      pieces?: string[];
-      kinds?: (string | undefined)[];
-    })[]
-  >((rows, row) => {
-    const prev = rows.at(-1);
-    if (!prev || prev.stretch !== row.stretch) return [...rows, row];
-    rows[rows.length - 1] = {
-      ...prev,
-      text: `${prev.text} ${row.text}`,
-      records: [...prev.records, ...row.records],
-      pieces: [...(prev.pieces ?? [prev.piece]), row.piece],
-      // The kinds of record the telling joins (school, a move, an office).
-      kinds: [...new Set([...(prev.kinds ?? [prev.kind]), row.kind])],
-    };
-    return rows;
-  }, []);
+      };
+    })
+    .filter((row) => {
+      const key = `${row.label} ${row.value}`;
+      if (told.has(key)) return false;
+      told.add(key);
+      return true;
+    });
 }
 
 /**
@@ -1436,213 +988,96 @@ export function townMoves(core: CoreState, town: string) {
   };
 }
 
-/**
- * Why a grown person has no job, in the you form, from the records: the
- * household member whose job keeps the home, by its job and employer record,
- * or that no one at home holds a job. The line names its records.
- */
-function noJobLine(
-  core: CoreState,
-  person: NonNullable<ReturnType<typeof personOrFillIn>>,
-  relationOf: (id: string) => string | undefined,
-): { text: string; recordIds: string[] } | null {
-  const age = ageOnDate(makeIsoDate(person.birthDate), makeIsoDate(core.date));
-  if (age < coreAPI(core).parameter("votingAge")) return null;
-  const household = core.households.get(person.householdId);
-  const rank = (id: string) =>
-    relationOf(id) === "partner" ? 0 : relationOf(id) === "parent" ? 1 : 2;
-  const earner = (household?.memberIds ?? [])
-    .filter((id) => id !== person.id)
-    .map((id) => core.people.get(id))
-    .filter((other) => other?.alive && other.jobId)
-    .sort((a, b) => rank(a!.id) - rank(b!.id))[0];
-  const job = earner?.jobId ? core.jobs.get(earner.jobId) : undefined;
-  const employer = job ? core.organizations.get(job.organizationId) : undefined;
-  // Work outside the town has no workplace to name: the line without one is told.
-  if (earner && job && employer && !isOutsideMarket(employer)) {
-    const text = screenLine(
-      "person-history",
-      "person-history.summary.no-work.earner.you",
-      {
-        name: `${earner.givenName} ${earner.familyName}`,
-        employer: employer.name,
-      },
-    );
-    return text
-      ? { text, recordIds: [household!.id, earner.id, job.id, employer.id] }
-      : null;
-  }
-  // Nobody at home earns: said by who lives there, as the player calls them
-  // ("your mother", "your brother"), from the household and family records.
-  const kin = (household?.memberIds ?? [])
-    .filter((id) => id !== person.id && core.people.get(id)?.alive)
-    .map((id) => relationWord(core, id, relationOf(id)))
-    .filter((word): word is string => !!word);
-  // Each relation once, in the plural where there are more than one ("your
-  // daughters"), in the order the household lists them.
-  const said = [...new Set(kin)].map((word) =>
-    kin.filter((other) => other === word).length > 1
-      ? `your ${word.endsWith("child") ? `${word}ren` : `${word}s`}`
-      : `your ${word}`,
-  );
-  const others = (household?.memberIds ?? []).filter(
-    (id) => id !== person.id && core.people.get(id)?.alive,
-  ).length;
-  // When their last job ended, from the job records: the fact a line about
-  // living alone with no job is about. No job on record, no line.
-  const lastJobEnded = [...core.jobs.values()]
-    .filter((job) => job.personId === person.id && job.endsAt)
-    .map((job) => job.endsAt!)
-    .sort()
-    .at(-1);
-  const text =
-    others && kin.length === others
-      ? screenLine(
-          "person-history",
-          "person-history.summary.no-work.none.you",
-          {
-            kin: joinList(said, "or"),
-          },
-        )
-      : !others && lastJobEnded
-        ? screenLine(
-            "person-history",
-            "person-history.summary.no-work.alone.you",
-            { month: monthWords(lastJobEnded) },
-          )
-        : null;
-  return text ? { text, recordIds: household ? [household.id] : [] } : null;
-}
-
 /** A run of terms in one office, as a card's header and lines under the name read it. */
 interface OfficeRun {
   readonly office: string;
-  /** The office said as the seat held in it: "a council member", "mayor". */
-  readonly seat: string;
   readonly since: string;
-  readonly terms: number;
-  readonly wonAgain: boolean;
 }
 
 /**
- * The lines under a person's name (owner, Nov 1: "Under her name, she told
- * legislator. That's not good. There needs to be more text."): who they are
- * now (the office they have held since their first term in it, else their
- * work, their school or their town), then where and when they were born.
- * From the same records the story tells, so the two agree.
+ * Who they are now, under the name, as labels beside names and dates: the
+ * office they hold with its place, their work, their school or town, the
+ * offices they held before, and where and when they were born. From the same
+ * records the life rows read, so the two agree.
  */
-function summaryOf(
-  teller: Teller,
-  now: {
-    readonly office?: OfficeRun | null;
-    readonly work?: {
-      title: string | null;
-      employer: string | null;
-      /** Whether the employer is a government: a person works for it, not at it. */
-      government?: boolean;
-      /** The town they live in, when their work is outside it. */
-      outside?: string | null;
-    } | null;
-    readonly school?: string | null;
-    readonly place?: string | null;
-    readonly born?: { year: string; place: string | null } | null;
-    /** The office held before this one, from a President's record: its kind and state. */
-    readonly before?: { kind: string; state: string; year: string } | null;
-    /** Every office they have held, from their term records (`officesHeld`). */
-    readonly held?: readonly HeldOffice[];
-  },
-): string[] {
-  const you =
-    teller.form === "you" ? ".you" : teller.form === "first" ? ".first" : "";
-  const line = (key: string, slots: Record<string, string>) =>
-    screenLine("person-history", `person-history.summary.${key}${you}`, slots);
-  // The office they hold, said with the place it serves where the bank has the
-  // line for it (owner, Nov 23, P17 and P23: "Why is there no information
-  // about where?"), else as before.
-  const officeKey =
-    now.office && now.office.terms > 1 && now.office.wonAgain
-      ? "office.run"
-      : "office.one";
-  const officeSlots = now.office
-    ? {
-        office: now.office.office,
-        seat: now.office.seat,
-        year: now.office.since.slice(0, 4),
-      }
-    : null;
+function summaryOf(now: {
+  readonly office?: OfficeRun | null;
+  readonly work?: {
+    title: string | null;
+    employer: string | null;
+    /** The town they live in, when their work is outside it. */
+    outside?: string | null;
+  } | null;
+  readonly school?: string | null;
+  readonly place?: string | null;
+  readonly born?: { year: string; place: string | null } | null;
+  /** The office held before this one, from a President's record: its kind and state. */
+  readonly before?: { kind: string; state: string; year: string } | null;
+  /** Every office they have held, from their term records (`officesHeld`). */
+  readonly held?: readonly HeldOffice[];
+}): { label: string; value: string }[] {
+  const words = controls.person;
+  const list = (...parts: (string | null | undefined)[]) =>
+    parts.filter(Boolean).join(", ");
   const servedFrom = now.office
     ? now.held?.find(
         (held) =>
           held.to === null && inSentence(held.office) === now.office!.office,
       )?.place
     : null;
-  const office = officeSlots
-    ? ((servedFrom
-        ? line(`${officeKey}.place`, { ...officeSlots, place: servedFrom })
-        : null) ?? line(officeKey, officeSlots))
-    : null;
-  // The offices they held before and left, each with its place and years, from
-  // their term records, oldest first.
-  const earlier = (now.held ?? [])
-    .filter((held) => held.to !== null && held.place)
-    .map((held) =>
-      held.to === held.from
-        ? line("held.year", {
-            seat: inSentence(held.office),
-            place: held.place!,
-            year: String(held.from),
-          })
-        : line("held.years", {
-            seat: inSentence(held.office),
-            place: held.place!,
-            from: String(held.from),
-            to: String(held.to),
-          }),
-    );
-  // Their job, from the same record the journal reads (`personWorkOf`): told
-  // beside an office they hold too, never in place of it.
-  const work = now.work?.outside
-    ? line("work.outside", { place: now.work.outside })
-    : now.work?.employer
-      ? now.work.title
-        ? line(now.work.government ? "work.title.for" : "work.title", {
-            // One person's job, with its article: "an aide", "a carpenter".
-            title: withArticle(now.work.title),
-            employer: now.work.employer,
-          })
-        : line(now.work.government ? "work.employer.for" : "work.employer", {
-            employer: now.work.employer,
-          })
-      : null;
-  const role =
-    office || work
-      ? null
-      : now.school
-        ? line("school", { school: now.school })
-        : now.place
-          ? line("place", { place: now.place })
-          : null;
-  const born = now.born
-    ? now.born.place
-      ? line("born.place", { place: now.born.place, year: now.born.year })
-      : line("born.year", { year: now.born.year })
-    : null;
-  // The office before, told as what they were when the election was won.
-  const before = now.before
-    ? line(`before.${now.before.kind}`, {
-        state: now.before.state,
-        year: now.before.year,
-      })
-    : null;
-  return [office, work, role, ...earlier, before, born].filter(
-    (text): text is string => !!text,
-  );
+  const rows = [
+    now.office && {
+      label: capitalized(now.office.office),
+      value: list(
+        servedFrom,
+        words.sinceYear.replace("{year}", now.office.since.slice(0, 4)),
+      ),
+    },
+    // Their job, from the same record the journal reads (`personWorkOf`): told
+    // beside an office they hold too, never in place of it.
+    now.work?.outside
+      ? {
+          label: words.work,
+          value: words.workOutside.replace("{place}", now.work.outside),
+        }
+      : now.work?.employer && {
+          label: words.work,
+          value: list(now.work.title, now.work.employer),
+        },
+    now.school && { label: words.school, value: now.school },
+    now.place && { label: words.place, value: now.place },
+    // The offices they held before and left, each with its place and years,
+    // from their term records, oldest first.
+    ...(now.held ?? [])
+      .filter((held) => held.to !== null && held.place)
+      .map((held) => ({
+        label: capitalized(inSentence(held.office)),
+        value: list(
+          held.place,
+          held.to === held.from
+            ? String(held.from)
+            : words.fromTo
+                .replace("{from}", String(held.from))
+                .replace("{to}", String(held.to)),
+        ),
+      })),
+    now.before && {
+      label: (words.priorOffice as Readonly<Record<string, string>>)[
+        now.before.kind
+      ]!,
+      value: list(now.before.state, now.before.year),
+    },
+    now.born && {
+      label: words.born,
+      value: list(now.born.place, now.born.year),
+    },
+  ];
+  return rows.filter((row): row is { label: string; value: string } => !!row);
 }
 
 /**
- * An office run's facts from a card's office lines: its title, the day its
- * first term began (the header's "since" reads the same day), how many terms,
- * and whether they won it again with no term given by appointment.
+ * An office run's facts from a card's office lines: its title and the day its
+ * first term began (the header's "since" reads the same day).
  */
 function officeRunOf(
   lines: readonly HistoryLine[],
@@ -1657,15 +1092,7 @@ function officeRunOf(
   if (!terms.length) return null;
   return {
     office: said,
-    // The seat as the run's own office record counts it.
-    seat: terms[0]!.slots.seat ?? said,
     since: terms[0]!.start ?? terms[0]!.date,
-    terms: new Set(terms.map((line) => line.date.slice(0, 4))).size,
-    // Won again: a later term won at the polls and none given by appointment
-    // (a term the records do not say how they reached claims nothing).
-    wonAgain:
-      terms.slice(1).some((line) => line.key === "office.elected") &&
-      !terms.slice(1).some((line) => line.key === "office.appointed"),
   };
 }
 
@@ -1879,30 +1306,22 @@ function officialCard(core: CoreState, viewerId: string, id: string) {
             key: "office.entered",
             slots: {
               year: publicKnowledge.serviceStart.slice(0, 4),
-              ...officeSlots(office.title, office.seats),
+              office: inSentence(office.title),
             },
             recordId: term.id,
           },
         ]
       : []),
   ];
-  // A holder who is a full person is said with their own record's pronouns
-  // (their terms' gender reads "recorded").
+  // A holder who is a full person is known by their own record.
   const holder = term.personId ? core.people.get(term.personId) : undefined;
-  const teller = tellerOf(
-    viewerId,
-    id,
-    name,
-    holder?.looks?.pronouns ??
-      pronounSetOfGender(holder?.looks?.gender ?? term.identity.gender),
-  );
   const run = officeRunOf(lines, office?.title);
   const held = officesHeld(core, everyTerm.filter(sameHolder(term)) as never);
   return {
     personId: id,
     name,
     // Who they are now and where they come from, under the name.
-    summary: summaryOf(teller, {
+    summary: summaryOf({
       office: run,
       held,
       born: term.identity.birthDate
@@ -1941,7 +1360,7 @@ function officialCard(core: CoreState, viewerId: string, id: string) {
         year: Number((run?.since ?? term.startDate).slice(0, 4)),
       },
     ],
-    history: tellHistory(lines, teller),
+    history: historyRows(lines),
     colleagues: [],
     // The public record's "since" is the run's first term too.
     publicKnowledge: withSince(
@@ -2157,13 +1576,6 @@ export function knownCard(core: CoreState, viewerId: string, otherId: string) {
     return told ? base : [...base, ...entered];
   })();
   const name = `${other.givenName} ${other.familyName}`;
-  const teller = tellerOf(
-    viewerId,
-    otherId,
-    name,
-    other.looks?.pronouns ?? pronounSetOfGender(other.looks?.gender),
-    other.birthDate,
-  );
   // Where they live, when the viewer knows it: their own life, family,
   // housemates and coworkers, or anyone living in the viewer's town.
   const knowsHome =
@@ -2273,12 +1685,7 @@ export function knownCard(core: CoreState, viewerId: string, otherId: string) {
     personId: otherId,
     name,
     // Who they are now and where they come from, under the name.
-    summary: summaryOf(teller, summaryNow),
-    // The player's own lines in their own voice, for the You screen.
-    summaryFirst:
-      teller.form === "you"
-        ? summaryOf({ ...teller, form: "first" }, summaryNow)
-        : [],
+    summary: summaryOf(summaryNow),
     relation,
     // The family fact the relation is read from, the one scenes cite.
     relationRecordId: kin?.factId ?? null,
@@ -2326,8 +1733,7 @@ export function knownCard(core: CoreState, viewerId: string, otherId: string) {
         : [],
     // Where they place themselves politically, as the views engine's label, once the viewer has
     // learned it: an official's or candidate's public stance is learned by everyone; anyone
-    // else's only through what the player was told (the knowledge key a conversation or news
-    // writes). Until then the card says the viewer does not know yet.
+    // else's only through what the player was told (the knowledge key the news writes). Until then the card says the viewer does not know yet.
     ...(() => {
       const learned =
         Boolean(publicKnowledge?.positions?.length) ||
@@ -2336,16 +1742,15 @@ export function knownCard(core: CoreState, viewerId: string, otherId: string) {
         learned && core.modules.has(VIEWS_MODULE_ID)
           ? (viewOf(coreAPI(core), otherId as PersonId)?.label ?? null)
           : null;
-      // The question they care most about, once a talk has told it: worded
-      // by the English engine's question names, from the key the talk wrote.
-      const question = label
-        ? coreAPI(core).knows(viewerId, viewQuestionKey(otherId))?.value
-        : undefined;
-      const about = question ? questionAbout(String(question)) : null;
-      return { view: label, viewUnknown: !label, viewAbout: about };
+      return { view: label, viewUnknown: !label };
     })(),
     // Their pronouns as words, for the headings on their card (she, her, Her); null for they.
-    pronouns: teller.words,
+    pronouns:
+      viewerId === otherId
+        ? null
+        : pronounWords(
+            other.looks?.pronouns ?? pronounSetOfGender(other.looks?.gender),
+          ),
     work:
       (family || housemate || coworker) && job
         ? {
@@ -2409,7 +1814,7 @@ export function knownCard(core: CoreState, viewerId: string, otherId: string) {
     }),
     // Their history from the one history every engine reads, oldest first, for
     // everyone the viewer opens, told as a story.
-    history: tellHistory(lines, teller),
+    history: historyRows(lines),
     // An officeholder's colleagues in office, by their tie records.
     colleagues: colleaguesOf(core, otherId),
     // What the public knows of a figure the viewer may never have met (the

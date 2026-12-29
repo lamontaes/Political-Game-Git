@@ -2,6 +2,7 @@ import { talksWith } from "../director/talks";
 import { drawing, isPlacement } from "./placement";
 import { historyOf } from "../core2/past";
 import { officeById, servingTermsOf, termById } from "../core2/modules/offices";
+import { atWork } from "../core2/at-work";
 import { roleWord } from "./card";
 import { hash as fnv, readRecipe } from "./appearance";
 import { ageOnDate } from "../core2/kernel/dates";
@@ -609,6 +610,54 @@ export function workersAt(core: CoreState, organizationId: string) {
   return { full: full.sort(), counted: counted.sort() };
 }
 
+/** Counted staff whose own schedule has them at this workplace at this minute, read without meeting them. */
+export function countedOnShift(
+  core: CoreState,
+  organizationId: string,
+  counted: readonly string[],
+  minute: number,
+): string[] {
+  const rt = residentsRuntime(core);
+  return counted.filter((id) =>
+    rt?.households
+      .get(rt.householdOfPerson.get(id) ?? "")
+      ?.workCommitments.some(
+        (row) =>
+          row.personId === id &&
+          row.organizationId === organizationId &&
+          atWork(row, core.date, minute),
+      ),
+  );
+}
+
+/**
+ * Who is on shift at a workplace at this minute: its full people, then counted
+ * staff on shift, met now and so filled in, while the room has a spot. Picking
+ * the staff to meet before reading their schedules left a store with sixteen
+ * workers looking empty.
+ */
+export function staffOnShift(
+  core: CoreState,
+  organizationId: string,
+  minute: number,
+  spots: number,
+  but: string,
+): string[] {
+  const { full, counted } = workersAt(core, organizationId);
+  const working = (id: string) =>
+    id !== but && isOnShift(core, id, minute, organizationId);
+  const here = full.filter(working);
+  const met = countedOnShift(core, organizationId, counted, minute).slice(
+    0,
+    Math.max(spots - here.length, 0),
+  );
+  for (const id of met) fillInPerson(core, id);
+  return [
+    ...here,
+    ...met.filter((id) => core.people.get(id)?.alive && working(id)),
+  ];
+}
+
 /** Whether what puts the player somewhere is a shift at their job. */
 export const isWorkShift = (why: string) =>
   why === "work-shift" || why === "attend-scheduled-work-date-segment";
@@ -628,15 +677,12 @@ export function presentIds(
   if (isWorkShift(why)) {
     const job = person.jobId ? core.jobs.get(person.jobId) : undefined;
     if (!job) return [];
-    const staff = workersAt(core, job.organizationId);
-    const full = staff.full.filter((id) => id !== personId);
-    // Two-level world: coworkers still in the counts are met here, so they
-    // are filled in (OPUS-CORE's fillInPerson), up to the room's spots.
-    const room = (backdropStaging(place)?.spots.length ?? 1) - 1;
-    const counted = staff.counted.slice(0, Math.max(room - full.length, 0));
-    for (const id of counted) fillInPerson(core, id);
-    return [...full, ...counted.filter(alive)].filter((id) =>
-      isOnShift(core, id, atMinute, job.organizationId),
+    return staffOnShift(
+      core,
+      job.organizationId,
+      atMinute,
+      (backdropStaging(place)?.spots.length ?? 1) - 1,
+      personId,
     );
   }
   // A bedroom is someone's own room: nobody is drawn in it unless the records

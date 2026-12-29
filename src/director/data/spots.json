@@ -1,0 +1,210 @@
+{
+  "about": "Where the writers' pages open, a row for each spot. Every key is in docs/design/adding-a-page.md.",
+  "work": {
+    "counter": [
+      "occupation:bank-teller",
+      "occupation:cashier",
+      "occupation:customer-service",
+      "occupation:hotel-clerk",
+      "occupation:office-clerk",
+      "occupation:postal-clerk",
+      "occupation:receptionist",
+      "occupation:recreation-attendant",
+      "occupation:retail-sales",
+      "service:food-server"
+    ]
+  },
+  "spots": [
+    {
+      "key": "candidate-asks-resident",
+      "on": "endorsement-ask",
+      "where": "home",
+      "page": "B001b",
+      "part": "B001b:509#a73baab7",
+      "is": ["race.request"],
+      "when": []
+    },
+    {
+      "key": "counter-stranger",
+      "on": "tap",
+      "does": "counter",
+      "where": "their-work",
+      "page": "H002",
+      "part": "H002:6#408f155e",
+      "line": "voice",
+      "opens": "H002:7#3badec6a",
+      "is": ["talk.hardly-know"],
+      "when": ["!talk.know-each-other"]
+    },
+    {
+      "key": "counter-still-here",
+      "on": "tap",
+      "does": "counter",
+      "where": "their-work",
+      "page": "H002",
+      "part": "H002:6#408f155e",
+      "line": "voice",
+      "opens": "H002:86#5c393490",
+      "is": ["talk.hardly-know"],
+      "when": ["talk.know-each-other", "talk.still-here"]
+    },
+    {
+      "key": "counter-third-time",
+      "on": "tap",
+      "does": "counter",
+      "where": "their-work",
+      "page": "H002",
+      "part": "H002:99#7c252ed6",
+      "line": "voice",
+      "opens": "H002:140#d7b1a227",
+      "is": ["talk.hardly-know"],
+      "when": ["!talk.still-here", "talk.third-in-a-row"]
+    },
+    {
+      "key": "counter-back",
+      "on": "tap",
+      "does": "counter",
+      "where": "their-work",
+      "page": "H002",
+      "part": "H002:99#7c252ed6",
+      "line": "voice",
+      "opens": "H002:101#453b633e",
+      "picks": "H002:6#408f155e",
+      "is": ["talk.hardly-know"],
+      "when": ["!talk.still-here", "talk.came-back", "!talk.third-in-a-row"]
+    },
+    {
+      "key": "counter-knows-you-a-little",
+      "on": "tap",
+      "does": "counter",
+      "where": "their-work",
+      "page": "H002",
+      "part": "H002:210#88208124",
+      "line": "voice",
+      "opens": "H002:211#e3e1c823",
+      "is": ["talk.hardly-know"],
+      "when": ["!talk.still-here", "talk.met-once-or-twice", "!talk.came-back"]
+    },
+    {
+      "key": "first-shift-owner",
+      "on": "tap",
+      "where": "our-work",
+      "page": "A002",
+      "part": "A002:192#7939e3c6",
+      "is": ["jobs.met-owner"],
+      "when": ["jobs.met-owner"],
+      "line": "page"
+    },
+    {
+      "key": "first-shift-greeting",
+      "on": "tap",
+      "where": "our-work",
+      "page": "A002",
+      "part": "A002:216#46436e27",
+      "is": ["jobs.new-coworker"],
+      "when": ["!talk.know-each-other", "jobs.greets-first"],
+      "line": "page"
+    },
+    {
+      "key": "first-shift",
+      "on": "tap",
+      "where": "our-work",
+      "page": "A002",
+      "part": "A002:252#8b39fba0",
+      "is": ["jobs.new-coworker"],
+      "when": ["!talk.know-each-other", "!jobs.greets-first"],
+      "line": "page"
+    },
+    {
+      "key": "ask-about-a-job",
+      "on": "ask",
+      "where": "their-work",
+      "page": "A001",
+      "part": "A001:142#c5a1bd65",
+      "when": ["jobs.ask-owner", "!talk.know-each-other"],
+      "line": "page"
+    },
+    {
+      "key": "waiting-on-a-job",
+      "on": "ask",
+      "where": "their-work",
+      "page": "A001",
+      "part": "A001:184#c5a1bd65",
+      "when": ["jobs.awaiting-owner", "!talk.know-each-other"],
+      "line": "page"
+    },
+    {
+      "key": "council-it-passed",
+      "on": "after-vote",
+      "where": "meeting",
+      "page": "A003",
+      "part": "A003:50#c5a1bd65",
+      "when": [
+        "law.council-carried",
+        "law.council-both-yes",
+        "law.first-on-bill"
+      ]
+    },
+    {
+      "key": "after-square-speech",
+      "on": "after-speech",
+      "where": "square",
+      "page": "B006b",
+      "part": "B006b:121#a783c290",
+      "line": "page",
+      "is": ["them.heard"],
+      "when": ["them.warmer"]
+    },
+    {
+      "key": "you-call-the-winner",
+      "on": "result-call",
+      "where": "phone",
+      "page": "B018",
+      "part": "B018:44#154a2f07",
+      "is": ["race.loss-call"],
+      "when": [],
+      "stopsAt": ["B018:59#8a563b5d"],
+      "keeps": {
+        "conceded": ["B018:49#551066b8", "B018:53#3e1762c9"]
+      }
+    },
+    {
+      "key": "party-glad",
+      "on": "party",
+      "where": "party",
+      "page": "O359",
+      "part": "O359:64#4c40435a",
+      "line": "page",
+      "when": ["them.party-chair"],
+      "leaveOut": [
+        "O359:88#4161aea1",
+        "O359:93#26a451e2",
+        "O359:119#46d1373b",
+        "O359:122#d5fa65bd",
+        "O359:125#7edf1137",
+        "O359:139#aeb1adf7",
+        "O359:145#762a1f06"
+      ],
+      "keeps": {
+        "join-party": ["O359:136#683eb4d8"]
+      }
+    },
+    {
+      "key": "party-wary",
+      "on": "party",
+      "where": "party",
+      "page": "O359",
+      "part": "O359:154#b62aceb0",
+      "line": "page",
+      "when": ["them.party-chair"],
+      "leaveOut": [
+        "O359:160#34ebbe47",
+        "O359:166#5ccd33d5",
+        "O359:211#23c2164b"
+      ],
+      "keeps": {
+        "join-party": ["O359:244#4ec5ee64"]
+      }
+    }
+  ]
+}

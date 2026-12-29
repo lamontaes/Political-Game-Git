@@ -140,7 +140,13 @@ export function homeReply(
   const reply = pick
     ? answerTalk(here.talk, Number(pick.key.split(":")[1]), means, here.world)
     : silentTalk(here.talk, means, here.world);
-  const next = h.part === 7 ? 138 : 711;
+  const next =
+    h.part !== 7
+      ? 711
+      : pick?.key === "O101:10" &&
+          here.world.fact("president.close-election") === true
+        ? 216
+        : 138;
   const then = stage(core, opening, c.playerId, c.otherId, c.presentIds, next);
   if (!reply || !then) throw Error("Not an offered line");
   const lines = [...c.lines];

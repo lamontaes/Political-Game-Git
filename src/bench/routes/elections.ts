@@ -5,11 +5,9 @@ import {
   electionNight,
   resultMomentOf,
   electionDay,
-  canvassedLine,
-  stayedHomeLine,
+  canvassedRows,
 } from "../election-night";
 import { campaignDay, outingScene } from "../campaign";
-import { checkInAtPolls } from "../polling-check-in";
 import { backdropFor, scenePlace } from "../scene";
 import { pollingScene } from "../polling";
 import type { Route } from "../session-state";
@@ -28,9 +26,10 @@ export const electionsRoutes: readonly Route[] = [
     },
   },
   {
-    match: ({ request, url }) => request.method === "POST" && url.pathname === "/api/election-night/call",
-    run: async ({url,send}) => {
-      const response=resultCall(url);
+    match: ({ request, url }) =>
+      request.method === "POST" && url.pathname === "/api/election-night/call",
+    run: async ({ url, send }) => {
+      const response = resultCall(url);
       send(response ? 200 : 400, response ?? { unavailable: true });
     },
   },
@@ -51,7 +50,12 @@ export const electionsRoutes: readonly Route[] = [
       send(
         200,
         night && !state.nightsWatched.has(`${id}|${night.contestId}`)
-          ? { ...night, resultMomentId: result, phone: state.player?.personId === id ? callOffer(night) : undefined }
+          ? {
+              ...night,
+              resultMomentId: result,
+              phone:
+                state.player?.personId === id ? callOffer(night) : undefined,
+            }
           : null,
       );
       return;
@@ -69,25 +73,6 @@ export const electionsRoutes: readonly Route[] = [
       return;
     },
   },
-  {
-    match: ({ request, url }) =>
-      request.method === "POST" && url.pathname === "/api/polling-place/check-in",
-    run: async ({ url, send }) => {
-      const player = state.player;
-      const visit = player?.pollingPlace;
-      if (!player || !visit || url.searchParams.get("id") !== visit.record.id)
-        return send(409, { stale: true });
-      const step = visit.checkIn?.step ?? "arrive";
-      const action = url.searchParams.get("action");
-      if (String(step) !== url.searchParams.get("step") ||
-          (step !== "arrive" && visit.checkIn?.workerId !== url.searchParams.get("workerId")) ||
-          !action || (step === "arrive") !== (action === "go"))
-        return send(409, { stale: true });
-      const checkIn = checkInAtPolls(player, action);
-      if (!checkIn && action !== "go") return send(409, { stale: true });
-      send(200, { checkIn });
-    },
-  },
   // Election morning: what the day holds, the canvass for a candidate,
   // and the choice to vote.
   {
@@ -100,7 +85,7 @@ export const electionsRoutes: readonly Route[] = [
       // The held morning is a choice of destination. Nobody has arrived
       // at the polling place, or agreed to accompany the player, yet.
       const before = () => {
-        if (!date || !visit || !player?.personId || visit.checkIn) return;
+        if (!date || !visit || !player?.personId) return;
         const core = requireCore();
         const { minuteOfDay } = player.morningOn(date);
         const { place } = scenePlace(
@@ -126,8 +111,6 @@ export const electionsRoutes: readonly Route[] = [
               // clock stopped at to ask; the clock moves to the same moment
               // when the morning is over (`settleMorning`).
               at: state.player.morningOn(date),
-              before: before(),
-              ...(visit?.checkIn ? { checkIn: checkInAtPolls(state.player) } : {}),
             }
           : null,
       );
@@ -170,13 +153,7 @@ export const electionsRoutes: readonly Route[] = [
       });
       state.canvassedOn.add(`${state.player.personId}|${date}`);
       send(200, {
-        line: canvassedLine(
-          requireCore(),
-          state.player.personId,
-          date,
-          day.canvass.filingId,
-          result,
-        ),
+        rows: canvassedRows(result),
         // The vote is on: a door knocked today says nothing more than its answer.
         scene: result.met.length
           ? outingScene(
@@ -235,22 +212,8 @@ export const electionsRoutes: readonly Route[] = [
       request.method === "POST" && url.pathname === "/api/polling-place/leave",
     run: async ({ send }) => {
       if (!state.player) throw new Error("Generate a town first.");
-      const date = state.player.pollingPlace?.record.electionDate;
-      const record = state.player.leavePolls();
-      send(200, {
-        record,
-        pollingPlace: null,
-        // Leaving casts nothing, whatever was marked on the paper.
-        line:
-          date && state.player.personId
-            ? stayedHomeLine(
-                requireCore(),
-                state.player.personId,
-                date,
-                record.contestIds,
-              )
-            : null,
-      });
+      // Leaving casts nothing, whatever was marked on the paper.
+      send(200, { record: state.player.leavePolls(), pollingPlace: null });
       return;
     },
   },

@@ -24,7 +24,7 @@
  * enough there.
  */
 import { historyOf } from "../core2/past";
-import { officeSaid } from "./cause-facts";
+import { officeSaid } from "./office-said";
 import { metRecords, relationFacts, type MetRecord } from "./relation-facts";
 import { P } from "../core2/parameters";
 import { coreAPI } from "../core2/state";
@@ -40,7 +40,7 @@ import { lawChain } from "../core2/modules/laws";
 import { aidePostsOf } from "../core2/modules/staff";
 import { corePlaceByJurisdictionId } from "../core2/place-lookup";
 import { officeWords, sceneSaysWhat, whatSaid } from "../english/said-as";
-import { jobSaid } from "../english/journal-words";
+import { jobSaid } from "../english/name-words";
 import { spoken } from "./words";
 import type { Fact } from "../english/bank-line";
 import type { CoreState, PersonId } from "../core2/types";

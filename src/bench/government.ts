@@ -1,7 +1,8 @@
+import { pageAt } from "../director/pages/spots";
 import controls from "./data/controls.json" with { type: "json" };
 import { lastTimeOf } from "./last-time";
 import { raceTitle } from "./race-words";
-import { saidOffice, spokenOffice } from "../director/filing-visit";
+import { saidOffice, spokenOffice } from "./filing-office-said";
 import { properName } from "../director/words";
 import { ageOnDate } from "../core2/kernel/dates";
 import { parameter } from "../core2/parameters";
@@ -102,7 +103,25 @@ function partyView(core: CoreState, personId: string) {
   const tie = core.people.has(personId) ? partyTie(api, personId) : null;
   const member = parties.find((row) => row.id === tie?.partyId);
   return {
-    parties: parties.map((row) => ({ id: row.id, name: row.name })),
+    parties: parties.map((row) => ({
+      id: row.id,
+      name: row.name,
+      leaderId: row.leaderId,
+      canAsk:
+        !!row.leaderId &&
+        !!core.people.get(row.leaderId)?.alive &&
+        typeof pageAt(
+          {
+            core,
+            playerId: personId,
+            themId: row.leaderId,
+            recordId: row.id,
+            byPhone: false,
+            at: { date: core.date, minuteOfDay: 0, outing: false },
+          },
+          "party",
+        ) === "object",
+    })),
     member:
       tie && member
         ? {

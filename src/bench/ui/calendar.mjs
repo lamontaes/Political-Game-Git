@@ -192,11 +192,11 @@ export function calendarScreen({
                       "div",
                       { className: "what" },
                       el("span", { textContent: item.line }),
-                      // Once marked, the plan in the record's words.
-                      item.attend.plan
+                      // Once marked, the hour it starts.
+                      item.attend.starts
                         ? el("span", {
-                            className: "attend-plan",
-                            textContent: item.attend.plan,
+                            className: "attend-starts",
+                            textContent: item.attend.starts,
                           })
                         : "",
                       attendButton(item),

@@ -5,15 +5,10 @@
 // right, each a header strip of its own depth under a broken gold outline.
 // Every screen of that look builds from these parts, never its own markup.
 import { el } from "./dom.mjs";
-import { picture } from "./picture.mjs";
 import { rosterScreen } from "./roster-screen.mjs";
 import { partyClass as partyClassOf } from "./map.mjs";
 import { makeButton } from "./button.mjs";
 import { face as drawFace } from "./face.mjs";
-
-/** Characters a chapter needs to run in two columns, and a first paragraph to take a drop cap (layout, not game rules). */
-const JOURNAL_TWO_COLUMNS = 700;
-const JOURNAL_DROP_CAP = 120;
 
 /**
  * A section: its header strip (`depth` 1 to 5 sets how deep the strip's
@@ -126,64 +121,29 @@ export function sharedSaid(shared, words) {
 }
 
 /**
- * A life's lines as paragraphs, in the order they were lived (Fable A, Nov 13,
- * rule 17: "A life is told in order everywhere it is told"): the card's lines
- * come oldest first, and a new paragraph starts where the kind of thing
- * changes (`groups`: the kinds that belong together), so related lines sit
- * together without ever moving a line out of its year.
+ * A life as dated rows, oldest first: what happened, then who or where by name
+ * and the year. Each row stands on its record.
  */
-export function inOrderParagraphs(lines, groups) {
-  const at = new Map(
-    groups.flatMap((kinds, i) => kinds.map((kind) => [kind, i])),
-  );
-  const paragraphs = [];
-  let last;
-  for (const line of lines) {
-    // A stretch of life told as one telling is a paragraph of its own.
-    const group =
-      line.stretch !== undefined
-        ? `stretch ${line.stretch}`
-        : (at.get(line.kind) ?? groups.length);
-    if (!paragraphs.length || group !== last) paragraphs.push([]);
-    paragraphs.at(-1).push(line);
-    last = group;
-  }
-  return paragraphs;
-}
-
-/**
- * A life told as sentences, never a list of dates: the card's lines (oldest
- * first, each with its kind and the record behind it) in the order they were
- * lived (`inOrderParagraphs`), each paragraph in the story face, each sentence
- * on its record.
- */
-export function lifeStory(lines, groups, onOpen) {
-  const paragraphs = inOrderParagraphs(lines, groups);
-  return paragraphs
-    .filter((rows) => rows.length)
-    .map((rows) =>
-      introText(
-        ...rows.flatMap((row, i) => {
-          const sentence = el("span", { textContent: row.text });
-          sentence.dataset.record = row.recordId;
-          // Dev mode only: the sentence opens its record in the one Trace box.
-          if (onOpen && row.recordId) {
-            const open = () => onOpen(row.recordId);
-            sentence.classList.add("pick");
-            sentence.tabIndex = 0;
-            sentence.setAttribute("role", "button");
-            sentence.addEventListener("click", open);
-            sentence.addEventListener("keydown", (event) => {
-              if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                open();
-              }
-            });
-          }
-          return i ? [" ", sentence] : [sentence];
-        }),
-      ),
-    );
+export function lifeRows(lines, onOpen) {
+  const list = dotRows(lines);
+  [...list.children].forEach((node, i) => {
+    const { recordId } = lines[i];
+    node.dataset.record = recordId;
+    // Dev mode only: the row opens its record in the one Trace box.
+    if (!onOpen || !recordId) return;
+    const open = () => onOpen(recordId);
+    node.classList.add("pick");
+    node.tabIndex = 0;
+    node.setAttribute("role", "button");
+    node.addEventListener("click", open);
+    node.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        open();
+      }
+    });
+  });
+  return list;
 }
 
 /** A name that opens its card: bold gold in the sentence, a button for keyboard and screen reader. */
@@ -226,7 +186,9 @@ export function dotRows(rows, { oneLine = false } = {}) {
       el(
         "div",
         { className: "dotrow" },
-        el("span", { className: "dotlabel", textContent: row.label }),
+        row.label instanceof Node
+          ? el("span", { className: "dotlabel" }, row.label)
+          : el("span", { className: "dotlabel", textContent: row.label }),
         el("span", { className: "dotleader" }),
         row.value instanceof Node
           ? el("span", { className: "dotvalue" }, row.value)
@@ -435,75 +397,15 @@ export function patchNotesScreen({ builds, title }) {
   });
 }
 
-/**
- * The journal as the Nov 8 play mock draws it (pl-journal), on the one list-beside-detail
- * part (`rosterScreen`): "My story" lists the chapters, each with its years, the newest
- * chosen; the chosen chapter is its title over two columns of prose with a drop cap.
- * `chapters`: [{ title, from, through, lines: [{ text }] }].
- */
-export function journalScreen({ chapters, labels, yearOf }) {
-  const yearsOf = (chapter) => {
-    const from = yearOf(chapter.from);
-    const through = yearOf(chapter.through);
-    return from === through ? from : `${from} to ${through}`;
-  };
-  if (!chapters.length)
-    return [
-      stripSection(
-        1,
-        labels.title,
-        el("p", { className: "intro", textContent: labels.empty }),
-      ),
-    ];
-  return rosterScreen({
-    title: labels.title,
-    className: "journal",
-    chosenKey: String(chapters.length - 1),
-    groups: [
-      {
-        entries: chapters.map((chapter, at) => ({
-          key: String(at),
-          label: chapter.title,
-          aside: yearsOf(chapter),
-          chapter,
-        })),
-      },
-    ],
-    render: ({ chapter }) => [
-      // The chapter's title is the chosen row beside it; the page does not say it again.
-      stripSectionBare(
-        2,
-        // The picture of the place the chapter's lines happened in; none on record, no slot.
-        ...(chapter.picture
-          ? [
-              picture({
-                src: chapter.picture.url,
-                className: "journal-picture",
-              }),
-            ]
-          : []),
-        // Two columns and a drop cap only where the words fill them: a short
-        // chapter is one column and a one-line first paragraph has no drop cap.
-        el(
-          "div",
-          {
-            className: `journal-text${
-              chapter.lines.reduce((n, l) => n + l.text.length, 0) <
-              JOURNAL_TWO_COLUMNS
-                ? " one-column"
-                : ""
-            }`,
-          },
-          ...chapter.lines.map((line, at) =>
-            el("p", {
-              className: `intro${at === 0 && line.text.length >= JOURNAL_DROP_CAP ? " lead" : ""}`,
-              textContent: line.text,
-            }),
-          ),
-        ),
-      ),
-    ],
-  });
+/** The journal: its title, and that nothing is written yet. */
+export function journalScreen(labels) {
+  return [
+    stripSection(
+      1,
+      labels.title,
+      el("p", { className: "intro", textContent: labels.empty }),
+    ),
+  ];
 }
 
 /**

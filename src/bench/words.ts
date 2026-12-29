@@ -1,13 +1,11 @@
 // The words the bench shows for records, all from the English engine's data.
-import { admittedParts } from "../english/bank-parts";
-import { JOURNAL_WORDS } from "../english/journal-words";
+import { relationWord as wordOf } from "../english/name-words";
 import { properName } from "../director/words";
 import { schoolNameWords } from "../english/school-names";
 import type { CoreState } from "../core2/types";
 import { schoolsAttended } from "../core2/past";
 import billCatalog from "../core2/data/legislature/bill-catalog.json" with { type: "json" };
 import lineNames from "../core2/data/budgets/line-names.json" with { type: "json" };
-import choiceBank from "../../data/english/parts/choice-names.json" with { type: "json" };
 
 /** "aunt", "brother": the English engine's relation word for a kin key and the other person's look. */
 export function relationWord(
@@ -16,10 +14,9 @@ export function relationWord(
   kin: string | null | undefined,
 ): string | null {
   if (!kin) return null;
-  const words = JOURNAL_WORDS.relationWords[kin];
-  if (!words) return null;
-  const gender = core.people.get(otherId)?.looks?.gender ?? "other";
-  return words[gender as keyof typeof words] ?? words.other ?? null;
+  return (
+    wordOf(kin, core.people.get(otherId)?.looks?.gender ?? "other") ?? null
+  );
 }
 
 /** The schools a person attended, in order, named from each school's own record (the school engine's run before the start and its record in play). */
@@ -45,58 +42,6 @@ export function schoolsOf(core: CoreState, personId: string) {
       // high school) is listed once, from the year the person started there.
       .filter((school, at, all) => school.name !== all[at - 1]?.name)
   );
-}
-
-interface ChoicePart {
-  key: string;
-  move: string;
-  text: string;
-  transcriptsUsing: number;
-}
-const SLOT = /\{([a-z_]+)\}/g;
-const HAS_SLOT = /\{[a-z_]+\}/;
-
-/**
- * A choice's name from OPUS-WORDS' mined bank ("Take a break.", "Call
- * Sarah Sykes."): the most-used wording the owner's grades leave in for the
- * act whose slots the target's record can fill. Null where the bank has no
- * wording yet.
- */
-export function choiceName(
-  actionId: string,
-  targetName: string | undefined,
-): { text: string; key: string } | null {
-  const parts = admittedParts(
-    choiceBank.parts as ChoicePart[],
-    (part) => part.move === actionId,
-  )
-    .filter((part) => !HAS_SLOT.test(part.text) || targetName)
-    .sort(
-      (a, b) =>
-        b.transcriptsUsing - a.transcriptsUsing || a.key.localeCompare(b.key),
-    );
-  const part = parts[0];
-  if (!part) return null;
-  return {
-    key: part.key,
-    text: part.text.replace(SLOT, () => targetName ?? ""),
-  };
-}
-
-/**
- * The name the journal of acts and a place's reasons give an act, from the
- * choice-names bank's slot-free wording ("Hold a meeting"), keyed by the act's
- * id. An act the bank has no slot-free name for is left out.
- */
-export function actionNames(): Record<string, string> {
-  const names: Record<string, string> = {};
-  for (const move of new Set(
-    (choiceBank.parts as ChoicePart[]).map((p) => p.move),
-  )) {
-    const named = choiceName(move, undefined);
-    if (named) names[move] = named.text.replace(/\.$/, "");
-  }
-  return names;
 }
 
 /**

@@ -1,10 +1,10 @@
 // Election night (owner, Oct 26: "its own pop-up menu kind of thing"; mock pl-night): the
-// title, then strips: the count as the places report (names and votes), what the narrator
-// says of it, and the way on. A step is { lines: [{ text }], totals: [{ name, votes }] } or,
-// last, { nation: { lines, races } }.
+// title, then strips: the count so far (names and votes), the place that just
+// reported or who won, and the way on. A step is
+// { place, rows: [{ label, value }], totals: [{ name, votes }] } or, last, { nation: { races } }.
 import { el } from "./dom.mjs";
 import { makeButton } from "./button.mjs";
-import { stripSection, introText, dotRows } from "./strips.mjs";
+import { stripSection, dotRows } from "./strips.mjs";
 
 /**
  * `step`; `title`; `labels`: { count, nation, vote, votes, marginBy, points, next, close };
@@ -20,7 +20,6 @@ export function electionNight({ title, step, labels, last, onNext }) {
         label: entry.name,
         value: `${entry.votes.toLocaleString("en-US")} ${entry.votes === 1 ? labels.vote : labels.votes}`,
       }));
-  const lines = (step.nation ?? step).lines.map((line) => introText(line.text));
   const next = makeButton({
     className: "action",
     textContent: last ? labels.close : labels.next,
@@ -39,7 +38,9 @@ export function electionNight({ title, step, labels, last, onNext }) {
         step.nation ? labels.nation : labels.count,
         dotRows(rows),
       ),
-      stripSection(2, labels.call, ...lines),
+      ...(step.rows?.length
+        ? [stripSection(2, step.place ?? labels.call, dotRows(step.rows))]
+        : []),
     ),
     next,
   );

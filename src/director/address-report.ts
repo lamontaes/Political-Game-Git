@@ -4,7 +4,7 @@ import { openingTiesOf } from "../core2/opening-ties";
 import { addDaysText } from "../core2/kernel/dates";
 import { talksWith } from "./talks";
 import type { ConversationLine } from "./conversation";
-import type { JournalChapter } from "./journal";
+
 import { saidOf, sentenceText } from "./address-render";
 import { ADDRESS_FACT } from "./opening-facts";
 import { pendingListener } from "./listening";
@@ -72,7 +72,6 @@ export function keepReport(
   if (
     line.kind !== "government-news" ||
     line.act !== "tell" ||
-    line.feeling ||
     !line.subjectId.startsWith("government-news:")
   )
     return;
@@ -87,11 +86,8 @@ export function keepReport(
     learnedAt: core.date,
   });
 }
-export function journalReports(
-  core: CoreState,
-  personId: PersonId,
-): JournalChapter[] {
-  const result: JournalChapter[] = [];
+export function journalReports(core: CoreState, personId: PersonId) {
+  const result = [];
   for (const f of core.knowledgeByPerson.get(personId)?.values() ?? []) {
     if (!f.key.startsWith(reportKey) || f.access !== "told") continue;
     const p = core.people.get(f.sourceId);

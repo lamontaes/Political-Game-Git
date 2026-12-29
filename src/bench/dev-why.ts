@@ -1011,7 +1011,7 @@ const STOPS_BECAUSE: Record<string, string> = {
 const OUTCOME_SAID: Record<string, string> = {
   "scene-now": "staged, and it stops the day",
   "scene-waiting": "staged, waiting for its setting to open",
-  "journal-line": "a Journal line, no scene",
+  "journal-line": "no scene",
 };
 
 /**

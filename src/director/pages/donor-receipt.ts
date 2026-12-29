@@ -1,7 +1,27 @@
 import type { CampaignRow } from "../../core2/modules/campaigns";
 import type { WrittenPage } from "./page-format";
 import type { PageMoment } from "./page-world";
-import { answerTalk, meaningsFor, viewTalk, type PageWorld } from "./page-talk";
+import facts from "../../../data/english/pages/facts.json" with { type: "json" };
+import {
+  type MeaningRow,
+  answerTalk,
+  meaningsFor,
+  viewTalk,
+  type PageWorld,
+} from "./page-talk";
+
+// The same offer on the dial screen and on the receipt. The instruction
+// above the choices is a page direction, never a line spoken on the phone.
+export function donorRequest(page: WrittenPage, world: PageWorld) {
+  if (page.code !== "H122" || page.text !== "7714b1a25894e13f") return;
+  const talk = page.parts.find((p) => p.at === 478)?.talks[0];
+  if (!talk) return;
+  return viewTalk(
+    talk,
+    meaningsFor(page.code, facts.rows as unknown as MeaningRow[]),
+    world,
+  )?.picks.find((p) => p.at === 484);
+}
 
 /**
  * Read a settled call by its position in the filing's history. A date and
@@ -84,19 +104,7 @@ export function donorReceipt(
       ? undefined
       : answerTalk(talk, replyAt, meanings, world);
   if (reply === null) return null;
-  const request =
-    page.code === "H122"
-      ? page.parts.find((p) => p.at === 478)?.talks[0]
-      : undefined;
-  const ask =
-    request &&
-    viewTalk(
-      request,
-      meaningsFor(page.code, [
-        { says: "Pick one.", at: ["H122:480"], aside: true },
-      ]),
-      world,
-    )?.picks.find((p) => p.at === 484);
+  const ask = donorRequest(page, world);
   if (page.code === "H122" && !ask) return null;
   return {
     filingId: campaign.filingId,

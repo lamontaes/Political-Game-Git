@@ -38,8 +38,19 @@ export function stopgap(
 ): StopgapEntry {
   const row = byId.get(id);
   if (!row) throw new Error(`Unregistered stopgap: ${id}`);
-  if (row.status === "open") (context?.stopgapHits ?? running)?.add(id);
+  const hits = context?.stopgapHits ?? running;
+  if (row.status === "open" && hits && !hits.has(id)) keepSorted(hits, id);
   return row;
+}
+
+/**
+ * The set is part of a saved world, so its order must not depend on which
+ * stand-in happened to run first: a reopened life has to read the same.
+ */
+function keepSorted(hits: Set<string>, id: string): void {
+  const all = [...hits, id].sort();
+  hits.clear();
+  for (const held of all) hits.add(held);
 }
 
 export function developerBanners(context: {

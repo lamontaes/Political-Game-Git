@@ -102,13 +102,7 @@ export async function personCardNode(
     // where and when, their work and where they were born (owner, Nov 7, row
     // 54: the card in your words, never a sheet of facts; Nov 23, P17, P23).
     ...(c.summary?.length
-      ? [
-          stripSection(
-            1,
-            heading("whoIs", "whoAre"),
-            introText(c.summary.join(" ")),
-          ),
-        ]
+      ? [stripSection(1, heading("whoIs", "whoAre"), dotRows(c.summary))]
       : []),
     ...(c.traitLines?.length
       ? [
@@ -133,13 +127,6 @@ export async function personCardNode(
                   ? fill(ctx.controls.who.viewUnknown)
                   : ctx.controls.who.viewUnknownThey,
             ),
-            ...(c.viewAbout
-              ? [
-                  introText(
-                    ctx.controls.who.viewAbout.replace("{about}", c.viewAbout),
-                  ),
-                ]
-              : []),
           ),
         ]
       : []),
@@ -155,7 +142,7 @@ export async function personCardNode(
             stripSection(
               5,
               capital(heading("lifeStory", "lifeStoryThey")),
-              ...ctx.lifeParagraphs(c.history),
+              ...ctx.lifeSection(c.history),
             ),
           ),
         ]

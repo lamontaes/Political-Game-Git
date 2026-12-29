@@ -1965,7 +1965,7 @@ export class DevMode {
       why: !entry
         ? "none staged"
         : entry.outcome === "journal-line"
-          ? `closed as a journal line: ${entry.closed ?? "no reason kept"}`
+          ? `closed with no scene: ${entry.closed ?? "no reason kept"}`
           : `${entry.outcome}`,
     };
   }

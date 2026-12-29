@@ -1,14 +1,15 @@
+import { writtenScene } from "../director/written-scene";
 import { trackListening, pendingListener } from "../director/listening";
 import { hearPart } from "./broadcast";
 import type { BenchRequestOptions, Route, ServerState } from "./session-state";
+import { isPage } from "../director/pages/spots";
 import {
+  talkView,
   namesFor,
   requireCore,
   sceneNow,
   state,
-  talkView,
 } from "./session-state";
-import { shoppingAtCheckout } from "./checkout";
 import { artRoutes } from "./routes/art";
 import { talkRoutes } from "./routes/talk";
 import { pageRoutes } from "./routes/page";
@@ -158,6 +159,24 @@ function openTheGame(personId: string) {
         : director.openingScene(personId as PersonId).momentId,
   };
 }
+/** Resume a still-unanswered written call. A job already taken or declined
+ * via Jobs and school has no open offer and must not ring a second time. */
+function pendingCall() {
+  const { core, director, player } = state;
+  const person = player?.personId,
+    packet = player?.packet;
+  if (!core || !director || !person || packet?.kind !== "stop") return;
+  const book = director.ledger.people.get(person);
+  for (const row of packet.stop.modules) {
+    if (row.moduleId !== "p13-story-director") continue;
+    const entry = book?.schedule.find((item) => item.momentId === row.recordId);
+    if (
+      entry?.bindings.some((b) => b.typeKey === "job-offer") &&
+      writtenScene(core, director, person, entry)?.offer
+    )
+      return entry.momentId;
+  }
+}
 const ROUTES: readonly Route[] = [
   ...artRoutes,
   ...talkRoutes,
@@ -304,7 +323,11 @@ const ROUTES: readonly Route[] = [
               ...playing,
               saveId: state.lifeId,
               playing: true,
+              pendingCall: pendingCall(),
               packet: state.player!.packet,
+              ...(state.conversation && isPage(state.conversation)
+                ? { pageTalk: talkView(state.conversation) }
+                : {}),
               ...(state.conversation?.afterAddress
                 ? { homeTalk: talkView(state.conversation) }
                 : {}),
@@ -332,9 +355,13 @@ const ROUTES: readonly Route[] = [
       send(200, {
         ...life,
         saveId: id,
+        pendingCall: pendingCall(),
         packet: state.player!.packet,
         ...(state.conversation?.afterAddress
           ? { homeTalk: talkView(state.conversation) }
+          : {}),
+        ...(state.conversation && isPage(state.conversation)
+          ? { pageTalk: talkView(state.conversation) }
           : {}),
       });
       return;
@@ -640,7 +667,6 @@ export async function replayLife(
       lifeId &&
       (result.skipped.length ||
         !state.life ||
-        state.life.commands.length !== save.commands.length ||
         state.core?.date !== save.savedAt ||
         (save.cover && save.cover.personId !== state.player?.personId))
     )
@@ -662,28 +688,12 @@ async function replayCommands(
   save: SaveV1,
   options: BenchRequestOptions,
 ): Promise<Pick<Game, "skipped" | "upgradedFrom">> {
-  let index = 0;
   return replaySave(save, async (command) => {
-    index++;
     const { method, url } = command.payload as { method: string; url: string };
-    const recorded = new URL(url, "http://bench");
-    // A work question in an older save must keep its original answer.
-    // The first private H002 example identified the page only on its answer.
-    let replayCheckout = false;
-    if (recorded.pathname === "/api/talk/open") {
-      const next = save.commands[index]?.payload as
-        { url?: string } | undefined;
-      const answer = new URL(next?.url ?? "/", "http://bench");
-      replayCheckout =
-        recorded.searchParams.get("page") === "H002" ||
-        (answer.pathname === "/api/talk/say" &&
-          answer.searchParams.get("key")?.startsWith("H002:") === true);
-    }
-    const reply = await benchRequest(method, recorded, {
+    const reply = await benchRequest(method, new URL(url, "http://bench"), {
       ...options,
-      replayCheckout,
+      replaying: true,
       replayBill: true,
-      replayHome: recorded.searchParams.get("page") === "O101",
     });
     if (reply.status >= 400)
       throw new Error(`${method} ${url} answered ${reply.status}`);
@@ -722,7 +732,6 @@ function worldMark(): readonly unknown[] {
     state.player,
     state.player?.packet,
     state.conversation,
-    state.filingVisit,
     state.visit,
     state.outing,
     state.tapped,
@@ -740,15 +749,13 @@ export async function benchRequest(
   const date = state.core?.date;
   const written = state.core ? readWrites(state.core) : 0;
   const before = method === "POST" ? worldMark() : [];
-  const wasHome = !!state.conversation?.afterAddress;
   const reply = await answerRequest(method, url, options, body);
   // A request the game refused, that changed nothing, is not part of the life:
   // a wrong or repeated press answers 400 and the save must not hold it as if
   // it had been done.
-  const emptyTap = url.pathname === "/api/talk/open" && reply.body === "null";
   const refused =
     method === "POST" &&
-    (reply.status >= 400 || emptyTap) &&
+    reply.status >= 400 &&
     worldMark().every((value, at) => value === before[at]);
   // Every request the player makes that can change the world is recorded:
   // every POST under /api/ but a refused one, the ones that write files (and dev mode's own, which a replay never runs), and a read that
@@ -770,38 +777,12 @@ export async function benchRequest(
     const recorded = new URL(url);
     if (url.pathname === "/api/newlife" && !replaying)
       recorded.searchParams.set("listening", "1");
-    if (
-      url.pathname === "/api/talk/open" &&
-      reply.status === 200 &&
-      (((state.conversation?.checkout || state.conversation?.work) &&
-        state.conversation.otherId === url.searchParams.get("otherId")) ||
-        (emptyTap &&
-          options.replayCheckout !== false &&
-          state.player &&
-          state.visit &&
-          shoppingAtCheckout(
-            state.core,
-            state.player.personId as PersonId,
-            state.visit,
-          )))
-    ) {
-      recorded.searchParams.set(
-        "page",
-        state.conversation?.work?.page.code ?? "H002",
-      );
-    }
-    if (
-      url.pathname === "/api/talk/open" &&
-      reply.status === 200 &&
-      state.conversation?.afterAddress &&
-      state.conversation.otherId === url.searchParams.get("otherId")
-    ) {
+    if (url.pathname === "/api/talk/open" && state.conversation?.afterAddress)
       recorded.searchParams.set("page", "O101");
-    }
     const command: SaveCommand = {
       date: (date ?? state.core.date) as SaveCommand["date"],
       kind: BENCH_REQUEST,
-      payload: { method, url: `${recorded.pathname}${recorded.search}` },
+      payload: { method, url: recorded.pathname + recorded.search },
     };
     if (url.pathname === "/api/newlife" && state.core !== was) {
       // A new life is a new save file; a replayed one keeps its own.
@@ -820,31 +801,9 @@ export async function benchRequest(
       };
     } else if (state.life?.core === state.core)
       state.life.commands.push(command);
-    // Written after every request that moved the date (and a new life).
-    if (
-      state.core.date !== date ||
-      state.core !== was ||
-      (url.pathname.startsWith("/api/talk/") &&
-        (wasHome || state.conversation?.afterAddress)) ||
-      (posted &&
-        (url.pathname === "/api/broadcast" ||
-          url.pathname === "/api/election-night/call" ||
-          url.pathname === "/api/campaign/speech" ||
-          url.pathname === "/api/campaign/square" ||
-          url.pathname === "/api/story/door" ||
-          url.pathname === "/api/story/introduce" ||
-          url.pathname === "/api/polling-place/check-in" ||
-          url.pathname === "/api/polling-place/leave" ||
-          url.pathname === "/api/polling-place/cast" ||
-          (url.pathname === "/api/story/reply" &&
-            ["B003b", "B007b"].includes(
-              url.searchParams.get("typeKey") ?? "",
-            )) ||
-          url.pathname === "/api/campaign/reply" ||
-          (url.pathname === "/api/campaign/day" &&
-            url.searchParams.get("oneCall") === "1")))
-    )
-      saveLifeNow();
+    // Written after everything the player does, so quitting right after an
+    // answer, a silence or leaving a talk keeps it.
+    if (posted || state.core.date !== date || state.core !== was) saveLifeNow();
   }
   return reply;
 }

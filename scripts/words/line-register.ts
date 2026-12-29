@@ -1,31 +1,18 @@
 /**
- * The register of every player-facing line (owner, Nov 16: "every single line
- * of dialogue or narration or whatever in the code has to be traced so easily,
- * there can be no leftovers because it's all registered").
- *
- * It is computed, never typed: three readers over what is already there, so
- * there is no second list to drift.
- *  - Bank lines: every piece in `data/english/parts/*.json`, with its bank,
- *    move, the tie it declares (facts, a slot filled from a record, or none),
- *    whether the grades or a rule hold it, and whether an engine can reach it.
+ * The register of sentences typed outside the writers' pages (owner, Nov 16:
+ * "every single line of dialogue or narration or whatever in the code has to
+ * be traced so easily, there can be no leftovers because it's all
+ * registered"). It is computed, never typed, by two readers:
  *  - Code lines: sentence-shaped string literals in the player-text folders
- *    (`src/bench`, `src/director`, `src/english`), the words that never went
- *    through a bank.
+ *    (`src/bench`, `src/director`, `src/english`).
  *  - Data-held lines: sentence-shaped strings in the json data files beside
- *    that code (screen labels, situation text) that are not in a bank.
- * A guard (`tests/guards/english/line-register.test.ts`) lets none of the
- * three grow beyond its baseline, so what the register lists only shrinks.
+ *    that code (screen labels, situation text).
+ * A guard (`tests/guards/english/line-register.test.ts`) lets neither grow
+ * beyond its baseline, so what the register lists only shrinks.
  */
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import {
-  bankLines,
-  bankNames,
-  type Tie,
-} from "../../src/english/line-register";
-
 export const ROOT = path.resolve(import.meta.dirname, "../..");
-const PARTS_DIR = path.join(ROOT, "data/english/parts");
 /** The folders whose strings a player can read. */
 export const SOURCE_DIRS = ["src/bench", "src/director", "src/english"];
 
@@ -305,177 +292,18 @@ export function dataHeldLines(): Record<string, number> {
   return out;
 }
 
-/** The banks no code in `src` reads (their file name appears in no source file). */
-export function unreadBanks(): string[] {
-  const sources = SOURCE_DIRS.concat(["src/core2"]).flatMap((dir) =>
-    // The register reads every bank itself, so it does not count as a reader.
-    walk(
-      path.join(ROOT, dir),
-      (f) =>
-        /\.(?:tsx?|mjs)$/.test(f) && !f.endsWith("english/line-register.ts"),
-    ).map((f) => readFileSync(f, "utf8")),
-  );
-  return readdirSync(PARTS_DIR)
-    .filter((name) => name.endsWith(".json"))
-    .filter((name) => !sources.some((text) => text.includes(`parts/${name}`)))
-    .map((name) => `data/english/parts/${name}`)
-    .sort();
-}
-
-/** The owner's grades by piece (data/english/part-grades.json). */
-function gradedGood(): Set<string> {
-  const grades = JSON.parse(
-    readFileSync(path.join(ROOT, "data/english/part-grades.json"), "utf8"),
-  ) as { parts: Record<string, { good: number; sharedGood: number }> };
-  return new Set(
-    Object.entries(grades.parts)
-      .filter(([, grade]) => grade.good > 0 || grade.sharedGood > 0)
-      .map(([key]) => key),
-  );
-}
-
-/**
- * Unread banks split in two. A bank whose every piece the owner graded good is
- * not junk: his Nov 8 ruling keeps a line he graded good, so it waits for the
- * engine that should read it (each has a pool item naming that scene). Any
- * other unread bank is a leftover to delete.
- */
-function unreadBanksByGrade(): {
-  goodWaitingForReader: string[];
-  unreadBanks: string[];
-} {
-  const good = gradedGood();
-  const waiting: string[] = [];
-  const junk: string[] = [];
-  for (const file of unreadBanks()) {
-    const parts = (
-      JSON.parse(readFileSync(path.join(ROOT, file), "utf8")) as {
-        parts: RawPiece[];
-      }
-    ).parts;
-    (parts.length && parts.every((piece) => good.has(piece.key))
-      ? waiting
-      : junk
-    ).push(file);
-  }
-  return { goodWaitingForReader: waiting, unreadBanks: junk };
-}
-
-/**
- * Story elements (docs/story/elements/<kind>/<id>.json) with no `turns` list
- * yet. Printed, never failed on: element pull requests merge before their
- * turns are written (CTO, Nov 24: "add turns before or after merging").
- */
-function elementsWithoutTurns(): { elements: number; noTurns: number } {
-  const dir = path.join(ROOT, "docs/story/elements");
-  let statDir = false;
-  try {
-    statDir = statSync(dir).isDirectory();
-  } catch {
-    statDir = false;
-  }
-  if (!statDir) return { elements: 0, noTurns: 0 };
-  const files = walk(dir, (file) => file.endsWith(".json"));
-  let noTurns = 0;
-  for (const file of files) {
-    const row = JSON.parse(readFileSync(file, "utf8")) as { turns?: unknown };
-    if (!Array.isArray(row.turns) || !row.turns.length) noTurns += 1;
-  }
-  return { elements: files.length, noTurns };
-}
-
-/** The figures the guard and the report read. */
-export function registerCounts() {
-  const lines = bankLines();
-  const bankCount: Record<string, number> = {};
-  for (const bank of bankNames()) bankCount[bank] = 0;
-  /** Lines tied to nothing of the speaker or the hearer: weak, none, or only a slot of the world. They can be said to anyone. */
-  const untied: Record<string, number> = {};
-  /** Lines whose piece names no story element (an `elements` list with at least one id). */
-  const unelemented: Record<string, number> = {};
-  const byTie: Record<Tie, number> = {
-    declared: 0,
-    binding: 0,
-    facts: 0,
-    subject: 0,
-    frame: 0,
-    scene: 0,
-    document: 0,
-    "slot-pair": 0,
-    "slot-world": 0,
-    weak: 0,
-    none: 0,
-  };
-  for (const line of lines) {
-    bankCount[line.bank] = (bankCount[line.bank] ?? 0) + 1;
-    byTie[line.tie] += 1;
-    if (!line.elements.length)
-      unelemented[line.bank] = (unelemented[line.bank] ?? 0) + 1;
-    if (line.tie === "none" || line.tie === "weak" || line.tie === "slot-world")
-      untied[line.bank] = (untied[line.bank] ?? 0) + 1;
-  }
-  return {
-    bankCount,
-    byTie,
-    untied,
-    unelemented,
-    saysNothing: lines
-      .filter((line) => line.empty)
-      .map((line) => line.key)
-      .sort(),
-    unreachedConversation: lines
-      .filter((line) => line.reach === "unreached")
-      .map((line) => line.key)
-      .sort(),
-    ...unreadBanksByGrade(),
-    codeLines: codeLines(),
-    dataHeldLines: dataHeldLines(),
-  };
-}
-
-/** What the guard holds the register to: only what is not tied, reached, read or banked yet, which only shrinks. */
-export function baselineOf(counts = registerCounts()) {
-  return {
-    untiedBankLines: counts.untied,
-    unelementedBankLines: counts.unelemented,
-    saysNothing: counts.saysNothing,
-    unreachedConversation: counts.unreachedConversation,
-    unreadBanks: counts.unreadBanks,
-    goodWaitingForReader: counts.goodWaitingForReader,
-    codeLines: counts.codeLines,
-    dataHeldLines: counts.dataHeldLines,
-  };
-}
+/** What the guard holds the register to: the sentences typed in code and data, which only shrink. */
+export const register = () => ({
+  codeLines: codeLines(),
+  dataHeldLines: dataHeldLines(),
+});
 
 if (process.argv[1]?.endsWith("line-register.ts")) {
-  const counts = registerCounts();
-  if (process.argv.includes("--write-baseline")) {
+  const counts = register();
+  if (process.argv.includes("--write-baseline"))
     writeFileSync(
       path.join(ROOT, "tests/guards/english/line-register-baseline.json"),
-      `${JSON.stringify(baselineOf(counts), null, 2)}\n`,
+      `${JSON.stringify(counts, null, 2)}\n`,
     );
-    process.exit(0);
-  }
-  const sum = (o: Record<string, number>) =>
-    Object.values(o).reduce((a, b) => a + b, 0);
-  console.log(
-    JSON.stringify(
-      {
-        bankLines: sum(counts.bankCount),
-        byTie: counts.byTie,
-        untiedBankLines: sum(counts.untied),
-        unelementedBankLines: sum(counts.unelemented),
-        unelementedBankLinesByBank: counts.unelemented,
-        elementsWithNoTurns: elementsWithoutTurns(),
-        saysNothingReplies: counts.saysNothing.length,
-        unreachedConversationLines: counts.unreachedConversation.length,
-        unreadBanks: counts.unreadBanks,
-        goodWaitingForReader: counts.goodWaitingForReader,
-        codeLines: sum(counts.codeLines),
-        dataHeldLines: sum(counts.dataHeldLines),
-      },
-      null,
-      2,
-    ),
-  );
+  else console.log(JSON.stringify(counts, null, 2));
 }

@@ -111,24 +111,55 @@
           "text": "Workers at the bottom of the pay scale in [the state] are making [65 cents] more an hour. The state's minimum wage went from [$8.60] to [$9.25] on [the day], under a law that was passed in [the month]."
         },
         {
-          "at": 23,
-          "text": "The two channels."
-        },
-        {
-          "at": 24,
-          "text": "- \"If you work for the minimum in [the state], you got a raise this month.\""
-        },
-        {
-          "at": 25,
-          "text": "- \"It costs more to hire somebody in [the state] than it did last month.\""
-        },
-        {
           "at": 26,
           "text": "The radio. \"The minimum's [nine twenty-five] now, at most jobs. If your check says [eight sixty], say something.\""
         }
       ],
       "talks": [],
-      "pieces": []
+      "pieces": [],
+      "lists": [
+        {
+          "at": 23,
+          "cue": [
+            {
+              "say": "The two channels."
+            }
+          ],
+          "lines": []
+        },
+        {
+          "at": 24,
+          "bullet": true,
+          "cue": [
+            {
+              "say": "\"If you work for the minimum in "
+            },
+            {
+              "blank": "the state"
+            },
+            {
+              "say": ", you got a raise this month.\""
+            }
+          ],
+          "lines": []
+        },
+        {
+          "at": 25,
+          "bullet": true,
+          "cue": [
+            {
+              "say": "\"It costs more to hire somebody in "
+            },
+            {
+              "blank": "the state"
+            },
+            {
+              "say": " than it did last month.\""
+            }
+          ],
+          "lines": []
+        }
+      ]
     },
     {
       "id": "ONE: WHAT HAPPENED BEFORE YOU GOT HERE / A new law just started, and it's a tax",
@@ -170,22 +201,57 @@
         {
           "at": 36,
           "text": "People who work in [the state] will keep more of their pay this year. The income tax went from [4.5] percent to [4] on [the day]. The state is planning to spend [the amount] this year, and to take in [the amount]. (The last sentence only if both are in the state's budget.)"
-        },
-        {
-          "at": 37,
-          "text": "The two channels."
-        },
-        {
-          "at": 38,
-          "text": "- \"[The state] cut its income tax, so there's less coming in this year to pay for things.\" (Only if the budget really shows less coming in.)"
-        },
-        {
-          "at": 39,
-          "text": "- \"If you've got a job in [the state], you're keeping more of your own money.\""
         }
       ],
       "talks": [],
-      "pieces": []
+      "pieces": [],
+      "lists": [
+        {
+          "at": 37,
+          "cue": [
+            {
+              "say": "The two channels."
+            }
+          ],
+          "lines": []
+        },
+        {
+          "at": 38,
+          "bullet": true,
+          "cue": [
+            {
+              "say": "\""
+            },
+            {
+              "blank": "The state"
+            },
+            {
+              "say": " cut its income tax, so there's less coming in this year to pay for things.\" "
+            },
+            {
+              "note": "Only if the budget really shows less coming in.",
+              "mark": "("
+            }
+          ],
+          "lines": []
+        },
+        {
+          "at": 39,
+          "bullet": true,
+          "cue": [
+            {
+              "say": "\"If you've got a job in "
+            },
+            {
+              "blank": "the state"
+            },
+            {
+              "say": ", you're keeping more of your own money.\""
+            }
+          ],
+          "lines": []
+        }
+      ]
     },
     {
       "id": "ONE: WHAT HAPPENED BEFORE YOU GOT HERE / A new law just started, and it tells somebody they can't",
@@ -379,26 +445,105 @@
         {
           "at": 82,
           "text": "A plan to [what it does] is dead, for now. The [Senate] voted it down on [Thursday], [47 to 52]. The [House] doesn't get a turn. (Last sentence only if the House hadn't voted yet.)"
-        },
-        {
-          "at": 83,
-          "text": "The two channels."
-        },
-        {
-          "at": 84,
-          "text": "- \"The [House] said yes today. If the [Senate] does, too, [who it's for] will [what they get].\""
-        },
-        {
-          "at": 85,
-          "text": "- \"[210] members of the [House] voted against it today. If it gets through the [Senate], [who has to pay for it or follow it] will have to [what they'd have to do].\""
-        },
-        {
-          "at": 86,
-          "text": "- (Those two are for a bill that passed one house. If the game doesn't know who'd get it or who'd pay for it, the channels don't talk about this one.)"
         }
       ],
       "talks": [],
-      "pieces": []
+      "pieces": [],
+      "lists": [
+        {
+          "at": 83,
+          "cue": [
+            {
+              "say": "The two channels."
+            }
+          ],
+          "lines": []
+        },
+        {
+          "at": 84,
+          "bullet": true,
+          "cue": [
+            {
+              "say": "\"The "
+            },
+            {
+              "blank": "House"
+            },
+            {
+              "say": " said yes today. If the "
+            },
+            {
+              "blank": "Senate"
+            },
+            {
+              "say": " does, too, "
+            },
+            {
+              "blank": "who it's for"
+            },
+            {
+              "say": " will "
+            },
+            {
+              "blank": "what they get"
+            },
+            {
+              "say": ".\""
+            }
+          ],
+          "lines": []
+        },
+        {
+          "at": 85,
+          "bullet": true,
+          "cue": [
+            {
+              "say": "\""
+            },
+            {
+              "blank": "210"
+            },
+            {
+              "say": " members of the "
+            },
+            {
+              "blank": "House"
+            },
+            {
+              "say": " voted against it today. If it gets through the "
+            },
+            {
+              "blank": "Senate"
+            },
+            {
+              "say": ", "
+            },
+            {
+              "blank": "who has to pay for it or follow it"
+            },
+            {
+              "say": " will have to "
+            },
+            {
+              "blank": "what they'd have to do"
+            },
+            {
+              "say": ".\""
+            }
+          ],
+          "lines": [
+            {
+              "at": 86,
+              "bits": [
+                {
+                  "note": "Those two are for a bill that passed one house. If the game doesn't know who'd get it or who'd pay for it, the channels don't talk about this one.",
+                  "mark": "("
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "ONE: WHAT HAPPENED BEFORE YOU GOT HERE / The budget",
@@ -611,24 +756,43 @@
           "text": "The [committee] committee isn't going to consider a bill from [name], a [party] from [the state], that would [what it does]. [Name], who leads the committee, decides what it hears."
         },
         {
-          "at": 133,
-          "text": "The two channels."
-        },
-        {
-          "at": 134,
-          "text": "- \"They didn't vote it down. They just didn't bring it up.\""
-        },
-        {
-          "at": 135,
-          "text": "- \"There are a lot of bills, and the committee doesn't have to hear all of them. It isn't hearing this one.\""
-        },
-        {
           "at": 136,
           "text": "The radio. \"[Last name]'s bill to [what it does]? It's not going anywhere for now. They wouldn't give it a hearing.\""
         }
       ],
       "talks": [],
-      "pieces": []
+      "pieces": [],
+      "lists": [
+        {
+          "at": 133,
+          "cue": [
+            {
+              "say": "The two channels."
+            }
+          ],
+          "lines": []
+        },
+        {
+          "at": 134,
+          "bullet": true,
+          "cue": [
+            {
+              "say": "\"They didn't vote it down. They just didn't bring it up.\""
+            }
+          ],
+          "lines": []
+        },
+        {
+          "at": 135,
+          "bullet": true,
+          "cue": [
+            {
+              "say": "\"There are a lot of bills, and the committee doesn't have to hear all of them. It isn't hearing this one.\""
+            }
+          ],
+          "lines": []
+        }
+      ]
     },
     {
       "id": "TWO: A BILL, ON ITS WAY SOMEWHERE / People showed up to talk about it",
@@ -902,18 +1066,6 @@
           "text": "President [last name] signed a bill on [Friday] that will [what it does]. The [House] passed it [221 to 210], and the [Senate], [52 to 47]. It takes effect on [the date]."
         },
         {
-          "at": 197,
-          "text": "The two channels."
-        },
-        {
-          "at": 198,
-          "text": "- \"It's done. Starting [the date], [who gets it] will [what they get].\""
-        },
-        {
-          "at": 199,
-          "text": "- \"It's done. Starting [the date], [who has to] will [what they have to do].\""
-        },
-        {
           "at": 200,
           "text": "Nobody signed it. It's a law, and nobody signed it"
         },
@@ -923,7 +1075,74 @@
         }
       ],
       "talks": [],
-      "pieces": []
+      "pieces": [],
+      "lists": [
+        {
+          "at": 197,
+          "cue": [
+            {
+              "say": "The two channels."
+            }
+          ],
+          "lines": []
+        },
+        {
+          "at": 198,
+          "bullet": true,
+          "cue": [
+            {
+              "say": "\"It's done. Starting "
+            },
+            {
+              "blank": "the date"
+            },
+            {
+              "say": ", "
+            },
+            {
+              "blank": "who gets it"
+            },
+            {
+              "say": " will "
+            },
+            {
+              "blank": "what they get"
+            },
+            {
+              "say": ".\""
+            }
+          ],
+          "lines": []
+        },
+        {
+          "at": 199,
+          "bullet": true,
+          "cue": [
+            {
+              "say": "\"It's done. Starting "
+            },
+            {
+              "blank": "the date"
+            },
+            {
+              "say": ", "
+            },
+            {
+              "blank": "who has to"
+            },
+            {
+              "say": " will "
+            },
+            {
+              "blank": "what they have to do"
+            },
+            {
+              "say": ".\""
+            }
+          ],
+          "lines": []
+        }
+      ]
     },
     {
       "id": "TWO: A BILL, ON ITS WAY SOMEWHERE / They sent it back",
@@ -1223,26 +1442,75 @@
         {
           "at": 267,
           "text": "[Name] won't be the [secretary of labor]. The vote was [48 to 51]. President [last name] will have to choose somebody else."
-        },
-        {
-          "at": 268,
-          "text": "The two channels."
-        },
-        {
-          "at": 269,
-          "text": "- \"The President wanted [name]. The [Senate] said no.\""
-        },
-        {
-          "at": 270,
-          "text": "- \"The [Senate] did its job today. It looked at [name], and it said no.\""
-        },
-        {
-          "at": 271,
-          "text": "- (Same fact. One channel likes this President, and one doesn't.)"
         }
       ],
       "talks": [],
-      "pieces": []
+      "pieces": [],
+      "lists": [
+        {
+          "at": 268,
+          "cue": [
+            {
+              "say": "The two channels."
+            }
+          ],
+          "lines": []
+        },
+        {
+          "at": 269,
+          "bullet": true,
+          "cue": [
+            {
+              "say": "\"The President wanted "
+            },
+            {
+              "blank": "name"
+            },
+            {
+              "say": ". The "
+            },
+            {
+              "blank": "Senate"
+            },
+            {
+              "say": " said no.\""
+            }
+          ],
+          "lines": []
+        },
+        {
+          "at": 270,
+          "bullet": true,
+          "cue": [
+            {
+              "say": "\"The "
+            },
+            {
+              "blank": "Senate"
+            },
+            {
+              "say": " did its job today. It looked at "
+            },
+            {
+              "blank": "name"
+            },
+            {
+              "say": ", and it said no.\""
+            }
+          ],
+          "lines": [
+            {
+              "at": 271,
+              "bits": [
+                {
+                  "note": "Same fact. One channel likes this President, and one doesn't.",
+                  "mark": "("
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "THREE: WHO'S RUNNING, WHO'S IN, AND WHO ISN'T ANYMORE / The first day",

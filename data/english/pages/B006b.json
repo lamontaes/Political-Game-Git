@@ -8,46 +8,111 @@
       "id": "BEFORE YOU USE IT",
       "at": 4,
       "level": 1,
-      "notes": [
+      "notes": [],
+      "talks": [],
+      "pieces": [],
+      "lists": [
         {
           "at": 5,
-          "text": "What has to be true"
-        },
-        {
-          "at": 6,
-          "text": "- You're really at the square, or whatever they've got: the courthouse steps, the lot by the store, the corner with the bench."
-        },
-        {
-          "at": 7,
-          "text": "- You're running, and you picked something to talk about. It has to be something [the office] can really do. If somebody brings up something it can't, there are lines for that."
-        },
-        {
-          "at": 8,
-          "text": "- Three kinds of people. They STAYED for all of it. They heard SOME of it. Or they walked by. Somebody who walked by doesn't know what you said, and they never act like they do."
-        },
-        {
-          "at": 9,
-          "text": "- When it's over, the game knows if somebody who stopped likes you MORE, LESS, or THE SAME. That's how they feel about you. It isn't a vote, and nobody says it is."
-        },
-        {
-          "at": 10,
-          "text": "- Nobody says how many people were there unless that's how many there were."
+          "cue": [
+            {
+              "say": "What has to be true"
+            }
+          ],
+          "lines": [
+            {
+              "at": 6,
+              "bits": [
+                {
+                  "say": "You're really at the square, or whatever they've got: the courthouse steps, the lot by the store, the corner with the bench."
+                }
+              ]
+            },
+            {
+              "at": 7,
+              "bits": [
+                {
+                  "say": "You're running, and you picked something to talk about. It has to be something "
+                },
+                {
+                  "blank": "the office"
+                },
+                {
+                  "say": " can really do. If somebody brings up something it can't, there are lines for that."
+                }
+              ]
+            },
+            {
+              "at": 8,
+              "bits": [
+                {
+                  "say": "Three kinds of people. They STAYED for all of it. They heard SOME of it. Or they walked by. Somebody who walked by doesn't know what you said, and they never act like they do."
+                }
+              ]
+            },
+            {
+              "at": 9,
+              "bits": [
+                {
+                  "say": "When it's over, the game knows if somebody who stopped likes you MORE, LESS, or THE SAME. That's how they feel about you. It isn't a vote, and nobody says it is."
+                }
+              ]
+            },
+            {
+              "at": 10,
+              "bits": [
+                {
+                  "say": "Nobody says how many people were there unless that's how many there were."
+                }
+              ]
+            }
+          ]
         },
         {
           "at": 11,
-          "text": "The blanks"
-        },
-        {
-          "at": 12,
-          "text": "- [the issue]: what you picked. [what you'd do]: your own plain sentence about it."
-        },
-        {
-          "at": 13,
-          "text": "- [the office], [the place]."
+          "cue": [
+            {
+              "say": "The blanks"
+            }
+          ],
+          "lines": [
+            {
+              "at": 12,
+              "bits": [
+                {
+                  "blank": "the issue"
+                },
+                {
+                  "say": ": what you picked. "
+                },
+                {
+                  "blank": "what you'd do"
+                },
+                {
+                  "say": ": your own plain sentence about it."
+                }
+              ]
+            },
+            {
+              "at": 13,
+              "bits": [
+                {
+                  "blank": "the office"
+                },
+                {
+                  "say": ", "
+                },
+                {
+                  "blank": "the place"
+                },
+                {
+                  "say": "."
+                }
+              ]
+            }
+          ]
         }
-      ],
-      "talks": [],
-      "pieces": []
+      ]
     },
     {
       "id": "ONE: BEFORE YOU START",
@@ -1287,6 +1352,7 @@
       "id": "THREE: SOMEBODY WALKS UP AFTER / THEY LIKE YOU MORE",
       "at": 121,
       "level": 2,
+      "voices": [7, 9],
       "notes": [],
       "talks": [
         {
@@ -1441,6 +1507,7 @@
       "id": "THREE: SOMEBODY WALKS UP AFTER / THEY LIKE YOU LESS",
       "at": 133,
       "level": 2,
+      "voices": [7],
       "notes": [],
       "talks": [
         {
@@ -1636,6 +1703,7 @@
       "id": "THREE: SOMEBODY WALKS UP AFTER / THE SAME",
       "at": 151,
       "level": 2,
+      "voices": [7, 9],
       "notes": [],
       "talks": [
         {
@@ -1787,6 +1855,7 @@
       "id": "THREE: SOMEBODY WALKS UP AFTER / THE ONE YOU SAID YOU'D TALK TO",
       "at": 163,
       "level": 2,
+      "voices": [7],
       "notes": [
         {
           "at": 164,

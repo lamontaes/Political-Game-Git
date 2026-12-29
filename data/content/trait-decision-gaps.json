@@ -83,16 +83,6 @@
       "why": "Read only to rank the replies offered to the player in a conversation the player opens (src/director/conversation.ts:2003, :2036).",
       "fix": "Player-only by design; covered by the player's conversations."
     },
-    "scene-talk.move": {
-      "class": "no trigger (player only)",
-      "why": "Read only when the director composes a scene with a purpose for the player (src/director/scene-talk.ts): the asker's answer and the reply the player's character leans toward.",
-      "fix": "Player-only by design; covered by scene-talk.test.ts on a generated town."
-    },
-    "bring-it-up.blame": {
-      "class": "no trigger (player only)",
-      "why": "Read only when a person raises a change in a conversation the player opens: leansToBlame (src/director/bring-it-up.ts:125, decision read at :133) is reached from believedCause (:141), which bringItUp (:206) calls from the bench handler (src/bench/handler.ts:382) and the grading tool.",
-      "fix": "Player-only by design."
-    },
     "press.dig": {
       "class": "no study number",
       "why": "Runs in play since world candidates shade answers about their votes (press.shade-answer): in a played year of Frederiksted Southeast, U.S. Virgin Islands (run seed shadeproof1, December 3, 2025 to December 3, 2026) reporters weighed checking all 24 shaded answers and dug into 14, and 837 readers' views cite the printed stories. No study gives the odds that a reporter checks a claim by trait, so the general weight of 1 stands.",

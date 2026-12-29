@@ -176,7 +176,7 @@ export function partiesPage({
       membership.append(line);
     } else {
       const option = gov.party?.parties.find((p) => p.name === name);
-      if (option)
+      if (option?.canAsk && option.leaderId)
         membership.append(
           makeButton({
             className: "action primary",

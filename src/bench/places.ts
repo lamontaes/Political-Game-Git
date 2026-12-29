@@ -4,12 +4,19 @@ import { townArt, visitorPicture } from "./placement";
 import { personWorkOf } from "../core2/person-work";
 import fundingData from "../core2/data/opening-income-funding.json" with { type: "json" };
 import { ageOnDate } from "../core2/kernel/dates";
-import { coreAPI, fillInPerson } from "../core2/state";
+import { coreAPI } from "../core2/state";
 import { termsOfPerson, townSeats } from "../core2/modules/offices";
 import { upcomingMeeting } from "../core2/modules/office-day";
 import { organizationName } from "../director/words";
 import { backdropStaging } from "./staging";
-import { backdropFor, orgPlace, workersAt, peopleHere } from "./scene";
+import {
+  backdropFor,
+  countedOnShift,
+  orgPlace,
+  staffOnShift,
+  workersAt,
+  peopleHere,
+} from "./scene";
 import { isOnShift } from "../director/shift";
 import { hasBackdrop } from "./backdrop-places";
 import type { PlayerPacketV1 } from "../core2/modules/world";
@@ -277,7 +284,8 @@ export function townPlaces(
               name: `${row.givenName} ${row.familyName}`,
             };
           }),
-          presentCount: here.length,
+          presentCount:
+            here.length + countedOnShift(core, org.id, counted, minute).length,
           presentation: {
             imageUrl: destinationPicture(
               core,
@@ -337,15 +345,13 @@ export function visitPlace(
   const place = orgPlace(core, organizationId);
   if (!org || !place || !hasBackdrop(place))
     throw new Error("That place has no picture.");
-  const { full, counted } = workersAt(core, organizationId);
-  // Two-level world: staff still in the counts are met here, so they are
-  // filled in (OPUS-CORE's fillInPerson), up to the room's spots.
-  const room = (backdropStaging(place)?.spots.length ?? 1) - 1;
-  const met = counted.slice(0, Math.max(room - full.length, 0));
-  for (const id of met) fillInPerson(core, id);
-  const present = [...full, ...met.filter((id) => core.people.has(id))]
-    .filter((id) => isOnShift(core, id, minute, organizationId))
-    .filter((id) => id !== playerId);
+  const present = staffOnShift(
+    core,
+    organizationId,
+    minute,
+    (backdropStaging(place)?.spots.length ?? 1) - 1,
+    playerId,
+  );
   const ids = [playerId, ...present].map((id) => {
     const row = core.people.get(id)!;
     return {
@@ -354,6 +360,7 @@ export function visitPlace(
       reason: id === playerId ? ("you" as const) : ("coworker" as const),
     };
   });
+  const { full, counted } = workersAt(core, org.id);
   const backdrop = destinationPicture(
     core,
     playerId,

@@ -1,3 +1,8 @@
+import { P } from "../../../core2/parameters";
+import {
+  purchaseTaxes,
+  PURCHASE_TAX_MODULE_ID,
+} from "../../../core2/modules/purchase-tax";
 import { billTitleOf, billTitleSaid } from "../../../english/bill-names";
 import { remarksOn } from "../../../core2/modules/meetings";
 import { speakerVoice } from "../../speaker-voice";
@@ -371,6 +376,36 @@ export function councilCut(m: PageMoment) {
 
 export const law: ReaderGroup = {
   facts: {
+    "law.groceries-taxed": ({ core, playerId, at }) => {
+      const place = core.people.get(playerId)?.placeId;
+      if (
+        !place ||
+        core.date !== at.date ||
+        !core.modules.has(PURCHASE_TAX_MODULE_ID)
+      )
+        return;
+      const here = [...purchaseTaxes(core as CoreState).values()].filter(
+        (t) =>
+          t.placeId === place &&
+          !t.kinds &&
+          t.from <= at.date &&
+          (!t.endedAt || t.endedAt > at.date) &&
+          t.id.startsWith("sales-tax:"),
+      );
+      if (!here.length) return;
+      return here.some(
+        (t) =>
+          t.ratePercent > P.zero &&
+          !t.exemptions?.some(
+            (e) =>
+              e.lawKey ===
+                "us-policy-positions:fiscal.exempt-groceries-from-sales-tax" ||
+              ("enterprise:retail".startsWith(e.classificationPrefix) &&
+                e.share === P.one),
+          ),
+      );
+    },
+
     "law.cut-open": (m) => councilCut(m)?.part === 271,
     "law.cut-return": (m) => councilCut(m)?.part === 380,
     "law.cut-agreed": (m) => councilCut(m)?.agreed,

@@ -10,7 +10,7 @@ import { gameStartDate } from "../../src/core2/game-start";
 import { OFFICES_MODULE_ID } from "../../src/core2/modules/offices";
 import { coreAPI } from "../../src/core2/state";
 import type { PersonId } from "../../src/core2/types";
-import { isPayrollOrganization } from "../../src/english/journal-words";
+import { isPayrollOrganization } from "../../src/english/name-words";
 import {
   resolveSetting,
   SITUATION_LIBRARY,

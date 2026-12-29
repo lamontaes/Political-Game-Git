@@ -9,27 +9,10 @@
  * worlds, do not share one skeleton; no shape is forced on every point
  * (owner, Nov 23: "this is all following the same grammatical pattern").
  *
- * Each move is worded by the English engine (`renderGroundedEnglish`) from
- * the planner's bank (`data/english/parts/outline-call.json` and its siblings): a piece plays only
- * where its facts hold, and a piece that leans on the sentence before it
- * ("That is why ...", "It ...") names the moves it may follow in `after`, so
- * it is never said cold (owner, Nov 23: "It. What is it?"). A piece is said
- * once per text, and a piece said in an earlier text of the world (the
- * `said` list) gives way while another can say the move.
- *
- * Pure: reads its input and the two data files, writes nothing. No roll: the
- * pick among pieces is the engine's stable hash, weighted by the speaker's
- * recorded traits.
+ * A required section with no admitted words stays unavailable. The
+ * decision that produced the record belongs to the simulation.
  */
 import outlineData from "../../data/english/outlines.json" with { type: "json" };
-import outlineLoadingBank from "../../data/english/parts/outline-loading.json" with { type: "json" };
-import outlineCallBank from "../../data/english/parts/outline-call.json" with { type: "json" };
-import outlineLocalBank from "../../data/english/parts/outline-local.json" with { type: "json" };
-import outlineThemeBank from "../../data/english/parts/outline-theme.json" with { type: "json" };
-import outlineDiaryBank from "../../data/english/parts/outline-diary.json" with { type: "json" };
-import outlineTalkBank from "../../data/english/parts/outline-talk.json" with { type: "json" };
-import outlineNewsBank from "../../data/english/parts/outline-news.json" with { type: "json" };
-import outlineJournalBank from "../../data/english/parts/outline-journal.json" with { type: "json" };
 import type { EntityId } from "../core2/kernel/brands";
 import { stableHash } from "../core2/kernel/ids";
 import { admittedParts, directorSlots } from "./bank-parts";
@@ -237,19 +220,8 @@ interface TellingPart {
   readonly lean?: readonly string[];
 }
 
-/** Every piece of the planner's bank, as written (the address record re-says its pieces from these). */
-export const OUTLINE_BANK_PARTS: readonly TellingPart[] = [
-  // Each Story writer's own bank (owner, Nov 24: more Story writers), so
-  // their branches never meet in one file; the planner reads them as one.
-  outlineLoadingBank,
-  outlineCallBank,
-  outlineThemeBank,
-  outlineLocalBank,
-  outlineDiaryBank,
-  outlineTalkBank,
-  outlineNewsBank,
-  outlineJournalBank,
-].flatMap((bank) => (bank as unknown as { parts: TellingPart[] }).parts);
+// No outline banks remain. An outline cannot supply words on its own.
+export const OUTLINE_BANK_PARTS: readonly TellingPart[] = [];
 
 const PARTS: readonly TellingPart[] = admittedParts(OUTLINE_BANK_PARTS);
 

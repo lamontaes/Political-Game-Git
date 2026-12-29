@@ -1,3 +1,4 @@
+import { inaugural } from "../inaugural-record";
 import { ownerOfBusiness } from "../../../core2/business-reads";
 import { hasApplied, positionOf } from "../../../core2/jobs-reads";
 import { openingsAt } from "../../../core2/modules/jobs";
@@ -9,7 +10,8 @@ import { coreAPI } from "../../../core2/state";
 import type { CoreState } from "../../../core2/types";
 import { workSpansOnDateV1 } from "../../../core2/work-spans-v1";
 import { isOnShift } from "../../shift";
-import { talksWith } from "../../talks";
+import { speakerVoice } from "../../speaker-voice";
+import { jobSpeaker, talksWith } from "../../talks";
 import type { PageMoment, ReaderGroup } from "../page-world";
 
 /** A001 TWO and THREE require the person in charge. An offer messenger
@@ -32,7 +34,9 @@ function listing({
     at.date !== core.date ||
     core.playerId !== playerId ||
     themId === playerId ||
-    !core.people.get(themId)?.alive
+    !core.people.get(themId)?.alive ||
+    // Somebody with a job isn't the one the page has asking.
+    core.people.get(playerId)?.jobId
   )
     return;
   const api = coreAPI(core as CoreState);
@@ -93,6 +97,7 @@ function firstTogether(
     job.personId !== playerId ||
     job.organizationId !== at.roomId ||
     core.people.get(playerId)?.jobId !== job.id ||
+    (!returning && ownerOfBusiness(coreAPI(core as CoreState), job.organizationId) === themId) ||
     !core.people.get(themId)?.alive ||
     (!returning && talksWith(core, playerId, themId))
   )
@@ -144,9 +149,22 @@ function firstTogether(
 }
 export const jobs: ReaderGroup = {
   facts: {
-    "jobs.ask-owner": (moment) => listing(moment)?.applied === false,
-    "jobs.awaiting-owner": (moment) => listing(moment)?.applied === true,
+    "jobs.down-since-term": (moment) =>
+      inaugural(moment).facts["jobs.down-since-term"],
+    "jobs.up-since-term": (moment) =>
+      inaugural(moment).facts["jobs.up-since-term"],
+
+    "jobs.ask-owner": (moment) => {
+      const row = listing(moment);
+      return row && !row.applied;
+    },
+    "jobs.awaiting-owner": (moment) => listing(moment)?.applied,
     "jobs.new-coworker": firstTogether,
+    "jobs.greets-first": ({ core, playerId, themId, recordId }) => {
+      if (!themId || !recordId) return;
+      const prior = jobSpeaker(core, playerId, recordId, "A002:218");
+      return speakerVoice(core, themId) === 7 && (!prior || prior === themId);
+    },
     "jobs.met-owner": (moment) => firstTogether(moment, true),
   },
   fills: {

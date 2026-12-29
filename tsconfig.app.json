@@ -44,14 +44,13 @@
     "tests/support/reply-set-check.ts",
     "tests/support/address-sentences.ts",
     "tests/support/bill-tally.ts",
-    "scripts/dialogue-batch/reach.ts"
+    "scripts/story/reach.ts"
   ],
   "include": [
     "src",
     "scripts/core2/**/*.ts",
     "scripts/bench/**/*.ts",
-    "scripts/director/**/*.ts",
-    "scripts/english/**/*.ts"
+    "scripts/director/**/*.ts"
   ],
   "exclude": [
     "src/**/*.test.ts",

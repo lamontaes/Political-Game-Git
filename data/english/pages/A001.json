@@ -1,6 +1,6 @@
 {
   "code": "A001",
-  "text": "cd5b6d74c365734c",
+  "text": "f91c7397ea85d813",
   "paragraphs": 264,
   "left": [
     2, 3, 4, 5, 6, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23,
@@ -129,11 +129,12 @@
       "notes": [
         {
           "at": 141,
-          "text": "Has to be true: the game says this person decides, or runs the place. The job's open. You haven't put in for it. They say it straight, and they've got other things to do."
+          "text": "Has to be true: the game says this person decides, or runs the place. The job's open. You haven't put in for it. They say it straight, and they've got other things to do. [Way of talking, by its number on HOW SOMEBODY TALKS. START: 7, SAYS IT STRAIGHT, only. HAVE YOU GOT IT and WHY DO YOU WANT IT: 7 only. If the one who hires already talks some other way, it's A048.]"
         }
       ],
       "talks": [],
-      "pieces": []
+      "pieces": [],
+      "voices": [7]
     },
     {
       "id": "TWO: THE ONE WHO DOES THE HIRING / START",
@@ -340,11 +341,12 @@
       "notes": [
         {
           "at": 183,
-          "text": "Has to be true: you put in. Nobody's been picked. This is the one who does the hiring. If you've already talked about it, use the line that says so. This is the one the two testers needed."
+          "text": "Has to be true: you put in. Nobody's been picked. This is the one who does the hiring. If you've already talked about it, use the line that says so. This is the one the two testers needed. [Way of talking, by its number on HOW SOMEBODY TALKS. START: 7, SAYS IT STRAIGHT, only. WHILE YOU WAIT, ANOTHER OFFER and WHERE: 7 only. It's the same person as TWO and FOUR. If the one who hires already talks some other way, it's A048.]"
         }
       ],
       "talks": [],
-      "pieces": []
+      "pieces": [],
+      "voices": [7]
     },
     {
       "id": "THREE: YOU PUT IN FOR IT, AND YOU HAVEN'T HEARD / START",
@@ -741,7 +743,7 @@
     null,
     null,
     "9f3c439d",
-    "914ea804",
+    "54712cf0",
     "c5a1bd65",
     "658cd3a2",
     "bab2b68c",
@@ -783,7 +785,7 @@
     null,
     null,
     "7c02e8f4",
-    "fb6f2ceb",
+    "618ae212",
     "c5a1bd65",
     "41cd9d6e",
     "5c56df4f",

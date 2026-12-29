@@ -3,7 +3,17 @@
 // (ui/bill-stage.mjs) read this; every fact is a record read from the one legislature
 // module (committeeRecords, learnedStakesOf, votesOn), never a count made here, and no
 // player text is written here (the screens word the codes).
+import controls from "./data/controls.json" with { type: "json" };
 import { legislativeSessionsOf } from "../core2/modules/world-panels";
+import {
+  INTEREST_GROUPS_MODULE_ID,
+  meetingsOn,
+} from "../core2/modules/interest-groups";
+import { remarksOn } from "../core2/modules/meetings";
+import {
+  officeActsOf,
+  OFFICE_DAY_MODULE_ID,
+} from "../core2/modules/office-day";
 import { coreAPI } from "../core2/state";
 import { composeBill } from "../english/bill-sections";
 import { spokenDesignation } from "../english/bill-names";
@@ -40,7 +50,6 @@ import {
 import { snapshotExplicitControlV1 } from "../core2/life";
 import { reachScopeOf } from "../core2/law-reach/applied";
 import type { CoreAPI, CoreState } from "../core2/types";
-import { screenLine } from "../english/screen-words";
 import { billPaper, personName, canRepealQuestion } from "./legislature";
 import { townSeats, officeById } from "../core2/modules/offices";
 import { deskWaiting } from "../core2/modules/office-day";
@@ -147,6 +156,26 @@ export function billStage(core: CoreState, billId: string, asId?: string) {
     ...rows.filter((r) => r.memberId === you),
     ...rows.filter((r) => r.memberId !== you),
   ];
+  // The position combines two inputs. Only identify public comment when
+  // the bill has remarks and the member had no lobbying meeting on it.
+  const comments = remarksOn(api, bill.id);
+  const met = new Set(
+    comments.length && core.modules.has(INTEREST_GROUPS_MODULE_ID)
+      ? meetingsOn(api, bill.id).map((meeting) => meeting.memberId)
+      : [],
+  );
+  const factors = (memberId: string, position: object | undefined) =>
+    reasonsOf(position).map((part) =>
+      part.reason === "lobby" && comments.length && !met.has(memberId)
+        ? { ...part, reason: "publicComment" }
+        : part,
+    );
+  // A position is not a reason for a choice made by the player.
+  const direct = core.modules.has(OFFICE_DAY_MODULE_ID)
+    ? officeActsOf(api, you).filter(
+        (act) => act.recordId === bill.id && act.how === "did",
+      )
+    : [];
   const named = (row: {
     memberId: string;
     vote: string;
@@ -156,7 +185,7 @@ export function billStage(core: CoreState, billId: string, asId?: string) {
     personId: core.people.has(row.memberId) ? row.memberId : null,
     name: personName(core, row.memberId),
     vote: row.vote,
-    ...(row.position ? { reasons: reasonsOf(row.position) } : {}),
+    ...(row.position ? { reasons: factors(row.memberId, row.position) } : {}),
   });
 
   const rows = votesOn(api, bill.id) as unknown as {
@@ -179,15 +208,24 @@ export function billStage(core: CoreState, billId: string, asId?: string) {
       })
       .filter((entry) => entry.cast.length > 0)
       .map(({ chamber, cast }) => {
+        const rollName = (row: (typeof rows)[number]) =>
+          !override &&
+          row.memberId === you &&
+          direct.some((act) => act.kind === "vote" && act.detail === row.vote)
+            ? named({ ...row, position: undefined })
+            : named(row);
         const yes = youFirst(
-          cast.filter((row) => row.vote === "yes").map(named),
+          cast.filter((row) => row.vote === "yes").map(rollName),
         );
-        const no = youFirst(cast.filter((row) => row.vote === "no").map(named));
+        const no = youFirst(
+          cast.filter((row) => row.vote === "no").map(rollName),
+        );
         // The result in words from the English engine's bank, by the roll call's own counts.
         const ending = override ? billEnding(api, bill.id) : undefined;
-        const threshold = ending?.how === "vetoed"
-          ? ending.override?.find((tally) => tally.chamber === chamber)
-          : undefined;
+        const threshold =
+          ending?.how === "vetoed"
+            ? ending.override?.find((tally) => tally.chamber === chamber)
+            : undefined;
         const carried = threshold
           ? threshold.yes >= threshold.needed
           : yes.length > no.length;
@@ -201,10 +239,9 @@ export function billStage(core: CoreState, billId: string, asId?: string) {
         return {
           chamber,
           chamberTitle: title(chamber),
-          result: screenLine("bill-paper", `bill-paper.result.${key}`, {
-            yes: yes.length,
-            no: no.length,
-          }),
+          result: controls.billStage.result[key]
+            .replace("{yes}", String(yes.length))
+            .replace("{no}", String(no.length)),
           yes,
           no,
           other: cast
@@ -367,7 +404,10 @@ export function billStage(core: CoreState, billId: string, asId?: string) {
     .map((row) => ({
       ...named(row),
       personId: core.people.has(row.memberId) ? row.memberId : null,
-      reasons: reasonsOf(row.position),
+      reasons:
+        row.memberId === you && direct.some((act) => act.kind === row.vote)
+          ? []
+          : factors(row.memberId, row.position),
     }));
   const desk = {
     waiting,
@@ -483,7 +523,8 @@ function revisedSectionValue(
 ) {
   const scale = direction === "lower" ? 0.5 : 2;
   if (section.kind === "budget-line") {
-    const delta = Math.sign(section.value) * Math.round(Math.abs(section.value) * scale);
+    const delta =
+      Math.sign(section.value) * Math.round(Math.abs(section.value) * scale);
     if (!Number.isSafeInteger(delta) || today + delta < 0)
       throw new Error("That amendment would exceed the available amount.");
     return delta;

@@ -1,4 +1,16 @@
-import { officeSaid } from "../../cause-facts";
+import { pendingRequest } from "../endorsement";
+import { P } from "../../../core2/parameters";
+import { raceMemberTitle } from "../../office-said";
+import { spokenDate } from "../../words";
+import { officeInSentence } from "../../../core2/person-work";
+import {
+  filingsOfPerson,
+  filingsInContest,
+  contestOf,
+} from "../../../core2/modules/elections";
+import { contestPositions } from "../../../core2/modules/campaigns";
+import { raceLive } from "../../../core2/campaign-day";
+import { officeSaid } from "../../office-said";
 import { petitionDoor } from "../petition-door";
 import type { PageMoment, ReaderGroup } from "../page-world";
 import type { CoreState } from "../../../core2/types";
@@ -95,8 +107,50 @@ export function lossCall({
   };
 }
 
+export function activeRace({ core, playerId, at, contestId }: PageMoment) {
+  if (
+    !contestId ||
+    core.playerId !== playerId ||
+    core.date !== at.date ||
+    !core.people.get(playerId)?.alive
+  )
+    return;
+  const api = coreAPI(core);
+  const contest = contestOf(api, contestId);
+  if (!contest) return;
+  const filing = filingsOfPerson(api, playerId).find(
+    (f) => f.contestId === contestId && raceLive(api, f),
+  );
+  if (filing) return { api, contest, filing };
+}
+
 export const race: ReaderGroup = {
   facts: {
+    "race.request": (m) => !!pendingRequest(m),
+    "race.filing-open": (m) => pendingRequest(m)?.open,
+    "race.other": (m) => pendingRequest(m)?.count === 1,
+    "race.several": (m) => (pendingRequest(m)?.count ?? 0) > 1,
+    "race.alone": (m) => pendingRequest(m)?.count === 0,
+    "race.running": (m) =>
+      m.contestId && m.at.date === m.core.date ? !!activeRace(m) : undefined,
+    "race.one-rival": (m) => {
+      const r = activeRace(m);
+      if (!r) return;
+      return (
+        new Set(
+          filingsInContest(r.api, r.contest.id)
+            .filter((f) => f.personId !== m.playerId && raceLive(r.api, f))
+            .map((f) => f.personId),
+        ).size === P.one
+      );
+    },
+    "race.sets-this": (m) => {
+      const r = activeRace(m);
+      return r && m.subject
+        ? contestPositions(r.api, r.contest).includes(m.subject)
+        : undefined;
+    },
+
     "race.seated-group": (m) => !!m.groupFinish,
     "race.got-seat": (m) => m.groupFinish?.won,
     "race.out-clear": (m) =>
@@ -132,6 +186,24 @@ export const race: ReaderGroup = {
     },
   },
   fills: {
+    "race.speaker": (m) => pendingRequest(m)?.speaker,
+    "race.others": (m) => pendingRequest(m)?.others,
+    "race.day-said": (m) => {
+      const c = activeRace(m)?.contest;
+      if (!c) return;
+      return spokenDate(
+        c.primaryDate && c.primaryDate >= m.at.date
+          ? c.primaryDate
+          : c.electionDate,
+        m.at.date,
+      );
+    },
+    "race.member-said": (m) => {
+      const c = activeRace(m)?.contest;
+      if (!c) return;
+      return raceMemberTitle(m.core, c.id) ?? officeInSentence(c.title);
+    },
+
     "race.finish": (m) => m.groupFinish?.place,
     "race.office-said": ({ core, contestId }) =>
       contestId ? officeSaid(core, { contestId })?.text : undefined,

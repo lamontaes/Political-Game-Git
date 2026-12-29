@@ -10,32 +10,56 @@
       "level": 1,
       "notes": [
         {
-          "at": 5,
-          "text": "What has to be true"
-        },
-        {
-          "at": 6,
-          "text": "- You need signatures to get on the ballot, and you're still getting them. It isn't the same everywhere. In some places, you get the names first, and then you turn everything in at once. There, you've got the papers, and you haven't filed, so nobody says you have. In some places, you file first, and the names come after. Go by what you've really turned in, and nobody says you're on the ballot till somebody takes it. The game knows how many you need, how many you've got, what day they're due, and who's allowed to sign where you live."
-        },
-        {
-          "at": 7,
-          "text": "- In ONE and TWO, \"Them\" is somebody who's really been helping you, and you know their name. If nobody's helping you, ONE is the person who takes the papers, and there isn't a TWO."
-        },
-        {
-          "at": 8,
-          "text": "- In THREE, everybody has to have really done it. They helped, or they signed, or they gave you money, or they're running for it, too. Don't let somebody say they signed if they didn't."
-        },
-        {
-          "at": 9,
-          "text": "- Nobody says how anybody's going to vote."
-        },
-        {
           "at": 10,
           "text": "[how many] is a real number the game has. [the day] is when they're due. If it's tomorrow, say \"tomorrow.\""
         }
       ],
       "talks": [],
-      "pieces": []
+      "pieces": [],
+      "lists": [
+        {
+          "at": 5,
+          "cue": [
+            {
+              "say": "What has to be true"
+            }
+          ],
+          "lines": [
+            {
+              "at": 6,
+              "bits": [
+                {
+                  "say": "You need signatures to get on the ballot, and you're still getting them. It isn't the same everywhere. In some places, you get the names first, and then you turn everything in at once. There, you've got the papers, and you haven't filed, so nobody says you have. In some places, you file first, and the names come after. Go by what you've really turned in, and nobody says you're on the ballot till somebody takes it. The game knows how many you need, how many you've got, what day they're due, and who's allowed to sign where you live."
+                }
+              ]
+            },
+            {
+              "at": 7,
+              "bits": [
+                {
+                  "say": "In ONE and TWO, \"Them\" is somebody who's really been helping you, and you know their name. If nobody's helping you, ONE is the person who takes the papers, and there isn't a TWO."
+                }
+              ]
+            },
+            {
+              "at": 8,
+              "bits": [
+                {
+                  "say": "In THREE, everybody has to have really done it. They helped, or they signed, or they gave you money, or they're running for it, too. Don't let somebody say they signed if they didn't."
+                }
+              ]
+            },
+            {
+              "at": 9,
+              "bits": [
+                {
+                  "say": "Nobody says how anybody's going to vote."
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "PART ONE: SOMEBODY'S BEEN COUNTING",

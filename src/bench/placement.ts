@@ -27,7 +27,7 @@ export function townArt(core: CoreState) {
     ].includes(state),
   };
 }
-const files = {
+export const DRAWINGS = {
   "County-Notices": "county-clerk-office__filing.png", // 2
   "Rosales-Aisle": "factory-floor__visitor.png", // 3
   "Associates-Desks": "office__visitor.png", // 4
@@ -84,11 +84,11 @@ const files = {
 } as const;
 
 export function isPlacement(file: string) {
-  return Object.values<string>(files).includes(file);
+  return Object.values<string>(DRAWINGS).includes(file);
 }
 
-export function drawing(name: keyof typeof files) {
-  const file = files[name];
+export function drawing(name: keyof typeof DRAWINGS) {
+  const file = DRAWINGS[name];
   return {
     file,
     variant: file.split("__")[1]!.slice(0, -4),

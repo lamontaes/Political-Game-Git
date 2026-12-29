@@ -8,58 +8,137 @@
       "id": "BEFORE YOU USE IT",
       "at": 4,
       "level": 1,
-      "notes": [
+      "notes": [],
+      "talks": [],
+      "pieces": [],
+      "lists": [
         {
           "at": 5,
-          "text": "Three different things, and none of them is the other one"
-        },
-        {
-          "at": 6,
-          "text": "- Asking costs nothing. You're not running. Nobody writes your name down, and nobody hears about it from the counter."
-        },
-        {
-          "at": 7,
-          "text": "- Taking the papers means you've got papers. You're still not on the ballot."
-        },
-        {
-          "at": 8,
-          "text": "- Turning them in, and having them taken, is the only one that counts. That's O100."
+          "cue": [
+            {
+              "say": "Three different things, and none of them is the other one"
+            }
+          ],
+          "lines": [
+            {
+              "at": 6,
+              "bits": [
+                {
+                  "say": "Asking costs nothing. You're not running. Nobody writes your name down, and nobody hears about it from the counter."
+                }
+              ]
+            },
+            {
+              "at": 7,
+              "bits": [
+                {
+                  "say": "Taking the papers means you've got papers. You're still not on the ballot."
+                }
+              ]
+            },
+            {
+              "at": 8,
+              "bits": [
+                {
+                  "say": "Turning them in, and having them taken, is the only one that counts. That's O100."
+                }
+              ]
+            }
+          ]
         },
         {
           "at": 9,
-          "text": "What has to be true"
-        },
-        {
-          "at": 10,
-          "text": "- You're really there, and they're really open."
-        },
-        {
-          "at": 11,
-          "text": "- Who's at the counter. The game knows if it's the clerk, or somebody who works for the clerk. It knows who's allowed to take papers. Keep them the same person all the way through. They like this part of the job, they want you to get it right, and they say it slowly. They aren't a joker. Use that same name on the day you're sworn in, if they're still there."
-        },
-        {
-          "at": 12,
-          "text": "- If it's somebody different the next time, they've never met you. They don't know what you asked."
-        },
-        {
-          "at": 13,
-          "text": "- A signature isn't a vote. It only says somebody thinks you ought to be on there."
+          "cue": [
+            {
+              "say": "What has to be true"
+            }
+          ],
+          "lines": [
+            {
+              "at": 10,
+              "bits": [
+                {
+                  "say": "You're really there, and they're really open."
+                }
+              ]
+            },
+            {
+              "at": 11,
+              "bits": [
+                {
+                  "say": "Who's at the counter. The game knows if it's the clerk, or somebody who works for the clerk. It knows who's allowed to take papers. Keep them the same person all the way through. They like this part of the job, they want you to get it right, and they say it slowly. They aren't a joker. Use that same name on the day you're sworn in, if they're still there."
+                }
+              ]
+            },
+            {
+              "at": 12,
+              "bits": [
+                {
+                  "say": "If it's somebody different the next time, they've never met you. They don't know what you asked."
+                }
+              ]
+            },
+            {
+              "at": 13,
+              "bits": [
+                {
+                  "say": "A signature isn't a vote. It only says somebody thinks you ought to be on there."
+                }
+              ]
+            }
+          ]
         },
         {
           "at": 14,
-          "text": "The blanks"
-        },
-        {
-          "at": 15,
-          "text": "- [the last day], [how many names], [the fee]. Only the ones that are real for that office. Skip the ones that aren't. [the job] is what people call it out loud, and it's never the title off the ballot. If one person has it, it's \"run for mayor,\" or \"run for sheriff.\" If there's a bunch of them, it's \"get on the council,\" or \"get on the town board,\" or whatever they call it there. For the big ones, it's \"run for the statehouse,\" \"run for Congress,\" \"run for the Senate.\" Leave out the seat number, the district and \"member of.\""
-        },
-        {
-          "at": 16,
-          "text": "- [who has it now]: only if somebody does."
+          "cue": [
+            {
+              "say": "The blanks"
+            }
+          ],
+          "lines": [
+            {
+              "at": 15,
+              "bits": [
+                {
+                  "blank": "the last day"
+                },
+                {
+                  "say": ", "
+                },
+                {
+                  "blank": "how many names"
+                },
+                {
+                  "say": ", "
+                },
+                {
+                  "blank": "the fee"
+                },
+                {
+                  "say": ". Only the ones that are real for that office. Skip the ones that aren't. "
+                },
+                {
+                  "blank": "the job"
+                },
+                {
+                  "say": " is what people call it out loud, and it's never the title off the ballot. If one person has it, it's \"run for mayor,\" or \"run for sheriff.\" If there's a bunch of them, it's \"get on the council,\" or \"get on the town board,\" or whatever they call it there. For the big ones, it's \"run for the statehouse,\" \"run for Congress,\" \"run for the Senate.\" Leave out the seat number, the district and \"member of.\""
+                }
+              ]
+            },
+            {
+              "at": 16,
+              "bits": [
+                {
+                  "blank": "who has it now"
+                },
+                {
+                  "say": ": only if somebody does."
+                }
+              ]
+            }
+          ]
         }
-      ],
-      "talks": [],
-      "pieces": []
+      ]
     },
     {
       "id": "ONE: YOU'RE JUST ASKING",

@@ -13,6 +13,7 @@
  * Views come from a stand-in until OPUS-PEOPLE's views engine lands
  * (`campaign-views.ts`, SG-GOV-views-stand-in).
  */
+import { atWork, scheduleDay, type WorkTimes } from "../at-work";
 import { carriersOf } from "../module-fields";
 import { shareValue } from "../shares";
 import { lawApplied } from "../law-reach/applied";
@@ -2138,54 +2139,9 @@ export function unitPrice(api: CoreAPI, kind: string): number {
       );
 }
 
-type WorkSchedule = Readonly<{
-  anchorDate: string;
-  periodDays: number;
-  slots: readonly {
-    offsetDays: number;
-    startMinute: number;
-    minutes: number;
-  }[];
-  startsAt: string;
-  endsAt?: string;
-}>;
-
-/** Which day of its repeating schedule a work commitment is on, or null on a day it is not in force. */
-function scheduleDay(commitment: WorkSchedule, date: string): number | null {
-  if (commitment.startsAt > date) return null;
-  if (commitment.endsAt !== undefined && commitment.endsAt <= date) return null;
-  const days = Math.round(
-    (Date.parse(`${date}T00:00:00Z`) -
-      Date.parse(`${commitment.anchorDate}T00:00:00Z`)) /
-      86_400_000,
-  );
-  return (
-    ((days % commitment.periodDays) + commitment.periodDays) %
-    commitment.periodDays
-  );
-}
-
-/** Whether a work commitment has its holder at a shift at this minute of this day. */
-function atWork(
-  commitment: WorkSchedule,
-  date: string,
-  minute: number,
-): boolean {
-  const day = scheduleDay(commitment, date);
-  return (
-    day !== null &&
-    commitment.slots.some(
-      (slot) =>
-        slot.offsetDays === day &&
-        minute >= slot.startMinute &&
-        minute < slot.startMinute + slot.minutes,
-    )
-  );
-}
-
 /** How many minutes of a work commitment's shifts on this day fall between two minutes of it. */
 function minutesAtWork(
-  commitment: WorkSchedule,
+  commitment: WorkTimes,
   date: string,
   from: number,
   to: number,
@@ -4071,8 +4027,7 @@ export function giftOf(
 
 /**
  * Every donor's running total to one campaign, read off the gifts table's
- * `byCampaign` rows: a donor's ask weighs their gift against the rest of what
- * the campaign was given (donor-ask-facts.ts).
+ * `byCampaign` rows.
  */
 export function giftsToCampaign(
   api: CoreAPI,

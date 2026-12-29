@@ -1,7 +1,6 @@
 /* global document, fetch, getComputedStyle, requestAnimationFrame, NodeFilter, URLSearchParams, setTimeout, setInterval, window, localStorage, ResizeObserver, MutationObserver, Image, console */
 // The game screen on the new core: one scene, the player card, the menus.
 // Words on screen are record data, engine text and control names only.
-import { pollCheckIn } from "./ui/poll-check-in.mjs";
 import { makeButton, buttonRow } from "./ui/button.mjs";
 import { giveReason } from "./ui/hover-reason.mjs";
 import { face as drawFace } from "./ui/face.mjs";
@@ -22,7 +21,6 @@ import { chamberHeader } from "./ui/chamber.mjs";
 import { personCard } from "./ui/person-card.mjs";
 import { dateList } from "./ui/date-list.mjs";
 import { pager, wholeRowEdges, wholeRowsWithin } from "./ui/pager.mjs";
-import { counterReplies } from "./ui/counter-picks.mjs";
 import {
   ALL,
   changesOf,
@@ -41,7 +39,6 @@ import { devBillsPanel, devPanelsRow } from "./ui/dev-bills.mjs";
 import { devViewNodes } from "./ui/dev-views.mjs";
 
 import { traceBox } from "./ui/dev-trace-box.mjs";
-import { replyWhy } from "./ui/dev-reply-why.mjs";
 
 import { devWatchSections } from "./ui/dev-watch.mjs";
 import { devScenePanel } from "./ui/dev-scene.mjs";
@@ -97,14 +94,14 @@ import { travelScreen } from "./ui/travel-screen.mjs";
 
 import { meetingItem } from "./ui/meeting-item.mjs";
 
-import { line, prose, heading, smallText } from "./ui/text.mjs";
+import { line, prose, heading } from "./ui/text.mjs";
 import { show, mountCloseButtons, mountPanelHeads } from "./ui/panel.mjs";
 import {
   stripScreen,
   stripSection,
   perkList,
   introText,
-  lifeStory,
+  lifeRows,
   peopleSentence,
   nameLink,
   dotRows,
@@ -259,8 +256,8 @@ const screenContext = {
   get leanWord() {
     return leanWord;
   },
-  get lifeParagraphs() {
-    return lifeParagraphs;
+  get lifeSection() {
+    return lifeSection;
   },
   get markLife() {
     return markLife;
@@ -285,9 +282,6 @@ const screenContext = {
   },
   get phoneScene() {
     return phoneScene;
-  },
-  get playAsks() {
-    return playAsks;
   },
   get policyLabel() {
     return policyLabel;
@@ -594,10 +588,7 @@ function hideDaysNotes() {
  */
 async function nightsNews(personId) {
   const rows = await api(`/api/news?id=${encodeURIComponent(personId)}`);
-  const stories = rows
-    .filter((r) => r.fresh !== false)
-    .filter((r) => r.headline || r.lede)
-    .filter(storyHeadline);
+  const stories = rows.filter((r) => r.fresh !== false).filter(storyHeadline);
   return { stories, outlet: stories[0]?.outlet };
 }
 function showNewsSurface(news) {
@@ -628,10 +619,10 @@ async function showYouNote() {
   );
   const [line] = you.summary;
   $("you-note-label").textContent = you.name;
-  $("you-note-line").textContent = line;
+  $("you-note-line").textContent = `${line.label} · ${line.value}`;
   $("you-note-place").textContent = you.home;
   // A line that already names the town isn't followed by it.
-  $("you-note-place").hidden = !you.home || line.includes(you.home);
+  $("you-note-place").hidden = !you.home || line.value.includes(you.home);
   $("you-note-open").onclick = () => {
     hideToast($("you-note"));
     void openSheet("who");
@@ -936,50 +927,12 @@ function showTalk(on) {
   renderPacket();
 }
 
-/** The newest line of the journal, bottom right. */
-let shownJournalLine = "";
-$("journal-note-close").addEventListener("click", () =>
-  hideToast($("journal-note")),
-);
-async function renderJournalNote() {
-  const chapters = await api(
-    `/api/journal?id=${encodeURIComponent(me.id)}`,
-  ).catch(() => null);
-  // A read that failed leaves the pop-up as it is: only a Journal that is really empty takes
-  // a waiting pop-up down (N16-24, "I didn't even get to see the journal stuff there").
-  if (!chapters) return;
-  const newest = chapters.at(-1)?.lines.at(-1);
-  const line = newest?.text ?? "";
-  // A line that follows another ("Two years after that, ...") is shown with the line it
-  // follows, from its own link record, so a pop-up never opens on "that" with nothing before
-  // it (owner, Nov 23, P20).
-  const lead = newest?.link?.earlierId
-    ? chapters
-        .flatMap((chapter) => chapter.lines)
-        .find((earlier) => earlier.id === newest.link.earlierId)
-    : undefined;
-  // The line that stands first in the pop-up stands alone, so it is shown without the words that
-  // joined it to a line the pop-up does not show ("Because of that, ...": S5, King William).
-  $("journal-line").textContent = lead?.text
-    ? `${lead.plain ?? lead.text} ${line}`
-    : (newest?.plain ?? line);
-  // A new line is a toast: it holds, fades and goes, or goes at once on its close.
-  if (!line) hideToast($("journal-note"));
-  else if (line !== shownJournalLine) {
-    showToast($("journal-note"));
-    // A new line since the Journal was last open: a dot on its icon until it is read.
-    if (shownJournalLine && openTab !== "journal")
-      document
-        .querySelector('#rings [data-tab="journal"]')
-        ?.classList.add("unread");
-  }
-  shownJournalLine = line;
-}
 /**
  * A race the player announced for whose filing is open, or closes within the week, is a toast
  * until they file: the Calendar's own line for it, and File for it opens the counter. Derived from
  * the records on every refresh, so a game loaded onto an open window shows it too; a close is
- * remembered for that stage of that race, and the closing week brings it back.
+ * remembered for that stage of that race, and the closing week brings it back. A job offer is the
+ * same toast until it is answered, and opens Jobs.
  */
 const closedFilingNotes = new Set();
 // The race whose page the Elections tab opens on, once (Sim to a filing day sets it).
@@ -998,28 +951,43 @@ async function landOnFilingMorning() {
   return true;
 }
 async function renderFilingNote() {
-  const notices = await api("/api/government/filing-notices").catch(() => null);
+  const [notices, offers] = await Promise.all([
+    api("/api/government/filing-notices").catch(() => null),
+    api("/api/job/offers").catch(() => null),
+  ]);
   // A read that failed leaves the toast as it is.
-  if (!notices) return;
-  const note = notices.find(
-    (n) => !closedFilingNotes.has(`${n.contestId}:${n.stage}`),
-  );
+  if (!notices || !offers) return;
+  // A job somebody has offered the player waits on their answer first.
+  const waiting = [
+    ...offers.map((offer) => ({
+      key: offer.offerId,
+      label: controls.jobs.offer,
+      line: [offer.title, offer.employer].filter(Boolean).join(", "),
+      open: () => openSheet("jobs"),
+    })),
+    ...notices.map((n) => ({
+      key: `${n.contestId}:${n.stage}`,
+      label: controls.localRaces.fileForIt,
+      line: n.line,
+      open: () => openFiling(n.filedWith, n.contestId),
+    })),
+  ];
+  const note = waiting.find((row) => !closedFilingNotes.has(row.key));
   if (!note) {
     hideToast($("filing-note"));
     return;
   }
-  const key = `${note.contestId}:${note.stage}`;
-  $("filing-note-label").textContent = controls.localRaces.fileForIt;
+  const close = () => {
+    closedFilingNotes.add(note.key);
+    hideToast($("filing-note"));
+  };
+  $("filing-note-label").textContent = note.label;
   $("filing-note-line").textContent = note.line;
   $("filing-note-open").onclick = () => {
-    closedFilingNotes.add(key);
-    hideToast($("filing-note"));
-    openFiling(note.filedWith, note.contestId);
+    close();
+    note.open();
   };
-  $("filing-note-close").onclick = () => {
-    closedFilingNotes.add(key);
-    hideToast($("filing-note"));
-  };
+  $("filing-note-close").onclick = close;
   showToast($("filing-note"));
 }
 /**
@@ -1052,7 +1020,6 @@ async function refresh(scene = {}) {
   await Promise.all([
     renderScene(scene),
     renderCard(),
-    renderJournalNote(),
     renderFilingNote(),
     renderOfficeNote(),
     markNews(false),
@@ -1341,12 +1308,7 @@ function inMeeting() {
           });
           // Only conversations available on this item at this stage.
           const after = (scene.members ?? [])
-            .filter(
-              (member) =>
-                item.cutTalk?.includes(member.key) ||
-                item.afterRoll?.includes(member.key) ||
-                item.vetoTalk?.includes(member.key),
-            )
+            .filter((member) => item.talkAfter?.includes(member.key))
             .map((member) => {
               const b = makeButton({
                 className: "action small",
@@ -1355,14 +1317,10 @@ function inMeeting() {
               b.addEventListener("click", async () => {
                 b.disabled = true;
                 show("meeting", false);
-                await talkTo(member.key, undefined, {
+                await talkTo(member.key, {
                   meetingId: scene.id,
                   billId: item.billId,
-                  page: item.cutTalk?.includes(member.key)
-                    ? "H128b"
-                    : item.vetoTalk?.includes(member.key)
-                      ? "A007"
-                      : "A003",
+                  page: "A003",
                 });
               });
               return b;
@@ -1391,9 +1349,8 @@ function inMeeting() {
           );
         }),
       );
-      // A resident's one line under the title: an empty agenda, or what they can do here.
-      if (scene.note)
-        $("meeting-items").prepend(prose(scene.note, "meeting-note"));
+      if (!scene.items.length)
+        $("meeting-items").append(prose(words.emptyAgenda, "meeting-note"));
       // Said before the press, to someone with a vote: what Adjourn does with the items still open.
       $("meeting-adjourn-note")?.remove();
       if (scene.seated && scene.items.some((item) => !item.takenUp))
@@ -1748,14 +1705,12 @@ function atOrders() {
 }
 
 // ---- Election morning (owner, Oct 26, 2026: going to vote is a choice) ----
-// The narrator's morning from the election-day bank, a canvass for a
+// Where the day is spent, a canvass for a
 // candidate before the polls close, then Go vote (the ballot at the polls)
 // or Stay home (no ballot cast). Buttons are control names.
 function electionMorning(scene) {
   return new Promise((resolve) => {
     const labels = controls.electionDay ?? {};
-    const say = (lines) =>
-      $("election-day-lines").append(...lines.map((line) => prose(line.text)));
     const buttons = (...rows) =>
       $("election-day-acts").replaceChildren(
         ...rows.map(([text, fn]) => {
@@ -1768,38 +1723,7 @@ function electionMorning(scene) {
       show("election-day", false);
       resolve();
     };
-    const check = pollCheckIn({
-      visitId: scene?.id,
-      post,
-      buttons,
-      say,
-      clear: () => {
-        // Only a confirmed desk turn, including a resumed one, moves us here.
-        if (scene) {
-          setBackdrop(scene.backdrop);
-          drawHere(scene);
-        }
-        $("election-day-lines").replaceChildren();
-      },
-      labels: {
-        go: labels.go,
-        silent: $("talk-silent").textContent.trim(),
-        leave: controls.polling.leave,
-      },
-      paper: async () => {
-        show("election-day", false);
-        await atThePolls(scene);
-        finish();
-      },
-      leave: async () => {
-        const left = await post("/api/polling-place/leave");
-        if (!left.line) return finish();
-        say([left.line]);
-        buttons([labels.go, finish]);
-      },
-    });
     const ask = (day) => {
-      say(day.ask);
       if (day.away)
         return buttons([
           labels.go,
@@ -1809,25 +1733,30 @@ function electionMorning(scene) {
           },
         ]);
       buttons(
-        [labels.vote, check.start],
+        [
+          labels.vote,
+          async () => {
+            show("election-day", false);
+            await atThePolls(scene);
+            finish();
+          },
+        ],
         [
           labels.stayHome,
           async () => {
-            const left = await post("/api/polling-place/leave");
-            if (left.line) {
-              say([left.line]);
-              buttons([labels.go, finish]);
-            } else finish();
+            await post("/api/polling-place/leave");
+            finish();
           },
         ],
       );
     };
     api("/api/election-day").then((day) => {
-      if (!day) return finish();
+      if (!day)
+        return (scene ? atThePolls(scene) : Promise.resolve()).then(resolve);
       setClock(day.at);
-      if (day.before) {
-        setBackdrop(day.before);
-        drawHere(null);
+      if (scene) {
+        setBackdrop(scene.backdrop);
+        drawHere(scene);
       }
       // The mock's line under the picture: the day, where it is spent, the hour.
       $("election-day-caption").textContent = [
@@ -1838,9 +1767,7 @@ function electionMorning(scene) {
         .filter(Boolean)
         .join(" · ");
       $("election-day-lines").replaceChildren();
-      say(day.lines);
-      if (day.checkIn && day.checkIn.id === scene?.id) check.show(day.checkIn);
-      else if (day.canvass)
+      if (day.canvass)
         buttons(
           [
             labels.canvass,
@@ -1850,7 +1777,7 @@ function electionMorning(scene) {
                 setBackdrop(done.scene.backdrop);
                 drawHere(done.scene);
               }
-              if (done.line) say([done.line]);
+              $("election-day-lines").replaceChildren(dotRows(done.rows));
               ask(day);
             },
           ],
@@ -1866,7 +1793,7 @@ function electionMorning(scene) {
 // The returns for the player's race as each place reports, smallest first,
 // with the running count; Next returns steps through them; the call ends it,
 // with the governor races elsewhere that night. Numbers and names are the
-// count's record data; the narrator's lines come from the election-day bank.
+// count's record data.
 function electionNight(night) {
   return new Promise((resolve) => {
     const labels = controls.returns ?? {};
@@ -2113,8 +2040,8 @@ $("hour").addEventListener("click", () => {
 let seenNews;
 async function newsCount() {
   const rows = await api(`/api/news?id=${encodeURIComponent(me.id)}`);
-  // Every row News lists (its public records), the same rows its screen draws.
-  return rows.length;
+  // Only what News has to show: a record with no headline lights no dot.
+  return rows.filter(storyHeadline).length;
 }
 async function markNews(read) {
   const count = await newsCount();
@@ -2153,31 +2080,11 @@ async function setWho(personId, name, apart = false) {
 }
 /** A talk's lines: what you said before, what they said before, and what is said now. */
 function spokenLines(lines) {
-  const closing = lines.at(-1);
-  if (closing?.kind === "O101-narration")
-    return [
-      ...spokenLines(lines.slice(0, -1)),
-      talkLine({ kind: "speech narration", text: closing.text }),
-    ];
-  if (lines.some((line) => line.kind === "A001" || line.kind === "A002"))
-    return lines.map((line) =>
-      talkLine({
-        kind: line.direction
-          ? "narration"
-          : line.speakerId === me.id
-            ? "history mine"
-            : "speech",
-        text: line.text,
-        who:
-          line.speakerId === me.id && !line.direction
-            ? $("card-name").textContent
-            : undefined,
-      }),
-    );
   return transcript(
     lines.map((line) => ({
       text: line.text,
-      mine: line.speakerId === me.id,
+      mine: line.speakerId === me.id && !line.told,
+      told: line.told,
       lying: line.act === "lie",
     })),
     {
@@ -2186,21 +2093,12 @@ function spokenLines(lines) {
     },
   );
 }
-// The narrator speaks first and alone; Continue, then the person talks (owner,
-// Oct 28 sitting, 36: "The narrator shows first, Continue, then the person
-// talks"). What comes next (the person, the next part of a speech) waits
-// here for that Continue.
+// What comes after the lines on the box (the next part of a speech, the end of a
+// call) waits here for Continue.
 let onContinue;
-// The scene being answered, with what each of its two ways out does
-// (`{ silent, leave }`, playExchange); none in a talk the player opened.
+// The call or talk being answered, with what each of its two ways out does
+// (`{ silent, leave }`); none in a talk the server keeps.
 let exchange;
-/** The narration alone with one Continue, then `then`; no narration, `then` at once. */
-function narrateFirst(setting, then) {
-  if (!setting.length) return then();
-  onContinue = then;
-  fillTalk({ lines: setting, replies: [] });
-  setScales({ available: false });
-}
 /**
  * Numbered replies; a key press of the number says it. Each is shown as the
  * player's own words, the line the transcript then records (owner, Nov 1:
@@ -2269,7 +2167,7 @@ async function openDoor(person) {
   showCampaignTalk(turn);
 }
 function showCampaignTalk(turn) {
-  const { id, other, name, view, answer, pick, scene, door, step } = turn;
+  const { id, other, name, view, answer, pick, scene, step } = turn;
   setBackdrop(scene.backdrop);
   drawHere(scene);
   showTalk(true);
@@ -2278,21 +2176,32 @@ function showCampaignTalk(turn) {
   onContinue = undefined;
   const press = async (action) => {
     const next = await post(
-      (door ? "/api/story/door?" : "/api/campaign/square?") +
-        new URLSearchParams({ id, other, action, ...(door ? { step } : {}) }),
+      (turn.door ? "/api/story/door?" : "/api/campaign/square?") +
+        new URLSearchParams({
+          id,
+          other,
+          action,
+          ...(turn.speech || turn.door ? { step } : {}),
+        }),
     );
     if (!next.closed) return showCampaignTalk(next);
     exchange = undefined;
     showTalk(false);
     setWho(null, null);
-    if (door) return renderScene();
+
     drawHere(scene, (person) => talkTo(person.personId));
   };
+  if (turn.speech) {
+    exchange = undefined;
+    fillTalk({ lines: [talkLine({ text: turn.speech.text })], replies: [] });
+    onContinue = () => press("continue");
+    return;
+  }
   const chosen = turn.chosen ?? view.picks.find((p) => p.at === pick);
   const rows = (turn.lines ?? answer?.lines ?? view.opens.lines).map(
     (line) => ({
       text: line.text,
-      direction: !line.who,
+      told: !line.who,
       speakerId: line.who ? other : undefined,
     }),
   );
@@ -2316,10 +2225,8 @@ async function talkTo(otherId, momentId, details) {
   closeSheet();
   lying = false;
   $("talk-name").textContent = "";
-  // From a scene, the talk is about the scene's moment.
-  const occasion = momentId ? `&momentId=${encodeURIComponent(momentId)}` : "";
   const opened = await post(
-    `/api/talk/open?otherId=${encodeURIComponent(otherId)}${occasion}${details ? "&" + new URLSearchParams(details) : ""}`,
+    `/api/talk/open?otherId=${encodeURIComponent(otherId)}${details ? "&" + new URLSearchParams(details) : ""}`,
   );
   // A scene that waited for the two of you to meet plays in place of the talk.
   if (opened?.sceneMomentId) {
@@ -2353,7 +2260,6 @@ $("talk-silent").addEventListener("click", () =>
   talkPress(async () => {
     lying = false;
     if (exchange) await exchange.silent();
-    else if (filing) silentAtCounter();
     else if (talk) renderTalk(await post("/api/talk/silent"));
   }),
 );
@@ -2372,8 +2278,7 @@ $("talk-next").addEventListener("click", () =>
       await then();
       return;
     }
-    if (filing) await leaveFiling();
-    else await endTalk();
+    await endTalk();
   }),
 );
 // Skip scene ends the address at once; the room is handed back as at its last Continue.
@@ -2427,22 +2332,9 @@ async function endTalk() {
   const moment = unseenScene(packet);
   if (moment) await showStory(moment);
 }
-async function leaveFiling() {
-  await post("/api/filing/leave");
-  filing = undefined;
-  filingNarrated = false;
-  showTalk(false);
-  await refresh();
-  renderPacket();
-}
-/** Nobody has written what the clerk says to silence: they say nothing, and the visit is over. */
-function silentAtCounter() {
-  fillTalk({ replies: [] });
-}
 $("talk-leave").addEventListener("click", () =>
   talkPress(async () => {
     if (exchange) return exchange.leave();
-    if (filing) return leaveFiling();
     onContinue = undefined;
     const left = await post("/api/talk/leave");
     renderTalk(undefined);
@@ -2452,141 +2344,30 @@ $("talk-leave").addEventListener("click", () =>
   }),
 );
 
-// ---- The filing office (step 3), a visit in the clerk's words ----
-let filing;
-// The counter's narration has played its beat for this visit.
-let filingNarrated = false;
-// How many times the player asked what else is open at this counter.
-let counterTurn = 0;
-function renderFiling(value) {
-  filing = value;
-  if (!value) return;
-  setBackdrop(value.backdrop);
-  drawHere(value);
-  showTalk(true);
-  const clerkName = value.visit.clerkId
-    ? value.names[value.visit.clerkId]
-    : value.filedWith;
-  if ($("talk-name").textContent !== clerkName)
-    setWho(value.visit.clerkId, clerkName);
-  const lines = value.visit.lines.map((line) => ({
-    ...line,
-    speakerId: line.speaker === "clerk" ? "clerk" : me.id,
-  }));
-  // The narrator sets the counter up first, alone, whatever the visit
-  // arrives with (a race picked at once adds lines before this runs); Continue,
-  // then the clerk speaks. Once per visit (owner, Nov 8: "it says first thing
-  // on June 7th. You head to the clerk's office and speak to...").
-  if (value.intro?.length && !filingNarrated) {
-    filingNarrated = true;
-    narrateFirst(
-      value.intro.map((line) =>
-        talkLine({ kind: "speech narration", text: line.text }),
-      ),
-      () => renderFiling(value),
-    );
-    return;
-  }
-  fillTalk({ lines: spokenLines(lines) });
-  // No form at the counter (owner, Oct 28, point 31: the rules panel was a
-  // dev menu): filing carries the party the player is tied to, from the
-  // record, and the platform from the filer's own views.
-  const choose = async (choice) => {
-    // "All right." is the way out: it walks out as Leave does, never a reply
-    // that only clears itself (C13).
-    if (choice.action.kind === "done") {
-      await post(
-        `/api/filing/choose?${new URLSearchParams({ key: choice.key })}`,
-      );
-      $("talk-leave").click();
-      return;
-    }
-    const params = new URLSearchParams({ key: choice.key });
-    if (choice.action.kind === "file" && value.overlay?.party)
-      params.set("party", value.overlay.party);
-    renderFiling(await post(`/api/filing/choose?${params}`));
-  };
-  // Each race told apart before the pick: its seat, its election day and
-  // who holds the seat now, from the contest's records. What the office does
-  // is the clerk's to say once the race is named.
-  const counter = controls.filing;
-  const factsOf = (choice) => {
-    const seat = value.seats?.[choice.action.contestId];
-    if (!seat) return "";
-    return [
-      ...(seat.seat ? [`${counter.seat} ${seat.seat}`] : []),
-      dateWords(seat.electionDate),
-      seat.holder ? `${counter.heldBy} ${seat.holder}` : counter.openSeat,
-    ].join(" · ");
-  };
-  // The counter offers four replies at most; an office with more races
-  // asks "What else is open?" among them and the next races follow, soonest
-  // first. Each race is told apart in its own line (its seat, its election
-  // day and who holds it now), never in a hover card over the next line
-  // (owner, Nov 1: "a terribly designed menu").
-  const electionOf = (choice) =>
-    value.seats?.[choice.action.contestId]?.electionDate ?? "";
-  const { shown: choices, more } = counterReplies(
-    value.visit.choices,
-    electionOf,
-    counterTurn,
-  );
-  const buttons = replies(choices, choose);
-  choices.forEach((choice, i) => {
-    if (choice.action.kind !== "pick") return;
-    buttons[i].append(" ", smallText(factsOf(choice), "reply-facts"));
-  });
-  if (more) {
-    const whatElse = makeButton({ textContent: controls.filing.whatElse });
-    whatElse.addEventListener("click", () => {
-      counterTurn += 1;
-      renderFiling(value);
-    });
-    // With the races, ahead of any way out: the way out is always last.
-    buttons.splice(
-      choices.filter((choice) => choice.action.kind === "pick").length,
-      0,
-      whatElse,
-    );
-  }
-  fillTalk({ replies: buttons });
-  // What the filing asks next is said by the clerk, once, in the talk: no
-  // count or status label sits under the dialogue (owner, Nov 14).
-  setScales({ available: false });
-}
+// ---- The filing office (step 3): the papers go in and Your campaign opens on the race ----
 async function openFiling(filedWith, contestId) {
-  filingNarrated = false;
-  counterTurn = 0;
   closeSheet();
   renderTalk(undefined);
-  const opened = await post(
-    `/api/filing/open?filedWith=${encodeURIComponent(filedWith)}`,
+  const filed = await post(
+    `/api/filing/file?${new URLSearchParams({ filedWith, contestId })}`,
   );
-  // A closed office is visited at its next opening: the clock has moved there.
-  // Something that came up on the way is lived first; the counter waits.
-  if (opened.waiting || opened.waited) {
-    const packet = opened.waiting ? opened.packet : opened.waited;
-    if (packet) renderPacket(packet);
-    if (opened.waiting) {
-      const moment = storyStop(packet);
-      if (moment) await showStory(moment.recordId);
-      return;
-    }
+  if (filed.packet) {
+    me.names = { ...me.names, ...filed.names };
+    renderPacket(filed.packet);
   }
-  // Nothing to file and no petition out: the counter has no scene.
-  if (opened.nothing) return;
-  const pick =
-    contestId &&
-    opened.visit?.choices.find(
-      (c) => c.action.kind === "pick" && c.action.contestId === contestId,
-    );
-  renderFiling(
-    pick
-      ? await post(
-          `/api/filing/choose?${new URLSearchParams({ key: pick.key })}`,
-        )
-      : opened,
-  );
+  // A closed office takes the papers at its next opening. Something that came up
+  // on the way is lived first, and the papers wait.
+  if (filed.waiting) {
+    const moment = storyStop(filed.packet);
+    if (moment) await showStory(moment.recordId);
+    return;
+  }
+  await refresh();
+  const held = unseenScene(filed.packet);
+  if (held) return showStory(held);
+  if (filed.result.filing) return backToCampaign(filed.result.filing.id);
+  electionsFocus = contestId;
+  await openSheet("campaigns");
 }
 
 // Read the player's own bodies. Federal counts cover the home delegation.
@@ -2627,7 +2408,7 @@ function volunteerCount(n) {
 
 // ---- Campaigning (step 4): each act answered by the people it reaches ----
 let campaignResult = "";
-// Each person the last call reached, in the English engine's words.
+// Each person the last act asked, and what came of it.
 let campaignLines = [];
 // The filing the last campaign act was for: Campaign opens on that race, and what the act did shows there.
 let campaignFrom;
@@ -2698,7 +2479,8 @@ function phoneScene({ filingId, ask, dial }) {
         else showTurn(null, words, [], () => {});
       };
       if (!d) {
-        finish([donor.line].filter(Boolean));
+        // A settled call without an eligible page shows its count and amount only.
+        finish([]);
         return;
       }
       showTurn(
@@ -2730,47 +2512,6 @@ function phoneScene({ filingId, ask, dial }) {
   ready([controls.campaignOutings.calls]);
 }
 /**
- * Asking people for something, played as a scene (owner: every campaign act is
- * a scene): the place with the player at it, each person asked the next
- * Continue (their name and bust, what they said from the ask's own record),
- * the last the total in the narrator's voice. An evening of donor calls and a
- * volunteer shift are this.
- */
-function playAsks({ asked: answers, summary, scene, said = [] }) {
-  // Someone with nothing worded to say is not drawn as an empty speech; the count after them
-  // is the record's.
-  const asked = answers.filter((answer) => answer.line);
-  closeSheet();
-  renderTalk(undefined);
-  if (scene) {
-    setBackdrop(scene.backdrop);
-    // Each person is heard by name and bust as they answer.
-    drawHere();
-  }
-  showTalk(true);
-  const step = (at) => {
-    setScales({ available: false });
-    if (at < asked.length) {
-      setWho(asked[at].personId, asked[at].name);
-      fillTalk({
-        lines: [talkLine({ kind: "speech", text: asked[at].line })],
-        replies: [],
-      });
-      onContinue = () => step(at + 1);
-      return;
-    }
-    setWho(null, null);
-    // Who said yes, then the campaign's count.
-    fillTalk({
-      lines: [...said, summary].map((text) =>
-        talkLine({ kind: "speech narration", text }),
-      ),
-      replies: [],
-    });
-  };
-  step(0);
-}
-/**
  * A governor's race that carries the office the law elects on its ticket: the running mate
  * once named, else the people of the player's party the world's own pick ranks, best first, to
  * choose from, and Choose for me for the world's pick (owner, Nov 14).
@@ -2798,7 +2539,7 @@ function ticketSection(filing, ticket) {
     );
     await openSheet("campaign");
   };
-  // Asking is a conversation: it plays as a scene, and the answer is theirs.
+  // The answer is theirs. With no scene to play, the race shows who said yes.
   const ask = async (personId) => {
     const asked = await post(
       `/api/campaign/running-mate/ask?${new URLSearchParams({ filingId: filing.id, personId })}`,
@@ -2809,6 +2550,7 @@ function ticketSection(filing, ticket) {
     // The sit-down itself first; anything else that came up waits behind it.
     if (asked.story) await showStory(asked.story);
     else if (moment) await showStory(moment.recordId);
+    else await openSheet("campaign");
   };
   const rowLabel = (c) =>
     (c.work && c.place
@@ -2865,42 +2607,6 @@ async function backToCampaign(filingId) {
 }
 
 // ---- A big moment, staged when it stops the clock ----
-// The grading view (/play?held=1): a scene may say lines still held until the
-// owner grades them, each marked, with the record that fired it.
-const HELD_VIEW =
-  new URLSearchParams(window.location.search).get("held") === "1";
-/** The story's query flags: the grading view, and dev mode's "why these lines". */
-const storyFlags = () =>
-  `${HELD_VIEW ? "&held=1" : ""}${devModeOn() ? "&dev=1" : ""}`;
-/** Why a scene is happening: its cause record and the facts it may say, by record. */
-function whyRows(why) {
-  return [
-    `${why.cause.kind} · ${why.cause.date} · ${why.cause.id}`,
-    ...why.facts.map(
-      (row) => `${row.key}: ${row.text} (${row.recordIds.join(", ")})`,
-    ),
-  ].map((text) => talkLine({ kind: "why", text }));
-}
-/** The owner's grade control on a scene line (dev mode): it reaches the line's pieces. */
-function gradeOf(line, momentId) {
-  if (!line.parts?.length) return {};
-  return {
-    grade: {
-      labels: controls.grade,
-      send: (word, note) =>
-        api(
-          `/api/grade?${new URLSearchParams({
-            grade: word,
-            note,
-            parts: line.parts.join(","),
-            text: line.text,
-            momentId,
-          })}`,
-          "POST",
-        ),
-    },
-  };
-}
 async function showStory(momentId) {
   opening += 1;
   renderPacket();
@@ -3087,7 +2793,7 @@ function playCount(story) {
 }
 async function openStory(momentId) {
   const story = await api(
-    `/api/story?momentId=${encodeURIComponent(momentId)}${storyFlags()}`,
+    `/api/story?momentId=${encodeURIComponent(momentId)}`,
   );
   me.names = { ...me.names, ...story.names };
   // A scene opens over nothing: a menu or a person's card open when it comes due is closed.
@@ -3098,25 +2804,12 @@ async function openStory(momentId) {
   setWho(null, null);
   if (story.villageOath) return playOath(story);
   if (story.groupResult) return playCount(story);
-  // A scene with a purpose is its own exchange; any other opens a talk.
-  // The narrator sets the scene alone; Continue, then the person speaks.
-  const withId = story.talk?.askerId ?? story.talkToId;
-  const setting = story.narration.map((line) =>
-    talkLine({
-      kind: "speech narration",
-      text: line.text,
-      held: line.held,
-      ...gradeOf(line, momentId),
-    }),
-  );
   // A speech heard (the address on the evening news): its speaker's own
   // words from the record, then Continue.
   if (story.speech) {
     // The speech plays one part per Continue (owner, Oct 28 sitting, 11:
     // "Each Continue can carry a paragraph"); the last Continue ends it.
-    const parts = story.speech.parts?.length
-      ? story.speech.parts
-      : [story.speech.text];
+    const { parts } = story.speech;
     // Every part's picture is fetched up front, so a cutaway never shows the
     // last room under the next part's people.
     for (const beat of story.beats ?? []) new Image().src = beat.backdrop.url;
@@ -3134,25 +2827,15 @@ async function openStory(momentId) {
       // (America, the state, home) shows its own people in the corner, and the
       // speaker is on the box by the face their card gives, as on the set.
       setWho(story.speech.speakerId, story.names[story.speech.speakerId]);
-      // Heard on a broadcast: the station over the line with its small icon
-      // (owner, Oct 14: "a small card in the conversation text style with a
-      // tiny radio/TV icon, the station, and the line").
-      const on = story.speech.heardOn;
       // The address cuts away from the chamber to the country and to homes:
       // a room that paints a set shows the speaker on it.
       drawTv(
         story.speech,
         story.names[story.speech.speakerId],
-        on ?? (beat && !beat.inRoom ? { medium: "television" } : undefined),
+        beat && !beat.inRoom ? { medium: "television" } : undefined,
       );
       fillTalk({
-        lines: [
-          talkLine({
-            kind: on ? `speech heard heard-${on.medium}` : "speech",
-            text: parts[at],
-            ...(on ? { who: on.station } : {}),
-          }),
-        ],
+        lines: [talkLine({ kind: "speech", text: parts[at] })],
         replies: [],
       });
       setScales({ available: false });
@@ -3189,23 +2872,15 @@ async function openStory(momentId) {
       // answers the member who rose, or the candidate who comes over.
       else if (story.talk) onContinue = () => playExchange(story);
     };
-    narrateFirst(setting, () => sayPart(story.listening?.heard ?? 0));
+    sayPart(story.listening?.heard ?? 0);
     return;
   }
-  if (withId) {
-    await narrateFirst(setting, () =>
-      story.talk ? playExchange(story) : talkTo(withId, momentId),
-    );
-    return;
-  }
-  // The narrator alone is a Continue.
-  fillTalk({
-    lines: [
-      ...setting,
-      ...(HELD_VIEW && story.talk ? whyRows(story.talk.why) : []),
-    ],
-    replies: [],
-  });
+  // What the page has them say, then Continue.
+  if (story.talk) return playExchange(story);
+  const [first] = story.lines;
+  if (!first) return endTalk();
+  setWho(first.speakerId, story.names[first.speakerId], story.apart);
+  fillTalk({ lines: spokenLines(story.lines), replies: [] });
   setScales({ available: false });
 }
 /** A scene with a purpose, tapped through: each reply leads to its own branch, to the close. */
@@ -3255,38 +2930,51 @@ function playExchange(story) {
         text: line.text,
         mine: line.role === "asked",
         held: line.held,
-        ...gradeOf(line, story.momentId),
       })),
       {
         mineWho: $("card-name").textContent,
         theirWho: story.names[talk.askerId],
       },
     );
-  // The path is the index of each reply chosen, from the first.
-  // Dev mode: beside the talk, why each line was placed, each record one
-  // click from the Trace box.
-  const trace = devModeOn() ? traceBox(controls.devTrace.trace) : null;
-  const devWhy = (node, heard) =>
-    trace
+  if (talk.page === "B001b") {
+    const press = async (action) => {
+      const next = await post(
+        "/api/story/reply?" +
+          new URLSearchParams({
+            momentId: story.momentId,
+            typeKey: talk.page,
+            action,
+          }),
+      );
+      if (action === "leave") return endTalk();
+      playExchange({ ...story, talk: next });
+    };
+    exchange = talk.finished
+      ? undefined
+      : { silent: () => press("silent"), leave: () => press("leave") };
+    onContinue = talk.finished ? endTalk : undefined;
+    const choices = talk.pending
       ? [
-          replyWhy(
-            controls.devReplyWhy,
-            {
-              why: talk.why,
-              lines: heard,
-              replies: node.replies.map((reply) => reply.line),
-            },
-            trace,
-          ),
+          { text: controls.desk.back, at: "back" },
+          { text: talk.pending.text, at: "confirm-" + talk.pending.at },
         ]
-      : [];
+      : talk.picks;
+    setScales({ available: false });
+    fillTalk({
+      lines: shown(),
+      replies: replies(choices, (p) => talkPress(() => press(String(p.at)))),
+    });
+    return;
+  }
+  // The path is the index of each reply chosen, from the first.
+  const devWhy = () => [];
   // Continue once the last line is read: a moment that staged another scene plays it.
   const endsAfter = (kept) => {
     exchange = undefined;
     fillTalk({ lines: shown(), replies: [] });
     onContinue = async () => {
       await kept;
-      if (!(await nextScene(story))) await endTalk();
+      if (talk.page === "A004" || !(await nextScene(story))) await endTalk();
     };
   };
   exchange = {
@@ -3366,7 +3054,7 @@ function playExchange(story) {
           // The reply is the player's: the game keeps it (purpose-scene.ts
           // replyInScene).
           const kept = api(
-            `/api/story/reply?momentId=${encodeURIComponent(story.momentId)}&typeKey=${encodeURIComponent(talk.typeKey)}&path=${chosen.join(".")}${HELD_VIEW ? "&held=1" : ""}`,
+            `/api/story/reply?momentId=${encodeURIComponent(story.momentId)}&typeKey=${encodeURIComponent(talk.typeKey)}&path=${chosen.join(".")}`,
             "POST",
           );
           said.push(reply.line);
@@ -3381,7 +3069,7 @@ function playExchange(story) {
 /** Plays the moment's next staged scene with a purpose, once one ends; false when there is none. */
 async function nextScene(story) {
   const next = await api(
-    `/api/story?momentId=${encodeURIComponent(story.momentId)}${storyFlags()}`,
+    `/api/story?momentId=${encodeURIComponent(story.momentId)}`,
   );
   if (!next.talk || next.talk.typeKey === story.talk.typeKey) return false;
   await showStory(story.momentId);
@@ -3475,15 +3163,13 @@ function endStoryOnWholeLine(facts) {
   if (body) endOnWholeLine(body);
 }
 /**
- * A page of running text that scrolls in its own box (a journal chapter, the patch notes) ends on its
+ * A page of running text that scrolls in its own box (the patch notes) ends on its
  * last whole line too, measured as the story's is; the box is measured again when the page changes
  * and once its faces and pictures are in.
  */
 function endPagesOnWholeLine(root) {
   const pages = () =>
-    root.querySelectorAll(
-      ".roster-screen:is(.journal, .patch-notes) > .roster-page",
-    );
+    root.querySelectorAll(".roster-screen.patch-notes > .roster-page");
   const fit = () => {
     for (const page of pages()) endOnWholeLine(page);
   };
@@ -3808,7 +3494,6 @@ async function ownHistory() {
   );
   return card.history ?? [];
 }
-/** A life's lines as sentences grouped by what mattered (controls.lifeGroups), one paragraph each. */
 /**
  * A tab of the You group as the approved strip screen: the player's name and
  * the one bust every tab of the group shows (the card's own face record), with
@@ -3826,11 +3511,12 @@ function ownStrip(columns) {
     columns,
   });
 }
-function lifeParagraphs(lines) {
-  // Dev mode: each sentence opens its record in the one Trace box, drawn under the story.
-  if (!devModeOn()) return lifeStory(lines, controls.lifeGroups);
+/** A life's dated rows, one for each record. */
+function lifeSection(lines) {
+  // Dev mode: each row opens its record in the one Trace box, drawn under the rows.
+  if (!devModeOn()) return [lifeRows(lines)];
   const { node, open } = traceBox(controls.devTrace.trace);
-  return [...lifeStory(lines, controls.lifeGroups, open), node];
+  return [lifeRows(lines, open), node];
 }
 /** A record image has no substitute when its producer has not supplied one. */
 
@@ -3887,7 +3573,7 @@ const sheets = {
     const labels = controls.who ?? {};
     const known = await api(
       `/api/known?${new URLSearchParams({ id: me.id, other: me.id })}`,
-    ).catch(() => ({ summaryFirst: [] }));
+    ).catch(() => ({ summary: [] }));
     const strengthWord = { strong: labels.strong, mild: labels.mild };
     const peopleLine = peopleSentence(
       (c.home?.members ?? []).map((member) => ({
@@ -3909,14 +3595,8 @@ const sheets = {
         face: c.face ?? null,
         columns: [
           [
-            ...(known.summaryFirst?.length
-              ? [
-                  stripSection(
-                    1,
-                    labels.whoIAm,
-                    introText(known.summaryFirst.join(" ")),
-                  ),
-                ]
+            ...(known.summary?.length
+              ? [stripSection(1, labels.whoIAm, dotRows(known.summary))]
               : []),
             // Where the player places themselves politically: the views engine's own label.
             ...(c.view
@@ -4105,7 +3785,9 @@ const sheets = {
             ...(job.employer ? [prose(job.employer, "job-employer")] : []),
             row(
               labels.pay,
-              `${moneyWords(job.wageDailyMinor)} ${labels.daily}`,
+              job.hourlyMinor == null
+                ? `${moneyWords(job.wageDailyMinor)} ${labels.daily}`
+                : `${moneyWords(job.hourlyMinor)} ${labels.hourly}`,
             ),
             ...(job.week
               ? [
@@ -4140,13 +3822,43 @@ const sheets = {
                 ]
               : []),
           ]
-        : [
-            prose(labels.noJob, "record-empty"),
-            // Why, from the household's records (path 10).
-            ...(me.card.noJob ? [prose(me.card.noJob.text, "job-why")] : []),
-          ]),
+        : [prose(labels.noJob, "record-empty")]),
     );
     work.classList.add("job-plate");
+    // What an employer has offered the player: who made it, and their answer.
+    const answer = (offerId, take, textContent, testid) => {
+      const button = makeButton({ textContent });
+      button.dataset.testid = testid;
+      button.addEventListener("click", async () => {
+        await post(`/api/job/answer?${new URLSearchParams({ offerId, take })}`);
+        await refresh();
+        await renderCard();
+        openSheet("jobs");
+      });
+      return button;
+    };
+    const offers = job ? [] : await api("/api/job/offers");
+    const offered = offers.map((offer) =>
+      stripSection(
+        1,
+        labels.offer,
+        heading(offer.title, "h3"),
+        ...(offer.employer ? [prose(offer.employer, "job-employer")] : []),
+        row(labels.pay, `${moneyWords(offer.hourlyMinor)} ${labels.hourly}`),
+        factRow(
+          termLabel(labels.from),
+          nameLink(offer.from.name, () => {
+            closeSheet();
+            showPerson({ personId: offer.from.personId });
+          }),
+        ),
+        row(labels.answerBy, dateWords(offer.deadline, { year: today() })),
+        buttonRow(
+          answer(offer.offerId, "1", labels.take, "take-job"),
+          answer(offer.offerId, "0", labels.turnDown, "turn-down-job"),
+        ),
+      ),
+    );
     // The jobs open in town, from the position records; shown to a person with no job.
     const { openings } = job
       ? { openings: [] }
@@ -4155,6 +3867,7 @@ const sheets = {
       ownStrip([
         [
           work,
+          ...offered,
           ...(job
             ? []
             : [
@@ -4180,7 +3893,8 @@ const sheets = {
                                 ask.dataset.testid = "ask-about-opening";
                                 ask.addEventListener("click", () =>
                                   talkTo(o.ask.otherId, undefined, {
-                                    position: o.recordId,
+                                    on: "ask",
+                                    about: o.recordId,
                                   }),
                                 );
                                 return ask;
@@ -4209,30 +3923,22 @@ const sheets = {
               ]),
         ],
         worked.length
-          ? [stripSection(2, labels.workAndSchool, ...lifeParagraphs(worked))]
+          ? [stripSection(2, labels.workAndSchool, ...lifeSection(worked))]
           : [],
       ]),
     ];
   },
-  // Your own life as sentences, the same lines a person's card tells of anyone you open.
+  // Your own life in dated rows, the same rows a person's card shows of anyone you open.
   async history() {
     const life = await ownHistory();
     return [
       ownStrip([
-        [stripSection(1, controls.titles.history, ...lifeParagraphs(life))],
+        [stripSection(1, controls.titles.history, ...lifeSection(life))],
       ]),
     ];
   },
   async journal() {
-    const chapters = await api(`/api/journal?id=${encodeURIComponent(me.id)}`);
-    // One story from birth, a page to each chapter of the life, with no heading over any
-    // part of it (owner, Oct 27: "written like a story, not individual sections... from
-    // birth"; "remove all those subheadings").
-    return journalScreen({
-      chapters,
-      labels: controls.journal,
-      yearOf: (iso) => iso.slice(0, 4),
-    });
+    return journalScreen(controls.journal);
   },
   async handoff() {
     const people = [
@@ -5035,7 +4741,7 @@ const sheets = {
           go: {
             label: `${labels.go} ${p.name}`,
             onClick: () =>
-              p.filing ? openFiling(p.filedWith) : visit(p.organizationId),
+              p.filing ? openSheet("campaigns") : visit(p.organizationId),
           },
         })),
       ],
@@ -6175,8 +5881,12 @@ const sheets = {
           showPerson({ personId });
         },
         join: async (partyId) => {
-          await post("/api/party/join?" + new URLSearchParams({ partyId }));
-          if (openTab === "parties") await openSheet("parties");
+          const party = gov.party?.parties.find((p) => p.id === partyId);
+          if (!party?.canAsk || !party.leaderId) return;
+          await talkTo(party.leaderId, undefined, {
+            on: "party",
+            about: party.id,
+          });
         },
       }),
     ];
@@ -6528,13 +6238,6 @@ async function openSheet(tab) {
   if (tab === "news") {
     markNews(true);
     hideNewsToast();
-  }
-  if (tab === "journal") {
-    // Opening the Journal is reading the pop-up.
-    hideToast($("journal-note"));
-    document
-      .querySelector('#rings [data-tab="journal"]')
-      ?.classList.remove("unread");
   }
   show("tip", false);
   const group = groupOf(tab);
@@ -7013,6 +6716,11 @@ async function continueLife(chosen) {
     return;
   }
   await refresh();
+  if (life.pageTalk) {
+    renderTalk(life.pageTalk);
+    return;
+  }
+  if (life.pendingCall) return showStory(life.pendingCall);
   const square = await api("/api/campaign/square");
   if (square?.id) return showCampaignTalk(square);
   const door = await api("/api/story/door");

@@ -89,11 +89,11 @@ function momentNode(row, labels, open) {
       );
     }
   }
-  if (row.firstLine?.piece)
+  if (row.firstLine)
     li.append(
       el("div", {
         className: "dev-director-piece",
-        textContent: `${labels.firstLine}: ${row.firstLine.piece}${row.firstLine.facts.length ? ` · ${labels.filledBy}: ${row.firstLine.facts.join(", ")}` : ""}`,
+        textContent: `${labels.firstLine}: ${row.firstLine.code} · ${labels.paragraph}: ${row.firstLine.at}`,
       }),
     );
   return li;

@@ -233,7 +233,9 @@ export async function openBillPaper(ctx, billId, show, back, backLabel) {
               ]),
             );
             const mine = (view.yourMembers ?? [])
-              .filter((m) => m.chamber === entry.chamber && votes.has(m.memberId))
+              .filter(
+                (m) => m.chamber === entry.chamber && votes.has(m.memberId),
+              )
               .map((m) => ({ ...m, vote: votes.get(m.memberId) }));
             return {
               label: mine.length > 1 ? pageWords.yourMembers : pageWords.yours,

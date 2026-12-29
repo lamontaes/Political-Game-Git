@@ -1,6 +1,5 @@
 // What a tap on someone opens: the scene that is the reason the player and they are together, plain talk where
 // neither has one, or nothing where the reason has no scene (a person is never offered small talk in its place).
-import { personLean } from "../core2/campaign-views";
 import {
   askInPerson,
   askInPersonAhead,
@@ -12,9 +11,10 @@ import { lookingAhead } from "../core2/trait-decisions";
 import { servingStaffOf } from "../core2/modules/staff";
 import { makeIsoDate } from "../core2/kernel/dates";
 import { coreAPI } from "../core2/state";
+import { momentOpens } from "../director/written-scene";
 import type { CoreState, PersonId } from "../core2/types";
 import type { Director, MeetingAt, Together } from "../director/ledger";
-import { voteAnswerWorded } from "../director/vote-ask-facts";
+import { pageAt } from "../director/pages/spots";
 
 const meetingAt = (at: Together): MeetingAt => ({
   date: makeIsoDate(at.date),
@@ -28,6 +28,8 @@ type Reason =
   | { opens: "scene"; vote?: undefined }
   /** A vote between them nobody has raised yet, whose scene can be worded. */
   | { opens: "scene"; vote: VoteBetween }
+  /** They're at a spot one of the writers' pages has the words for. */
+  | { opens: "page" }
   | { opens: "talk" }
   | { opens: "none"; why: string };
 
@@ -62,14 +64,17 @@ function readReason(
         !meeting.takenUp.includes(vote.bill.id),
     );
     return (
-      voteReason(core, director, personId, ahead, at) ?? {
+      voteReason(core, director, personId, ahead) ?? {
         opens: "none",
         why: "in session, with nothing between them on the agenda",
       }
     );
   }
-  if (director.reasonToMeet(personId, otherId, meetingAt(at)))
-    return { opens: "scene" };
+  const due = director.reasonToMeet(personId, otherId, meetingAt(at));
+  if (due)
+    return momentOpens(core, director, personId, due)
+      ? { opens: "scene" }
+      : { opens: "none", why: "nobody has written what their scene says" };
   // Everyone met on a campaign day was met for the campaign.
   if (at.outing)
     return { opens: "none", why: "met on the campaign day, with no scene" };
@@ -87,13 +92,19 @@ function readReason(
     director,
     personId,
     votesBetween(api, personId, otherId),
-    at,
   );
   if (vote) return vote;
   // The player's own aide, who is there for the office's work.
   if (servingStaffOf(api, personId).some((row) => row.personId === otherId))
     return { opens: "none", why: "their aide, with no scene" };
-  return { opens: "talk" };
+  // A spot the writers have a page for says that page's words or nothing.
+  const page = pageAt(
+    { core, playerId: personId, themId: otherId, at, byPhone: false },
+    "tap",
+  );
+  if (page === "none")
+    return { opens: "none", why: "at a spot whose page has nothing to say" };
+  return { opens: page ? "page" : "talk" };
 }
 
 /**
@@ -105,13 +116,16 @@ function voteReason(
   director: Director,
   personId: PersonId,
   votes: readonly VoteBetween[],
-  at: Together,
 ): Reason | undefined {
   const unasked = votes.filter((vote) => !vote.asked);
   if (unasked.length) {
     const why: string[] = [];
     for (const vote of unasked) {
-      const missing = askUnworded(core, director, personId, vote, at);
+      const missing = director.pressUnworded(
+        core,
+        personId,
+        askInPersonAhead(coreAPI(core), vote),
+      );
       if (!missing) return { opens: "scene", vote };
       why.push(`${vote.bill.id}: ${missing}`);
     }
@@ -122,47 +136,6 @@ function voteReason(
     return { opens: "none", why: "asked, and not answered yet" };
   return undefined;
 }
-
-/** Why the ask about a vote can't be played, read before it is put on the record; undefined when it can. */
-function askUnworded(
-  core: CoreState,
-  director: Director,
-  personId: PersonId,
-  vote: VoteBetween,
-  at: Together,
-): string | undefined {
-  // Asked, the player is at their own desk or outside the chamber: the words
-  // for a colleague's ask are written there and nowhere else.
-  if (vote.askedId === personId) {
-    const { jobId } = core.people.get(personId)!;
-    if (
-      at.meetingId ||
-      !at.roomId ||
-      core.jobs.get(jobId!)?.organizationId !== at.roomId
-    )
-      return "a colleague's ask has no lines for here";
-  } else if (
-    // A member the player asks needs a line for the answer they would give.
-    !voteAnswerWorded(
-      core,
-      {
-        billId: vote.bill.id,
-        askedId: vote.askedId,
-        askerId: vote.askerId,
-      },
-      personLean,
-    )
-  )
-    return NO_YES_LINE;
-  return director.pressUnworded(
-    core,
-    personId,
-    askInPersonAhead(coreAPI(core), vote),
-  );
-}
-
-/** A member who would say yes, and the bank holds no yes their records support. */
-export const NO_YES_LINE = "no line for a yes";
 
 /** Why a tap on someone opens nothing, for a test or dev mode to say; undefined where it opens something. */
 export function opensNothingBecause(
@@ -177,6 +150,7 @@ export function opensNothingBecause(
 }
 
 /**
+ * "page": they're at a spot with a writer's page, which plays.
  * "scene": the reason they are together has its own scene, which plays.
  * "talk": neither has a reason on record, so they talk as people do.
  * "none": there is a reason, and no scene for it here.
@@ -187,7 +161,7 @@ export function tapOpens(
   personId: PersonId,
   otherId: PersonId,
   at: Together,
-): "scene" | "talk" | "none" {
+): Reason["opens"] {
   return reasonTogether(core, director, personId, otherId, at).opens;
 }
 

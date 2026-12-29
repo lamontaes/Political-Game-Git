@@ -62,6 +62,21 @@ export interface PagePiece {
   readonly bits: readonly Bit[];
 }
 
+/**
+ * A cue and the list under it: several ways to say one thing, or several
+ * answers to it. Which line is said isn't the page's to settle; the spot that
+ * opens the page says what picks it (spots.json), such as the way the person
+ * talks. A cue in quotes is something the player can say.
+ */
+export interface PageList {
+  /** The cue's own paragraph. */
+  readonly at: number;
+  /** The cue is itself one of the lines in the list above it. */
+  readonly bullet?: true;
+  readonly cue: readonly Bit[];
+  readonly lines: readonly PageLine[];
+}
+
 export interface PagePart {
   /** Its heading, under the headings it sits below: "THREE: ... / THE SAME". */
   readonly id: string;
@@ -71,6 +86,9 @@ export interface PagePart {
   readonly notes: readonly PageNote[];
   readonly talks: readonly PageTalk[];
   readonly pieces: readonly PagePiece[];
+  readonly lists?: readonly PageList[];
+  /** The ways of talking the page says this part is written in ("Voice: 6 or 7"). */
+  readonly voices?: readonly number[];
 }
 export interface PageNote {
   readonly at: number;

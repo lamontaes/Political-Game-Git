@@ -32,7 +32,8 @@ export function talkLine({ kind = "speech", text, who, lying, held, grade }) {
  * "not enough delineation between what the player said, what was said before, and what is
  * being said now"): the player's past lines (`history mine`, named), the other person's
  * past lines (`history theirs`, named), and what is said now (`speech`, everything after
- * the player's last line). `lines` are `{ text, mine, lying, held, grade }`, oldest first;
+ * the player's last line). `lines` are `{ text, mine, told, lying, held, grade }`, oldest first; a told line is
+ * seen, not said, so it has no name on it;
  * `keep` is how many past lines stay above the line said now.
  */
 export function transcript(lines, { mineWho, theirWho, keep = 1 }) {
@@ -43,11 +44,15 @@ export function transcript(lines, { mineWho, theirWho, keep = 1 }) {
     ...past.map((line) =>
       talkLine({
         ...line,
-        kind: `history ${line.mine ? "mine" : "theirs"}`,
-        who: line.mine ? mineWho : theirWho,
+        kind: line.told
+          ? "history narration"
+          : `history ${line.mine ? "mine" : "theirs"}`,
+        who: line.told ? undefined : line.mine ? mineWho : theirWho,
       }),
     ),
-    ...now.map((line) => talkLine({ ...line, kind: "speech" })),
+    ...now.map((line) =>
+      talkLine({ ...line, kind: line.told ? "speech narration" : "speech" }),
+    ),
   ];
 }
 

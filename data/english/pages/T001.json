@@ -30,46 +30,6 @@
           "text": "If you're the President, don't use this page. The speech is yours to give, and it's the other speech page, the big one. This one's for when the President is somebody else."
         },
         {
-          "at": 6,
-          "text": "Pick one voice, FORMAL, BLUNT or OLDER, and keep it from the first click to the last. Then go down the page and take one piece from each part whose line is true."
-        },
-        {
-          "at": 7,
-          "text": "- TAKING THE OATH (one)"
-        },
-        {
-          "at": 8,
-          "text": "- THE VOTE (one)"
-        },
-        {
-          "at": 9,
-          "text": "- WHAT WENT RIGHT (one). This always comes before what's wrong."
-        },
-        {
-          "at": 10,
-          "text": "- WHAT DIDN'T (one, or skip it)"
-        },
-        {
-          "at": 11,
-          "text": "- WHAT I WANT (one or two, from positions the President really holds)"
-        },
-        {
-          "at": 12,
-          "text": "- WHAT I'LL SAY NO TO (one, or skip it)"
-        },
-        {
-          "at": 13,
-          "text": "- CONGRESS (one)"
-        },
-        {
-          "at": 14,
-          "text": "- WHERE YOU LIVE (one, or skip it)"
-        },
-        {
-          "at": 15,
-          "text": "- THE END (one)"
-        },
-        {
           "at": 16,
           "text": "That's six to ten clicks. In 5 and 6 the voice doesn't matter, but never take the same subject twice."
         },
@@ -79,7 +39,130 @@
         }
       ],
       "talks": [],
-      "pieces": []
+      "pieces": [],
+      "lists": [
+        {
+          "at": 6,
+          "cue": [
+            {
+              "say": "Pick one voice, FORMAL, BLUNT or OLDER, and keep it from the first click to the last. Then go down the page and take one piece from each part whose line is true."
+            }
+          ],
+          "lines": [
+            {
+              "at": 7,
+              "bits": [
+                {
+                  "say": "TAKING THE OATH "
+                },
+                {
+                  "note": "one",
+                  "mark": "("
+                }
+              ]
+            },
+            {
+              "at": 8,
+              "bits": [
+                {
+                  "say": "THE VOTE "
+                },
+                {
+                  "note": "one",
+                  "mark": "("
+                }
+              ]
+            },
+            {
+              "at": 9,
+              "bits": [
+                {
+                  "say": "WHAT WENT RIGHT "
+                },
+                {
+                  "note": "one",
+                  "mark": "("
+                },
+                {
+                  "say": ". This always comes before what's wrong."
+                }
+              ]
+            },
+            {
+              "at": 10,
+              "bits": [
+                {
+                  "say": "WHAT DIDN'T "
+                },
+                {
+                  "note": "one, or skip it",
+                  "mark": "("
+                }
+              ]
+            },
+            {
+              "at": 11,
+              "bits": [
+                {
+                  "say": "WHAT I WANT "
+                },
+                {
+                  "note": "one or two, from positions the President really holds",
+                  "mark": "("
+                }
+              ]
+            },
+            {
+              "at": 12,
+              "bits": [
+                {
+                  "say": "WHAT I'LL SAY NO TO "
+                },
+                {
+                  "note": "one, or skip it",
+                  "mark": "("
+                }
+              ]
+            },
+            {
+              "at": 13,
+              "bits": [
+                {
+                  "say": "CONGRESS "
+                },
+                {
+                  "note": "one",
+                  "mark": "("
+                }
+              ]
+            },
+            {
+              "at": 14,
+              "bits": [
+                {
+                  "say": "WHERE YOU LIVE "
+                },
+                {
+                  "note": "one, or skip it",
+                  "mark": "("
+                }
+              ]
+            },
+            {
+              "at": 15,
+              "bits": [
+                {
+                  "say": "THE END "
+                },
+                {
+                  "note": "one",
+                  "mark": "("
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "The President on January 20, for when none of the special ones fits / 1. TAKING THE OATH",
@@ -466,34 +549,61 @@
       "id": "The President on January 20, for when none of the special ones fits / 1. TAKING THE OATH / One more line, if you want it",
       "at": 45,
       "level": 3,
-      "notes": [
+      "notes": [],
+      "talks": [],
+      "pieces": [],
+      "lists": [
         {
           "at": 46,
-          "text": "Add it to the end of the piece you picked. Has to be true: they really had that job, and it was the last one before this."
-        },
-        {
-          "at": 47,
-          "text": "- A governor: I was a governor before I came here, so I've had to balance a budget, and I've had to call people and tell them no."
-        },
-        {
-          "at": 48,
-          "text": "- A senator: I was in the Senate before this. I know how long things take here, and I know some of the reasons aren't good ones."
-        },
-        {
-          "at": 49,
-          "text": "- In the House: I came here first as one of 435 members of the House, and I learned to count votes before I talked."
-        },
-        {
-          "at": 50,
-          "text": "- A mayor: I was a mayor. When something broke, people knew where to find me, and I've never forgotten it."
-        },
-        {
-          "at": 51,
-          "text": "- Never elected to anything: I'd never been elected to anything before this. Some of you voted for me because of that, and some of you are worried about it. I understand both."
+          "cue": [
+            {
+              "say": "Add it to the end of the piece you picked. Has to be true: they really had that job, and it was the last one before this."
+            }
+          ],
+          "lines": [
+            {
+              "at": 47,
+              "bits": [
+                {
+                  "say": "A governor: I was a governor before I came here, so I've had to balance a budget, and I've had to call people and tell them no."
+                }
+              ]
+            },
+            {
+              "at": 48,
+              "bits": [
+                {
+                  "say": "A senator: I was in the Senate before this. I know how long things take here, and I know some of the reasons aren't good ones."
+                }
+              ]
+            },
+            {
+              "at": 49,
+              "bits": [
+                {
+                  "say": "In the House: I came here first as one of 435 members of the House, and I learned to count votes before I talked."
+                }
+              ]
+            },
+            {
+              "at": 50,
+              "bits": [
+                {
+                  "say": "A mayor: I was a mayor. When something broke, people knew where to find me, and I've never forgotten it."
+                }
+              ]
+            },
+            {
+              "at": 51,
+              "bits": [
+                {
+                  "say": "Never elected to anything: I'd never been elected to anything before this. Some of you voted for me because of that, and some of you are worried about it. I understand both."
+                }
+              ]
+            }
+          ]
         }
-      ],
-      "talks": [],
-      "pieces": []
+      ]
     },
     {
       "id": "The President on January 20, for when none of the special ones fits / 2. THE VOTE",
@@ -1037,143 +1147,283 @@
       "id": "The President on January 20, for when none of the special ones fits / 5. WHAT I WANT",
       "at": 108,
       "level": 2,
-      "notes": [
+      "notes": [],
+      "talks": [],
+      "pieces": [],
+      "lists": [
         {
           "at": 109,
-          "text": "Has to be true: the President really holds that position, and it isn't the law already. Take one, or two that don't fight. If two of these cost a lot, follow them with the top tax rate if it's true, and if it isn't, only take one."
-        },
-        {
-          "at": 110,
-          "text": "- A higher minimum wage. I want Congress to raise the federal minimum wage. If you work full time, you ought to be able to pay your rent. Some businesses will tell me they can't afford it, and I'll listen to them, because some of them will be right about how fast. I don't think they're right about whether."
-        },
-        {
-          "at": 111,
-          "text": "- Medicare and the price of medicine. Medicare buys a lot of medicine, and I want it to bargain over the price the way any big customer would. The drug companies will say that it means fewer new medicines. I'll ask them to show me. (If it's the law already:) Medicare can bargain over the price of medicine now. Some people here would like to take that away, and I won't sign it if they do."
-        },
-        {
-          "at": 112,
-          "text": "- Tariffs. I want to raise tariffs on things we buy from other countries, so that it pays to make more of them here. Some of those things will cost you more. I'd rather you hear that from me today than find it out at the store."
-        },
-        {
-          "at": 113,
-          "text": "- Help with the rent. There's a program that helps families pay their rent, and most of the families who qualify for it never get in. They're on a list. I want Congress to pay for all of them, so that being poor enough to need it is enough."
-        },
-        {
-          "at": 114,
-          "text": "- Your information. Companies buy and sell what they know about you, and there's no national law that says they have to ask you first. I want one."
-        },
-        {
-          "at": 115,
-          "text": "- Prison sentences. I want to cut back the laws that tell a judge how many years to give before the judge has heard the case. Some people belong in prison for a long time. I'd like a judge to be the one who decides it."
-        },
-        {
-          "at": 116,
-          "text": "- Immigration. I want to let more people come here to live and work, legally, and I want it to take less time. A lot of you disagree with me about that. I'll make my case for it, and I won't call you names if I don't convince you."
-        },
-        {
-          "at": 117,
-          "text": "- Members of Congress and their stocks. Members of Congress write the rules for companies, and they're allowed to buy and sell stock in those same companies. I want that to stop. They'd have to vote for it themselves, so you may want to call yours."
-        },
-        {
-          "at": 118,
-          "text": "- Power plants. I want a limit on how much carbon power plants can put into the air. It'll be harder on some states than on others, and people who work in those plants are going to want to know what happens to them. They should get an answer before the limit starts, and not after."
-        },
-        {
-          "at": 119,
-          "text": "- Interest on loans. I want a limit on how much interest a lender can charge you. Right now you can borrow a few hundred dollars and still owe it a year later, after paying every month."
-        },
-        {
-          "at": 120,
-          "text": "- Student loans. I want to forgive student loan debt. I know that some of you paid yours off, and some of you never went, and you'd like to know what you get. It's a fair question. I think all of us do better when a whole generation can afford to buy a house."
-        },
-        {
-          "at": 121,
-          "text": "- Trains. I want to put passenger trains back in places that lost them. It takes years to build, and somebody else will probably cut the ribbon."
-        },
-        {
-          "at": 122,
-          "text": "- The top tax rate. I want people who make the most money to pay a higher rate on the top part of it. If you're wondering if that's you, it probably isn't. It'll pay for some of what I've talked about today."
+          "cue": [
+            {
+              "say": "Has to be true: the President really holds that position, and it isn't the law already. Take one, or two that don't fight. If two of these cost a lot, follow them with the top tax rate if it's true, and if it isn't, only take one."
+            }
+          ],
+          "lines": [
+            {
+              "at": 110,
+              "bits": [
+                {
+                  "say": "A higher minimum wage. I want Congress to raise the federal minimum wage. If you work full time, you ought to be able to pay your rent. Some businesses will tell me they can't afford it, and I'll listen to them, because some of them will be right about how fast. I don't think they're right about whether."
+                }
+              ]
+            },
+            {
+              "at": 111,
+              "bits": [
+                {
+                  "say": "Medicare and the price of medicine. Medicare buys a lot of medicine, and I want it to bargain over the price the way any big customer would. The drug companies will say that it means fewer new medicines. I'll ask them to show me. "
+                },
+                {
+                  "note": "If it's the law already:",
+                  "mark": "("
+                },
+                {
+                  "say": " Medicare can bargain over the price of medicine now. Some people here would like to take that away, and I won't sign it if they do."
+                }
+              ]
+            },
+            {
+              "at": 112,
+              "bits": [
+                {
+                  "say": "Tariffs. I want to raise tariffs on things we buy from other countries, so that it pays to make more of them here. Some of those things will cost you more. I'd rather you hear that from me today than find it out at the store."
+                }
+              ]
+            },
+            {
+              "at": 113,
+              "bits": [
+                {
+                  "say": "Help with the rent. There's a program that helps families pay their rent, and most of the families who qualify for it never get in. They're on a list. I want Congress to pay for all of them, so that being poor enough to need it is enough."
+                }
+              ]
+            },
+            {
+              "at": 114,
+              "bits": [
+                {
+                  "say": "Your information. Companies buy and sell what they know about you, and there's no national law that says they have to ask you first. I want one."
+                }
+              ]
+            },
+            {
+              "at": 115,
+              "bits": [
+                {
+                  "say": "Prison sentences. I want to cut back the laws that tell a judge how many years to give before the judge has heard the case. Some people belong in prison for a long time. I'd like a judge to be the one who decides it."
+                }
+              ]
+            },
+            {
+              "at": 116,
+              "bits": [
+                {
+                  "say": "Immigration. I want to let more people come here to live and work, legally, and I want it to take less time. A lot of you disagree with me about that. I'll make my case for it, and I won't call you names if I don't convince you."
+                }
+              ]
+            },
+            {
+              "at": 117,
+              "bits": [
+                {
+                  "say": "Members of Congress and their stocks. Members of Congress write the rules for companies, and they're allowed to buy and sell stock in those same companies. I want that to stop. They'd have to vote for it themselves, so you may want to call yours."
+                }
+              ]
+            },
+            {
+              "at": 118,
+              "bits": [
+                {
+                  "say": "Power plants. I want a limit on how much carbon power plants can put into the air. It'll be harder on some states than on others, and people who work in those plants are going to want to know what happens to them. They should get an answer before the limit starts, and not after."
+                }
+              ]
+            },
+            {
+              "at": 119,
+              "bits": [
+                {
+                  "say": "Interest on loans. I want a limit on how much interest a lender can charge you. Right now you can borrow a few hundred dollars and still owe it a year later, after paying every month."
+                }
+              ]
+            },
+            {
+              "at": 120,
+              "bits": [
+                {
+                  "say": "Student loans. I want to forgive student loan debt. I know that some of you paid yours off, and some of you never went, and you'd like to know what you get. It's a fair question. I think all of us do better when a whole generation can afford to buy a house."
+                }
+              ]
+            },
+            {
+              "at": 121,
+              "bits": [
+                {
+                  "say": "Trains. I want to put passenger trains back in places that lost them. It takes years to build, and somebody else will probably cut the ribbon."
+                }
+              ]
+            },
+            {
+              "at": 122,
+              "bits": [
+                {
+                  "say": "The top tax rate. I want people who make the most money to pay a higher rate on the top part of it. If you're wondering if that's you, it probably isn't. It'll pay for some of what I've talked about today."
+                }
+              ]
+            }
+          ]
         },
         {
           "at": 123,
-          "text": "(Last sentence only if the piece before it costs money.)"
-        },
-        {
-          "at": 124,
-          "text": "- Defense. I want to spend more on the military. I'd like us to be so well prepared that nobody tries anything, and I'd like to never find out if I was right."
-        },
-        {
-          "at": 125,
-          "text": "- Farm subsidies. I want to cut what we pay in farm subsidies. The biggest farms get most of the money, and I don't think that's what you had in mind when you agreed to help farmers."
-        },
-        {
-          "at": 126,
-          "text": "- Help for other countries. I want to spend more helping other countries. It's a small part of what we spend. When a sickness or a war starts somewhere, it doesn't always stay there."
-        },
-        {
-          "at": 127,
-          "text": "- Statehood for Washington, D.C. People who live in this city pay federal taxes, and they have nobody in Congress who gets a real vote. I want Washington, D.C. to be a state."
-        },
-        {
-          "at": 128,
-          "text": "- The retirement age. I want to raise the retirement age for people who are still a long way from it. If you're close, it won't touch you. I know that it's easier to say from a desk than from a roof or a loading dock, and I want that to be part of the argument."
-        },
-        {
-          "at": 129,
-          "text": "- Paying for disasters. When there's a disaster, Washington pays for most of it. I want the states to pay a bigger share, so that they build things that'll still be standing the next time."
+          "cue": [
+            {
+              "note": "Last sentence only if the piece before it costs money.",
+              "mark": "("
+            }
+          ],
+          "lines": [
+            {
+              "at": 124,
+              "bits": [
+                {
+                  "say": "Defense. I want to spend more on the military. I'd like us to be so well prepared that nobody tries anything, and I'd like to never find out if I was right."
+                }
+              ]
+            },
+            {
+              "at": 125,
+              "bits": [
+                {
+                  "say": "Farm subsidies. I want to cut what we pay in farm subsidies. The biggest farms get most of the money, and I don't think that's what you had in mind when you agreed to help farmers."
+                }
+              ]
+            },
+            {
+              "at": 126,
+              "bits": [
+                {
+                  "say": "Help for other countries. I want to spend more helping other countries. It's a small part of what we spend. When a sickness or a war starts somewhere, it doesn't always stay there."
+                }
+              ]
+            },
+            {
+              "at": 127,
+              "bits": [
+                {
+                  "say": "Statehood for Washington, D.C. People who live in this city pay federal taxes, and they have nobody in Congress who gets a real vote. I want Washington, D.C. to be a state."
+                }
+              ]
+            },
+            {
+              "at": 128,
+              "bits": [
+                {
+                  "say": "The retirement age. I want to raise the retirement age for people who are still a long way from it. If you're close, it won't touch you. I know that it's easier to say from a desk than from a roof or a loading dock, and I want that to be part of the argument."
+                }
+              ]
+            },
+            {
+              "at": 129,
+              "bits": [
+                {
+                  "say": "Paying for disasters. When there's a disaster, Washington pays for most of it. I want the states to pay a bigger share, so that they build things that'll still be standing the next time."
+                }
+              ]
+            }
+          ]
         }
-      ],
-      "talks": [],
-      "pieces": []
+      ]
     },
     {
       "id": "The President on January 20, for when none of the special ones fits / 6. WHAT I'LL SAY NO TO",
       "at": 130,
       "level": 2,
-      "notes": [
+      "notes": [],
+      "talks": [],
+      "pieces": [],
+      "lists": [
         {
           "at": 131,
-          "text": "Has to be true: the President is really against it. Skip it if you like. Never the same subject as 5."
-        },
-        {
-          "at": 132,
-          "text": "- The minimum wage. Some people want Congress to raise the federal minimum wage. I'm against it. What's a fair wage in a big city could close a store in a small town. States can set their own, and a lot of them have."
-        },
-        {
-          "at": 133,
-          "text": "- Tariffs. I won't sign higher tariffs. They're a tax, and you're the one who'd pay it."
-        },
-        {
-          "at": 134,
-          "text": "- Immigration. I won't sign a bill that lets more people in than we do now. I want the rules we already have to work first."
-        },
-        {
-          "at": 135,
-          "text": "- Power plants. I won't sign a national limit on carbon from power plants. You'd see it on your light bill, and people in some towns would lose the best job there is."
-        },
-        {
-          "at": 136,
-          "text": "- Student loans. I won't sign a bill that forgives student loans. I'm not angry at anybody who borrowed. I just can't ask somebody who never went to college to pay for it."
-        },
-        {
-          "at": 137,
-          "text": "- The top tax rate. I won't raise the top tax rate. I think we can pay for what we need by spending less on what we don't."
-        },
-        {
-          "at": 138,
-          "text": "- The retirement age. I won't raise the retirement age. If you've been on your feet for forty years, one more is a long time."
-        },
-        {
-          "at": 139,
-          "text": "- Washington, D.C. I'm against making Washington, D.C. a state. The people who wrote the Constitution kept this city separate on purpose."
-        },
-        {
-          "at": 140,
-          "text": "- Prison sentences. I won't cut back the prison sentences that are written into federal law. I think that the same crime should get the same sentence, no matter who the judge is."
+          "cue": [
+            {
+              "say": "Has to be true: the President is really against it. Skip it if you like. Never the same subject as 5."
+            }
+          ],
+          "lines": [
+            {
+              "at": 132,
+              "bits": [
+                {
+                  "say": "The minimum wage. Some people want Congress to raise the federal minimum wage. I'm against it. What's a fair wage in a big city could close a store in a small town. States can set their own, and a lot of them have."
+                }
+              ]
+            },
+            {
+              "at": 133,
+              "bits": [
+                {
+                  "say": "Tariffs. I won't sign higher tariffs. They're a tax, and you're the one who'd pay it."
+                }
+              ]
+            },
+            {
+              "at": 134,
+              "bits": [
+                {
+                  "say": "Immigration. I won't sign a bill that lets more people in than we do now. I want the rules we already have to work first."
+                }
+              ]
+            },
+            {
+              "at": 135,
+              "bits": [
+                {
+                  "say": "Power plants. I won't sign a national limit on carbon from power plants. You'd see it on your light bill, and people in some towns would lose the best job there is."
+                }
+              ]
+            },
+            {
+              "at": 136,
+              "bits": [
+                {
+                  "say": "Student loans. I won't sign a bill that forgives student loans. I'm not angry at anybody who borrowed. I just can't ask somebody who never went to college to pay for it."
+                }
+              ]
+            },
+            {
+              "at": 137,
+              "bits": [
+                {
+                  "say": "The top tax rate. I won't raise the top tax rate. I think we can pay for what we need by spending less on what we don't."
+                }
+              ]
+            },
+            {
+              "at": 138,
+              "bits": [
+                {
+                  "say": "The retirement age. I won't raise the retirement age. If you've been on your feet for forty years, one more is a long time."
+                }
+              ]
+            },
+            {
+              "at": 139,
+              "bits": [
+                {
+                  "say": "Washington, D.C. I'm against making Washington, D.C. a state. The people who wrote the Constitution kept this city separate on purpose."
+                }
+              ]
+            },
+            {
+              "at": 140,
+              "bits": [
+                {
+                  "say": "Prison sentences. I won't cut back the prison sentences that are written into federal law. I think that the same crime should get the same sentence, no matter who the judge is."
+                }
+              ]
+            }
+          ]
         }
-      ],
-      "talks": [],
-      "pieces": []
+      ]
     },
     {
       "id": "The President on January 20, for when none of the special ones fits / 7. CONGRESS",

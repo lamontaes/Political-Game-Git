@@ -25,6 +25,22 @@ export interface Meaning {
   readonly otherwise?: string;
   /** For a blank: what fills it. */
   readonly fills?: string;
+  /** With `fills`: the word before the note that the fill goes in place of ("Good morning. [Or afternoon, or evening.]"). */
+  readonly over?: string;
+  /** For a note that has these words left out when what it rests on isn't so or can't be told ("leave off 'out of that'"). */
+  readonly without?: string;
+  /** For a player's line answered as another cue is: that cue, by its paragraph. */
+  readonly uses?: string;
+  /**
+   * For a line in a list: the page's own words for when `needs` isn't so or
+   * can't be told. They're the writer's, for this one line, by their paragraph
+   * and which of its quotes; and they can need something themselves.
+   */
+  readonly safe?: {
+    readonly at: string;
+    readonly quote: number;
+    readonly needs?: readonly string[];
+  };
   /** Seen or done, and shown as the page tells it; or only these words of it. */
   readonly shown?: true | string;
   /** What the game keeps when this is said. */
@@ -117,7 +133,7 @@ export function holds(
 }
 
 interface Said {
-  readonly runs: { readonly told: boolean; readonly text: string }[];
+  readonly runs: { readonly told: boolean; text: string }[];
   readonly keeps: string[];
   goes?: string;
   lie?: true;
@@ -150,12 +166,26 @@ function sayable(
     const says = "blank" in bit ? bit.blank : bit.note;
     const meaning = meanings(says, at);
     // A note that is only other words ("[If it isn't sunny: ...]") has no asking of its own.
+    if (meaning?.without) {
+      const last = said.runs.at(-1);
+      if (!last?.text.includes(meaning.without)) return null;
+      if (!meaning.needs || !holds(world, meaning.needs))
+        last.text = last.text.replace(meaning.without, "");
+      continue;
+    }
     if (!meaning && !("note" in bit && !bit.note && bit.swaps)) return null;
     if (meaning?.missing || meaning?.waits) return null;
     if ("blank" in bit) {
       const text = meaning!.fills ? world.fill(meaning!.fills) : undefined;
       if (!text) return null;
       put(false, text);
+      continue;
+    }
+    if (meaning?.over) {
+      const word = world.fill(meaning.fills!);
+      const last = said.runs.at(-1);
+      if (!word || !last?.text.includes(meaning.over)) return null;
+      last.text = last.text.replace(meaning.over, word);
       continue;
     }
     if (meaning?.keeps) said.keeps.push(meaning.keeps);
@@ -210,6 +240,8 @@ function spokenOf(line: PageLine, said: Said): Spoken[] {
 /** What a paragraph with no speaker, and a part's own conditions, go by in the list. */
 export const TOLD = "(told)";
 export const PART = "(part)";
+/** What a line in a list goes by, for something the whole line rests on. */
+export const LINE = "(line)";
 
 /** Lines said one after another; null when one that has to be there can't be. */
 function run(

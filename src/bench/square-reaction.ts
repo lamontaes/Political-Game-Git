@@ -1,120 +1,197 @@
-import { coreAPI } from "../core2/state";
 import type { CoreState, PersonId } from "../core2/types";
-import { shownMinute } from "./session-state";
-import { promisesOf } from "../core2/modules/record";
-import { filingsOfPerson } from "../core2/modules/elections";
-import { squareAfter } from "../director/pages/square";
+import { statementSpeechId } from "../core2/modules/campaigns";
+import { SPEECH_HEARD } from "../core2/modules/speech";
+import { firstSpeech } from "../director/pages/first-speech";
 import type { PageMoment } from "../director/pages/page-world";
+import {
+  pageAt,
+  openPage,
+  answerPage,
+  answerTo,
+  type PageConversation,
+} from "../director/pages/spots";
 import type { Answered, TalkView } from "../director/pages/page-talk";
+import { shownMinute } from "./session-state";
+import { coreAPI } from "../core2/state";
+import { filingsOfPerson } from "../core2/modules/elections";
 import type { speechGive } from "./campaign";
 
 type Scene = ReturnType<typeof speechGive>["scene"];
-interface Reaction {
+interface Visit {
   moment: PageMoment;
   scene: Scene;
-  view: TalkView;
+  lines: NonNullable<ReturnType<typeof firstSpeech>>;
+  step: number;
   name: string;
-  answer?: Answered;
-  pick?: number | "silent";
-}
-const present = new WeakMap<CoreState, Reaction>();
-const heard = new WeakMap<CoreState, Set<string>>();
-
-function screen(r: Reaction) {
-  return {
-    id: r.moment.recordId,
-    other: r.moment.themId,
-    name: r.name,
-    view: r.view,
-    answer: r.answer,
-    pick: r.pick,
-    scene: r.scene,
+  listener?: {
+    talk: PageConversation;
+    view: TalkView;
+    name: string;
+    answer?: Answered;
+    pick?: number | "silent";
   };
 }
+const present = new WeakMap<CoreState, Visit>();
+function screen(v: Visit) {
+  const { scene, moment, listener: r, step } = v;
+  const id = moment.recordId;
+  return r
+    ? {
+        id,
+        scene,
+        other: r.talk.otherId,
+        name: r.name,
+        view: r.view,
+        answer: r.answer,
+        pick: r.pick,
+      }
+    : {
+        id,
+        scene,
+        other: moment.playerId,
+        name: v.name,
+        speech: v.lines[step],
+        step,
+      };
+}
 
-// The speaker has finished. Only one visible listener who heard this very
-// promise and whose attitude changed can open this part of the page.
 export function afterSpeech(
   core: CoreState,
   playerId: PersonId,
   input: Parameters<typeof speechGive>[2],
   scene: Scene,
+  written = false,
 ) {
   present.delete(core);
-  const api = coreAPI(core);
-  const filing = filingsOfPerson(api, playerId).find(
+  if (!written) return null;
+  const minuteOfDay = shownMinute();
+  const filing = filingsOfPerson(coreAPI(core), playerId).find(
     (f) => f.id === input.filingId,
   );
-  if (!filing) return null;
-  const recordId = promisesOf(api, playerId).find(
-    ({ promise: p }) =>
-      p.contestId === filing.contestId &&
-      p.stance.question === input.question &&
-      p.venue === input.venue &&
-      p.id ===
-        `promise:${playerId}:${core.date}:speech:${input.venue}:${input.question}`,
-  )?.promise.id;
-  if (!recordId || heard.get(core)?.has(recordId)) return null;
-  const date = core.date;
-  const minuteOfDay = shownMinute();
-  if (minuteOfDay === undefined) return null;
+  const speaker = core.people.get(playerId);
+  const id = statementSpeechId(playerId, core.date, {
+    act: "speech",
+    venue: input.venue,
+  });
+  const event = core.durableLog.get(id);
+  const recordId = event?.facts?.occasionId;
+  if (
+    !filing ||
+    !speaker?.givenName ||
+    !speaker.familyName ||
+    minuteOfDay === undefined ||
+    event?.kind !== SPEECH_HEARD ||
+    typeof recordId !== "string"
+  )
+    return null;
   for (const person of scene.people) {
-    if (!person.personId || person.personId === playerId) continue;
     const moment: PageMoment = {
       core,
       playerId,
       themId: person.personId as PersonId,
-      recordId,
-      contestId: filing.contestId,
-      subject: input.question,
+      at: { date: core.date, minuteOfDay, outing: true },
       byPhone: false,
-      at: { date, minuteOfDay, outing: true },
+      contestId: filing.contestId,
+      recordId,
+      subject: input.question,
+      delivery: { id, phase: "speaking", sentences: [], responses: [] },
     };
-    const view = squareAfter(moment);
-    if (!view || !("picks" in view)) continue;
-    const r = { moment, scene, view, name: person.name };
-    present.set(core, r);
-    const seen = heard.get(core) ?? new Set<string>();
-    seen.add(recordId);
-    heard.set(core, seen);
-    return screen(r);
+    const lines = firstSpeech(moment);
+    if (!lines) continue;
+    const visit = {
+      moment,
+      scene,
+      lines,
+      step: 0,
+      name: speaker.givenName + " " + speaker.familyName,
+    };
+    present.set(core, visit);
+    return screen(visit);
   }
   return null;
 }
+
+// The first line a listener hears is not permission to speak. Only the last
+// Continue opens a conversation and records the person's voice.
+function approach(core: CoreState, v: Visit) {
+  const { moment, scene } = v;
+  const body = v.lines[1];
+  if (!moment.delivery || !moment.recordId || !body) return;
+  const first = body.text.match(/^.*?[.!?](?=\s|$)/u)?.[0];
+  const ids = scene.people.map((p) => p.personId as PersonId);
+  for (const person of scene.people) {
+    const found = pageAt(
+      {
+        ...moment,
+        themId: person.personId as PersonId,
+        delivery: {
+          ...moment.delivery,
+          phase: "finished",
+          sentences: first ? [{ record: moment.recordId, first }] : [],
+        },
+      },
+      "after-speech",
+    );
+    if (!found || found === "none") continue;
+    v.listener = {
+      talk: openPage(core, found, ids),
+      view: found.view,
+      name: person.name,
+    };
+    return;
+  }
+}
+
 export function atSquare(
   core: CoreState,
   playerId: PersonId,
   press?: URLSearchParams,
 ) {
-  const r = present.get(core);
-  if (!r || r.moment.playerId !== playerId) return null;
-  const now = { date: core.date, minuteOfDay: shownMinute() };
+  const v = present.get(core);
   if (
-    now.date !== r.moment.at.date ||
-    now.minuteOfDay !== r.moment.at.minuteOfDay ||
-    !squareAfter(r.moment)
+    !v ||
+    v.moment.playerId !== playerId ||
+    v.moment.at.date !== core.date ||
+    v.moment.at.minuteOfDay !== shownMinute()
   )
     return null;
-  if (!press) return screen(r);
+  const r = v.listener;
+  if (!press) return screen(v);
   if (
-    press.get("id") !== r.moment.recordId ||
-    press.get("other") !== r.moment.themId
+    press.get("id") !== v.moment.recordId ||
+    press.get("other") !== (r?.talk.otherId ?? playerId)
   )
     return null;
-  const key = press.get("action");
-  if (key === (r.answer ? "continue" : "leave")) {
-    present.delete(core);
-    return { closed: true };
+  const action = press.get("action");
+  if (!r) {
+    if (
+      action !== "continue" ||
+      press.get("step") !== String(v.step) ||
+      !firstSpeech(v.moment)
+    )
+      return null;
+    v.step++;
+    if (v.step < v.lines.length) return screen(v);
+    approach(core, v);
+    if (v.listener) return screen(v);
+  } else if (action !== (r.answer ? "continue" : "leave")) {
+    if (r.answer || !r.talk.page.now) return null;
+    const pick =
+      action === "silent" && r.view.silence
+        ? null
+        : r.view.picks.find((p) => String(p.at) === action)?.at;
+    if (pick === undefined) return null;
+    const answer = answerTo(r.talk.page.now, pick);
+    if (!answer) return null;
+    r.talk = answerPage(
+      core,
+      r.talk,
+      pick === null ? null : r.talk.page.code + ":" + pick,
+    );
+    r.answer = answer;
+    r.pick = pick ?? "silent";
+    return screen(v);
   }
-  if (r.answer) return null;
-  const pick =
-    key === "silent" && r.view.silence
-      ? "silent"
-      : r.view.picks.find((p) => String(p.at) === key)?.at;
-  if (pick === undefined) return null;
-  const answer = squareAfter(r.moment, pick);
-  if (!answer || !("lines" in answer)) return null;
-  r.answer = answer;
-  r.pick = pick;
-  return screen(r);
+  present.delete(core);
+  return { closed: true };
 }

@@ -25,11 +25,12 @@ import { buildBenchWorld } from "../../src/bench/world";
 import { gameStartDate } from "../../src/core2/game-start";
 import { BenchPlayer } from "../../src/bench/player";
 import { governmentView, joinPartyAs } from "../../src/bench/government";
-import { chooseAtCounter, openBenchFilingVisit } from "../../src/bench/filing";
+import { fileAtCounter } from "../../src/bench/filing";
 import {
   campaignAct,
   campaignDay,
   petitionView,
+  setPlatform,
 } from "../../src/bench/campaign";
 import { officeholders } from "../../src/bench/officeholders";
 import { drawPlace } from "./place";
@@ -513,48 +514,11 @@ function stand(enterable: Enterable): {
   takesOffice: string | null;
 } {
   joinToFile(enterable);
-  let visit = openBenchFilingVisit(
-    w.core,
-    me,
-    enterable.filingOffice.filedWith,
-    0,
-  );
-  const pick = visit.visit.choices.find(
-    (row) =>
-      row.action.kind === "pick" &&
-      row.action.contestId === enterable.contest.id,
-  );
-  if (pick) visit = chooseAtCounter(w.core, visit, pick.key);
-  const file = visit.visit.choices.find((row) => row.action.kind === "file");
-  // A window that is open, with every rule met, and a counter that offers no
-  // way to file is a world nobody can get on a ballot in: the check fails here
-  // rather than reading as one more lost race (E8, Dec 3: since about Nov 17
-  // the counter had no lines and no player could file).
-  if (!file)
-    throw new Error(
-      `The counter offered no filing choice for ${enterable.contest.title} on ${w.core.date}, with its window open and every rule met: the clerk's counter is silent.`,
-    );
-  // The player files on a platform, as the counter asks: their own views on
-  // the questions the office decides (the stances a world candidate of their
-  // views would run on), so their doors, events and forums have something to
-  // say.
-  const platform = candidatePlatform(
-    coreAPI(w.core),
-    me,
-    null,
-    contestPositions(coreAPI(w.core), enterable.contest),
-  ).map((stance) => `${stance.question}=${stance.position}`);
-  // The party the player belongs to goes on the papers, as the counter's screen sends it.
-  visit = chooseAtCounter(w.core, visit, file.key, {
-    platform,
-    party: visit.overlay?.party ?? null,
-  });
-  tell(`platform ${platform.join(", ") || "none"}`);
+  const filed = fileAtCounter(w.core, me, enterable.contest.id);
   tell(
-    `filed ${enterable.contest.title} with ${enterable.filingOffice.filedWith}: ${(visit.result as { status?: string } | undefined)?.status ?? "no filing"}`,
+    `filed ${enterable.contest.title} with ${enterable.filingOffice.filedWith}: ${filed.status}`,
   );
-  if (!visit.result)
-    throw new Error(`The counter took the filing and gave no answer.`);
+  running = enterable.contest.id;
   running = enterable.contest.id;
   stillMe();
   const filing = governmentView(w.core, me).filings.find(
@@ -565,6 +529,19 @@ function stand(enterable: Enterable): {
       `The clerk took the filing for ${enterable.contest.title}, and the player has no filing in the race.`,
     );
   proof.set("filed", filing.id);
+  // The player takes the stands they hold on the questions the office decides,
+  // on Where I stand, so their doors, events and forums have something to say.
+  const stands = candidatePlatform(
+    coreAPI(w.core),
+    me,
+    null,
+    contestPositions(coreAPI(w.core), enterable.contest),
+  );
+  for (const { question, position } of stands)
+    setPlatform(w.core, me, { filingId: filing.id, question, position });
+  tell(
+    `platform ${stands.map((row) => `${row.question}=${row.position}`).join(", ") || "none"}`,
+  );
   const week = {
     doors: 0,
     reached: 0,

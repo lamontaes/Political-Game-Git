@@ -44,7 +44,7 @@ export const talksModule: CoreModule = {
   id: TALKS_MODULE_ID,
   state: {
     schemaVersion: one,
-    tables: { talks: {}, voices: {}, councilVetoes: {}, councilCuts: {} },
+    tables: { talks: {}, voices: {}, heard: {}, councilVetoes: {}, councilCuts: {} },
   },
 };
 
@@ -127,8 +127,69 @@ export function noteTalk(
   });
 }
 
-/** An accepted work reply is scoped to the person and the selected job.
- * Follow-ups change the answer, never the number of talks. */
+/** A line said between the two of them, by its page and paragraph, and the last day it was. */
+const heard = (core: Readonly<CoreState>) =>
+  coreAPI(core as CoreState)
+    .moduleState(TALKS_MODULE_ID)
+    .table("heard");
+const heardId = (playerId: PersonId, otherId: PersonId, line: string) =>
+  `${rowId(playerId, otherId)}:${line}`;
+
+/** Whether this line was ever said between them. */
+export const everSaid = (
+  core: Readonly<CoreState>,
+  playerId: PersonId,
+  otherId: PersonId,
+  line: string,
+): boolean => !!heard(core).get(heardId(playerId, otherId, line));
+
+/** Whether somebody opened with this line so lately that it would sound like a recording. */
+export function heardLately(
+  core: Readonly<CoreState>,
+  playerId: PersonId,
+  otherId: PersonId,
+  line: string,
+): boolean {
+  const row = heard(core).get(heardId(playerId, otherId, line)) as
+    { readonly date: string } | undefined;
+  return (
+    !!row && daysBetweenText(row.date, core.date) < rules.sameLineAfterDays
+  );
+}
+
+export function keepHeard(
+  core: CoreState,
+  playerId: PersonId,
+  otherId: PersonId,
+  line: string,
+): void {
+  heard(core).put({ id: heardId(playerId, otherId, line), date: core.date });
+}
+
+/** Who actually delivered a workplace opening on this hire, including before silence. */
+export function jobSpeaker(
+  core: Readonly<CoreState>,
+  playerId: PersonId,
+  job: string,
+  line: string,
+) {
+  return heard(core).get(`work:${playerId}:${job}:${line}`)?.speaker;
+}
+
+export function keepJobSpeaker(
+  core: CoreState,
+  playerId: PersonId,
+  speaker: PersonId,
+  job: string,
+  line: string,
+) {
+  heard(core).put({
+    id: `work:${playerId}:${job}:${line}`,
+    speaker,
+    date: core.date,
+  });
+}
+
 export function keepWorkReply(
   core: CoreState,
   playerId: PersonId,

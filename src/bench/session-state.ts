@@ -2,11 +2,13 @@ import { offeredDoor } from "./petition-visit";
 // The play server's shared state and the few helpers the route files call, in the one module both handler.ts
 // and src/bench/routes/ import (a route file never imports handler.ts). Moved by scripts/screens/split-routes.mjs.
 import type { CoreState, PersonId } from "../core2/types";
+import { momentOpens } from "../director/written-scene";
 import { fullName } from "../english/said-as";
 import type { Director } from "../director/ledger";
 import type { BenchPlayer } from "./player";
-import { openConversation } from "../director/conversation";
-import { type BenchFilingVisit } from "./filing";
+import { type Conversation } from "../director/conversation";
+import { homeTalk } from "./opening-talk";
+import { roomIds } from "./scene";
 import type { openingFrames } from "./opening";
 import { openingArrivalMinute } from "../director/opening-evening";
 import { DevMode } from "./dev-mode";
@@ -15,14 +17,10 @@ import { playerNowV1 } from "../core2/player-stops-v1";
 import { visitPlace } from "./places";
 import { meetingSceneView, waitingPeople } from "./office";
 import { type CampaignOuting, outingScene } from "./campaign";
-import { checkoutFacts, shoppingAtCheckout } from "./checkout";
-import { councilItems, type CouncilConversation } from "./council-talk";
-import type { WorkConversation } from "./work-talk";
-import { homeTalk, type OpeningConversation } from "./opening-talk";
-import type { CounterConversation } from "./checkout-talk";
 import type { TalkStart } from "../director/talks";
 import type { Together } from "../director/ledger";
 import { tapOpens } from "./meeting-reason";
+import { itemsWithTalk } from "./meeting-talk";
 import {
   type BenchScene,
   benchScene,
@@ -32,7 +30,7 @@ import {
   scenePlace,
 } from "./scene";
 import type { StoryRoom } from "./story";
-import { choiceName } from "./words";
+import controls from "./data/controls.json" with { type: "json" };
 
 // This is a reference to engine-owned state, not a parallel state or writer.
 /** Everything the play server holds between requests, in one place. */
@@ -45,20 +43,15 @@ export interface ServerState {
   placeName: string;
   /** Visits to the title since the server started; each moves the scene on. */
   titleVisits: number;
-  conversation:
-    | (CounterConversation &
-        CouncilConversation &
-        WorkConversation &
-        OpeningConversation)
-    | undefined;
+  conversation: Conversation | undefined;
   /** The open talk's start, until the player says something in it (director/talks.ts). */
   talkStart: TalkStart | undefined;
-  filingVisit: BenchFilingVisit | undefined;
   /**
    * The place the player went to and the day they went: they are there until
    * they go somewhere else, go home, or the day ends.
    */
-  visit: { organizationId: string; date: string } | undefined;
+  visit:
+    { organizationId: string; date: string; minuteOfDay: number } | undefined;
   /** The people a campaign day out met and the day, while any of them has something to say to the player. */
   outing: CampaignOuting | undefined;
   /** The scene a tap opened, and the room the player was standing in: the scene plays there. */
@@ -88,7 +81,6 @@ export const state: ServerState = {
   titleVisits: 0,
   conversation: undefined,
   talkStart: undefined,
-  filingVisit: undefined,
   visit: undefined,
   outing: undefined,
   tapped: undefined,
@@ -123,6 +115,15 @@ export function shownMinute(): number | undefined {
 }
 
 export function sceneNow(current: CoreState, id: string) {
+  const scene = whereNow(current, id);
+  // Whoever is there for a duty waits on the player's answer, and a talk waits with them.
+  return state.player?.personId === id && !("waiting" in scene)
+    ? withTalkable(current, id as PersonId, scene)
+    : scene;
+}
+
+/** Where a person is and who is there with them, before anyone is asked what they have to say. */
+export function whereNow(current: CoreState, id: string) {
   const playing = state.player?.personId === id;
   const openingDay =
     playing &&
@@ -154,21 +155,20 @@ export function sceneNow(current: CoreState, id: string) {
     );
     return {
       ...scene,
+      waiting: true,
       people: scene.people.map((person) => ({ ...person, talkable: false })),
     };
   }
   const out = playing ? outingNow(current, id as PersonId) : undefined;
   if (out) return out;
-  const scene =
-    playing && state.visit && at
-      ? visitPlace(current, id, state.visit.organizationId, at.minuteOfDay)
-      : benchScene(
-          current,
-          id,
-          playing ? state.player!.packet : undefined,
-          openingDay ? openingArrivalMinute(current, id) : undefined,
-        );
-  return playing ? withTalkable(current, id as PersonId, scene) : scene;
+  return playing && state.visit && at
+    ? visitPlace(current, id, state.visit.organizationId, at.minuteOfDay)
+    : benchScene(
+        current,
+        id,
+        playing ? state.player!.packet : undefined,
+        openingDay ? openingArrivalMinute(current, id) : undefined,
+      );
 }
 
 /** The meeting holding the player's clock at its hour, by its record. */
@@ -183,11 +183,12 @@ function heldAtMeeting(): string | undefined {
 /** The meeting the player is at, as its screen draws it: whoever has a vote to talk over can be tapped. */
 export function meetingNow(current: CoreState, id: PersonId) {
   const scene = meetingSceneView(current, id, shownMinute() ?? 18 * 60);
-  if (!scene) return null;
-  return {
-    ...withTalkable(current, id, scene),
-    items: councilItems(current, id, togetherNow(current, id), scene),
-  };
+  return (
+    scene && {
+      ...withTalkable(current, id, scene),
+      items: itemsWithTalk(current, id, togetherNow(current, id), scene),
+    }
+  );
 }
 
 /** The room the player is standing in, for a scene a tap opens there. */
@@ -213,12 +214,17 @@ export function togetherNow(current: CoreState, id: PersonId): Together {
       : homeRooms(current, id).has(place)
         ? person.householdId
         : undefined);
-  return { outing: false, ...(roomId ? { roomId } : {}), ...when };
+  return {
+    outing: false,
+    ...(roomId ? { roomId } : {}),
+    ...(state.visit ? { since: state.visit.minuteOfDay } : {}),
+    ...when,
+  };
 }
 
 /**
- * Who has something to say: a scene that is the reason they are here, else the
- * director's own answer (a talk that opens with no lines is no talk), read
+ * Who has something to say: a scene that is the reason they are here, else a
+ * page the writers have for a talk with them at the counter or at work, read
  * without writing anything. The room leaves the rest unclickable (owner, Nov 1).
  */
 export function withTalkable<Scene extends Pick<BenchScene, "people">>(
@@ -229,12 +235,6 @@ export function withTalkable<Scene extends Pick<BenchScene, "people">>(
   const { director } = state;
   if (!director) return scene;
   const at = togetherNow(current, id);
-  const visit = state.visit && {
-    ...state.visit,
-    presentIds: scene.people.map((p) => p.personId as PersonId),
-  };
-  const counter =
-    visit && shoppingAtCheckout(current, id, visit) ? visit : undefined;
   return {
     ...scene,
     people: scene.people.map((person) => {
@@ -250,33 +250,18 @@ export function withTalkable<Scene extends Pick<BenchScene, "people">>(
           !!door ||
           otherId === id ||
           opens === "scene" ||
+          opens === "page" ||
           (opens === "talk" &&
-            ((!state.player?.packet &&
-              !state.visit &&
-              !at.outing &&
-              !at.meetingId &&
-              !!homeTalk(
-                current,
-                director.ledger.opening,
-                id,
-                otherId,
-                scene.people.map((p) => p.personId),
-              )) ||
-              (counter
-                ? !!checkoutFacts(
-                    {
-                      core: current,
-                      playerId: id,
-                      themId: otherId,
-                      at,
-                      byPhone: false,
-                    },
-                    counter,
-                  )?.exchange
-                : openConversation(current, id, otherId, {
-                    director,
-                    look: true,
-                  }).lines.length > 0))),
+            !state.player?.packet &&
+            !state.outing &&
+            !state.visit &&
+            !!homeTalk(
+              current,
+              director.ledger.opening,
+              id,
+              otherId,
+              roomIds(current, id, state.player?.packet, at.minuteOfDay),
+            )),
       };
     }),
   };
@@ -300,7 +285,7 @@ function outingNow(current: CoreState, id: PersonId) {
     state.outing = undefined;
     return undefined;
   }
-  return withTalkable(current, id, outingScene(current, id, outing, waiting));
+  return outingScene(current, id, outing, waiting);
 }
 
 /** The people a campaign day met, as the screen shows them right after it: whoever has something to say can be talked to. */
@@ -312,7 +297,7 @@ export function goOutWith(
   state.visit = undefined;
   state.outing = { ...outing, date: playerNowV1(current, id).date };
   const open = outingNow(current, id);
-  if (open) return open;
+  if (open) return withTalkable(current, id, open);
   const scene = outingScene(current, id, outing, new Set());
   return {
     ...scene,
@@ -323,7 +308,7 @@ export function goOutWith(
 // Where the build is, for the loading screen's polls.
 // The opening, prepared during loading.
 
-export const talkView = (value: ServerState["conversation"]) =>
+export const talkView = (value: Conversation | undefined) =>
   value && {
     otherId: value.otherId,
     lines: value.lines.map((line) => ({
@@ -354,7 +339,10 @@ export function sitDown(
   );
   const spent = state.player?.spend(asked.hours);
   return {
-    ...(staged ? { story: staged.momentId } : {}),
+    ...(staged &&
+    momentOpens(requireCore(), state.director!, personId, staged.momentId)
+      ? { story: staged.momentId }
+      : {}),
     ...(spent ? { packet: spent.packet, names: namesFor(spent.packet) } : {}),
   };
 }
@@ -374,9 +362,10 @@ export function namesFor(value: unknown): Record<string, string> {
     const org = current.organizations.get(targetId);
     if (person) out[targetId] = fullName(person);
     else if (org) out[targetId] = org.name;
-    // The choice's own name, from OPUS-WORDS' mined bank where it has one.
-    const named = choiceName(actionId, out[targetId]);
-    if (named) out[offerId] = named.text;
+    const named = (controls.actions as Readonly<Record<string, string>>)[
+      actionId
+    ];
+    if (named) out[offerId] = named;
   }
   // The employer whose shift a stop falls on, so the screen can say so.
   const work = (
@@ -413,13 +402,10 @@ export function gapMarker(): DevMode {
   return state.marker;
 }
 export interface BenchRequestOptions {
+  replaying?: boolean;
+  replayBill?: boolean;
   /** The bench's dev-only route (build) answers only when set. */
   developer: boolean;
-  /** Undefined for live actions. A replay uses the page that actually opened. */
-  replayCheckout?: boolean;
-  replayHome?: boolean;
-  /** Only the save reader may restore a previously accepted bill. */
-  replayBill?: boolean;
 }
 
 export const NEWSPAPER_ART = /^\/art\/newspaper\/([a-z0-9-]+\.jpg)$/;

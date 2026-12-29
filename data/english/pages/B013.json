@@ -14,44 +14,93 @@
           "text": "How it goes together. It's the same as 08. One WAY IN from 08, then the thing you picked from here or from there, then one WAY OUT from 08. If you picked two, one from IN BETWEEN on 08 goes in the middle."
         },
         {
-          "at": 6,
-          "text": "What has to be true"
-        },
-        {
-          "at": 7,
-          "text": "- You picked it, and which way. Use only what you picked."
-        },
-        {
-          "at": 8,
-          "text": "- It's something [the office] gets a say in. Three of these aren't for everybody, and it says so under the name."
-        },
-        {
-          "at": 9,
-          "text": "- PLAIN is for somebody who isn't trying to be funny. WHY is for somebody who's been thinking about it all week. SHORT is for when nobody's stopping."
-        },
-        {
-          "at": 10,
-          "text": "- Every one of them says what it's about before it's over. If you want the name of it first anyway, one plain sentence in front does it: \"I want to say something about the pensions.\""
-        },
-        {
-          "at": 11,
-          "text": "- There are no numbers in here, and nobody's name. Nothing says things are bad."
-        },
-        {
-          "at": 12,
-          "text": "- Where it says [Needs: it isn't the rule now], and it already is, use the two that say IF IT'S ALREADY THE RULE. One's for keeping it, and one's for getting rid of it, and each one's the whole thing you say."
-        },
-        {
-          "at": 13,
-          "text": "- Both sides are written by somebody trying to win. If one sounds dumber than the other, tell me."
-        },
-        {
           "at": 14,
           "text": "[here]: the town, the county, whatever it is."
         }
       ],
       "talks": [],
-      "pieces": []
+      "pieces": [],
+      "lists": [
+        {
+          "at": 6,
+          "cue": [
+            {
+              "say": "What has to be true"
+            }
+          ],
+          "lines": [
+            {
+              "at": 7,
+              "bits": [
+                {
+                  "say": "You picked it, and which way. Use only what you picked."
+                }
+              ]
+            },
+            {
+              "at": 8,
+              "bits": [
+                {
+                  "say": "It's something "
+                },
+                {
+                  "blank": "the office"
+                },
+                {
+                  "say": " gets a say in. Three of these aren't for everybody, and it says so under the name."
+                }
+              ]
+            },
+            {
+              "at": 9,
+              "bits": [
+                {
+                  "say": "PLAIN is for somebody who isn't trying to be funny. WHY is for somebody who's been thinking about it all week. SHORT is for when nobody's stopping."
+                }
+              ]
+            },
+            {
+              "at": 10,
+              "bits": [
+                {
+                  "say": "Every one of them says what it's about before it's over. If you want the name of it first anyway, one plain sentence in front does it: \"I want to say something about the pensions.\""
+                }
+              ]
+            },
+            {
+              "at": 11,
+              "bits": [
+                {
+                  "say": "There are no numbers in here, and nobody's name. Nothing says things are bad."
+                }
+              ]
+            },
+            {
+              "at": 12,
+              "bits": [
+                {
+                  "say": "Where it says "
+                },
+                {
+                  "note": "Needs: it isn't the rule now",
+                  "mark": "["
+                },
+                {
+                  "say": ", and it already is, use the two that say IF IT'S ALREADY THE RULE. One's for keeping it, and one's for getting rid of it, and each one's the whole thing you say."
+                }
+              ]
+            },
+            {
+              "at": 13,
+              "bits": [
+                {
+                  "say": "Both sides are written by somebody trying to win. If one sounds dumber than the other, tell me."
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "FOR THE BUTTONS",

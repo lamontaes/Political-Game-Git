@@ -13,7 +13,7 @@ import {
 import { officeById, townSeats } from "../core2/modules/offices";
 import { executiveRow } from "../core2/offices-executives";
 import { officeDutyItems } from "./office-duties";
-import { wordArchiveStory, wordPrintedStory } from "./archive-words";
+import { outletOf } from "./outlets";
 import { snapshotExplicitControlV1 } from "../core2/player-control-state-v1";
 import { coreAPI } from "../core2/state";
 import {
@@ -28,11 +28,7 @@ import {
   type ContestRow,
   type FilingRow,
 } from "../core2/modules/elections";
-import {
-  screenLineByMove,
-  screenPick,
-  screenWays,
-} from "../english/screen-words";
+import controls from "./data/controls.json" with { type: "json" };
 import type { CoreState, LogRecord } from "../core2/types";
 import { freshSince, storiesHeard } from "../core2/modules/news";
 
@@ -44,7 +40,7 @@ export interface CalendarItem {
   date: string;
   /** What the day's icon draws: a birthday, a filing date or an election. */
   kind: string;
-  /** Who and what, in the English engine's words. */
+  /** What the day holds: a plain label and a name. */
   line: string;
   /** A date in a race the player has filed in: theirs, so it comes first. */
   own: boolean;
@@ -59,8 +55,8 @@ export interface CalendarItem {
     officeId: string;
     date: string;
     marked: boolean;
-    /** Once marked: the plan in the English engine's words, one wording per meeting. */
-    plan: string | null;
+    /** Once marked: the hour it starts. */
+    starts: string | null;
   };
   /**
    * A race the player may file for today, on its filing deadline's line: the contest and the office
@@ -84,6 +80,20 @@ const ICON_KINDS = [
   "election",
 ] as const;
 
+/** One calendar line: the kind's label, the name it is about, and how many seats where more than one. */
+function lineFor(kind: string, name: string, seats = 1): string {
+  const words = controls.calendar.lines as Readonly<Record<string, string>>;
+  const label = words[kind];
+  if (!label) throw new Error(`No calendar label for ${kind}.`);
+  return [
+    label,
+    name,
+    seats > 1 ? controls.calendar.seats.replace("{n}", String(seats)) : "",
+  ]
+    .filter(Boolean)
+    .join(" · ");
+}
+
 /** A race the player announced for whose filing window is open: a notice that stays until they file. */
 export interface FilingNotice {
   contestId: string;
@@ -91,7 +101,7 @@ export interface FilingNotice {
   filedWith: string;
   /** Open since the window opened; closing in the window's last week; missed once it closed on a race announced and never filed for (until its election day). */
   stage: "open" | "closing" | "missed";
-  /** The Calendar's own line for that filing date, from the English engine's bank. */
+  /** The Calendar's own line for that filing date. */
   line: string;
 }
 
@@ -130,13 +140,11 @@ export function filingNotices(
     seen.add(first);
     const closing =
       contest.filingDeadline <= addDays(makeIsoDate(core.date), week);
-    const line = screenLineByMove(
-      "calendar",
+    const line = lineFor(
       missed ? "filing-missed" : closing ? "filing-deadline" : "filing-opens",
-      group.length > 1 ? "seats" : "plain",
-      { office: contest.title, count: group.length },
+      contest.title,
+      group.length,
     );
-    if (!line) continue;
     out.push({
       contestId: first,
       filedWith,
@@ -212,15 +220,11 @@ export function calendarItems(
         groups.set(key, group);
       }
     for (const group of groups.values()) {
-      const variant = group.own
-        ? "own"
-        : group.ids.length > 1
-          ? "seats"
-          : "plain";
-      const line = screenLineByMove("calendar", group.kind, variant, {
-        office: group.office,
-        count: group.ids.length,
-      });
+      const line = lineFor(
+        group.own ? `own-${group.kind}` : group.kind,
+        group.office,
+        group.ids.length,
+      );
       // The player's own calendar only: the engine answers the filing bar for the player alone.
       const fileable =
         group.kind === "filing-deadline" && personId === core.playerId
@@ -229,38 +233,31 @@ export function calendarItems(
       const filedWith = fileable
         ? filingOfficeFor(api, fileable)?.filedWith
         : undefined;
-      if (line)
-        items.push({
-          date: group.date,
-          kind: group.kind,
-          line,
-          own: group.own,
-          recordIds: group.ids,
-          ...(fileable && filedWith
-            ? { file: { contestId: fileable, filedWith } }
-            : {}),
-        });
+      items.push({
+        date: group.date,
+        kind: group.kind,
+        line,
+        own: group.own,
+        recordIds: group.ids,
+        ...(fileable && filedWith
+          ? { file: { contestId: fileable, filedWith } }
+          : {}),
+      });
     }
   }
   const person = core.people.get(personId);
   // The person's own birthday, beside the family's, first among the day's lines.
-  const yourBirthday = screenLineByMove(
-    "calendar",
-    "your-birthday",
-    "plain",
-    {},
-  );
   // Only the next one: two of your own birthdays would both sort first.
   const nextBirthday = person
     ? [Number(from.slice(0, 4)), Number(from.slice(0, 4)) + 1]
         .map((year) => `${year}${person.birthDate.slice(4)}`)
         .find(inWindow)
     : undefined;
-  if (person && yourBirthday && nextBirthday)
+  if (person && nextBirthday)
     items.push({
       date: nextBirthday,
       kind: "your-birthday",
-      line: yourBirthday,
+      line: lineFor("your-birthday", ""),
       own: true,
       recordIds: [person.id],
     });
@@ -292,10 +289,11 @@ export function calendarItems(
       Number(from.slice(0, 4)) + 1,
     ]) {
       const date = `${year}${other.birthDate.slice(4)}`;
-      const line = screenLineByMove("calendar", "birthday", "plain", {
-        name: `${other.givenName} ${other.familyName}`,
-      });
-      if (inWindow(date) && line)
+      const line = lineFor(
+        "birthday",
+        `${other.givenName} ${other.familyName}`,
+      );
+      if (inWindow(date))
         items.push({
           date,
           kind: "birthday",
@@ -353,9 +351,7 @@ export function calendarItems(
       });
   }
   for (const [officeId, body] of bodies) {
-    const line = screenLineByMove("calendar", "meeting", "plain", {
-      body: body.title,
-    });
+    const line = lineFor("meeting", body.title);
     // Only the person the clock is held for can mark a meeting (the engine
     // answers for the player alone).
     const open =
@@ -363,41 +359,28 @@ export function calendarItems(
       snapshotExplicitControlV1(core).personId === personId
         ? meetingToAttend(api, officeId, body.date)
         : null;
-    if (line)
-      items.push({
-        date: body.date,
-        kind: "meeting",
-        line,
-        own: false,
-        recordIds: [officeId],
-        ...(open
-          ? {
-              attend: {
-                officeId,
-                date: body.date,
-                marked: open.marked,
-                plan: open.marked
-                  ? (screenPick(
-                      "calendar",
-                      screenWays("calendar", "calendar.meeting-plan.1"),
-                      { body: body.title, time: spokenHour(open.startMinute) },
-                      { momentKey: open.id, sourceIds: [open.id] },
-                    )?.text ?? null)
-                  : null,
-              },
-            }
-          : {}),
-      });
+    items.push({
+      date: body.date,
+      kind: "meeting",
+      line,
+      own: false,
+      recordIds: [officeId],
+      ...(open
+        ? {
+            attend: {
+              officeId,
+              date: body.date,
+              marked: open.marked,
+              starts: open.marked ? spokenHour(open.startMinute) : null,
+            },
+          }
+        : {}),
+    });
   }
   for (const year of [Number(from.slice(0, 4)), Number(from.slice(0, 4)) + 1])
     for (const [date, id] of federalHolidays(year)) {
-      // The holiday's name is the federal calendar's record; the line says it.
-      const name = federalHolidayName(id);
-      const line = name
-        ? screenLineByMove("calendar", "holiday", "plain", {
-            holiday: name,
-          })
-        : null;
+      // The holiday's name is the federal calendar's record.
+      const line = federalHolidayName(id);
       if (inWindow(date) && line)
         items.push({
           date,
@@ -481,15 +464,16 @@ export function heardItems(core: CoreState, personId: string) {
   const since = freshSince(coreAPI(core));
   return storiesHeard(coreAPI(core), personId)
     .slice(0, 30)
-    .map((story) => ({
-      id: story.id,
-      date: story.date,
-      kind: story.kind,
-      fresh: story.date >= since,
-      facts: story.facts,
-      staffing: staffingNews(core, story.facts),
-      // A story archived before day one, or printed since, in the English
-      // engine's words.
-      ...(wordArchiveStory(core, story) ?? wordPrintedStory(core, story)),
-    }));
+    .map((story) => {
+      const outlet = story.outletId && outletOf(core, story.outletId);
+      return {
+        id: story.id,
+        date: story.date,
+        kind: story.kind,
+        fresh: story.date >= since,
+        facts: story.facts,
+        staffing: staffingNews(core, story.facts),
+        ...(outlet ? { outlet } : {}),
+      };
+    });
 }

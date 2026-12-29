@@ -10,19 +10,12 @@ import { coreAPI } from "../core2/state";
 import type { CoreState, PersonId } from "../core2/types";
 import type { WrittenPage } from "../director/pages/page-format";
 import { pageWorld } from "../director/pages/page-world";
-import { donorReceipt } from "../director/pages/donor-receipt";
-import { viewTalk, meaningsFor } from "../director/pages/page-talk";
+import { donorReceipt, donorRequest } from "../director/pages/donor-receipt";
 
 const h = first as unknown as WrittenPage,
   b = repeat as unknown as WrittenPage;
 export function donorAsk() {
-  const talk = h.parts.find((p) => p.at === 478)?.talks[0];
-  if (!talk || h.text !== "7714b1a25894e13f") return;
-  return viewTalk(
-    talk,
-    meaningsFor(h.code, [{ says: "Pick one.", at: ["H122:480"], aside: true }]),
-    { fact: () => undefined, fill: () => undefined },
-  )?.picks.find((p) => p.at === 484);
+  return donorRequest(h, { fact: () => undefined, fill: () => undefined });
 }
 export function readCall(
   core: CoreState,

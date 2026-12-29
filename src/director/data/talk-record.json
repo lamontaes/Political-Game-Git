@@ -1,7 +1,9 @@
 {
-  "about": "How the record of who the player has talked to (src/director/talks.ts) is read for the writers' pages. The page H002 gives each in words: `againWithinMinutes` is its \"It's been a few minutes\", counted from the start of the last talk, so it leaves room for that talk's own length; `littleAtMost` is its \"They've met you once or twice\"; `longAgoDays` is its \"It's been months, or it's been years\". The minutes and the days are pacing choices, not measured.",
-  "voices": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-  "againWithinMinutes": 30,
+  "about": "How the record of who the player has talked to (src/director/talks.ts) is read for the writers' pages. The page H002 gives each in words: `againWithinMinutes` is its \"It's been a few minutes\", counted from the start of the last talk. The shortest way out of a place and back takes the trips and an hour, so it leaves room for that; `littleAtMost` is its \"They've met you once or twice\"; `longAgoDays` is its \"It's been months, or it's been years\". `sameLineAfterDays` is how long before somebody opens with the same line again, so it never comes back the next day. `newJobDays` is how long somebody is \"kind of new\" at work, and `longInJobDays` how long before they know where everybody is. The minutes and the days are pacing choices, not measured.",
+  "againWithinMinutes": 180,
   "littleAtMost": 2,
-  "longAgoDays": 60
+  "longAgoDays": 60,
+  "sameLineAfterDays": 2,
+  "newJobDays": 21,
+  "longInJobDays": 1095
 }

@@ -21,7 +21,8 @@ export function factRow(label, value) {
     "",
     {},
     label,
-    el("span", { className: "record-value", textContent: value ?? "" }),
+    // A value can be a name that opens a card.
+    el("span", { className: "record-value" }, value ?? ""),
   );
   if (value === null) line.hidden = true;
   return line;

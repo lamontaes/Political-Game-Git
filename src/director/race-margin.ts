@@ -9,7 +9,7 @@ import { atLargeGroup, contestOf } from "../core2/modules/elections";
 import { resultOf } from "../core2/modules/voting";
 import { P } from "../core2/parameters";
 import type { CoreState } from "../core2/types";
-import type { RaceMargin } from "../english/journal-words";
+type RaceMargin = "alone" | "close" | "middle" | "wide";
 import { DEFAULT_DIRECTOR_DATA } from "./ledger";
 
 /** Read every seat behind an at-large result. A vacancy, unresolved

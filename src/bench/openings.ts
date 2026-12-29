@@ -2,8 +2,11 @@ import { organizationName } from "../director/words";
 import { coreAPI } from "../core2/state";
 import {
   JOBS_MODULE_ID,
+  acceptJobOffer,
   applyForOpening,
+  declineJobOffer,
   hirePay,
+  jobOffersFor,
   quitJob,
 } from "../core2/modules/jobs";
 import { allPositions, hasApplied } from "../core2/jobs-reads";
@@ -54,4 +57,36 @@ export function leaveJobAs(core: CoreState, personId: string) {
 /** The player applies for a listed opening by their own press; the jobs engine records it. */
 export function applyForOpeningAs(core: CoreState, positionId: string) {
   return { applied: applyForOpening(coreAPI(core), positionId) };
+}
+
+/** The job offers waiting on the player, from the jobs engine's own records: who made each, and its last day. */
+export function jobOffersView(core: CoreState, personId: string) {
+  if (!core.modules.has(JOBS_MODULE_ID)) return [];
+  return jobOffersFor(coreAPI(core), personId).map((row) => {
+    const org = core.organizations.get(row.organizationId as never);
+    const from = core.people.get(row.offeredBy as never)!;
+    return {
+      offerId: row.id,
+      title: row.title,
+      employer: org ? organizationName(org) : null,
+      hourlyMinor: row.hourlyMinor,
+      from: { personId: from.id, name: `${from.givenName} ${from.familyName}` },
+      deadline: row.deadline,
+    };
+  });
+}
+
+/** The player takes an offer or turns it down by their own press; the jobs engine hires them or frees the post. */
+export function answerJobOfferAs(
+  core: CoreState,
+  personId: string,
+  offerId: string,
+  take: boolean,
+) {
+  const api = coreAPI(core);
+  if (!jobOffersFor(api, personId).some((row) => row.id === offerId))
+    throw new Error("That offer is not open.");
+  return take
+    ? { hired: acceptJobOffer(api, offerId) }
+    : { declined: declineJobOffer(api, offerId) };
 }

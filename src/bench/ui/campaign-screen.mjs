@@ -8,7 +8,6 @@ import {
   stripSection,
   stripSectionBare,
   dotRows,
-  introText,
   nameLink,
 } from "./strips.mjs";
 import { moneyWords, dateWords } from "../../english/plain-words.mjs";
@@ -23,37 +22,46 @@ import { pager } from "./pager.mjs";
 import { factRow } from "./list-row.mjs";
 import { campaignPage } from "./campaign-head.mjs";
 
-/**
- * A sentence with each candidate's name in it opening their card (owner, Dec 1, P40: "it won't let
- * me click his name"). A candidate said again by first name opens the card too, unless two share it.
- */
-export function namesOpening(text, candidates, open) {
-  candidates = candidates.filter((c) => !c.you);
-  const firsts = candidates.map((c) => c.name.split(" ")[0]);
-  const found = new Map();
-  for (const [at, c] of candidates.entries()) {
-    found.set(c.name, c.candidateId);
-    if (firsts.filter((f) => f === firsts[at]).length === 1)
-      found.set(firsts[at], c.candidateId);
-  }
-  const names = [...found.keys()].sort((a, b) => b.length - a.length);
-  if (!names.length) return [text];
-  // Whole words only: a short first name never links the start of "Board".
-  const pattern = new RegExp(
-    `(?<![\\p{L}])(${names.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\p{L}])`,
-    "u",
-  );
-  return text
-    .split(pattern)
-    .map((part) =>
-      found.has(part) ? nameLink(part, () => open(found.get(part))) : part,
-    );
-}
-
 /** What the Ad button spends. */
 const AD_MINOR = 5000;
 /** The player's own stands the board lists at once; the rest are on Where I stand. */
 const STANDS_ON_BOARD = 2;
+
+/** Where the race stands: the voters each candidate has reached and moved, and the last poll, as labels and numbers. */
+function standingRows(ctx, { causes, filingCloses, poll }) {
+  const words = ctx.controls.raceStanding;
+  const mine = causes.find((who) => who.you);
+  const others = causes.filter((who) => !who.you);
+  return [
+    { label: words.reached, value: String(mine?.reached ?? 0) },
+    { label: words.warmer, value: String(mine?.warmer ?? 0) },
+    { label: words.cooler, value: String(mine?.cooler ?? 0) },
+    ...others.map((who) => ({
+      label: nameLink(who.name, () => {
+        ctx.closeSheet();
+        ctx.showPerson({ personId: who.candidateId });
+      }),
+      value: ctx.controls.campaignResults.reached.replace("{n}", who.reached),
+    })),
+    ...(filingCloses
+      ? [{ label: words.closes, value: dateWords(filingCloses) }]
+      : []),
+    ...(poll
+      ? [
+          {
+            label: words.poll,
+            value: `${dateWords(poll.date)} · ${words.asked.replace("{n}", poll.contacted)}`,
+          },
+          ...causes
+            .filter((who) => poll.answers[who.candidateId] !== undefined)
+            .map((who) => ({
+              label: who.name,
+              value: String(poll.answers[who.candidateId]),
+            })),
+        ]
+      : []),
+  ];
+}
 
 export async function campaignParts(ctx) {
   const v = await ctx.api(`/api/campaign?id=${encodeURIComponent(ctx.me.id)}`);
@@ -64,10 +72,11 @@ export async function campaignParts(ctx) {
       contest,
       campaign,
       pollSample,
-      pollPrice,
+      pollMinor,
       petition,
       outings,
-      standing,
+      filingCloses,
+      polls,
       causes,
       debates,
       team,
@@ -109,7 +118,10 @@ export async function campaignParts(ctx) {
       if (result.packet) ctx.renderPacket(result.packet);
       // The player didn't live to do it: there is no outing to report.
       if (!result.kind) return;
-      ctx.campaignLines = (result.calls ?? []).map((call) => call.line);
+      const gave = (result.calls ?? []).filter((call) => call.givenMinor > 0);
+      ctx.campaignLines = gave.map(
+        (call) => `${call.name} · ${moneyWords(call.givenMinor)}`,
+      );
       ctx.campaignResult = [
         ctx.controls.campaignOutings[outing],
         result.doorsKnocked
@@ -133,6 +145,11 @@ export async function campaignParts(ctx) {
           result.votesAsked > 0)
           ? ctx.controls.campaignResults.reached.replace("{n}", result.reached)
           : "",
+        result.calls?.length
+          ? ctx.controls.campaignResults.gave
+              .replace("{n}", gave.length)
+              .replace("{asked}", result.calls.length)
+          : "",
         result.raisedMinor ? moneyWords(result.raisedMinor) : "",
       ]
         .filter(Boolean)
@@ -149,9 +166,6 @@ export async function campaignParts(ctx) {
         refusal
       )
         ctx.campaignResult = refusal;
-      // A donor meeting is seen in the host's home, told by what the room gave.
-      if (outing === "party" && result.callsLine)
-        ctx.campaignResult = result.callsLine;
       // Something that came up while out holds the clock: it is shown, as
       // after Day, so Continue never stands over an empty screen.
       const moment = ctx.storyStop(result.packet);
@@ -171,45 +185,33 @@ export async function campaignParts(ctx) {
         `/api/campaign/act?${new URLSearchParams({ filingId: filing.id, kind, ...extra })}`,
       );
       ctx.campaignResult =
-        typeof result.line === "string" && result.setAsideMinor !== undefined
-          ? result.line
-          : result.volunteers !== undefined
-            ? ctx.volunteerCount(result.volunteers)
-            : result.endorsements !== undefined
-              ? ctx.endorsementCount(result.endorsements)
-              : result.contacted !== undefined
-                ? `${ctx.controls.campaignActs[kind] ?? ""}: ${result.contacted} · ${Object.entries(
-                    result.answers,
-                  )
-                    .map(([k, n]) => `${ctx.plain(k) ?? ""} ${n}`)
-                    .join(" · ")}`
-                : result.reached !== undefined
-                  ? `${ctx.controls.campaignActs[kind] ?? ""}: ${ctx.controls.campaignResults.reached.replace("{n}", result.reached)}`
-                  : `${ctx.controls.campaignActs[kind] ?? ""}: ${result.answers.filter((a) => a.yes || a.givenMinor > 0).length} / ${result.answers.length}${result.answers.some((a) => a.givenMinor) ? ` · ${moneyWords(result.answers.reduce((t, a) => t + (a.givenMinor ?? 0), 0))}` : ""}`;
-      // A volunteer shift is a scene: each person asked is the next Continue.
-      if (kind === "ad" && result.scene) {
-        ctx.playAsks({ asked: [], summary: result.line, scene: result.scene });
-        return;
-      }
-      if (
-        (kind === "volunteer" || kind === "endorsement") &&
-        result.answers?.length
-      ) {
-        ctx.playAsks({
-          asked: result.answers,
-          summary: ctx.campaignResult,
-          scene: result.scene,
-          said: result.answers.map((a) => a.said).filter(Boolean),
-        });
-        return;
-      }
-      // A speech is seen where it was given, with the people it reached.
-      if (result.scene) {
-        ctx.closeSheet();
-        ctx.setBackdrop(result.scene.backdrop);
-        ctx.drawHere(result.scene);
-        return;
-      }
+        result.setAsideMinor !== undefined
+          ? `${ctx.controls.campaignActs[kind]}: ${moneyWords(result.setAsideMinor)}`
+          : result.spentMinor !== undefined
+            ? `${ctx.controls.campaignActs[kind]}: ${moneyWords(result.spentMinor)} · ${ctx.controls.campaignResults.reached.replace("{n}", result.reached)}`
+            : result.volunteers !== undefined
+              ? ctx.volunteerCount(result.volunteers)
+              : result.endorsements !== undefined
+                ? ctx.endorsementCount(result.endorsements)
+                : result.contacted !== undefined
+                  ? `${ctx.controls.campaignActs[kind] ?? ""}: ${result.contacted} · ${Object.entries(
+                      result.answers,
+                    )
+                      .map(
+                        ([k, n]) =>
+                          `${ctx.controls.raceStanding[k] ?? ctx.plain(k) ?? ""} ${n}`,
+                      )
+                      .join(" · ")}`
+                  : result.reached !== undefined
+                    ? `${ctx.controls.campaignActs[kind] ?? ""}: ${ctx.controls.campaignResults.reached.replace("{n}", result.reached)}`
+                    : `${ctx.controls.campaignActs[kind] ?? ""}: ${result.answers.filter((a) => a.yes || a.givenMinor > 0).length} / ${result.answers.length}${result.answers.some((a) => a.givenMinor) ? ` · ${moneyWords(result.answers.reduce((t, a) => t + (a.givenMinor ?? 0), 0))}` : ""}`;
+      // Who said yes, by name.
+      if (kind === "volunteer" || kind === "endorsement")
+        ctx.campaignLines = result.answers
+          .filter((a) => a.yes)
+          .map((a) => a.name);
+      // It's done where it happens; what came of it shows on the board, over that room.
+      if (result.scene) ctx.setBackdrop(result.scene.backdrop);
       ctx.backToCampaign(filing.id);
     };
     const T = ctx.controls.campaignBoard;
@@ -347,15 +349,12 @@ export async function campaignParts(ctx) {
           stripSection(
             1,
             ctx.controls.raceStanding.title,
-            ...(standing ?? []).map((text) =>
-              introText(
-                ...namesOpening(text, causes ?? [], (personId) => {
-                  ctx.closeSheet();
-                  ctx.showPerson({ personId });
-                }),
-              ),
-            ),
             dotRows([
+              ...standingRows(ctx, {
+                causes,
+                filingCloses,
+                poll: polls.at(-1),
+              }),
               // Raised stands in the header strip, large.
               { label: T.spent, value: moneyWords(campaign.spentMinor) },
               { label: T.volunteers, value: String(campaign.volunteers) },
@@ -428,8 +427,13 @@ export async function campaignParts(ctx) {
             2,
             T.groupAsk,
             buttonRow(...askButtons),
-            // A poll's price is said where it is bought, not among where the race stands.
-            line(pollPrice),
+            // A poll's price stands where it is bought.
+            dotRows([
+              {
+                label: ctx.controls.campaignActs.poll,
+                value: moneyWords(pollMinor),
+              },
+            ]),
           ),
           stripSection(2, T.money, ...sums),
           ...(runningMate ? [ctx.ticketSection(filing, runningMate)] : []),

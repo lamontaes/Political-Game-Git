@@ -349,7 +349,30 @@ export function tellFederalAddress(
   if (!playerId) return null;
   organizeKeyChambers(core, playerId);
   const story = composeOpeningStory(core, playerId, recordId);
-  return story ? addressRecordOf(core, playerId, story) : null;
+  if (story) return addressRecordOf(core, playerId, story);
+
+  // The federal engine already delivered the positions and recorded their
+  // effects. Keep the occasion on that event without inventing a transcript,
+  // a remembered line or anyone watching at home.
+  const day = jointAddress(yearOf(makeIsoDate(core.date)));
+  const president = officialsIn(coreAPI(core), "US:president")[P.zero];
+  if (
+    !president ||
+    day.date !== core.date ||
+    recordId !== `${JOINT_ADDRESS_EVENT}:${day.date}`
+  )
+    return null;
+  return {
+    witnessIds: [],
+    facts: {
+      level: "federal",
+      [ADDRESS_FACT.event]: recordId,
+      [ADDRESS_FACT.president]: president.id,
+      [ADDRESS_FACT.speaker]: president.id,
+      [ADDRESS_FACT.kind]: "state-of-the-union",
+      [ADDRESS_FACT.occasion]: day.kind,
+    },
+  };
 }
 
 /**

@@ -12,38 +12,83 @@
         {
           "at": 2,
           "text": "This is so a person stays the same person. The game makes somebody up, and they can turn up at the door, at work, on the phone, and in your kitchen three years from now. Pick one of these for them the first time you meet them, and keep it."
-        },
-        {
-          "at": 3,
-          "text": "How to use it"
-        },
-        {
-          "at": 4,
-          "text": "- Pick one for each person the first time they say anything. Keep it as long as they're in the game. A person can get older, or sadder, or stop liking you, and they still talk like themselves."
-        },
-        {
-          "at": 5,
-          "text": "- Don't pick it by what they are. An old man can talk fast. A lawyer can be shy. Don't give everybody in one family the same one, or everybody in one room."
-        },
-        {
-          "at": 6,
-          "text": "- Each big talk says which way it's written (there's a list at the bottom). If the person's already got a different way of talking, use the second version of that talk if there is one. If there isn't, use somebody else for that talk."
-        },
-        {
-          "at": 7,
-          "text": "- The 36 lines go anywhere. They don't know what day it is, what you're running for, or what year it's been. Each one's an answer, so it goes after whatever you just did."
-        },
-        {
-          "at": 8,
-          "text": "- If it says [it], that's whatever you two were talking about. If you can't say what it was in a few words, leave the line out."
-        },
-        {
-          "at": 9,
-          "text": "- Nobody here is the funny one. If a line made somebody laugh, it's because that's how the person is."
         }
       ],
       "talks": [],
-      "pieces": []
+      "pieces": [],
+      "lists": [
+        {
+          "at": 3,
+          "cue": [
+            {
+              "say": "How to use it"
+            }
+          ],
+          "lines": [
+            {
+              "at": 4,
+              "bits": [
+                {
+                  "say": "Pick one for each person the first time they say anything. Keep it as long as they're in the game. A person can get older, or sadder, or stop liking you, and they still talk like themselves."
+                }
+              ]
+            },
+            {
+              "at": 5,
+              "bits": [
+                {
+                  "say": "Don't pick it by what they are. An old man can talk fast. A lawyer can be shy. Don't give everybody in one family the same one, or everybody in one room."
+                }
+              ]
+            },
+            {
+              "at": 6,
+              "bits": [
+                {
+                  "say": "Each big talk says which way it's written "
+                },
+                {
+                  "note": "there's a list at the bottom",
+                  "mark": "("
+                },
+                {
+                  "say": ". If the person's already got a different way of talking, use the second version of that talk if there is one. If there isn't, use somebody else for that talk."
+                }
+              ]
+            },
+            {
+              "at": 7,
+              "bits": [
+                {
+                  "say": "The 36 lines go anywhere. They don't know what day it is, what you're running for, or what year it's been. Each one's an answer, so it goes after whatever you just did."
+                }
+              ]
+            },
+            {
+              "at": 8,
+              "bits": [
+                {
+                  "say": "If it says "
+                },
+                {
+                  "blank": "it"
+                },
+                {
+                  "say": ", that's whatever you two were talking about. If you can't say what it was in a few words, leave the line out."
+                }
+              ]
+            },
+            {
+              "at": 9,
+              "bits": [
+                {
+                  "say": "Nobody here is the funny one. If a line made somebody laugh, it's because that's how the person is."
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "1. TALKS FAST",

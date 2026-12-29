@@ -1,44 +1,6 @@
 {
   "schema": "director-scene-talk-rules/1",
-  "note": "How a scene with a purpose picks the player's path. Moves only, no sentence. The player's character leans toward the reply whose act kinds (`scene-talk.move` in data/content/trait-decisions.json) its traits pull toward most, by the same lean the asker's answers read. Nothing here is a roll; a tie goes to the stable hash of the scene.",
-  "terminalFollow": ["thank", "accept"],
-  "tree": {
-    "about": "Owner, Oct 15, night: a scene is a tree, a branch for each thing the player might say. The bounds keep a page readable: past maxNodes only the branch the player's traits lean toward is kept.",
-    "maxReplies": {
-      "value": 5,
-      "tag": "TUNABLE",
-      "spread": [3, 6],
-      "checkedAgainst": "The owner's four dynamic choices a turn (OWNER-DECISIONS, Oct 14) plus the lie, which he asked for as a fifth reply on the purposes that allow one (Oct 15, night); three read thin, six crowd a page."
-    },
-    "maxNodes": {
-      "value": 600,
-      "tag": "TUNABLE",
-      "spread": [300, 1000],
-      "checkedAgainst": "The review page plays one scene at a time, one path at a time, so every branch must be whole: a pruned branch is a button that leads nowhere. Six hundred nodes holds a five-wide tree five deep with its lie branches."
-    }
-  },
-  "grounds": {
-    "about": "A request needs its ground on record (owner, Oct 15, night). A donor leans on you only above this share of the money a campaign raised; below it the donor scene is not staged.",
-    "donorShare": {
-      "value": 0.5,
-      "tag": "TUNABLE",
-      "spread": [0.33, 0.67],
-      "checkedAgainst": "'Most of' is more than half; a third is the least a donor could claim as 'a lot of what you raised'."
-    },
-    "donorFloorMinor": {
-      "value": 50000,
-      "tag": "TUNABLE",
-      "spread": [25000, 250000],
-      "checkedAgainst": "A gift big enough that leaning on it reads as pressure, not a joke. Under it the donor is 'one of your donors', with no amount said."
-    }
-  },
-  "bluntGreeting": {
-    "about": "So scenes do not all open the same way: an asker whose sociability is at or below minus this level skips the greeting and opens on why they came; trait levels run from -2 to 2.",
-    "value": 1,
-    "tag": "TUNABLE",
-    "spread": [0.5, 1.5],
-    "checkedAgainst": "Batch 20: about one asker in six opens without a greeting, the share of adults a full level or more below the middle on the opening temperament's 10/20/40/20/10 cut."
-  },
+  "note": "Rules the scenes' facts read. No sentence is here.",
   "familyStakes": {
     "about": "Who at home has a stake in a filing (scenes-from-life, spouse-stake-after-filing). A relative reacts to a filing only when the household's records give them one; the strongest stake casts the relative and gives the scene its facts, and with none the scene is not staged. Read from the household's savings and costs, the filing's election date, and the children's birth dates; nothing is rolled.",
     "runwayShortfall": {
@@ -115,15 +77,6 @@
       "checkedAgainst": "A yes the scene itself settles (a toast at the party, a yes with nothing owed later; Words lead, promises rulings 1, Nov 14): it warms the tie by one talk's time now, the mirror of a strained ending, and nothing is kept to settle later."
     }
   },
-  "floorRegister": {
-    "about": "How a floor debate is worded by the body that holds it (Words lead, Nov 14: three registers, chosen from the body's data row). A state or federal chamber is formal whatever its size; a local body with at most this many seats is a small board (a hand up, first names); a bigger local body is a council or county board (the chair calls on people, no yielding, no recognizing). The register reaches the scene as one fact: body-formal, body-council or body-small.",
-    "smallBoardSeats": {
-      "value": 7,
-      "tag": "TUNABLE",
-      "spread": [5, 9],
-      "checkedAgainst": "The seat counts of the local boards the generated world seats (three to nine); the register guide for the town meeting (register/town-meeting.md section 4) puts the small board at three to five and the city council above, and a county commission of five to nine is the case between."
-    }
-  },
   "timeOfDay": {
     "about": "When a scene's lines may say what hour it is (words-scene-time-of-day-words). The hour is the player's clock as the scene plays. Before noon the scene is in the morning, and a morning greeting (\"Morning. Here to file?\") may play; from noon it is the afternoon; both are the daytime, when a line that says the afternoon is still ahead (\"I'm vetoing it this afternoon.\") may play. From the evening minute on, a line that says the present is the evening (\"Thanks for your time tonight.\") may play. A scene whose hour no clock keeps sets no mark.",
     "afternoonFromMinute": {
@@ -158,58 +111,5 @@
       "spread": [14, 45],
       "checkedAgainst": "How far ahead a writer says their own birthday is coming up: a month, the cadence of the kin-contact letters, so one letter at most mentions each birthday."
     }
-  },
-  "occasionFacts": {
-    "about": "What a celebration or a gathering with someone missing may say about the days around it (celebration-facts.ts, gathering-facts.ts). Read from the life news and the person records; nothing is rolled.",
-    "newsDays": {
-      "value": 365,
-      "tag": "TUNABLE",
-      "spread": [180, 730],
-      "checkedAgainst": "How far back a relative's own news (a child born, a wedding, a move, new work, an illness) still counts as news at a family occasion: a year, the span in which a family would still be catching up on it."
-    }
-  },
-  "noticeShortfall": {
-    "about": "How a notice to pay or leave is worded to fit what is owed (owner, Nov 8 playtest: 'that far behind' said of a $14 shortfall). The shortfall is read against the rent the lease asks each month. Under `littleBelow` months of rent the lines call it small (they still say it is owed); from `deepFrom` months of rent they call it deep. In between, the lines say the amount and how long it has run and call it neither. Wording only; the landlord's own weighing of amount and months is the housing engine's.",
-    "littleBelow": {
-      "value": 0.5,
-      "tag": "TUNABLE",
-      "spread": [0.25, 1],
-      "checkedAgainst": "Under half a month's rent is a few days' worth: people call such a gap 'a little short' and not 'behind'. Checked against the played-world test, which prints the owed-to-rent ratio of the notice it reads."
-    },
-    "deepFrom": {
-      "value": 2,
-      "tag": "TUNABLE",
-      "spread": [1.5, 3],
-      "checkedAgainst": "Two months of rent owed is where a household says 'months behind' and not 'a little behind' (ordinary usage; a wording line only, no real rate decides anything here). Checked against the played-world test, which prints the ratio of every notice it reads."
-    }
-  },
-  "departureWhy": {
-    "about": "Why someone is leaving, said only when a record names it (owner, Nov 8: a farewell names the leaving; 'why' only when the records say). Each row is a key in the departure's `reasons` (an event that added to the pull, or a push the moves engine read) or `basis:<destinationBasis>`; the fact it sets is the one the bank's lines require. Rows are tried in order and the first present names the reason; no row present, and no reason is said. Moves only, no sentence.",
-    "rows": [
-      {
-        "reason": "housing.eviction",
-        "fact": "why-evicted"
-      },
-      {
-        "reason": "work.job-lost",
-        "fact": "why-work-lost"
-      },
-      {
-        "reason": "push:jobElsewhere",
-        "fact": "why-job-elsewhere"
-      },
-      {
-        "reason": "basis:relative",
-        "fact": "why-family"
-      },
-      {
-        "reason": "person.moved-away",
-        "fact": "why-kin-moved"
-      },
-      {
-        "reason": "life.death",
-        "fact": "why-loss"
-      }
-    ]
   }
 }

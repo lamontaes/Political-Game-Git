@@ -12,18 +12,6 @@
     "status": "resolved"
   },
   {
-    "id": "SG-DIRECTOR-law-ended-in-play-proved-on-staged-date",
-    "kind": "assumed-data",
-    "file": "src/director/purpose-scene.ts",
-    "line": 300,
-    "whatItFakes": "The scene talk for a law that ended during play (\"the old rule on ... ended on ...\") is proved only on a staged end date: no played world has ended a law in play, because every ended row in a drawn world ended before the game began.",
-    "why": "No engine ends a law during play yet except a repeal the dev tester stages, so the wording has never been seen from a real repeal.",
-    "addedBy": "Builder T53",
-    "addedAt": "2026-11-14",
-    "replacement": "Play a repeal through the dev tester's repeal route (scripts/dev-tests/law-run.ts) and replay the scene from the real ended row; then remove the staged end date from src/director/law-reaches-tell.test.ts.",
-    "status": "open"
-  },
-  {
     "id": "SG-DIRECTOR-clerk-person",
     "kind": "missing-record",
     "file": "src/director/civic-roles.ts",
@@ -99,18 +87,6 @@
     "addedBy": "Story board builder",
     "addedAt": "2026-11-17",
     "replacement": "The cards' requires, excludes and weights (pool item director-cards-require-and-weigh) score each candidate by what it reads in the person's standing and records; then the room is the pace alone and standingPace is deleted.",
-    "status": "open"
-  },
-  {
-    "id": "SG-DIRECTOR-journal-seasons-one-table",
-    "kind": "assumed-data",
-    "file": "src/director/journal.ts",
-    "line": 1271,
-    "whatItFakes": "The season a letter is told in comes from one month-to-season table for every place, the northern mainland's, so a place with other seasons (American Samoa, south of the equator, or the tropical territories) is told winter and summer by the calendar of the states.",
-    "why": "The Journal tells a relative's letters a season at a time (SL13), and no place row yet says what its seasons are.",
-    "addedBy": "Story lead",
-    "addedAt": "2026-12-03",
-    "replacement": "Each place's seasons from its own climate record (hemisphere, wet and dry seasons), read by the Journal through the place it was written in; then seasonWords in journal-rows.json is deleted.",
     "status": "open"
   }
 ]

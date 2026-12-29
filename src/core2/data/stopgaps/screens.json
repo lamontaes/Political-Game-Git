@@ -16,8 +16,8 @@
   {
     "id": "SG-SCREENS-news-opens-on-town-paper",
     "kind": "partial-model",
-    "file": "src/bench/archive-words.ts",
-    "line": 175,
+    "file": "src/bench/outlets.ts",
+    "line": 47,
     "whatItFakes": "News puts first the local outlets the player follows this week (press.ts followersOf), else the town's paper of record (townOutlet), and keeps that order while the game is open; the press settles who follows what weekly by lean, so a player who changes papers sees the change only after reopening the game, and nothing records that a household subscribes.",
     "why": "play-nov8-news-opens-on-a-different-paper-each-time asks News to open on the paper the household follows and keep it while the game is open; the press keeps followers per person, settled weekly, not a household subscription that holds.",
     "addedBy": "play-nov8-news-opens-on-a-different-paper-each-time",
@@ -47,6 +47,18 @@
     "addedBy": "Checks session, Play as opens on the address",
     "addedAt": "2026-12-22",
     "replacement": "The game opens the President on giving the address at the noon ceremony, in the same boxes, and the Vice President on the same scene in person (the CTO, Dec 22).",
+    "status": "open"
+  },
+  {
+    "id": "SG-SCREENS-drawings-not-in",
+    "kind": "missing-content",
+    "file": "src/bench/placement.ts",
+    "line": 0,
+    "whatItFakes": "Nineteen drawings are matched to their places and the picture files aren't in art/backdrops yet, so those scenes show the place's own library picture: county-clerk-office__filing, factory-floor__visitor, office__visitor, grocery-store__checkout, door-knocking-apartment__canvass, council-chamber-small__resident, council-chamber-small__member, school-hallway__reception, telephone-office__visitor, building-services__dispatch, inn__arrival, inn__desk, nursing-home-commons__visitor, clinic__waiting, factory-floor__machinist, council-chamber__resident, council-chamber__member, union-hall__visitor and police-station-lobby__visitor.",
+    "why": "The drawings are made and haven't been brought in.",
+    "addedBy": "the one-opener job",
+    "addedAt": "2026-12-29",
+    "replacement": "Put each PNG in art/backdrops under the name src/bench/placement.ts gives it. It shows with no code change.",
     "status": "open"
   }
 ]

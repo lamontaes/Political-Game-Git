@@ -6,8 +6,7 @@
  * (`src/director/data/situation-types.json`, type `swearing-in`): the office
  * and seat it names and who stands in the room (the oath's giver is cast with
  * the other civic roles, `civic-roles.ts`). It writes
- * nothing and holds no sentence: the English engine words every line, and the
- * address an executive office gives afterward is `inaugural-address.ts`.
+ * nothing and holds no sentence: the words are the writers'.
  */
 import { coreAPI } from "../core2/state";
 import type { CoreState, PersonId } from "../core2/types";

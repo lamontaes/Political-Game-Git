@@ -16,6 +16,7 @@ import { address } from "./world/address";
 import { audience } from "./world/audience";
 import { congress } from "./world/congress";
 import { filing } from "./world/filing";
+import { here } from "./world/here";
 import { home } from "./world/home";
 import { jobs } from "./world/jobs";
 import { law } from "./world/law";
@@ -28,6 +29,7 @@ import { speech } from "./world/speech";
 import { storm } from "./world/storm";
 import { talk } from "./world/talk";
 import { them } from "./world/them";
+import { time } from "./world/time";
 import { town } from "./world/town";
 import { you } from "./world/you";
 
@@ -51,6 +53,17 @@ export interface PageMoment {
   readonly opening?: OpeningStory;
   /** The question or budget line the page's part is about (facts.json `subjects`). */
   readonly subject?: string;
+  /** Progress of this delivery, if the scene kept it. No inferred quotes. */
+  readonly delivery?: {
+    readonly id: string;
+    readonly phase: "waiting" | "speaking" | "finished";
+    readonly sentences: readonly { record: string; first: string }[];
+    readonly responses: readonly {
+      who: PersonId;
+      record: string;
+      kind: "liked" | "opposed" | "interruption";
+    }[];
+  };
   /** They called the player, and aren't standing there. */
   readonly byPhone: boolean;
 }
@@ -68,6 +81,7 @@ export const READER_GROUPS: Readonly<Record<string, ReaderGroup>> = {
   audience,
   congress,
   filing,
+  here,
   home,
   jobs,
   law,
@@ -80,6 +94,7 @@ export const READER_GROUPS: Readonly<Record<string, ReaderGroup>> = {
   storm,
   talk,
   them,
+  time,
   town,
   you,
 };

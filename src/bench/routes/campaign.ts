@@ -18,12 +18,7 @@ import {
   debateAccept,
 } from "../campaign";
 import type { PersonId } from "../../core2/types";
-import {
-  counterOpening,
-  openBenchFilingVisit,
-  NothingAtCounter,
-  chooseAtCounter,
-} from "../filing";
+import { counterOpening, fileAtCounter } from "../filing";
 import { openingArrivalMinute } from "../../director/opening-evening";
 import { makeIsoDate } from "../../core2/kernel/dates";
 import { parameter } from "../../core2/parameters";
@@ -33,9 +28,9 @@ import {
   goOutWith,
   namesFor,
   requireCore,
-  shownMinute,
   sitDown,
   state,
+  withTalkable,
 } from "../session-state";
 
 export const campaignRoutes: readonly Route[] = [
@@ -187,8 +182,19 @@ export const campaignRoutes: readonly Route[] = [
         venue: url.searchParams.get("venue") ?? "",
       };
       const result = speechGive(core, id, input);
-      const reaction = afterSpeech(core, id, input, result.scene);
-      send(200, reaction ? { ...result, reaction } : result);
+      // A saved speech from before the page has no spoken steps.
+      const written = url.searchParams.get("page") === "B008c-square";
+      const scene = withTalkable(core, id, result.scene);
+      const reaction = afterSpeech(core, id, input, scene, written);
+      if (written) {
+        // Private campaign changes are not the speaker's account of the room.
+        return send(200, {
+          reached: result.reached,
+          scene,
+          reaction,
+        });
+      }
+      send(200, { ...result, scene, ...(reaction ? { reaction } : {}) });
     },
   },
   {
@@ -301,7 +307,7 @@ export const campaignRoutes: readonly Route[] = [
         oneCall && day.calls.length
           ? lastCall(requireCore(), url.searchParams.get("filingId")!)
           : null;
-      if (day.kind === "raise-money" && !dialogue)
+      if (day.kind === "raise-money" && !oneCall)
         state.director?.stageCalls(requireCore(), id, met);
       // The outing's hours come off the same clock the packet reports.
       const spent = state.player.spend(day.hours) ?? began;
@@ -390,13 +396,13 @@ export const campaignRoutes: readonly Route[] = [
   },
   {
     match: ({ request, url }) =>
-      request.method === "POST" && url.pathname === "/api/filing/open",
+      request.method === "POST" && url.pathname === "/api/filing/file",
     run: async ({ url, send }) => {
       if (!state.player?.personId) throw new Error("Choose a resident first.");
       const filedWith = url.searchParams.get("filedWith") ?? "";
       const current = requireCore();
-      // The office keeps its clerk's hours: going to a closed one plays the
-      // visit at its next opening, the clock moving there (owner, Nov 1:
+      // The office keeps its clerk's hours: papers for a closed one go in at
+      // its next opening, the clock moving there (owner, Nov 1:
       // "it should have started the next day").
       const now = state.player.packet?.at ?? {
         date: current.date,
@@ -438,77 +444,34 @@ export const campaignRoutes: readonly Route[] = [
           return;
         }
       }
-      try {
-        state.filingVisit = openBenchFilingVisit(
-          current,
-          state.player.personId,
-          filedWith,
-          shownMinute() ?? 12 * 60,
-        );
-      } catch (error) {
-        // Nothing to file and no petition out: no scene at the counter
-        // (Fable A, Nov 13, rule 19).
-        if (!(error instanceof NothingAtCounter)) throw error;
-        state.filingVisit = undefined;
-        send(200, { nothing: true });
-        return;
-      }
-      send(
-        200,
-        opens
-          ? { ...state.filingVisit, waited: state.player.packet }
-          : state.filingVisit,
+      const result = fileAtCounter(
+        current,
+        state.player.personId,
+        url.searchParams.get("contestId") ?? "",
       );
-      return;
-    },
-  },
-  {
-    match: ({ request, url }) =>
-      request.method === "POST" && url.pathname === "/api/filing/choose",
-    run: async ({ url, send }) => {
-      if (!state.filingVisit) throw new Error("No filing visit is open.");
-      const before = state.filingVisit.result;
-      state.filingVisit = chooseAtCounter(
-        requireCore(),
-        state.filingVisit,
-        url.searchParams.get("key") ?? "",
-        {
-          platform: url.searchParams.getAll("stance"),
-          party: url.searchParams.get("party") || null,
-        },
-      );
-      // Filing takes the afternoon at the counter: taking out the
-      // petition, the clerk's questions, the wait. The hours come off the
-      // same clock the packet reports.
-      const filed = state.filingVisit.result as { status?: string } | undefined;
+      // Filing takes the afternoon at the counter: taking out the petition,
+      // the clerk's questions, the wait. The hours come off the same clock
+      // the packet reports.
       const spent =
-        filed && filed !== before && filed.status !== "refused"
-          ? state.player?.spend(
-              parameter("filingVisitHours", requireCore().data.parameters),
-            )
-          : undefined;
+        result.status === "refused"
+          ? undefined
+          : state.player.spend(
+              parameter("filingVisitHours", current.data.parameters),
+            );
+      const packet = spent?.packet ?? (opens ? state.player.packet : undefined);
       send(200, {
-        ...state.filingVisit,
-        ...(spent
-          ? { packet: spent.packet, names: namesFor(spent.packet) }
-          : {}),
+        result,
+        ...(packet ? { packet, names: namesFor(packet) } : {}),
       });
       return;
     },
   },
   {
     match: ({ request, url }) =>
-      request.method === "POST" && url.pathname === "/api/filing/leave",
-    run: async ({ send }) => {
-      state.filingVisit = undefined;
-      send(200, {});
-      return;
-    },
-  },
-  {
-    match: ({ request, url }) =>
       request.method === "POST" && url.pathname === "/api/party/join",
-    run: async ({ url, send }) => {
+    run: async ({ url, send, options }) => {
+      // Only old saved requests joined directly, before there was a question.
+      if (!options.replaying) throw Error("No party decision.");
       if (!state.player?.personId) throw new Error("Choose a resident first.");
       send(
         200,
