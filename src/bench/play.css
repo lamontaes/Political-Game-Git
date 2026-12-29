@@ -10043,6 +10043,37 @@ body.less-motion *::after {
   background: var(--panel-tint);
   padding: var(--control-pad);
 }
+/* With nothing to say the talk box is gone, and Leave stands on the agenda. */
+#meeting:has(.cm-quiet) {
+  grid-template-rows: minmax(0, 1fr);
+}
+.cm-quiet .cm-list {
+  flex: 1;
+  max-height: none;
+  justify-content: flex-start;
+  padding-bottom: 130px;
+}
+.cm-quiet .cm-list > * {
+  flex: 0 0 auto;
+}
+#meeting:has(.cm-quiet) > .acts {
+  grid-area: 1/1;
+  align-self: end;
+  margin: 0;
+  padding: 0 22px 32px;
+}
+.cm-quiet .cm-list .cm-pane {
+  flex: 0 0 auto;
+  margin-top: 14px;
+}
+.cm-quiet .cm-list > .cm-result {
+  flex: 0 0 auto;
+  margin-top: 14px;
+}
+/* A member's card opens over the meeting, which waits out of sight. */
+#game:has(#person:not([hidden])) #meeting {
+  visibility: hidden;
+}
 /* End Council meeting and roll call */
 
 /* ---- Starting a bill (bill-start-screen.mjs) ---- */

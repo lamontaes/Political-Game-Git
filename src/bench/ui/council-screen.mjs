@@ -45,7 +45,11 @@ export function councilScreen(
     );
   };
 
-  const agenda = box("panel pick-list cm-list", pickHead(c.calendar.today));
+  // An evening meeting is tonight's, as the drawing heads it.
+  const agenda = box(
+    "panel pick-list cm-list",
+    pickHead(scene.startMinute >= 17 * 60 ? w.tonight : c.calendar.today),
+  );
   for (const i of items) {
     const active = i === item;
     const row = pickRow({
@@ -76,6 +80,13 @@ export function councilScreen(
     main,
   );
 
+  /** No talk box, and Leave stands on the agenda panel. */
+  const quiet = () => {
+    page.querySelector(".cm-base").remove();
+    main.remove();
+    page.classList.add("cm-quiet");
+  };
+
   const billId = item?.billId,
     votes = item?.votes ?? [],
     roll = votes.length > 0;
@@ -93,12 +104,21 @@ export function councilScreen(
     const p = person(m);
     const body = [
       m.face && face(m.face, { shape: "bust-small" }),
-      el("b", {}, m.name),
+      el("b", {}, m.short ?? m.name),
       box("cm-small", label),
     ].filter(Boolean);
-    return p
-      ? makeButton({ className: "cm-member", onclick: () => visit(p) }, ...body)
-      : box("cm-member", ...body);
+    // A member the room's strip of faces left out still opens their card.
+    const who = p ?? {
+      personId: m.key.replace(/^official:/, ""),
+      name: m.name,
+      talkable: false,
+    };
+    return m.you
+      ? box("cm-member", ...body)
+      : makeButton(
+          { className: "cm-member", onclick: () => visit(who) },
+          ...body,
+        );
   };
 
   const positions = box("cm-people"),
@@ -108,15 +128,21 @@ export function councilScreen(
     positions.replaceChildren(
       ...members.map((m) => {
         const side = sides.get(m.key);
+        // Where each stands: their vote once cast, else what you were told.
+        const cast = votes.find((v) => v.memberKey === m.key)?.vote;
         return seat(
           m,
-          m.you
-            ? c.results.you
-            : stage
-              ? ({ for: s.toldFor, against: s.toldAgainst, open: s.toldOpen }[
-                  side
-                ] ?? c.whereIStand.silent)
-              : person(m)?.role,
+          cast
+            ? cast === "absent"
+              ? c.billPage.notVoting
+              : w[cast]
+            : m.you
+              ? c.results.you
+              : stage
+                ? ({ for: s.toldFor, against: s.toldAgainst, open: s.toldOpen }[
+                    side
+                  ] ?? c.whereIStand.silent)
+                : m.title,
         );
       }),
     );
@@ -129,6 +155,7 @@ export function councilScreen(
   stated();
   if (!item) {
     rail.append(positions);
+    quiet();
     return page;
   }
 
@@ -157,31 +184,18 @@ export function councilScreen(
         ask.disabled = false;
     }
   });
-  rail.hidden =
-    roll &&
-    members.every((m) =>
-      votes.some(
-        (v) =>
-          v.memberKey === m.key &&
-          ["yes", "no", "abstain", "absent"].includes(v.vote),
-      ),
-    );
   rail.append(
     box("meeting-acts", open(item) ? ask : null, estimate),
     positions,
   );
 
-  const head = box(
-    "cm-small",
-    join(item.number, item.sponsor),
-    btn(c.bill.open, () => read(billId)),
-  );
+  const head = box("cm-small", join(item.number, item.sponsor));
   const pane = box("cm-pane", head);
   const actions = box("meeting-acts");
   const member =
     aside?.billId === billId && members.find((m) => m.key === aside.personId);
   if (member) {
-    main.append(box("cm-speaker", seat(member, person(member)?.role)));
+    main.append(box("cm-speaker", seat(member, member.title)));
     pane.append(
       box("speech", aside.opening ?? aside.text),
       box(
@@ -206,31 +220,6 @@ export function councilScreen(
           btn(c.time.continue, () => choose(next.billId), "action primary"),
       ),
     );
-  }
-  if (roll) {
-    const groups = box("cm-groups");
-    for (const k of ["yes", "no", "abstain", "absent"]) {
-      const cast = votes.filter((v) => v.vote === k);
-      if (cast.length)
-        groups.append(
-          box(
-            "cm-side",
-            el("b", {}, k === "absent" ? c.billPage.notVoting : w[k]),
-            box(
-              "cm-people",
-              ...cast.map((v) =>
-                seat(
-                  members.find((m) => m.key === v.memberKey) ?? {
-                    key: v.memberKey,
-                    name: v.name,
-                  },
-                ),
-              ),
-            ),
-          ),
-        );
-    }
-    pane.append(groups);
   }
   for (const side of [true, false]) {
     const names = item.remarks
@@ -259,6 +248,12 @@ export function councilScreen(
       );
   }
   pane.append(actions);
-  main.append(pane);
+  // The talk box stands only while somebody is talking; otherwise the item and
+  // what you can do about it are on the agenda panel.
+  if (member) main.append(pane);
+  else {
+    agenda.append(...main.childNodes, pane);
+    quiet();
+  }
   return page;
 }
