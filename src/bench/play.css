@@ -4919,8 +4919,15 @@ body:not(.dev) .dev-only {
   background: #ffffff12;
 }
 
+/* The payments scroll, so the signature's place below them stays in the panel. */
 .budget-payments {
-  flex-shrink: 0;
+  flex: 1 1 0;
+  min-height: 72px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.budget-entries .budget-signature {
+  flex: none;
 }
 .budget-payments summary {
   cursor: pointer;
