@@ -1,4 +1,5 @@
 ---
+id: campaign-page-rows
 impact: patch
 section: Changed
 title: The Campaign page is one page of rows
