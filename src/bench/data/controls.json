@@ -618,6 +618,7 @@
     "no-state-law": "The state's law on this is not settled"
   },
   "folder": {
+    "place": "The Oval Office",
     "outOfWork": "People out of work",
     "lastMonth": "Last month",
     "yearAgo": "A year ago",
@@ -1155,7 +1156,7 @@
     "myHousemate": "My housemate",
     "tabs": {
       "who": "Who I am",
-      "jobs": "Work and school",
+      "workschool": "Work and school",
       "history": "My life"
     },
     "stretches": {
@@ -1666,7 +1667,6 @@
     "kitchen": "{host}’s kitchen",
     "elsewhere": "In the living room",
     "goIn": "Go into the living room",
-    "ask": "Ask the room for money",
     "leave": "Leave conversation",
     "back": "Back to {host}’s",
     "raised": "Raised {money}",
@@ -1728,17 +1728,33 @@
       "higherEducation": "Colleges",
       "corrections": "Prisons"
     },
+    "asked": "Requested",
+    "total": "Total",
+    "reserves": "Reserves",
+    "debt": "Debt",
+    "surplus": "Surplus",
+    "shortfall": "Short",
+    "upSince": "Up {amount} since last year",
+    "downSince": "Down {amount} since last year",
+    "sameAsLast": "Same as last year",
+    "bodyVote": "{body} vote",
+    "vote": "Vote",
+    "toCount": "{yes} to {no}",
+    "passed": "Passed",
     "departments": "Departments",
     "comingIn": "Coming in",
     "goingOut": "Going out",
-    "balance": "Balance",
     "short": "short",
     "ahead": "ahead",
-    "savings": "Savings",
     "whoWrote": "Who wrote it",
-    "adoptedBy": "Adopted by",
     "fiscalYear": "Fiscal year",
-    "asked": "Asked",
+    "budgetOf": {
+      "city": "Town budget",
+      "county": "County budget",
+      "state": "State budget",
+      "federal": "National budget"
+    },
+    "andMore": "{names} and more",
     "myChange": "My change"
   },
   "saves": {
@@ -2236,12 +2252,15 @@
   },
   "billPage": {
     "filedBy": "Filed by",
-    "filedOn": "Filed on",
+    "status": "Status",
+    "filedOn": "Filed",
     "reached": "Taken up",
     "clean": "Clean copy",
     "compare": "Compare",
     "to": "to",
     "notVoting": "Didn't vote",
+    "decides": "Next votes",
+    "currentLaw": "Current law",
     "noParty": "No party",
     "yours": "Your member",
     "yourMembers": "Your members"

@@ -179,6 +179,8 @@
   --t-label: 18px;
   --t-ui: 18px;
   --t-read: 20px;
+  /* A big figure on a card: twice the label under it, as drawn. */
+  --t-figure: 36px;
   --t-h3: 23px;
   --t-h2: 26px;
   --t-h1: 34px;
@@ -2194,6 +2196,9 @@ body:not(.dev) .dev-only {
   min-width: 100%;
   padding: 0 0 4px 11px;
 }
+#game.in-play #card-place.at-home {
+  display: none;
+}
 #card-place:empty {
   display: none;
 }
@@ -2473,18 +2478,12 @@ body:not(.dev) .dev-only {
   min-width: 0;
   min-height: 0;
 }
-.week-tabs button,
-#sheet-body .week-pages button {
+.week-tabs button {
   margin: 0;
 }
 .week-row.today .week-when {
   background: var(--pick-on);
   color: var(--pick-ink);
-}
-/* The page steps of today's row sit on gold. */
-#sheet-body .week-row.today .week-pages .week-step:not(:disabled) {
-  color: var(--pick-ink);
-  border-color: var(--pick-ink);
 }
 /* A kind that is showing is filled, as drawn (owner, Dec 29). */
 #sheet-body .calendar-key.week-foot .key-chip.on {
@@ -2569,10 +2568,6 @@ body:not(.dev) .dev-only {
 #sheet-body .week-when .go-to-day {
   margin: 0;
 }
-.week-pages {
-  display: flex;
-  gap: 4px;
-}
 .week-what {
   display: flex;
   align-items: stretch;
@@ -2612,12 +2607,7 @@ body:not(.dev) .dev-only {
   overflow: hidden;
 }
 /* Three or four things on the open day stand two by two. */
-.week-row.open .week-what[data-count="3"],
-.week-row.open .week-what[data-count="4"] {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: minmax(0, 1fr);
-}
+
 .week-words {
   display: flex;
   flex-direction: column;
@@ -4685,6 +4675,7 @@ body:not(.dev) .dev-only {
   padding: 0;
 }
 .strip-screen.budget-overview {
+  align-items: stretch;
   height: 100%;
   min-height: 0;
   display: flex;
@@ -4735,7 +4726,7 @@ body:not(.dev) .dev-only {
 }
 .budget-menu .budget-choices {
   display: grid;
-  grid-auto-rows: minmax(54px, 1fr);
+  grid-auto-rows: minmax(min-content, 1fr);
   align-content: stretch;
   gap: 4px;
   overflow: auto;
@@ -4775,11 +4766,11 @@ body:not(.dev) .dev-only {
   grid-row: 1/3;
   width: 100%;
   align-self: end;
-  max-height: 60px;
+  max-height: min(60px, 5.4vh);
 }
 #sheet-body .budget-choice b,
 #sheet-body .budget-choice em {
-  font: 600 clamp(15px, 1.35vw, 19px)/1.1 var(--sans, sans-serif);
+  font: 600 clamp(15px, 1.35vw, 19px)/1.1 var(--ui);
   white-space: normal;
   overflow: visible;
   min-width: 0;
@@ -4831,9 +4822,7 @@ body:not(.dev) .dev-only {
   margin: 0;
 }
 .budget-hero-facts h3 {
-  font:
-    600 clamp(21px, 2.15vw, 34px)/1.1 Georgia,
-    serif;
+  font: 700 clamp(21px, 2.15vw, 34px)/1.1 var(--speech);
 }
 .budget-hero-facts strong,
 .budget-figure strong {
@@ -4866,9 +4855,7 @@ body:not(.dev) .dev-only {
   text-align: right;
 }
 .budget-entries footer b {
-  font:
-    italic 600 26px/1.1 Georgia,
-    serif;
+  font: 600 var(--t-read)/1.2 var(--ui);
 }
 .budget-figure {
   margin: 8px 0;
@@ -4935,15 +4922,22 @@ body:not(.dev) .dev-only {
   padding: 7px 0;
   text-align: left;
   background: transparent;
-  font: 500 clamp(15px, 1.33vw, 19px) / 1.25 var(--f-ui);
+  font: 500 clamp(15px, 1.33vw, 19px) / 1.25 var(--ui);
 }
 #sheet-body .budget-programs-line:hover,
 #sheet-body .budget-programs-line:focus-visible {
   background: #ffffff12;
 }
 
+/* The payments scroll, so the signature's place below them stays in the panel. */
 .budget-payments {
-  flex-shrink: 0;
+  flex: 1 1 0;
+  min-height: 72px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.budget-entries .budget-signature {
+  flex: none;
 }
 .budget-payments summary {
   cursor: pointer;
@@ -5521,6 +5515,10 @@ body:not(.dev) .dev-only {
   width: 100%;
   height: 100%;
   min-height: 0;
+}
+/* A short budget still leaves the job and home pictures their whole row. */
+.money-page:not(.campaigning) {
+  grid-template-rows: minmax(min(620px, 66vh), 1fr);
 }
 .money-page.jobless > .money-tile {
   grid-column: span 2;
@@ -8589,8 +8587,7 @@ body.less-motion *::after {
   white-space: nowrap;
 }
 .metrics-card b small {
-  font-size: var(--t-read);
-  font-weight: 500;
+  font: inherit;
 }
 .metrics-card span {
   font: 500 var(--t-label) / 1.333 var(--ui);
@@ -9361,6 +9358,11 @@ body.less-motion *::after {
   opacity: 1;
   transition-delay: 0.25s;
 }
+/* A button whose page is open shows no name: it would cover the page. */
+.side-button.active[data-name]:is(:hover, :focus-visible)::before {
+  opacity: 0;
+  transition-delay: 0s;
+}
 /* Under a resting pointer nothing lights until the pointer moves (play.mjs, the dock's settle). */
 #dock.settling .side-button:not(.active):hover {
   background: none;
@@ -9381,7 +9383,7 @@ body.less-motion *::after {
   transform: none !important;
   max-height: calc(var(--vh) - 100px) !important;
 }
-#game.in-play #sheet:not(.options-sheet, .fits) {
+#game.in-play #sheet:not(.options-sheet, .fits, .hugs) {
   bottom: 90px;
   width: min(1312px, calc(var(--vw) - var(--page-left) - 16px));
 }
@@ -9718,7 +9720,7 @@ body.less-motion *::after {
   flex: 0 1 auto;
 }
 /* The Bills list as drawn: a stage named once at the dark end, its bills beside it. */
-.bill-board {
+.bill-list-board {
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -9845,27 +9847,110 @@ body.less-motion *::after {
 .bill-reading .bill-doc {
   gap: 17px;
   font:
-    19px/1.65 "Courier Prime",
-    monospace;
+    20px/1.55 "Andada Pro",
+    serif;
 }
 .bill-reading .bill-doc .prose {
   font: inherit;
-  font-weight: bold;
+  font-weight: 700;
   color: var(--gold);
 }
-.bill-reading .bill-doc > div:last-child {
-  text-align: right;
+.bill-reading .bill-doc > .bill-sponsored {
+  justify-self: end;
+  align-self: flex-end;
+  width: max-content;
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 190px;
+  text-align: center;
   font:
     italic 23px/1.25 "Andada Pro",
     serif;
+}
+.bill-sponsored small {
+  align-self: stretch;
+  border-top: 1px solid var(--gold);
+  padding-top: 4px;
+  font: 700 17px/1.3 var(--ui);
+  color: var(--gold);
+}
+/* The bill's words are white; gold marks the opening line and what changes. */
+#sheet-body .bill-reading button.bill-section {
+  font: inherit;
+  color: var(--cream);
+  text-align: left;
 }
 .bill-reading .bill-clause {
   font: inherit;
   color: var(--cream);
 }
+/* The bill's own words read plain; only Compare marks what changes. */
 .bill-reading .bill-clause u {
-  text-decoration: underline 2px #b08c4e;
-  text-underline-offset: 5px;
+  color: var(--cream);
+  text-decoration: none;
+}
+.bill-reading .bill-changes.compare u {
+  color: var(--gold);
+}
+/* Who has it, a step to a block; the one it waits on is lit. */
+.bill-step-at {
+  display: flex;
+  flex-direction: column;
+  padding: 7px 10px;
+  border-radius: var(--radius-4);
+  font: 500 18px/1.3 var(--ui);
+  color: var(--gold);
+}
+.bill-step-at b {
+  font-weight: 700;
+  color: var(--cream);
+}
+.bill-step-at.ahead,
+.bill-step-at.ahead b {
+  color: color-mix(in srgb, var(--cream) 55%, transparent);
+}
+.bill-votes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(
+      var(--parties),
+      minmax(56px, max-content)
+    );
+  gap: 8px 6px;
+  padding: 4px 10px 8px;
+  font: 700 18px/1.3 var(--ui);
+  text-align: right;
+}
+.bill-votes span {
+  color: var(--gold);
+  text-align: left;
+}
+.bill-step-at.now {
+  background: var(--pick-on);
+}
+.bill-step-at.now,
+.bill-step-at.now b {
+  color: var(--pick-ink);
+}
+.bill-member b,
+.bill-member small {
+  display: block;
+}
+.bill-member small {
+  color: var(--gold);
+  font-size: 17px;
+}
+/* A column longer than the page scrolls in itself; nothing is cut off. */
+#sheet-body .bill-reading .board-cols > .mx3col {
+  min-height: 0;
+  overflow-y: auto;
+}
+/* An opened bill is as tall as what is on it. */
+#sheet:has(.bill-reading) #sheet-body,
+#sheet-body .roster-screen.bills.bill-reading {
+  flex: 0 1 auto;
+  grid-template-rows: auto;
 }
 .bill-member {
   display: flex;
@@ -11622,7 +11707,6 @@ body.less-motion *::after {
   display: none;
 }
 /* A talk has its own card up there, and an open page covers the room. */
-#game:has(#talk:not([hidden])) .money-room-title,
 #game.sheet-open .money-room-title,
 #game:has(#front:not([hidden])) .money-room-title {
   display: none;
@@ -11890,6 +11974,433 @@ body.less-motion *::after {
   padding: 0;
 }
 
+/* ---- The person card (the approved drawing): them at the left, what you know beside ---- */
+.person-sheet {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 26px;
+  font-family: var(--ui);
+}
+.person-about {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.person-about > .mxglow {
+  margin: auto auto 0;
+}
+.person-sheet-name {
+  margin: 0;
+  font: var(--person-name-font);
+  text-transform: uppercase;
+  color: var(--cream);
+}
+.person-sheet-sub {
+  margin: 6px 0 0;
+  font: 700 var(--t-read) / 1.3 var(--ui);
+  color: var(--gold);
+}
+.person-traits {
+  margin-top: 16px;
+  color: var(--cream);
+}
+.person-traits h3 {
+  margin: 0 0 4px;
+  font: 700 var(--t-label) / 1.3 var(--ui);
+  color: var(--gold);
+}
+.person-traits p {
+  margin: 0;
+  font: 700 var(--person-trait-size) / 1.34 var(--ui);
+}
+.person-bands {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  margin-top: var(--person-bands-top);
+}
+.person-band {
+  display: grid;
+  grid-template-columns: var(--person-label-column) minmax(0, 1fr);
+  flex: 0 0 auto;
+  background: var(--person-band);
+}
+.person-band[data-life] {
+  flex: 1 1 auto;
+  min-height: 90px;
+  grid-template-rows: minmax(0, 1fr);
+}
+.person-band-label {
+  margin: 0;
+  padding: 12px 18px;
+  font: 700 var(--t-read) / 1.4 var(--ui);
+  color: var(--cream);
+  background: var(--person-band-label);
+}
+.person-band-body {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: 11px 18px;
+  font: 400 var(--t-read) / 1.45 var(--ui);
+  color: var(--cream);
+}
+.person-band-body p {
+  margin: 0;
+}
+.person-sides {
+  display: flex;
+  align-items: start;
+  gap: 32px;
+}
+.person-side-list {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.person-side-list h4 {
+  margin: 0 0 4px;
+  font: 700 var(--t-label) / 1.3 var(--ui);
+  color: var(--gold);
+}
+/* A full household or staff scrolls within its own band, leaving the biography reachable. */
+.person-band:has(.person-relatives) {
+  flex: 0 1 auto;
+  min-height: 84px;
+  grid-template-rows: minmax(0, 1fr);
+}
+.person-relatives {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+}
+.person-relative,
+#person-facts .person-relative,
+#person-facts .person-relative:hover {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  text-align: left;
+}
+.person-relative b,
+.person-relative i {
+  white-space: nowrap;
+  display: block;
+  font: 700 var(--t-read) / 1.35 var(--ui);
+  font-style: normal;
+  color: var(--cream);
+}
+.person-relative i {
+  font-weight: 400;
+  color: var(--text);
+}
+/* It stands where every page stands, beside the side menu and over the clock. */
+#game.in-play #person.dossier {
+  left: var(--page-left);
+  top: 10px;
+  bottom: 90px;
+  transform: none;
+  max-height: none;
+  width: min(1312px, calc(var(--vw) - var(--page-left) - 16px));
+}
+/* A record row: what it is in gold, then what the record says. */
+.person-band-body .dotrow {
+  display: flex;
+  gap: 12px;
+}
+.person-band-body .dotlabel {
+  flex: none;
+  min-width: var(--person-row-label);
+  font-weight: 700;
+  color: var(--gold);
+}
+/* The life's rows run in two columns, so more of it stands on the card. */
+.person-band[data-life] .dotrows {
+  columns: 2;
+  column-gap: 26px;
+}
+.person-band[data-life] .dotrow {
+  break-inside: avoid;
+}
+.person-band-body .dotleader {
+  display: none;
+}
+/* A short window: the bands close up, so the life still has room. */
+@media (max-height: 760px) {
+  .person-bands {
+    gap: 4px;
+    margin-top: 0;
+    padding-top: 30px;
+  }
+  .person-band-label,
+  .person-band-body {
+    padding-block: 6px;
+    line-height: 1.3;
+  }
+}
+
+/* A standing notice waits while the evening's title has that corner. */
+#game:has(.money-room-title) #filing-note {
+  visibility: hidden;
+}
+
+/* ---- Parties (ui/parties-page.mjs), the approved drawing ---- */
+.party-faces {
+  flex-wrap: nowrap;
+}
+#sheet-body .party-person {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.party-name,
+.party-name b {
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+@container (max-width: 1100px) {
+  #sheet-body .party-person .crop {
+    width: 60px;
+    height: 68px;
+  }
+}
+@media (max-width: 1350px) {
+  #sheet-body .party-person .crop {
+    width: 60px;
+    height: 68px;
+  }
+}
+.party-acts {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+}
+.party-acts .action {
+  flex: 1;
+}
+@media (max-height: 850px) {
+  #sheet-body .politics-page .party-banner {
+    padding-block: 10px;
+  }
+}
+.parties-screen .party-grid {
+  grid-template-rows: minmax(28%, max-content) minmax(0, 1fr);
+}
+.parties-screen .party-info {
+  grid-template-rows: minmax(min-content, 1.25fr) minmax(0, 1fr);
+}
+@media (max-height: 850px) {
+  .parties-screen .party-positions.party-positions h3 {
+    font-size: 20px;
+  }
+  #sheet-body .politics-page :is(.party-positions, .party-next) {
+    padding-block: 10px;
+    gap: 8px;
+  }
+}
+/* ---- Travel (ui/travel-screen.mjs): names never break inside a word ---- */
+.travel-list {
+  grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+}
+#sheet-body .travel-screen .travel-person,
+#sheet-body .travel-screen .travel-person span {
+  overflow-wrap: normal;
+}
+
+/* ---- The President's morning folder (ui/folder-screen.mjs) ---- */
+#game.folder-open #rings,
+#game.folder-open #card {
+  visibility: hidden;
+}
+#folder[hidden] {
+  display: none;
+}
+.folder-plate {
+  position: absolute;
+  z-index: 30;
+  top: var(--gutter);
+  left: var(--gutter);
+  display: grid;
+  padding: 10px 22px;
+  font: 500 var(--t-label) var(--ui);
+}
+#folder .term {
+  font: inherit;
+  color: inherit;
+}
+.folder-plate b {
+  font-size: var(--t-h3);
+}
+#folder {
+  position: absolute;
+  z-index: 30;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.folder-cover {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--pages), minmax(0, 360px));
+  gap: 30px;
+  width: max-content;
+  max-width: calc(var(--vw) - 2 * var(--gutter));
+  min-height: min(462px, calc(var(--vh) - 140px));
+  padding: 24px 30px;
+  border: solid var(--c-folder-cover);
+  border-width: 18px 22px 16px;
+  border-radius: 22px;
+  /* The fold down the middle, over the tan inside. */
+  background:
+    linear-gradient(
+      90deg,
+      transparent calc(50% - 26px),
+      rgba(60, 36, 12, 0.22) calc(50% - 2px),
+      rgba(60, 36, 12, 0.5) 50%,
+      rgba(255, 236, 196, 0.35) calc(50% + 3px),
+      transparent calc(50% + 26px)
+    ),
+    var(--c-folder);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 221, 170, 0.28),
+    inset 0 3px 18px rgba(60, 36, 12, 0.45),
+    0 3px 0 rgba(20, 12, 6, 0.9),
+    0 7px 0 var(--c-folder-cover),
+    0 24px 48px rgba(0, 0, 0, 0.55);
+}
+.folder-cover.opened {
+  grid-template-columns: minmax(0, 860px);
+}
+.folder-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  max-height: calc(var(--vh) - 160px);
+  overflow-y: auto;
+  padding: 22px 24px;
+  border-radius: var(--radius-4);
+  box-shadow: 0 8px 14px rgba(40, 22, 6, 0.38);
+  background: var(--c-paper);
+  color: var(--c-paper-ink);
+  font: 400 var(--t-ui)/1.4 var(--f-type);
+  text-align: left;
+}
+.folder-page.pick {
+  cursor: pointer;
+}
+.folder-page h3,
+.folder-page p {
+  margin: 0;
+}
+.folder-page h3 {
+  font: 700 var(--t-read)/1.3 var(--f-type);
+  color: var(--c-paper-ink);
+}
+.folder-big {
+  font: 700 var(--t-h1)/1.4 var(--f-type);
+  padding-top: 24px;
+}
+.folder-faces {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.folder-rows {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  margin: auto 0 0;
+}
+.folder-rows dt,
+.folder-rows dd {
+  margin: 0;
+  padding: 8px 0;
+  border-top: 1px solid var(--c-paper-rule);
+}
+.folder-rows dt {
+  color: var(--c-paper-soft);
+}
+.folder-rows dd {
+  font-weight: 700;
+  text-align: right;
+}
+.folder-names {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.folder-name {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.folder-senate {
+  display: grid;
+}
+.folder-name > button {
+  margin-top: auto;
+}
+.folder-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+#folder .folder-act {
+  padding: 8px 34px;
+  border: 0;
+  border-radius: var(--radius-3);
+  background: var(--c-folder-cover);
+  color: var(--c-paper);
+  font: 700 var(--t-ui) var(--ui);
+  cursor: pointer;
+}
+#folder .folder-close {
+  position: absolute;
+  top: -14px;
+  right: -16px;
+  z-index: 1;
+  border: 0;
+  background: var(--c-folder-cover);
+  color: var(--c-paper);
+  border-radius: var(--radius-pill);
+  font: 700 var(--t-h2)/1 var(--ui);
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+/* ---- Work and school: Find a job at the foot of the records ---- */
+.life-foot {
+  margin-top: auto;
+  padding: 16px 24px;
+}
+
+/* The frame ends where the content ends, and their shoulders sit on its edge. */
+#game.in-play #person.dossier {
+  bottom: auto;
+  height: auto;
+  max-height: calc(var(--vh) - 100px);
+  padding-bottom: 0;
+}
+.person-bands {
+  padding-bottom: 14px;
+}
+/* Family goes across: each takes only its own width. */
+#person-facts .person-relatives > .person-relative {
+  width: auto;
+  flex: 0 0 auto;
+}
+
 /* A name or a title is never cut short on the Government page: it takes a second line. */
 #sheet-body .government-screen .gov-chamber-person .member-name,
 #sheet-body .government-screen .gov-council-member .member-line,
@@ -12080,367 +12591,7 @@ body.less-motion *::after {
   font-size: var(--t-h3);
   line-height: 1.18;
 }
-/* ---- The person card (the approved drawing): them at the left, what you know beside ---- */
-.person-sheet {
-  flex: 1 1 auto;
-  min-height: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
-  gap: 26px;
-  font-family: var(--ui);
-}
-.person-about {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-}
-.person-about > .mxglow {
-  margin: auto auto 0;
-}
-.person-sheet-name {
-  margin: 0;
-  font: var(--person-name-font);
-  text-transform: uppercase;
-  color: var(--cream);
-}
-.person-sheet-sub {
-  margin: 6px 0 0;
-  font: 700 var(--t-read) / 1.3 var(--ui);
-  color: var(--gold);
-}
-.person-traits {
-  margin-top: 16px;
-  color: var(--cream);
-}
-.person-traits h3 {
-  margin: 0 0 4px;
-  font: 700 var(--t-label) / 1.3 var(--ui);
-  color: var(--gold);
-}
-.person-traits p {
-  margin: 0;
-  font: 700 var(--person-trait-size) / 1.34 var(--ui);
-}
-.person-bands {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-height: 0;
-  margin-top: var(--person-bands-top);
-}
-.person-band {
-  display: grid;
-  grid-template-columns: var(--person-label-column) minmax(0, 1fr);
-  flex: 0 0 auto;
-  background: var(--person-band);
-}
-.person-band[data-life] {
-  flex: 1 1 auto;
-  min-height: 90px;
-  grid-template-rows: minmax(0, 1fr);
-}
-.person-band-label {
-  margin: 0;
-  padding: 12px 18px;
-  font: 700 var(--t-read) / 1.4 var(--ui);
-  color: var(--cream);
-  background: var(--person-band-label);
-}
-.person-band-body {
-  min-height: 0;
-  overflow-y: auto;
-  scrollbar-width: none;
-  padding: 11px 18px;
-  font: 400 var(--t-read) / 1.45 var(--ui);
-  color: var(--cream);
-}
-.person-band-body p {
-  margin: 0;
-}
-.person-sides {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  gap: 24px;
-}
-.person-side-list h4 {
-  margin: 0 0 4px;
-  font: 700 var(--t-label) / 1.3 var(--ui);
-  color: var(--gold);
-}
-/* A full household or staff scrolls within its own band, leaving the biography reachable. */
-.person-band:has(.person-relatives) {
-  flex: 0 1 auto;
-  min-height: 84px;
-  grid-template-rows: minmax(0, 1fr);
-}
-.person-relatives {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 22px;
-}
-.person-relative,
-#person-facts .person-relative,
-#person-facts .person-relative:hover {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  height: auto;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  box-shadow: none;
-  text-align: left;
-}
-.person-relative b,
-.person-relative i {
-  display: block;
-  font: 700 var(--t-read) / 1.35 var(--ui);
-  font-style: normal;
-  color: var(--cream);
-}
-.person-relative i {
-  font-weight: 400;
-  color: var(--text);
-}
-/* It stands where every page stands, beside the side menu and over the clock. */
-#game.in-play #person.dossier {
-  left: var(--page-left);
-  top: 10px;
-  bottom: 90px;
-  transform: none;
-  max-height: none;
-  width: min(1312px, calc(var(--vw) - var(--page-left) - 16px));
-}
-/* A record row: what it is in gold, then what the record says. */
-.person-band-body .dotrow {
-  display: flex;
-  gap: 12px;
-}
-.person-band-body .dotlabel {
-  flex: none;
-  min-width: var(--person-row-label);
-  font-weight: 700;
-  color: var(--gold);
-}
-/* The life's rows run in two columns, so more of it stands on the card. */
-.person-band[data-life] .dotrows {
-  columns: 2;
-  column-gap: 26px;
-}
-.person-band[data-life] .dotrow {
-  break-inside: avoid;
-}
-.person-band-body .dotleader {
-  display: none;
-}
-/* A short window: the bands close up, so the life still has room. */
-@media (max-height: 760px) {
-  .person-bands {
-    gap: 4px;
-    margin-top: 0;
-    padding-top: 30px;
-  }
-  .person-band-label,
-  .person-band-body {
-    padding-block: 6px;
-    line-height: 1.3;
-  }
-}
 
-/* A standing notice waits while the evening's title has that corner. */
-#game:has(.money-room-title) #filing-note {
-  visibility: hidden;
-}
-
-/* ---- Parties (ui/parties-page.mjs), the approved drawing ---- */
-.party-faces {
-  flex-wrap: nowrap;
-}
-#sheet-body .party-person {
-  flex: 1 1 0;
-  min-width: 0;
-}
-.party-name,
-.party-name b {
-  overflow-wrap: normal;
-  word-break: keep-all;
-}
-@container (max-width: 1100px) {
-  #sheet-body .party-person .crop {
-    width: 60px;
-    height: 68px;
-  }
-}
-@media (max-width: 1350px) {
-  #sheet-body .party-person .crop {
-    width: 60px;
-    height: 68px;
-  }
-}
-.party-acts {
-  display: flex;
-  gap: 10px;
-  margin-top: auto;
-}
-.party-acts .action {
-  flex: 1;
-}
-@media (max-height: 850px) {
-  #sheet-body .politics-page .party-banner {
-    padding-block: 10px;
-  }
-}
-.parties-screen .party-grid {
-  grid-template-rows: minmax(28%, max-content) minmax(0, 1fr);
-}
-.parties-screen .party-info {
-  grid-template-rows: minmax(min-content, 1.25fr) minmax(0, 1fr);
-}
-@media (max-height: 850px) {
-  .parties-screen .party-positions.party-positions h3 {
-    font-size: 20px;
-  }
-  #sheet-body .politics-page :is(.party-positions, .party-next) {
-    padding-block: 10px;
-    gap: 8px;
-  }
-}
-/* ---- Travel (ui/travel-screen.mjs): names never break inside a word ---- */
-.travel-list {
-  grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
-}
-#sheet-body .travel-screen .travel-person,
-#sheet-body .travel-screen .travel-person span {
-  overflow-wrap: normal;
-}
-
-/* ---- The President's morning folder (ui/folder-screen.mjs) ---- */
-#folder {
-  position: absolute;
-  z-index: 30;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: min(1240px, calc(var(--vw) - 2 * var(--gutter)));
-}
-#folder[hidden] {
-  display: none;
-}
-.folder-cover {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-  min-height: min(462px, calc(var(--vh) - 120px));
-  padding: 22px 24px;
-  border: 28px solid var(--c-folder-cover);
-  border-width: 22px 28px 16px;
-  border-radius: var(--radius-6);
-  background: var(--c-folder);
-  box-shadow: var(--panel-shadow);
-}
-.folder-page {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 0;
-  max-height: calc(var(--vh) - 160px);
-  overflow-y: auto;
-  padding: 22px 24px;
-  background: var(--c-paper);
-  color: var(--c-paper-ink);
-  font: 400 var(--t-ui)/1.4 var(--f-type);
-  text-align: left;
-}
-.folder-page.pick {
-  cursor: pointer;
-}
-.folder-page.wide {
-  grid-column: 1 / -1;
-}
-.folder-page h3,
-.folder-page p {
-  margin: 0;
-}
-.folder-page h3 {
-  font: 700 var(--t-read)/1.3 var(--f-type);
-  color: var(--c-paper-ink);
-}
-.folder-big {
-  font: 700 var(--t-38)/1.4 var(--f-type);
-  padding-top: 24px;
-}
-.folder-faces {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-}
-.folder-rows {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  margin: auto 0 0;
-}
-.folder-rows dt,
-.folder-rows dd {
-  margin: 0;
-  padding: 8px 0;
-  border-top: 1px solid var(--c-paper-rule);
-}
-.folder-rows dt {
-  color: var(--c-paper-soft);
-}
-.folder-rows dd {
-  font-weight: 700;
-  text-align: right;
-}
-.folder-names {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-}
-.folder-name {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-}
-.folder-senate {
-  display: grid;
-}
-.folder-name > button {
-  margin-top: auto;
-}
-.folder-acts {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-#folder .folder-act {
-  padding: 8px 34px;
-  border: 0;
-  border-radius: var(--radius-3);
-  background: var(--c-folder-cover);
-  color: var(--c-paper);
-  font: 700 var(--t-ui) var(--ui);
-  cursor: pointer;
-}
-#folder .folder-close {
-  position: absolute;
-  top: -16px;
-  right: -22px;
-  z-index: 1;
-  border: 0;
-  background: var(--c-folder-cover);
-  color: var(--c-paper);
-  border-radius: var(--radius-pill);
-  font: 700 var(--t-h2)/1 var(--ui);
-  padding: 4px 10px;
-  cursor: pointer;
-}
 /* Every Politics tab is the one standard page width. */
 #game.in-play #sheet.politics-wide:not(.options-sheet) {
   width: min(1312px, calc(var(--vw) - var(--page-left) - 16px));

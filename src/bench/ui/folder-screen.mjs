@@ -123,7 +123,15 @@ function openPage(page, { labels, desk, choosing, on }) {
   ];
 }
 
-export function folderScreen({ pages, open, labels, desk, choosing, on }) {
+export function folderScreen({
+  pages,
+  open,
+  labels,
+  desk,
+  choosing,
+  when,
+  on,
+}) {
   const close = makeButton({
     className: "folder-close",
     textContent: "×",
@@ -157,5 +165,18 @@ export function folderScreen({ pages, open, labels, desk, choosing, on }) {
             ...openPage(pages[open], { labels, desk, choosing, on }),
           ),
         ];
-  return el("div", { className: "folder-cover" }, close, ...sheets);
+  const cover = el("div", { className: "folder-cover" }, close, ...sheets);
+  cover.style.setProperty("--pages", sheets.length);
+  cover.classList.toggle("opened", open !== null);
+  return el(
+    "div",
+    { className: "folder-desk" },
+    el(
+      "div",
+      { className: "folder-plate panel" },
+      el("b", { textContent: labels.place }),
+      el("span", { textContent: when }),
+    ),
+    cover,
+  );
 }

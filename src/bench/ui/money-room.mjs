@@ -98,13 +98,11 @@ export function drawMoneyRoom(room, { labels, when, move, money, people }) {
         ),
       );
   }
+  // While there is talk, the talk box carries Say nothing and Leave
+  // conversation; these are for when it is put away.
   acts(
     [
-      kitchen
-        ? [labels.goIn, "room", room.meetingId]
-        : room.step === "room"
-          ? [labels.ask, "ask", room.meetingId]
-          : undefined,
+      kitchen ? [labels.goIn, "room", room.meetingId] : undefined,
       [labels.leave, "leave", room.meetingId],
     ].filter(Boolean),
   );

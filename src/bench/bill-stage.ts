@@ -38,6 +38,8 @@ import {
   castMemberVote,
   estimateOfProvisions,
   executiveLean,
+  executiveOf,
+  mayorVeto,
   moveAmendment,
   reviseBill,
   voteAmendment,
@@ -63,6 +65,8 @@ import {
   billById,
   memberChoiceOn,
 } from "../core2/modules/bodies-reads";
+import { seatDistrict } from "../core2/modules/offices";
+import { districtWords } from "./race-words";
 
 const LEGISLATURE = "core2-legislature-v1";
 
@@ -898,6 +902,28 @@ export function billPageView(core: CoreState, billId: string, asId?: string) {
     .at(-1);
   const form = billForm(api, bill);
   const reach = billReach(api, bill);
+  // What's still ahead of a bill that hasn't been decided: the chambers it has yet to
+  // pass, then the executive, where the office can sign or veto (the engine's own rule).
+  const signer = executiveOf(api, bill.bodyOfficeId);
+  const signs =
+    signer.office &&
+    (signer.office.kind !== "mayor" || mayorVeto(api).veto) &&
+    !paper.decision;
+  const at = waitingIn?.chamber ?? here?.chamber ?? chamberNow(api, bill);
+  const passed = new Set(bill.chambersPassed?.map((p) => p.chamber));
+  const chambersAhead =
+    bill.status === "drafted"
+      ? chambersOf(api, bill).filter((c) => c !== at && !passed.has(c))
+      : [];
+  const executiveAhead = signs
+    ? {
+        title:
+          (officeById(api, signer.office!.id) as { title?: string } | undefined)
+            ?.title ?? null,
+        memberId: signer.term ? memberKey(signer.term) : null,
+        name: signer.term ? personName(core, memberKey(signer.term)) : null,
+      }
+    : null;
   const minorUnit = (unit: string | null | undefined) =>
     typeof unit === "string" && unit.startsWith("minor");
   const clauseOf = (
@@ -1034,14 +1060,25 @@ export function billPageView(core: CoreState, billId: string, asId?: string) {
       const partyOf = new Map(
         members(api, c.chamber).map((t) => [memberKey(t), t.party ?? ""]),
       );
-      const byParty = new Map<string, { yes: number; no: number }>();
+      const byParty = new Map<
+        string,
+        { yes: number; no: number; none: number }
+      >();
+      const voted = new Set(
+        [...c.yes, ...c.no, ...c.other].map((vote) => vote.memberId),
+      );
+      for (const [memberId, party] of partyOf) {
+        const row = byParty.get(party) ?? { yes: 0, no: 0, none: 0 };
+        if (!voted.has(memberId)) row.none += 1;
+        byParty.set(party, row);
+      }
       for (const [side, list] of [
         ["yes", c.yes],
         ["no", c.no],
       ] as const)
         for (const vote of list) {
           const party = partyOf.get(vote.memberId) ?? "";
-          const row = byParty.get(party) ?? { yes: 0, no: 0 };
+          const row = byParty.get(party) ?? { yes: 0, no: 0, none: 0 };
           row[side] += 1;
           byParty.set(party, row);
         }
@@ -1080,12 +1117,32 @@ export function billPageView(core: CoreState, billId: string, asId?: string) {
       paper.decision?.decidedOn ?? paper.floorDate ?? paper.agendaDate ?? null,
     sponsor: { id: bill.sponsorId, name: paper.sponsor },
     /** Where it is: the body it sits in, the committee that has it now, who filed it and when. */
+    // The seat the sponsor holds in the bill's body, as the player reads it.
+    sponsorSeat: (() => {
+      const term = members(api, bill.bodyOfficeId).find(
+        (t) => memberKey(t) === bill.sponsorId,
+      );
+      if (!term) return null;
+      const office = officeById(api, term.officeId) as
+        { title?: string } | undefined;
+      return (
+        [office?.title, districtWords(seatDistrict(term.seatId))]
+          .filter(Boolean)
+          .join(", ") || null
+      );
+    })(),
+    // The chamber the bill is in, and the one whose vote came last.
+    atChamber: at,
+    lastVoted: bill.chambersPassed?.at(-1)?.chamber ?? null,
+    ahead: chambersAhead.map((c) => bodyNameOf(api, c)),
+    executive: executiveAhead,
     where: {
       // A bill one chamber passed is in the other chamber now, before that chamber's committee has it.
-      bodyTitle:
-        (here ? here.chamberTitle : waitingIn?.title) ??
-        bodyOf(api, bill.bodyOfficeId)?.bodyName ??
-        null,
+      bodyTitle: here
+        ? here.chamberTitle
+        : waitingIn?.title
+          ? chamberLabel(undefined, waitingIn.title)
+          : bodyNameOf(api, bill.bodyOfficeId) || null,
       committee: here?.committee ?? null,
       filedBy: { id: bill.sponsorId, name: paper.sponsor },
       filedOn: bill.introduced,

@@ -28,7 +28,7 @@ export function billsList(ctx, items, { places = {}, onNew = null } = {}) {
 
   function read(b) {
     return ctx.openInsidePage({
-      title: b.title,
+      title: b.short ?? b.title,
       aside: join(b.number, b.body, b.session),
       back: () => ctx.openSheet("bills"),
       async build() {
@@ -223,7 +223,7 @@ export function billsList(ctx, items, { places = {}, onNew = null } = {}) {
           ]
         : []),
     );
-    root.replaceChildren(box("bill-board", ...body), foot);
+    root.replaceChildren(box("bill-list-board", ...body), foot);
     fit();
   }
   reset();
