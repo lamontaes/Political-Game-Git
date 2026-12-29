@@ -9893,7 +9893,6 @@ body.less-motion *::after {
   transform: translateX(-50%);
   width: min(1312px, calc(var(--vw) - 128px));
   max-height: calc(var(--vh) - 88px);
-  padding: 20px 24px;
 }
 #sheet-body:has(.bill-index) {
   overflow: hidden;
