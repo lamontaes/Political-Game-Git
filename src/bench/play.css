@@ -7299,3 +7299,6 @@ body.color-blind .meeting-member.vote-abstain {
     height: var(--job-picture-h-low);
   }
 }
+#sheet-body .find-job .campaign-person-words span {
+  color: var(--gold);
+}
