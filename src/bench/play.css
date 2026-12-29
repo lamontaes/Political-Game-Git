@@ -12748,6 +12748,21 @@ body.less-motion *::after {
 }
 
 /* ---- The budget on the table (ui/budget-table.mjs) ---- */
+:root {
+  --bt-room: #241e17;
+  --bt-board: #4a3320;
+  --bt-paper: #efe6d2;
+  --bt-ink: #231d15;
+  --bt-pick: #e2c27a;
+  --bt-paper-dim: #968f82;
+  --bt-ink-soft: #6b5c41;
+  --bt-brass: #a98a55;
+  --bt-ink-on-brass: #17120b;
+  --bt-round: 4px;
+  --bt-round-card: 3px;
+  --bt-small-name: 14px;
+  --bt-small-amount: 16px;
+}
 #game:has(#budget-table) #rings,
 #game:has(#budget-table) #card {
   visibility: hidden;
@@ -12764,7 +12779,7 @@ body.less-motion *::after {
   box-sizing: border-box;
   padding: 24px max(24px, (100% - 1238px) / 2);
   container: budget-table / size;
-  background: #241e17 center / cover no-repeat;
+  background: var(--bt-room) center / cover no-repeat;
   color: var(--cream);
   font-family: var(--ui);
 }
@@ -12813,8 +12828,8 @@ body.less-motion *::after {
   min-height: 0;
   overflow: auto;
   padding: 16px;
-  border-radius: 4px;
-  background: #4a3320;
+  border-radius: var(--bt-round);
+  background: var(--bt-board);
 }
 #budget-table .bt-card {
   display: flex;
@@ -12824,18 +12839,18 @@ body.less-motion *::after {
   margin: 0;
   padding: 10px 12px;
   border: 1px solid transparent;
-  border-radius: 3px;
-  background: #efe6d2;
-  color: #231d15;
+  border-radius: var(--bt-round-card);
+  background: var(--bt-paper);
+  color: var(--bt-ink);
   text-align: left;
   white-space: normal;
   container-type: inline-size;
 }
 #budget-table .bt-card.picked {
-  border: 3px solid #e2c27a;
+  border: 3px solid var(--bt-pick);
 }
 #budget-table .bt-card.passed-over {
-  background: #968f82;
+  background: var(--bt-paper-dim);
 }
 .bt-card > b {
   align-self: stretch;
@@ -12858,7 +12873,7 @@ body.less-motion *::after {
   display: flex;
   flex-direction: column;
   margin-top: auto;
-  color: #6b5c41;
+  color: var(--bt-ink-soft);
   font: 600 var(--t-label) / 1.25 var(--ui);
 }
 .bt-desk {
@@ -12904,13 +12919,13 @@ body.less-motion *::after {
   margin: 0;
 }
 #budget-table .bt-line button.sel {
-  background: #a98a55;
-  color: #17120b;
+  background: var(--bt-brass);
+  color: var(--bt-ink-on-brass);
 }
 .bt-field {
   width: 12em;
   border: 0;
-  border-bottom: 2px solid #a98a55;
+  border-bottom: 2px solid var(--bt-brass);
   background: transparent;
   color: var(--cream);
   font: 700 var(--t-h2) / 1.3 var(--ui);
@@ -12938,10 +12953,10 @@ body.less-motion *::after {
   }
   .bt-card > b {
     min-height: 2.5em;
-    font-size: 14px;
+    font-size: var(--bt-small-name);
   }
   .bt-amount {
-    font-size: 16px;
+    font-size: var(--bt-small-amount);
   }
   .bt-change {
     gap: 3px;
