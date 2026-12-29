@@ -11763,3 +11763,84 @@ body.less-motion *::after {
   margin: 0;
   padding: 0;
 }
+
+/* A name or a title is never cut short on the Government page: it takes a second line. */
+#sheet-body .government-screen .gov-chamber-person .member-name,
+#sheet-body .government-screen .gov-council-member .member-line,
+.government-screen .gov-person-role {
+  overflow: visible;
+  white-space: normal;
+  text-overflow: clip;
+}
+/* A short window (720 tall): the bands take the height of what they say, set closer, so the last
+   vote and the last position stay whole. */
+@media (max-height: 760px) {
+  .government-screen .gov-bands {
+    gap: 3px;
+  }
+  .government-screen .gov-band {
+    flex: 1 0 auto;
+    height: auto;
+  }
+  .government-screen .gov-band-head {
+    padding-block: 4px;
+  }
+  .government-screen .gov-band-body {
+    padding-block: 1px;
+  }
+  .government-screen .gov-exec-grid {
+    height: 116px;
+  }
+  .government-screen .gov-exec-bio,
+  .government-screen .gov-exec-positions,
+  .government-screen .gov-exec-vp {
+    gap: 0;
+    padding-block: 2px;
+    line-height: 1.2;
+  }
+  .government-screen .gov-pos-list {
+    gap: 0;
+  }
+  .government-screen .gov-vp-card .crop {
+    height: 40px;
+  }
+  #sheet-body .government-screen .gov-vp-card {
+    gap: 0;
+    padding-block: 0;
+    line-height: 1.2;
+  }
+  .government-screen .gov-exec-name-row .nm {
+    font-size: 18px;
+    line-height: 1.15;
+  }
+  .government-screen .gov-council-member .crop {
+    height: 54px;
+  }
+  .government-screen .gov-chamber-person .crop {
+    height: 48px;
+  }
+  #sheet-body .government-screen .gov-chamber-person,
+  #sheet-body .government-screen .gov-council-member {
+    padding-block: 1px;
+    line-height: 1.2;
+  }
+  .government-screen .gov-votes-list {
+    gap: 1px;
+  }
+  .government-screen .gov-vote-row {
+    padding-block: 0;
+  }
+  .government-screen .gov-vote-main {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 8px;
+  }
+  .government-screen .gov-vote-result {
+    line-height: 1.2;
+  }
+  #sheet-body .government-screen .gov-vote-open {
+    min-height: 0;
+    padding-block: 0;
+  }
+}
