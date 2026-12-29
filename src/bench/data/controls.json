@@ -545,17 +545,24 @@
   "options": {
     "on": "On",
     "off": "Off",
-    "seeing": "Seeing",
-    "leave": "Leave",
+    "display": "Display",
+    "interruptions": "Interruptions",
+    "lessMotion": "Less motion",
+    "dates": "Dates",
+    "dateLong": "February 3",
+    "dateShort": "2/3",
+    "underlines": "Glossary underlines",
+    "underlineAgain": "Underline them again",
+    "saveNow": "Save now",
+    "done": "Done",
     "version": "Version",
     "fullScreen": "Full screen",
     "devMode": "Dev mode",
     "quitToTitle": "Quit to title",
     "colorBlind": "Color-blind colors",
-    "sceneStop": "Scenes that may stop the day",
     "sceneGroups": {
       "political": "Politics",
-      "personal": "People close to you",
+      "personal": "People close to me",
       "bill": "Bills",
       "money": "Money"
     }

@@ -76,6 +76,8 @@ import {
   timeWords,
   moneyWords,
   MONTH_NAMES,
+  numericDatesOn,
+  setNumericDates,
 } from "../english/plain-words.mjs";
 /** A government's sum in a readable unit ("$5.2 trillion", "$48,300"). */
 const roundedMoney = (minor) => moneyWords(minor, { rounded: true });
@@ -112,9 +114,6 @@ import {
   departmentRow,
   journalScreen,
   rowsBeside,
-  settingRow,
-  quitButton,
-  optionsBoard,
   patchNotesScreen,
   seatNumbers,
   voteRows,
@@ -123,6 +122,12 @@ import {
   rosterSide,
 } from "./ui/strips.mjs";
 import { savesScreen } from "./ui/saves-screen.mjs";
+import { optionsScreen } from "./ui/options-screen.mjs";
+import {
+  lessMotionOn,
+  setLessMotion,
+  restoreLessMotion,
+} from "./ui/motion-setting.mjs";
 import { playAsList, playAsDetail } from "./ui/play-as.mjs";
 import { campaignParts as campaignPartsIn } from "./ui/campaign-screen.mjs";
 import { seatRows as seatRowsIn } from "./ui/seat-screen.mjs";
@@ -4799,114 +4804,151 @@ const sheets = {
     });
   },
   /**
-   * Options as the Nov 8 front mock draws it (fr-options): a strip for Seeing (Full screen
-   * as On and Off toggles), a strip for Leave (Quit to title) and a strip for Dev mode, lit
-   * toggles and never checkboxes, and a strip for which scenes may stop the day (the
-   * director's own record, by group). Color-blind colors are one global setting
-   * (palette-setting.mjs). Save now is in the mock but is not a setting the game keeps yet,
-   * so it is not drawn.
+   * Options (ui/options-screen.mjs): how the game looks and reads, then, in a life, which
+   * scenes may stop the day, the Guide's underlines, Save now and Quit to title. Color-blind
+   * colors and less motion are each one global setting.
    */
   async options() {
     await controlsReady;
     const labels = controls.options;
-    const toggle = (spec) => onOffToggle({ ...spec, labels });
-    const seeing = document.fullscreenEnabled
-      ? [
-          settingRow(
-            labels.fullScreen,
-            toggle({
-              attr: "full",
-              testid: "options-fullscreen",
-              on: () => Boolean(document.fullscreenElement),
-              set: async (wanted) => {
-                try {
-                  if (wanted)
-                    await document.documentElement.requestFullscreen();
-                  else if (document.fullscreenElement)
-                    await document.exitFullscreen();
-                } catch {
-                  // The browser refused; the toggle shows the state it is in.
-                }
-              },
-            }),
-          ),
-        ]
-      : [];
-    seeing.push(
-      settingRow(
-        labels.colorBlind,
-        toggle({
-          attr: "palette",
-          testid: "options-color-blind",
-          on: colorBlindOn,
-          set: setColorBlind,
-        }),
-      ),
-    );
-    // Which kinds of scene may stop the day: the director's own record of the
-    // player's setting (/api/scene-filter), one On/Off per group of kinds.
-    const filter = me
-      ? await api(`/api/scene-filter?id=${encodeURIComponent(me.id)}`)
-      : null;
-    const groups = new Map();
-    for (const [kind, group] of Object.entries(filter?.groups ?? {}))
-      if (group && labels.sceneGroups[group])
-        groups.set(group, [...(groups.get(group) ?? []), kind]);
-    let allowed = new Set(filter?.allowed ?? filter?.kinds ?? []);
-    const stopping = filter
-      ? [...groups].map(([group, kinds]) =>
-          settingRow(
-            labels.sceneGroups[group],
-            toggle({
-              attr: "stop",
-              testid: `options-stop-${group}`,
-              on: () => kinds.every((kind) => allowed.has(kind)),
-              set: async (wanted) => {
-                for (const kind of kinds) {
-                  if (wanted) allowed.add(kind);
-                  else allowed.delete(kind);
-                }
-                const every = allowed.size === filter.kinds.length;
-                const saved = await post(
-                  `/api/scene-filter?id=${encodeURIComponent(me.id)}&kinds=${every ? "all" : [...allowed].join(",")}`,
-                );
-                allowed = new Set(saved.allowed ?? saved.kinds);
-              },
-            }),
-          ),
-        )
-      : [];
-    return [
-      optionsBoard({
-        columns: [
-          [
-            ...(seeing.length ? [{ title: labels.seeing, rows: seeing }] : []),
-            {
-              title: labels.leave,
-              rows: [
-                quitButton(labels.quitToTitle, () => window.location.reload()),
-              ],
-            },
-          ],
-          ...(stopping.length
-            ? [[{ title: labels.sceneStop, rows: stopping }]]
-            : []),
-          [
-            {
-              title: labels.devMode,
-              rows: [
-                toggle({
-                  attr: "dev",
-                  testid: "options-dev-mode",
-                  on: devModeOn,
-                  set: setDevMode,
-                }),
-              ],
-            },
-          ],
-        ],
+    const inLife = $("front").hidden && Boolean(me);
+    const row = (label, spec, words = labels) => ({
+      label,
+      control: onOffToggle({ ...spec, labels: words }),
+    });
+    const display = [
+      row(labels.colorBlind, {
+        attr: "palette",
+        testid: "options-color-blind",
+        on: colorBlindOn,
+        set: setColorBlind,
       }),
     ];
+    if (document.fullscreenEnabled)
+      display.push(
+        row(labels.fullScreen, {
+          attr: "full",
+          testid: "options-fullscreen",
+          on: () => Boolean(document.fullscreenElement),
+          set: async (wanted) => {
+            try {
+              if (wanted) await document.documentElement.requestFullscreen();
+              else if (document.fullscreenElement)
+                await document.exitFullscreen();
+            } catch {
+              // The browser refused; the toggle shows the state it is in.
+            }
+          },
+        }),
+      );
+    display.push(
+      row(labels.lessMotion, {
+        attr: "motion",
+        testid: "options-less-motion",
+        on: lessMotionOn,
+        set: setLessMotion,
+      }),
+    );
+    const dates = row(
+      labels.dates,
+      {
+        attr: "dates",
+        testid: "options-dates",
+        on: () => !numericDatesOn(),
+        set: async (long) => {
+          await setDateStyle(!long);
+          if (inLife) await refresh();
+        },
+      },
+      { on: labels.dateLong, off: labels.dateShort },
+    );
+    const devMode = row(labels.devMode, {
+      attr: "dev",
+      testid: "options-dev-mode",
+      on: devModeOn,
+      set: setDevMode,
+    });
+    const action = (text, testid, onclick, lit) => {
+      const node = makeButton({
+        className: lit ? "action primary" : "action",
+        textContent: text,
+        onclick,
+      });
+      node.dataset.testid = testid;
+      return node;
+    };
+    const done = action(labels.done, "options-done", closeSheet, true);
+    if (!inLife)
+      return optionsScreen({
+        panels: [{ rows: display }, { rows: [dates, devMode] }],
+        done,
+      });
+    // Which kinds of scene may stop the day: the director's own record of the
+    // player's setting (/api/scene-filter), one On/Off per group of kinds.
+    const filter = await api(
+      `/api/scene-filter?id=${encodeURIComponent(me.id)}`,
+    );
+    const groups = new Map();
+    for (const [kind, group] of Object.entries(filter.groups ?? {}))
+      if (group && labels.sceneGroups[group])
+        groups.set(group, [...(groups.get(group) ?? []), kind]);
+    let allowed = new Set(filter.allowed ?? filter.kinds ?? []);
+    // The drawn order: the order the words are listed in.
+    const order = Object.keys(labels.sceneGroups).filter((g) => groups.has(g));
+    const stopping = order
+      .map((g) => [g, groups.get(g)])
+      .map(([group, kinds]) =>
+        row(labels.sceneGroups[group], {
+          attr: "stop",
+          testid: `options-stop-${group}`,
+          on: () => kinds.every((kind) => allowed.has(kind)),
+          set: async (wanted) => {
+            for (const kind of kinds) {
+              if (wanted) allowed.add(kind);
+              else allowed.delete(kind);
+            }
+            const every = allowed.size === filter.kinds.length;
+            const saved = await post(
+              `/api/scene-filter?id=${encodeURIComponent(me.id)}&kinds=${every ? "all" : [...allowed].join(",")}`,
+            );
+            allowed = new Set(saved.allowed ?? saved.kinds);
+          },
+        }),
+      );
+    const saveNow = action(labels.saveNow, "options-save-now", async () => {
+      saveNow.disabled = true;
+      try {
+        await post("/api/saves/now");
+      } finally {
+        saveNow.disabled = false;
+      }
+    });
+    return optionsScreen({
+      panels: [
+        { title: labels.display, rows: [...display, dates] },
+        { title: labels.interruptions, rows: stopping },
+        { rows: [devMode] },
+        {
+          rows: [
+            {
+              label: labels.underlines,
+              control: action(
+                labels.underlineAgain,
+                "options-underline",
+                resetLearned,
+              ),
+            },
+          ],
+        },
+      ],
+      buttons: [
+        saveNow,
+        action(labels.quitToTitle, "quit-to-title", () =>
+          window.location.reload(),
+        ),
+      ],
+      done,
+    });
   },
   async travel() {
     const [places, government] = await Promise.all([
@@ -6976,6 +7018,7 @@ function rotateTitle(scenes, seconds) {
   // painting it opened on (owner, Oct 28: "the double background jump").
   const onTitleMenu = () => !$("front").hidden && !$("front-main").hidden;
   setInterval(() => {
+    if (lessMotionOn()) return;
     if (!onTitleMenu()) return;
     at = (at + 1) % scenes.length;
     next.src = scenes[at].backdrop.url;
@@ -7002,6 +7045,27 @@ function rotateTitle(scenes, seconds) {
     };
   }, seconds * 1000);
 }
+/** Options' date style: kept in the browser and told to the server, which words dates too. */
+const DATES_KEY = "ocd-numeric-dates";
+async function setDateStyle(numeric) {
+  setNumericDates(numeric);
+  try {
+    localStorage.setItem(DATES_KEY, numeric ? "1" : "0");
+  } catch {
+    /* private window: the setting lasts until the page closes */
+  }
+  await post(`/api/date-style?numeric=${numeric ? 1 : 0}`);
+}
+function restoreDateStyle() {
+  let numeric = false;
+  try {
+    numeric = localStorage.getItem(DATES_KEY) === "1";
+  } catch {
+    // Without storage the long dates stand.
+  }
+  return setDateStyle(numeric);
+}
+
 /** The title from the server: its painting, the life to continue and every saved life. */
 async function refreshTitle() {
   const title = await api("/api/title");
@@ -7036,7 +7100,8 @@ async function refreshTitle() {
     ),
   );
 }
-void refreshTitle();
+restoreLessMotion();
+void restoreDateStyle().then(refreshTitle);
 /**
  * A saved life not in play is loaded first, behind the loading card: the
  * server replays its requests (POST /api/load), then it opens as Continue does.

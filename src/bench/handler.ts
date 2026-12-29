@@ -55,6 +55,7 @@ import {
 import { gameStartDate } from "../core2/game-start";
 import { personCard, servingOffices } from "./card";
 import { openingFrames } from "./opening";
+import { setNumericDates } from "../english/plain-words.mjs";
 import { backdropFor, faceOf, scenePlace } from "./scene";
 import { TITLE_ROTATE_SECONDS, titleRotation } from "./title";
 
@@ -344,6 +345,15 @@ const ROUTES: readonly Route[] = [
   },
   {
     match: ({ request, url }) =>
+      request.method === "POST" && url.pathname === "/api/date-style",
+    run: async ({ url, send }) => {
+      // Options: how this player reads a date. The server words dates too.
+      setNumericDates(url.searchParams.get("numeric") === "1");
+      send(200, { numeric: url.searchParams.get("numeric") === "1" });
+    },
+  },
+  {
+    match: ({ request, url }) =>
       request.method === "POST" && url.pathname === "/api/saves/now",
     run: async ({ send }) => {
       if (!saveLifeNow()) throw new Error("No life is open to save.");
@@ -576,6 +586,7 @@ const UNRECORDED = new Set([
   "/api/devmode",
   "/api/saves/now",
   "/api/saves/delete",
+  "/api/date-style",
 ]);
 
 /**

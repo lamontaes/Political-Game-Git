@@ -7306,3 +7306,69 @@ body.color-blind .meeting-member.vote-abstain {
 .saves-foot .action {
   min-width: 284px;
 }
+
+/* ---- Options (ui/options-screen.mjs) ---- */
+#game #sheet.options-sheet:has(.options-page) {
+  width: min(1312px, calc(var(--vw) - 2 * var(--gutter)));
+  max-width: none;
+  min-width: 0;
+  padding: 30px 24px 22px;
+}
+.options-page {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 8px;
+}
+.options-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 16px 20px;
+  border-radius: 4px;
+  background: rgba(214, 190, 140, 0.09);
+}
+.options-panel h3 {
+  margin: 0;
+  font: 700 22px var(--ui);
+  color: var(--cream);
+}
+.options-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 38px;
+  font: 600 19px var(--ui);
+  color: var(--cream);
+}
+.options-foot {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 20px;
+  margin-top: 16px;
+}
+.options-foot .action {
+  min-width: 284px;
+}
+.options-gap {
+  flex: 1;
+}
+body.less-motion *,
+body.less-motion *::before,
+body.less-motion *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+/* One line each, and the choice not taken keeps a faint box, as drawn. */
+.options-row .tab-rail {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  gap: 6px;
+}
+#sheet .options-row .tab:not(.on) {
+  background: rgba(214, 190, 140, 0.16);
+}

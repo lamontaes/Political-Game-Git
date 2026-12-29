@@ -7,7 +7,6 @@
 import { el } from "./dom.mjs";
 import { rosterScreen } from "./roster-screen.mjs";
 import { partyClass as partyClassOf } from "./map.mjs";
-import { makeButton } from "./button.mjs";
 import { face as drawFace } from "./face.mjs";
 
 /**
@@ -335,29 +334,6 @@ export function settingRow(label, control) {
     el("span", { className: "setting-label", textContent: label }),
     control,
   );
-}
-
-/** The options board: columns of strips, each { title, rows } with its controls in order. */
-export function optionsBoard({ columns }) {
-  return stripBoard({
-    columns: columns.map((sections, column) =>
-      sections.map((section, at) =>
-        stripSection(
-          Math.min(column + at + 1, 5),
-          section.title,
-          ...section.rows,
-        ),
-      ),
-    ),
-  });
-}
-
-/** The Quit to title button, alone on its row. */
-export function quitButton(label, onQuit) {
-  const button = makeButton({ className: "action", textContent: label });
-  button.dataset.testid = "quit-to-title";
-  button.addEventListener("click", onQuit);
-  return el("div", { className: "acts" }, button);
 }
 
 /**
