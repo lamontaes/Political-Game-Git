@@ -7873,6 +7873,7 @@ body.less-motion *::after {
 }
 .life-page {
   grid-template-columns: 228px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
 }
 .life-stretches {
   display: flex;
@@ -7932,6 +7933,9 @@ body.less-motion *::after {
 .life-rows .dotrows {
   columns: 2;
   column-gap: 40px;
+}
+.life-rows .dotlabel {
+  white-space: nowrap;
 }
 .life-rows .dotrow {
   break-inside: avoid;
