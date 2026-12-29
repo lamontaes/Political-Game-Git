@@ -577,6 +577,33 @@ ol {
 :is(#here, #talk-strip) .busts-row {
   padding: 0;
 }
+/* Captions grow down from level faces. The corner shares the panel art,
+   but only the speaker on the talk box gets the brass light. */
+#here .busts-row {
+  align-items: flex-start;
+}
+#here .busts-more {
+  align-self: center;
+}
+#here .bust-strip::before {
+  inset: -2.5px;
+  backdrop-filter: grayscale(1);
+  -webkit-backdrop-filter: grayscale(1);
+}
+#here .busts-name {
+  color: var(--text);
+}
+#here .busts-role {
+  color: var(--muted);
+}
+#here .busts-person[role="button"]:is(:hover, :focus-visible) .busts-face {
+  filter: brightness(1.12) drop-shadow(0 0 8px rgba(255, 255, 255, 0.7));
+}
+#here .busts-person[role="button"]:is(:hover, :focus-visible) .busts-name {
+  color: var(--c-white);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
 /* A cell a bust and its gap wide: a long name wraps under its bust and never runs into
    the next one's (owner, Dec 1 sitting, S20). */
 #here .bust-strip .busts-person {
