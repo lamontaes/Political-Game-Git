@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
 import { playOpening } from "../../support/start-life.mjs";
+import { openCard, openPeople } from "../../support/people-map.mjs";
 const SHOTS = process.env.SHOTS_DIR;
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 const browser = await chromium.launch({
@@ -109,17 +110,9 @@ try {
       await check(`sheet ${tab} · ${sub}`);
     }
   }
-  // A person card, shown on the People screen: the card for someone who is not the player.
-  await page
-    .locator('#rings [data-tab="people"]')
-    .first()
-    .evaluate((e) => e.click());
-  await page.waitForTimeout(800);
-  await page.locator(".roster-screen.people .roster-row").first().click();
-  await page
-    .locator(".roster-screen.people .roster-page .strip-screen")
-    .waitFor();
-  await page.waitForTimeout(800);
+  // A person card, opened from the People map: the card for someone who is not the player.
+  await openPeople(page);
+  await openCard(page, 0);
   await check("person card");
   assert.deepEqual(errors, [], "page errors");
   assert.deepEqual(found, [], "Continue or Back on a menu");

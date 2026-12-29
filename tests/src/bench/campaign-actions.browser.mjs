@@ -129,7 +129,27 @@ try {
       { timeout: 60000 },
     );
     await go.click();
-    const body = await (await day).json().catch(() => ({}));
+    let picked;
+    if (name === "calls") {
+      picked = await page
+        .locator('.phone-who .roster-row[aria-pressed="true"]')
+        .getAttribute("data-key");
+      assert.ok(picked);
+      await page.locator('[data-testid="phone-who-call"]').click();
+      await page.locator("#talk-choices button.reply").first().click();
+    }
+    const response = await day;
+    assert.equal(response.status(), 200);
+    const body = await response.json();
+    if (name === "calls") {
+      const query = new URL(response.url()).searchParams;
+      assert.equal(query.get("oneCall"), "1");
+      assert.equal(query.get("personId"), picked);
+      if (!body.paused && body.kind) {
+        assert.equal(body.calls.length, 1);
+        assert.equal(body.calls[0].personId, picked);
+      }
+    }
     console.log(name, JSON.stringify(body).slice(0, 500));
     await page.waitForTimeout(600);
     if (shots)

@@ -70,21 +70,35 @@ try {
   // Every law row on every page of every subject, by its name and the law now in force.
   const cards = new Map();
   await eachSubject(page, async () => {
-    {
+    // A long subject turns its pages with a button; read every page once.
+    const seen = new Set();
+    for (;;) {
+      const fresh = [];
       for (const row of await page
         .locator("#sheet-body .issues-laws .roster-row")
         .all()) {
+        const series = await row.getAttribute("data-series");
+        if (seen.has(series)) continue;
+        seen.add(series);
+        fresh.push(series);
         const name = await row.locator("b").innerText();
+        const value = (await row.locator("span").count())
+          ? await row.locator("span").innerText()
+          : "";
         await row.click();
+        await page.locator("#sheet-body .issues-laws .issue-open").click();
         await page.waitForTimeout(60);
         // The law's page says who sets it: the card's text is its name, value and page.
         cards.set(
           name.toLowerCase(),
-          `${(await row.locator("span").count()) ? await row.locator("span").innerText() : ""} ${await page
+          `${value} ${await page
             .locator("#sheet-body .issues-laws .roster-page")
             .innerText()}`,
         );
       }
+      const more = page.locator("#sheet-body .issues-laws .issue-more");
+      if (!fresh.length || !(await more.count())) return;
+      await more.click();
     }
   });
   assert.ok(cards.size >= 3, "Issues shows no laws");

@@ -1,0 +1,264 @@
+/* global URLSearchParams */
+import { el } from "./dom.mjs";
+import { face } from "./face.mjs";
+import { makeButton } from "./button.mjs";
+import { pickRow, pickHead } from "./list-row.mjs";
+import { tallyOf } from "./meeting-item.mjs";
+import { dateWords, timeWords } from "../../english/plain-words.mjs";
+
+const box = (className, ...nodes) =>
+  el("div", { className }, ...nodes.filter(Boolean));
+const btn = (textContent, onclick, className = "action") =>
+  makeButton({ textContent, onclick, className });
+const join = (...a) => a.filter(Boolean).join(" · ");
+const open = (i) => !i.takenUp && i.status === "drafted";
+
+export function councilScreen(
+  ctx,
+  scene,
+  selected,
+  choose,
+  act,
+  read,
+  visit,
+  after,
+) {
+  const { controls: c, $ } = ctx,
+    w = c.meeting,
+    s = c.billStage;
+  const { items, members = [], people = [] } = scene;
+  const aside = scene.agendaReply ?? scene.firstAgenda;
+  const item =
+    items.find((i) => i.billId === (selected ?? aside?.billId)) ??
+    items.find(open) ??
+    items[0];
+
+  const status = (i, withState = true) => {
+    const state = c.floor.status[i.status],
+      n = tallyOf(i.votes);
+    if (!i.votes.length) return open(i) ? "" : state;
+    return join(
+      withState && state,
+      ...["yes", "no", "abstain"]
+        .filter((k) => k !== "abstain" || n[k])
+        .map((k) => w[k] + " " + n[k]),
+    );
+  };
+
+  const agenda = box("panel pick-list cm-list", pickHead(c.calendar.today));
+  for (const i of items) {
+    const active = i === item;
+    const row = pickRow({
+      label: i.title || i.number,
+      aside: status(i) || (active ? c.bill.open : ""),
+    });
+    row.setAttribute("aria-pressed", String(active));
+    row.onclick = () => (active ? read(i.billId) : choose(i.billId));
+    agenda.append(row);
+  }
+  if (!item) agenda.append(w.emptyAgenda);
+
+  const rail = box("panel cm-rail"),
+    main = box("cm-main");
+  const page = box(
+    "council",
+    box(
+      "cm-left",
+      box(
+        "panel cm-clock",
+        el("b", {}, scene.title),
+        join(dateWords(scene.date), timeWords(scene.startMinute)),
+      ),
+      agenda,
+    ),
+    rail,
+    box("panel cm-base"),
+    main,
+  );
+
+  const billId = item?.billId,
+    votes = item?.votes ?? [],
+    roll = votes.length > 0;
+  const send = (route, fields) =>
+    act(
+      "/api/meeting/" +
+        route +
+        "?" +
+        new URLSearchParams({ meetingId: scene.id, billId, ...fields }),
+      billId,
+    );
+  const person = (m) =>
+    people.find((p) => p.personId === m.key.replace(/^official:/, ""));
+  const seat = (m, label) => {
+    const p = person(m);
+    const body = [
+      m.face && face(m.face, { shape: "bust-small" }),
+      el("b", {}, m.name),
+      box("cm-small", label),
+    ].filter(Boolean);
+    return p
+      ? makeButton({ className: "cm-member", onclick: () => visit(p) }, ...body)
+      : box("cm-member", ...body);
+  };
+
+  const positions = box("cm-people"),
+    estimate = box("cm-small");
+  function stated(stage) {
+    const sides = new Map(stage?.told?.map((t) => [t.memberId, t.side]));
+    positions.replaceChildren(
+      ...members.map((m) => {
+        const side = sides.get(m.key);
+        return seat(
+          m,
+          m.you
+            ? c.results.you
+            : stage
+              ? ({ for: s.toldFor, against: s.toldAgainst, open: s.toldOpen }[
+                  side
+                ] ?? c.whereIStand.silent)
+              : person(m)?.role,
+        );
+      }),
+    );
+    if (scene.seated && stage?.aide?.heard > 0)
+      estimate.textContent = join(
+        s["aide-" + stage.aide.outlook],
+        s.aideCaveat,
+      );
+  }
+  stated();
+  if (!item) {
+    rail.append(positions);
+    return page;
+  }
+
+  const ask = btn(s.told, async () => {
+    ask.disabled = true;
+    try {
+      const data = await ctx.api(
+        "/api/bill/stage?billId=" + encodeURIComponent(billId),
+      );
+      if (
+        !page.isConnected ||
+        $("meeting").hidden ||
+        $("meeting-adjourn").disabled
+      )
+        return;
+      if (
+        data?.id !== billId ||
+        data.status !== item.status ||
+        !Array.isArray(data.told)
+      )
+        throw Error();
+      stated(data);
+      ask.replaceWith(el("b", {}, s.told));
+    } catch {
+      if (page.isConnected && !$("meeting-adjourn").disabled)
+        ask.disabled = false;
+    }
+  });
+  rail.hidden =
+    roll &&
+    members.every((m) =>
+      votes.some(
+        (v) =>
+          v.memberKey === m.key &&
+          ["yes", "no", "abstain", "absent"].includes(v.vote),
+      ),
+    );
+  rail.append(
+    box("meeting-acts", open(item) ? ask : null, estimate),
+    positions,
+  );
+
+  const head = box(
+    "cm-small",
+    join(item.number, item.sponsor),
+    btn(c.bill.open, () => read(billId)),
+  );
+  const pane = box("cm-pane", head);
+  const actions = box("meeting-acts");
+  const member =
+    aside?.billId === billId && members.find((m) => m.key === aside.personId);
+  if (member) {
+    main.append(box("cm-speaker", seat(member, person(member)?.role)));
+    pane.append(
+      box("speech", aside.opening ?? aside.text),
+      box(
+        "replies",
+        ...(aside.choices ?? []).map(({ choice, text }) =>
+          btn(
+            text || $("talk-silent").textContent.trim(),
+            () => send("first", { personId: member.key, choice }),
+            "reply",
+          ),
+        ),
+      ),
+    );
+  } else if (roll || !open(item)) {
+    const next = items.find(open);
+    main.append(
+      box(
+        "cm-result",
+        c.floor.status[item.status],
+        roll && box("cm-small", status(item, false)),
+        next &&
+          btn(c.time.continue, () => choose(next.billId), "action primary"),
+      ),
+    );
+  }
+  if (roll) {
+    const groups = box("cm-groups");
+    for (const k of ["yes", "no", "abstain", "absent"]) {
+      const cast = votes.filter((v) => v.vote === k);
+      if (cast.length)
+        groups.append(
+          box(
+            "cm-side",
+            el("b", {}, k === "absent" ? c.billPage.notVoting : w[k]),
+            box(
+              "cm-people",
+              ...cast.map((v) =>
+                seat(
+                  members.find((m) => m.key === v.memberKey) ?? {
+                    key: v.memberKey,
+                    name: v.name,
+                  },
+                ),
+              ),
+            ),
+          ),
+        );
+    }
+    pane.append(groups);
+  }
+  for (const side of [true, false]) {
+    const names = item.remarks
+      .filter((r) => r.position > 0 === side)
+      .map((r) => r.name);
+    if (names.length)
+      pane.append(
+        box(
+          "meeting-remarks",
+          join(side ? w.spokeFor : w.spokeAgainst, names.join(", ")),
+        ),
+      );
+  }
+  for (const m of members)
+    if (item.talkAfter?.includes(m.key))
+      actions.append(btn(m.name, () => after(m.key, billId)));
+  if (open(item)) {
+    if (scene.seated)
+      for (const vote of ["yes", "no", "abstain", "own"])
+        actions.append(btn(w[vote], () => send("item", { vote })));
+    for (const position of ["for", "against"])
+      actions.append(
+        btn(position === "for" ? w.speakFor : w.speakAgainst, () =>
+          send("speak", { position }),
+        ),
+      );
+  }
+  pane.append(actions);
+  main.append(pane);
+  return page;
+}

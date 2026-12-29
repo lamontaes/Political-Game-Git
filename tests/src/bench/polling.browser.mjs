@@ -6,6 +6,7 @@
 // Run: BENCH_PORT=3001 [BENCH_SEED=<logged seed>] node --import tsx tests/src/bench/polling.browser.mjs
 // The town is drawn from all 56 places with the repo's drawPlace helper; the
 // run seed is logged, so BENCH_SEED reproduces the same draws.
+import { showDay } from "../../support/calendar-week.mjs";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { drawPlace } from "../../../scripts/core2-year/place.ts";
@@ -317,34 +318,7 @@ try {
     .locator('[data-tab="calendar"]')
     .first()
     .evaluate((e) => e.click());
-  await page
-    .locator(".calendar-heading h3")
-    .waitFor({ timeout: 15000 })
-    .catch(() => {});
-  for (let m = 0; m < 30; m += 1) {
-    const heading = await page
-      .locator(".calendar-heading h3")
-      .innerText()
-      .catch(() => "?");
-    if (heading.includes(targetMonth)) break;
-    await page.getByRole("button", { name: "Next month", exact: true }).click();
-    await page.waitForTimeout(600);
-  }
-  console.log(
-    "Calendar:",
-    await page
-      .locator(".calendar-heading h3")
-      .innerText()
-      .catch(() => "?"),
-  );
-  await page
-    .locator(".month .day")
-    .first()
-    .waitFor({ timeout: 15000 })
-    .catch(() => {});
-  const day3 = page.locator(`.month button.day[data-date="${targetDate}"]`);
-  assert.ok(await day3.count(), "no target day in view");
-  await day3.first().click();
+  assert.ok(await showDay(page, targetDate), "no target day in view");
   await page.waitForTimeout(1000);
   console.log(
     "Clock:",
@@ -357,7 +331,7 @@ try {
     path: "docs/reports/ballot-pages-2026-10-24/calendar-nov.png",
   });
   // Run time forward with the skip control; answer stops until the ballot shows.
-  const skip = page.locator(".calendar-day .go-to-day");
+  const skip = page.locator(".week-row.open .go-to-day");
   console.log("Skip-forward present:", await skip.count());
   if (await skip.count()) {
     await skip.first().click();
@@ -430,68 +404,17 @@ try {
       .first()
       .evaluate((e) => e.click());
     const calendarUp = await page
-      .locator(".calendar-heading h3")
+      .locator(".calendar-board")
       .waitFor({ timeout: 15000 })
       .then(() => true)
       .catch(() => false);
     if (!calendarUp) continue;
-    for (let m = 0; m < 30; m += 1) {
-      const heading = await page
-        .locator(".calendar-heading h3")
-        .innerText()
-        .catch(() => "?");
-      if (heading.includes(targetMonth)) break;
-      const moved = await page
-        .getByRole("button", { name: "Next month", exact: true })
-        .click({ timeout: 5000 })
-        .then(() => true)
-        .catch(() => false);
-      if (!moved) break;
-      await page.waitForTimeout(500);
-    }
-    await page
-      .locator(".month .day")
-      .first()
-      .waitFor({ timeout: 15000 })
-      .catch(() => {});
-    const day3 = page.locator(`.month button.day[data-date="${targetDate}"]`);
-    if (!(await day3.count())) {
-      console.log("No day 3 in view; skipping leg");
+    if (!(await showDay(page, targetDate))) {
+      console.log("The target day is not listed; skipping leg");
       continue;
     }
-    if (
-      !(await day3
-        .first()
-        .isVisible()
-        .catch(() => false))
-    ) {
-      const cover = await day3
-        .first()
-        .evaluate((e) => {
-          const r = e.getBoundingClientRect();
-          const t = document.elementFromPoint(
-            r.x + r.width / 2,
-            r.y + r.height / 2,
-          );
-          return t
-            ? `${t.tagName}#${t.id}.${t.className}`.slice(0, 120)
-            : "none";
-        })
-        .catch(() => "?");
-      console.log("Day 3 hidden; covering element:", cover);
-      await page.screenshot({
-        path: "docs/reports/ballot-pages-2026-10-24/covered.png",
-      });
-      // A scene may be ending: wait it out fully, then retry next leg.
-      await page
-        .locator("#game.cinema")
-        .waitFor({ state: "detached", timeout: 90000 })
-        .catch(() => {});
-      continue;
-    }
-    await day3.first().click();
     await page.waitForTimeout(1000);
-    const skip2 = page.locator(".calendar-day .go-to-day");
+    const skip2 = page.locator(".week-row.open .go-to-day");
     if (await skip2.count()) {
       await skip2.first().click();
       await page.waitForTimeout(4000);

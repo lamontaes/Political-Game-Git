@@ -16,6 +16,8 @@ import { daysBetweenText as daysBetween } from "./kernel/dates";
 import { campaignParameter } from "./campaign-data";
 import {
   CAMPAIGNS_MODULE_ID,
+  CANVASS_MESSAGE_KIND,
+  type MessageRow,
   causeSummariesOf,
   donationAnswer,
   askPlayerForMoney,
@@ -197,6 +199,8 @@ export interface CampaignDayResult {
 
 export interface CampaignDayOptions {
   readonly callMinute?: number;
+  /** For `raise-money`: the one person the player picked to ask. */
+  readonly askPersonId?: string;
   /** For `interview`: which outlet to ask (default: the first with room). */
   readonly outletId?: string;
   /** For `interview`: the player's answers; leave out to answer later with `answerInterview`. */
@@ -304,6 +308,11 @@ function askableFor(api: CoreAPI, campaign: CampaignRow) {
       !giftOf(api, campaign.filingId, id)
     );
   };
+}
+
+/** The people the player can pick to call today: reachable adults who haven't given. */
+export function peopleToCall(api: CoreAPI, filingId: string): string[] {
+  return peopleToAsk(api, campaignFor(api, filingId)).askable;
 }
 
 /** Who the player could ask for money today: reachable adults who haven't given. */
@@ -658,7 +667,7 @@ export function contestStanding(
 export interface CampaignLogEntry {
   readonly date: string;
   readonly act: string;
-  /** People the act reached or asked that day, each once. */
+  /** Distinct named residents plus recorded unnamed doorstep contacts that day. */
   readonly reached: number;
   /** An ask's yes answers (endorsements); absent for an act that reached people. */
   readonly yes?: number;
@@ -726,11 +735,33 @@ export function campaignLog(
     );
     days.set(key, day);
   }
+  const campaignId = campaignFor(api, filingId).id;
+  // Only a retained candidate canvass can assign an unnamed count to this date.
+  // The campaign-wide counter also includes other acts and volunteer shifts.
+  const counted = new Map<string, number>();
+  for (const row of api
+    .moduleState(CAMPAIGNS_MODULE_ID)
+    .table("messages")
+    .query("byContest", [filing.contestId]) as unknown as MessageRow[]) {
+    const n = row.countedWitnesses ?? 0;
+    if (
+      n <= 0 ||
+      row.kind !== CANVASS_MESSAGE_KIND ||
+      row.candidateId !== filing.personId ||
+      !inWindow(row.date) ||
+      !row.id.startsWith(`${CANVASS_MESSAGE_KIND}:${campaignId}:${row.date}:`)
+    )
+      continue;
+    counted.set(row.date, (counted.get(row.date) ?? 0) + n);
+    const key = `${row.date}:door`;
+    if (!days.has(key))
+      days.set(key, { date: row.date, act: "door", voters: new Map() });
+  }
   const entries: CampaignLogEntry[] = [...days.values()].map(
     ({ date, act, voters }) => ({
       date,
       act,
-      reached: voters.size,
+      reached: voters.size + (act === "door" ? (counted.get(date) ?? 0) : 0),
       warmer: [...voters.values()].filter((d) => d > 0).length,
       cooler: [...voters.values()].filter((d) => d < 0).length,
     }),
@@ -754,7 +785,6 @@ export function campaignLog(
       cooler: 0,
     });
   // The polls the campaign paid for: the people the poll reached.
-  const campaignId = campaignFor(api, filingId).id;
   for (const poll of api
     .moduleState(CAMPAIGNS_MODULE_ID)
     .table("polls")
@@ -1098,13 +1128,21 @@ export function takeCampaignDayChoice(
     )
       askPlayerForMoney(api, filingId, playerId);
     const { pool, askable } = peopleToAsk(api, campaign, world);
+    const picked = options.askPersonId;
+    if (picked && !askable.includes(picked))
+      throw new Error("That person cannot be asked today.");
     const asks = Math.min(askable.length, asksPerSession(hours));
     // Walk the list from where the last session stopped (the campaign's own
     // cursor), skipping those who have already given.
     const start = pool.length ? (campaign.askCursor ?? 0) % pool.length : 0;
     const askedIds: string[] = [];
     let steps = 0;
-    for (; steps < pool.length && askedIds.length < asks; steps += 1) {
+    if (picked) askedIds.push(picked);
+    for (
+      ;
+      !picked && steps < pool.length && askedIds.length < asks;
+      steps += 1
+    ) {
       const id = pool[(start + steps) % pool.length]!;
       if (askable.includes(id)) askedIds.push(id);
     }
@@ -1137,7 +1175,10 @@ export function takeCampaignDayChoice(
                 ...answers.map((a) => ({
                   ...a,
                   date,
-                  minute: options.callMinute,
+                  // A sitting with no clock time records none.
+                  ...(options.callMinute === undefined
+                    ? {}
+                    : { minute: options.callMinute }),
                   single: options.callMinute !== undefined,
                   ...(a.givenMinor
                     ? {
@@ -1148,7 +1189,10 @@ export function takeCampaignDayChoice(
               ],
             }
           : {}),
-        askCursor: pool.length ? (start + steps) % pool.length : 0,
+        // A picked call leaves the list's own place where it was.
+        ...(picked
+          ? {}
+          : { askCursor: pool.length ? (start + steps) % pool.length : 0 }),
       } as unknown as ModuleRow);
     return {
       ...base,

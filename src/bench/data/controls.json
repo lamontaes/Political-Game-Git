@@ -630,6 +630,64 @@
     "favor": "A favor",
     "back-their-item": "Back their item"
   },
+  "yourOffice": {
+    "tabs": {
+      "todo": "To do",
+      "staff": "Staff",
+      "record": "My record",
+      "stops": "Stop me for"
+    },
+    "signOrVeto": "Sign or veto",
+    "by": "By {date}",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "signIt": "Sign it",
+    "vetoIt": "Veto it",
+    "readIt": "Read it",
+    "yesCount": "Yes, {n}",
+    "noCount": "No, {n}",
+    "tally": "{yes} to {no}",
+    "from": "From {name}",
+    "openPosition": "Open position",
+    "offerIt": "Offer it",
+    "leaveOpen": "Leave it open",
+    "nominate": "Nominate",
+    "clemency": "Clemency",
+    "letOut": "Let {them} out",
+    "turnDown": "Turn it down",
+    "pleaded": "Pleaded guilty",
+    "sentence": "Sentence",
+    "served": "Served",
+    "fine": "Fine",
+    "getsOut": "Gets out",
+    "years": "{n} years",
+    "months": "{n} months",
+    "executiveOrder": "Executive order",
+    "setAside": "Set it aside",
+    "budgetProposal": "Budget proposal",
+    "openIt": "Open it",
+    "sendIt": "Send it",
+    "comingIn": "Coming in",
+    "goingOut": "Going out",
+    "leftOver": "Left over",
+    "chair": "Committee chair",
+    "otherCommittees": "Other committees",
+    "goThese": "Go to these",
+    "skipThem": "Skip them",
+    "hearIt": "Hear it",
+    "holdIt": "Hold it",
+    "floorVote": "Floor vote",
+    "toldYes": "Told me yes",
+    "toldNo": "Told me no",
+    "voteYes": "Vote yes",
+    "voteNo": "Vote no",
+    "abstain": "Abstain",
+    "owes": "Owes {amount}",
+    "savings": "Savings for {n} months",
+    "hourly": "{amount} an hour",
+    "inCustody": "Family in custody",
+    "outOfTown": "Out of town"
+  },
   "officeScreen": {
     "seat": "Your seat",
     "draft": "Drafts",
@@ -896,15 +954,15 @@
     "continue": "Continue"
   },
   "calendar": {
-    "previousMonth": "Previous month",
-    "nextMonth": "Next month",
     "today": "Today",
+    "later": "Later",
+    "earlierDays": "Earlier days",
+    "laterDays": "Later days",
     "upcoming": "Coming up",
     "advance": "Go to this day",
     "attend": "Attend",
     "attending": "Not going",
     "nothing": "Nothing is on this day.",
-    "weekdays": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
     "key": "What the calendar shows",
     "hide": "Hide these",
     "show": "Show these",
@@ -929,7 +987,8 @@
       "own-election": "Your election",
       "birthday": "Birthday",
       "your-birthday": "Your birthday",
-      "meeting": "Meeting"
+      "meeting": "Meeting",
+      "holiday": "Holiday"
     }
   },
   "officeTold": {
@@ -1063,6 +1122,24 @@
   },
   "who": {
     "age": "Age",
+    "ageBorn": "{age}, born {date}",
+    "nothingYet": "Nothing yet",
+    "startedStage": "Started {stage} school",
+    "myRelation": "My {relation}",
+    "myHousemate": "My housemate",
+    "tabs": {
+      "who": "Who I am",
+      "jobs": "Work and school",
+      "history": "My life"
+    },
+    "stretches": {
+      "all": "All of it",
+      "growing": "Growing up",
+      "school": "School",
+      "work": "Work",
+      "family": "Family",
+      "year": "This year"
+    },
     "born": "Born",
     "home": "Home",
     "householdHome": "Your household's home",
@@ -1081,14 +1158,19 @@
     "townPeople": "Population {n}",
     "townMoves": "{in} moved in, {out} moved out this year"
   },
-  "people": {
-    "title": "My people",
-    "household": "Home",
+  "peopleMap": {
+    "everyone": "Everyone",
+    "home": "Home",
     "family": "Family",
-    "friends": "Friends",
     "work": "Work",
-    "politics": "Town",
-    "other": "Others"
+    "town": "Town",
+    "search": "Search",
+    "myRelation": "my {relation}",
+    "livesWithMe": "lives with me",
+    "onBody": "on the {body}",
+    "worksWithMe": "works with me",
+    "workedWithMe": "worked with me",
+    "livesIn": "lives in {place}"
   },
   "news": {
     "title": "News",
@@ -1097,6 +1179,21 @@
     "followsNone": "You don't follow a paper or a station.",
     "follow": "Follow",
     "unfollow": "Unfollow"
+  },
+  "phoneWho": {
+    "title": "Ask for money",
+    "myRelation": "My {relation}",
+    "never": "Never asked",
+    "declined": "Declined",
+    "amountInMonth": "{amount} in {month}",
+    "gaveMe": {
+      "male": "He gave me",
+      "female": "She gave me",
+      "other": "They gave me"
+    },
+    "lastTalked": "The last time we talked",
+    "call": "Call {name}",
+    "more": "More people"
   },
   "jobs": {
     "work": "Work",
@@ -1137,6 +1234,45 @@
     }
   },
   "politics": {
+    "unitedStates": "United States",
+    "noLaw": "No law",
+    "comingOn": "Coming {date}",
+    "back": "Back",
+    "billsAbout": "Bills about it",
+    "writeBill": "Write a bill",
+    "more": "More",
+    "issueMore": {
+      "fiscal": "More taxes"
+    },
+    "issueSubjects": [
+      "fiscal",
+      "labor-workforce",
+      "justice-public-safety",
+      "government-operations",
+      "health-human-services",
+      "environment-energy",
+      "housing-land-use",
+      "education",
+      "technology-privacy",
+      "transportation-infrastructure",
+      "agriculture-natural-resources",
+      "business-commerce",
+      "civil-family-community"
+    ],
+    "issueGroupAlias": {
+      "labor-commerce": "labor-workforce",
+      "budget": "fiscal",
+      "trade": "business-commerce",
+      "immigration": "justice-public-safety",
+      "justice-rights": "justice-public-safety",
+      "energy-environment": "environment-energy",
+      "health": "health-human-services",
+      "housing": "housing-land-use",
+      "government": "government-operations",
+      "emergencies": "government-operations",
+      "territories-culture": "government-operations",
+      "science-communications": "technology-privacy"
+    },
     "seats": "Seats",
     "members": "Members",
     "whoRuns": "Who runs {name}",
@@ -1247,6 +1383,7 @@
     "noLocalGovernment": "This place has no local government of its own; {state} governs it.",
     "stateFilter": "State",
     "ownState": "Your state",
+    "everythingElse": "Everything else",
     "paidOut": "Paid out",
     "seriesNames": {
       "income-tax": "Income tax rate",
@@ -1322,9 +1459,17 @@
     "rollCallSponsor": "Sponsor",
     "rollCallYes": "Yes ({n})",
     "rollCallNo": "No ({n})",
-    "rollCallOpen": "How they voted"
+    "rollCallOpen": "How they voted",
+    "upcoming": "upcoming",
+    "seeAll": "see all {n}",
+    "anotherState": "another state",
+    "notChosenHere": "not chosen by voters here",
+    "usSenate": "united states senate"
   },
   "results": {
+    "past": "Past",
+    "winner": "Winner",
+    "myBallot": "I voted for {name}",
     "you": "You",
     "yourRace": "Your race",
     "won": "Won",
@@ -1349,7 +1494,19 @@
     "marginBy": "by",
     "points": "points",
     "count": "The count",
-    "nation": "Elsewhere",
+    "nation": "Around the country",
+    "wonBy": "Won by {number}",
+    "aheadBy": "Ahead by {number}",
+    "tied": "Tied",
+    "partyBy": "{party} by {number}",
+    "peopleVoted": "{number} people voted",
+    "placesIn": "{number} of {all} places are in",
+    "place": "Place",
+    "notIn": "Not in yet",
+    "nextPlace": "Next place",
+    "here": "Here with me",
+    "phone": "On the phone",
+    "talkTo": "Talk to {name}",
     "call": "The call"
   },
   "money": {
@@ -1395,6 +1552,20 @@
     "forOffice": "{name} for {office}"
   },
   "localRaces": {
+    "onBallotDay": "On the ballot {day}",
+    "laterRaces": "Later",
+    "eligibility": "Eligibility",
+    "age": "Age",
+    "home": "Home",
+    "signatures": "Signatures",
+    "filing": "Filing",
+    "fileWith": "File with",
+    "file": "File",
+    "pay": "Pay",
+    "perYear": "{amount} a year",
+    "firstSteps": "First steps",
+    "nextEligible": "Next one I can enter",
+    "lookAtIt": "Look at it",
     "title": "On my ballot",
     "unopposed": "Unopposed",
     "noFilers": "No one has filed",
@@ -1468,6 +1639,18 @@
     "since": "{office} since {year}"
   },
   "budgetStrips": {
+    "shortNames": {
+      "schools": "Schools",
+      "police": "Police",
+      "highways": "Roads",
+      "administration": "Administration",
+      "fire": "Fire",
+      "housing": "Housing",
+      "parks": "Parks",
+      "healthAndHospitals": "Health and hospitals",
+      "higherEducation": "Colleges",
+      "corrections": "Prisons"
+    },
     "departments": "Departments",
     "comingIn": "Coming in",
     "goingOut": "Going out",
@@ -1667,7 +1850,6 @@
     "guide": "Guide",
     "handoff": "Continue as",
     "news": "News",
-    "history": "Your life",
     "bills": "Bills",
     "campaign": "Campaign"
   },
@@ -2180,5 +2362,20 @@
     "case": "Casework",
     "speak": "Speech",
     "state-of-the-city": "Yearly address"
+  },
+  "billStart": {
+    "pendingBills": "pending bills",
+    "newBill": "new bill",
+    "currentLawIn": "current law in {place}",
+    "writeBill": "write the bill",
+    "requestedBy": "requested by",
+    "sponsoredBills": "sponsored bills",
+    "withinPower": "within this body's power",
+    "simpleMajority": "simple majority ({needed} of {seats})",
+    "senateCloture": "simple majority to pass; {cloture} of {seats} to end debate",
+    "sectionOne": "1 section",
+    "sectionsMany": "{n} sections",
+    "askedToCarry": "asked to carry",
+    "promised": "promised"
   }
 }

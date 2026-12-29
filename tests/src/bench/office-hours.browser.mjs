@@ -10,6 +10,7 @@
 // finds the office shut: BENCH_SEED=4d50e1f88df997f9 BENCH_PLACE=1009850
 // BENCH_JUMP=2026-05-16 (BENCH_TRACE logs each jump). Run against a fresh bench:
 // node tests/src/bench/office-hours.browser.mjs [screenshot-dir]
+import { showDay } from "../../support/calendar-week.mjs";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 
@@ -139,15 +140,8 @@ try {
   const jump = process.env.BENCH_JUMP;
   for (let tries = 0; jump && tries < 40; tries += 1) {
     await leaveScenes();
-    await page.locator('.ring[data-tab="calendar"]').click();
-    await page.locator("#sheet-body .calendar-month").waitFor();
-    for (
-      let m = 0;
-      m < 24 && !(await page.locator(`[data-date="${jump}"]`).count());
-      m += 1
-    )
-      await page.locator('.calendar-heading [aria-label="Next month"]').click();
-    await page.locator(`[data-date="${jump}"]`).click();
+    await page.locator('.side-button[data-tab="calendar"]').click();
+    assert.ok(await showDay(page, jump), `no row for ${jump}`);
     // No jump offered: the world stands on that day.
     if (!(await page.locator(".go-to-day").count())) {
       await page.getByTestId("sheet-close").click();
@@ -190,7 +184,7 @@ try {
   const clock = async () =>
     (await page.locator("#card-clock").innerText()).replace(/\s+/g, " ").trim();
   const toOffice = async () => {
-    await page.locator('.ring[data-tab="travel"]').click();
+    await page.locator('.side-button[data-tab="travel"]').click();
     if (process.env.BENCH_TRACE) {
       await page.locator(".travel-tile").first().waitFor();
       console.log(

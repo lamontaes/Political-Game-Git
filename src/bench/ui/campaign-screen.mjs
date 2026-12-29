@@ -3,6 +3,7 @@
 import { line } from "./text.mjs";
 import { makeButton } from "./button.mjs";
 import { amountPage, everyonePage } from "./campaign-ask-screen.mjs";
+import { phoneWho } from "./phone-who-screen.mjs";
 import { dotRows } from "./strips.mjs";
 import { campaignRow } from "./campaign-rows.mjs";
 import { personCard } from "./person-card.mjs";
@@ -33,6 +34,16 @@ export async function campaignParts(ctx) {
   const view = ctx.debateView;
   const replying = new Set();
   const answered = new Set();
+  let posting = false;
+  const once = (work) => async () => {
+    if (posting) return;
+    posting = true;
+    try {
+      return await work();
+    } finally {
+      posting = false;
+    }
+  };
   const v = await ctx.api(`/api/campaign?id=${encodeURIComponent(ctx.me.id)}`);
   const parts = [];
   for (const race of v.campaigns) {
@@ -70,20 +81,41 @@ export async function campaignParts(ctx) {
       if (outing === "calls") {
         const choice = outings.find((o) => o.outing === "calls");
         if (!choice?.ask) return;
-        return ctx.phoneScene({
-          filingId: filing.id,
-          ask: choice.ask,
-          dial: (sitting) =>
-            ctx.post(
-              "/api/campaign/day?" +
-                new URLSearchParams({
+        const labels = ctx.controls.phoneWho;
+        const { people } = await ctx.api(
+          `/api/campaign/callees?filingId=${encodeURIComponent(filing.id)}`,
+        );
+        if (!view.owns(part)) return;
+        if (!people.length) return ctx.backToCampaign(filing.id);
+        return ctx.openInsidePage({
+          title: labels.title,
+          back: () => ctx.backToCampaign(filing.id),
+          build: async () =>
+            phoneWho({
+              title: labels.title,
+              people,
+              today: ctx.today(),
+              labels,
+              onCall: (personId) =>
+                ctx.phoneScene({
                   filingId: filing.id,
-                  kind: "raise-money",
-                  oneCall: "1",
-                  ask: String(choice.ask.at),
-                  ...(sitting === undefined ? {} : { sitting }),
+                  ask: choice.ask,
+                  once: true,
+                  dial: (sitting) =>
+                    ctx.post(
+                      "/api/campaign/day?" +
+                        new URLSearchParams({
+                          filingId: filing.id,
+                          kind: "raise-money",
+                          oneCall: "1",
+                          callIndex: String(race.calls?.length ?? 0),
+                          personId,
+                          ask: String(choice.ask.at),
+                          ...(sitting === undefined ? {} : { sitting }),
+                        }),
+                    ),
                 }),
-            ),
+            }),
         });
       }
       const result = await ctx.post(
@@ -145,13 +177,15 @@ export async function campaignParts(ctx) {
       // after Day, so Continue never stands over an empty screen.
       const moment = ctx.storyStop(result.packet);
       // The doors and the calls are seen where they happen, with the people reached.
+      if (outing === "doors" && result.scene && !moment && view.owns(part))
+        void ctx.showDoorReceipt?.(filing.id, ctx.campaignResult);
       if (result.scene || moment) ctx.closeSheet();
       if (result.scene) {
         ctx.setBackdrop(result.scene.backdrop);
         ctx.drawHere(result.scene, (p) => ctx.talkTo(p.personId));
       }
       if (moment) await ctx.showStory(moment.recordId);
-      if (!result.scene && !moment) ctx.backToCampaign(filing.id);
+      if (!result.scene && !moment) return ctx.backToCampaign(filing.id);
     };
     const act = async (kind, extra = {}) => {
       ctx.campaignFrom = filing.id;
@@ -193,7 +227,7 @@ export async function campaignParts(ctx) {
           .map((a) => a.name);
       // It's done where it happens; what came of it shows on the board, over that room.
       if (result.scene) ctx.setBackdrop(result.scene.backdrop);
-      ctx.backToCampaign(filing.id);
+      return ctx.backToCampaign(filing.id);
     };
     const T = ctx.controls.campaignBoard;
     const say = (text, facts) =>
@@ -294,7 +328,7 @@ export async function campaignParts(ctx) {
         takes: takes(choice),
         closed: choice.available ? "" : whyWords(choice) || T.notToday,
         testid: `board-${kind}`,
-        onclick: () => goOut(choice.outing, choice.outletId),
+        onclick: once(() => goOut(choice.outing, choice.outletId)),
       });
     };
     const hours = ({ hours: n }) =>
@@ -307,7 +341,7 @@ export async function campaignParts(ctx) {
         label: ctx.controls.campaignActs[kind],
         takes: counted(n, T.saidYes, T.nobodyYet),
         testid: `board-${kind}`,
-        onclick: () => act(kind),
+        onclick: once(() => act(kind)),
       });
     const buy = ({ kind, takes, needMinor, testid, onclick }) =>
       actButton({
@@ -396,7 +430,7 @@ export async function campaignParts(ctx) {
         }),
         needMinor: prices.pollEachMinor,
         testid: "board-poll",
-        onclick: () => act("poll", { sampleSize: String(pollSample) }),
+        onclick: once(() => act("poll", { sampleSize: String(pollSample) })),
       }),
       // Paid circulators gather the signatures a wider race needs outside the town.
       ...(petition?.outside
@@ -638,6 +672,7 @@ export async function campaignParts(ctx) {
                       .slice()
                       .reverse()
                       .map((c) => ({
+                        date: c.date,
                         label: day(c.date) + " · " + c.name,
                         value: [
                           c.givenMinor
@@ -652,7 +687,8 @@ export async function campaignParts(ctx) {
                           .filter(Boolean)
                           .join(" · "),
                       })),
-                    ...log.map((entry) => ({
+                    ...(log ?? []).map((entry) => ({
+                      date: entry.date,
                       label: day(entry.date),
                       value: [
                         ctx.controls.campaignLog.acts[entry.act] ?? "",
@@ -670,7 +706,7 @@ export async function campaignParts(ctx) {
                         .filter(Boolean)
                         .join(" \u00b7 "),
                     })),
-                  ],
+                  ].sort((a, b) => b.date.localeCompare(a.date)),
                   render: (entry) => dotRows([entry]),
                   // A short window has room for one row fewer.
                   rows: window.matchMedia("(max-height: 760px)").matches

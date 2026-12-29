@@ -43,7 +43,7 @@ export function travelScreen({ entries, labels, onPerson }) {
   });
   function showPeople(people) {
     const list = el("div", { className: "travel-list" });
-    for (const person of people) {
+    for (const person of people.slice(0, 4)) {
       const card = makeButton(
         { className: "travel-person" },
         ...(person.face ? [face(person.face, { shape: "bust-small" })] : []),
@@ -52,7 +52,14 @@ export function travelScreen({ entries, labels, onPerson }) {
       card.addEventListener("click", () => onPerson(person.personId));
       list.append(card);
     }
-    detail.append(el("h3", { textContent: labels.peopleOfInterest }), list);
+    detail.append(
+      el(
+        "div",
+        { className: "travel-people" },
+        el("h3", { textContent: labels.peopleOfInterest }),
+        list,
+      ),
+    );
   }
   async function choose(entry, tile) {
     const mine = ++request;
@@ -60,13 +67,18 @@ export function travelScreen({ entries, labels, onPerson }) {
       other.setAttribute("aria-pressed", String(other === tile));
     preview.replaceChildren(detail);
     detail.replaceChildren(
-      el("div", { className: "travel-hero" }, ...art(entry)),
-      el("h2", { textContent: entry.title }),
+      el(
+        "div",
+        { className: "travel-hero" },
+        ...art(entry),
+        el("h2", { textContent: entry.title }),
+      ),
     );
     const info = (await entry.load?.()) ?? {};
     if (mine !== request) return;
+    const meta = [];
     if (info.minutes > 0)
-      detail.append(
+      meta.push(
         el("div", {
           className: "travel-time",
           textContent: (info.minutes === 1
@@ -76,9 +88,11 @@ export function travelScreen({ entries, labels, onPerson }) {
         }),
       );
     if (info.status)
-      detail.append(
+      meta.push(
         el("div", { className: "travel-status", textContent: info.status }),
       );
+    if (meta.length)
+      detail.append(el("div", { className: "travel-facts" }, ...meta));
     if (info.does?.length) {
       const actions = el(
         "ul",

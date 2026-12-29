@@ -1,6 +1,6 @@
 /* global process, console, document */
-// The You screen has no section that repeats its own Your life tab, in a real browser on the
-// bench (npm run bench) (owner, Nov 23, C15: "My life" repeats the "Your life" tab word for
+// The You screen has no section that repeats its own My life tab, in a real browser on the
+// bench (npm run bench) (owner, Nov 23, C15: "My life" repeats the "My life" tab word for
 // word): none of You's section headings names the life.
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
@@ -26,7 +26,7 @@ try {
   for (const heading of you.headings)
     assert.ok(!/\blife\b/i.test(heading), `You has a heading "${heading}"`);
   console.log(
-    `ok: You has ${you.headings.length} sections, none repeating its Your life tab`,
+    `ok: You has ${you.headings.length} sections, none repeating its My life tab`,
   );
 } finally {
   await browser.close();

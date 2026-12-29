@@ -46,7 +46,7 @@ async function openRace(contestId) {
   await page.waitForFunction(() =>
     document.getElementById("card-name")?.textContent.trim(),
   );
-  const ring = page.locator('.ring[data-tab="politics"]');
+  const ring = page.locator('.side-button[data-tab="politics"]');
   for (let tries = 0; !(await ring.isVisible()) && tries < 80; tries += 1)
     await finishTalk(page);
   await ring.click();

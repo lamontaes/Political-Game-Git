@@ -14,6 +14,7 @@ import { MONTH_NAMES } from "../../english/plain-words.mjs";
  * the percent a year, its years and its first day, in place of a value or steps). Returns the screen's node.
  */
 export function draftCard({
+  selected,
   groups,
   words,
   body,
@@ -544,6 +545,9 @@ export function draftCard({
       list.append(button);
     }
   }
-  choices[0]?.click();
+  (selected == null
+    ? choices[0]
+    : choices.find((b) => b.dataset.value === selected)
+  )?.click();
   return root;
 }

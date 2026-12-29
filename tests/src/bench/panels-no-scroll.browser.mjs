@@ -95,7 +95,7 @@ try {
   await page.locator("#sheet-close").click();
 
   // Travel: nothing scrolls.
-  await page.locator('.ring[data-tab="travel"]').click();
+  await page.locator('.side-button[data-tab="travel"]').click();
   await page.locator(".travel-tile").first().waitFor();
   await page.waitForTimeout(600);
   console.log("Travel lists", await page.locator(".travel-tile").count());
@@ -131,7 +131,7 @@ try {
 
   // Politics reopens on the tab it was left on. Each press waits for its page to be drawn: the
   // server answers one request at a time, so a press made too early waits behind the last.
-  const politics = page.locator('.ring[data-tab="politics"]');
+  const politics = page.locator('.side-button[data-tab="politics"]');
   const onTab = (name) =>
     page.waitForFunction(
       (want) =>

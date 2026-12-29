@@ -235,6 +235,7 @@ export interface CampaignRow {
     minute: number;
     recordId?: string;
     source?: string;
+    declinePart?: 698 | 1114;
     replyAt?: number;
     date: string;
     personId: string;

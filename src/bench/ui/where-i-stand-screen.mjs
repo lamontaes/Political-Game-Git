@@ -92,7 +92,11 @@ export async function whereIStandPage(ctx, { race, aside }) {
       .sort((a, b) => says(b) - says(a))
       .slice(0, RIVAL_COLUMNS);
   };
+  const pages = new Map();
+  const pending = new Set();
+  let leaving = false;
   const page = (area) => {
+    if (pages.has(area.key)) return [pages.get(area.key)];
     const rivals = rivalsFor(area);
     const [mine, ...theirs] = columnNames([race.you, ...rivals]);
     const table = el("div", {
@@ -115,14 +119,24 @@ export async function whereIStandPage(ctx, { race, aside }) {
         });
         node.dataset.testid = `stand-${key}`;
         node.addEventListener("click", async () => {
+          if (leaving || node.disabled) return;
           const next = held.get(stand.question) === position ? 0 : position;
-          await recordStand(ctx.post, filingId, stand.question, next);
-          if (next) held.set(stand.question, next);
-          else held.delete(stand.question);
-          mark();
-          screen.querySelector(
-            `.roster-row[data-key="${area.key}"] span`,
-          ).textContent = picked(area);
+          const sent = recordStand(ctx.post, filingId, stand.question, next);
+          pending.add(sent);
+          for (const b of buttons) b.node.disabled = true;
+          try {
+            await sent;
+            if (next) held.set(stand.question, next);
+            else held.delete(stand.question);
+            mark();
+            const badge = screen.querySelector(
+              `.roster-row[data-key="${area.key}"] span`,
+            );
+            if (badge) badge.textContent = picked(area);
+          } finally {
+            pending.delete(sent);
+            for (const b of buttons) b.node.disabled = false;
+          }
         });
         return { node, position };
       });
@@ -155,6 +169,7 @@ export async function whereIStandPage(ctx, { race, aside }) {
         }),
       );
     }
+    pages.set(area.key, table);
     return [table];
   };
   const screen = el("div", { className: "where-i-stand" });
@@ -179,7 +194,17 @@ export async function whereIStandPage(ctx, { race, aside }) {
   await ctx.openInsidePage({
     title: words.title,
     aside,
-    back: () => ctx.backToCampaign(filingId),
+    back: async () => {
+      if (leaving) return;
+      leaving = true;
+      try {
+        await Promise.allSettled(pending);
+        if (screen.isConnected && !screen.closest("[hidden]"))
+          await ctx.backToCampaign(filingId);
+      } finally {
+        leaving = false;
+      }
+    },
     build: async () => [screen],
   });
 }

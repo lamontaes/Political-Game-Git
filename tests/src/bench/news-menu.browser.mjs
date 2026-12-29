@@ -88,7 +88,7 @@ try {
   };
   const newsCovers = await covered();
   await page.locator("#sheet-close").click();
-  await page.locator('.ring[data-tab="journal"]').click();
+  await page.locator('.side-button[data-tab="journal"]').click();
   await page.locator("#sheet-body").waitFor();
   const journalCovers = await covered();
   assert.deepEqual(
@@ -98,14 +98,14 @@ try {
   );
   await page.locator("#sheet-close").click();
   await page.setViewportSize({ width: 1024, height: 768 });
-  await page.locator('.ring[data-tab="news"]').click();
+  await page.locator('.side-button[data-tab="news"]').click();
   await page.locator(".news-board").waitFor();
   const small = await centers();
   const newsCoversSmall = await topmost(small).then((hits) =>
     hits.filter(([, who]) => who === "sheet").map(([name]) => name),
   );
   await page.locator("#sheet-close").click();
-  await page.locator('.ring[data-tab="journal"]').click();
+  await page.locator('.side-button[data-tab="journal"]').click();
   await page.locator("#sheet-body").waitFor();
   const journalCoversSmall = await topmost(small).then((hits) =>
     hits.filter(([, who]) => who === "sheet").map(([name]) => name),
@@ -119,7 +119,7 @@ try {
     [1024, 768],
   ]) {
     await page.setViewportSize({ width, height });
-    await page.locator('.ring[data-tab="news"]').click();
+    await page.locator('.side-button[data-tab="news"]').click();
     await page.locator(".news-board .tab-rail").waitFor();
     const rows = await page.evaluate(() => {
       const rail = document.querySelector(".news-board .tab-rail");

@@ -41,7 +41,7 @@ try {
     const b = page.locator(sel);
     if (await b.isVisible().catch(() => false)) await b.click().catch(() => {});
   }
-  await page.locator('.ring[data-tab="politics"]').click();
+  await page.locator('.side-button[data-tab="politics"]').click();
   await page.locator("#sheet:not([hidden])").waitFor();
   await page.locator('#sheet-tabs [data-tab="issues"]').click();
   await page.locator("#sheet-body .issues-laws .roster-row").first().waitFor();
@@ -93,16 +93,12 @@ try {
           clickable: e.tagName === "BUTTON",
         })),
         text: body.innerText,
-        subjects: [
-          ...document.querySelectorAll(
-            "#sheet-body .issues-subjects > .roster .roster-row span",
-          ),
-        ].map((n) => Number(n.textContent)),
-        pressedCount: Number(
-          document.querySelector(
-            '#sheet-body .issues-subjects > .roster .roster-row[aria-pressed="true"] span',
-          )?.textContent ?? 0,
-        ),
+        subjects: document.querySelectorAll(
+          "#sheet-body .issues-subjects > .roster .roster-row",
+        ).length,
+        pressed: document.querySelectorAll(
+          '#sheet-body .issues-subjects > .roster .roster-row[aria-pressed="true"]',
+        ).length,
       };
     });
     assert.ok(!seen.scrolls, "the Issues panel scrolls");
@@ -112,16 +108,10 @@ try {
       "a list scrolls though all of it would fit in the window",
     );
     assert.deepEqual(seen.runsOut, [], "a law's value runs out of its row");
-    // The subjects stand in their own column, each with how many laws it
-    // holds, and the one visited is the one pressed (pl-issues).
-    assert.ok(
-      seen.subjects.length >= 2 && seen.subjects.every((n) => n > 0),
-      `the subject column is missing or a subject has no count: ${JSON.stringify(seen.subjects)}`,
-    );
-    assert.ok(
-      seen.pressedCount >= seen.laws.length,
-      `the subject says ${seen.pressedCount} laws and lists ${seen.laws.length}`,
-    );
+    // The subjects stand in their own column and the one visited is the one
+    // pressed (pl-issues); the approved drawing shows no count beside them.
+    assert.ok(seen.subjects >= 2, "the subject column is missing");
+    assert.equal(seen.pressed, 1, "no one subject is pressed");
     assert.ok(seen.laws.length, "a subject with no laws");
     for (const { series } of seen.laws) {
       await page
@@ -133,6 +123,12 @@ try {
         .locator(
           `#sheet-body .issues-laws .roster-page[data-key="${series}"] .roster-title`,
         )
+        .waitFor();
+      // The law's whole record opens from its title.
+      await page.locator("#sheet-body .issues-laws .issue-open").click();
+      await page
+        .locator("#sheet-body .issues-laws .issue-record .sec")
+        .first()
         .waitFor();
       for (const day of await page.evaluate(emptyDated))
         empties.push(`${series}: ${day}`);
@@ -171,6 +167,11 @@ try {
     .locator(
       `#sheet-body .issues-laws .roster-page[data-key="${pick.series}"] .roster-title`,
     )
+    .waitFor();
+  await page.locator("#sheet-body .issues-laws .issue-open").click();
+  await page
+    .locator("#sheet-body .issues-laws .issue-record .sec")
+    .first()
     .waitFor();
   const law = await page.evaluate(() => ({
     name: document

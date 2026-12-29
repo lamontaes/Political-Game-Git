@@ -6,14 +6,15 @@ import { budgetView, setPriority } from "../budget";
 import { lawChanges } from "../changes";
 import { lawDid } from "../law-did";
 import { economyView, worldPanels } from "../economy";
-import { calendarItems, filingNotices } from "../calendar";
+import { filingNotices } from "../calendar";
+import { calendarWeek } from "../calendar-week";
 import {
   politicsStates,
   stateLegislators,
   localRaces,
   governmentView,
 } from "../government";
-import { governmentBodies } from "../government-bodies";
+import { governmentBodies, voteRollCall } from "../government-bodies";
 import type { Route } from "../session-state";
 import { requireCore, state } from "../session-state";
 
@@ -107,10 +108,7 @@ export const governmentRoutes: readonly Route[] = [
     match: ({ request, url }) =>
       request.method === "GET" && url.pathname === "/api/calendar",
     run: async ({ url, send }) => {
-      send(200, {
-        date: requireCore().date,
-        items: calendarItems(requireCore(), url.searchParams.get("id") ?? ""),
-      });
+      send(200, calendarWeek(requireCore(), url.searchParams.get("id") ?? ""));
       return;
     },
   },
@@ -145,6 +143,21 @@ export const governmentRoutes: readonly Route[] = [
     run: async ({ send }) => {
       const core = requireCore();
       send(200, core.playerId ? filingNotices(core, core.playerId) : []);
+      return;
+    },
+  },
+  {
+    match: ({ request, url }) =>
+      request.method === "GET" && url.pathname === "/api/government/roll-call",
+    run: async ({ url, send }) => {
+      send(
+        200,
+        voteRollCall(
+          requireCore(),
+          url.searchParams.get("officeId") ?? "",
+          url.searchParams.get("billId") ?? "",
+        ),
+      );
       return;
     },
   },

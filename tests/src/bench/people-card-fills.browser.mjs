@@ -7,6 +7,12 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { startLife } from "../../support/start-life.mjs";
+import {
+  closeCard,
+  faces,
+  openCard,
+  openPeople,
+} from "../../support/people-map.mjs";
 
 const port = process.env.BENCH_PORT ?? 3000;
 /**
@@ -30,34 +36,20 @@ try {
     fresh: true,
   });
   console.log("Seed:", seed, "Place:", placeName);
-  await page.locator('#rings [data-tab="people"]').evaluate((e) => e.click());
-  await page.locator(".roster-screen.people .roster-page").waitFor();
-  const keys = await page
-    .locator(".roster-screen.people .roster [data-key]")
-    .evaluateAll((rows) => rows.slice(0, 4).map((r) => r.dataset.key));
-  assert.ok(keys.length, "People lists nobody");
+  await openPeople(page);
+  const shown = Math.min(4, await faces(page).count());
+  assert.ok(shown, "People shows nobody");
   const shot = process.argv[2];
-  for (const [at, key] of keys.entries()) {
-    if (at) {
-      await page
-        .locator(`.roster-screen.people .roster [data-key="${key}"]`)
-        .click();
-    }
-    await page
-      .locator(
-        `.roster-screen.people .roster-page[data-key="${key}"] .strip-screen`,
-      )
-      .waitFor();
+  for (let at = 0; at < shown; at += 1) {
+    await openCard(page, at);
     await page.waitForTimeout(600);
     const m = await page.evaluate(() => {
-      const card = document.querySelector(
-        ".roster-screen.people .roster-page .strip-screen",
-      );
+      const card = document.querySelector("#person-facts .strip-screen");
       const box = (n) => n?.getBoundingClientRect();
       const top = box(card).top;
       // Measured to the panel's foot, not the card's: a short card in a tall
       // panel is the hole the owner saw.
-      const page = card.closest(".roster-page");
+      const page = card.closest("#person-facts");
       const bottom =
         box(page).bottom - parseFloat(getComputedStyle(page).paddingBottom);
       const height = bottom - top;
@@ -93,6 +85,7 @@ try {
       m.underSections <= MOST_EMPTY,
       `${m.name}: the sections leave ${Math.round(m.underSections * 100)}% of the card empty`,
     );
+    await closeCard(page);
   }
   assert.deepEqual(errors, []);
   console.log("people card fills: pass");

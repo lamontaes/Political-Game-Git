@@ -335,13 +335,15 @@ export function settingRow(label, control) {
   );
 }
 
-/** The journal: its title, and that nothing is written yet. */
-export function journalScreen(labels) {
+/** Show the saved opening or the empty Journal label. */
+export function journalScreen(labels, opening = null) {
   return [
     stripSection(
       1,
       labels.title,
-      el("p", { className: "intro", textContent: labels.empty }),
+      ...(opening
+        ? opening.split("\n\n").map((textContent) => el("p", { textContent }))
+        : [el("p", { className: "intro", textContent: labels.empty })]),
     ),
   ];
 }

@@ -1,0 +1,128 @@
+import type { CoreState } from "../core2/types";
+import { coreAPI } from "../core2/state";
+import { atLargeGroup, contestOf } from "../core2/modules/elections";
+import { pastElections, townSeats } from "../core2/modules/offices";
+import { ballotOf, placesOf, resultOf } from "../core2/modules/voting";
+import { electionResults } from "./results";
+import { raceTitle } from "./race-words";
+import { officeRoom } from "./government-bodies";
+import { hasBackdrop } from "./backdrop-places";
+import { backdropFor, faceOf } from "./scene";
+
+export function pastRaces(core: CoreState, playerId: string) {
+  const api = coreAPI(core);
+  const seats = townSeats(api);
+  const home = new Map(seats.map(({ seat }) => [seat.id, seat]));
+  const counts = electionResults(core, playerId);
+  const covered = new Set<string>();
+  const history = seats.flatMap(({ seat, office }) =>
+    pastElections(api, seat.id).map((e) => ({
+      ...e,
+      officeId: office.id,
+      district: seat.district,
+      seatId: seat.id,
+    })),
+  );
+  const picture = (room: string | null) =>
+    room && hasBackdrop(room) ? backdropFor(core, room, 720)?.url : null;
+  const played = counts.flatMap((race) => {
+    const contest = contestOf(api, race.contestId);
+    if (!contest || (!home.has(contest.seatId) && !race.mine && !race.ballot))
+      return [];
+    const group = atLargeGroup(api, contest);
+    if (group[0]?.id !== contest.id) return [];
+    for (const seat of group) covered.add(seat.seatId + "@" + race.date);
+    const won = new Set(
+      group.flatMap((seat) => {
+        const result = resultOf(api, seat.id);
+        return race.settled && result?.winnerId
+          ? [result.winnerCandidateId ?? result.winnerId]
+          : [];
+      }),
+    );
+    const names = new Map(
+      race.candidates.filter((c) => c.id !== c.name).map((c) => [c.id, c.name]),
+    );
+    const picked = new Set(
+      group.flatMap((seat) => {
+        const b = ballotOf(api, seat.id, playerId);
+        return b?.voted ? (b.choices ?? (b.choice ? [b.choice] : [])) : [];
+      }),
+    );
+    const room = officeRoom(core, contest.officeId);
+    const places = new Map(
+      placesOf(api, contest.id).map((p) => [p.placeId, p]),
+    );
+    return [
+      {
+        key: race.contestId,
+        title: race.title,
+        date: race.date,
+        image: picture(room),
+        choices: [...picked].flatMap((id) => names.get(id) ?? []),
+        candidates: race.candidates
+          .filter((c) => c.name !== c.id)
+          .map((c) => ({
+            id: c.id,
+            name: c.name,
+            party: c.party,
+            votes: c.votes,
+            won: won.has(c.id),
+            face: room ? faceOf(core, c.id, room) : null,
+          })),
+        places: race.places.map((p) => ({
+          name: p.name,
+          cast: p.cast,
+          votes: places.get(p.id)?.votes,
+        })),
+        ballots: race.electorate,
+        history: history.filter(
+          (e) =>
+            group.some((seat) => seat.seatId === e.seatId) &&
+            e.date < race.date,
+        ),
+      },
+    ];
+  });
+  // Opening terms provide a dated winner and party, with no count of ballots.
+  const earlier = seats.flatMap(({ seat, office, holder }) => {
+    if (!holder?.elected || covered.has(seat.id + "@" + holder.elected.date))
+      return [];
+    const room = officeRoom(core, office.id);
+    return [
+      {
+        key: JSON.stringify([office.id, seat.district, holder.elected.date]),
+        title: raceTitle(office.title, seat.district),
+        date: holder.elected.date,
+        image: picture(room),
+        choices: [],
+        candidates: [
+          {
+            name: holder.identity.givenName + " " + holder.identity.familyName,
+            party: holder.party,
+            won: true,
+            face: room
+              ? faceOf(core, holder.personId ?? holder.id, room)
+              : null,
+          },
+        ],
+        places: [],
+        history: history.filter(
+          (e) => e.seatId === seat.id && e.date < holder.elected!.date,
+        ),
+      },
+    ];
+  });
+  const opening = new Map<string, (typeof earlier)[number]>();
+  for (const record of earlier) {
+    const event = opening.get(record.key);
+    if (!event) opening.set(record.key, record);
+    else {
+      event.candidates.push(...record.candidates);
+      event.history.push(...record.history);
+    }
+  }
+  return [...played, ...opening.values()].sort(
+    (a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title),
+  );
+}

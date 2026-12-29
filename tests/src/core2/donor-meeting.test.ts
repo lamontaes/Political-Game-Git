@@ -62,8 +62,7 @@ const PLACE = {
 const CONTEST_ID = "contest:seat:gus2025:176640:board:0:2026-03-03";
 
 /** The candidate: the town's richest resident old enough to file at the pinned place and seed. */
-const CANDIDATE_ID =
-  "person:press:outlet:newspaper:0:jurisdiction_f125c0ad97490bf9:owner:0";
+const CANDIDATE_ID = "person_0537a03fd3846776";
 /** Shifts of doors a candidate walks first, so the town has heard of them. */
 const SHIFTS = 4;
 

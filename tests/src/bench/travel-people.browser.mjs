@@ -31,7 +31,7 @@ try {
     await page.locator("#returns button:visible").first().click();
     await page.waitForTimeout(800);
   }
-  await page.locator('.ring[data-tab="travel"]').click();
+  await page.locator('.side-button[data-tab="travel"]').click();
   await page.locator(".travel-tile").first().waitFor();
 
   // Open each place: none says why it is listed; the first with people shows a small section
@@ -85,7 +85,7 @@ try {
     console.log(`TRAVEL PEOPLE: ${name} opened a card (${card.slice(0, 40)})`);
     await page.keyboard.press("Escape");
     await page.waitForTimeout(400);
-    await page.locator('.ring[data-tab="travel"]').click();
+    await page.locator('.side-button[data-tab="travel"]').click();
     await page.locator(".travel-tile").first().waitFor();
     checked += 1;
   }

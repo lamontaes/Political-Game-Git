@@ -11,6 +11,7 @@ import officeHours from "./data/office-hours.json" with { type: "json" };
 import { addDays, makeIsoDate, weekdayOf } from "../core2/kernel/dates";
 import {
   filingsInContest,
+  filingDeadlineFor,
   filingOfficeFor,
   filingPartyFor,
   filingSideFor,
@@ -212,6 +213,49 @@ function familiarGreeting(
   };
 }
 
+// O100 A3 is about the end of the day, not a lunch break. Use the
+// recipient's own hours, with the same fallback as the open counter.
+function closingSoon(core: CoreState, clerk: string, at?: CounterOpening) {
+  if (!at || at.date !== core.date) return false;
+  const day = (date: string) => workSpansOf(core, clerk, date);
+  const recorded = Array.from({ length: 14 }, (_, n) =>
+    addDays(makeIsoDate(at.date), n),
+  ).some((date) => day(date)?.length);
+  const spans = recorded ? (day(at.date) ?? []) : assumedSpans(at.date);
+  const remaining = Math.max(...spans.map((s) => s.endMinute)) - at.minuteOfDay;
+  return (
+    remaining > 0 &&
+    remaining <= 10 &&
+    spans.some(
+      (s) => s.startMinute <= at.minuteOfDay && at.minuteOfDay < s.endMinute,
+    )
+  );
+}
+
+function closingGreeting(title: string, last: boolean, tomorrow: boolean) {
+  const line = (n: number) => passage(n, title, 0);
+  const answer = (n: number) => {
+    if (!last) return line(n + 1);
+    // The writer's last-day answers are swaps on the questions.
+    const pick = page.parts
+      .find((p) => p.at === 42)!
+      .talks[0]!.picks.find((p) => p.at === n)!;
+    const swap = pick.bits.find((bit) => "swaps" in bit);
+    if (!swap || !("swaps" in swap) || !swap.swaps)
+      throw Error("Missing closing answer");
+    return swap.swaps[0]!.bits[0]!.say.replace(/^"|"$/g, "");
+  };
+  return {
+    hello: line(44),
+    picks: [45, 47, ...(last || tomorrow ? [49] : []), 51].map((n) => ({
+      at: String(n),
+      text: line(n).replace(/"$/, ""),
+      reply: n < 49 ? line(n + 1) : answer(n),
+    })),
+    silent: line(54),
+  };
+}
+
 export function counterVisit(
   core: CoreState,
   id: string,
@@ -238,7 +282,22 @@ export function counterVisit(
   const person = clerk && core.people.get(clerk.personId);
   // Dessa's O100 A1 and B1. A quiet clerk still owns the visit.
   const voice = person && speakerVoice(core, person.id);
-  const speaks = voice && [6, 7, 9].includes(voice);
+  const closing = person && closingSoon(core, person.id, at);
+  const speaks = closing ? voice === 7 : voice && [6, 7, 9].includes(voice);
+  const late = () => {
+    const deadline = filingDeadlineFor(
+      api,
+      contest,
+      filingSideFor(api, contest, party),
+    );
+    const date = addDays(makeIsoDate(core.date), 1);
+    const next = counterOpening(core, filedWith, { date, minuteOfDay: 0 });
+    return closingGreeting(
+      contest.title,
+      deadline === core.date,
+      date <= deadline && (!next || next.date === date),
+    );
+  };
   const line = (at: number) => passage(at, contest.title);
   return {
     party,
@@ -252,8 +311,9 @@ export function counterVisit(
             title: clerk.title,
             speech: speaks
               ? {
+                  closing: closing ? late() : undefined,
                   familiar:
-                    voice === 7
+                    !closing && voice === 7
                       ? familiarGreeting(
                           core,
                           clerk.personId,
@@ -295,7 +355,12 @@ export function leftAfterReply(
   reply: string | null,
 ) {
   const player = core.people.get(playerId);
-  if (!player || (reply !== "10" && reply !== "12" && reply !== "13")) return;
+  if (
+    !player ||
+    !reply ||
+    !["10", "12", "13", "45", "47", "49", "51"].includes(reply)
+  )
+    return;
   const api = coreAPI(core);
   meetInTalk(
     api,

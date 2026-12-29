@@ -18,6 +18,8 @@ import { snapshotExplicitControlV1 } from "../core2/player-control-state-v1";
 import { coreAPI } from "../core2/state";
 import {
   allContests,
+  checkEligibility,
+  filingPartyFor,
   atLargeGroup,
   filingOf,
   filingOfficeFor,
@@ -29,6 +31,8 @@ import {
   type FilingRow,
 } from "../core2/modules/elections";
 import controls from "./data/controls.json" with { type: "json" };
+import { resultOf } from "../core2/modules/voting";
+import { VOTING_MODULE_ID } from "../core2/voting-module-id";
 import type { CoreState, LogRecord } from "../core2/types";
 import { freshSince, storiesHeard } from "../core2/modules/news";
 
@@ -42,6 +46,12 @@ export interface CalendarItem {
   kind: string;
   /** What the day holds: a plain label and a name. */
   line: string;
+  /** The same line in its two parts, for a screen that sets them apart. */
+  label: string;
+  name: string;
+  /** A duty's people and where it is done, from the record the duty comes from. */
+  with?: readonly string[];
+  at?: "office" | "chamber";
   /** A date in a race the player has filed in: theirs, so it comes first. */
   own: boolean;
   recordIds: string[];
@@ -82,16 +92,23 @@ const ICON_KINDS = [
 
 /** One calendar line: the kind's label, the name it is about, and how many seats where more than one. */
 function lineFor(kind: string, name: string, seats = 1): string {
+  const parts = partsFor(kind, name, seats);
+  return [parts.label, parts.name].filter(Boolean).join(" · ");
+}
+
+function partsFor(kind: string, name: string, seats = 1) {
   const words = controls.calendar.lines as Readonly<Record<string, string>>;
   const label = words[kind];
   if (!label) throw new Error(`No calendar label for ${kind}.`);
-  return [
+  return {
     label,
-    name,
-    seats > 1 ? controls.calendar.seats.replace("{n}", String(seats)) : "",
-  ]
-    .filter(Boolean)
-    .join(" · ");
+    name: [
+      name,
+      seats > 1 ? controls.calendar.seats.replace("{n}", String(seats)) : "",
+    ]
+      .filter(Boolean)
+      .join(" · "),
+  };
 }
 
 /** A race the player announced for whose filing window is open: a notice that stays until they file. */
@@ -131,7 +148,17 @@ export function filingNotices(
     const missed =
       contest.filingDeadline < core.date && contest.electionDate >= core.date;
     // The engine's one bar: open window, the player may file, nobody has filed for them yet.
-    if (!missed && playerFilingBar(api, contest.id) !== null) continue;
+    if (
+      !missed &&
+      (playerFilingBar(api, contest.id) !== null ||
+        !checkEligibility(
+          api,
+          personId,
+          contest.id,
+          filingPartyFor(api, personId),
+        ).every((check) => check.met))
+    )
+      continue;
     const filedWith = filingOfficeFor(api, contest.id)?.filedWith;
     if (!filedWith) continue;
     const group = atLargeGroup(api, contest);
@@ -163,9 +190,11 @@ export function filingNotices(
 export function calendarItems(
   core: CoreState,
   personId: string,
+  /** The first day listed; the week's page starts on its Sunday. */
+  since: string = core.date,
 ): CalendarItem[] {
   const api = coreAPI(core);
-  const from = core.date,
+  const from = since,
     through = addDays(makeIsoDate(core.date), CALENDAR_WINDOW_DAYS);
   const inWindow = (date: string | null | undefined): date is string =>
     !!date && date >= from && date <= through;
@@ -220,15 +249,22 @@ export function calendarItems(
         groups.set(key, group);
       }
     for (const group of groups.values()) {
-      const line = lineFor(
-        group.own ? `own-${group.kind}` : group.kind,
-        group.office,
-        group.ids.length,
-      );
+      const kind = group.own ? `own-${group.kind}` : group.kind;
+      const line = lineFor(kind, group.office, group.ids.length);
+      const parts = partsFor(kind, group.office, group.ids.length);
       // The player's own calendar only: the engine answers the filing bar for the player alone.
       const fileable =
         group.kind === "filing-deadline" && personId === core.playerId
-          ? group.ids.find((id) => playerFilingBar(api, id) === null)
+          ? group.ids.find(
+              (id) =>
+                playerFilingBar(api, id) === null &&
+                checkEligibility(
+                  api,
+                  personId,
+                  id,
+                  filingPartyFor(api, personId),
+                ).every((check) => check.met),
+            )
           : undefined;
       const filedWith = fileable
         ? filingOfficeFor(api, fileable)?.filedWith
@@ -237,6 +273,7 @@ export function calendarItems(
         date: group.date,
         kind: group.kind,
         line,
+        ...parts,
         own: group.own,
         recordIds: group.ids,
         ...(fileable && filedWith
@@ -245,6 +282,25 @@ export function calendarItems(
       });
     }
   }
+  // The day an office the person has won begins, from the count's own record:
+  // the office's name on its date. A state's popular vote for President seats
+  // nobody (the electoral college does), so it dates no term.
+  if (core.modules.has(VOTING_MODULE_ID) && core.modules.has(ELECTIONS))
+    for (const contest of allContests(api) as unknown as ContestRow[]) {
+      if (contest.officeId === "office:US:president") continue;
+      const result = resultOf(api, contest.id);
+      if (result?.winnerId !== personId || !inWindow(result.takesOffice))
+        continue;
+      items.push({
+        date: result.takesOffice,
+        kind: "takes-office",
+        line: contest.title,
+        label: "",
+        name: contest.title,
+        own: true,
+        recordIds: [result.id],
+      });
+    }
   const person = core.people.get(personId);
   // The person's own birthday, beside the family's, first among the day's lines.
   // Only the next one: two of your own birthdays would both sort first.
@@ -258,6 +314,7 @@ export function calendarItems(
       date: nextBirthday,
       kind: "your-birthday",
       line: lineFor("your-birthday", ""),
+      ...partsFor("your-birthday", ""),
       own: true,
       recordIds: [person.id],
     });
@@ -289,15 +346,14 @@ export function calendarItems(
       Number(from.slice(0, 4)) + 1,
     ]) {
       const date = `${year}${other.birthDate.slice(4)}`;
-      const line = lineFor(
-        "birthday",
-        `${other.givenName} ${other.familyName}`,
-      );
+      const full = `${other.givenName} ${other.familyName}`;
+      const line = lineFor("birthday", full);
       if (inWindow(date))
         items.push({
           date,
           kind: "birthday",
           line,
+          ...partsFor("birthday", full),
           own: false,
           recordIds: [other.id],
         });
@@ -335,6 +391,10 @@ export function calendarItems(
       date: duty.date,
       kind: "duty",
       line: duty.line,
+      label: "",
+      name: duty.line,
+      ...(duty.with?.length ? { with: duty.with } : {}),
+      ...(duty.at ? { at: duty.at } : {}),
       own: true,
       recordIds: [duty.recordId],
       series: duty.series,
@@ -366,6 +426,7 @@ export function calendarItems(
       date: body.date,
       kind: "meeting",
       line,
+      ...partsFor("meeting", body.title),
       own: false,
       recordIds: [officeId],
       ...(open
@@ -389,6 +450,8 @@ export function calendarItems(
           date,
           kind: "holiday",
           line,
+          label: controls.calendar.lines.holiday,
+          name: line,
           own: false,
           recordIds: [`federal-holiday:${id}:${date}`],
         });

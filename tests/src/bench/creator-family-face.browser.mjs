@@ -8,6 +8,12 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { playOpening } from "../../support/start-life.mjs";
+import {
+  closeCard,
+  faces,
+  openCard,
+  openPeople,
+} from "../../support/people-map.mjs";
 
 const base = `http://localhost:${process.env.BENCH_PORT ?? 3000}`;
 const [shots, tone = "deep"] = process.argv.slice(2);
@@ -81,16 +87,12 @@ try {
   await page.locator("#card:not([hidden])").waitFor({ timeout: 20000 });
   const close = page.locator("#sheet-close");
   if (await close.isVisible()) await close.click();
-  await page
-    .locator('#rings [data-tab="people"]')
-    .first()
-    .evaluate((e) => e.click());
-  await page.locator(".roster-screen .roster-row").first().waitFor();
+  await openPeople(page);
   await page.waitForTimeout(1500);
-  const family = await page.evaluate(() =>
-    [...document.querySelectorAll(".roster-screen .roster-row")].map((row) => ({
-      name: row.innerText.replace(/\s+/g, " ").trim(),
-      heads: [...row.querySelectorAll("img")]
+  const family = await faces(page).evaluateAll((nodes) =>
+    nodes.map((node) => ({
+      name: node.innerText.replace(/\s+/g, " ").trim(),
+      heads: [...node.querySelectorAll("img")]
         .map((img) => img.getAttribute("src") ?? "")
         .filter((path) => /head/.test(path)),
     })),
@@ -98,12 +100,11 @@ try {
   for (const row of family)
     console.log(`  ${row.name}: ${row.heads.join(", ")}`);
   if (shots) await page.screenshot({ path: `${shots}/people.png` });
-  // Each family member's card beside the roster, with their face.
-  const rows = page.locator(".roster-screen .roster-row");
-  for (let i = 1; i < (await rows.count()); i += 1) {
-    await rows.nth(i).click();
-    await page.waitForTimeout(800);
+  // Each family member's card, with their face.
+  for (let i = 0; i < family.length; i += 1) {
+    await openCard(page, i);
     if (shots) await page.screenshot({ path: `${shots}/people-${i + 1}.png` });
+    await closeCard(page);
   }
   assert.deepEqual(errors, [], "page errors");
   console.log("PASS People shows the family");
