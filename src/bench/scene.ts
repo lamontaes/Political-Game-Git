@@ -208,6 +208,8 @@ export function workplaceOf(core: CoreState, person: PersonState): string {
   );
 }
 
+const SCHOOL_FRONTS = scenePlaces.schoolFronts;
+
 /** Work and school's own pictures: the latest school attended, and where they work now; null where no record gives one. */
 export function lifePictures(
   core: CoreState,
@@ -220,7 +222,13 @@ export function lifePictures(
     place ? backdropFor(core, place, minuteOfDay, personId).url : null;
   const school = schoolsAttended(core, personId).at(-1);
   return {
-    school: url(school ? orgPlace(core, school.schoolId) : null),
+    school: url(
+      school
+        ? firstPainted(core, [
+            SCHOOL_FRONTS[school.stage === "high" ? "high" : "other"],
+          ])
+        : null,
+    ),
     work: url(
       person.jobId || servingOfficeKinds(core, personId).length
         ? workplaceOf(core, person)
