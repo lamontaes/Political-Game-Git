@@ -2489,6 +2489,15 @@ body:not(.dev) .dev-only {
   flex: 0 0 var(--week-open);
   max-height: none;
 }
+/* In a short window the open day gives the other rows room for both their lines. */
+@media (max-height: 800px) {
+  .week-row.open {
+    flex-basis: calc(var(--week-open) - 24px);
+  }
+  .week-row:not(.open) :is(.week-kind, .week-words .what) {
+    line-height: 1.1;
+  }
+}
 .week-row.past {
   opacity: 0.55;
 }
