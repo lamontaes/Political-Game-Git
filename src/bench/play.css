@@ -3854,9 +3854,6 @@ body:not(.dev) .dev-only {
   font: var(--t-label) var(--ui);
 }
 /* A subject this body may not write a bill about: listed, and dimmed. */
-.draft-card .pick[data-blocked]:not([aria-pressed="true"]) {
-  opacity: 0.55;
-}
 .draft-note {
   margin: 0 0 12px;
   color: var(--text-2);
@@ -7753,13 +7750,10 @@ body.color-blind .meeting-member.vote-abstain {
   display: grid;
   height: 100%;
   grid-template-columns: minmax(0, 800fr) minmax(0, 444fr);
-  grid-template-rows: auto minmax(0, 392fr) minmax(0, 204fr) auto;
+  grid-template-rows: auto minmax(0, 1fr) minmax(0, 164px) auto;
   gap: 8px;
-  color: #fbf5e6;
+  color: var(--cream);
   font: 500 19px/1.25 var(--ui);
-}
-.draft-card.draft-listed {
-  grid-template-columns: minmax(0, 244fr) minmax(0, 690fr) minmax(0, 310fr);
 }
 .draft-card > section {
   min-width: 0;
@@ -7769,40 +7763,109 @@ body.color-blind .meeting-member.vote-abstain {
   background: rgba(210, 184, 134, 0.073);
   border-radius: 4px;
   overflow-wrap: anywhere;
-  scrollbar-width: thin;
-  scrollbar-color: #987c50 transparent;
-}
-.draft-card .writing-browse {
-  grid-area: 2/1/5/2;
-  padding: 0 8px 10px;
-  display: none;
-  flex-direction: column;
-  gap: 6px;
-  overflow: hidden;
-}
-.draft-card.draft-listed .writing-browse {
-  display: flex;
 }
 .draft-card .writing-head {
   grid-area: 1/1/2/-1;
+  overflow: visible;
+  padding-block: 8px;
 }
-.draft-card .writing-list,
-.draft-card .writing-areas {
-  overflow: auto;
-  flex: 1;
-  scrollbar-width: thin;
-  scrollbar-color: #987c50 transparent;
-}
-.draft-card .writing-areas {
-  padding-top: 8px;
+.draft-card .writing-title {
+  margin: 0;
+  font:
+    700 32px/1.2 "Andada Pro",
+    serif;
+  color: var(--cream);
 }
 .draft-card .writing-paper {
   grid-area: 2/1;
   display: flex;
   flex-direction: column;
-  padding: 18px 40px;
-  gap: 14px;
-  overflow: hidden;
+  padding: 12px 40px;
+  gap: 8px;
+  font:
+    21px/1.5 "Andada Pro",
+    serif;
+}
+.draft-card .writing-clause {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+.draft-card .writing-clause p {
+  margin: 0 0 8px;
+}
+.draft-card .writing-purpose {
+  font-weight: 700;
+}
+.draft-card .draft-raise-line {
+  padding-left: 26px;
+}
+.draft-card .draft-out {
+  margin-left: 14px;
+}
+#sheet-body .draft-card :is(.draft-lit, .draft-date .date-trigger) {
+  display: inline;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0 4px;
+  border: 0;
+  border-bottom: 2px solid var(--brass);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--gold);
+  font: inherit;
+  cursor: pointer;
+  vertical-align: baseline;
+}
+#sheet-body .draft-card .draft-lit[aria-pressed="true"],
+#sheet-body .draft-card :is(.draft-lit, .draft-date .date-trigger):hover {
+  background: var(--pick-on);
+  color: var(--pick-ink);
+}
+.draft-card .draft-date {
+  display: inline-block;
+}
+.draft-card .draft-type {
+  width: 6em;
+  border: 0;
+  border-bottom: 2px solid var(--brass);
+  border-radius: 3px;
+  background: var(--pick-on);
+  color: var(--pick-ink);
+  font: inherit;
+  padding: 0 6px;
+}
+.draft-card .writing-raise {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  font: 500 19px/1.4 var(--ui);
+}
+.draft-card :is(.draft-ways, .draft-how) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+#sheet-body .draft-card .writing-raise .action[aria-pressed="true"] {
+  background: var(--pick-on);
+  color: var(--pick-ink);
+}
+.draft-card .writing-raise {
+  flex: none;
+}
+.draft-card .writing-author {
+  margin-right: auto;
+  color: var(--gold);
+}
+.draft-card .writing-author .signature {
+  max-width: 600px;
+}
+.draft-card .writing-author .signature svg {
+  height: 30px;
 }
 .draft-card .writing-estimate {
   grid-area: 2/2;
@@ -7814,102 +7877,13 @@ body.color-blind .meeting-member.vote-abstain {
   align-content: start;
   gap: 8px 18px;
 }
-.draft-card.draft-listed .writing-paper {
-  grid-area: 2/2;
-}
-.draft-card.draft-listed .writing-estimate {
-  grid-area: 2/3;
-}
-.draft-card.draft-listed .writing-members {
-  grid-area: 3/2/4/-1;
-}
-.draft-card.draft-listed .writing-actions {
-  grid-area: 4/2/5/-1;
+.draft-card .writing-tally {
+  flex: 0 0 170px;
 }
 .draft-card .writing-heading {
   font: 600 23px/1.14 var(--ui);
-  margin: 0 0 14px;
-  color: #fbf5e6;
-}
-.draft-card .writing-list .writing-heading {
-  padding: 14px 10px 9px;
-  margin: 0;
-  color: #dcc592;
-}
-#sheet-body .draft-card button.pick {
-  text-align: left;
-  display: block;
-  width: 100%;
-  white-space: normal;
-  padding: 8px 10px;
-  min-height: 41px;
-  margin: 5px 0;
-  color: #efe6d2;
-  background: none;
-  border: none;
-  border-radius: 3px;
-  font: 500 19px/1.24 var(--ui);
-}
-#sheet-body .draft-card .pick:hover {
-  background: #53432e;
-}
-#sheet-body .draft-card .pick[aria-pressed="true"] {
-  background: #a98a55;
-  color: #17120b;
-}
-.draft-card .writing-copy {
-  flex: 1;
-  min-height: 0;
-  overflow: auto;
-  scrollbar-width: thin;
-}
-.draft-card .writing-title {
-  font:
-    700 32px/1.2 var(--serif, "Andada Pro"),
-    serif;
+  margin: 0 0 10px;
   color: var(--cream);
-  margin: 0 0 6px;
-}
-.draft-card .writing-editor {
-  font:
-    23px/1.6 "Andada Pro",
-    serif;
-}
-.draft-card .writing-editor h3 {
-  font: inherit;
-  font-weight: bold;
-}
-.draft-card .draft-entry .number-box {
-  font:
-    700 20px/1.4 "Courier Prime",
-    monospace;
-  width: 185px;
-  max-width: 100%;
-  color: #f1cf87;
-  border-bottom: 2px solid #b08c4e;
-}
-/* The percent, the years and the first day sit side by side on the paper. */
-.draft-card .draft-rise:not([hidden]) {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 24px;
-}
-.draft-card .writing-author {
-  margin-left: auto;
-  text-align: center;
-  color: #dcc592;
-  font-size: 18px;
-}
-.draft-card .writing-actions {
-  display: flex;
-  justify-content: flex-start;
-  align-items: flex-end;
-  gap: 10px;
-  grid-area: 4/1/5/-1;
-}
-.draft-card .writing-actions .action {
-  min-width: 120px;
 }
 .draft-card .writing-figure {
   display: flex;
@@ -7926,22 +7900,6 @@ body.color-blind .meeting-member.vote-abstain {
   font-weight: 600;
   margin-left: auto;
 }
-
-.draft-card .writing-person strong {
-  display: block;
-  font-weight: 600;
-}
-.draft-card .writing-person span {
-  font-size: 17px;
-  color: #dcc592;
-}
-.draft-card [hidden] {
-  display: none;
-}
-
-.draft-card .writing-members .writing-heading {
-  flex: 0 0 150px;
-}
 .draft-card .writing-person {
   display: flex;
   flex-direction: column;
@@ -7950,95 +7908,80 @@ body.color-blind .meeting-member.vote-abstain {
   gap: 4px;
   width: 112px;
 }
+.draft-card .writing-person strong {
+  display: block;
+  font-weight: 600;
+}
+.draft-card .writing-person span {
+  display: block;
+  font-size: 17px;
+  color: var(--gold);
+}
+.draft-card .writing-person .draft-silent {
+  color: var(--text-2);
+}
 .draft-card .writing-person .headshot {
-  width: 72px;
-  height: 72px;
+  width: 64px;
+  height: 64px;
   flex: none;
 }
-.draft-card .writing-summary {
-  line-height: 1.8;
-  margin: 0 0 24px;
-}
-.draft-card .writing-value {
-  color: #f1cf87;
-  border-bottom: 2px solid #b08c4e;
-}
-.draft-card .writing-directions {
+.draft-card .writing-actions {
+  grid-area: 4/1/5/-1;
   display: flex;
-  gap: 8px;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 14px;
 }
-.draft-card .writing-list .pick {
-  scroll-margin-block: 8px;
+.draft-card .writing-actions .action {
+  min-width: 120px;
 }
-
-.draft-card .writing-members .writing-heading {
-  margin-bottom: 8px;
+.draft-card .draft-why {
+  color: var(--short);
 }
 @media (max-height: 760px) {
   .draft-card {
-    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    grid-template-rows: auto minmax(0, 1fr) minmax(0, 76px) auto;
+    gap: 6px;
   }
   .draft-card > section {
-    padding-block: 8px;
-  }
-  .draft-card .writing-author .signature svg {
-    height: 30px;
+    padding-block: 6px;
   }
   .draft-card .writing-title {
-    font-size: 24px;
+    font-size: 20px;
   }
-  .draft-card .writing-editor {
-    font-size: 19px;
+  .draft-card .writing-paper {
+    padding-inline: 20px;
+    gap: 4px;
+    font-size: 16px;
+    line-height: 1.35;
+  }
+  .draft-card .writing-clause p {
+    margin-bottom: 4px;
+  }
+  .draft-card .writing-raise {
+    flex-flow: row wrap;
+    font-size: 15px;
+    gap: 4px 16px;
+  }
+  .draft-card .writing-author .signature svg {
+    height: 18px;
   }
   .draft-card .writing-person .headshot {
-    width: 44px;
-    height: 44px;
+    width: 28px;
+    height: 28px;
   }
   .draft-card .writing-person {
-    width: 96px;
-    font-size: 16px;
+    width: 108px;
+    font-size: 14px;
+    gap: 0;
   }
-}
-
-#sheet-body .draft-card .writing-inline .writing-value {
-  display: inline;
-  padding: 0;
-  min-width: 0;
-  min-height: 0;
-  border: 0;
-  border-bottom: 2px solid #b08c4e;
-  border-radius: 0;
-  background: none;
-  color: #f1cf87;
-  font: inherit;
-  font-weight: bold;
-  cursor: pointer;
-  vertical-align: baseline;
-}
-#sheet-body .draft-card .writing-inline .writing-value:hover,
-#sheet-body .draft-card .writing-inline .writing-value:focus-visible {
-  color: #17120b;
-  background: #a98a55;
-}
-.draft-card .writing-inline .draft-entry {
-  margin: 0;
-  vertical-align: baseline;
-}
-.draft-card .writing-summary:empty,
-.draft-card .writing-short:empty,
-.draft-card .writing-closing:empty {
-  display: none;
-}
-.draft-card .writing-summary {
-  margin-bottom: 14px;
-  line-height: 1.6;
-}
-.draft-card .writing-closing {
-  margin-bottom: 22px;
-}
-.draft-card .writing-list,
-.draft-card .writing-areas {
-  scroll-padding: 0;
+  .draft-card .writing-heading {
+    font-size: 17px;
+    margin: 0;
+  }
+  .draft-card .writing-tally .writing-figure {
+    margin: 2px 0;
+  }
 }
 
 /* ---- Saved games (ui/saves-screen.mjs) ---- */
@@ -12742,8 +12685,4 @@ body.less-motion *::after {
   .bill-start-cat-list {
     gap: 2px;
   }
-}
-
-.draft-card .writing-author .signature {
-  max-width: 340px;
 }

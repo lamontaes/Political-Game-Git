@@ -9,7 +9,12 @@ import { AMOUNT_SERIES, lawChain, lawHere } from "../core2/modules/laws";
 import { bodyNumbering } from "../core2/legislature-bill-form";
 import { campaignParameter } from "../core2/campaign-data";
 import { billValueInForce } from "../core2/laws-bill-values";
-import { composeBill, dollars, valueWords } from "../english/bill-sections";
+import {
+  composeBill,
+  dollars,
+  valueWords,
+  feeChangeWords,
+} from "../english/bill-sections";
 import {
   billTitleOf,
   budgetSectionSaid,
@@ -351,9 +356,14 @@ export function draftWords(
   });
   if (!words) return null;
   const section = words.sections[0]!;
-  const token = item.series
-    ? valueWords(value, item.unit ?? prior.unit ?? undefined)
-    : "";
+  // The words in the section the player presses: the amount, or a fee's change.
+  const token = !item.series
+    ? ""
+    : isFeeLevelSeries(item.series)
+      ? value === 0
+        ? ""
+        : feeChangeWords(value, prior.value)
+      : valueWords(value, item.unit ?? prior.unit ?? undefined);
   const at = token ? section.lastIndexOf(token) : -1;
   return {
     title: words.title,

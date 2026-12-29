@@ -1,477 +1,461 @@
-// The writing desk uses the seat catalog and the same inputs the server accepts.
+// Writing a bill, as drawn (Dec 23): the bill's own sentence carries the amounts and
+// dates, each pressable, and "Raise" opens one line that fills in the raises.
 import { face } from "./face.mjs";
-import { wholeRowsWithin } from "./pager.mjs";
 import { el } from "./dom.mjs";
-import { signature } from "./signature.mjs";
 import { makeButton } from "./button.mjs";
-import { numberBox } from "./fields.mjs";
 import { datePicker } from "./date-picker.mjs";
+import { signature } from "./signature.mjs";
 import { MONTH_NAMES } from "../../english/plain-words.mjs";
+
+/** How often a raise comes, in months; a press moves to the next. */
+const PERIODS = [12, 24, 6];
+
+const addMonths = (iso, months) => {
+  const d = new Date(`${iso}T00:00:00Z`);
+  d.setUTCMonth(d.getUTCMonth() + months);
+  return d.toISOString().slice(0, 10);
+};
+
 /**
- * `groups`: [{ name, items: [{ value, label, today, aside, unit, cents, note, blocked }] }]; `aside` is the short note on the list row (else `today`); `say(typed)` is the words a typed amount reads as, shown under the box;
- * `words`: { title, issue, today, newAmount, draft, none, risePerYear, risePercent,
- * riseYears, riseFirstDate, riseBack, riseNeedsAmount, risePercentNeeded, riseYearsNeeded, riseDateNeeded };
- * `today`: the game's day (YYYY-MM-DD), so every date picked is after it; `onDraft(item, typed, steps, rise)` drafts the bill (`rise` is
- * the percent a year, its years and its first day, in place of a value or steps). Returns the screen's node.
+ * `item`: the law being written on: { value, label, current, cents, series, line,
+ * question, yearly, canRepeal, display }; `current` is what is in force in the
+ * record's own units (cents where `cents`), `yearly` a fee's yearly take in cents.
+ * `preview(value)` returns the bill's words for a value. `onFile(typed, steps)` files
+ * it: `typed` and each step's `amount` are in the units the player reads.
+ * Returns the screen's node.
  */
 export function draftCard({
-  selected,
-  groups,
+  item,
   words,
   body,
   sponsor,
   sponsorId,
   bill,
   roster,
-  subjects,
   preview,
-  yes,
-  no,
-  today = "",
-  onDraft,
+  money,
+  today,
+  onFile,
 }) {
-  // The first day a date may name: the game's day after today.
-  const tomorrow = (() => {
-    if (!today) return "";
-    const d = new Date(`${today}T00:00:00Z`);
-    d.setUTCDate(d.getUTCDate() + 1);
-    return d.toISOString().slice(0, 10);
-  })();
-  const unitOf = (item) =>
-    el("span", { className: "draft-unit", textContent: item.unit ?? "" });
   const text = (tag, className, textContent) =>
     el(tag, { className, textContent });
   const box = (className, ...children) =>
     el("section", { className }, ...children);
-  const heading = (t) => text("h3", "writing-heading", t);
-  const figure = (label, value) =>
+  const scale = item.cents ? 100 : 1;
+  const round = (n) => (item.cents ? Math.round(n) : Math.round(n * 100) / 100);
+  // A fee's record holds a percent of today's fee; the player reads the change to it.
+  const fee = item.yearly != null;
+  const base = item.current ?? 0;
+  const phases = Boolean(item.series) && !body.byRequest;
+
+  let value = base;
+  let steps = [];
+  let plan = null; // { mode, by, months, times } once Raise or Lower is pressed
+  let picked = 0;
+  let editing = null; // which lit number is being typed: "value", "by", "times" or a step
+  let direction = 1;
+
+  const heading = text("h2", "writing-title", item.label);
+  const clause = el("div", { className: "writing-clause" });
+  const controls = el("div", { className: "writing-raise" });
+  const estimate = box("writing-estimate");
+  const why = text("span", "draft-why", "");
+  const file = makeButton({
+    className: "action primary",
+    textContent: words.file,
+  });
+
+  // What the lit number shows and takes: a fee its percent change, money in dollars.
+  const shown = (n) => (fee ? round((n / base - 1) * 100) : n / scale);
+  const read = (typed) =>
+    fee
+      ? round(base * (1 + Number(typed) / 100))
+      : round(Number(typed) * scale);
+
+  const lit = (label, key, raw, commit, on = false) => {
+    if (editing === key) {
+      const input = el("input", {
+        className: "draft-type",
+        value: raw ?? "",
+        inputMode: "decimal",
+        ariaLabel: words.newAmount,
+      });
+      const done = () => {
+        if (editing !== key) return;
+        editing = null;
+        const typed = input.value.replace(/[^0-9.-]/g, "");
+        if (typed !== "" && Number.isFinite(Number(typed))) commit(typed);
+        draw();
+      };
+      input.addEventListener("blur", done);
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") input.blur();
+        if (e.key !== "Escape") return;
+        e.stopPropagation();
+        editing = null;
+        draw();
+      });
+      globalThis.queueMicrotask(() => {
+        input.focus();
+        input.select();
+      });
+      return input;
+    }
+    const b = makeButton({ className: "draft-lit", textContent: label });
+    b.setAttribute("aria-pressed", String(on));
+    b.addEventListener("click", () => {
+      editing = key;
+      draw();
+    });
+    return b;
+  };
+
+  const inForce = () => Number.isFinite(item.current);
+  const firstDay = () => {
+    const july = `${today.slice(0, 4)}-07-01`;
+    return july > today ? july : addMonths(july, 12);
+  };
+  // The raises the line fills in, from what is in force.
+  const fill = () => {
+    steps = [];
+    if (!plan || !(plan.by > 0)) return;
+    const first = plan.first ?? firstDay();
+    let last = base;
+    for (let i = 0; i < plan.times; i += 1) {
+      last =
+        plan.mode === "percent"
+          ? last * (1 + (direction * plan.by) / 100)
+          : last + direction * plan.by * scale;
+      steps.push({
+        value: Math.max(0, round(last)),
+        date: addMonths(first, i * plan.months),
+      });
+    }
+    picked = steps.length - 1;
+  };
+  const open = (way) => {
+    direction = way;
+    // An amount already typed is where the raises end.
+    const gap = Math.abs(value - base);
+    plan = {
+      mode: fee ? "percent" : "amount",
+      by: gap && !fee ? round(gap / 3) / scale : 0,
+      months: PERIODS[0],
+      times: 3,
+    };
+    fill();
+    if (!plan.by) editing = "by";
+    draw();
+  };
+
+  const dateField = (step, i) => {
+    const field = datePicker({
+      labels: words.datePicker,
+      monthNames: MONTH_NAMES,
+      empty: words.datePicker.pick,
+      yearsFor: async () =>
+        Array.from({ length: 31 }, (_, n) => {
+          const year = Number(today.slice(0, 4)) + n;
+          return { year, label: String(year) };
+        }),
+    });
+    field.classList.add("draft-date");
+    field.value = step.date;
+    field.addEventListener("input", () => {
+      step.date = field.value;
+      if (i === 0) plan.first = field.value;
+      check();
+      drawEstimate();
+    });
+    return field;
+  };
+
+  const end = () => (steps.length ? steps.at(-1).value : value);
+  const ordered = () =>
+    steps.every((s, i) => s.date > (i ? steps[i - 1].date : today));
+  const check = () => {
+    const unchanged = steps.length
+      ? steps.every((s) => s.value === base)
+      : value === item.current;
+    const reason = !ordered()
+      ? words.dateNeeded
+      : unchanged
+        ? words.noChange
+        : "";
+    file.disabled = Boolean(reason);
+    why.textContent = ordered() ? "" : words.dateNeeded;
+  };
+
+  const figure = (label, figureValue, className = "") =>
     el(
       "div",
       { className: "writing-figure" },
       text("span", "", label),
       el("i"),
-      value,
+      text("strong", className, figureValue),
     );
-  const page = (item) => {
-    const policy = item.value.startsWith("question:");
-    const budget = item.value.startsWith("line:");
-    const typed = numberBox({
-      value: budget && Number.isFinite(item.current) ? item.current / 100 : 0,
-      step: item.cents ? 0.01 : 1,
-      label: words.newAmount,
-    });
-    if (policy) {
-      typed.value = "";
-      typed.max = "1";
-      typed.min = "0";
-    }
-    const directions = el("div", { className: "writing-directions" });
-    if (policy) {
-      typed.hidden = true;
-      for (const [n, label] of [
-        [1, yes],
-        [0, no],
-      ]) {
-        const pick = makeButton({ className: "action", textContent: label });
-        pick.disabled = Boolean(item.blocked || (n === 0 && !item.canRepeal));
-        pick.setAttribute("aria-pressed", String(typed.value === String(n)));
-        pick.addEventListener("click", () => {
-          typed.value = String(n);
-          for (const b of directions.children)
-            b.setAttribute("aria-pressed", String(b === pick));
-          update();
-        });
-        directions.append(pick);
-      }
-    }
-    const draft = makeButton({
-      className: "action primary",
-      textContent: words.draft,
-    });
-    draft.disabled = Boolean(item.blocked);
-    // A phase-in: the amount typed is its first step and each added step has its own
-    // amount; every step names the day it takes effect, after today and after the step
-    // before it, and Draft stays dark until they do. Only a law amount can be phased in.
-    const steps = el("div", { className: "draft-steps" });
-    const rows = [];
-    const when = el("span", {
-      className: "draft-when",
-      textContent: words.firstStep ?? "",
-    });
-    const firstRow = el(
-      "div",
-      { className: "draft-step" },
-      el(
-        "span",
-        { className: "draft-entry" },
-        ...(policy
-          ? [typed, directions]
-          : item.unit === "$"
-            ? [unitOf(item), typed]
-            : [typed, unitOf(item)]),
+  const worth = (n) =>
+    fee ? money(Math.round((item.yearly * n) / base)) : item.display(n);
+  function drawEstimate() {
+    const before = inForce() ? worth(base) : words.none;
+    const year = steps.length ? steps.at(-1).date.slice(0, 4) : "";
+    const after =
+      end() === item.current && !steps.length ? before : worth(end());
+    estimate.replaceChildren(
+      text("h3", "writing-heading", bill.estimate),
+      figure(bill.before, before, "draft-today"),
+      figure(
+        bill.afterLaw,
+        year
+          ? words.byYear.replace("{value}", after).replace("{year}", year)
+          : after,
       ),
-      when,
     );
-    // Where the item can say what a typed amount reads as (a fee's level), it does so under the box.
-    const live = item.say
-      ? el("p", { className: "draft-live", textContent: item.say(typed.value) })
-      : null;
-    if (live)
-      typed.addEventListener("input", () => {
-        live.textContent = item.say(typed.value);
-      });
-    let firstDate = null;
-    const dateField = () => {
-      const field = datePicker({
-        labels: words.datePicker,
-        monthNames: MONTH_NAMES,
-        empty: words.datePicker.pick,
-        // The years from the day after today on.
-        yearsFor: async () =>
-          Array.from({ length: 31 }, (_, i) => {
-            const year = Number((tomorrow || today || "2025").slice(0, 4)) + i;
-            return { year, label: String(year) };
-          }),
-      });
-      field.classList.add("draft-step-date");
-      field.addEventListener("input", () => checkRise());
-      return field;
-    };
-    const addStep = makeButton({
-      className: "action small draft-add-step",
-      textContent: words.addStep ?? "",
-    });
-    addStep.addEventListener("click", () => {
-      // The first amount gets its own day the moment there is more than one.
-      if (!firstDate) {
-        firstDate = dateField();
-        when.textContent = words.stepDate ?? "";
-        firstRow.append(firstDate);
-      }
-      const amount = numberBox({ value: 0, label: words.newAmount });
-      const date = dateField();
-      rows.push({ amount, date });
-      checkRise();
-      // Every row reads the same way: the amount with its unit, then when it takes effect.
-      steps.append(
-        el(
+  }
+
+  const sentence = (copy, stepCopies) => {
+    heading.textContent = item.label;
+    const title = copy?.title;
+    const parts = [];
+    if (title) parts.push(text("p", "writing-purpose", title));
+    if (item.question) {
+      parts.push(text("p", "", copy?.section ?? ""));
+    } else if (steps.length) {
+      parts.push(el("p", {}, ...opening((copy?.left ?? "").trimEnd())));
+      steps.forEach((step, i) => {
+        const after =
+          i === steps.length - 1
+            ? (copy?.right ?? ".")
+            : i === steps.length - 2
+              ? words.and
+              : ",";
+        const [number, unit] = parted(
+          stepCopies[i]?.token ?? item.display(step.value),
+        );
+        const line = el(
           "div",
-          { className: "draft-step" },
-          el(
-            "span",
-            { className: "draft-entry" },
-            ...(item.unit === "$"
-              ? [unitOf(item), amount]
-              : [amount, unitOf(item)]),
+          { className: "draft-raise-line" },
+          lit(
+            number,
+            `step:${i}`,
+            shown(step.value),
+            (typed) => {
+              step.value = read(typed);
+              picked = i;
+            },
+            picked === i,
           ),
-          el("span", {
-            className: "draft-when",
-            textContent: words.stepDate ?? "",
-          }),
-          date,
+          `${unit} ${words.on} `,
+          dateField(step, i),
+          after,
+        );
+        if (picked === i) {
+          const out = makeButton({
+            className: "action small draft-out",
+            textContent: words.takeOut,
+          });
+          out.addEventListener("click", () => {
+            steps.splice(i, 1);
+            picked = steps.length - 1;
+            if (!steps.length) plan = null;
+            draw();
+          });
+          line.append(out);
+        }
+        line.addEventListener("focusin", () => {
+          picked = i;
+        });
+        parts.push(line);
+      });
+    } else {
+      // A fee nobody has changed yet asks how much, never "raised by 0 percent".
+      const blank = fee && value === base;
+      const [number, unit] = blank
+        ? [words.howMuch, ""]
+        : parted(copy?.token ?? item.display(value));
+      const amount = lit(
+        number,
+        "value",
+        inForce() ? shown(value) : "",
+        (typed) => {
+          value = read(typed);
+        },
+      );
+      parts.push(
+        el(
+          "p",
+          {},
+          ...opening(copy?.left ?? ""),
+          amount,
+          unit + (copy?.right ?? ""),
         ),
       );
-      update();
-    });
-    // A phase-in by a percent a year (the owner's ruling, Sept 12: dated steps or a percent a
-    // year): the percent, the years it runs and the day of the first increase. The amount in force
-    // is what it rises from, so the typed amount and the added steps give way to it.
-    const percent = numberBox({
-      value: 0,
-      step: "any",
-      label: words.risePercent,
-    });
-    const years = numberBox({ value: 2, min: 2, label: words.riseYears });
-    const riseDate = dateField();
-    const riseRow = (...children) =>
-      el("div", { className: "draft-rise-row" }, ...children);
-    const rise = el(
-      "div",
-      { className: "draft-rise" },
-      riseRow(
-        el("span", { className: "draft-entry" }, percent),
-        el("span", {
-          className: "draft-when",
-          textContent: words.risePercent ?? "",
-        }),
-      ),
-      riseRow(
-        el("span", { className: "draft-entry" }, years),
-        el("span", {
-          className: "draft-when",
-          textContent: words.riseYears ?? "",
-        }),
-      ),
-      riseRow(
-        riseDate,
-        el("span", {
-          className: "draft-when",
-          textContent: words.riseFirstDate ?? "",
-        }),
-      ),
-    );
-    rise.hidden = true;
-    const riseToggle = makeButton({
-      className: "action small draft-rise-toggle",
-      textContent: words.risePerYear ?? "",
-    });
-    // With nothing in force there is nothing to raise by a percent: the button stays dark and
-    // a line beside it says why. Open, the button says that pressing it goes back to one amount.
-    riseToggle.disabled = !item.raisable;
-    const riseWhy = el("p", {
-      className: "draft-note",
-      textContent: words.riseNeedsAmount ?? "",
-    });
-    riseWhy.hidden = Boolean(item.raisable);
-    // Open, Draft stays dark until the percent is above zero and the years are two or more,
-    // and the line beside it says which is missing.
-    const riseNeeds = el("p", { className: "draft-note draft-rise-needs" });
-    riseNeeds.hidden = true;
-    const checkRise = () => {
-      // Closed, Draft is as the subject allows: dark where the body may not write on it.
-      // Closed with dated steps, each day is after today and after the step before it.
-      const after = (date, last) => Boolean(date) && date > last;
-      if (rise.hidden) {
-        const dates = firstDate
-          ? [firstDate.value, ...rows.map((row) => row.date.value)]
-          : [];
-        const inOrder = dates.every((date, i) =>
-          after(date, i ? dates[i - 1] : today),
-        );
-        const missing = inOrder ? "" : words.riseDateNeeded;
-        riseNeeds.textContent = missing ?? "";
-        riseNeeds.hidden = !missing;
-        draft.disabled = Boolean(item.blocked || missing);
-        return;
-      }
-      const missing = !(Number(percent.value) > 0)
-        ? words.risePercentNeeded
-        : !(Number(years.value) >= 2)
-          ? words.riseYearsNeeded
-          : !after(riseDate.value, today)
-            ? words.riseDateNeeded
-            : "";
-      riseNeeds.textContent = missing ?? "";
-      riseNeeds.hidden = !missing;
-      draft.disabled = Boolean(item.blocked || missing);
-    };
-    percent.addEventListener("input", checkRise);
-    years.addEventListener("input", checkRise);
-    riseToggle.addEventListener("click", () => {
-      rise.hidden = !rise.hidden;
-      riseToggle.textContent = rise.hidden
-        ? (words.risePerYear ?? "")
-        : (words.riseBack ?? "");
-      checkRise();
-      firstRow.hidden = steps.hidden = addStep.hidden = !rise.hidden;
-    });
-    draft.addEventListener("click", async () => {
-      draft.disabled = true;
-      try {
-        await (rise.hidden
-          ? onDraft(
-              item,
-              typed.value,
-              firstDate
-                ? [
-                    { amount: typed.value, date: firstDate.value },
-                    ...rows.map((row) => ({
-                      amount: row.amount.value,
-                      date: row.date.value,
-                    })),
-                  ]
-                : [],
-            )
-          : onDraft(item, typed.value, [], {
-              percent: percent.value,
-              years: years.value,
-              firstDate: riseDate.value,
-            }));
-      } finally {
-        checkRise();
-        update();
-      }
-    });
-
-    const proposal = text("strong", "", "");
-    const caption = text("h2", "writing-title", item.label);
-    const clause = el("p", { className: "writing-summary" });
-    const lead = text("span", "", ""),
-      tail = text("span", "", "");
-    const amount = makeButton({ className: "writing-value", textContent: "" });
-    const closing = text("p", "writing-closing", "");
-    const short = text("p", "writing-short", "");
-    const inline = el(
-      "span",
-      { className: "writing-inline" },
-      lead,
-      amount,
-      tail,
-    );
-    const entry = firstRow.querySelector(".draft-entry");
-    // One field moves into the section. Editing never changes the sheet or files a bill.
-    let previous = typed.value,
-      generation = 0,
-      template,
-      editing = false;
-    const finish = () => {
-      if (!editing) return;
-      if (!typed.value || !Number.isFinite(Number(typed.value)))
-        typed.value = previous;
-      editing = false;
-      entry.replaceWith(amount);
-      firstRow.prepend(entry);
-      update();
-    };
-    amount.addEventListener("click", () => {
-      previous = typed.value;
-      editing = true;
-      amount.replaceWith(entry);
-      typed.focus();
-      typed.select();
-    });
-    typed.addEventListener("blur", finish);
-    typed.addEventListener("keydown", (e) => {
-      if (!editing || !["Escape", "Enter"].includes(e.key)) return;
-      e.stopPropagation();
-      e.preventDefault();
-      if (e.key === "Escape") typed.value = previous;
-      finish();
-      amount.focus();
-    });
-    const render = (wordsOnPaper, next) => {
-      if (editing) return;
-      const phased = !rise.hidden || firstDate;
-      const linked = wordsOnPaper?.left != null && !phased;
-      firstRow.hidden = !rise.hidden || linked;
-      caption.textContent =
-        wordsOnPaper?.titles?.[Math.sign(next - (item.current ?? 0)) + 1] ??
-        wordsOnPaper?.title ??
-        item.label;
-      short.textContent = wordsOnPaper?.shortTitle ?? "";
-      closing.textContent = phased ? "" : (wordsOnPaper?.effective ?? "");
-      when.hidden = Boolean(closing.textContent);
-      if (linked) {
-        lead.textContent = wordsOnPaper.left;
-        tail.textContent = wordsOnPaper.right;
-        amount.textContent = wordsOnPaper.token ?? item.display(next);
-        clause.replaceChildren(inline);
-      } else clause.textContent = phased ? "" : (wordsOnPaper?.section ?? "");
-    };
-    const refresh = (next) => {
-      const stamp = ++generation;
-      if (editing) return;
-      if (template || !rise.hidden || firstDate || typed.value === "") {
-        render(template, next);
-        return;
-      }
-      preview(item.value, next)
-        .then((copy) => {
-          if (stamp !== generation) return;
-          if (budget) template = copy;
-          render(copy, next);
-        })
-        .catch(() => {
-          if (stamp === generation) render(null, next);
-        });
-    };
-    const change = text("strong", "", "");
-    const current =
-      item.value.startsWith("line:") && Number.isFinite(item.current)
-        ? item.display(item.current)
-        : (item.today ?? words.none);
-    const update = () => {
-      const n = Number(typed.value);
-      const next = item.cents ? Math.round(n * 100) : n;
-      if (rise.hidden && !firstDate)
-        draft.disabled = Boolean(
-          item.blocked ||
-          typed.value === "" ||
-          !Number.isFinite(n) ||
-          (policy && n === 0 && !item.canRepeal),
-        );
-
-      proposal.textContent = !rise.hidden
-        ? percent.value + "% × " + years.value
-        : firstDate
-          ? words.firstStep + " · " + item.display(next)
-          : typed.value === ""
-            ? words.none
-            : item.display(next);
-      refresh(next);
-      change.textContent =
-        typed.value === ""
-          ? words.none
-          : next === item.current
-            ? bill.unchanged
-            : (next > item.current ? "+" : "−") +
-              item.display(Math.abs(next - item.current));
-    };
-    for (const input of [typed, percent, years])
-      input.addEventListener("input", update);
-    for (const button of [riseToggle, addStep])
-      button.addEventListener("click", update);
-    update();
-    const amountFields = box(
-      "writing-editor",
-      short,
-      clause,
-      closing,
-      firstRow,
-      ...(live ? [live] : []),
-      steps,
-      ...(item.value.startsWith("series:")
-        ? [addStep, riseToggle, riseWhy, rise, riseNeeds]
-        : []),
-    );
-    const note = item.note ? text("p", "draft-note", item.note) : null;
-    const byline = box(
-      "writing-author",
-      signature({ id: sponsorId, name: sponsor }, `${sponsor}, ${body.title}`),
-    );
-    const paper = box(
-      "writing-paper",
-      box("writing-copy", amountFields, ...(note ? [note] : [])),
-    );
-    const head = box("writing-head", caption);
-    const actions = el("div", { className: "writing-actions" }, draft);
-    if (!root.classList.contains("draft-listed")) {
-      const list = makeButton({ className: "action", textContent: subjects });
-      list.addEventListener("click", () => {
-        root.classList.add("draft-listed");
-        for (const n of root.querySelectorAll(".draft-subjects")) n.remove();
-      });
-      list.classList.add("draft-subjects");
-      actions.append(list);
     }
-    if (!body.byRequest) actions.append(byline);
-    const estimate = box(
-      "writing-estimate",
-      heading(bill.estimate),
-      figure(bill.before, text("strong", "draft-today", current)),
-      figure(bill.afterLaw, proposal),
-      ...(item.value.startsWith("line:") && Number.isFinite(item.current)
-        ? [figure(bill.totalChange, change)]
-        : []),
+    if (!steps.length && copy?.effective)
+      parts.push(text("p", "", copy.effective));
+    clause.replaceChildren(...parts);
+  };
+
+  const word = (label, on, press) => {
+    const b = makeButton({ className: "action small", textContent: label });
+    b.setAttribute("aria-pressed", String(on));
+    b.addEventListener("click", press);
+    return b;
+  };
+  const drawControls = () => {
+    if (item.question) {
+      controls.replaceChildren(
+        ...[
+          [1, words.yes],
+          [0, words.no],
+        ].map(([n, label]) => {
+          const b = word(label, value === n && value !== item.current, () => {
+            value = n;
+            draw();
+          });
+          b.disabled = n === item.current || (n === 0 && !item.canRepeal);
+          return b;
+        }),
+      );
+      return;
+    }
+    if (!phases || !(base > 0)) {
+      controls.replaceChildren();
+      return;
+    }
+    const press = (way, label) =>
+      word(label, plan !== null && direction === way, () => {
+        if (plan && direction === way) {
+          plan = null;
+          steps = [];
+          draw();
+        } else open(way);
+      });
+    // A fee's change is typed as a percent, so both ways are offered; an amount
+    // already typed below what is in force reads as lowering it.
+    const down = plan ? direction < 0 : value < base;
+    const ways = fee
+      ? [press(1, words.raise), press(-1, words.lower)]
+      : [press(down ? -1 : 1, down ? words.lower : words.raise)];
+    const rows = [el("div", { className: "draft-ways" }, ...ways)];
+    if (plan) {
+      const mode = (key, label) =>
+        word(label, plan.mode === key, () => {
+          if (plan.mode === key) return;
+          plan.mode = key;
+          plan.by = 0;
+          steps = [];
+          editing = "by";
+          draw();
+        });
+      const amountWords =
+        plan.mode === "percent"
+          ? `${plan.by}%`
+          : item.display(Math.round(plan.by * scale));
+      const period = makeButton({
+        className: "draft-lit",
+        textContent: words.periods[plan.months],
+      });
+      period.addEventListener("click", () => {
+        plan.months =
+          PERIODS[(PERIODS.indexOf(plan.months) + 1) % PERIODS.length];
+        fill();
+        draw();
+      });
+      const span = (plan.months === 12 ? words.years : words.times).replace(
+        "{n}",
+        String(plan.times),
+      );
+      rows.push(
+        el(
+          "div",
+          { className: "draft-how" },
+          mode("percent", words.percent),
+          ...(fee ? [] : [mode("amount", words.amount)]),
+          text("span", "", words.by),
+          lit(
+            plan.by ? amountWords : words.howMuch,
+            "by",
+            plan.by || "",
+            (typed) => {
+              plan.by = Math.abs(Number(typed));
+              fill();
+            },
+          ),
+          text("span", "", words.every),
+          period,
+          text("span", "", words.for),
+          lit(span, "times", plan.times, (typed) => {
+            plan.times = Math.min(10, Math.max(2, Math.round(Number(typed))));
+            fill();
+          }),
+        ),
+      );
+    }
+    controls.replaceChildren(...rows);
+  };
+
+  // Each value's words come from the server; a later press supersedes an earlier draw.
+  const copies = new Map();
+  const copyFor = (n) => {
+    if (!copies.has(n)) copies.set(n, preview(n));
+    return copies.get(n);
+  };
+  // "$12.00 an hour": the number is pressed, the unit reads as the sentence's words.
+  const parted = (words_) => {
+    const at = words_.indexOf(" ");
+    return at < 0 ? [words_, ""] : [words_.slice(0, at), words_.slice(at)];
+  };
+  const opening = (words_) => {
+    const [, head = "", rest = words_] =
+      /^(Section \d+\.)(.*)$/s.exec(words_) ?? [];
+    return head ? [el("strong", { textContent: head }), rest] : [words_];
+  };
+  let generation = 0;
+  function draw() {
+    const stamp = ++generation;
+    drawControls();
+    drawEstimate();
+    check();
+    Promise.all([copyFor(end()), ...steps.map((s) => copyFor(s.value))]).then(
+      ([copy, ...stepCopies]) => {
+        if (stamp === generation) sentence(copy, stepCopies);
+      },
     );
-    return [head, paper, estimate, actions];
-  };
-  const list = box("writing-list");
-  const subjectsButton = makeButton({
-    className: "action",
-    textContent: subjects,
+  }
+
+  file.addEventListener("click", async () => {
+    file.disabled = true;
+    try {
+      await onFile(
+        value / scale,
+        steps.map((s) => ({ amount: s.value / scale, date: s.date })),
+      );
+    } finally {
+      check();
+    }
   });
-  const areas = box("writing-areas");
-  areas.hidden = true;
-  const browse = box("writing-browse", list, areas, subjectsButton);
-  const showAreas = (on) => {
-    list.hidden = on;
-    areas.hidden = !on;
-    subjectsButton.setAttribute("aria-pressed", String(on));
-  };
-  subjectsButton.addEventListener("click", () => showAreas(areas.hidden));
-  const memberTitle = heading(body.title);
-  const memberRows = body.members.map((m) =>
+
+  const byline = body.byRequest
+    ? el("div")
+    : el(
+        "div",
+        { className: "writing-author" },
+        signature(
+          { id: sponsorId, name: sponsor },
+          `${sponsor}, ${body.title}`,
+        ),
+      );
+  const paper = box("writing-paper", clause, controls);
+
+  const seats = body.seats ?? body.members.length;
+  const tally = el(
+    "div",
+    { className: "writing-tally" },
+    text("h3", "writing-heading", words.votes),
+    figure(words.toPass, String(Math.floor(seats / 2) + 1)),
+  );
+  const rows = body.members.map((m) =>
     el(
       "div",
       { className: "writing-person" },
@@ -479,82 +463,36 @@ export function draftCard({
         "div",
         {},
         text("strong", "", m.name),
-        ...(m.party ? [text("span", "", m.party)] : []),
+        text(
+          "span",
+          m.you ? "" : "draft-silent",
+          m.you ? words.you : words.silent,
+        ),
       ),
     ),
   );
-  const members = box("writing-members", memberTitle, ...memberRows);
-  // The government roster is optional. Never infer support from membership.
+  const members = box("writing-members", tally, ...rows);
   roster?.()
     .then((view) => {
       if (!view) return;
-      memberTitle.textContent = view.name;
       const byId = new Map(view.members.map((m) => [m.cardId, m]));
       body.members.forEach((m, i) => {
         const record = byId.get(m.key);
-        if (record?.face) memberRows[i].prepend(face(record.face));
+        if (record?.face) rows[i].prepend(face(record.face));
       });
     })
     .catch(() => {
       /* Keep the seat roster if the optional portraits are unavailable. */
     });
-  const root = el("div", { className: "draft-card" }, browse, members);
-  // Arriving with no subject chosen, the list of subjects stands beside the paper.
-  if (selected == null) root.classList.add("draft-listed");
-  // Clip the scrollable list at a whole row, including when the UI scale changes.
-  const observe = new globalThis.ResizeObserver((entries) => {
-    for (const { target } of entries) fit(target);
-  });
-  function fit(node) {
-    const height = node.getBoundingClientRect().height;
-    if (!height) return;
-    const end = wholeRowsWithin(node, height).height;
-    node.style.clipPath =
-      end > 0 && end < height - 1
-        ? "inset(0 0 " + (100 * (height - end)) / height + "% 0)"
-        : "";
-  }
-  for (const node of [list, areas]) {
-    observe.observe(node);
-    node.addEventListener("scroll", () => fit(node));
-  }
-  const choices = [];
-  let active = [];
-  for (const group of groups) {
-    if (!group.items.length) continue;
-    const groupTitle = heading(group.name);
-    list.append(groupTitle);
-    const jump = makeButton({ className: "pick", textContent: group.name });
-    jump.addEventListener("click", () => {
-      showAreas(false);
-      groupTitle.scrollIntoView({ block: "start" });
-      groupTitle.nextElementSibling?.focus({ preventScroll: true });
-    });
-    areas.append(jump);
-    for (const item of group.items) {
-      const button = makeButton({ className: "pick", textContent: item.label });
-      button.dataset.value = item.value;
-      if (item.blocked) button.dataset.blocked = "true";
-      const choose = () => {
-        if (button.getAttribute("aria-pressed") === "true") return;
-        for (const pick of choices)
-          pick.setAttribute("aria-pressed", String(pick === button));
-        for (const section of active) section.remove();
-        active = page(item);
-        root.append(...active);
-        if (root.isConnected) {
-          groupTitle.scrollIntoView({ block: "start" });
-          button.scrollIntoView({ block: "nearest" });
-        }
-      };
-      button.addEventListener("click", choose);
-      choices.push(button);
-      list.append(button);
-    }
-  }
-  (selected == null
-    ? choices[0]
-    : choices.find((b) => b.dataset.value === selected)
-  )?.click();
-  return root;
+
+  draw();
+  return el(
+    "div",
+    { className: "draft-card" },
+    box("writing-head", heading),
+    paper,
+    estimate,
+    members,
+    el("div", { className: "writing-actions" }, byline, why, file),
+  );
 }
