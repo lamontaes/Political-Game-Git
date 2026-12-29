@@ -60,6 +60,24 @@ describe(`business names: ${key} (seed ${seed})`, () => {
         expect(style.toLowerCase()).not.toMatch(/general store|mercantile/);
   });
 
+  it("a town's private businesses don't fill up with the county's name", () => {
+    const wide = ["utility", "information", "regional-office", "county-clerk"];
+    const taken = new Set<string>();
+    const privateCounty: string[] = [];
+    Object.keys(names.kinds).forEach((kind, i) => {
+      for (let n = 0; n < 2; n++) {
+        const own = { ...context, family: `Family${i}x${n}` };
+        const name = businessName(kind, own, taken, `${kind}-${n}`)!;
+        taken.add(name);
+        if (!wide.includes(kind) && name.startsWith("Lake County "))
+          privateCounty.push(name);
+      }
+    });
+    expect(privateCounty.length, privateCounty.join(", ")).toBeLessThanOrEqual(
+      2,
+    );
+  });
+
   it("every business in a generated opening is named from its kind's styles", () => {
     const input = generatedOpening(
       { seed, key },

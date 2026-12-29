@@ -42,15 +42,46 @@ export function fillBusinessName(
     .replaceAll("{state}", context.state);
 }
 
-/** The last word of a name, the one a street is full of when names repeat. */
+/** The first and last words of a name, the two a street is full of when names repeat. */
+const beginning = (name: string) =>
+  name.slice(0, name.indexOf(" ") >>> 0).toLowerCase();
 const ending = (name: string) =>
   name.slice(name.lastIndexOf(" ") + 1).toLowerCase();
+
+/** Kinds that carry the county's name because of what they are: they don't count toward the limit. */
+const COUNTY_WIDE = [
+  "utility",
+  "information",
+  "regional-office",
+  "county-clerk",
+];
+/** The most private businesses in a town whose names start with the county's. */
+const COUNTY_NAMED_LIMIT = 2;
+
+/** Whether a town already has as many private county-named businesses as it may. */
+function countyNamesFull(
+  context: BusinessNameContext,
+  taken: ReadonlySet<string>,
+): boolean {
+  const wide = new Set(
+    COUNTY_WIDE.flatMap((kind) =>
+      businessNameStyles(kind).map((style) => fillBusinessName(style, context)),
+    ),
+  );
+  return (
+    [...taken].filter(
+      (name) => name.startsWith(`${context.county} `) && !wide.has(name),
+    ).length >= COUNTY_NAMED_LIMIT
+  );
+}
 
 /**
  * A new business's name. Each business tries its kind's styles in its own
  * order, fixed by its id, so one world always gives the same names. Of the
- * names no business in town carries, it takes the one whose last word the
- * town has used least; when every style's name is taken, its first choice.
+ * names no business in town carries, it takes the one whose first and last
+ * words the town has used least, and on a tie one that does not start with the
+ * county's name; a town takes no more than two private county names. When
+ * every style's name is taken, it takes its first choice.
  */
 // stopgapId: SG-CORE-business-names-temporary
 export function businessName(
@@ -64,14 +95,27 @@ export function businessName(
   const inOwnOrder = [...businessNameStyles(kind)]
     .sort((a, b) => rank(a).localeCompare(rank(b)))
     .map((style) => fillBusinessName(style, context));
-  const uses = new Map<string, number>();
-  for (const name of taken)
-    uses.set(ending(name), (uses.get(ending(name)) ?? 0) + 1);
-  const used = (name: string) => uses.get(ending(name)) ?? 0;
+  const count = (words: (name: string) => string) => {
+    const uses = new Map<string, number>();
+    for (const name of taken)
+      uses.set(words(name), (uses.get(words(name)) ?? 0) + 1);
+    return (name: string) => uses.get(words(name)) ?? 0;
+  };
+  const starts = count(beginning);
+  const ends = count(ending);
+  const countyNamed = (name: string) => name.startsWith(`${context.county} `);
+  const free = inOwnOrder.filter((name) => !taken.has(name));
+  const allowed =
+    !COUNTY_WIDE.includes(kind) && countyNamesFull(context, taken)
+      ? free.filter((name) => !countyNamed(name))
+      : free;
   return (
-    inOwnOrder
-      .filter((name) => !taken.has(name))
-      .sort((a, b) => used(a) - used(b))[0] ?? inOwnOrder[0]
+    [...(allowed.length ? allowed : free)].sort(
+      (a, b) =>
+        starts(a) + ends(a) - (starts(b) + ends(b)) ||
+        ends(a) - ends(b) ||
+        Number(countyNamed(a)) - Number(countyNamed(b)),
+    )[0] ?? inOwnOrder[0]
   );
 }
 

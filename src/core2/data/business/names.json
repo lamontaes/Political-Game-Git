@@ -31,23 +31,15 @@
       "{family} Tool and Die",
       "{family} Fabrication"
     ],
-    "wholesale": [
-      "{family} Supply Company",
-      "{county} Farm Supply",
-      "{county} Feed and Grain",
-      "{family} Distributing"
-    ],
+    "wholesale": ["{family} Supply Company", "{county} Farm Supply"],
     "retail": [
       "{family}'s Market",
       "{family} Foods",
       "{town} Market",
       "{family} Mart"
     ],
-    "trucking": ["{family} Trucking", "{county} Freight", "{family} Transport"],
-    "information": [
-      "{county} Telephone Cooperative",
-      "{county} Communications"
-    ],
+    "trucking": ["{family} Trucking"],
+    "information": ["{county} Telephone Cooperative"],
     "bank": [
       "{family} Community Bank",
       "{family} Bank",
