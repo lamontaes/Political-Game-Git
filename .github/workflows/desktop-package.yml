@@ -27,7 +27,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-latest
+          - os: macos-15
             command: "node scripts/package.mjs --mac --arm64"
             name: mac-arm64
           - os: windows-latest
