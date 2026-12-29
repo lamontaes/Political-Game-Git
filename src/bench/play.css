@@ -189,6 +189,8 @@
   --t-h3: 23px;
   --t-h2: 26px;
   --t-h1: 34px;
+  /* The two panels of Ask for money, the drawing's height where it fits. */
+  --phone-who-h: min(568px, 62vh);
   /* One donor's face on the Money page. */
   --donor-face: 112px;
   --t-name: 40px;
@@ -7221,4 +7223,105 @@ body.color-blind .meeting-member.vote-abstain {
 .draft-card .writing-list,
 .draft-card .writing-areas {
   scroll-padding: 0;
+}
+
+/* ---- Ask for money (the approved drawing): who to call, and the one picked ---- */
+.phone-who {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+  font-family: var(--ui);
+}
+.phone-who > .roster-screen {
+  width: 100%;
+  grid-template-columns: minmax(0, 430fr) minmax(0, 816fr);
+  gap: 8px;
+  align-items: stretch;
+  min-height: var(--phone-who-h);
+}
+.phone-who .roster,
+.phone-who .roster-page {
+  min-width: 0;
+  padding: 10px 12px;
+  background: var(--wash);
+}
+/* The rows are counted to fit, so the list is never cut inside its panel. */
+#sheet-body .phone-who .pick-list.roster {
+  margin: 0;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+}
+.phone-who-more {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+}
+#sheet-body .phone-who .pick-list .pick {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 12px;
+  row-gap: 0;
+}
+.phone-who .pick small {
+  grid-column: 1;
+  grid-row: 2;
+  font: var(--pick-aside-font);
+  color: var(--gold);
+}
+.phone-who .pick span {
+  grid-column: 2;
+  grid-row: 2;
+  color: var(--cream);
+}
+.phone-who .roster-page {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  grid-template-rows: 1fr auto;
+  gap: 16px;
+}
+.phone-who-face {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 24px;
+}
+.phone-who-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 24px;
+}
+.phone-who-facts h3,
+.phone-who-facts p {
+  margin: 0;
+}
+.phone-who-facts > p {
+  color: var(--gold);
+}
+.phone-who-facts > :not(h3, p) {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  margin-top: 12px;
+}
+#sheet-body .phone-who-facts > :not(h3, p) {
+  color: var(--gold);
+}
+#sheet-body .phone-who-facts .record-value {
+  color: var(--cream);
+}
+.phone-who-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+}
+#sheet-body .phone-who-actions .action,
+#sheet-body .phone-who-more .action {
+  margin: 0;
+}
+#sheet-body .phone-who-actions .action {
+  min-width: 260px;
 }

@@ -1091,6 +1091,21 @@
     "follow": "Follow",
     "unfollow": "Unfollow"
   },
+  "phoneWho": {
+    "title": "Ask for money",
+    "myRelation": "My {relation}",
+    "never": "Never asked",
+    "declined": "Declined",
+    "amountInMonth": "{amount} in {month}",
+    "gaveMe": {
+      "male": "He gave me",
+      "female": "She gave me",
+      "other": "They gave me"
+    },
+    "lastTalked": "The last time we talked",
+    "call": "Call {name}",
+    "more": "More people"
+  },
   "jobs": {
     "work": "Work",
     "study": "Study",

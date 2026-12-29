@@ -2801,7 +2801,7 @@ let campaignFrom;
  */
 // The campaign phone uses the ordinary scene and reply controls. A press
 // makes at most one call. Closing the scene never schedules another.
-function phoneScene({ filingId, ask, dial }) {
+function phoneScene({ filingId, ask, dial, once }) {
   closeSheet();
   renderTalk(undefined);
   onContinue = undefined;
@@ -2837,6 +2837,7 @@ function phoneScene({ filingId, ask, dial }) {
     labels: controls.campaignContact,
     money: moneyWords,
     ask,
+    once,
     dial: async (from) => {
       const r = await dial(from);
       if (r.packet) renderPacket(r.packet);

@@ -12,6 +12,7 @@ export function callSitting({
   tell,
   end,
   leave,
+  once,
 }) {
   // The sitting's total so far, as the last call came back with it.
   let sitting;
@@ -32,7 +33,8 @@ export function callSitting({
       }
       talk(r, () => {
         const words = [totalWords(1, donor.givenMinor)];
-        if (r.packet?.kind === "complete") ready(words);
+        // A call to one picked person is over when it is over.
+        if (!once && r.packet?.kind === "complete") ready(words);
         else tell(words);
       });
     });
