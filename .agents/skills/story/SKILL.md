@@ -86,7 +86,7 @@ Picking
 Scenes that silently vanish
 
 - A purpose the bank cannot word becomes a journal line or an empty scene, with no error. A tree with fewer than two repliable moves is skipped.
-- A table row is not a record: a scene needs a logged event. An action nothing calls in play never fires; count it first with `scripts/dialogue-batch/event-count.ts`.
+- A table row is not a record: a scene needs a logged event. An action nothing calls in play never fires; count it first with `scripts/story/event-count.ts`.
 - A scene about the player's own act may need `stopsDay`, or it never stops the day. `seasonCap` in `director.json` limits repeats.
 - The engine offers and the player decides: write the yes from the player's reply, never for them.
 - Deleting a scene kind can silence talk that read its moments, and can orphan the only way to write a record. Check the causes and menu acts it carried.

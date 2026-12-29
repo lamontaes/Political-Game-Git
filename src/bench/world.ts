@@ -1,7 +1,4 @@
-import { purposeScene, sentencesOf } from "../director/purpose-scene";
-import { composeScene } from "../director/scene";
-import { openConversation } from "../director/conversation";
-import { SITUATION_LIBRARY } from "../director/scheduling";
+import { writtenScene } from "../director/written-scene";
 import {
   addDays,
   ageOnDate,
@@ -723,40 +720,10 @@ function* benchWorldStages(
   options.onOpening?.(opening);
   const director = createDirector({
     watch: [],
-    // A purpose stop opens only when its talk can be worded, as play words it.
-    purposeWords: (state, self, personId, entry, { moment, keep }) => {
-      const scene = purposeScene(state, self, personId, entry, {
-        look: !keep,
-        ...(moment ? { moment } : {}),
-      });
-      if (!scene) return null;
-      return scene.kind === "skipped"
-        ? { skipped: scene.reason }
-        : { said: sentencesOf(scene.scene) };
-    },
-    // A scene that opens a talk stops the day only when the talk says
-    // something past its opener: the talk's own composer, looking only, with
-    // the one the scene opens with and the moment as its occasion.
-    saysPastOpener: (state, self, personId, entry) => {
-      const binding = entry.bindings[0];
-      const type = SITUATION_LIBRARY.types.find(
-        (row) => row.key === binding?.typeKey,
-      ) as { purpose?: string } | undefined;
-      if (!binding || binding.said || type?.purpose) return true;
-      const talkToId = composeScene(state, self, personId, entry)?.talkToId;
-      if (!talkToId) return true;
-      const talk = openConversation(state, personId, talkToId, {
-        director: self,
-        occasionId: entry.momentId,
-        presentIds: binding.presentIds,
-        look: true,
-      });
-      return (
-        talk.choices.length > 0 ||
-        talk.lines.some(
-          (line) => line.kind !== "greet" && line.kind !== "family-open",
-        )
-      );
+    // A scene opens only when the writers' page or a recorded speech gives it something to say.
+    opensWith: (state, self, personId, entry, moment) => {
+      const scene = writtenScene(state, self, personId, entry, { moment });
+      return scene?.speech?.parts ?? scene?.lines.map((row) => row.text) ?? [];
     },
   });
   const core = createLifeCore(opening, {

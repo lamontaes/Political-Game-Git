@@ -127,13 +127,6 @@ export async function personCardNode(
                   ? fill(ctx.controls.who.viewUnknown)
                   : ctx.controls.who.viewUnknownThey,
             ),
-            ...(c.viewAbout
-              ? [
-                  introText(
-                    ctx.controls.who.viewAbout.replace("{about}", c.viewAbout),
-                  ),
-                ]
-              : []),
           ),
         ]
       : []),

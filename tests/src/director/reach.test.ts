@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { drawPlace } from "../../../scripts/core2-year/place";
-import { OPENING_DATE } from "../../../scripts/dialogue-batch/play-lives";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
+import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
-import { reachReport } from "../../../scripts/dialogue-batch/reach";
+import { reachReport } from "../../../scripts/story/reach";
 import { SITUATION_LIBRARY } from "../../../src/director/scheduling";
 
 // Every situation type either fired in a played year from a recorded cause,
@@ -17,7 +17,7 @@ describe(`the director's reach in ${place.key} (seed ${place.seed})`, () => {
   it("fires each type from a cause record or names why it did not, and a quiet day fires nothing", () => {
     // Play runs without the debug checks (AGENTS.md).
     setBookkeeping(false);
-    const world = buildBenchWorld(place.seed, OPENING_DATE, {
+    const world = buildBenchWorld(place.seed, gameStartDate(), {
       twoLevel: true,
       placeKey: place.key,
     });

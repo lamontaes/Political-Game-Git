@@ -59,7 +59,6 @@ import { schoolFinished } from "./school";
 import { SITUATION_LIBRARY } from "./scheduling";
 import { pickFromBoard, scheduleMoment, type BoardOfferInput } from "./board";
 import { cardsByString, rowsOnRecord } from "./strings";
-import { saidOf } from "./address-render";
 import type { ScheduleEntry } from "./scheduling";
 import { stopgap } from "../core2/stopgaps";
 import { promisesBetween } from "../core2/modules/promises";
@@ -320,33 +319,18 @@ export function createDirector(
     watch: readonly PersonId[];
     data?: DirectorData;
     /**
-     * What a purpose scene says: every sentence the one it is with may say, or
-     * why the records given cannot word it; null for a moment with no such
-     * scene (the bench passes the purpose scene's own composer; the ledger
-     * cannot import it without a load-order cycle). A stop opens only when it
-     * can be worded. `moment`: one not on the ledger. `keep`: the scene is
-     * going to play, so what it says counts as said to the doors after it.
+     * What a scene opens with, from the writers' page or the record of a speech
+     * (written-scene.ts); empty where nobody has written it. A scene that opens
+     * with nothing never stops the day. `moment`: one not on the ledger. Left
+     * out by a caller that only picks scenes and never opens one.
      */
-    purposeWords?: (
+    opensWith?: (
       core: Readonly<CoreState>,
       director: Director,
       personId: PersonId,
       entry: ScheduleEntry,
-      look: { moment?: Moment; keep?: boolean },
-    ) => { said: readonly string[] } | { skipped: string } | null;
-    /**
-     * Whether a scene's talk with the one it opens with says anything past
-     * its opener (the bench passes the talk's own composer, looking only;
-     * the ledger cannot import it without a load-order cycle). A scene with
-     * nothing to say is the Journal's line, closed with why
-     * (director-street-news-scene-ends-after-its-opener).
-     */
-    saysPastOpener?: (
-      core: Readonly<CoreState>,
-      director: Director,
-      personId: PersonId,
-      entry: ScheduleEntry,
-    ) => boolean;
+      moment?: Moment,
+    ) => readonly string[];
   } = { watch: [] },
 ): Director {
   const data = options.data ?? DEFAULT_DIRECTOR_DATA;
@@ -1929,7 +1913,7 @@ export function createDirector(
       const queued = interrupts.findIndex((row) => row.entry === entry);
       if (queued >= zero) interrupts.splice(queued, one);
       if (unworded(core, entry, book.personId)) continue;
-      const said = doorSays(core, entry, book.personId);
+      const said = options.opensWith?.(core, self, book.personId, entry) ?? [];
       if (first) {
         if (said.some((text) => first!.said.has(text))) continue;
         entry.secondOf = first.momentId;
@@ -1941,7 +1925,7 @@ export function createDirector(
       }
       first = {
         momentId: entry.momentId,
-        said: new Set(doorSays(core, entry, book.personId, true)),
+        said: new Set(said),
       };
       entry.outcome = "scene-now";
       interrupts.push({
@@ -1949,19 +1933,6 @@ export function createDirector(
         entry,
       });
     }
-  }
-
-  /** What a resident may say at their door; `keep` when it is the one that plays. */
-  function doorSays(
-    core: Readonly<CoreState>,
-    entry: ScheduleEntry,
-    personId: PersonId,
-    keep = false,
-  ): readonly string[] {
-    const words = options.purposeWords?.(core, self, personId, entry, { keep });
-    if (words && "skipped" in words)
-      throw new Error(`A staged door has no words: ${words.skipped}`);
-    return words?.said ?? [];
   }
 
   /**
@@ -2087,78 +2058,19 @@ export function createDirector(
    * anyone not controlled stop nothing.
    */
   /**
-   * Whether a staged scene has someone to speak or something for the player
-   * to choose: one of its scenes has a purpose (a talk with replies), or casts
-   * someone besides the player. A scene with neither is only narration, and
-   * goes to the journal rather than stopping the clock (the lead's review of
-   * #8812: "the house is quiet" stopped a morning). One rule for interrupting
-   * and waiting scenes.
-   */
-  function speaks(
-    core: Readonly<CoreState>,
-    entry: ScheduleEntry,
-    personId: PersonId,
-  ): boolean {
-    const cause = core.durableLog.get(
-      ledger.people.get(personId)?.momentsById.get(entry.momentId)?.causeId ??
-        "",
-    );
-    const cast = (
-      row: ScheduleEntry["bindings"][number],
-      role: string | undefined,
-    ) => row.roles.find((r) => r.role === role)?.personIds[zero];
-    return entry.bindings.some((row) => {
-      // The library's rows carry the purpose talk's fields too (PurposeType).
-      const type = SITUATION_LIBRARY.types.find(
-        (t) => t.key === row.typeKey,
-      ) as
-        | ((typeof SITUATION_LIBRARY.types)[number] & {
-            purpose?: string;
-            asked?: string;
-          })
-        | undefined;
-      // A purpose talk speaks when the one who asks, and the one asked, are
-      // people on record: the same cast the purpose scene composes from.
-      if (type?.purpose) {
-        const askerId = cast(row, type.asker);
-        return (
-          !!askerId &&
-          core.people.has(askerId) &&
-          core.people.has(cast(row, type.asked) ?? personId) &&
-          // and the talk can be worded from the records given: a purpose
-          // scene the bank cannot word opens on an empty talk (a constituent
-          // stop on a state law, Campanilla, Puerto Rico, Feb 4).
-          !(
-            "skipped" in
-            (options.purposeWords?.(core, self, personId, entry, {}) ?? {})
-          )
-        );
-      }
-      return (
-        // A speech heard plays only when its record kept the words.
-        row.said
-          ? saidOf(cause?.facts).length > P.zero
-          : row.roles.some((role) =>
-              role.personIds.some((id) => id !== personId),
-            )
-      );
-    });
-  }
-
-  /**
-   * Why a scene cannot be worded for the person, read before it is picked or
-   * opened: no one speaks and nothing is chosen (`silent`), or its talk says
-   * nothing past its opener (`nothing-said`). Nothing when it can.
+   * Why a scene cannot open for the person, read before it is picked or opened:
+   * nobody has written what it says (`silent`). Nothing when it can. One rule
+   * for interrupting and waiting scenes, doors and calls.
    */
   function unworded(
     core: Readonly<CoreState>,
     entry: ScheduleEntry,
     personId: PersonId,
-  ): "silent" | "nothing-said" | undefined {
-    if (!speaks(core, entry, personId)) return "silent";
-    if (options.saysPastOpener?.(core, self, personId, entry) === false)
-      return "nothing-said";
-    return undefined;
+  ): "silent" | undefined {
+    return options.opensWith &&
+      !options.opensWith(core, self, personId, entry).length
+      ? "silent"
+      : undefined;
   }
 
   function registerInterrupts(core: CoreState): void {
@@ -2169,13 +2081,9 @@ export function createDirector(
         !core.people.get(moment.personId)?.alive
       )
         continue;
-      const cut = unworded(core, entry, moment.personId);
-      if (cut) {
+      if (unworded(core, entry, moment.personId)) {
         entry.outcome = "journal-line";
-        entry.closed =
-          cut === "silent"
-            ? data.waitingStop.silent
-            : data.waitingStop.nothingSaid;
+        entry.closed = data.waitingStop.silent;
         continue;
       }
       const frontier = playerClockFrontierV1(core, moment.personId);
@@ -2371,15 +2279,9 @@ export function createDirector(
         if (row.openUntil < date) {
           row.entry.outcome = "journal-line";
           row.entry.closed = data.waitingStop.notMet;
-        } else {
-          const cut = unworded(core, row.entry, personId);
-          if (cut) {
-            row.entry.outcome = "journal-line";
-            row.entry.closed =
-              cut === "silent"
-                ? data.waitingStop.silent
-                : data.waitingStop.nothingSaid;
-          }
+        } else if (unworded(core, row.entry, personId)) {
+          row.entry.outcome = "journal-line";
+          row.entry.closed = data.waitingStop.silent;
         }
       const open = rows.filter((row) => row.entry.outcome === "scene-waiting");
       waiting.set(
@@ -2838,11 +2740,9 @@ export function createDirector(
         const entry = weigh(core, book, moment, true);
         if (!entry.bindings.length)
           return `no scene bound (${entry.board?.cards.map((row) => `${row.typeKey}: ${row.cut ?? "bound"}`).join(", ") || "no card"})`;
-        const words = options.purposeWords?.(core, self, personId, entry, {
-          moment,
-        });
-        if (!words) return "the scene has no words of its own";
-        return "skipped" in words ? words.skipped : undefined;
+        return options.opensWith?.(core, self, personId, entry, moment).length
+          ? undefined
+          : "nobody has written what the scene says";
       } finally {
         core.durableLog.delete(record.id);
       }

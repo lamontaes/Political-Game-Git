@@ -22,7 +22,7 @@ import {
 import { heardVoice, speakerVoice } from "../director/speaker-voice";
 import { isOnShift } from "../director/shift";
 import { tapOpens } from "./meeting-reason";
-import { sceneNow, state, togetherNow } from "./session-state";
+import { state, togetherNow, whereNow } from "./session-state";
 import { roomIds } from "./scene";
 import { visitPlace } from "./places";
 
@@ -81,7 +81,8 @@ function inRoom(
   themId: PersonId,
   recordId: string,
   page: WrittenPage,
-  continuing = false,
+  /** Who the room shows, where the caller has just drawn it. */
+  shown?: readonly PersonId[] | "whoever-is-on-duty",
 ) {
   const at = togetherNow(core, id);
   if (
@@ -115,11 +116,11 @@ function inRoom(
       ? Object.keys(
           visitPlace(core, id, at.roomId, at.minuteOfDay).names,
         ).filter((person) => person !== id)
-      : continuing
+      : shown === "whoever-is-on-duty"
         ? // The introduction changes acquaintance order. Recheck the actual
           // on-duty room on reply, even if the speaker moved off the strip.
           roomIds(core, id, state.player?.packet)
-        : sceneNow(core, id).people.map((p) => p.personId);
+        : (shown ?? whereNow(core, id).people.map((p) => p.personId));
   if (!presentIds.includes(themId)) return;
   return { at, presentIds };
 }
@@ -175,16 +176,18 @@ function choices(code: string, beat?: Beat) {
     sourceRecordIds: [code + ":" + p.at],
   }));
 }
-export function openWork(
+/** The page's talk with someone at work, if it has one now. Only looking: nobody is met and no voice is kept. */
+export function workTalkFor(
   core: CoreState,
   id: PersonId,
   otherId: PersonId,
   position: string | null,
+  shown?: readonly PersonId[],
 ) {
   const page = position === null ? shift : inquiry;
   const recordId = position ?? core.people.get(id)?.jobId;
   if (!recordId) return;
-  const room = inRoom(core, id, otherId, recordId, page);
+  const room = inRoom(core, id, otherId, recordId, page, shown);
   if (!room || !room.at.roomId) return;
   const found = first(page, {
     core,
@@ -198,10 +201,20 @@ export function openWork(
   if (
     !found ||
     voice === undefined ||
-    !found.start.view.opens.lines.some((l) => l.who === "Them") ||
-    !heardVoice(core, otherId, voice)
+    !found.start.view.opens.lines.some((l) => l.who === "Them")
   )
     return;
+  return { page, recordId, room, roomId: room.at.roomId, found, voice };
+}
+export function openWork(
+  core: CoreState,
+  id: PersonId,
+  otherId: PersonId,
+  position: string | null,
+) {
+  const offered = workTalkFor(core, id, otherId, position);
+  if (!offered || !heardVoice(core, otherId, offered.voice)) return;
+  const { page, recordId, room, roomId, found, voice } = offered;
   const c: WorkConversation = {
     playerId: id,
     otherId,
@@ -219,7 +232,7 @@ export function openWork(
       beat: found.start,
       recordId,
       date: room.at.date,
-      organization: room.at.roomId,
+      organization: roomId,
       voice,
     },
   };
@@ -233,7 +246,14 @@ export function workAnswer(
 ): WorkConversation {
   const h = c.work;
   if (!h?.beat) throw Error("Not an offered line");
-  const room = inRoom(core, c.playerId, c.otherId, h.recordId, h.page, true);
+  const room = inRoom(
+    core,
+    c.playerId,
+    c.otherId,
+    h.recordId,
+    h.page,
+    "whoever-is-on-duty",
+  );
   if (
     !room ||
     h.organization !== room.at.roomId ||

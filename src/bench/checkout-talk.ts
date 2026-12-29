@@ -3,7 +3,7 @@ import type { Conversation, ConversationLine } from "../director/conversation";
 import type { Spoken } from "../director/pages/page-talk";
 import { heardVoice } from "../director/speaker-voice";
 import { checkoutFacts } from "./checkout";
-import { sceneNow, state, togetherNow } from "./session-state";
+import { whereNow, state, togetherNow } from "./session-state";
 
 type Facts = NonNullable<ReturnType<typeof checkoutFacts>>;
 type Exchange = NonNullable<Facts["exchange"]>;
@@ -17,7 +17,7 @@ function current(core: CoreState, playerId: PersonId, themId: PersonId) {
   const visit = state.visit;
   if (!visit || visit.date !== core.date) return;
   const at = togetherNow(core, playerId);
-  const presentIds = sceneNow(core, playerId).people.map(
+  const presentIds = whereNow(core, playerId).people.map(
     (p) => p.personId as PersonId,
   );
   const facts = checkoutFacts(

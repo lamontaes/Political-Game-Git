@@ -24,7 +24,7 @@
  * enough there.
  */
 import { historyOf } from "../core2/past";
-import { officeSaid } from "./cause-facts";
+import { officeSaid } from "./office-said";
 import { metRecords, relationFacts, type MetRecord } from "./relation-facts";
 import { P } from "../core2/parameters";
 import { coreAPI } from "../core2/state";

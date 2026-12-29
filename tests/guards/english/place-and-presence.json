@@ -1,0 +1,62 @@
+{
+  "says": "No line says only where the player is or who is with them (\"You're in {place}\", \"{person} is with you\"); the screen shows both.",
+  "from": [
+    {
+      "date": "2026-10-24",
+      "words": "Yeah, Noah Chan is with you. I've said remove this person is with you and shit like that. Why is there, like, that shouldn't even pop up? Or you know, I don't know. It should be something, you know, you show up at night and there's no one"
+    },
+    {
+      "date": "2026-10-27",
+      "words": "See this Solito Public Schools. Like, what the hell? Nobody's there right now. Somebody at home studies here. Dana Roach works here. What? These subtitles need to fucking go."
+    },
+    {
+      "date": "2026-10-27",
+      "words": "Again, you're in Salida. I hate that shit. When it says you're in place or person is with you, I hate those. Remove every instance of that from the English engine. Block that. Remove every single hard-coded instance of that."
+    },
+    {
+      "date": "2026-10-28",
+      "words": "\"Someone at home studies here\" on a place card: remove. This goes for most of the game: things do not pop up because someone the player knows does them. It matters only when a scene makes it matter or it comes up in dialogue.",
+      "via": "CTO log paraphrase"
+    },
+    {
+      "date": "2026-10-26",
+      "words": "I assume this is a scene. It is a Monday in January. You're at home. ... It shouldn't say you're at home. You're obviously [there]."
+    },
+    {
+      "date": "2026-10-15",
+      "words": "Two short narrator lines (\"Your son is with you.\" \"You got a job.\") do not set a scene.",
+      "via": "OWNER-DECISIONS ruling text, not verbatim"
+    },
+    {
+      "date": "2026-10-24",
+      "words": "People in the house need a reason to be there: no \"X is with you\"",
+      "via": "OWNER-DECISIONS.md"
+    }
+  ],
+  "patterns": [
+    "^(?:You(?:'re| are)(?: now| out| over| back| standing| inside)? (?:in|at|inside) (?:\\{[a-z]+\\}|\\$\\{[^}]+\\}|your (?:home|house|workplace)|the (?:house|office|plant)|(?:work|school|class|town|downtown))(?: (?:home|house|place|today))?|You(?:'re| are) (?:outside|home|back home|here|downtown|in town|out and about|at home)|Welcome to \\{(?:place|town)\\})\\.?$",
+    "(?:\\{[a-z]+\\}|\\$\\{[^}]+\\}|Your [a-z]+)(?:,[^.]*,)? (?:is|are) (?:with you|here|there|waiting(?: for you)?)(?: too| (?:when you [a-z ]+|for it))?\\.$|, and (?:\\{[a-z]+\\}|\\$\\{[^}]+\\}) is there(?: [a-z ]+)?\\.$|is among the people who have come"
+  ],
+  "catches": [
+    "You're in {place}.",
+    "You are at {employer}.",
+    "You're over at {host} place.",
+    "You're outside.",
+    "You're home.",
+    "{name} is with you.",
+    "Your mother is with you.",
+    "A child has been born, and {other} is there.",
+    "You're in ${town}.",
+    "You are at home",
+    "It is a Monday in January. You're at home.",
+    "Your son is with you."
+  ],
+  "spares": [
+    "You're in the cereal aisle when {name} parks a cart across from you.",
+    "You're in {outlet}, and not in a good way.",
+    "{name} is here tonight.",
+    "I'm with you on {bill}.",
+    "{other} falls in step with you in the hallway.",
+    "The phone rings."
+  ]
+}

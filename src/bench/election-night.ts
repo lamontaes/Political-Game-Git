@@ -6,19 +6,15 @@
  * nothing (the engine never votes for the player). That night the returns
  * come in place by place from the count's own records, smallest place first,
  * as a small place's tally is done first, until the race is called. The
- * narrator's words are the director's (`src/director/election-day.ts`);
- * the screen shows the count's numbers and names as record data.
+ * screen shows the count's numbers and names as record data.
  */
 import type { PollingVisit } from "../director/polling-place";
-import { electionDayLine, type DayFact } from "../director/election-day";
 import {
   CAMPAIGNS_MODULE_ID,
   type CampaignRow,
 } from "../core2/modules/campaigns";
 import {
   ELECTIONS_MODULE_ID,
-  atLargeGroup,
-  ballot,
   contestOf,
   filingsOfPerson,
   type ContestRow,
@@ -46,12 +42,12 @@ import {
   resultsScene,
 } from "./results";
 
-type Line = { text: string; sourceRecordIds: string[] };
+/** A row of the night's page: what it is, and the record's value. */
+interface Row {
+  label: string;
+  value: string;
+}
 
-const fact = (text: string | number, ...ids: string[]): DayFact => ({
-  text: String(text),
-  sourceRecordIds: ids.filter(Boolean),
-});
 const count = (n: number) => n.toLocaleString("en-US");
 
 function townName(api: CoreAPI): string | null {
@@ -107,7 +103,7 @@ function canvasser(api: CoreAPI, filingId: string, personId: string) {
 }
 
 /**
- * Election morning: what the narrator says, and whether the player, as a
+ * Election morning: where the day is spent, and whether the player, as a
  * candidate, can canvass before going (or not going) to vote.
  */
 export function electionDay(
@@ -120,152 +116,40 @@ export function electionDay(
   const api = coreAPI(core);
   const date = visit?.record.electionDate ?? awayDate ?? "";
   const own = ownFiling(api, personId, date);
-  const moment = {
-    key: `${personId}:${date}`,
-    worldSeed: core.seed,
-    recordIds: visit
-      ? visit.contests.map((row) => row.id)
-      : own
-        ? [own.contest.id]
-        : [],
-  };
-  const place = townName(api);
-  const lines: Line[] = [];
-  const say = (role: string, facts: Record<string, DayFact>) => {
-    const line = electionDayLine(role, facts, moment);
-    if (line) lines.push(line);
-  };
-  say("morning", place ? { place: fact(place) } : {});
-  if (own) {
-    // "Against" one name is true only of a one-seat race with one other
-    // name on its ballot; a race for several seats or many names has no
-    // single rival to name (Whitehall: nine names, one "against").
-    const others = atLargeGroup(api, own.contest)
-      .flatMap((seat) => ballot(api, seat.id))
-      .filter((row) => row.personId !== personId);
-    const rival =
-      atLargeGroup(api, own.contest).length === 1 && others.length === 1
-        ? others[0]
-        : undefined;
-    const rivalName = rival ? nameOf(api, rival.personId) : null;
-    say("ballot", {
-      candidate: fact("yes", own.filing.id),
-      office: fact(own.contest.title, own.contest.id),
-      ...(rival && rivalName ? { opponent: fact(rivalName, rival.id) } : {}),
-    });
-  } else if (visit) {
-    const races = visit.contests.length;
-    say("ballot", {
-      number: fact(count(races), ...visit.contests.map((row) => row.id)),
-      [races === 1 ? "one" : "several"]: fact("yes"),
-      ...(races === 1
-        ? { office: fact(visit.contests[0]!.title, visit.contests[0]!.id) }
-        : {}),
-    });
-  }
   // Where the voter votes, from the voting engine's polling place record: the
-  // building (the town government's own), the precinct where the town has
-  // more than one, and one of the people who work it that day.
+  // building (the town government's own).
   const polls = visit?.pollingPlaceId
     ? pollingPlaceOf(api, personId, date)
     : null;
   const building = polls?.buildingId
     ? core.organizations.get(polls.buildingId as EntityId)
     : undefined;
-  if (polls) {
-    const cited = [polls.id, ...(polls.buildingId ? [polls.buildingId] : [])];
-    say("polls", {
-      ...(building ? { building: fact(building.name, ...cited) } : {}),
-      ...(polls.precincts > 1
-        ? { precinct: fact(polls.precinct, ...cited) }
-        : {}),
-    });
-  }
-  const workerId = polls?.pollWorkers?.ids.find((id) => id !== personId);
-  const worker = workerId ? nameOf(api, workerId) : null;
-  if (polls && workerId && worker)
-    say("poll-worker", { worker: fact(worker, polls.id, workerId) });
   const helper = own ? canvasser(api, own.filing.id, personId) : null;
-  if (own && !canvassed)
-    say("canvass", {
-      ...(helper ? { helper: fact("yes", helper) } : {}),
-      ...(helper ? { name: fact(nameOf(api, helper) ?? "", helper) } : {}),
-    });
-  const withId = visit?.withIds[0];
-  const withName = withId ? nameOf(api, withId) : null;
   return {
     date,
     /** Where the day is spent: the polling building where the player votes, else the town. */
-    where: building?.name ?? place ?? null,
-    contestIds: moment.recordIds,
-    lines,
+    where: building?.name ?? townName(api) ?? null,
     canvass:
       own && !canvassed ? { filingId: own.filing.id, helperId: helper } : null,
     // No polling visit: someone who lives outside the town the count reads (an
-    // eviction, a move) has no ballot here, so the day offers no vote.
+    // eviction, a move) has no ballot here, so the day offers no vote and goes on to the
+    // count (owner, Nov 9: "It just shouldn't let you do it if you can't vote.").
     away: !visit,
-    // The choice itself is asked after the canvass, or at once, and only of a player
-    // who can vote here: with no polling visit nothing is asked and the day goes on
-    // to the count (owner, Nov 9: "It just shouldn't let you do it if you can't vote.").
-    ask: visit
-      ? [
-          electionDayLine(
-            "vote-ask",
-            withName && withId
-              ? { with: fact("yes"), companion: fact(withName, withId) }
-              : {},
-            moment,
-          ),
-        ].filter((line): line is Line => line !== null)
-      : [],
   };
 }
 
-/** What the narrator says after the canvass, from the campaign day's result. */
-export function canvassedLine(
-  core: CoreState,
-  personId: string,
-  date: string,
-  filingId: string,
-  result: { doorsKnocked: number; reached: number },
-): Line | null {
-  const doors = result.doorsKnocked;
-  return electionDayLine(
-    "canvassed",
+/** What the canvass came to: the doors knocked and the people who answered. */
+export function canvassedRows(result: {
+  doorsKnocked: number;
+  reached: number;
+}): Row[] {
+  return [
     {
-      ...(doors > 0 ? { number: fact(count(doors)) } : {}),
-      [doors === 0 ? "none" : doors === 1 ? "one" : "several"]: fact("yes"),
-      ...(doors > 0
-        ? {
-            [result.reached > 0 ? "talked" : "nobody"]: fact("yes"),
-            reached: fact(count(result.reached)),
-          }
-        : {}),
+      label: controls.electionDay.doors,
+      value: count(result.doorsKnocked),
     },
-    {
-      key: `${personId}:${date}:canvassed`,
-      worldSeed: core.seed,
-      recordIds: [filingId],
-    },
-  );
-}
-
-/** What the narrator says when the player stays home. */
-export function stayedHomeLine(
-  core: CoreState,
-  personId: string,
-  date: string,
-  contestIds: readonly string[],
-): Line | null {
-  return electionDayLine(
-    "stayed-home",
-    {},
-    {
-      key: `${personId}:${date}:home`,
-      worldSeed: core.seed,
-      recordIds: contestIds,
-    },
-  );
+    { label: controls.electionDay.talked, value: count(result.reached) },
+  ];
 }
 
 /**
@@ -288,21 +172,13 @@ export function electionNight(core: CoreState, personId: string) {
   const result = resultOf(api, race.contestId);
   if (!result) return null;
   const recordId = `election-result:${race.contestId}`;
-  const moment = (step: string) => ({
-    key: `${personId}:${race.contestId}:${step}`,
-    worldSeed: core.seed,
-    recordIds: [recordId],
-  });
-  const place = townName(api);
-  const office = fact(race.title, race.contestId);
   const names = new Map(race.candidates.map((row) => [row.id, row.name]));
-  const steps: { lines: Line[]; totals: { name: string; votes: number }[] }[] =
-    [];
-  const open = electionDayLine(
-    "returns-open",
-    { office, ...(place ? { place: fact(place) } : {}) },
-    moment("open"),
-  );
+  const steps: {
+    /** The place that just reported, on the count's own steps. */
+    place?: string;
+    rows: Row[];
+    totals: { name: string; votes: number }[];
+  }[] = [];
   // The places report in the order the count kept: smallest first.
   const places = (returnsOf(api, race.contestId)?.reports ?? []).filter(
     (row) => row.cast > 0 && Object.values(row.votes).some((n) => n > 0),
@@ -314,112 +190,44 @@ export function electionNight(core: CoreState, personId: string) {
         votes: running[row.id] ?? 0,
       }))
       .sort((a, b) => b.votes - a.votes || a.name.localeCompare(b.name));
-  steps.push({ lines: open ? [open] : [], totals: board({}) });
+  steps.push({ rows: [], totals: board({}) });
   if (!race.unopposed)
-    places.forEach((row, index) => {
-      const here = Object.entries(row.votes)
-        .filter(([id]) => names.has(id))
-        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-      const [first, second] = here;
-      const lines: Line[] = [];
-      const where = fact(
-        placeWords(row.placeId, row.name, race.district),
-        recordId,
-      );
-      const step = electionDayLine(
-        "returns-step",
-        first && second && first[1] === second[1]
-          ? { where, tied: fact("yes"), lead: fact(count(first[1])) }
-          : first && second
-            ? {
-                where,
-                contested: fact("yes"),
-                leader: fact(names.get(first[0])!, first[0]),
-                lead: fact(count(first[1])),
-                trail: fact(count(second[1])),
-              }
-            : { where, uncontested: fact("yes"), cast: fact(count(row.cast)) },
-        moment(`place:${row.placeId}`),
-      );
-      if (step) lines.push(step);
-      if (index < places.length - 1) {
-        const lead = electionDayLine(
-          "returns-lead",
-          {
-            in: fact(count(index + 1)),
-            all: fact(count(places.length)),
-            ...(row.leaderId && names.has(row.leaderId)
-              ? {
-                  ahead: fact("yes"),
-                  leader: fact(names.get(row.leaderId)!, row.leaderId),
-                  margin: fact(count(row.margin)),
-                }
-              : { even: fact("yes") }),
-          },
-          moment(`lead:${row.placeId}`),
-        );
-        if (lead) lines.push(lead);
-      }
-      steps.push({ lines, totals: board(row.running) });
-    });
-  // The call: the count's own totals, every ballot in the race.
-  const callLines: Line[] = [];
-  if (race.settled && race.seats > 1) {
-    // The spoken call and personal reaction both describe one winner.
-    // Use existing results labels and the complete count instead.
-    const ids = [recordId, ...race.winners.map((row) => row.id)];
-    const field = (label: string, value: string) => {
-      callLines.push({
-        text: [label, value].join(" · "),
-        sourceRecordIds: ids,
+    for (const row of places)
+      steps.push({
+        place: placeWords(row.placeId, row.name, race.district),
+        rows: Object.entries(row.votes)
+          .filter(([id]) => names.has(id))
+          .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+          .map(([id, votes]) => ({
+            label: names.get(id)!,
+            value: count(votes),
+          })),
+        totals: board(row.running),
       });
-    };
-    field(controls.localRaces.seats, count(race.seats));
-    field(controls.results.won, nameList(race.winners.map((row) => row.name)));
+  // The call: the count's own totals, every ballot in the race.
+  const called: Row[] = [];
+  if (race.settled && race.winners.length) {
+    if (race.seats > 1)
+      called.push({
+        label: controls.localRaces.seats,
+        value: count(race.seats),
+      });
+    called.push({
+      label: controls.results.won,
+      value: nameList(race.winners.map((row) => row.name)),
+    });
     if (race.mine)
-      field(
-        controls.results.yourRace,
-        race.mine.won ? controls.results.won : controls.results.lost,
-      );
-  } else if (race.settled && result.winnerId) {
-    const winnerName = nameOf(api, result.winnerId);
-    if (winnerName) {
-      const winner = fact(winnerName, recordId);
-      const call = electionDayLine(
-        race.unopposed ? "returns-unopposed" : "returns-call",
-        { winner, office, cast: fact(count(race.electorate), recordId) },
-        moment("call"),
-      );
-      if (call) callLines.push(call);
-      if (race.mine) {
-        const mine = electionDayLine(
-          "returns-mine",
-          {
-            [race.mine.won ? "won" : "lost"]: fact("yes", recordId),
-            winner,
-          },
-          moment("mine"),
-        );
-        if (mine) callLines.push(mine);
-      }
-    }
+      called.push({
+        label: controls.results.yourRace,
+        value: race.mine.won ? controls.results.won : controls.results.lost,
+      });
   }
   // Around the country: the other states' governor races that night.
   const nation = governorRacesTonight(core).filter(
     (row) => row.date === race.date,
   );
-  const elsewhere = nation.length
-    ? electionDayLine(
-        "returns-nation",
-        {
-          count: fact(count(nation.length)),
-          [nation.length === 1 ? "one" : "several"]: fact("yes"),
-        },
-        moment("nation"),
-      )
-    : null;
   steps.push({
-    lines: callLines,
+    rows: called,
     totals: race.candidates.map((row) => ({
       name: row.name,
       votes: row.votes,
@@ -434,7 +242,6 @@ export function electionNight(core: CoreState, personId: string) {
     settled: race.settled,
     steps,
     nation: {
-      lines: elsewhere ? [elsewhere] : [],
       races: nation.map((row) => ({
         state: row.state,
         winnerParty: row.winnerParty,

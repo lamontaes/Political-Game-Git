@@ -575,13 +575,6 @@
     "spokeAgainst": "Spoke against",
     "emptyAgenda": "Nothing on the agenda"
   },
-  "filing": {
-    "seat": "Seat",
-    "heldBy": "Held by",
-    "openSeat": "No one holds it now",
-    "whatElse": "What else is open?",
-    "election": "Election"
-  },
   "authority": {
     "level-lacks-power": "Not a power of this body",
     "state-preempts-question": "State law overrides this",
@@ -1057,7 +1050,6 @@
     "views": "Politics",
     "viewUnknown": "You don't know where {lower} stands yet.",
     "viewUnknownThey": "You don't know where they stand yet.",
-    "viewAbout": "Cares most about {about}.",
     "townPeople": "Population {n}",
     "townMoves": "{in} moved in, {out} moved out this year"
   },
@@ -1277,6 +1269,8 @@
     "skipCanvass": "Not today",
     "vote": "Go vote",
     "stayHome": "Stay home",
+    "doors": "Doors knocked",
+    "talked": "People talked to",
     "go": "Continue"
   },
   "returns": {
@@ -1367,12 +1361,6 @@
     "lastTime": "Last election results",
     "share": "Share of the vote",
     "percent": "percent"
-  },
-  "grade": {
-    "good": "Good",
-    "bad": "Bad",
-    "note": "One word",
-    "saved": "Graded"
   },
   "here": {
     "more": "and {count} more"
@@ -1965,19 +1953,6 @@
     "trace": "Trace",
     "why": "Why",
     "came": "What came of it"
-  },
-  "devReplyWhy": {
-    "title": "Why these lines",
-    "cause": "Started by",
-    "facts": "What the scene knows",
-    "said": "Said just now",
-    "replies": "Your replies",
-    "needs": "Needs",
-    "rulesOut": "Would be ruled out by",
-    "after": "Follows",
-    "ties": "Also fit",
-    "nothing": "nothing",
-    "unplaced": "No use recorded"
   },
   "lifeEvents": {
     "partner.home": "Moved in with",

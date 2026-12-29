@@ -9,7 +9,6 @@ import { LAWS_MODULE_ID } from "../core2/modules/laws";
 import { PRESS_MODULE_ID } from "../core2/modules/press";
 import { votesCast } from "../core2/modules/people";
 import { storyOfReadEvent } from "../core2/modules/news";
-import { changesKnownTo } from "../director/bring-it-up";
 import { reachedBy } from "../core2/modules/laws";
 import { filingsOfPerson } from "../core2/modules/elections";
 import { lawRowById } from "../core2/modules/laws-reads";
@@ -164,10 +163,9 @@ export function reachedSteps(
       if (storyIds.size)
         for (const id of core.people.keys())
           if (
-            changesKnownTo(core, id).some((change) => {
-              const story = storyOfReadEvent(change.eventId);
-              return story !== null && storyIds.has(story);
-            })
+            [...(core.knowledgeByPerson.get(id)?.values() ?? [])].some((fact) =>
+              storyIds.has(storyOfReadEvent(fact.sourceId) ?? ""),
+            )
           )
             readers.push(id);
       if (readers.length)

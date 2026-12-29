@@ -1,30 +1,24 @@
 import { readdirSync, readFileSync, statSync } from "fs";
 import path from "path";
 import { describe, expect, it } from "vitest";
-import {
-  ruleFlags,
-  textAsPiece,
-  type LineRule,
-} from "../../../scripts/english/line-rules";
+import RULE from "./place-and-presence.json" with { type: "json" };
 
 /**
- * The English ban on lines that restate the place or who is there: the rule
- * `no-placing-narration` in `data/english/line-rules.json`, with the owner's
- * words and the lines it must and must not flag. This guard runs that rule
- * over everything a player can read beyond the banks the run covers: every
- * English data file, every corpus shape that would mine a line back, and
- * every string in the director, the English engine and the bench.
+ * The English ban on lines that restate the place or who is there, with the
+ * owner's words and the lines it must and must not flag
+ * (`place-and-presence.json`), run over everything a player can read: every
+ * English data file and every string in the director, the English engine and
+ * the bench.
  */
 
 const ROOT = path.resolve(__dirname, "../../..");
 
-const RULE = (
-  JSON.parse(
-    readFileSync(path.join(ROOT, "data/english/line-rules.json"), "utf8"),
-  ) as { rules: LineRule[] }
-).rules.find((rule) => rule.id === "no-placing-narration")!;
+const PATTERNS = RULE.patterns.map((source) => new RegExp(source, "i"));
 
-const banned = (text: string) => ruleFlags(RULE, textAsPiece(text));
+const banned = (text: string) =>
+  text
+    .split(/(?<=[.!?])\s+/)
+    .some((sentence) => PATTERNS.some((pattern) => pattern.test(sentence)));
 
 /** Every string value in a JSON document. */
 function strings(value: unknown, out: string[] = []): string[] {
@@ -51,24 +45,14 @@ function literals(source: string): string[] {
 }
 
 describe("the English ban: no line restates the place or who is there", () => {
-  it("is a rule the build fails on, with lines it catches and spares", () => {
-    expect(RULE.failsBuild).toBe(true);
-    expect(RULE.catches?.length).toBeGreaterThan(5);
-    expect(RULE.spares?.length).toBeGreaterThan(3);
+  it("catches the lines it must and spares the ones it must not", () => {
+    expect(RULE.catches.filter((line) => !banned(line))).toEqual([]);
+    expect(RULE.spares.filter(banned)).toEqual([]);
   });
 
-  it("no English bank or corpus shape holds a banned sentence", () => {
+  it("no English data file holds a banned sentence", () => {
     const sources = [
       ...files(path.join(ROOT, "data/english"), (file) =>
-        file.endsWith(".json"),
-      ).filter(
-        // Past grading batches are the record of what the engine once said;
-        // the rules file holds the banned lines it must catch.
-        (file) =>
-          !file.includes(`${path.sep}batches${path.sep}`) &&
-          !file.endsWith("line-rules.json"),
-      ),
-      ...files(path.join(ROOT, "scripts/english-corpus/shapes"), (file) =>
         file.endsWith(".json"),
       ),
     ];

@@ -5,8 +5,7 @@ import {
   electionNight,
   resultMomentOf,
   electionDay,
-  canvassedLine,
-  stayedHomeLine,
+  canvassedRows,
 } from "../election-night";
 import { campaignDay, outingScene } from "../campaign";
 import { checkInAtPolls } from "../polling-check-in";
@@ -27,9 +26,10 @@ export const electionsRoutes: readonly Route[] = [
     },
   },
   {
-    match: ({ request, url }) => request.method === "POST" && url.pathname === "/api/election-night/call",
-    run: async ({url,send}) => {
-      const response=resultCall(url);
+    match: ({ request, url }) =>
+      request.method === "POST" && url.pathname === "/api/election-night/call",
+    run: async ({ url, send }) => {
+      const response = resultCall(url);
       send(response ? 200 : 400, response ?? { unavailable: true });
     },
   },
@@ -50,7 +50,12 @@ export const electionsRoutes: readonly Route[] = [
       send(
         200,
         night && !state.nightsWatched.has(`${id}|${night.contestId}`)
-          ? { ...night, resultMomentId: result, phone: state.player?.personId === id ? callOffer(night) : undefined }
+          ? {
+              ...night,
+              resultMomentId: result,
+              phone:
+                state.player?.personId === id ? callOffer(night) : undefined,
+            }
           : null,
       );
       return;
@@ -70,7 +75,8 @@ export const electionsRoutes: readonly Route[] = [
   },
   {
     match: ({ request, url }) =>
-      request.method === "POST" && url.pathname === "/api/polling-place/check-in",
+      request.method === "POST" &&
+      url.pathname === "/api/polling-place/check-in",
     run: async ({ url, send }) => {
       const player = state.player;
       const visit = player?.pollingPlace;
@@ -78,9 +84,13 @@ export const electionsRoutes: readonly Route[] = [
         return send(409, { stale: true });
       const step = visit.checkIn?.step ?? "arrive";
       const action = url.searchParams.get("action");
-      if (String(step) !== url.searchParams.get("step") ||
-          (step !== "arrive" && visit.checkIn?.workerId !== url.searchParams.get("workerId")) ||
-          !action || (step === "arrive") !== (action === "go"))
+      if (
+        String(step) !== url.searchParams.get("step") ||
+        (step !== "arrive" &&
+          visit.checkIn?.workerId !== url.searchParams.get("workerId")) ||
+        !action ||
+        (step === "arrive") !== (action === "go")
+      )
         return send(409, { stale: true });
       const checkIn = checkInAtPolls(player, action);
       if (!checkIn && action !== "go") return send(409, { stale: true });
@@ -110,7 +120,9 @@ export const electionsRoutes: readonly Route[] = [
               // clock stopped at to ask; the clock moves to the same moment
               // when the morning is over (`settleMorning`).
               at: state.player.morningOn(date),
-              ...(visit?.checkIn ? { checkIn: checkInAtPolls(state.player) } : {}),
+              ...(visit?.checkIn
+                ? { checkIn: checkInAtPolls(state.player) }
+                : {}),
             }
           : null,
       );
@@ -153,13 +165,7 @@ export const electionsRoutes: readonly Route[] = [
       });
       state.canvassedOn.add(`${state.player.personId}|${date}`);
       send(200, {
-        line: canvassedLine(
-          requireCore(),
-          state.player.personId,
-          date,
-          day.canvass.filingId,
-          result,
-        ),
+        rows: canvassedRows(result),
         // The vote is on: a door knocked today says nothing more than its answer.
         scene: result.met.length
           ? outingScene(
@@ -224,15 +230,6 @@ export const electionsRoutes: readonly Route[] = [
         record,
         pollingPlace: null,
         // Leaving casts nothing, whatever was marked on the paper.
-        line:
-          date && state.player.personId
-            ? stayedHomeLine(
-                requireCore(),
-                state.player.personId,
-                date,
-                record.contestIds,
-              )
-            : null,
       });
       return;
     },

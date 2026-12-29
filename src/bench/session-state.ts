@@ -4,8 +4,6 @@ import type { CoreState, PersonId } from "../core2/types";
 import { fullName } from "../english/said-as";
 import type { Director } from "../director/ledger";
 import type { BenchPlayer } from "./player";
-import { openConversation } from "../director/conversation";
-import { type BenchFilingVisit } from "./filing";
 import type { openingFrames } from "./opening";
 import { openingArrivalMinute } from "../director/opening-evening";
 import { DevMode } from "./dev-mode";
@@ -16,7 +14,7 @@ import { meetingSceneView, waitingPeople } from "./office";
 import { type CampaignOuting, outingScene } from "./campaign";
 import { checkoutFacts, shoppingAtCheckout } from "./checkout";
 import { councilItems, type CouncilConversation } from "./council-talk";
-import type { WorkConversation } from "./work-talk";
+import { workTalkFor, type WorkConversation } from "./work-talk";
 import type { CounterConversation } from "./checkout-talk";
 import type { TalkStart } from "../director/talks";
 import type { Together } from "../director/ledger";
@@ -47,7 +45,6 @@ export interface ServerState {
     (CounterConversation & CouncilConversation & WorkConversation) | undefined;
   /** The open talk's start, until the player says something in it (director/talks.ts). */
   talkStart: TalkStart | undefined;
-  filingVisit: BenchFilingVisit | undefined;
   /**
    * The place the player went to and the day they went: they are there until
    * they go somewhere else, go home, or the day ends.
@@ -84,7 +81,6 @@ export const state: ServerState = {
   titleVisits: 0,
   conversation: undefined,
   talkStart: undefined,
-  filingVisit: undefined,
   visit: undefined,
   outing: undefined,
   tapped: undefined,
@@ -119,6 +115,15 @@ export function shownMinute(): number | undefined {
 }
 
 export function sceneNow(current: CoreState, id: string) {
+  const scene = whereNow(current, id);
+  // Whoever is there for a duty waits on the player's answer, and a talk waits with them.
+  return state.player?.personId === id && !("waiting" in scene)
+    ? withTalkable(current, id as PersonId, scene)
+    : scene;
+}
+
+/** Where a person is and who is there with them, before anyone is asked what they have to say. */
+export function whereNow(current: CoreState, id: string) {
   const playing = state.player?.personId === id;
   const openingDay =
     playing &&
@@ -150,21 +155,20 @@ export function sceneNow(current: CoreState, id: string) {
     );
     return {
       ...scene,
+      waiting: true,
       people: scene.people.map((person) => ({ ...person, talkable: false })),
     };
   }
   const out = playing ? outingNow(current, id as PersonId) : undefined;
   if (out) return out;
-  const scene =
-    playing && state.visit && at
-      ? visitPlace(current, id, state.visit.organizationId, at.minuteOfDay)
-      : benchScene(
-          current,
-          id,
-          playing ? state.player!.packet : undefined,
-          openingDay ? openingArrivalMinute(current, id) : undefined,
-        );
-  return playing ? withTalkable(current, id as PersonId, scene) : scene;
+  return playing && state.visit && at
+    ? visitPlace(current, id, state.visit.organizationId, at.minuteOfDay)
+    : benchScene(
+        current,
+        id,
+        playing ? state.player!.packet : undefined,
+        openingDay ? openingArrivalMinute(current, id) : undefined,
+      );
 }
 
 /** The meeting holding the player's clock at its hour, by its record. */
@@ -213,8 +217,8 @@ export function togetherNow(current: CoreState, id: PersonId): Together {
 }
 
 /**
- * Who has something to say: a scene that is the reason they are here, else the
- * director's own answer (a talk that opens with no lines is no talk), read
+ * Who has something to say: a scene that is the reason they are here, else a
+ * page the writers have for a talk with them at the counter or at work, read
  * without writing anything. The room leaves the rest unclickable (owner, Nov 1).
  */
 export function withTalkable<Scene extends Pick<BenchScene, "people">>(
@@ -253,8 +257,13 @@ export function withTalkable<Scene extends Pick<BenchScene, "people">>(
                   },
                   counter,
                 )?.exchange
-              : openConversation(current, id, otherId, { director, look: true })
-                  .lines.length > 0)),
+              : !!workTalkFor(
+                  current,
+                  id,
+                  otherId,
+                  null,
+                  scene.people.map((p) => p.personId as PersonId),
+                ))),
       };
     }),
   };
@@ -278,7 +287,7 @@ function outingNow(current: CoreState, id: PersonId) {
     state.outing = undefined;
     return undefined;
   }
-  return withTalkable(current, id, outingScene(current, id, outing, waiting));
+  return outingScene(current, id, outing, waiting);
 }
 
 /** The people a campaign day met, as the screen shows them right after it: whoever has something to say can be talked to. */
@@ -290,7 +299,7 @@ export function goOutWith(
   state.visit = undefined;
   state.outing = { ...outing, date: playerNowV1(current, id).date };
   const open = outingNow(current, id);
-  if (open) return open;
+  if (open) return withTalkable(current, id, open);
   const scene = outingScene(current, id, outing, new Set());
   return {
     ...scene,

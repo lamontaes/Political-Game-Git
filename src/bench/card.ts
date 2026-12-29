@@ -56,7 +56,7 @@ import {
   PEOPLE_MIND_VERSION,
 } from "../core2/people-trait-definitions";
 import { VIEWS_MODULE_ID, viewOf } from "../core2/modules/views";
-import { viewKey, viewQuestionKey } from "../director/view-learned";
+import { viewKey } from "../director/view-learned";
 import { questionAbout } from "../english/question-names";
 import {
   PERSON_MOVED_IN,
@@ -1732,8 +1732,7 @@ export function knownCard(core: CoreState, viewerId: string, otherId: string) {
         : [],
     // Where they place themselves politically, as the views engine's label, once the viewer has
     // learned it: an official's or candidate's public stance is learned by everyone; anyone
-    // else's only through what the player was told (the knowledge key a conversation or news
-    // writes). Until then the card says the viewer does not know yet.
+    // else's only through what the player was told (the knowledge key the news writes). Until then the card says the viewer does not know yet.
     ...(() => {
       const learned =
         Boolean(publicKnowledge?.positions?.length) ||
@@ -1742,13 +1741,7 @@ export function knownCard(core: CoreState, viewerId: string, otherId: string) {
         learned && core.modules.has(VIEWS_MODULE_ID)
           ? (viewOf(coreAPI(core), otherId as PersonId)?.label ?? null)
           : null;
-      // The question they care most about, once a talk has told it: worded
-      // by the English engine's question names, from the key the talk wrote.
-      const question = label
-        ? coreAPI(core).knows(viewerId, viewQuestionKey(otherId))?.value
-        : undefined;
-      const about = question ? questionAbout(String(question)) : null;
-      return { view: label, viewUnknown: !label, viewAbout: about };
+      return { view: label, viewUnknown: !label };
     })(),
     // Their pronouns as words, for the headings on their card (she, her, Her); null for they.
     pronouns:

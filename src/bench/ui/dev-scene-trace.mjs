@@ -1,8 +1,7 @@
 /* global document */
 // Dev mode's scene trace (src/bench/dev-views/scene-trace.ts), drawn in the Calendar sheet's dev
 // panels: every scene type with the way dev mode can cause it, the scenes staged for the player with
-// their cause and why each person is placed, the register's tie class for every line a scene can
-// say, and the director's board for a day (every candidate, the gate that cut it or its score and
+// their cause and why each person is placed, and the director's board for a day (every candidate, the gate that cut it or its score and
 // reads, the pick and the life's room). Words are the view's labels; ids open in the Trace box.
 import { anyDayPicker } from "./date-picker.mjs";
 import { traceBox } from "./dev-trace-box.mjs";
@@ -132,7 +131,7 @@ async function types({ labels, send }, board) {
   for (const row of rows) {
     const item = el(
       "li",
-      `${row.key}: staged ${row.staged}${row.lastStaged ? `, last ${row.lastStaged}` : ""}${row.heldBack ? `, held back ${row.heldBack}` : ""}; lines ${row.lines}${row.unreached ? `, unreached ${row.unreached}` : ""}`,
+      `${row.key}: staged ${row.staged}${row.lastStaged ? `, last ${row.lastStaged}` : ""}${row.heldBack ? `, held back ${row.heldBack}` : ""}`,
     );
     if (row.forceable) {
       const button = el("button", labels.force);
@@ -165,27 +164,6 @@ async function types({ labels, send }, board) {
       if (row.recipe === "legislature")
         item.append(el("div", labels.legislature));
     } else item.append(` (${labels.unreachable})`);
-    const more = el("details");
-    more.append(el("summary", labels.lines));
-    more.addEventListener(
-      "toggle",
-      async () => {
-        const lines = await send(
-          `scene-trace/lines?type=${encodeURIComponent(row.key)}`,
-        );
-        const body = el("ul");
-        for (const line of lines)
-          body.append(
-            el(
-              "li",
-              `${line.text} [${labels.ties[line.tie]}${line.requires.length ? `; ${labels.needs}: ${line.requires.join(", ")}` : ""}${line.reach === "unreached" ? `; ${labels.reach}: no` : ""}] ${line.key}`,
-            ),
-          );
-        more.append(body);
-      },
-      { once: true },
-    );
-    item.append(more);
     list.append(item);
   }
   box.append(list);

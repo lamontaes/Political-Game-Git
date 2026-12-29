@@ -20,7 +20,6 @@ import { chamberHeader } from "./ui/chamber.mjs";
 import { personCard } from "./ui/person-card.mjs";
 import { dateList } from "./ui/date-list.mjs";
 import { pager, wholeRowEdges, wholeRowsWithin } from "./ui/pager.mjs";
-import { counterReplies } from "./ui/counter-picks.mjs";
 import {
   ALL,
   changesOf,
@@ -41,7 +40,6 @@ import { devBillsPanel, devPanelsRow } from "./ui/dev-bills.mjs";
 import { devViewNodes } from "./ui/dev-views.mjs";
 
 import { traceBox } from "./ui/dev-trace-box.mjs";
-import { replyWhy } from "./ui/dev-reply-why.mjs";
 
 import { devWatchSections } from "./ui/dev-watch.mjs";
 import { devScenePanel } from "./ui/dev-scene.mjs";
@@ -97,7 +95,7 @@ import { travelScreen } from "./ui/travel-screen.mjs";
 
 import { meetingItem } from "./ui/meeting-item.mjs";
 
-import { line, prose, heading, smallText } from "./ui/text.mjs";
+import { line, prose, heading } from "./ui/text.mjs";
 import { show, mountCloseButtons, mountPanelHeads } from "./ui/panel.mjs";
 import {
   stripScreen,
@@ -1300,7 +1298,7 @@ function inMeeting() {
               b.addEventListener("click", async () => {
                 b.disabled = true;
                 show("meeting", false);
-                await talkTo(member.key, undefined, {
+                await talkTo(member.key, {
                   meetingId: scene.id,
                   billId: item.billId,
                   page: "A003",
@@ -1684,14 +1682,12 @@ function atOrders() {
 }
 
 // ---- Election morning (owner, Oct 26, 2026: going to vote is a choice) ----
-// The narrator's morning from the election-day bank, a canvass for a
+// Where the day is spent, a canvass for a
 // candidate before the polls close, then Go vote (the ballot at the polls)
 // or Stay home (no ballot cast). Buttons are control names.
 function electionMorning(scene) {
   return new Promise((resolve) => {
     const labels = controls.electionDay ?? {};
-    const say = (lines) =>
-      $("election-day-lines").append(...lines.map((line) => prose(line.text)));
     const buttons = (...rows) =>
       $("election-day-acts").replaceChildren(
         ...rows.map(([text, fn]) => {
@@ -1705,7 +1701,6 @@ function electionMorning(scene) {
       resolve();
     };
     const ask = (day) => {
-      say(day.ask);
       if (day.away)
         return buttons([
           labels.go,
@@ -1726,11 +1721,8 @@ function electionMorning(scene) {
         [
           labels.stayHome,
           async () => {
-            const left = await post("/api/polling-place/leave");
-            if (left.line) {
-              say([left.line]);
-              buttons([labels.go, finish]);
-            } else finish();
+            await post("/api/polling-place/leave");
+            finish();
           },
         ],
       );
@@ -1752,7 +1744,6 @@ function electionMorning(scene) {
         .filter(Boolean)
         .join(" · ");
       $("election-day-lines").replaceChildren();
-      say(day.lines);
       if (day.canvass)
         buttons(
           [
@@ -1763,7 +1754,7 @@ function electionMorning(scene) {
                 setBackdrop(done.scene.backdrop);
                 drawHere(done.scene);
               }
-              if (done.line) say([done.line]);
+              $("election-day-lines").replaceChildren(dotRows(done.rows));
               ask(day);
             },
           ],
@@ -1779,7 +1770,7 @@ function electionMorning(scene) {
 // The returns for the player's race as each place reports, smallest first,
 // with the running count; Next returns steps through them; the call ends it,
 // with the governor races elsewhere that night. Numbers and names are the
-// count's record data; the narrator's lines come from the election-day bank.
+// count's record data.
 function electionNight(night) {
   return new Promise((resolve) => {
     const labels = controls.returns ?? {};
@@ -2093,21 +2084,12 @@ function spokenLines(lines) {
     },
   );
 }
-// The narrator speaks first and alone; Continue, then the person talks (owner,
-// Oct 28 sitting, 36: "The narrator shows first, Continue, then the person
-// talks"). What comes next (the person, the next part of a speech) waits
-// here for that Continue.
+// What comes after the lines on the box (the next part of a speech, the end of a
+// call) waits here for Continue.
 let onContinue;
-// The scene being answered, with what each of its two ways out does
-// (`{ silent, leave }`, playExchange); none in a talk the player opened.
+// The call or talk being answered, with what each of its two ways out does
+// (`{ silent, leave }`); none in a talk the server keeps.
 let exchange;
-/** The narration alone with one Continue, then `then`; no narration, `then` at once. */
-function narrateFirst(setting, then) {
-  if (!setting.length) return then();
-  onContinue = then;
-  fillTalk({ lines: setting, replies: [] });
-  setScales({ available: false });
-}
 /**
  * Numbered replies; a key press of the number says it. Each is shown as the
  * player's own words, the line the transcript then records (owner, Nov 1:
@@ -2163,15 +2145,13 @@ async function sayLine(key) {
     saying = false;
   }
 }
-async function talkTo(otherId, momentId, details) {
+async function talkTo(otherId, details) {
   // The menu hides the conversation, so a conversation closes it first.
   closeSheet();
   lying = false;
   $("talk-name").textContent = "";
-  // From a scene, the talk is about the scene's moment.
-  const occasion = momentId ? `&momentId=${encodeURIComponent(momentId)}` : "";
   const opened = await post(
-    `/api/talk/open?otherId=${encodeURIComponent(otherId)}${occasion}${details ? "&" + new URLSearchParams(details) : ""}`,
+    `/api/talk/open?otherId=${encodeURIComponent(otherId)}${details ? "&" + new URLSearchParams(details) : ""}`,
   );
   // A scene that waited for the two of you to meet plays in place of the talk.
   if (opened?.sceneMomentId) {
@@ -2205,7 +2185,6 @@ $("talk-silent").addEventListener("click", () =>
   talkPress(async () => {
     lying = false;
     if (exchange) await exchange.silent();
-    else if (filing) silentAtCounter();
     else if (talk) renderTalk(await post("/api/talk/silent"));
   }),
 );
@@ -2224,8 +2203,7 @@ $("talk-next").addEventListener("click", () =>
       await then();
       return;
     }
-    if (filing) await leaveFiling();
-    else await endTalk();
+    await endTalk();
   }),
 );
 // Skip scene ends the address at once; the room is handed back as at its last Continue.
@@ -2272,22 +2250,9 @@ async function endTalk() {
   const moment = unseenScene(packet);
   if (moment) await showStory(moment);
 }
-async function leaveFiling() {
-  await post("/api/filing/leave");
-  filing = undefined;
-  filingNarrated = false;
-  showTalk(false);
-  await refresh();
-  renderPacket();
-}
-/** Nobody has written what the clerk says to silence: they say nothing, and the visit is over. */
-function silentAtCounter() {
-  fillTalk({ replies: [] });
-}
 $("talk-leave").addEventListener("click", () =>
   talkPress(async () => {
     if (exchange) return exchange.leave();
-    if (filing) return leaveFiling();
     onContinue = undefined;
     const left = await post("/api/talk/leave");
     renderTalk(undefined);
@@ -2297,141 +2262,28 @@ $("talk-leave").addEventListener("click", () =>
   }),
 );
 
-// ---- The filing office (step 3), a visit in the clerk's words ----
-let filing;
-// The counter's narration has played its beat for this visit.
-let filingNarrated = false;
-// How many times the player asked what else is open at this counter.
-let counterTurn = 0;
-function renderFiling(value) {
-  filing = value;
-  if (!value) return;
-  setBackdrop(value.backdrop);
-  drawHere(value);
-  showTalk(true);
-  const clerkName = value.visit.clerkId
-    ? value.names[value.visit.clerkId]
-    : value.filedWith;
-  if ($("talk-name").textContent !== clerkName)
-    setWho(value.visit.clerkId, clerkName);
-  const lines = value.visit.lines.map((line) => ({
-    ...line,
-    speakerId: line.speaker === "clerk" ? "clerk" : me.id,
-  }));
-  // The narrator sets the counter up first, alone, whatever the visit
-  // arrives with (a race picked at once adds lines before this runs); Continue,
-  // then the clerk speaks. Once per visit (owner, Nov 8: "it says first thing
-  // on June 7th. You head to the clerk's office and speak to...").
-  if (value.intro?.length && !filingNarrated) {
-    filingNarrated = true;
-    narrateFirst(
-      value.intro.map((line) =>
-        talkLine({ kind: "speech narration", text: line.text }),
-      ),
-      () => renderFiling(value),
-    );
-    return;
-  }
-  fillTalk({ lines: spokenLines(lines) });
-  // No form at the counter (owner, Oct 28, point 31: the rules panel was a
-  // dev menu): filing carries the party the player is tied to, from the
-  // record, and the platform from the filer's own views.
-  const choose = async (choice) => {
-    // "All right." is the way out: it walks out as Leave does, never a reply
-    // that only clears itself (C13).
-    if (choice.action.kind === "done") {
-      await post(
-        `/api/filing/choose?${new URLSearchParams({ key: choice.key })}`,
-      );
-      $("talk-leave").click();
-      return;
-    }
-    const params = new URLSearchParams({ key: choice.key });
-    if (choice.action.kind === "file" && value.overlay?.party)
-      params.set("party", value.overlay.party);
-    renderFiling(await post(`/api/filing/choose?${params}`));
-  };
-  // Each race told apart before the pick: its seat, its election day and
-  // who holds the seat now, from the contest's records. What the office does
-  // is the clerk's to say once the race is named.
-  const counter = controls.filing;
-  const factsOf = (choice) => {
-    const seat = value.seats?.[choice.action.contestId];
-    if (!seat) return "";
-    return [
-      ...(seat.seat ? [`${counter.seat} ${seat.seat}`] : []),
-      dateWords(seat.electionDate),
-      seat.holder ? `${counter.heldBy} ${seat.holder}` : counter.openSeat,
-    ].join(" · ");
-  };
-  // The counter offers four replies at most; an office with more races
-  // asks "What else is open?" among them and the next races follow, soonest
-  // first. Each race is told apart in its own line (its seat, its election
-  // day and who holds it now), never in a hover card over the next line
-  // (owner, Nov 1: "a terribly designed menu").
-  const electionOf = (choice) =>
-    value.seats?.[choice.action.contestId]?.electionDate ?? "";
-  const { shown: choices, more } = counterReplies(
-    value.visit.choices,
-    electionOf,
-    counterTurn,
-  );
-  const buttons = replies(choices, choose);
-  choices.forEach((choice, i) => {
-    if (choice.action.kind !== "pick") return;
-    buttons[i].append(" ", smallText(factsOf(choice), "reply-facts"));
-  });
-  if (more) {
-    const whatElse = makeButton({ textContent: controls.filing.whatElse });
-    whatElse.addEventListener("click", () => {
-      counterTurn += 1;
-      renderFiling(value);
-    });
-    // With the races, ahead of any way out: the way out is always last.
-    buttons.splice(
-      choices.filter((choice) => choice.action.kind === "pick").length,
-      0,
-      whatElse,
-    );
-  }
-  fillTalk({ replies: buttons });
-  // What the filing asks next is said by the clerk, once, in the talk: no
-  // count or status label sits under the dialogue (owner, Nov 14).
-  setScales({ available: false });
-}
+// ---- The filing office (step 3): the papers go in and Your campaign opens on the race ----
 async function openFiling(filedWith, contestId) {
-  filingNarrated = false;
-  counterTurn = 0;
   closeSheet();
   renderTalk(undefined);
-  const opened = await post(
-    `/api/filing/open?filedWith=${encodeURIComponent(filedWith)}`,
+  const filed = await post(
+    `/api/filing/file?${new URLSearchParams({ filedWith, contestId })}`,
   );
-  // A closed office is visited at its next opening: the clock has moved there.
-  // Something that came up on the way is lived first; the counter waits.
-  if (opened.waiting || opened.waited) {
-    const packet = opened.waiting ? opened.packet : opened.waited;
-    if (packet) renderPacket(packet);
-    if (opened.waiting) {
-      const moment = storyStop(packet);
-      if (moment) await showStory(moment.recordId);
-      return;
-    }
+  if (filed.packet) {
+    me.names = { ...me.names, ...filed.names };
+    renderPacket(filed.packet);
   }
-  // Nothing to file and no petition out: the counter has no scene.
-  if (opened.nothing) return;
-  const pick =
-    contestId &&
-    opened.visit?.choices.find(
-      (c) => c.action.kind === "pick" && c.action.contestId === contestId,
-    );
-  renderFiling(
-    pick
-      ? await post(
-          `/api/filing/choose?${new URLSearchParams({ key: pick.key })}`,
-        )
-      : opened,
-  );
+  // A closed office takes the papers at its next opening. Something that came up
+  // on the way is lived first, and the papers wait.
+  if (filed.waiting) {
+    const moment = storyStop(filed.packet);
+    if (moment) await showStory(moment.recordId);
+    return;
+  }
+  await refresh();
+  if (filed.result.filing) return backToCampaign(filed.result.filing.id);
+  electionsFocus = contestId;
+  await openSheet("campaigns");
 }
 
 // ---- Party: join one; the tie is read by filing and the party's loyalty ----
@@ -2597,42 +2449,6 @@ async function backToCampaign(filingId) {
 }
 
 // ---- A big moment, staged when it stops the clock ----
-// The grading view (/play?held=1): a scene may say lines still held until the
-// owner grades them, each marked, with the record that fired it.
-const HELD_VIEW =
-  new URLSearchParams(window.location.search).get("held") === "1";
-/** The story's query flags: the grading view, and dev mode's "why these lines". */
-const storyFlags = () =>
-  `${HELD_VIEW ? "&held=1" : ""}${devModeOn() ? "&dev=1" : ""}`;
-/** Why a scene is happening: its cause record and the facts it may say, by record. */
-function whyRows(why) {
-  return [
-    `${why.cause.kind} · ${why.cause.date} · ${why.cause.id}`,
-    ...why.facts.map(
-      (row) => `${row.key}: ${row.text} (${row.recordIds.join(", ")})`,
-    ),
-  ].map((text) => talkLine({ kind: "why", text }));
-}
-/** The owner's grade control on a scene line (dev mode): it reaches the line's pieces. */
-function gradeOf(line, momentId) {
-  if (!line.parts?.length) return {};
-  return {
-    grade: {
-      labels: controls.grade,
-      send: (word, note) =>
-        api(
-          `/api/grade?${new URLSearchParams({
-            grade: word,
-            note,
-            parts: line.parts.join(","),
-            text: line.text,
-            momentId,
-          })}`,
-          "POST",
-        ),
-    },
-  };
-}
 async function showStory(momentId) {
   opening += 1;
   renderPacket();
@@ -2646,7 +2462,7 @@ async function showStory(momentId) {
 }
 async function openStory(momentId) {
   const story = await api(
-    `/api/story?momentId=${encodeURIComponent(momentId)}${storyFlags()}`,
+    `/api/story?momentId=${encodeURIComponent(momentId)}`,
   );
   me.names = { ...me.names, ...story.names };
   // A scene opens over nothing: a menu or a person's card open when it comes due is closed.
@@ -2655,25 +2471,12 @@ async function openStory(momentId) {
   drawHere(story);
   showTalk(true);
   setWho(null, null);
-  // A scene with a purpose is its own exchange; any other opens a talk.
-  // The narrator sets the scene alone; Continue, then the person speaks.
-  const withId = story.talk?.askerId ?? story.talkToId;
-  const setting = story.narration.map((line) =>
-    talkLine({
-      kind: "speech narration",
-      text: line.text,
-      held: line.held,
-      ...gradeOf(line, momentId),
-    }),
-  );
   // A speech heard (the address on the evening news): its speaker's own
   // words from the record, then Continue.
   if (story.speech) {
     // The speech plays one part per Continue (owner, Oct 28 sitting, 11:
     // "Each Continue can carry a paragraph"); the last Continue ends it.
-    const parts = story.speech.parts?.length
-      ? story.speech.parts
-      : [story.speech.text];
+    const { parts } = story.speech;
     // Every part's picture is fetched up front, so a cutaway never shows the
     // last room under the next part's people.
     for (const beat of story.beats ?? []) new Image().src = beat.backdrop.url;
@@ -2691,148 +2494,28 @@ async function openStory(momentId) {
       // (America, the state, home) shows its own people in the corner, and the
       // speaker is on the box by the face their card gives, as on the set.
       setWho(story.speech.speakerId, story.names[story.speech.speakerId]);
-      // Heard on a broadcast: the station over the line with its small icon
-      // (owner, Oct 14: "a small card in the conversation text style with a
-      // tiny radio/TV icon, the station, and the line").
-      const on = story.speech.heardOn;
       // The address cuts away from the chamber to the country and to homes:
       // a room that paints a set shows the speaker on it.
       drawTv(
         story.speech,
         story.names[story.speech.speakerId],
-        on ?? (beat && !beat.inRoom ? { medium: "television" } : undefined),
+        beat && !beat.inRoom ? { medium: "television" } : undefined,
       );
       fillTalk({
-        lines: [
-          talkLine({
-            kind: on ? `speech heard heard-${on.medium}` : "speech",
-            text: parts[at],
-            ...(on ? { who: on.station } : {}),
-          }),
-        ],
+        lines: [talkLine({ kind: "speech", text: parts[at] })],
         replies: [],
       });
       setScales({ available: false });
       if (at + 1 < parts.length) onContinue = () => sayPart(at + 1);
-      // A floor or campaign speech is followed by its exchange: the player
-      // answers the member who rose, or the candidate who comes over.
-      else if (story.talk) onContinue = () => playExchange(story);
     };
-    narrateFirst(setting, () => sayPart(0));
+    sayPart(0);
     return;
   }
-  if (withId) {
-    await narrateFirst(setting, () =>
-      story.talk ? playExchange(story) : talkTo(withId, momentId),
-    );
-    return;
-  }
-  // The narrator alone is a Continue.
-  fillTalk({
-    lines: [
-      ...setting,
-      ...(HELD_VIEW && story.talk ? whyRows(story.talk.why) : []),
-    ],
-    replies: [],
-  });
+  // What the page has them say, then Continue.
+  const [first] = story.lines;
+  setWho(first.speakerId, story.names[first.speakerId], story.apart);
+  fillTalk({ lines: spokenLines(story.lines), replies: [] });
   setScales({ available: false });
-}
-/** A scene with a purpose, tapped through: each reply leads to its own branch, to the close. */
-function playExchange(story) {
-  const { talk } = story;
-  setWho(talk.askerId, story.names[talk.askerId], story.apart);
-  const said = [...talk.opening];
-  const shown = () =>
-    transcript(
-      said.map((line) => ({
-        text: line.text,
-        mine: line.role === "asked",
-        held: line.held,
-        ...gradeOf(line, story.momentId),
-      })),
-      {
-        mineWho: $("card-name").textContent,
-        theirWho: story.names[talk.askerId],
-      },
-    );
-  // The path is the index of each reply chosen, from the first.
-  // Dev mode: beside the talk, why each line was placed, each record one
-  // click from the Trace box.
-  const trace = devModeOn() ? traceBox(controls.devTrace.trace) : null;
-  const devWhy = (node, heard) =>
-    trace
-      ? [
-          replyWhy(
-            controls.devReplyWhy,
-            {
-              why: talk.why,
-              lines: heard,
-              replies: node.replies.map((reply) => reply.line),
-            },
-            trace,
-          ),
-        ]
-      : [];
-  // Neither way out is a reply: the scene is over for its moment, with nothing said.
-  const passed = (by) =>
-    api(
-      `/api/story/pass?${new URLSearchParams({ momentId: story.momentId, typeKey: talk.typeKey, by })}`,
-      "POST",
-    );
-  // Continue once the last line is read: a moment that staged another scene plays it.
-  const endsAfter = (kept) => {
-    exchange = undefined;
-    fillTalk({ lines: shown(), replies: [] });
-    onContinue = async () => {
-      await kept;
-      if (!(await nextScene(story))) await endTalk();
-    };
-  };
-  exchange = {
-    // A writer's page says what they do with a silence; with none, they say nothing.
-    silent: () => endsAfter(passed("silence")),
-    leave: async () => {
-      await passed("leaving");
-      await endTalk();
-    },
-  };
-  const play = (node, path) => {
-    const heard = [...node.lines, ...(node.end?.close ? [node.end.close] : [])];
-    said.push(...heard);
-    fillTalk({ lines: [...shown(), ...devWhy(node, heard)] });
-    fillTalk({
-      replies: replies(
-        node.replies.map((reply, index) => ({
-          text: reply.line.text,
-          held: reply.line.held,
-          reply,
-          index,
-        })),
-        ({ reply, index }) => {
-          const chosen = [...path, index];
-          // The reply is the player's: the game keeps it (purpose-scene.ts
-          // replyInScene).
-          const kept = api(
-            `/api/story/reply?momentId=${encodeURIComponent(story.momentId)}&typeKey=${encodeURIComponent(talk.typeKey)}&path=${chosen.join(".")}${HELD_VIEW ? "&held=1" : ""}`,
-            "POST",
-          );
-          said.push(reply.line);
-          if (reply.next) play(reply.next, chosen);
-          else endsAfter(kept);
-        },
-      ),
-    });
-  };
-  play(talk.tree, []);
-}
-/** Plays the moment's next staged scene with a purpose, once one ends; false when there is none. */
-async function nextScene(story) {
-  const next = await api(
-    `/api/story?momentId=${encodeURIComponent(story.momentId)}${storyFlags()}`,
-  );
-  if (!next.talk || next.talk.typeKey === story.talk.typeKey) return false;
-  await showStory(story.momentId);
-  return true;
 }
 /** The scenes a stop is held for, in the order they came up. */
 function scenesOf(value) {
@@ -3614,7 +3297,7 @@ const sheets = {
                                 });
                                 ask.dataset.testid = "ask-about-opening";
                                 ask.addEventListener("click", () =>
-                                  talkTo(o.ask.otherId, undefined, {
+                                  talkTo(o.ask.otherId, {
                                     position: o.recordId,
                                   }),
                                 );
@@ -4481,7 +4164,7 @@ const sheets = {
           go: {
             label: `${labels.go} ${p.name}`,
             onClick: () =>
-              p.filing ? openFiling(p.filedWith) : visit(p.organizationId),
+              p.filing ? openSheet("campaigns") : visit(p.organizationId),
           },
         })),
       ],

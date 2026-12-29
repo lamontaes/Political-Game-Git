@@ -357,20 +357,6 @@
         "citation": "The end of the player's own school year (the last day, and the household's celebration of a diploma): weighed with the morning after their own race, as a thing they lived through."
       }
     },
-    "directorCircumstanceRaceImpact": {
-      "value": 0.2,
-      "tag": "TUNABLE",
-      "citation": "Scenes from circumstance (owner, Oct 27, 2026, 01:30 Eastern: any record can call a scene when the circumstances fit; Oct 26: Wildermyth pacing, scenes cluster where records give cause). A pacing and casting weight, not a measured quantity; set by the director lead on Oct 27, 2026.",
-      "checkRange": {
-        "ref": "DIRECTOR-CIRCUMSTANCE-YEAR"
-      },
-      "spread": {
-        "low": 0.15,
-        "high": 0.4,
-        "unit": "life-change units divided by 100",
-        "citation": "The morning after the candidate's own race (owner's 'Morning after' example, docs/design/scenes/owner-scene-examples.md): weighed with a death known through a household, above a hallway."
-      }
-    },
     "directorCircumstanceHallwayImpact": {
       "value": 0.15,
       "tag": "TUNABLE",
@@ -704,76 +690,6 @@
       "citation": "Winning or losing one's own race, sized as the Social Readjustment Rating Scale's 'Outstanding personal achievement', 28 life-change units divided by 100 (Holmes and Rahe 1967), the same item filing to run uses, and giving an inaugural address; the owner rules that running, winning and losing are journal entries (Oct 14).",
       "estimatedFrom": "Holmes and Rahe (1967); spread 0.2 to 0.35"
     },
-    "directorChoicesPerTurn": {
-      "value": 4,
-      "tag": "SOURCED",
-      "citation": "Owner ruling, Oct 14, 2026 (afternoon, docs/coordination/OWNER-DECISIONS.md): a conversation always offers four replies ranked by the engine, with 'say nothing' a smaller control beside them, never one of the four."
-    },
-    "directorFarewellWordings": {
-      "value": 4,
-      "tag": "ESTIMATED",
-      "citation": "How many wordings of a parting word the conversation tries to find one not already said in the talk. The words bank holds a handful of farewells per register, so four tries reach one that is new in nearly every talk; checked by the repetition guard on a played year's talks.",
-      "spread": {
-        "low": 2,
-        "high": 8,
-        "unit": "wordings tried",
-        "citation": "Fewer repeats a farewell sooner; more only costs a few extra lookups."
-      },
-      "estimatedFrom": "The size of the parting-word bank in data/english/parts: a handful of wordings per register, so four tries reach one not yet said; spread 2 to 8"
-    },
-    "directorTalkRecentDays": {
-      "value": 90,
-      "tag": "TUNABLE",
-      "citation": "Owner, Oct 14, 2026, night: a talk starts from the biggest recorded event of either person, and someone not in the room is asked after only when something recorded happened to them. How long ago an event still counts as news between two people: one season.",
-      "spread": {
-        "low": 30,
-        "high": 180,
-        "unit": "days",
-        "citation": "30 to 180 days, checked by reading the talks of a played year (src/director/conversation.test.ts)"
-      },
-      "checkRange": {
-        "min": 30,
-        "max": 180,
-        "ref": "WORDS-TALK-RECENT-DAYS"
-      }
-    },
-    "directorRentBurdenShare": {
-      "value": 0.3,
-      "tag": "SOURCED",
-      "citation": "HUD's measure of housing cost burden: a household paying more than 30 percent of its income for housing is cost burdened (U.S. Department of Housing and Urban Development, Office of Policy Development and Research, 'Rental Burdens: Rethinking Affordability Measures', PD&R Edge). Read against world-metrics rentToEarnings, a year of the town's typical rent over the typical household's earnings: above it, a hearer of the address may say rent in their town takes too much."
-    },
-    "directorTalkAddressDays": {
-      "value": 14,
-      "tag": "TUNABLE",
-      "citation": "The President's address is the day's news for a couple of weeks after it is given, counted from the day it was given, not from the day a person first heard of it: in play (Gilbert, West Virginia, Oct 28, 2026) people met in March still opened with \"Did you catch the President's speech?\" because they were filled in that day. Owner, Oct 27: scenes and talks read what is happening in the world now.",
-      "spread": {
-        "low": 7,
-        "high": 30,
-        "unit": "days",
-        "citation": "7 to 30 days, checked by reading the talks of a played season (src/director/conversation.test.ts)"
-      },
-      "checkRange": {
-        "min": 7,
-        "max": 30,
-        "ref": "WORDS-TALK-RECENT-DAYS"
-      }
-    },
-    "directorTalkSeenLittleDays": {
-      "value": 7,
-      "tag": "TUNABLE",
-      "citation": "The fewest days since two people last spent time together for \"Haven't seen much of you since ...\" to fit: in play (Amanave, American Samoa, Oct 29, 2026) a household member said it of yesterday. A week is when Americans say they have not seen much of someone they live with or know; a reading of the line, not a measured quantity.",
-      "spread": {
-        "low": 3,
-        "high": 14,
-        "unit": "days",
-        "citation": "3 to 14 days, checked by reading the household talks of a played month (src/director/household-quiet.test.ts)"
-      },
-      "checkRange": {
-        "min": 3,
-        "max": 14,
-        "ref": "WORDS-TALK-SEEN-LITTLE-DAYS"
-      }
-    },
     "directorTalkAddressImpact": {
       "value": 0.2,
       "tag": "TUNABLE",
@@ -784,42 +700,6 @@
         "min": 0.1,
         "max": 0.3,
         "ref": "WORDS-TALK-ADDRESS-IMPACT"
-      }
-    },
-    "directorTalkViewImpact": {
-      "value": 0.3,
-      "tag": "TUNABLE",
-      "citation": "Where a person stands politically weighs as a talk's topic as this impact times how readily they say it: how closely they follow politics, how close they are to the listener today (src/core2/closeness.ts) and their temperament (conversation.reply-reach). Sized a little above the President's address (directorTalkAddressImpact), because it is the speaker's own; it is weighed only against ordinary small talk (directorTalkSmallTalkWeight), so a recorded event of their own or the address while it is news leads before it.",
-      "spread": "0.2 to 0.5, checked by counting how many of the people the player is close to say where they stand in a played year",
-      "stopgapId": "SG-WORDS-param-directorTalkViewImpact",
-      "checkRange": {
-        "min": 0.2,
-        "max": 0.5,
-        "ref": "WORDS-TALK-VIEW-IMPACT"
-      }
-    },
-    "directorTalkViewTraitWeight": {
-      "value": 0.5,
-      "tag": "TUNABLE",
-      "citation": "How much the speaker's temperament (conversation.reply-reach, minus one to one) scales how readily they say where they stand: willingness is (1 + weight x lean) / (1 + weight), so the most reserved person still gives a third of it at a half and the most outgoing gives all. Direction only: Hibbing, Ritchie and Anderson 2011 (Table 2, the discussion-frequency note in data/research/trait-effect-sizes.json) find personality moves how often adults talk about politics with family and others; the size here is a guess.",
-      "spread": "0.25 to 1, checked by reading who raises politics in a played year",
-      "stopgapId": "SG-WORDS-param-directorTalkViewTraitWeight",
-      "checkRange": {
-        "min": 0.25,
-        "max": 1,
-        "ref": "WORDS-TALK-VIEW-TRAIT-WEIGHT"
-      }
-    },
-    "directorTalkSmallTalkWeight": {
-      "value": 0.12,
-      "tag": "TUNABLE",
-      "citation": "What ordinary small talk (work, home, the day) weighs as a talk's topic against a topic with no recorded event behind it, so that where someone stands politically leads only when their willingness outweighs it: a near stranger or a reserved acquaintance talks about work, a close friend or a housemate who follows politics may talk about this.",
-      "spread": "0.06 to 0.2, checked by counting how many of the people the player is close to say where they stand in a played year",
-      "stopgapId": "SG-WORDS-param-directorTalkSmallTalkWeight",
-      "checkRange": {
-        "min": 0.06,
-        "max": 0.2,
-        "ref": "WORDS-TALK-SMALL-TALK-WEIGHT"
       }
     },
     "directorFloorVoteImpact": {
@@ -870,18 +750,6 @@
       "citation": "A crime against one's household or oneself, sized as the Social Readjustment Rating Scale's 'Change in living conditions', 25 life-change units divided by 100, up to 'Personal injury or illness', 53, for a robbery or an assault (Holmes and Rahe 1967, J Psychosom Res 11(2):213-8; the scale has no crime item). It reaches the people the crime engine's record names.",
       "estimatedFrom": "Holmes and Rahe (1967); spread 0.25 to 0.53"
     },
-    "bringItUpLeanMinimum": {
-      "value": 0.25,
-      "tag": "ESTIMATED",
-      "citation": "How far from the middle a person's own lean, and the lean of the winner's party, must sit for the result to read as their side's win or loss when they bring it up, on the -1 to 1 lean scale. The Cooperative Election Study's ideo5 places 'moderate' at 0 and 'liberal' and 'conservative' at -1 and +1 of its -2 to +2 scale (ces-2024-views.json); half way from moderate to either is 0.5 on that scale, 0.25 on this one. Below it on either side the person is in the middle and says only who won.",
-      "estimatedFrom": "CES 2024 ideo5 category midpoints (Schaffner, Shih, Ansolabehere and Pope 2025); spread 0.15 to 0.35",
-      "spread": {
-        "low": 0.15,
-        "high": 0.35,
-        "unit": "lean, -1 to 1",
-        "citation": "From a third of the way to two thirds of the way from 'moderate' to 'liberal' or 'conservative' on CES ideo5."
-      }
-    },
     "journalRaceCloseMargin": {
       "value": 0.05,
       "tag": "TUNABLE",
@@ -910,20 +778,6 @@
         "high": 0.25,
         "unit": "lead over the runner-up, as a share of votes cast",
         "citation": "A judgment band for how a journal says a race went, to be checked against published margin-of-victory analyses of U.S. elections (Ballotpedia's state legislative ones bucket races at 10 points or fewer and at half a point or fewer); not yet sourced here."
-      }
-    },
-    "directorGiftRankDonors": {
-      "value": 2,
-      "tag": "TUNABLE",
-      "citation": "The fewest other named donors a campaign needs before a gift reads as one of many (the biggest or one of the smallest checks the candidate has had); with fewer, a rank says nothing (Story lead, Nov 17, the donor's call; donor-ask-facts.ts `donorReads`).",
-      "checkRange": {
-        "ref": "P13-CALIBRATION-YEAR"
-      },
-      "spread": {
-        "low": 1,
-        "high": 4,
-        "unit": "other donors",
-        "citation": "Unverified estimate (Nov 17, 2026): the range checked across drawn places in a played campaign; no study measures it. One other donor would make every gift the biggest or the smallest of two; four would hide a rank in a small race."
       }
     }
   },
@@ -997,7 +851,11 @@
       "endsOn": "never",
       "producedBy": [],
       "producedByFact": [
-        { "eventKind": "scene.reply", "fact": "keeps", "equals": "favor-owed" }
+        {
+          "eventKind": "scene.reply",
+          "fact": "keeps",
+          "equals": "favor-owed"
+        }
       ]
     }
   ],
@@ -1098,8 +956,7 @@
     "reasonKey": "p13-story-director:waiting-scene",
     "citation": "The story director's staged scene that ranked within the life's pace and waited for the player (docs/design/story-director.md, part 4, When: at the cause, the scene opens the first time the player has control after the record is written; on an effective date, that day). One a morning, the highest-ranked first.",
     "notMet": "not met in time",
-    "silent": "no one there to speak",
-    "nothingSaid": "nothing to say past its opener"
+    "silent": "nobody has written what it says"
   },
   "interruptStop": {
     "reasonKey": "p13-story-director:interrupting-moment",

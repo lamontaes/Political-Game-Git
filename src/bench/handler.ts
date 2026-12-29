@@ -659,7 +659,6 @@ function worldMark(): readonly unknown[] {
     state.player,
     state.player?.packet,
     state.conversation,
-    state.filingVisit,
     state.visit,
     state.outing,
     state.tapped,

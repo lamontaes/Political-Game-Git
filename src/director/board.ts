@@ -76,7 +76,6 @@ export type BoardCut =
   | "joined"
   | "switched-off"
   | "silent"
-  | "nothing-said"
   | "skipping"
   | "no-room"
   | "outscored"
@@ -763,7 +762,7 @@ export function pickFromBoard(
     pending: readonly ScheduleEntry[];
     offers: readonly BoardOfferInput[];
     /** Why the entry's scene cannot be worded (no one speaks, nothing past its opener), or nothing. */
-    worded: (entry: ScheduleEntry) => "silent" | "nothing-said" | undefined;
+    worded: (entry: ScheduleEntry) => "silent" | undefined;
   },
   library: SituationLibrary = SITUATION_LIBRARY,
 ): { picked?: ScheduleEntry; stops: ScheduleEntry[] } {
