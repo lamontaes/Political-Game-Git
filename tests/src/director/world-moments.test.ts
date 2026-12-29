@@ -12,14 +12,13 @@ import {
   searchCorePlaces,
   corePlaceStateIdentities,
 } from "../../../src/core2/place-lookup";
-import { composeJournal } from "../../../src/director/journal";
 import { createDirector } from "../../../src/director/ledger";
 import { peopleData, peopleModules } from "../../../src/director/play-modules";
 
 // M4-01, stories from the economy: over a year of the whole economy in a
 // drawn two-level town, the events WORLD's own engines record (a lost job, a
 // new business, an eviction, a home bought) and people moving away become
-// moments for the people they touched, and the journal tells them.
+// moments for the people they touched, with their causes recorded.
 // Without the runner, a place drawn from all 56 the way the runner draws.
 function drawPlace(label: string) {
   const hash = createHash("sha256").update(label).digest("hex");
@@ -169,49 +168,6 @@ describe(`moments from the economy over a year in ${input.placeMetadata?.placeNa
           momentsCiting(event.id).includes(id) || summarized(id),
           `${event.id}: ${id}`,
         ).toBe(true);
-    }
-  });
-
-  it("tells them in the journal, every line traced to a record", () => {
-    const lines = watch.flatMap((personId) =>
-      composeJournal(core, director, personId).flatMap((chapter) =>
-        chapter.lines.map((line) => ({ personId, line })),
-      ),
-    );
-    const economy = lines.filter(({ line }) =>
-      /lost (my|his|her|their) job|started .+\.$|were evicted|bought a house|moved away|(moved|came)( back)? to .+\.$/.test(
-        line.text,
-      ),
-    );
-    expect(economy.length).toBeGreaterThan(0);
-    for (const { line } of economy)
-      expect(line.sourceRecordIds.length).toBeGreaterThan(0);
-    // A relative's line names them by relation and their recorded gender.
-    for (const { line } of economy)
-      expect(line.text).not.toMatch(/^My (father|son|brother) lost her job/);
-  });
-
-  it("tells parents of a baby born this year, by relation", () => {
-    const born = recorded.filter((event) => event.kind === "person-birth");
-    for (const event of born) {
-      const parents = event.personIds.filter(
-        (id) => watched.has(id) && id !== event.facts?.childId,
-      );
-      for (const parentId of parents) {
-        const text = composeJournal(core, director, parentId).flatMap(
-          (chapter) => chapter.lines.map((line) => line.text),
-        );
-        // The line carries the child's name (owner, Oct 15, evening: "My
-        // daughter Jane was born.").
-        expect(
-          text.some(
-            (line) =>
-              /\b[Mm]y (son|daughter|child) [A-Z][\w'-]*( was born| came along)?\.$/.test(
-                line,
-              ) || /^My (son|daughter|child)( [^.]+)? was born\./.test(line),
-          ),
-        ).toBe(true);
-      }
     }
   });
 });

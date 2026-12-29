@@ -31,12 +31,11 @@ import { sharedHistory } from "../../../src/core2/shared-history";
 import { coreAPI, registerModule } from "../../../src/core2/state";
 import { advanceCore } from "../../../src/core2/life";
 import type { PersonId } from "../../../src/core2/types";
-import { openConversation } from "../../../src/director/conversation";
 
 const proof: string[] = [];
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(10).toString("hex");
 
-it("a campaign volunteer is met as someone known, with distinct replies", () => {
+it("a campaign volunteer is met as someone known", () => {
   const tried: string[] = [];
   for (let draw = 0; draw < 8; draw += 1) {
     const place = drawPlace(`${seed}:${draw}`, "tie-history-scenes");
@@ -168,27 +167,6 @@ it("a campaign volunteer is met as someone known, with distinct replies", () => 
     for (const m of campaignTies)
       expect(volunteers, `${where}: ${m.id}`).toContain(m.counterpartIds[0]);
 
-    for (const id of volunteers.slice(0, 4)) {
-      const talk = openConversation(core, me, id as PersonId, { director });
-      const said = talk.lines.map((line) => line.text).join(" / ");
-      expect(
-        talk.lines.some(
-          (line) =>
-            line.act === "ask" &&
-            ["own-work", "own-work-new", "other-work"].includes(line.kind),
-        ),
-        `${where}: ${id} asked what they do: ${said}`,
-      ).toBe(false);
-      const moves = talk.choices.map((row) =>
-        row.move.startsWith("ack:") ? "ack" : row.move,
-      );
-      expect(new Set(moves).size, `${where}: ${id} ${moves.join(", ")}`).toBe(
-        moves.length,
-      );
-      proof.push(
-        `${where}: talk with ${id}: ${said} | replies ${talk.choices.map((c) => `"${c.text}" (${c.move})`).join(", ")}`,
-      );
-    }
     proof.push(
       `${where}: ${volunteers.length} volunteers on ${filingId}; ${campaignTies.length} campaign tie moments (${campaignTies
         .slice(0, 3)

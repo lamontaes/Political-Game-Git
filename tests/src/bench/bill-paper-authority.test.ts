@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import executivePowers from "../../../data/research/executive/executive-powers-2026.json" with { type: "json" };
 import powers from "../../../data/research/powers-catalog/question-powers.json" with { type: "json" };
 import { drawPlace } from "../../../scripts/core2-year/place";
-import { screenLine } from "../../../src/english/screen-words";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { appointmentsIn, townForm } from "../../../src/core2/modules/executive";
 import { lawChain } from "../../../src/core2/modules/laws";
@@ -231,13 +230,8 @@ describe(`a bill on a disputed power (${place.name}, seed ${seed})`, () => {
       ).toBeDefined();
     if (seated) expect(seated.title, seated.id).toBe(post!.title);
     const expected = post
-      ? screenLine("bill-paper", "bill-paper.authority.disputed", {
-          lawyer: post.title.toLowerCase(),
-          body: name,
-        })
-      : screenLine("bill-paper", "bill-paper.authority.disputed-body", {
-          body: name,
-        });
+      ? `Authority disputed by the ${post.title}`
+      : `Authority disputed by the counsel to ${name}`;
     const warning = paper.authorityWarning;
     expect(warning, `${drafted.id} ${seated?.id ?? "no attorney"}`).toBe(
       expected,

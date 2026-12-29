@@ -8,10 +8,7 @@
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
-import {
-  chooseAtCounter,
-  openBenchFilingVisit,
-} from "../../../src/bench/filing";
+import { fileAtCounter } from "../../../src/bench/filing";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { oneOfficeRule } from "../../../src/core2/elections-reads";
@@ -21,7 +18,7 @@ import { advanceCore } from "../../../src/core2/life";
 import {
   checkEligibility,
   fileCandidacy,
-  filingOfficeFor,
+  filingsOfPerson,
   openContests,
   playerContests,
 } from "../../../src/core2/modules/elections";
@@ -100,25 +97,19 @@ it(`the clerk says why a second office on one ballot is refused (seed ${seed})`,
       tried.push(`${where}: the law lets these two offices stand together`);
       continue;
     }
-    const counter = openBenchFilingVisit(
-      core,
-      me,
-      filingOfficeFor(api, pair.second.id).filedWith,
-      10 * 60,
-    );
-    const before = counter.visit.lines.length;
-    const after = chooseAtCounter(core, counter, `pick:${pair.second.id}`);
-    const said = after.visit.lines.slice(before);
-    process.stdout.write(
-      `the clerk says why: ${where}; ${pair.first.title}, then ${pair.second.title}: ${said.map((row) => `${row.speaker}: ${row.text}`).join(" / ")}\n`,
-    );
-    const why = said.filter((row) => row.speaker === "clerk").at(-1)!;
-    expect(why.text, where).toMatch(/the law here/i);
-    // Nothing is left to file: the player takes the refusal.
+    // The counter refuses the second filing, and only the first stands.
+    const result = fileAtCounter(core, me, pair.second.id);
+    expect(result.status, where).toBe("refused");
+    if (result.status !== "refused") throw Error(where);
+    const answer = result.unmet.map((row) => row.rule);
+    expect(answer, where).toContain(RULE);
     expect(
-      after.visit.choices.map((row) => row.action.kind),
+      filingsOfPerson(api, me).map((row) => row.contestId),
       where,
-    ).toEqual(["done"]);
+    ).toEqual([pair.first.id]);
+    process.stdout.write(
+      `the second office is refused: ${where}; ${pair.first.title}, then ${pair.second.title}: ${answer.join("; ")}\n`,
+    );
     return;
   }
   throw new Error(`No drawn place gave the case: ${tried.join("; ")}`);

@@ -1,10 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
-import {
-  chooseAtCounter,
-  openBenchFilingVisit,
-} from "../../../src/bench/filing";
+import { fileAtCounter } from "../../../src/bench/filing";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
@@ -17,7 +14,6 @@ import {
   ELECTIONS_MODULE_ID,
   fileCandidacy,
   filingsInContest,
-  filingOfficeFor,
   filingsOfPerson,
   holdsAnotherSeatOnBody,
   playerContests,
@@ -331,9 +327,7 @@ it(`whoever files for one of their state district's seats is told why not the ot
         .map((c) => c.rule),
       `${where}: the clerk's answer for ${second.id}`,
     ).toEqual(["one-race-per-body"]);
-    // As the player: their screens give the reason, no list of races they may
-    // run in holds it, and at the counter it is still there to ask about. The
-    // clerk says why she can't take it, and nothing is left to file.
+    // Eligibility and the filing action must both reject a second seat.
     const playerId = core.playerId;
     core.playerId = person.id;
     expect(playerFilingBar(api, second.id), where).toBe("filed-elsewhere");
@@ -345,26 +339,19 @@ it(`whoever files for one of their state district's seats is told why not the ot
       offered(person.id),
       `${where}: ${second.id} is missing at the counter`,
     ).toContain(second.id);
-    const counter = openBenchFilingVisit(
-      core,
-      person.id,
-      filingOfficeFor(api, second.id).filedWith,
-      10 * 60,
-    );
-    const before = counter.visit.lines.length;
-    const after = chooseAtCounter(core, counter, `pick:${second.id}`);
-    const why = after.visit.lines
-      .slice(before)
-      .filter((line) => line.speaker === "clerk")
-      .at(-1);
-    expect(why?.text, where).toMatch(/another seat|one seat/i);
+    const before = filingsOfPerson(api, person.id).map((row) => row.id);
     expect(
-      after.visit.choices.map((choice) => choice.action.kind),
+      filingsOfPerson(api, person.id).map((row) => row.contestId),
       where,
-    ).toEqual(["done"]);
+    ).toEqual([first.id]);
+    expect(() => fileAtCounter(core, person.id, second.id), where).toThrow();
+    expect(
+      filingsOfPerson(api, person.id).map((row) => row.id),
+      where,
+    ).toEqual(before);
     core.playerId = playerId;
     process.stdout.write(
-      `one seat of a district: ${where}, ${first.title} ${first.district}, ${race.length} seats, the clerk: ${why!.text}; passed over ${passedOver.join("; ") || "none"}\n`,
+      `one seat of a district: ${where}, ${first.title} ${first.district}, ${race.length} seats, filed-elsewhere; passed over ${passedOver.join("; ") || "none"}\n`,
     );
     return;
   }

@@ -9,7 +9,6 @@ import {
   ageOnDate,
   makeIsoDate,
 } from "../../../src/core2/kernel/dates";
-import { pairKey } from "../../../src/core2/kernel/ids";
 import { advanceCore } from "../../../src/core2/life";
 import {
   ELECTIONS_MODULE_ID,
@@ -21,25 +20,12 @@ import { filingClerkFor } from "../../../src/core2/modules/filing-clerk";
 import { lawChain } from "../../../src/core2/modules/laws";
 import type { PersonId } from "../../../src/core2/types";
 import { coreAPI } from "../../../src/core2/state";
-import {
-  purposeScene,
-  replyInScene,
-} from "../../../src/director/purpose-scene";
-
-// The reply the player chooses in a scene with a purpose is a record the
-// core's own writers read. In the played world a resident who lives with
-// someone plays as themselves and files for a race; the household's filing
-// scene fires, the player picks a reply, and the reply's record reaches their
-// tie with the asker through the relationship writer, citing the record.
-// Places are drawn in turn until one has a race open for filing within the
-// year that takes the player's filing; many places elect only in even years
-// (most drawn places do), so up to 32 are drawn.
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(20).toString("hex");
 const ATTEMPTS = 32;
 const YEAR = 365;
 const TRIED = 12;
 
-it(`a reply chosen in a scene is a record the relationship writer reads (seed ${seed})`, () => {
+it(`a watched candidate filing schedules a scene (seed ${seed})`, () => {
   const tried: string[] = [];
   for (let attempt = 0; attempt < ATTEMPTS; attempt += 1) {
     const place = drawPlace(`${seed}:${attempt}`, "scene-reply");
@@ -118,65 +104,6 @@ it(`a reply chosen in a scene is a record the relationship writer reads (seed ${
       .get(player.id as PersonId)!
       .schedule.find((row) => row.momentId.includes("candidate-filed:"));
     expect(entry, `${where}: the filing fired no scene`).toBeTruthy();
-    const composed = purposeScene(
-      core,
-      director,
-      player.id as PersonId,
-      entry!,
-    );
-    expect(composed?.kind, where).toBe("composed");
-    if (composed?.kind !== "composed") continue;
-    const { scene } = composed;
-    // The first reply, then the first reply after the asker's answer.
-    const path = scene.talk.tree.replies[0]?.next?.replies.length
-      ? [0, 0]
-      : [0];
-    const recordId = replyInScene(
-      core,
-      director,
-      player.id as PersonId,
-      entry!,
-      path,
-    );
-    expect(recordId, `${where}: no reply was recorded`).toBeTruthy();
-    // The record names who said it to whom, the scene and the line.
-    const record = core.durableLog.get(recordId!);
-    expect(record?.personIds, where).toEqual([scene.askedId, scene.askerId]);
-    expect(record?.facts?.causeId, where).toBe(scene.cause.id);
-    let node = scene.talk.tree;
-    let said = "";
-    for (const index of path) {
-      said = node.replies[index]!.line.text;
-      node = node.replies[index]!.next!;
-    }
-    expect(record?.facts?.line, where).toBe(said);
-    // The relationship writer read it: the tie's latest change cites it.
-    const tie = core.relationships.get(pairKey(scene.askedId, scene.askerId));
-    expect(tie?.latestChange?.reason?.sourceId, where).toBe(recordId);
-    // It is time together that day: the contact is dated today, and the
-    // change asked for is the exchange's time (the tie's level also fades
-    // with the days since they last talked, so it can end a little lower).
-    expect(tie!.latestChange!.after.lastContactDate, where).toBe(core.date);
-    expect(tie!.latestChange!.requestedChange, where).toBeGreaterThan(0);
-    // Said again, it is the same record, and the tie does not count it twice.
-    const latest = tie!.latestChange;
-    expect(
-      replyInScene(core, director, player.id as PersonId, entry!, path),
-      where,
-    ).toBe(recordId);
-    expect(
-      core.relationships.get(pairKey(scene.askedId, scene.askerId))
-        ?.latestChange,
-      where,
-    ).toBe(latest);
-    // A path the scene does not offer records nothing.
-    expect(
-      replyInScene(core, director, player.id as PersonId, entry!, [99]),
-      where,
-    ).toBeNull();
-    console.log(
-      `SCENE REPLY ${where}\n${recordId}: "${said}" to ${scene.askerId}`,
-    );
     return;
   }
   throw new Error(

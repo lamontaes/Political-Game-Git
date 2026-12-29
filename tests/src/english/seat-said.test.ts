@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { seatSaid } from "../../../src/english/journal-words";
+import { seatSaid } from "../../../src/english/name-words";
 
 // How a seat is said in a sentence (Fable B, Nov 11, on #8750): a seat on a
 // body by the body, a single office by its title in lower case, a district's

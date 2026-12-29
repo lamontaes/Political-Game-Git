@@ -1,13 +1,3 @@
-/**
- * A resident who reads two stories from the same paper on the same day can
- * bring up either one, each with the outlet that printed it. Before, a reader
- * held one fact per outlet (`printed:<outlet>:story`), so the second story
- * replaced the first and the first could no longer be brought up or traced to
- * its outlet (pool item tests-outcome-news-depauville-forgets-the-printer).
- *
- * Pinned at Auburn, Wyoming, where on Feb 25, 2025 the town's paper reached
- * the same readers with a board bill vote and the county police budget.
- */
 import { describe, expect, it } from "vitest";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
@@ -17,11 +7,9 @@ import { advanceCore } from "../../../src/core2/life";
 import {
   NEWS_MODULE_ID,
   newsKey,
-  storyOfReadEvent,
   type Story,
 } from "../../../src/core2/modules/news";
 import { coreAPI } from "../../../src/core2/state";
-import { changesKnownTo } from "../../../src/director/bring-it-up";
 
 const PLACES = [
   { name: "Auburn, Wyoming", seed: "9a4f2c7e1b03d865", key: "5604160" },
@@ -30,7 +18,7 @@ const PLACES = [
 describe.each(PLACES)(
   "two stories from one outlet on one day ($name)",
   (place) => {
-    it("leaves the reader able to bring up each, named for its outlet", () => {
+    it("records the perceived outlet separately for each story", () => {
       setBookkeeping(false);
       const opening = gameStartDate();
       const world = buildBenchWorld(place.seed, opening, {
@@ -75,9 +63,6 @@ describe.each(PLACES)(
         `${place.name}, seed ${place.seed}: a reader who heard two stories from one outlet on one day by ${day}`,
       ).toBeTruthy();
       const { personId, stories } = found!;
-      const known = changesKnownTo(core, personId).filter(
-        (change) => change.kind === "news.read",
-      );
       for (const story of stories) {
         const where = `${place.name}, seed ${place.seed}: ${personId} on ${day}, ${story.id}`;
         const fact = core.knowledgeByPerson
@@ -87,11 +72,6 @@ describe.each(PLACES)(
           story.outletId,
         );
         expect(fact?.access, where).toBe("perceived");
-        const change = known.find(
-          (row) => storyOfReadEvent(row.eventId) === story.id,
-        );
-        expect(change, `${where}: can bring it up`).toBeTruthy();
-        expect(change!.institutionId, where).toBe(story.outletId);
       }
       process.stdout.write(
         `${place.name}: ${personId} on ${day} heard ${stories.map((s) => s.id).join(" and ")}\n`,

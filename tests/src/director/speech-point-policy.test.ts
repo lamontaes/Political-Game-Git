@@ -1,3 +1,4 @@
+import type { EntityId } from "../../../src/core2/kernel/brands";
 import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { buildBenchWorld } from "../../../src/bench/world";
@@ -17,7 +18,6 @@ import {
   localAddressTelling,
   localSpeaker,
 } from "../../../src/director/local-address";
-import { campaignSpeechTelling } from "../../../src/director/local-speeches";
 import { planSpeech } from "../../../src/director/speech-outline";
 import {
   leadSectionFacts,
@@ -47,7 +47,9 @@ const FURTHER = [
 /** The policy facts a fact set adds for one question cited as `question:<key>`. */
 function policyOf(question: string): string {
   return Object.keys(
-    withPolicyFacts({ q: { text: "yes", sourceRecordIds: [question] } }),
+    withPolicyFacts({
+      q: { text: "yes", sourceRecordIds: [question as EntityId] },
+    }),
   ).find((key) => key.startsWith("policy:"))!;
 }
 
@@ -81,11 +83,16 @@ function tellings(seed: string, n: number) {
   out.set(
     "campaign-speech",
     stump
-      ? campaignSpeechTelling(
+      ? addressTelling(
           core,
-          stump.holder!.personId,
+          "campaign-speech",
+          {
+            person: core.people.get(stump.holder!.personId!)!,
+            jurisdiction: stump.office.jurisdiction,
+            serviceStart: stump.holder!.serviceStart ?? stump.holder!.startDate,
+            local: localSpeaker(core, stump.holder!, stump.office, null),
+          },
           stump.office.id,
-          stump.holder!.party ?? null,
         )
       : null,
   );
@@ -95,7 +102,7 @@ function tellings(seed: string, n: number) {
   if (member) {
     const local = localSpeaker(core, member.holder!, member.office, null);
     const speaker = {
-      person: core.people.get(member.holder!.personId)!,
+      person: core.people.get(member.holder!.personId!)!,
       jurisdiction: member.office.jurisdiction,
       serviceStart: member.holder!.serviceStart ?? member.holder!.startDate,
       local: { ...local, questions: local.questions.slice(0, 2) },

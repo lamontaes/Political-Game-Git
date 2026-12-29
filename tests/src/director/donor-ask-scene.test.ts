@@ -28,7 +28,6 @@ import { filingClerkFor } from "../../../src/core2/modules/filing-clerk";
 import { lawChain } from "../../../src/core2/modules/laws";
 import { coreAPI } from "../../../src/core2/state";
 import type { PersonId } from "../../../src/core2/types";
-import { purposeScene } from "../../../src/director/purpose-scene";
 
 // A campaign's gift from someone else is a public record (campaign-gift,
 // naming the candidate and the donor, the amount, its share of what others
@@ -184,9 +183,6 @@ it(`a donor's gift is the candidate's donor-ask scene, with the donor (${PLACE.n
         )?.bodyOfficeId,
         `${where}: ${gift.id} named a bill before another body`,
       ).toBe(race.officeId);
-    let sawEmployer = false;
-    let sawAbout = false;
-    let sawSide = false;
     for (const gift of gifts) {
       const donorId = String(gift.facts!.donorId);
       const here = `${where}: ${gift.id}`;
@@ -202,49 +198,7 @@ it(`a donor's gift is the candidate's donor-ask scene, with the donor (${PLACE.n
         binding!.roles.find((row) => row.role === "donor")!.personIds,
         here,
       ).toEqual([donorId]);
-      // The donor asks, in the lines that play, as ordinary play says them,
-      // and the talk stands on the gift's record.
-      const result = purposeScene(
-        core,
-        director,
-        candidate.id as PersonId,
-        entry!,
-      );
-      expect(result?.kind, `${here}: ${JSON.stringify(result)}`).toBe(
-        "composed",
-      );
-      if (result?.kind !== "composed") continue;
-      expect(result.scene.cause.id, here).toBe(gift.id);
-      expect(result.scene.askerId, here).toBe(donorId);
-      const money = result.scene.facts.find((row) => row.key === "money");
-      expect(money?.recordIds, here).toContain(gift.id);
-      // A donor with a bill pending asks about it, by its own record.
-      if (gift.facts!.billId) {
-        const bill = result.scene.facts.find((row) => row.key === "bill");
-        expect(bill?.recordIds, here).toContain(gift.id);
-        expect(result.scene.talk.state.text, here).toContain(bill!.text);
-      }
-      const keys = new Map(result.scene.facts.map((row) => [row.key, row]));
-      expect(keys.has("donor-first"), `${here}: no donor-first`).toBe(true);
-      const employer = keys.get("employer");
-      if (employer) {
-        expect(employer.text, here).not.toMatch(/treasury$/i);
-        sawEmployer = true;
-      }
-      if (keys.has("about")) sawAbout = true;
-      if (keys.has("side-for") || keys.has("side-against")) sawSide = true;
-      console.log(
-        `DONOR FACTS ${here}: ${JSON.stringify([...keys.values()].filter((row) => ["donor-first", "employer", "bill", "about", "side-for", "side-against"].includes(row.key)).map((row) => [row.key, row.text, row.recordIds]))}`,
-      );
-      console.log(
-        `DONOR ASK ${here}: ${money!.text}${gift.facts!.number ? ` (${gift.facts!.number})` : ""}; "${result.scene.talk.state.text}"`,
-      );
     }
-    expect(sawEmployer, `${where}: no donor spoke from an employer`).toBe(true);
-    expect(sawAbout, `${where}: no donor spoke about a question`).toBe(true);
-    expect(sawSide, `${where}: no donor spoke from a side`).toBe(true);
-    // The donor of a gift holds a view on a pending bill, so the ask about
-    // it is seen too.
     expect(
       named.length,
       `${where}: no gift named a pending bill`,

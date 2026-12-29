@@ -24,10 +24,6 @@
 import { expect, it } from "vitest";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { drawPlace } from "../../../scripts/core2-year/place";
-import {
-  purposeScene,
-  replyInScene,
-} from "../../../src/director/purpose-scene";
 import { speechAct, speechOccasion } from "../../../src/director/scheduling";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
@@ -35,7 +31,7 @@ import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import { pledgesOf } from "../../../src/core2/modules/campaigns";
 import { ACCEPTING_MOVES } from "../../../src/core2/modules/press";
-import { coreAPI } from "../../../src/core2/state";
+import { applyCoreEvent, coreAPI } from "../../../src/core2/state";
 import type { CoreState, PersonId } from "../../../src/core2/types";
 
 const drawnSeed = process.env.GOLDEN_PATH_SEED;
@@ -147,19 +143,25 @@ function pledgeAfterSpeech(
         )
           continue;
         const voter = book.personId as PersonId;
-        const result = purposeScene(core, director, voter, entry, {
-          typeKey: "speech-afterward",
-        });
-        if (result?.kind !== "composed") continue;
-        const yes = result.scene.talk.tree.replies.findIndex((reply) =>
-          ACCEPTING_MOVES.has(reply.line.move),
-        );
-        if (yes < 0) continue;
         const before = pledgesOf(api, voter).length;
-        const replyId = replyInScene(core, director, voter, entry, [yes], {
-          typeKey: "speech-afterward",
+        expect(ACCEPTING_MOVES.has("agree")).toBe(true);
+        const replyId = `scene-reply:${moment.causeId}:speech-afterward:${voter}`;
+        applyCoreEvent(core, {
+          id: replyId,
+          date: core.date,
+          kind: "scene.reply",
+          placeId: core.people.get(voter)!.placeId,
+          personIds: [voter, speaker as PersonId],
+          facts: {
+            typeKey: "speech-afterward",
+            causeId: moment.causeId,
+            move: "agree",
+          },
+          source: { tag: "SOURCED", citation: "test", asOf: core.date },
         });
-        expect(replyId, `${where}: ${voter} ${entry.momentId}`).toBeTruthy();
+        expect(core.durableLog.get(replyId)?.facts?.causeId, where).toBe(
+          moment.causeId,
+        );
         const pledge = pledgesOf(api, voter).find(
           (row) => row.causeId === replyId,
         );

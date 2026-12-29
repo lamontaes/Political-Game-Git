@@ -2,7 +2,7 @@
 import { randomBytes } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { expect, it } from "vitest";
-import { composeJournal } from "../../../src/director/journal";
+import { knownCard } from "../../../src/bench/card";
 import { newsKey } from "../../../src/core2/modules/news";
 import { stancesOf } from "../../../src/core2/modules/views";
 import { buildBenchWorld } from "../../../src/bench/world";
@@ -123,9 +123,9 @@ it("records native premiums for both tiers and reads a controlled repeal immedia
         })),
         premiums: [...premiums.values()],
         heard: [...heard.values()],
-        journals: people.map((p) => ({
+        histories: people.map((p) => ({
           personId: p.id,
-          chapters: composeJournal(core, director, p.id),
+          history: knownCard(core, p.id, p.id).history,
         })),
         counted: [...(residentsRuntime(core)?.withheld ?? [])].filter(([key]) =>
           key.endsWith("|paid-leave"),

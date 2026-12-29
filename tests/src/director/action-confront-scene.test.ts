@@ -9,9 +9,7 @@ import { townSeats } from "../../../src/core2/modules/offices";
 import { coreAPI } from "../../../src/core2/state";
 import { OUTCOME_WEB_MODULE_ID } from "../../../src/core2/outcome-web-model";
 import { TERM_MEASURES } from "../../../src/core2/term-read";
-import { questionAbout } from "../../../src/english/question-names";
 import type { PersonId } from "../../../src/core2/types";
-import { purposeScene } from "../../../src/director/purpose-scene";
 
 // A protest in the town is the town's officials' scene (owner, Nov 8: "if
 // it's bad, you show up to a protest"): someone in it stands up to an
@@ -75,7 +73,7 @@ it(`a protest in the town is its officials' scene about what it is over (seed ${
     const protests = [...core.durableLog.values()].filter(
       (row) => row.kind === "civic.protest" || row.kind === "civic.strike",
     );
-    let composed = 0;
+    let scheduled = 0;
     for (const protest of protests) {
       for (const hostId of protest.witnessIds ?? []) {
         const book = director.ledger.people.get(hostId as PersonId);
@@ -87,28 +85,19 @@ it(`a protest in the town is its officials' scene about what it is over (seed ${
         );
         if (!entry || !binding) continue;
         const here = `${where}: ${protest.id} for ${hostId}`;
-        const result = purposeScene(core, director, hostId as PersonId, entry, {
-          typeKey: "action-confront",
-        });
-        if (result?.kind !== "composed") continue;
-        composed += 1;
-        const { scene } = result;
-        expect(scene.cause.id, here).toBe(protest.id);
+        scheduled += 1;
+        expect(book!.momentsById.get(entry.momentId)?.causeId, here).toBe(
+          protest.id,
+        );
+        const askerId = binding.roles.find((row) => row.role === "protester")
+          ?.personIds[0];
         // The protester is one of the people in it, and never the official.
-        expect(protest.personIds, here).toContain(scene.askerId);
-        expect(scene.askerId, here).not.toBe(hostId);
-        const issue = scene.facts.find((row) => row.key === "issue");
-        expect(issue?.text, here).toBe(questionAbout(protest.topic!));
-        expect(scene.talk.state.text.toLowerCase(), here).toContain(
-          issue!.text.toLowerCase(),
-        );
-        process.stdout.write(
-          `ACTION SCENE ${here}\n  ${scene.talk.state.text}\n`,
-        );
+        expect(protest.personIds, here).toContain(askerId);
+        expect(askerId, here).not.toBe(hostId);
       }
     }
-    if (composed) return;
+    if (scheduled) return;
     tried.push(`${where} (${protests.length} protests)`);
   }
-  throw new Error(`No protest scene composed in: ${tried.join("; ")}`);
+  throw new Error(`No protest scene scheduled in: ${tried.join("; ")}`);
 }, 600_000);

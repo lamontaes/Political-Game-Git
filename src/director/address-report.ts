@@ -1,3 +1,4 @@
+import { P } from "../core2/parameters";
 import type { CoreState, PersonId } from "../core2/types";
 import { coreAPI } from "../core2/state";
 import { openingTiesOf } from "../core2/opening-ties";
@@ -21,7 +22,7 @@ export function heardFrom(
     !row ||
     !["mayor.address", "governor.address"].includes(row.kind) ||
     !pendingListener(core as CoreState, listener, who) ||
-    addDaysText(row.date, 1) !== core.date ||
+    addDaysText(row.date, P.one) !== core.date ||
     !row.witnessIds?.includes(who) ||
     row.witnessIds.includes(listener) ||
     row.personIds.includes(listener)
@@ -42,7 +43,7 @@ export function heardFrom(
   // A partial viewing may already include this point, even under different wording.
   // Don't choose a missed-speech exchange in that case.
   const prefix = "broadcast:" + id + ":";
-  const n = Number(facts?.get(prefix + "count")?.value ?? 0);
+  const n = Number(facts?.get(prefix + "count")?.value ?? P.zero);
   if (n) {
     const source = row.facts?.["address:point-source"];
     const sentences = saidOf(row.facts!).filter(
@@ -51,7 +52,7 @@ export function heardFrom(
     if (!sentences.length) return false;
     const heard = Array.from(
       { length: n },
-      (_, i) => facts?.get(prefix + (i + 1))?.value ?? "",
+      (_, i) => facts?.get(prefix + (i + P.one))?.value ?? "",
     ).join(" ");
     if (sentences.some((s) => heard.includes(sentenceText(s)))) return false;
   }

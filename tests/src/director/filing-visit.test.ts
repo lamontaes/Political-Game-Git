@@ -1,9 +1,9 @@
 import { expect, it } from "vitest";
 import {
   saidOffice,
-  describesByRule,
   spokenOffice,
-} from "../../../src/director/filing-visit";
+} from "../../../src/bench/filing-office-said";
+import { describesByRule } from "../../../src/core2/filing-rule-office";
 import { readFileSync } from "node:fs";
 
 // Every filing office in the research is said the way people say it: the

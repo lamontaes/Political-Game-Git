@@ -6,8 +6,6 @@ import { gameStartDate } from "../../../src/core2/game-start";
 import { ageOnDate, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { coreAPI } from "../../../src/core2/state";
 import type { CoreState, PersonId } from "../../../src/core2/types";
-import sceneBank from "../../../data/english/parts/scene-talk.json" with { type: "json" };
-import { purposeScene } from "../../../src/director/purpose-scene";
 import { DevMode } from "../../../src/bench/dev-mode";
 import { BenchPlayer } from "../../../src/bench/player";
 import { buildBenchWorld, NoPlayerHereError } from "../../../src/bench/world";
@@ -16,7 +14,7 @@ import { buildBenchWorld, NoPlayerHereError } from "../../../src/bench/world";
 // (owner, Nov 16), so the recipe applies for the town's openings each day
 // through the Openings screen's own call (applyForOpening) and runs the world
 // until an employer phones the player (the jobs engine's `job-offered`). The
-// director stages the call with the scene bank's lines, and the run names
+// director stages the call, and the run names
 // the offer record it stopped on (CTO order 7139529302, item 5).
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 const ATTEMPTS = 4;
@@ -106,7 +104,7 @@ it(`dev mode's Force on job-offer applies and waits for an employer's call (seed
         .get(position?.positionId ?? ""),
       where,
     ).toBeTruthy();
-    // The director stages the call, worded from the scene bank.
+    // The director stages the call.
     const book = director.ledger.people.get(personId)!;
     const entry = book.schedule.find(
       (row) =>
@@ -114,24 +112,9 @@ it(`dev mode's Force on job-offer applies and waits for an employer's call (seed
         row.bindings.some((b) => b.typeKey === "job-offer"),
     );
     expect(entry?.outcome, where).toBe("scene-now");
-    const result = purposeScene(core, director, personId, entry!);
-    expect(result?.kind, `${where}: ${JSON.stringify(result)}`).toBe(
-      "composed",
-    );
-    if (result?.kind !== "composed") return;
-    const bank = new Set(
-      (sceneBank as unknown as { parts: { key: string }[] }).parts.map(
-        (part) => part.key,
-      ),
-    );
-    for (const line of result.scene.talk.lines)
-      for (const key of line.parts)
-        if (key.startsWith("scene-talk."))
-          expect(bank.has(key), `${where}: ${key}`).toBe(true);
     process.stdout.write(
       `job-offer: ${where}; passed over ${passed.join("; ") || "none"}; ` +
-        `player ${personId} applied for ${out.applied}; call ${offerId} after ${out.ran.days} days; ` +
-        `"${result.scene.talk.state.text}"\n`,
+        `player ${personId} applied for ${out.applied}; call ${offerId} after ${out.ran.days} days\n`,
     );
     return;
   }

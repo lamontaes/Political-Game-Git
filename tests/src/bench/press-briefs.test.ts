@@ -3,8 +3,8 @@
  * line or two", not clickable; OWNER-DECISIONS Oct 29 17:40 UTC). In a played
  * year of a place drawn from all 56, the local paper prints the town's own
  * records as briefs: the month's police log, the school year's results, new
- * businesses, homes, births. Each is worded as a brief (a headline and one
- * line, never a body) and cites the record it was printed from; the
+ * businesses, homes, births. Each story names the record it was
+ * printed from; the
  * whole-town ones (the police log, the school results) are printed whenever
  * the town recorded them, and a week with none prints none.
  */
@@ -20,12 +20,11 @@ import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import { coreAPI } from "../../../src/core2/state";
-import { wordPrintedStory } from "../../../src/bench/archive-words";
 import { buildBenchWorld } from "../../../src/bench/world";
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(10).toString("hex");
 
-it("the paper prints the town's records as briefs, each worded and cited", () => {
+it("the paper prints the town's records as briefs, each from its own record", () => {
   const place = drawPlace(seed, "press-briefs");
   const where = `${place.name} (${place.key}), seed ${seed}`;
   setBookkeeping(false);
@@ -65,27 +64,10 @@ it("the paper prints the town's records as briefs, each worded and cited", () =>
   const examples: string[] = [];
   for (const story of printed) {
     const source = String(story.facts.sourceRecordId);
-    const worded = wordPrintedStory(core, story);
-    expect(worded, `${where}: ${story.id} is worded`).not.toBeNull();
-    // A brief: a headline and one line; only a kind that opens (a school
-    // honor, an opening, a retirement; owner Nov 14) carries a body of its own sentences.
-    expect(worded!.brief, `${where}: ${story.id}`).toBe(true);
-    if (
-      ![
-        "school.honor",
-        "organization.founded",
-        "retirement",
-        "police-log",
-      ].some((kind) => String(story.facts.sourceRecordId).includes(kind))
-    )
-      expect(worded!.paragraphs, `${where}: ${story.id}`).toBeUndefined();
-    expect(worded!.sourceRecordIds, where).toContain(story.id);
-    expect(worded!.sourceRecordIds, where).toContain(source);
     const kind = onWire.get(source)!;
     byKind.set(kind, (byKind.get(kind) ?? 0) + 1);
     // One example of each kind, as the paper printed it.
-    if (byKind.get(kind) === 1)
-      examples.push(`${source}: "${worded!.headline}" / "${worded!.lede}"`);
+    if (byKind.get(kind) === 1) examples.push(`${source} by ${story.id}`);
   }
   // The whole town's records reach the column whenever the town kept them.
   for (const [id, kind] of onWire)

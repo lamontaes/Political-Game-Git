@@ -9,7 +9,6 @@ import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { RENEWAL_MODULE_ID } from "../../../src/core2/modules/renewal";
 import type { PersonId } from "../../../src/core2/types";
 import type { Director } from "../../../src/director/ledger";
-import { purposeScene } from "../../../src/director/purpose-scene";
 
 // A person's own date, the proposal they are asked and the birth of their own
 // child always stage as scenes, never only as a Journal line (family life
@@ -86,14 +85,5 @@ describe("a person's own courtship and child always stage", () => {
         "scene-now",
       );
     }
-    const first = mothers[0] as PersonId;
-    const scene = purposeScene(
-      core,
-      director,
-      first,
-      entryFor(director, first, "", "new-baby")!,
-      { typeKey: "new-baby" },
-    );
-    expect(scene?.kind, `${where}: the visit is worded`).toBe("composed");
   }, 120_000);
 });

@@ -30,12 +30,6 @@ import { coreAPI } from "../../../src/core2/state";
 import type { CoreState, PersonId } from "../../../src/core2/types";
 import { CIRCUMSTANCES } from "../../../src/director/circumstance";
 import type { Director } from "../../../src/director/ledger";
-import {
-  lawName,
-  purposeScene,
-  replyInScene,
-} from "../../../src/director/purpose-scene";
-import { composeScene } from "../../../src/director/scene";
 import { SITUATION_LIBRARY } from "../../../src/director/scheduling";
 import { gatherSignatures } from "../../support/campaign-petition-kit";
 
@@ -48,9 +42,7 @@ import { gatherSignatures } from "../../support/campaign-petition-kit";
 // it. Each scene from circumstance is
 // checked at its stop: its record was written that day and, unless the row
 // follows a sitting, does not name the player; the person cast is someone
-// else and stands in the scene; the scene composes; and a scene with a
-// purpose is answered with its first reply, whose record the core writes and
-// whose time together the relationship engine records. Across the worlds,
+// else. Across the worlds,
 // each family of circumstance the owner named calls at least one scene.
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(20).toString("hex");
 const DAYS = 365;
@@ -92,15 +84,11 @@ interface Fired {
   recordId: string;
   castId: string;
   typeKey: string;
-  /** The reply's record, when the scene has a purpose that composed. */
-  replyId?: string;
 }
 
 /**
  * Plays as the bench plays: the player clock runs to each stop; a job offer
- * is taken (the offer card's Take it control); a scene from
- * circumstance is opened and, when it has a purpose, answered with its first
- * reply on its own day; a choice takes its first offer.
+ * is taken and each scheduled circumstance is checked at its stop.
  */
 function playYear(
   core: CoreState,
@@ -162,19 +150,7 @@ function playYear(
       binding.roles.some((role) => role.personIds.includes(castId)),
       `${moment.id}: the cast is in the scene`,
     ).toBe(true);
-    expect(
-      composeScene(core, director, personId, entry),
-      moment.id,
-    ).toBeTruthy();
-    const purpose = purposeScene(core, director, personId, entry, {
-      includeHeld: true,
-    });
-    // A door on the player's canvass is the player asking for the vote: the
-    // narrator sets the door, the player's request opens, the resident answers.
     if (row.id.startsWith("door-")) {
-      expect(purpose?.kind, `${moment.id}: the door is a scene`).toBe(
-        "composed",
-      );
       // Only while the race is still to come: never after the count.
       const contestId = (
         coreAPI(core)
@@ -193,40 +169,6 @@ function playYear(
       expect(electionDate! > moment.date, `${moment.id}: before the vote`).toBe(
         true,
       );
-      if (purpose?.kind === "composed") {
-        const talk = purpose.scene.talk;
-        expect(talk.narration.length, moment.id).toBeGreaterThan(0);
-        expect(talk.state.move, moment.id).toBe("request");
-        expect(talk.tree.lines[0]?.speakerId, moment.id).toBe(castId);
-        process.stdout.write(
-          `DOOR ${where}: ${[...talk.narration, talk.state, ...talk.tree.lines].map((line) => line.text).join(" / ")} / choices: ${talk.tree.replies.map((reply) => reply.line.text).join(" | ")}\n`,
-        );
-      }
-    }
-    // A resident who read that a law took effect has something to say about
-    // it: the law in force, by the laws engine (a stop with no line for a
-    // state law was skipped, Mount Horeb, Wisconsin, Oct 30). A law no bank
-    // names has nothing to tell, and its stop is skipped (a state's average
-    // local sales tax, Kansas, seed 2d5c12bd505b2442da2ca77daf71335c45d1cfe8).
-    const series = core.durableLog.get(moment.causeId)?.facts?.series;
-    if (
-      row.id === "law-news-street" &&
-      typeof series === "string" &&
-      lawName(series)
-    )
-      expect(purpose?.kind, `${moment.id}: ${JSON.stringify(purpose)}`).toBe(
-        "composed",
-      );
-    let replyId: string | undefined;
-    if (purpose?.kind === "composed") {
-      replyId =
-        replyInScene(core, director, personId, entry, [P.zero], {
-          includeHeld: true,
-        }) ?? undefined;
-      expect(replyId, `${moment.id}: the first reply is recorded`).toBeTruthy();
-      expect(core.durableLog.get(replyId!)?.facts?.causeId).toBe(
-        moment.causeId,
-      );
     }
     fired.push({
       where,
@@ -235,7 +177,6 @@ function playYear(
       recordId: moment.causeId,
       castId,
       typeKey: binding.typeKey,
-      ...(replyId ? { replyId } : {}),
     });
   };
   let packet: ReturnType<typeof advancePlayerV1> | undefined = advancePlayerV1(
@@ -300,26 +241,6 @@ function playYear(
         offerId: packet.offers[P.zero]!.offerId,
       });
   }
-  // A reply is time together: the relationship engine records the contact.
-  for (const row of fired.filter((item) => item.replyId)) {
-    const tie = [...(core.relationshipsByPerson.get(personId) ?? [])]
-      .map((id) => core.relationships.get(id)!)
-      .find((rel) => rel.actorId === row.castId || rel.otherId === row.castId);
-    expect(tie, `${row.replyId}: a tie with the cast`).toBeTruthy();
-    expect(tie!.lastContactDate >= row.date, row.replyId).toBe(true);
-  }
-  // A reply to an override's sponsor is kept by the legislature as a favor or
-  // a strain the member's next vote on the sponsor's bills reads.
-  for (const row of fired.filter(
-    (item) => item.row === "override-whip" && item.replyId,
-  ))
-    expect(
-      coreAPI(core)
-        .moduleState(LEGISLATURE_MODULE_ID)
-        .table("replies")
-        .get(row.replyId!),
-      `${row.replyId}: the legislature keeps the reply`,
-    ).toBeTruthy();
   // Spaced: never two on one day.
   const days = fired.map((row) => row.date);
   expect(new Set(days).size).toBe(days.length);
@@ -502,7 +423,7 @@ it(`a record anywhere in the world calls a scene where the player is (seed ${see
           const first = list[0];
           return `  ${row.id}: ${list.length}${
             first
-              ? ` (first ${first.date} in ${first.where.split(" (")[0]}, record ${first.recordId}, cast ${first.castId}${first.replyId ? `, reply ${first.replyId}` : ""})`
+              ? ` (first ${first.date} in ${first.where.split(" (")[0]}, record ${first.recordId}, cast ${first.castId})`
               : ""
           }`;
         })

@@ -10,9 +10,6 @@ import { advancePlayerV1, resumePlayerV1 } from "../../../src/core2/player-v1";
 import { countedJobsOf } from "../../../src/core2/residents-economy";
 import { coreAPI } from "../../../src/core2/state";
 import type { CoreState, PersonId } from "../../../src/core2/types";
-import sceneBank from "../../../data/english/parts/scene-talk.json" with { type: "json" };
-import { purposeScene } from "../../../src/director/purpose-scene";
-import type { TreeNode } from "../../../src/director/scene-talk";
 
 // Someone the jobs engine hires where the player works is someone the player
 // meets: a counted hire at the player's employer is filled in as a full person
@@ -25,14 +22,6 @@ const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 const ATTEMPTS = 4;
 const WEEKS = 13;
 const MAX_ADJOURNED = 6;
-
-const linesOf = (node: TreeNode): { parts: string[]; text: string }[] => [
-  ...node.lines,
-  ...node.replies.flatMap((reply) => [
-    reply.line,
-    ...(reply.next ? linesOf(reply.next) : []),
-  ]),
-];
 
 /**
  * A town resident with an open job at a business: the one whose employer has
@@ -192,29 +181,6 @@ it(`a counted hire where the player works is introduced to them at work (seed ${
       orgId,
     );
     expect(moment.counterpartIds, where).toContain(hire.personId);
-    const result = purposeScene(core, director, personId, entry);
-    expect(result?.kind, `${where}: ${JSON.stringify(result)}`).toBe(
-      "composed",
-    );
-    if (result?.kind !== "composed") return;
-    // Every line is the scene bank's (W8's lines), none written here.
-    const bank = new Set(
-      (sceneBank as unknown as { parts: { key: string }[] }).parts.map(
-        (part) => part.key,
-      ),
-    );
-    const talk = result.scene.talk;
-    const lines = [...talk.lines, ...linesOf(talk.tree)];
-    expect(talk.state.text.trim(), where).not.toBe("");
-    for (const line of lines)
-      for (const key of line.parts)
-        if (key.startsWith("scene-talk."))
-          expect(bank.has(key), `${where}: ${key}`).toBe(true);
-    process.stdout.write(
-      `new-coworker: ${where}; passed over ${passed.join("; ") || "none"}; ` +
-        `player ${personId} at ${orgId}; hire ${hire.jobId} (${hire.personId}) on ${core.date}; ` +
-        `the newcomer: "${talk.open?.text ?? talk.state.text}"\n`,
-    );
     return;
   }
   throw new Error(

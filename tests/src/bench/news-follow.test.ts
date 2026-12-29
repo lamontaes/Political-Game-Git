@@ -5,7 +5,7 @@ import { drawPlace } from "../../../scripts/core2-year/place";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { followersOf, outletsHere } from "../../../src/core2/modules/press";
 import { coreAPI } from "../../../src/core2/state";
-import { followChoices, followOutlet } from "../../../src/bench/archive-words";
+import { followChoices, followOutlet } from "../../../src/bench/outlets";
 import { buildBenchWorld, OPENING_WARMUP_DAYS } from "../../../src/bench/world";
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");

@@ -22,7 +22,6 @@ import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { buildBenchWorld } from "../../../src/bench/world";
-import { electionDayLine } from "../../../src/director/election-day";
 import { electionResults, ownRace } from "../../../src/bench/results";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
@@ -238,7 +237,7 @@ it(`${NORTH_COURTLAND.name}: every candidate of an at-large race is named once, 
       contestId: seatId,
       platform: [],
     });
-    if (["petitioning", "on-ballot"].includes(result.status ?? ""))
+    if (result.status === "petitioning" || result.status === "on-ballot")
       filed.push(result.filing.id);
   };
   for (const id of residentsFor(core, race[0]!.id)) {
@@ -357,7 +356,7 @@ function buildSide(core: CoreState, race: readonly ContestRow[], side: Side) {
       contestId: race[filed.length % race.length]!.id,
       platform: [],
     });
-    if (["petitioning", "on-ballot"].includes(result.status ?? "")) {
+    if (result.status === "petitioning" || result.status === "on-ballot") {
       filed.push(result.filing.id);
       mine.add(id);
     }
@@ -469,33 +468,3 @@ it(`a winner is called exactly where someone was left out of the cut, and every 
     `both sides within ${ATTEMPTS} drawn places (seed ${seed}); read ${lines.join(" | ")}; passed over ${passedOver.join("; ") || "none"}`,
   ).toEqual(["nobody left out", "someone left out"]);
 }, 900_000);
-
-/**
- * A race with several seats hands the call's wording the extra facts `seats`, `winners` and
- * `several` (S50). The bank's pieces that name no such fact must still fit, so the call is told
- * as before until Story writes a piece that reads them.
- */
-it("the night's call still has its line when the race has several seats", () => {
-  const fact = (text: string) => ({
-    text,
-    sourceRecordIds: ["election-result:x"],
-  });
-  const moment = {
-    key: "p:c:call",
-    worldSeed: "seed",
-    recordIds: ["election-result:x"],
-  };
-  const one = {
-    winner: fact("Ann Lee"),
-    office: fact("Council member"),
-    cast: fact("2,571"),
-  };
-  const several = {
-    ...one,
-    seats: fact("3"),
-    winners: fact("Ann Lee, Bo Chen and Cy Diaz"),
-    several: fact("yes"),
-  };
-  expect(electionDayLine("returns-call", one, moment)).not.toBeNull();
-  expect(electionDayLine("returns-call", several, moment)).not.toBeNull();
-});

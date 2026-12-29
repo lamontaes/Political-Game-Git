@@ -3,25 +3,21 @@ import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
-import type { PersonId } from "../../../src/core2/types";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import { gatherSignatures } from "../../support/campaign-petition-kit";
 import { playerContests } from "../../../src/core2/modules/elections";
 import { coreAPI } from "../../../src/core2/state";
-import { composeJournal } from "../../../src/director/journal";
-import { wordOwnResult } from "../../../src/bench/archive-words";
 import { fileForOffice, governmentView } from "../../../src/bench/government";
 import { ownRace } from "../../../src/bench/results";
 import { buildBenchWorld } from "../../../src/bench/world";
 
-// The morning after a race the player ran in, the Journal, the News and the
-// Government screen each tell its result, each citing the count's public
-// record. The player files for the first race the records let them enter in
+// The morning after a race the player ran in, the
+// Government screen tells its result, citing the count's public record. The player files for the first race the records let them enter in
 // a drawn place once they turn 18, and the played world counts it.
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 
-it("the day after the player's race, Journal, News and Government cite its result record", () => {
+it("the day after the player's race, Government cites its result record", () => {
   const tried: string[] = [];
   for (let draw = 0; draw < 6; draw += 1) {
     const place = drawPlace(`${seed}:${draw}`, "own-race-morning-after");
@@ -85,42 +81,6 @@ it("the day after the player's race, Journal, News and Government cite its resul
     }
     expect(core.durableLog.has(race.recordId as never), where).toBe(true);
 
-    // News: the paper's story about the player's race, from the count.
-    const story = wordOwnResult(core, race, playerId!);
-    expect(story, `${where}: ${race.recordId} worded`).not.toBeNull();
-    expect(story!.id, where).toBe(race.recordId);
-    expect(story!.sourceRecordIds, where).toContain(race.recordId);
-    expect(story!.lede ?? story!.headline, where).toMatch(
-      race.won ? /\b(won|beat)\b/ : /\b(lost|defeated)\b/,
-    );
-    // Every sentence of the story keeps who won: a lost race never says the
-    // player beat the rival, and a won race never says the rival beat them.
-    const name = core.people.get(playerId!)!;
-    const player = `${name.givenName} ${name.familyName}`;
-    const whole = [story!.headline, story!.lede, ...(story!.paragraphs ?? [])]
-      .filter(Boolean)
-      .join(" ");
-    if (race.rival)
-      expect(whole, where).not.toContain(
-        race.won
-          ? `${race.rival.name} beat ${player}`
-          : `${player} beat ${race.rival.name}`,
-      );
-
-    // Journal: the race's line says how it went and stands on the count.
-    const lines = composeJournal(
-      core,
-      director!,
-      playerId! as PersonId,
-    ).flatMap((chapter) => chapter.lines);
-    const told = lines.filter((line) =>
-      line.sourceRecordIds?.includes(race.recordId),
-    );
-    expect(told.length, `${where}: a journal line on ${race.recordId}`).toBe(1);
-    expect(told[0]!.text, where).toMatch(
-      race.won ? /\b(won|elected)\b/i : /\b(lost|didn't win)\b/i,
-    );
-
     // Government: the seat's own-race line, by the same contest and record.
     const view = governmentView(core, playerId!);
     expect(view.ownRace?.contestId, where).toBe(race.contestId);
@@ -130,7 +90,7 @@ it("the day after the player's race, Journal, News and Government cite its resul
       `${where}: ${race.seatId} on the Government screen`,
     ).toBe(true);
     console.log(
-      `${where}: ${race.contestId} ${race.won ? "won" : "lost"} ${race.votes} to ${race.rival?.votes ?? 0}; news "${story!.lede ?? story!.headline}"; journal "${told[0]!.text}"`,
+      `${where}: ${race.contestId} ${race.won ? "won" : "lost"} ${race.votes} to ${race.rival?.votes ?? 0}`,
     );
     return;
   }

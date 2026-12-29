@@ -23,8 +23,6 @@ import {
   type HistoryScope,
 } from "../../../src/core2/past";
 import type { CoreState, PersonId } from "../../../src/core2/types";
-import { openConversation } from "../../../src/director/conversation";
-import { composeJournal } from "../../../src/director/journal";
 import { coreAPI } from "../../../src/core2/state";
 import { LAW_ENACTED } from "../../../src/core2/modules/laws";
 import { BILL_INTRODUCED } from "../../../src/core2/modules/legislature";
@@ -39,15 +37,12 @@ import {
 } from "../../../src/bench/dev-trace";
 import { heardItems } from "../../../src/bench/calendar";
 import { knownCard } from "../../../src/bench/card";
-import { loadingStory } from "../../../src/bench/loading";
 import { nationStories } from "../../../src/bench/nation-news";
-import { openingArrivalMinute } from "../../../src/director/opening-evening";
-import { roomIds } from "../../../src/bench/scene";
 import { BenchPlayer } from "../../../src/bench/player";
 
 // The owner, Nov 25: "THE JOURNAL, DIRECTOR, PERSON CARDS, ETC ALL PULL FROM
 // THE SAME HISTORY". Every past event a system shows (the loading story, a
-// person's card, the Journal, the news, the President's address, the first
+// person's card, the news, the President's address, the first
 // talk at home) cites records. Each cited record is
 // put in exactly one bucket, in this order, and a record in none fails:
 // - the past: a stored record of the past or of play (the pre-start history,
@@ -408,19 +403,6 @@ function proveWorld(
     ],
   ];
 
-  // The loading story: each sentence's record.
-  const loading = loadingStory(core, me).years.flatMap((year) =>
-    year.lines.map((line) => ({ id: line.recordId, owner: me })),
-  );
-  out.push(
-    tally(
-      core,
-      "loading story",
-      loading,
-      scopeOf(core, [...personReads(me), ...nationReads]),
-    ),
-  );
-
   // Every card the player can open at home and around town: each line of
   // their story, each seat reached, by its records.
   const town = [...(core.peopleByPlace.get(player.placeId) ?? [])]
@@ -449,29 +431,8 @@ function proveWorld(
     );
   }
 
-  // The Journal: each line's records, as the player's session composes it.
-  if (director) {
-    new BenchPlayer(core, director).select(me);
-    const journal = composeJournal(core, director, me, {
-      through: core.date as never,
-    }).flatMap((chapter) =>
-      chapter.lines.flatMap((line) =>
-        line.sourceRecordIds.map((id) => ({ id, owner: me })),
-      ),
-    );
-    out.push(
-      tally(
-        core,
-        "Journal",
-        journal,
-        scopeOf(core, [
-          ...household.memberIds.flatMap((id) => personReads(id as PersonId)),
-          [{ household: household.id }],
-          ...nationReads,
-        ]),
-      ),
-    );
-  }
+  // The player is followed from here on, as play has it.
+  if (director) new BenchPlayer(core, director).select(me);
 
   // The news: every story the player has heard and the nation's laws, by
   // the records each story cites.
@@ -526,40 +487,6 @@ function proveWorld(
     );
   }
 
-  // The first talk at home: each housemate's opening lines, opened as the
-  // bench opens a talk from a click (the archived first-evening packet).
-  if (director) {
-    const minute = openingArrivalMinute(core, me);
-    const room = roomIds(core, me, undefined, minute);
-    const lines = household.memberIds
-      .filter((id) => id !== me && core.people.get(id as PersonId)?.alive)
-      .flatMap(
-        (id) =>
-          openConversation(core, me, id as PersonId, {
-            director,
-            presentIds: room as never,
-            minuteOfDay: minute,
-          }).lines,
-      );
-    out.push(
-      tally(
-        core,
-        "first talk",
-        lines.flatMap((line) =>
-          line.sourceRecordIds.map((id) => ({ id, owner: line.speakerId })),
-        ),
-        scopeOf(core, [
-          ...household.memberIds.flatMap((id) => personReads(id as PersonId)),
-          [{ household: household.id }],
-          // The talk brings up the address: the President's own history.
-          ...(opening && core.people.has(opening.president.id)
-            ? personReads(opening.president.id)
-            : []),
-          ...nationReads,
-        ]),
-      ),
-    );
-  }
   process.stdout.write(`history proof: ${where}: ${told(out)}\n`);
   return out;
 }
@@ -599,7 +526,8 @@ describe("every past event a system shows comes from the one history reader", ()
       // quarters) has no one to play: it is passed over by name and the
       // place drawn again.
       const passed: string[] = [];
-      let world: BenchWorld | undefined;
+      let world:
+        Awaited<ReturnType<typeof buildBenchWorldInStages>> | undefined;
       let where = "";
       for (let again = 0; !world; again++) {
         const drawSeed =
@@ -609,7 +537,7 @@ describe("every past event a system shows comes from the one history reader", ()
         where = `${place.name} (${place.key}), seed ${drawSeed}`;
         try {
           // Built as a new life is, the opening's warm-up included, so the
-          // Journal and the news hold what a player meets.
+          // news holds what a player meets.
           world = await buildBenchWorldInStages(
             place.seed,
             gameStartDate(),

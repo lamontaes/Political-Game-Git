@@ -32,12 +32,8 @@ import {
   outletCoversContest,
   pressParameter,
 } from "../../../src/core2/modules/press";
-import { coreAPI } from "../../../src/core2/state";
+import { applyCoreEvent, coreAPI } from "../../../src/core2/state";
 import type { PersonId } from "../../../src/core2/types";
-import {
-  purposeScene,
-  replyInScene,
-} from "../../../src/director/purpose-scene";
 
 /*
  * Slow on purpose (about 3.5 minutes, so the timeout below is explicit): no
@@ -133,21 +129,21 @@ function play(place: (typeof PLACES)[number]): Seen | string {
       seen.add(entry.momentId);
       if (!entry.bindings.some((row) => row.typeKey === "interview-invite"))
         continue;
-      const result = purposeScene(core, director, me, entry, {
-        typeKey: "interview-invite",
+      const causeId = director.ledger.people
+        .get(me)!
+        .momentsById.get(entry.momentId)!.causeId;
+      const invite = core.durableLog.get(causeId)!;
+      expect(invite.kind).toBe("interview-invited");
+      applyCoreEvent(core, {
+        id: `scene-reply:${causeId}:interview-invite:0`,
+        date: core.date,
+        kind: "scene.reply",
+        placeId: invite.placeId,
+        personIds: [me],
+        facts: { typeKey: "interview-invite", causeId, move: "agree" },
+        source: { tag: "SOURCED", citation: "test", asOf: core.date },
       });
-      if (result?.kind !== "composed") continue;
-      const agree = result.scene.talk.tree.replies.findIndex(
-        (reply) => reply.line.move === "agree",
-      );
-      if (agree < 0) continue;
-      replyInScene(core, director, me, entry, [agree]);
-      accepted.push(
-        String(
-          core.durableLog.get(result.scene.cause.id as never)!.facts!
-            .interviewId,
-        ),
-      );
+      accepted.push(String(invite.facts!.interviewId));
     }
   }
   const outletTier = new Map<string, string>();

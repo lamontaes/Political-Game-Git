@@ -14,7 +14,7 @@ import {
 } from "../../../src/core2/modules/elections";
 import { resultOf } from "../../../src/core2/modules/voting";
 import { coreAPI } from "../../../src/core2/state";
-import { composeJournal } from "../../../src/director/journal";
+import { raceMargin } from "../../../src/director/race-margin";
 import { DEFAULT_DIRECTOR_DATA } from "../../../src/director/ledger";
 
 // A journal says how one's own race was decided only as its result record
@@ -29,7 +29,7 @@ const pinned = process.env.GOLDEN_PATH_PLACE_KEY;
 const { journalRaceCloseMargin, journalRaceWideMargin } =
   DEFAULT_DIRECTOR_DATA.parameters;
 
-it(`a candidate's journal claims only the margin their result shows, seed ${seed}`, () => {
+it(`a candidate's result claims only the margin their result shows, seed ${seed}`, () => {
   setBookkeeping(false);
   const told: string[] = [];
   const covered = { unopposed: 0, marginClaims: 0 };
@@ -87,10 +87,7 @@ it(`a candidate's journal claims only the margin their result shows, seed ${seed
       for (const filing of filings) {
         if (!resultOf(api, filing.contestId)?.winnerId) continue;
         const resultId = `election-result:${filing.contestId}`;
-        const line = composeJournal(core, director, filing.personId)
-          .flatMap((chapter) => chapter.lines)
-          .find((row) => row.sourceRecordIds.includes(resultId));
-        if (!line) continue;
+        const margin = raceMargin(core, resultId);
         const votes = Object.values(
           JSON.parse(
             String(core.durableLog.get(resultId)?.facts?.totals ?? "{}"),
@@ -99,11 +96,18 @@ it(`a candidate's journal claims only the margin their result shows, seed ${seed
         const cast = votes.reduce((sum, count) => sum + count, 0);
         const lead =
           votes.length > 1 && cast > 0 ? (votes[0]! - votes[1]!) / cast : null;
-        const wide = /\b(?:wasn't|was not|not) close\b|\blandslide\b/i.test(
-          line.text,
-        );
-        const close = !wide && /\bclose\b/i.test(line.text);
-        const said = `${where}: ${filing.personId} in ${filing.contestId} (${votes.length} candidates, lead ${lead === null ? "none" : lead.toFixed(3)}): "${line.text}"`;
+        const wide = margin === "wide";
+        const close = margin === "close";
+        if (votes.length === 1) expect(margin, where).toBe("alone");
+        if (lead !== null)
+          expect(margin, where).toBe(
+            lead <= journalRaceCloseMargin!.value
+              ? "close"
+              : lead >= journalRaceWideMargin!.value
+                ? "wide"
+                : "middle",
+          );
+        const said = `${where}: ${filing.personId} in ${filing.contestId} (${votes.length} candidates, lead ${lead === null ? "none" : lead.toFixed(3)}): "${margin}"`;
         if (close)
           expect(
             lead !== null && lead <= journalRaceCloseMargin!.value,
@@ -119,7 +123,7 @@ it(`a candidate's journal claims only the margin their result shows, seed ${seed
         told.push(said);
       }
       if (!told.length)
-        tried.push(`${where}: no candidate's race reached their journal`);
+        tried.push(`${where}: no candidate's race had a result`);
     }
     expect(told.length, tried.join("; ")).toBeGreaterThan(0);
     const evidence = [...tried, ...told].join("; ");

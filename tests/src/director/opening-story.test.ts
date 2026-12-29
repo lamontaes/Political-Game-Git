@@ -1,3 +1,4 @@
+import { sentenceText } from "../../../src/director/address-render";
 import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { buildBenchWorld } from "../../../src/bench/world";
@@ -11,7 +12,7 @@ import { NEWS_MODULE_ID } from "../../../src/core2/modules/news";
 import { PRESS_MODULE_ID } from "../../../src/core2/modules/press";
 import { PRESIDENT_FACT } from "../../../src/core2/officials-president";
 
-import { subjectsBetween } from "../../../src/director/conversation";
+import { heardAddress } from "../../../src/director/pages/home-record";
 
 import { OPENING_ADDRESS_EVENT } from "../../../src/director/opening-story";
 import { ADDRESS_FACT } from "../../../src/director/opening-facts";
@@ -61,7 +62,7 @@ describe("the opening story", () => {
     expect(kinds.has(PRESIDENT_FACT.elected)).toBe(true);
   });
 
-  it("is a public record the news carries and a subject at home", () => {
+  it("is a public record the news carries", () => {
     const api = coreAPI(core);
     // Where the press runs, its reporters decide what becomes a story, and
     // every public record goes on its wire (src/core2/modules/press.ts);
@@ -73,14 +74,6 @@ describe("the opening story", () => {
           .table("stories")
           .get(story.id)) as unknown as { kind: string } | undefined;
     expect(stored?.kind).toBe(OPENING_ADDRESS_EVENT);
-    // The player saw the address: it is theirs to bring up at home.
-    const other = story.home.memberIds.find((id) => id !== playerId);
-    if (other)
-      expect(
-        subjectsBetween(core, playerId, other).some(
-          (row) => row.kind === "address" && row.aboutId === story.id,
-        ),
-      ).toBe(true);
   });
   // The cut of Nov 17 removed the address's causes, so the opening evening was
   // one line and the family talked about a speech the player never saw (the
@@ -108,7 +101,7 @@ describe("the opening story", () => {
     expect(audience.personIds, here).toContain(playerId);
     const scene = storyScene(core, director, playerId, entry!.momentId, 1230);
     expect(scene.speech?.speakerId, here).toBe(story.president.id);
-    expect(scene.speech?.text, here).toBe(story.address.text);
+    expect(scene.speech?.parts, here).toEqual(story.address.parts);
     // Seen once: three days on, the clock has not stopped for it again.
     const at = new Date(`${core.date}T00:00:00Z`);
     for (let day = 0; day < 3; day += 1) {
@@ -122,25 +115,30 @@ describe("the opening story", () => {
     ).not.toContain(entry!.momentId);
   }, 600_000);
 
-  it("is never talked about with someone who did not see or hear it, by their record of it", () => {
-    // What the player never saw can't be talked about (CTO, Nov 19 05:06Z on
-    // #9750): the speech's talk is gated on the listener's own record of it.
-    const other = story.home.memberIds.find((id) => id !== playerId);
-    if (!other) return;
+  it("the page can recall only the address the player heard in full", () => {
     const known = core.knowledgeByPerson.get(playerId)!;
-    const kept = known.get(ADDRESS_FACT.event);
-    expect(kept?.value, "the player who watched has the record").toBe(story.id);
-    known.delete(ADDRESS_FACT.event);
+    expect(known.get(ADDRESS_FACT.event)?.value).toBe(story.id);
+    const moment = {
+      core,
+      playerId,
+      opening: story,
+      recordId: story.id,
+      byPhone: false,
+      at: { date: core.date, minuteOfDay: 1230, outing: false },
+    };
+    const key = "broadcast:" + story.id + ":ended";
+    const ended = known.get(key);
+    expect(heardAddress(moment)?.said.map(sentenceText)).toEqual(
+      story.address.sentences.map((s) => s.text),
+    );
+    expect(ended).toBeDefined();
+    known.delete(key);
     try {
-      const raised = subjectsBetween(core, other, playerId, director).filter(
-        (row) => row.kind === "address" || row.kind === "address-point",
-      );
-      expect(raised.map((row) => row.id)).toEqual([]);
+      expect(heardAddress(moment)).toBeUndefined();
     } finally {
-      known.set(ADDRESS_FACT.event, kept!);
+      known.set(key, ended!);
     }
   });
-
   it("is printed by the press as national news within weeks, for readers to read", () => {
     const api = coreAPI(core);
     if (!core.modules.has(PRESS_MODULE_ID)) return;

@@ -20,7 +20,6 @@ import {
   members,
 } from "../../../src/core2/modules/legislature";
 import { townSeats } from "../../../src/core2/modules/offices";
-import { purposeScene } from "../../../src/director/purpose-scene";
 import { townResidentsByCash } from "../../support/resident-adults-test-kit";
 
 // A bribe offered to the player's seat is the player's to answer (owner, Nov
@@ -133,13 +132,6 @@ describe("a bribe offered to the player's seat", () => {
       (row) => row.typeKey === "bribe-offer",
     );
     expect(binding, `${where}: no bribe-offer scene`).toBeTruthy();
-    const scene = purposeScene(core, director, playerId!, entry!, {
-      typeKey: "bribe-offer",
-    });
-    expect(scene?.kind, where).toBe("composed");
-    process.stdout.write(
-      `BRIBE OFFER ${where}\n  ${scene?.kind === "composed" ? scene.scene.talk.state.text : ""}\n`,
-    );
     // The player answers in the scene: handing it back moves nothing. A
     // member's own pay and bills moved their money in the day that passed, so
     // the answer is measured from what they held when they gave it.

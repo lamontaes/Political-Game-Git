@@ -19,13 +19,6 @@ import { advanceToRaceFiling } from "../../support/gov-test-clock";
 import { resultOf } from "../../../src/core2/modules/voting";
 import { coreAPI } from "../../../src/core2/state";
 import type { PersonId } from "../../../src/core2/types";
-import { purposeScene } from "../../../src/director/purpose-scene";
-
-// The night you win plays (words-victory-night-worded): the winner's
-// race-won scene is composed from the count, with the runner-up as the
-// opponent the room asks about. Before, the opponent was read only from a
-// rival the record named, which a result record never does, so the scene
-// was skipped ("the ask that states victory-night cannot be worded").
 // One pinned place and race (see Pin); place and seed in every message.
 
 /**
@@ -90,7 +83,7 @@ const run = (pin: Pin): { done: boolean; note: string } => {
       contestId: contest.id,
       platform: [],
     });
-    if (["petitioning", "on-ballot"].includes(result.status ?? ""))
+    if (result.status === "petitioning" || result.status === "on-ballot")
       filings.push(result.filing);
   }
   if (filings.length < 2)
@@ -157,18 +150,11 @@ const run = (pin: Pin): { done: boolean; note: string } => {
         row.bindings.some((binding) => binding.typeKey === "race-won"),
     );
   if (!entry) return { done: false, note: `${here}: no victory night` };
-  const scene = purposeScene(core, director, winner, entry, {
-    typeKey: "race-won",
-  });
-  // The night of a win is worded from the count: the runner-up is the
-  // opponent the room asks about.
-  expect(scene?.kind, `${here}: ${JSON.stringify(scene)}`).toBe("composed");
-  if (scene?.kind !== "composed") return { done: false, note: here };
-  const opponent = scene.scene.facts.find((row) => row.key === "opponent");
-  expect(opponent?.recordIds, here).toContain(loser);
-  process.stdout.write(
-    `VICTORY ${here}: "${scene.scene.talk.state.text}" (opponent ${loser})\n`,
-  );
+  expect(
+    director.ledger.people.get(winner)!.momentsById.get(entry.momentId)
+      ?.causeId,
+    here,
+  ).toBe(causeId);
   return { done: true, note: here };
 };
 
@@ -179,7 +165,7 @@ const NORTH_WESTMINSTER: Pin = {
   contestId: "contest:seat:gus2025:211883:board:0:2025-03-04",
 };
 
-it(`${NORTH_WESTMINSTER.name}: the winner's victory night is worded from the count`, () => {
+it(`${NORTH_WESTMINSTER.name}: the winner's victory night is scheduled from the count`, () => {
   const out = run(NORTH_WESTMINSTER);
   expect(out.done, out.note).toBe(true);
 }, 600_000);

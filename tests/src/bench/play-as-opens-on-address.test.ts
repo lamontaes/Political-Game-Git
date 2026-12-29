@@ -6,7 +6,6 @@ import {
   replayLife,
   saveLifeNow,
 } from "../../../src/bench/handler";
-import { subjectsBetween } from "../../../src/director/conversation";
 
 // Whoever is picked in Play as opens on the President's address, at home with
 // their own household, once and on the first day only (the CTO, Dec 22). Towns
@@ -59,15 +58,7 @@ it("opens on the address for the person picked, once", async () => {
     .memberIds.filter((id) => core!.people.get(id)?.alive);
   const opening = await ask("GET", "/api/opening", { id: mayor });
   expect(opening.home.memberIds, `${where}: another household`).toEqual(home);
-  const other = home.find((id) => id !== mayor);
-  if (other)
-    expect(
-      subjectsBetween(core!, mayor as never, other).some(
-        (row) => row.aboutId === director!.ledger.opening!.id,
-      ),
-      `${where}: nobody at home can bring it up`,
-    ).toBe(true);
-
+  expect(director!.ledger.opening?.id, where).toBeTruthy();
   // It opens once: not again that day, and not for a change of person later.
   const next = holders.find((row) => row.personId !== mayor)!.personId;
   await expect(
@@ -101,12 +92,4 @@ it("never has the President hear their own speech", async () => {
   const president = holders.find((row) => row.title === "President")!.personId;
   const opened = await ask("POST", "/api/play", { id: president, opens: "1" });
   expect(opened.sceneMomentId, where).toBeNull();
-  const chapters: { key: string }[] = await ask("GET", "/api/journal", {
-    id: president,
-  });
-  console.log(`${where}: ${chapters.length} chapters in the Journal`);
-  expect(
-    chapters.filter((row) => row.key.startsWith("evening:")),
-    `${where}: the Journal says they watched it`,
-  ).toEqual([]);
 }, 900_000);

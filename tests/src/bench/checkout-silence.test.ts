@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { benchRequest, benchWorld } from "../../../src/bench/handler";
-import { shoppingAtCheckout } from "../../../src/bench/checkout";
+import { orgPlace } from "../../../src/bench/scene";
 import type { PersonId } from "../../../src/core2/types";
 import page from "../../../data/english/pages/H002.json" with { type: "json" };
 
@@ -11,14 +11,14 @@ import page from "../../../data/english/pages/H002.json" with { type: "json" };
 // further. A place drawn from all 56.
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(10).toString("hex");
 const MAX_DRAWS = 6;
-const HOURS = 12;
+const MAX_STORES = 12;
 type Json = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 
 async function ask(method: string, route: string): Promise<Json> {
   const reply = await benchRequest(
     method,
     new URL(route, "http://bench"),
-    {},
+    { developer: false },
     "",
   );
   const text =
@@ -32,14 +32,21 @@ async function ask(method: string, route: string): Promise<Json> {
 async function cashierTalk(): Promise<Json | undefined> {
   const world = benchWorld()!;
   const me = world.player!.personId as PersonId;
-  for (let hour = 0; hour < HOURS; hour += 1) {
-    const core = world.core!;
-    const store = [...core.organizations.keys()].find((organizationId) =>
-      shoppingAtCheckout(core, me, { organizationId, date: core.date }),
-    );
-    if (!store) return undefined;
+  const core = world.core!;
+  const stores = [...core.organizations.keys()].filter(
+    (id) => orgPlace(core, id) === "grocery-store",
+  );
+  for (const store of stores.slice(0, MAX_STORES)) {
     const visit = await ask("POST", `/api/goto/visit?org=${store}`);
     for (const person of (visit.people ?? []) as Json[]) {
+      const employee = core.people.get(person.personId);
+      if (
+        !employee?.jobId ||
+        core.jobs.get(employee.jobId)?.occupationClassification !==
+          "occupation:cashier" ||
+        employee.id === me
+      )
+        continue;
       const talk = await ask(
         "POST",
         `/api/talk/open?otherId=${person.personId}`,
@@ -53,9 +60,9 @@ async function cashierTalk(): Promise<Json | undefined> {
 
 it("a cashier met with silence says what the page has them say", async () => {
   const passedOver: string[] = [];
-  const written = page.parts.flatMap((part) =>
-    part.notes.map((note) => note.text),
-  );
+  const written = page.parts
+    .find((part) => part.at === 6)!
+    .lists!.find((list) => list.at === 86)!.lines;
   for (let draw = 0; draw < MAX_DRAWS; draw += 1) {
     const place = drawPlace(`${seed}-${draw}`, "checkout-silence");
     const where = `${place.name}, ${place.state} (${place.key}), seed ${place.seed}`;
@@ -63,7 +70,10 @@ it("a cashier met with silence says what the page has them say", async () => {
       "POST",
       `/api/newlife?${new URLSearchParams({ seed: place.seed, placeKey: place.key })}`,
     );
-    const talk = life.status === 200 ? await cashierTalk() : undefined;
+    if (life.status !== 200) throw new Error(where + ": could not start life");
+    await ask("POST", "/api/advance?mode=day");
+    await ask("POST", "/api/wait?hours=3");
+    const talk = await cashierTalk();
     if (!talk) {
       passedOver.push(where);
       continue;
@@ -79,7 +89,18 @@ it("a cashier met with silence says what the page has them say", async () => {
     expect(after.choices, `${where}: the talk went on`).toEqual([]);
     for (const line of said)
       expect(
-        written.some((text) => text.includes(line.text)),
+        written.some(
+          (row) =>
+            line.sourceRecordIds.includes("H002:" + row.at) &&
+            row.bits.some(
+              (bit) =>
+                ("say" in bit
+                  ? bit.say
+                  : "note" in bit
+                    ? bit.note
+                    : undefined) === line.text,
+            ),
+        ),
         `${where}: not on the page: ${line.text}`,
       ).toBe(true);
     return;

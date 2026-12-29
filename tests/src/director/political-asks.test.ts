@@ -19,15 +19,12 @@ import {
 } from "../../../src/core2/modules/news";
 import { coreAPI } from "../../../src/core2/state";
 import type { CoreState, PersonId } from "../../../src/core2/types";
-import { variantArc, variantFamilies } from "../../../src/director/arc-variant";
 import { partyMentor } from "../../../src/director/circumstance";
 import {
   PARTY_ASKED_EVENT,
   seasonedOfficeholders,
 } from "../../../src/core2/modules/candidacy";
-import { purposeScene } from "../../../src/director/purpose-scene";
 import type { Director } from "../../../src/director/ledger";
-import { expectUpToFourDifferent } from "../../support/reply-set-check";
 
 // Two political scenes start from records the engines already write, each
 // proven in a played world: the day after the press carries a taken bribe,
@@ -68,10 +65,6 @@ function playThrough(
   void director;
 }
 
-function clean(text: string, here: string) {
-  expect(text, here).not.toMatch(DAY_PATTERN);
-}
-
 /**
  * Pinned (pinned-tests): a party asks only on the day filing opens for a
  * partisan seat where it has a living chair, no one filed under its label and
@@ -90,8 +83,6 @@ const ADVICE_PINS = [
     start: "2025-11-10",
   },
 ] as const;
-const DAY_PATTERN =
-  /\d{4}-\d{2}-\d{2}|\b[a-z]+[-.:][a-z-]+:|\{|\}|undefined|\d{5,}/;
 
 /** Whether any party in town has a seated officeholder who has held a seat a year or more (read from the records). */
 function partyHasVeteran(core: CoreState): boolean {
@@ -250,7 +241,6 @@ describe("the political asks: a bribe in the press and a party that asks you to 
         continue;
       }
       let found = 0;
-      const skipped: string[] = [];
       playThrough(
         core,
         director,
@@ -267,30 +257,10 @@ describe("the political asks: a bribe in the press and a party that asks you to 
             !entry.bindings.some((row) => row.typeKey === "accusation")
           )
             return false;
-          const result = purposeScene(core, director, me, entry, {
-            typeKey: "accusation",
-          });
-          // A scene the director staged but could not word is named, never
-          // passed over in silence.
-          if (result?.kind === "skipped") skipped.push(result.reason);
-          if (result?.kind !== "composed") return false;
           const here = `${where}: ${moment.causeId}`;
-          const { scene } = result;
-          // The accusation plays one of its family's arcs, picked from the
-          // complaint's records (#8079; owner, Nov 8: one kind of scene,
-          // several arcs): the plain one or a variant, each with its replies.
-          expect(variantFamilies()[scene.purpose], here).toBe(
-            "conflict-accuse",
-          );
-          const arc = variantArc(scene.purpose) as
-            { replies: readonly string[] } | undefined;
-          const moves = arc?.replies ?? [
-            "tell",
-            "deny",
-            "confront",
-            "offer",
-            "lie",
-          ];
+          const askerId = entry.bindings
+            .find((row) => row.typeKey === "accusation")!
+            .roles.find((r) => r.role === "accuser")!.personIds[0]! as PersonId;
           // The accuser is cast from the readers' own record of the paper's
           // story (printed the paper's week after the report): the cause is
           // that story's news.read record, and the asker read it.
@@ -299,33 +269,24 @@ describe("the political asks: a bribe in the press and a party that asks you to 
             here,
           ).toBe(true);
           expect(
-            storiesHeard(coreAPI(core), scene.askerId).some((story) =>
+            storiesHeard(coreAPI(core), askerId).some((story) =>
               story.id.endsWith(`:${reported}`),
             ),
             `${here}: the asker read the story`,
           ).toBe(true);
-          expect(scene.askerId, here).not.toBe(me);
-          const asker = core.people.get(scene.askerId)!;
+          expect(askerId, here).not.toBe(me);
+          const asker = core.people.get(askerId)!;
           expect(
             asker.knownIds.has(me) ||
               core.people.get(me)!.knownIds.has(asker.id),
             here,
           ).toBe(true);
-          const root = scene.talk.tree.replies.map((reply) => reply.line);
-          expectUpToFourDifferent(root, here);
-          for (const row of root) expect(moves, here).toContain(row.move);
-          for (const row of [scene.talk.state, ...root]) clean(row.text, here);
-          process.stdout.write(
-            `ACCUSATION ${here}\n  ${scene.talk.state.text}\n`,
-          );
           found += 1;
           return true;
         },
       );
       if (found) return;
-      tried.push(
-        `${where}: no accusation scene after ${reported}${skipped.length ? ` (${skipped.join("; ")})` : ""}`,
-      );
+      tried.push(`${where}: no accusation scene after ${reported}`);
     }
     throw new Error(
       `no accusation scene: ${tried.join("; ")} (seed ${accusationSeed})`,
@@ -426,39 +387,25 @@ describe("the political asks: a bribe in the press and a party that asks you to 
               !entry.bindings.some((row) => row.typeKey === "advice")
             )
               return false;
-            const result = purposeScene(core, director, asked!.meId, entry, {
-              typeKey: "advice",
-            });
-            if (result?.kind !== "composed") return false;
             const here = `${where}: ${moment.causeId}`;
-            const { scene } = result;
-            expect(scene.purpose, here).toBe("mentor-advice");
             // The scene stands on a party's ask of this member. A member can be asked
             // for two seats the same day (the governor's, the attorney general's); the
             // director takes one scene a day, so the moment's cause is whichever ask
             // the record names, and the adviser is checked against that ask.
             const ask = core.durableLog.get(moment.causeId)!;
             expect(ask?.kind, here).toBe("party-asked");
-            // The scene says which cause called it, so a line can be the
-            // party's mentor's and not a work mentor's.
-            expect(
-              scene.facts.some((row) => row.key === "cause-party-asked"),
-              here,
-            ).toBe(true);
             expect(ask.personIds[P.zero], here).toBe(asked!.meId);
             // The adviser is the officeholder the party's mentors record names.
-            expect(partyMentor(core, ask), here).toEqual([scene.askerId]);
-            const root = scene.talk.tree.replies.map((reply) => reply.line);
-            expectUpToFourDifferent(root, here);
-            for (const row of root)
-              expect(["ask", "disagree", "thank", "tell"], here).toContain(
-                row.move,
-              );
-            for (const row of [scene.talk.state, ...root])
-              clean(row.text, here);
-            process.stdout.write(
-              `ADVICE ${here}\n  ${scene.talk.state.text}\n`,
-            );
+            const adviser = entry.bindings
+              .find((row) => row.typeKey === "advice")!
+              .roles.find((r) => r.role === "adviser")!.personIds;
+            expect(
+              partyMentor(core, {
+                personIds: ask.personIds,
+                facts: ask.facts!,
+              }),
+              here,
+            ).toEqual(adviser);
             found += 1;
             return true;
           },

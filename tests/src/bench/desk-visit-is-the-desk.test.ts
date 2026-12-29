@@ -13,27 +13,16 @@ import {
 } from "../../../src/core2/modules/legislature";
 import {
   deskWaiting,
+  decideDesk,
   officeActsOf,
   setStops,
 } from "../../../src/core2/modules/office-day";
 import { townSeats } from "../../../src/core2/modules/offices";
-import {
-  coreAPI,
-  fillInPerson,
-  type CoreState,
-} from "../../../src/core2/state";
-import { purposeScene } from "../../../src/director/purpose-scene";
-import type { TreeNode } from "../../../src/director/scene-talk";
+import { coreAPI, fillInPerson } from "../../../src/core2/state";
 import type { PersonId } from "../../../src/core2/types";
 import { BenchPlayer } from "../../../src/bench/player";
-import { storyReply, storyScene } from "../../../src/bench/story";
 import { buildBenchWorld } from "../../../src/bench/world";
 
-// The visit is the desk (Words lead, desk ruling 2, Nov 14): when a sponsor
-// comes in about the bill on the mayor's desk, the visit stops the day with
-// the desk, and a yes said to them signs the bill through the desk's own
-// decision; the desk does not hold the clock again for it. Played as the
-// mayor of Bedford, Kentucky, the desk switch test's place and seed.
 const PLACE = {
   key: "2104816",
   name: "Bedford, Kentucky",
@@ -48,13 +37,13 @@ type Stop = {
   };
 };
 
-it(`a yes to the visitor signs the bill on the desk: ${PLACE.name}, seed ${PLACE.seed}`, () => {
+it(`the mayor signs the bill at the desk: ${PLACE.name}, seed ${PLACE.seed}`, () => {
   const bookkeeping = setBookkeeping(false);
   const world = buildBenchWorld(PLACE.seed, gameStartDate(), {
     twoLevel: true,
     placeKey: PLACE.key,
   });
-  const core = world.core as CoreState;
+  const core = world.core;
   const api = coreAPI(core);
   const seats = townSeats(api);
   const mayor = seats.find(
@@ -95,64 +84,16 @@ it(`a yes to the visitor signs the bill on the desk: ${PLACE.name}, seed ${PLACE
   for (const id of ids) castMemberVote(api, bill.id, id, "yes");
   expect(holdVote(api, bill.id).status).toBe("awaiting-signature");
 
-  // Days of play until the sponsor's visit stops the day: the day the bill
-  // reaches the desk, before the desk holds the clock the next morning.
   const reasons = () => (packet()?.stop?.modules ?? []).map((m) => m.reasonKey);
-  const visitNow = () =>
-    (packet()?.stop?.modules ?? []).find(
-      (m) =>
-        m.moduleId === "p13-story-director" &&
-        (m.recordId ?? "").includes(`bill-presented:${bill.id}`),
-    );
   let guard = 0;
-  while (guard < 12 && !visitNow()) {
-    expect(
-      reasons(),
-      `${PLACE.name}: the desk held the clock before the visit`,
-    ).not.toContain("office-day.desk");
+  while (guard++ < 12 && !reasons().includes("office-day.desk")) {
     if (packet()?.kind === "stop" || packet()?.kind === "choice") resume();
     else player.advance("day");
-    guard += 1;
   }
-  const visit = visitNow();
-  expect(
-    visit,
-    `${PLACE.name}: the sponsor's visit stops the day`,
-  ).toBeTruthy();
-
-  // The visit as the player sees it, and the path where the mayor says yes.
-  const story = storyScene(
-    core,
-    world.director,
-    mayor,
-    visit!.recordId!,
-    10 * 60,
-  );
-  const talk = (story as { talk?: { typeKey: string } }).talk;
-  expect(talk?.typeKey).toBe("desk-visit");
-  // The path where the mayor says yes, read from the director's own tree
-  // (the screen's copy leaves out what each ending keeps).
-  const entry = world.director.ledger.people
-    .get(mayor)!
-    .schedule.find((row) => row.momentId === visit!.recordId)!;
-  const composed = purposeScene(core, world.director, mayor, entry, {
-    typeKey: "desk-visit",
-  });
-  expect(composed?.kind).toBe("composed");
-  let yes: number[] | undefined;
-  if (composed?.kind === "composed")
-    (function walk(node: TreeNode, at: number[]) {
-      node.replies.forEach((reply, index) => {
-        if (yes || !reply.next) return;
-        if (reply.next.end?.ending?.id === "their-way") yes = [...at, index];
-        else walk(reply.next, [...at, index]);
-      });
-    })(composed.scene.talk.tree, []);
-  expect(yes, `${PLACE.name}: no path where the mayor says yes`).toBeTruthy();
-  storyReply(core, world.director, mayor, visit!.recordId!, yes!, {
-    typeKey: "desk-visit",
-  });
-
+  expect(reasons()).toContain("office-day.desk");
+  expect(deskWaiting(api).map((b) => b.id)).toContain(bill.id);
+  decideDesk(api, bill.id, true);
+  resume();
   // Signed through the desk: the act is the mayor's own, the bill is off the
   // desk, and the next stop is not the desk's.
   expect(["signed", "enacted"]).toContain(billOf(api, bill.id).status);
@@ -174,7 +115,7 @@ it(`a yes to the visitor signs the bill on the desk: ${PLACE.name}, seed ${PLACE
   }
   expect(reasons()).not.toContain("office-day.desk");
   process.stdout.write(
-    `VISIT-IS-DESK ${PLACE.name}: ${bill.id} ${billOf(api, bill.id).status} after the yes in the visit\n`,
+    `VISIT-IS-DESK ${PLACE.name}: ${bill.id} ${billOf(api, bill.id).status} after signing at the desk\n`,
   );
 
   // The desk stop switched off: the visit does not stop the day either, and

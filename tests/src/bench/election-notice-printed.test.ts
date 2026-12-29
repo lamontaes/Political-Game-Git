@@ -1,9 +1,3 @@
-/**
- * The paper prints the clerk's notice of election as a brief: the place, the
- * day and every office on that ballot, worded from the owner-graded notice
- * (data/english/parts/notice.json) and the contests the notice record names.
- * One place pinned here, two months around the 2026 general election.
- */
 import { describe, expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
@@ -14,14 +8,13 @@ import {
   type ContestRow,
 } from "../../../src/core2/modules/elections";
 import { coreAPI } from "../../../src/core2/state";
-import { wordPrintedStory } from "../../../src/bench/archive-words";
 import { buildBenchWorld } from "../../../src/bench/world";
 
 const SEED = "election-notice-pinned-1";
 const OPENING = "2026-09-20";
 
 describe("the printed notice of election", () => {
-  it("names the day and every office on the ballot, in the owner's graded words", () => {
+  it("links the day and every office on the ballot to one public notice", () => {
     setBookkeeping(false);
     const place = drawPlace(SEED, "election-notice");
     const world = buildBenchWorld(place.seed, OPENING, {
@@ -57,19 +50,16 @@ describe("the printed notice of election", () => {
       .table("contests")
       .rows() as unknown as ContestRow[];
     for (const story of stories) {
-      const worded = wordPrintedStory(core, story)!;
-      expect(worded, story.id).toBeTruthy();
-      expect(worded.headline).toBe("Notice of election");
-      expect(worded.lede).toMatch(
-        /^NOTICE IS HEREBY GIVEN that an election will be held in .+ on .+ for the following Officers: .+\.$/,
+      const id = String(story.facts.sourceRecordId);
+      const record = core.durableLog.get(id);
+      const day = id.split(":").at(-1)!;
+      expect(record?.kind, id).toBe("election-notice");
+      expect(record?.facts?.electionDate, id).toBe(day);
+      const onDay = contests.filter((c) => c.electionDate === day);
+      expect(onDay.length, id).toBeGreaterThan(0);
+      expect(JSON.parse(String(record?.facts?.contestIds)), id).toEqual(
+        onDay.map((c) => c.id).sort(),
       );
-      const day = String(story.facts.sourceRecordId).split(":").at(-1)!;
-      for (const title of new Set(
-        contests.filter((c) => c.electionDate === day).map((c) => c.title),
-      ))
-        expect(worded.lede, `${title} on ${day}`).toContain(title);
-      expect(worded.paragraphs, story.id).toBeUndefined();
-      console.log(`election-notice printed: ${place.name}, ${worded.lede}`);
     }
   }, 600_000);
 });

@@ -6,8 +6,11 @@ import type { Together } from "../director/ledger";
 import type { Answered, Offered } from "../director/pages/page-talk";
 import { shortDoor } from "../director/pages/signature";
 import type { CampaignOuting } from "./campaign";
+import { voteDoor, type VoteStep } from "./vote-door";
 
 interface Visit {
+  voteStep?: VoteStep;
+  introduce?: boolean;
   id: string;
   other: PersonId;
   asked: boolean;
@@ -35,8 +38,7 @@ export function offeredDoor(
     themId === playerId
   )
     return;
-  const person = core.people.get(themId);
-  if (person?.looks?.gender !== "female") return;
+  if (at.date !== core.date || !core.people.get(themId)?.alive) return;
   const knock = doorsKnocked(core, playerId).filter(
     (r) => r.personIds[0] === themId,
   );
@@ -54,6 +56,19 @@ export function offeredDoor(
     at,
     byPhone: false,
   };
+  const facts = knock[0]!.facts;
+  if (facts?.petition === "false") {
+    const vote = voteDoor(
+      core,
+      playerId,
+      themId,
+      contestId,
+      recordId,
+      facts.first === "true",
+    );
+    if (vote) return { moment, vote, view: vote.view(vote.start, true) };
+    return;
+  }
   const view = shortDoor(moment);
   if (!view || !("picks" in view)) return;
   return { moment, view };
@@ -94,7 +109,9 @@ export function atDoor(
   );
   const door = person && offeredDoor(core, playerId, other, at, outing);
   if (!person || !door || door.moment.recordId !== id) return null;
-  const { view, moment } = door;
+  const { vote, moment } = door;
+  const step = v.voteStep ?? vote?.start ?? "hello";
+  const view = vote ? vote.view(step, v.introduce ?? true) : door.view;
   if (press) {
     if (action === (v.done ? "continue" : "leave")) {
       visiting.delete(core);
@@ -113,17 +130,30 @@ export function atDoor(
         action === "silent" && view.silence && !v.waited
           ? "silent"
           : choice?.at;
-      if (key === undefined || (key === 25 && v.asked)) return null;
-      const answer = shortDoor(moment, key);
-      if (!answer || !("lines" in answer)) return null;
-      v.last = answer;
+      if (key === undefined) return null;
+      if (vote) {
+        const answer = vote.answer(step, key);
+        v.voteStep = answer.next;
+        if (step === "hello") v.introduce = key !== 15;
+        v.last = answer.said;
+        v.waited = key === "silent" && answer.next === step;
+        v.done = answer.done;
+      } else {
+        if (key === 25 && v.asked) return null;
+        const answer = shortDoor(moment, key);
+        if (!answer || !("lines" in answer)) return null;
+        v.last = answer;
+        if (key === 25) v.asked = true;
+        else if (key === "silent") v.waited = true;
+        else v.done = true;
+      }
       v.chosen = choice;
-      if (key === 25) v.asked = true;
-      else if (key === "silent") v.waited = true;
-      else v.done = true;
     }
     v.step++;
   }
+  const now = vote
+    ? vote.view(v.voteStep ?? vote.start, v.introduce ?? true)
+    : view;
   return {
     id,
     other,
@@ -132,9 +162,9 @@ export function atDoor(
     door: true,
     scene,
     view: {
-      ...view,
-      picks: view.picks.filter((p) => p.at !== 25 || !v?.asked),
-      silence: view.silence && !v.waited,
+      ...now,
+      picks: now.picks.filter((p) => p.at !== 25 || !v?.asked),
+      silence: now.silence && !v.waited,
     },
     lines: v.last?.lines ?? view.opens.lines,
     chosen: v.chosen,

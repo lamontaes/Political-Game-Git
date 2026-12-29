@@ -15,8 +15,14 @@ import { OUTCOME_WEB_MODULE_ID } from "../../../src/core2/outcome-web-model";
 import { TERM_MEASURES } from "../../../src/core2/term-read";
 import { composeOpeningStory } from "../../../src/director/opening-story";
 import { ADDRESS_KINDS } from "../../../src/director/address-kind";
-import { composeLocalAddress } from "../../../src/director/local-address";
-import { composeCampaignSpeech } from "../../../src/director/local-speeches";
+import {
+  addressTelling,
+  toldSentences,
+} from "../../../src/director/address-telling";
+import {
+  composeLocalAddress,
+  localSpeaker,
+} from "../../../src/director/local-address";
 import { townSeats } from "../../../src/core2/modules/offices";
 import { headsLocalExecutive } from "../../../src/core2/offices-executives";
 
@@ -208,10 +214,19 @@ describe("the mayor's address and the campaign speech are told through the one o
     headsLocalExecutive(row.office.kind),
   );
   /** The player's campaign speech for the town's executive seat, where the platform gives one. */
-  const campaign = () =>
-    seat && world.playerId
-      ? composeCampaignSpeech(core, world.playerId, seat.office.id, null)
-      : null;
+  const campaign = () => {
+    if (!seat || !world.playerId) return null;
+    const speaker = {
+      person: core.people.get(world.playerId)!,
+      jurisdiction: seat.office.jurisdiction,
+      serviceStart: core.date,
+      local: localSpeaker(core, { party: null }, seat.office, null),
+    };
+    const sentences = toldSentences(
+      addressTelling(core, "campaign-speech", speaker, seat.office.id),
+    );
+    return sentences && { sentences };
+  };
 
   it("gives no address or speech while the kind's outline bank cannot say a required section", () => {
     // The kinds' banks say nothing here, whatever the writers have filled.

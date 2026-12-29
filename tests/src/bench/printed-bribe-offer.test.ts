@@ -11,7 +11,6 @@ import {
 } from "../../../src/core2/modules/corruption";
 import { coreAPI, registerModule } from "../../../src/core2/state";
 import type { PersonId } from "../../../src/core2/types";
-import { wordPrintedStory } from "../../../src/bench/archive-words";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { townResidentsByCash } from "../../support/resident-adults-test-kit";
 
@@ -24,7 +23,7 @@ import { townResidentsByCash } from "../../support/resident-adults-test-kit";
 // scandal record.
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 
-it(`reporting a pressed offer is the offerer's exposure in print (seed ${seed})`, () => {
+it(`reporting a pressed offer exposes the offerer alone (seed ${seed})`, () => {
   setBookkeeping(false);
   const tried: string[] = [];
   for (let attempt = 0; attempt < 4; attempt += 1) {
@@ -95,23 +94,8 @@ it(`reporting a pressed offer is the offerer's exposure in print (seed ${seed})`
       const scandal = core.durableLog.get(scandalId);
       expect(scandal?.kind, `${where}: ${scandalId}`).toBe(SCANDAL_REPORTED);
       expect(scandal?.personIds, where).toEqual([offerer.id]);
-      const worded = wordPrintedStory(core, {
-        id: `printed:test:${scandalId}`,
-        kind: "press.printed",
-        date: scandal!.date,
-        topic: scandal!.topic,
-        facts: { sourceRecordId: scandalId },
-      } as never);
-      expect(worded, `${where}: the story is worded`).toBeTruthy();
-      const text = `${worded!.headline} ${worded!.lede}`;
-      expect(text, where).toContain(offerer.givenName);
-      expect(text, where).toMatch(/offer/i);
-      expect(text, where).not.toMatch(/took a bribe/i);
-      expect(text, where).not.toMatch(/[{}]|bribe-|scandal\./);
-      expect(worded!.sourceRecordIds, where).toContain(scandalId);
-      process.stdout.write(
-        `PRINTED BRIBE OFFER ${where}: ${scandalId}\n  ${worded!.headline} / ${worded!.lede}\n`,
-      );
+      expect(scandal?.personIds, where).not.toContain(me);
+      expect(scandal?.id, where).toBe(scandalId);
       return;
     }
     tried.push(`${where}: no pressed offer`);

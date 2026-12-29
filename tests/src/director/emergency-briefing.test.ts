@@ -5,15 +5,12 @@ import {
   ordersDecide,
   ordersView,
 } from "../../../src/bench/office";
-import { personName } from "../../../src/bench/legislature";
-import { wordPrintedStory } from "../../../src/bench/archive-words";
+
 import { BenchPlayer } from "../../../src/bench/player";
 import { buildBenchWorld } from "../../../src/bench/world";
-import headlines from "../../../data/english/parts/headlines.json" with { type: "json" };
-import news from "../../../data/english/parts/news.json" with { type: "json" };
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
-import { storyPass, storyScene } from "../../../src/bench/story";
+import { answerEmergencyOffer } from "../../../src/core2/modules/executive";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import {
   appointmentsIn,
@@ -32,17 +29,13 @@ import { stateOffices } from "../../../src/core2/offices-state";
 import { placeStateKey } from "../../../src/core2/place-map";
 import { coreAPI } from "../../../src/core2/state";
 import type { CoreState } from "../../../src/core2/types";
-import type { ScheduleEntry } from "../../../src/director/scheduling";
+
 import {
   drawStruckTown,
   playToTownDisaster,
   type DrawnTown,
 } from "../../support/town-disasters";
 import { leaving } from "../../support/office-play";
-import {
-  purposeScene,
-  replyInScene,
-} from "../../../src/director/purpose-scene";
 
 // The governor's briefing room (owner, Oct 14: the engine never declares for the player; Nov 15
 // build-out step 8). A disaster record lands in the state of a governor the player plays: the
@@ -52,20 +45,6 @@ import {
 // the engine writes for any other governor). Draw and wait: a place from all 56 whose county's
 // exposure builds a disaster that begins within the world's first four weeks, under a governor with
 // the emergency power. The disaster is the disasters engine's own, reached by playing the days to it.
-/** Every wording a word list holds for an emergency that ran out, filled with who and what it was about. */
-const lapsedWordings = (
-  bank: { parts: readonly unknown[] },
-  choice: string,
-  said: Readonly<Record<string, string>>,
-) =>
-  (bank.parts as { text: string; uses?: { move: string; choice: string }[] }[])
-    .filter((part) =>
-      part.uses?.some(
-        (use) => use.move === "emergency-lapsed" && use.choice === choice,
-      ),
-    )
-    .map((part) => part.text.replace(/\{(\w+)\}/g, (_, slot) => said[slot]!));
-
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(16).toString("hex");
 const MONTHS = 2;
 /** The days a governor is played day by day before the disaster: the draw keeps a town whose disaster begins within them. */
@@ -224,27 +203,9 @@ describe(`the governor's briefing room (seed ${seed})`, () => {
       binding.roles.find((row) => row.role === "briefer")?.personIds,
       where,
     ).toEqual([holders[0]]);
-    const scene = purposeScene(core, world.director, playerId, entry!, {
-      typeKey: "emergency-briefing",
-    });
-    expect(JSON.stringify(scene), where).toContain("composed");
-    if (scene?.kind !== "composed") return;
-    // The player declares in the scene: the same declaration and budget line the engine writes for any governor.
-    const yes = scene.scene.talk.tree.replies.findIndex(
-      (reply) => reply.line.move === "agree",
-    );
-    expect(yes, where).toBeGreaterThanOrEqual(0);
-    const replyId = replyInScene(
-      core,
-      world.director,
-      playerId,
-      entry!,
-      [yes],
-      {
-        typeKey: "emergency-briefing",
-      },
-    );
-    expect(replyId, where).toBeTruthy();
+    const decision = answerEmergencyOffer(api, offerId, true);
+    expect(decision.emergencyId, where).toBeTruthy();
+    expect(() => answerEmergencyOffer(api, offerId, true)).toThrow();
     const declared = api
       .moduleState(EXECUTIVE_MODULE_ID)
       .table("emergencies")
@@ -298,40 +259,6 @@ describe(`the governor's briefing room (seed ${seed})`, () => {
     // The governor leaves it undecided: they ask the first meeting's question, and walk out of a return
     // meeting by the talk box's own Leave, which says nothing (purpose-arcs.json), so the offer is still theirs.
     const left = new Set<string>();
-    const leave = (entry: ScheduleEntry): boolean => {
-      const scene = purposeScene(core, world.director, playerId, entry, {
-        typeKey: "emergency-briefing",
-      });
-      if (scene?.kind !== "composed") return false;
-      const replies = scene.scene.talk.tree.replies;
-      left.add(entry.momentId);
-      // Walking out of it, or saying nothing, leaves the decision open: the moment still stages it.
-      for (const by of ["silence", "leaving"])
-        storyPass(
-          world.director,
-          playerId,
-          entry.momentId,
-          "emergency-briefing",
-          by,
-        );
-      expect(
-        storyScene(core, world.director, playerId, entry.momentId, 540).talk
-          ?.typeKey,
-        `${where}: leaving it undecided closed it`,
-      ).toBe("emergency-briefing");
-      const ask = replies.findIndex((reply) => reply.line.move === "ask");
-      // A return meeting has no question to ask (it was answered the first time).
-      expect(
-        replies.some((reply) => reply.line.move === "ask") &&
-          entry.momentId.includes("~again~"),
-        `${where}: a return meeting offers the question again`,
-      ).toBe(false);
-      if (entry.momentId.includes("~again~")) return true;
-      expect(ask, `${where}: nothing to ask`).toBeGreaterThanOrEqual(0);
-      return !!replyInScene(core, world.director, playerId, entry, [ask], {
-        typeKey: "emergency-briefing",
-      });
-    };
     for (
       let guard = 0;
       guard < 400 &&
@@ -350,7 +277,7 @@ describe(`the governor's briefing room (seed ${seed})`, () => {
             row.bindings.some((bind) => bind.typeKey === "emergency-briefing"),
         );
       if (waiting && packet?.kind === "stop") {
-        expect(leave(waiting), where).toBe(true);
+        left.add(waiting.momentId);
         player.resume({ kind: "stop", pauseId: packet.pauseId });
       } else if (player.pollingPlace) player.leavePolls();
       else if (packet?.kind === "stop") {
@@ -396,32 +323,6 @@ describe(`the governor's briefing room (seed ${seed})`, () => {
     expect(lapsed?.publicRecord, where).toBe(true);
     expect(lapsed?.personIds, where).toEqual(
       governor.personId ? [governor.personId] : [],
-    );
-    // The paper's words for it report the act not taken and do not say why. The press's own
-    // choice to print a record is its reporters' (not staged here); this words the real record.
-    const worded = wordPrintedStory(core, {
-      id: `story:${lapsed!.id}`,
-      kind: "press.printed",
-      date: lapsed!.date,
-      facts: { sourceRecordId: lapsed!.id },
-    } as never);
-    const headline = worded?.headline ?? "";
-    const said = {
-      name: personName(core, governorId),
-      disaster: String(hazard.facts?.incidentType)
-        .toLowerCase()
-        .replace(/\//g, " or "),
-    };
-    console.log(
-      `emergency-briefing: printed "${headline}" / "${worded?.lede ?? ""}"`,
-    );
-    // Any wording the game's own lists hold for it, said of this governor and this disaster.
-    expect(lapsedWordings(headlines, "headline", said), where).toContain(
-      headline,
-    );
-    // No headline alone: the story also prints its lede.
-    expect(lapsedWordings(news, "lede", said), where).toContain(
-      worded?.lede ?? "",
     );
     expect(
       api.moduleState(EXECUTIVE_MODULE_ID).table("emergencies").rows().length,

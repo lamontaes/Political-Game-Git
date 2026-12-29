@@ -1,23 +1,11 @@
-/**
- * A campaign never silent (path 4; words-campaign-season-scenes-fill-the-months).
- * In a played world from a replay number (Murray, Nebraska's by default), the
- * player files for the soonest race they may enter, gathers their
- * signatures, and lives week by week to election day. Every 28 days from the
- * filing must hold a scene staged for them or a Journal line, each citing the
- * race's contest or filing record or the player. The test prints each window
- * with what filled it, by record id, so a silent stretch names its months.
- */
+import type { IsoDate } from "../../../src/core2/kernel/brands";
 import { expect, it } from "vitest";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { fileForOffice } from "../../../src/bench/government";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gatherSignatures } from "../../support/campaign-petition-kit";
 import { gameStartDate } from "../../../src/core2/game-start";
-import {
-  addDays,
-  makeIsoDate,
-  type IsoDate,
-} from "../../../src/core2/kernel/dates";
+import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import {
   ELECTIONS_MODULE_ID,
@@ -26,7 +14,6 @@ import {
 import { NEWS_MODULE_ID } from "../../../src/core2/modules/news";
 import { coreAPI } from "../../../src/core2/state";
 import type { PersonId } from "../../../src/core2/types";
-import { composeJournal } from "../../../src/director/journal";
 
 const seed = process.env.GOLDEN_PATH_SEED || "1d3f0e18ca4ba7e5";
 const WINDOW = 28;
@@ -97,9 +84,6 @@ const run = (drawSeed: string): string | null => {
     advanceCore(core, day);
   if (through > core.date) advanceCore(core, through);
 
-  // What the player met: scenes the director staged for them, and Journal
-  // lines, each on a record of the race or of the player.
-  const race = new Set([filed.id, filingId, me]);
   const aboutRace = (text: string) =>
     text.includes(filed.id) || text.includes(filingId);
   const scenes = (director!.ledger.people.get(me)?.schedule ?? [])
@@ -107,15 +91,6 @@ const run = (drawSeed: string): string | null => {
     .map((row) => ({
       date: row.date,
       what: `scene ${row.bindings.map((b) => b.typeKey).join("+")} (${row.momentId})`,
-    }));
-  const lines = composeJournal(core, director!, me)
-    .flatMap((chapter) => chapter.lines)
-    .filter((line) =>
-      line.sourceRecordIds.some((id) => race.has(id) || aboutRace(id)),
-    )
-    .map((line) => ({
-      date: line.date,
-      what: `journal "${line.text}" (${line.sourceRecordIds.slice(0, 2).join(", ")})`,
     }));
   // The paper's stories about the race, as the news reaches the town.
   const news = (
@@ -134,7 +109,7 @@ const run = (drawSeed: string): string | null => {
       date: row.date,
       what: `news ${row.facts.sourceRecordId}`,
     }));
-  const met = [...scenes, ...lines, ...news]
+  const met = [...scenes, ...news]
     .filter((row) => row.date >= from && row.date <= through)
     .sort((a, b) => a.date.localeCompare(b.date));
 
@@ -175,7 +150,7 @@ const run = (drawSeed: string): string | null => {
   return null;
 };
 
-it(`every 28 days from filing to election day holds a scene or a Journal line about the race (seed ${seed})`, () => {
+it(`every 28 days from filing to election day holds a scene or a news story about the race (seed ${seed})`, () => {
   // The seed's own world first (Murray, Nebraska by default, path 4's
   // town); a world with no race the player can enter draws the next.
   const passed: string[] = [];

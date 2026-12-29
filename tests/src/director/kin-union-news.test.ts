@@ -8,7 +8,6 @@ import { advanceCore } from "../../../src/core2/life";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { coreAPI } from "../../../src/core2/state";
 import type { PersonId } from "../../../src/core2/types";
-import { composeScene } from "../../../src/director/scene";
 
 // A relative far away marries or splits and the player hears of it (owner,
 // Nov 1: "EVERY. LIFE. IS. SIMULATED."; the Nov 8 lives rulings): the
@@ -97,11 +96,7 @@ describe("a relative's marriage or split is news at home", () => {
         entry!.bindings.some((row) => row.typeKey === "news-arrives"),
         `${where}: ${kind} is not the news-arrives scene (${entry!.bindings.map((row) => row.typeKey).join(", ") || "no types"}, ${entry!.outcome})`,
       ).toBe(true);
-      const scene = composeScene(core, director, playerId!, entry!);
-      expect(scene, `${where}: ${kind} does not compose`).toBeTruthy();
-      process.stdout.write(
-        `KIN UNION ${where} ${kind}: ${JSON.stringify(scene!.narration.map((row) => row.text)).slice(0, 500)}\n`,
-      );
+      expect(book.momentsById.get(entry!.momentId)?.causeId).toBe(event!.id);
     }
   }, 300_000);
 });

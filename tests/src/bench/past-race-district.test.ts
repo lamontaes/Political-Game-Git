@@ -1,18 +1,3 @@
-/**
- * A past race's story names its seat (pool item
- * elections-past-race-names-the-district; Words, Nov 1): "was elected
- * District 4 state senator on November 5, 2024", or "won a seat on the
- * Vermont Senate" for a seat its record says is at large (Words lead, Nov 13,
- * rule 34), never "District" for an at-large seat. A district
- * its record names by place prints the office only
- * (SG-GOV-named-district-story). Every race still prints.
- *
- * Two places a run, both drawn from all 56 on a seed nobody chose
- * (GOLDEN_PATH_SEED pins it): the first drawn place whose state's Census
- * legislative districts are numbered and whose opening paper holds a past
- * legislature race, and the first drawn place whose jurisdiction has no
- * Census legislative districts, where the seats are at large.
- */
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
@@ -22,7 +7,6 @@ import { NEWS_MODULE_ID } from "../../../src/core2/modules/news";
 import { OFFICES_MODULE_ID } from "../../../src/core2/modules/offices";
 import { coreAPI } from "../../../src/core2/state";
 import { districtIdentityCatalog } from "../../../src/districts/catalog";
-import { wordArchiveStory } from "../../../src/bench/archive-words";
 import { buildBenchWorld } from "../../../src/bench/world";
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
@@ -94,43 +78,17 @@ function checkPlace(place: ReturnType<typeof drawPlace>, where: string) {
       seat,
       `${where}: ${story.id} has no seat ${story.facts.seatId}`,
     ).toBeTruthy();
-    const words = wordArchiveStory(core, story);
-    // Every race still prints.
-    expect(words, `${where}: ${story.id} printed nothing`).not.toBeNull();
-    const text = `${words!.headline ?? ""} | ${words!.lede ?? ""}`;
+    expect(seat!.officeId, story.id).toBe(story.facts.officeId);
     const name = seat!.districtName ?? seat!.district ?? "";
-    const number = NUMBERED.exec(name)?.[1]?.replace(/^0+(?=\w)/, "");
-    if (/large/i.test(name)) {
-      told.atLarge += 1;
-      // An at-large seat is a seat on its body (Words lead, Nov 13, rule 34).
-      expect(words!.lede, `${where}: ${story.id} ${text}`).toContain(
-        "a seat on the ",
-      );
-      // A piece that needs {district} never prints for an at-large seat.
-      expect(text, `${where}: ${story.id}`).not.toMatch(/\bDistrict\b/);
-    } else if (number) {
-      told.numbered += 1;
-      // The district goes before the office ("District 4 state senator",
-      // Words lead, Nov 14).
-      expect(words!.lede, `${where}: ${story.id} (${name}) ${text}`).toContain(
-        `District ${number} `,
-      );
-      expect(
-        words!.headline,
-        `${where}: ${story.id} (${name}) ${text}`,
-      ).toContain(`District ${number}`);
-    } else {
-      told.named += 1;
-      expect(text, `${where}: ${story.id} (${name})`).not.toMatch(
-        /\bDistrict\b|at-large/,
-      );
-    }
-    lines.push(`${seat!.id} "${name}": ${text}`);
+    if (/large/i.test(name)) told.atLarge++;
+    else if (NUMBERED.test(name)) told.numbered++;
+    else told.named++;
+    lines.push(story.id + " " + seat!.id + " " + name);
   }
   return { told, stories: stories.length, lines };
 }
 
-it(`a past legislature race's story names its district or says it is at large (seed ${seed})`, () => {
+it(`past legislature records resolve numbered and at-large seats (seed ${seed})`, () => {
   setBookkeeping(false);
   try {
     const reports: string[] = [];

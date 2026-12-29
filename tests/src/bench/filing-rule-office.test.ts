@@ -10,7 +10,7 @@ import { filingClerkFor } from "../../../src/core2/modules/filing-clerk";
 import { searchCorePlaces } from "../../../src/core2/place-lookup";
 import { coreAPI } from "../../../src/core2/state";
 import { buildBenchWorld } from "../../../src/bench/world";
-import { openBenchFilingVisit } from "../../../src/bench/filing";
+import { spokenOffice } from "../../../src/bench/filing-office-said";
 
 /**
  * The U.S. House counter at South Vienna, Ohio (seed greet6) is cast at the
@@ -25,7 +25,7 @@ describe("a filing counter whose office is a rule names no county the game canno
       const place = searchCorePlaces("South Vienna", 3, {
         stateJurisdictionKey: "US-OH",
       })[0]!;
-      const { core, playerId } = buildBenchWorld("greet6", gameStartDate(), {
+      const { core } = buildBenchWorld("greet6", gameStartDate(), {
         twoLevel: true,
         placeKey: place.key,
       });
@@ -36,16 +36,10 @@ describe("a filing counter whose office is a rule names no county the game canno
           const clerk = filingClerkFor(api, row.id);
           expect(clerk?.title).toBe("board of elections");
           expect(clerk?.basis).toBe("state-appointment");
-          const visit = openBenchFilingVisit(
-            core,
-            playerId!,
-            filingOfficeFor(api, row.id).filedWith,
-            600,
-          );
-          const said = visit.visit.lines.map((line) => line.text).join(" ");
-          expect(said).toContain("with the board of elections");
+          const said = spokenOffice(filingOfficeFor(api, row.id).filedWith);
+          expect(said).toMatch(/board of elections/i);
           expect(said).not.toContain("most populous");
-          expect(said).not.toMatch(/County/);
+          expect(said).not.toMatch(/county/i);
           // The state races at the same town: the game holds no district-to-county
           // relationship, so each is the same plain board with a named clerk.
           const boards = playerContests(api)

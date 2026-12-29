@@ -13,9 +13,7 @@
  * 4. its victimization record names a household of full people;
  * 5. each of them lives it and takes it as a reason for the side they
  *    already hold on police spending, the stance citing the record;
- * 6. the director keeps it as a moment for that person, and a talk with
- *    someone they know raises it as a subject whose source is the record,
- *    and ordinary play says it: no grade holds its lines.
+ * 6. the director keeps a moment linked to that exact event.
  *
  * The research's size is a share a point of unemployment above the town's
  * own when the web opened, so the link raises the rate only in a month the
@@ -63,11 +61,6 @@ import type { StanceListener } from "../../../src/core2/stance-listeners";
 import { countedHouseholdsByPlace } from "../../../src/core2/modules/residents";
 import { lawChain } from "../../../src/core2/modules/laws";
 import type { CoreState, PersonId } from "../../../src/core2/types";
-import {
-  CONVERSATION_DATA,
-  openConversation,
-  subjectsBetween,
-} from "../../../src/director/conversation";
 
 const seed =
   process.env.EFFECTS_END_TO_END_SEED || randomBytes(8).toString("hex");
@@ -344,35 +337,9 @@ describe(`unemployment to a named victim's view on the police (seed ${seed})`, (
       const listener = (members.find((id) => id !== victimId) ??
         tie?.otherId) as PersonId | undefined;
       expect(listener, `${where}: someone ${victimId} knows`).toBeDefined();
-      const subject = subjectsBetween(
-        again,
-        victimId,
-        listener!,
-        director,
-      ).find((row) => row.kind === "victimization");
-      expect(subject?.aboutId, `${where}: ${victimId}'s subject`).toBe(
+      expect(again.durableLog.get(moment!.causeId)?.id, where).toBe(
         victim.eventId,
       );
-      expect(subject!.facts.victimized!.sourceRecordIds, where).toEqual([
-        victim.eventId,
-      ]);
-      // Play has lines to raise it with: no grade holds them.
-      expect(
-        CONVERSATION_DATA.subjects.victimization?.raise?.length ?? 0,
-        where,
-      ).toBeGreaterThan(0);
-      // The talk's occasion would be the listener's own moment, and the crime
-      // made none for them: the victim raises it as the talk's main subject.
-      const talk = openConversation(again, listener!, victimId, { director });
-      const raised = talk.lines.find(
-        (line) =>
-          line.speakerId === victimId &&
-          line.subjectId === `${victimId}>victimization:${victim.eventId}`,
-      );
-      expect(
-        raised?.sourceRecordIds,
-        `${where}: ${victimId} raises ${victim.eventId}`,
-      ).toContain(victim.eventId);
       console.log(
         `effects end to end: ${where}${tried.length ? ` (drawn again after ${tried.join("; ")})` : ""}: ` +
           `cause ${causeId} (unemployment ${unemployment.toFixed(2)}%) -> ` +
@@ -383,7 +350,7 @@ describe(`unemployment to a named victim's view on the police (seed ${seed})`, (
           (moved.length > 1
             ? `; ${moved.length - 1} more in the household moved`
             : "") +
-          ` -> director moment ${moment!.id} -> talk with ${listener} on subject ${subject!.id}, said in ordinary play as "${raised!.text}"`,
+          ` -> director moment ${moment!.id} linked to ${victim.eventId}`,
       );
     } finally {
       setBookkeeping(priorBookkeeping);

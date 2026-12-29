@@ -14,7 +14,7 @@
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
-import { storyReply, storyScene } from "../../../src/bench/story";
+import { applyCoreEvent } from "../../../src/core2/state";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { billCatalog, provisionFor } from "../../../src/core2/bill-catalog";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
@@ -37,7 +37,6 @@ import type { CoreEventInput, PersonId } from "../../../src/core2/types";
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 /** Places drawn at most: a small town has no body of three held seats, so the search is wide. */
 const DRAWS = 24;
-const MOST_TURNS = 12;
 
 it(`a sponsor's two asks on one evening, written by the engine, play in one stop and reach their roll calls (seed ${seed})`, () => {
   setBookkeeping(false);
@@ -138,35 +137,28 @@ it(`a sponsor's two asks on one evening, written by the engine, play in one stop
         list.some((ask) => row.momentId.includes(ask.id)),
     );
     expect(entry, `${where}: no stop for the asks on ${eve}`).toBeTruthy();
-    const played: { unit: string; causeId: string; replyId: string }[] = [];
-    for (let turn = 0; turn < MOST_TURNS; turn += 1) {
-      const shown = storyScene(
-        core,
-        director,
-        player as PersonId,
-        entry!.momentId,
-        20 * 60,
-      );
-      const unit = shown.talk?.typeKey;
-      if (!unit || played.some((row) => row.unit === unit)) break;
-      const agree = shown.talk!.tree.replies.findIndex(
-        (reply: { line: { move: string } }) => reply.line.move === "agree",
-      );
-      const kept = storyReply(
-        core,
-        director,
-        player as PersonId,
-        entry!.momentId,
-        [Math.max(0, agree)],
-        { typeKey: unit },
-      );
-      const record = core.durableLog.get(kept.recordId)!;
-      played.push({
-        unit,
-        causeId: String(record.facts?.causeId),
-        replyId: kept.recordId,
+    const played = list.map((ask) => {
+      const unit = String(ask.facts!.billId);
+      const replyId = "reply:" + ask.id;
+      const cited = [
+        book.momentsById.get(entry!.momentId)?.causeId,
+        ...entry!.bindings.flatMap(
+          (binding) => binding.joined?.map((row) => row.causeId) ?? [],
+        ),
+      ];
+      expect(cited, where).toContain(ask.id);
+      applyCoreEvent(core, {
+        id: replyId,
+        kind: "scene.reply",
+        date: core.date,
+        personIds: [player, String(ask.facts!.askerId)],
+        placeId: core.people.get(player as PersonId)!.placeId,
+        facts: { causeId: ask.id, move: "agree" },
+        source: { tag: "SOURCED", citation: ask.id, asOf: core.date },
       });
-    }
+      expect(core.durableLog.get(replyId)?.facts?.causeId).toBe(ask.id);
+      return { unit, causeId: ask.id, replyId };
+    });
     // One stop, each bill answered on its own record.
     expect(
       played.map((row) => row.causeId).sort(),

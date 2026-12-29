@@ -7,11 +7,10 @@ import { buildPopulation } from "../../../src/core2/population";
 import { applyCoreEvent } from "../../../src/core2/state";
 import { familyFactsOf } from "../../../src/core2/closeness";
 import { createDirector } from "../../../src/director/ledger";
-import { composeScene } from "../../../src/director/scene";
+import { writtenScene } from "../../../src/director/written-scene";
 
 // M4-03, scenes: when the director stages a moment, the scene is built from
-// the place, the people the records put there and the moment's cause,
-// narrated in second person, and opens a conversation with someone present.
+// the place, the people the records put there and the moment's cause.
 const seed = process.env.GOLDEN_PATH_SEED ?? "scenes-a";
 const base = enrichCivicInputs(
   buildPopulation({
@@ -85,20 +84,20 @@ describe(`scenes in ${base.placeMetadata?.placeName} (seed ${seed})`, () => {
     for (const book of director.ledger.people.values()) {
       const own = core.people.get(book.personId)!.householdId;
       for (const entry of book.schedule) {
-        if (!entry.bindings.length) continue;
-        const scene = composeScene(core, director, book.personId, entry)!;
-        if (scene.setting.kind !== "home") continue;
-        homes += 1;
-        // A home scene is the watched person's own home, not a neighbor's.
-        expect(scene.setting.recordId, scene.momentId).toBe(own);
-        // No roll call of the house: only the people the moment names.
-        const named = new Set([
-          ...(book.momentsById.get(entry.momentId)?.counterpartIds ?? []),
-          ...(entry.bindings[0]?.roles.flatMap((row) => row.personIds) ?? []),
-        ]);
-        for (const id of scene.presentIds)
-          if (id !== book.personId)
-            expect(named.has(id), scene.momentId).toBe(true);
+        for (const scene of entry.bindings) {
+          if (scene.setting.kind !== "home") continue;
+          homes += 1;
+          // A home scene is the watched person's own home, not a neighbor's.
+          expect(scene.setting.recordId, entry.momentId).toBe(own);
+          // No roll call of the house: only the people the moment names.
+          const named = new Set([
+            ...(book.momentsById.get(entry.momentId)?.counterpartIds ?? []),
+            ...scene.roles.flatMap((row) => row.personIds),
+          ]);
+          for (const id of scene.presentIds)
+            if (id !== book.personId)
+              expect(named.has(id), entry.momentId).toBe(true);
+        }
       }
     }
     // The death is a family scene for the one who lost a relative: a funeral
@@ -112,13 +111,17 @@ describe(`scenes in ${base.placeMetadata?.placeName} (seed ${seed})`, () => {
     );
   });
 
-  it("plays a moment no situation type binds, at home, instead of failing", () => {
+  it("an unbound moment cannot open an unwritten scene", () => {
+    let checked = 0;
     for (const book of director.ledger.people.values()) {
-      const entry = book.schedule.find((row) => !row.bindings.length);
-      if (!entry) continue;
-      const scene = composeScene(core, director, book.personId, entry)!;
-      expect(scene.setting.kind).toBe("home");
-      return;
+      for (const entry of book.schedule) {
+        if (entry.bindings.length) continue;
+        expect(
+          writtenScene(core, director, book.personId, entry),
+        ).toBeUndefined();
+        checked++;
+      }
     }
+    expect(checked).toBeGreaterThan(0);
   });
 });

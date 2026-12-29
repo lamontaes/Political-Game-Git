@@ -11,6 +11,7 @@
  * beyond its baseline, so what the register lists only shrinks.
  */
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import path from "node:path";
 export const ROOT = path.resolve(import.meta.dirname, "../..");
 /** The folders whose strings a player can read. */
@@ -292,18 +293,85 @@ export function dataHeldLines(): Record<string, number> {
   return out;
 }
 
-/** What the guard holds the register to: the sentences typed in code and data, which only shrink. */
-export const register = () => ({
-  codeLines: codeLines(),
-  dataHeldLines: dataHeldLines(),
-});
+/** A file count cannot catch one label replacing another. Keep the path and
+ * exact wording together, without making a second copy of the game's lines.
+ * JSON Pointer escapes preserve dots in record keys and slashes in labels. */
+export const CONTROL_FILE = "src/bench/data/controls.json";
+type Labels = Record<string, string>;
+export function controlLabels(value: unknown): Labels {
+  const labels: Labels = {};
+  function visit(node: unknown, pointer: string) {
+    if (typeof node === "string") {
+      if (sentenceShaped(node))
+        labels[pointer] = createHash("sha256")
+          .update(node, "utf8")
+          .digest("hex");
+    } else if (node && typeof node === "object") {
+      for (const [key, child] of Object.entries(node)) {
+        if (!RECORD_KEY.test(key))
+          visit(
+            child,
+            pointer + "/" + key.replaceAll("~", "~0").replaceAll("/", "~1"),
+          );
+      }
+    }
+  }
+  visit(value, "");
+  return labels;
+}
+export function labelProblems(actual: Labels, reviewed: Labels): string[] {
+  const problems: string[] = [];
+  for (const [key, digest] of Object.entries(actual)) {
+    if (!Object.hasOwn(reviewed, key))
+      problems.push("Unreviewed control " + key);
+    else if (reviewed[key] !== digest) problems.push("Changed control " + key);
+  }
+  for (const key of Object.keys(reviewed))
+    if (!Object.hasOwn(actual, key)) problems.push("Stale control " + key);
+  return problems;
+}
 
+// The raw count still covers every control. The baseline stores their
+// identities in place of a numeric allowance for anonymous sentences.
+export function register() {
+  const data = dataHeldLines();
+  const labels = controlLabels(
+    JSON.parse(readFileSync(path.join(ROOT, CONTROL_FILE), "utf8")),
+  );
+  if (data[CONTROL_FILE] !== Object.keys(labels).length)
+    throw new Error("Control paths disagree with the raw line count");
+  const other = { ...data };
+  delete other[CONTROL_FILE];
+  return {
+    codeLines: codeLines(),
+    dataHeldLines: other,
+    controlLabels: labels,
+  };
+}
 if (process.argv[1]?.endsWith("line-register.ts")) {
-  const counts = register();
-  if (process.argv.includes("--write-baseline"))
+  const file = path.join(
+    ROOT,
+    "tests/guards/english/line-register-baseline.json",
+  );
+  const baseline = JSON.parse(readFileSync(file, "utf8"));
+  const current = register();
+  const problems = labelProblems(current.controlLabels, baseline.controlLabels);
+  if (problems.length) {
+    console.error(problems.join("\n"));
+    process.exitCode = 1;
+  } else if (process.argv.includes("--write-baseline")) {
+    // A mechanical recount cannot grant approval to a new label.
     writeFileSync(
-      path.join(ROOT, "tests/guards/english/line-register-baseline.json"),
-      `${JSON.stringify(counts, null, 2)}\n`,
+      file,
+      JSON.stringify(
+        {
+          ...baseline,
+          codeLines: current.codeLines,
+          dataHeldLines: current.dataHeldLines,
+        },
+        null,
+        2,
+      ) + "\n",
     );
-  else console.log(JSON.stringify(counts, null, 2));
+  } else console.log(JSON.stringify(current, null, 2));
 }

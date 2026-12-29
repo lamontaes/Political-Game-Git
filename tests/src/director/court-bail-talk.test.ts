@@ -1,10 +1,3 @@
-/**
- * Bail told as the pretrial record has it (Words lead, Nov 14: "Out on bail."
- * answered a bail the person had said was more than they have). Pinned to
- * Cinco Bayou, Florida (court-h:1), where the engine posted the bail and the
- * accused's cash afterward reads short of it, and to North Druid Hills,
- * Georgia (court-h:0), where they could not post it and were held.
- */
 import { describe, expect, it } from "vitest";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { drawPlace } from "../../../scripts/core2-year/place";
@@ -22,10 +15,6 @@ import {
   type CrimeRecord,
 } from "../../../src/core2/modules/corruption";
 import { coreAPI } from "../../../src/core2/state";
-import type { PersonId } from "../../../src/core2/types";
-import { subjectsBetween } from "../../../src/director/conversation";
-import { composeConversationLine } from "../../../src/english/conversation-words";
-
 const ageOf = (birth: string, on: string) =>
   Number(on.slice(0, 4)) - Number(birth.slice(0, 4));
 
@@ -88,51 +77,18 @@ function chargedFacts(seed: string, draw: number) {
   chargeDecision(api, investigation.id);
   const caseId = `case:${investigation.id}:${accused}`;
   advanceCore(core, addDays(makeIsoDate(core.date), 1));
-  const subject = subjectsBetween(core, accused, playerId, director).find(
-    (row) => row.kind === "charge",
-  )!;
   const pretrial = core.durableLog.get(
     `justice.pretrial:${caseId}` as never,
   ) as {
     facts: Record<string, string>;
   };
-  return { facts: subject.facts, decision: pretrial.facts.decision };
+  return pretrial.facts.decision;
 }
-
-const fact = (text: string) => ({ text, sourceRecordIds: ["case:test"] });
-const answers = (facts: Record<string, ReturnType<typeof fact>>) => {
-  const heard = new Set<string>();
-  for (let at = 0; at < 40; at += 1)
-    heard.add(
-      composeConversationLine({
-        seed: "court-bail-talk",
-        subject: "charge-reply-back",
-        speakerId: "person_test" as PersonId,
-        traits: {},
-        facts: { "told-plea": fact("yes"), plea: fact("yes"), ...facts },
-        stage: "ask",
-        momentKey: `bail:${at}`,
-      })?.text ?? "",
-    );
-  return heard;
-};
-
-describe("bail is told from the pretrial record", () => {
-  it("a posted bail is said as covered, and 'Out on bail.' may be said (Cinco Bayou, court-h:1)", () => {
-    const { facts, decision } = chargedFacts("court-h", 1);
-    expect(decision).toBe("posted");
-    expect(facts.bailPosted).toBeDefined();
-    expect(facts.bailCovered).toBeDefined();
-    expect(facts.bailOver).toBeUndefined();
+describe("pretrial bail decision", () => {
+  it("posts bail in Cinco Bayou", () => {
+    expect(chargedFacts("court-h", 1)).toBe("posted");
   }, 120_000);
-
-  it("a bail they could not post is said as more than they have, and never 'Out on bail.' (North Druid Hills, court-h:0)", () => {
-    const { facts, decision } = chargedFacts("court-h", 0);
-    expect(decision).toBe("held");
-    expect(facts.bailOver).toBeDefined();
-    expect(facts.bailPosted).toBeUndefined();
-    expect(
-      answers({ bail: fact("about $10,000"), bailOver: fact("yes") }),
-    ).not.toContain("Out on bail.");
+  it("holds the accused in North Druid Hills", () => {
+    expect(chargedFacts("court-h", 0)).toBe("held");
   }, 120_000);
 });

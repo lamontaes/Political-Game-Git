@@ -8,7 +8,6 @@ import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import { CORRUPTION_MODULE_ID } from "../../../src/core2/modules/corruption";
 import { lawChain } from "../../../src/core2/modules/laws";
-import { wordPrintedStory } from "../../../src/bench/archive-words";
 import { wireItem } from "../../../src/core2/press-topics";
 import {
   billOf,
@@ -70,18 +69,6 @@ it(`a held bill names its sponsor, reaches the wire and the committee story, and
         hold.facts!.sponsorId,
       );
     }
-    // The committee story can say the hold: handed the desk's own story shape, the words engine
-    // tells it (whether the paper picks it on a given day is the desk's ranking, not this record's).
-    for (const hold of holds) {
-      const worded = wordPrintedStory(core, {
-        id: `printed:test:${hold.id}`,
-        kind: "press.printed",
-        date: hold.date,
-        facts: { sourceRecordId: hold.id },
-      } as never);
-      expect(worded, `${where}: ${hold.id} cannot be told`).not.toBeNull();
-    }
-
     // The chair agrees in the scene that follows a hold: the bill is heard.
     const hold = holds.find((row) => {
       const bill = billOf(api, row.facts!.billId!);

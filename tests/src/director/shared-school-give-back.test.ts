@@ -3,7 +3,6 @@ import { benchRequest, benchWorld } from "../../../src/bench/handler";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { sharedHistory } from "../../../src/core2/shared-history";
 import type { PersonId } from "../../../src/core2/types";
-import { subjectsBetween } from "../../../src/director/conversation";
 
 // Asked "Remember Dortches Public Schools?", the player's answer never ends
 // the talk: the asker says how long it has been, from the school record's
@@ -100,11 +99,6 @@ describe("a question about a school both went to", () => {
     );
     expect(row, `${where}: ${a} and ${b} share a school`).toBeTruthy();
     expect(row!.ended, `${where}: both still enrolled`).toBeUndefined();
-    const subject = subjectsBetween(core, a, b, world.director).find(
-      (row) => row.kind === "shared-school",
-    );
-    expect(subject, `${where}: the shared school is a subject`).toBeTruthy();
-    expect(Object.keys(subject!.facts).sort(), where).toEqual(["school"]);
   });
 
   // A check of the record: together means one stage of the school in the

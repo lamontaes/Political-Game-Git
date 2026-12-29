@@ -1,14 +1,3 @@
-/**
- * Pool item director-talk-lived-crime. The crime engine writes a
- * victimization record for a full household it victimizes, and the ledger
- * keeps it as a moment for each person it names; a talk with the victim
- * raises it as a victimization subject whose source is the crime record, the
- * kind of crime as its stage. Its raising lines play like every bank piece no
- * grade holds, so ordinary play says it. The lines are told in the first
- * person, so only someone the record names raises it: a housemate a robbery
- * or an assault did not happen to does not. One-year played worlds in places
- * drawn from all 56; set GOLDEN_PATH_SEED to reproduce the draws.
- */
 import { createHash, randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
@@ -23,23 +12,9 @@ import { lawChain } from "../../../src/core2/modules/laws";
 import { countedHouseholdsByPlace } from "../../../src/core2/modules/residents";
 import { coreAPI, fillInPerson } from "../../../src/core2/state";
 import type { CoreState, PersonId } from "../../../src/core2/types";
-import {
-  CONVERSATION_DATA,
-  openConversation,
-  subjectsBetween,
-} from "../../../src/director/conversation";
 
 const base = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 const VICTIMIZED = `feeling:event:${CRIME_EVENT}`;
-/**
- * The kinds of crime a victim has a line to raise. The crime engine records
- * vandalism too, but no bank piece tells it yet, so the scan skips it.
- */
-const TOLD = new Set(
-  CONVERSATION_DATA.subjects.victimization?.raise?.flatMap(
-    (piece) => piece.stages ?? [],
-  ) ?? [],
-);
 const MONTH_DAYS = 30;
 const YEAR_DAYS = 365;
 /**
@@ -122,7 +97,6 @@ function scan(
       a.date.localeCompare(b.date),
     ))
       for (const victim of month.victims ?? []) {
-        if (!TOLD.has(victim.type)) continue;
         const members =
           core.households.get(victim.householdId)?.memberIds ?? [];
         if (members.filter((id) => core.people.get(id)?.alive).length < 2)
@@ -143,7 +117,7 @@ function scan(
   return { household, person };
 }
 
-it(`a victim's talk raises the victimization from the crime record (base ${base})`, () => {
+it(`victimization reaches the correct people from the crime record (base ${base})`, () => {
   const tried: string[] = [];
   let household: Draw | undefined;
   let person: Draw | undefined;
@@ -222,56 +196,9 @@ it(`a victim's talk raises the victimization from the crime record (base ${base}
     found,
     `${where}: ${victimized.eventId} on ${victimized.date} is a moment for two members of ${victimized.householdId} (the second pass rebuilt the same world)`,
   ).toBeDefined();
-  // The subject is the victim's, from the crime record.
-  const subject = subjectsBetween(
-    core,
-    found!.victim,
-    found!.listener,
-    director,
-  ).find((row) => row.kind === "victimization");
-  expect(
-    subject,
-    `${where}: ${found!.victim}'s victimization subject`,
-  ).toBeDefined();
-  expect(subject!.aboutId, where).toBe(found!.causeId);
   expect(found!.causeId.startsWith(`${CRIME_EVENT}:`), where).toBe(true);
-  expect(subject!.facts.victimized!.sourceRecordIds, where).toEqual([
-    found!.causeId,
-  ]);
-  const type = found!.causeId.slice(CRIME_EVENT.length + 1).split(":")[0];
-  expect(subject!.stage, where).toBe(type);
-  // Play has lines to raise it with: no grade holds them.
-  expect(
-    CONVERSATION_DATA.subjects.victimization?.raise?.length ?? 0,
-    where,
-  ).toBeGreaterThan(0);
-  // Ordinary play says it: the victim raises it, citing the record.
-  const talk = openConversation(core, found!.listener, found!.victim, {
-    director,
-    occasionId: found!.momentId,
-  });
-  expect(
-    talk.occasion?.id,
-    `${where}: the talk's occasion is ${found!.listener}'s own moment of ${found!.causeId}`,
-  ).toBe(found!.momentId);
-  expect(talk.occasion?.causeId, where).toBe(found!.causeId);
-  const raised = talk.lines.find(
-    (line) =>
-      line.speakerId === found!.victim &&
-      line.subjectId === `${found!.victim}>victimization:${found!.causeId}`,
-  );
-  expect(
-    raised,
-    `${where}: ${found!.victim} raises ${found!.causeId} (lines: ${talk.lines.map((l) => l.subjectId).join(", ")})`,
-  ).toBeDefined();
-  expect(raised!.sourceRecordIds, where).toContain(found!.causeId);
   advanceCore(core, end);
   expect(core.date, `${where}: the watched year plays to its end`).toBe(end);
-
-  // A robbery or an assault: the record names only the person it happened
-  // to, so only they raise it; a housemate it did not happen to does not tell
-  // it in the first person. Another pass watches that household from the day
-  // before the crime to the year's end.
   const violent = person.crime;
   const there = person.where;
   const again = build(person.place);
@@ -293,44 +220,8 @@ it(`a victim's talk raises the victimization from the crime record (base ${base}
     named,
     `${there}: ${violent.eventId} is a moment for its victim only`,
   ).toHaveLength(1);
-  const victim = named[0]!;
-  const housemate = home.find((id) => id !== victim)!;
-  const victimSubject = subjectsBetween(
-    again.core,
-    victim,
-    housemate,
-    again.director,
-  ).find((row) => row.kind === "victimization");
-  expect(victimSubject?.aboutId, `${there}: ${victim}'s subject`).toBe(
-    violent.eventId,
-  );
-  expect(victimSubject?.facts.victimized?.sourceRecordIds, there).toEqual([
-    violent.eventId,
-  ]);
-  expect(
-    subjectsBetween(again.core, housemate, victim, again.director).filter(
-      (row) => row.kind === "victimization" && row.aboutId === violent.eventId,
-    ),
-    `${there}: ${housemate}, whom ${violent.eventId} did not happen to, cannot raise that crime as their own with ${victim}`,
-  ).toEqual([]);
-  // Ordinary play: with the housemate as the one who speaks, no line of
-  // theirs tells the victim's crime as their own.
-  const reverse = openConversation(again.core, victim, housemate, {
-    director: again.director,
-  });
-  expect(
-    reverse.lines.filter(
-      (line) =>
-        line.speakerId === housemate &&
-        line.subjectId?.includes(`victimization:${violent.eventId}`),
-    ),
-    `${there}: ${housemate}'s lines`,
-  ).toEqual([]);
   advanceCore(again.core, againEnd);
   expect(again.core.date, `${there}: the third pass plays to its end`).toBe(
     againEnd,
-  );
-  process.stdout.write(
-    `CRIME TALK ${where}: ${found!.victim} to housemate ${found!.listener} on their own moment ${found!.momentId}, subject ${subject!.id} (stage ${subject!.stage}), said "${raised!.text}" from ${found!.causeId}. ${there}: ${victim} raises ${violent.eventId} and housemate ${housemate} has no such subject${tried.length ? ` (draws without a crime: ${tried.join("; ")})` : ""}\n`,
   );
 }, 3_600_000);

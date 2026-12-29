@@ -11,7 +11,7 @@ import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { buildBenchWorld } from "../../../src/bench/world";
-import { composeJournal } from "../../../src/director/journal";
+import { knownCard } from "../../../src/bench/card";
 import { gameStartDate } from "../../../src/core2/game-start";
 import {
   PAST_WORK_SPELL,
@@ -127,17 +127,15 @@ describe(`moves before the start, ${label}`, () => {
     );
   });
 
-  it("is told in the Journal from its record", () => {
+  it("appears in the person’s history with its source record", () => {
     const row = moves[0]!;
     const id = row.facts.personId as PersonId;
     director.watch(core, id);
-    const lines = composeJournal(core, director, id).flatMap(
-      (chapter) => chapter.lines,
-    );
-    const line = lines.find((entry) => entry.sourceRecordIds.includes(row.id));
+    const lines = knownCard(core, id, id).history;
+    const line = lines.find((entry) => entry.records.includes(row.id));
     expect(line, `${label}: ${row.id}`).toBeDefined();
-    expect(line!.text, row.id).toMatch(/moved|came/i);
-    console.log(`MOVE LINE ${label}: "${line!.text}" (${row.id})`);
+    expect(line!.label, row.id).toMatch(/moved|came/i);
+    console.log(`MOVE LINE ${label}: "${line!.label}" (${row.id})`);
   });
 
   it("gives other moves with a second seed in the same place", () => {

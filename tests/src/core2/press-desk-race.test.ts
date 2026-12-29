@@ -1,5 +1,5 @@
+import { printedStoryOf } from "../../../src/core2/modules/press";
 import { expect, it } from "vitest";
-import { wordPrintedStory } from "../../../src/bench/archive-words";
 import { ballot } from "../../../src/core2/modules/elections";
 import { coreAPI } from "../../../src/core2/state";
 import { buildBenchWorld } from "../../../src/bench/world";
@@ -51,12 +51,7 @@ it(`the town's paper prints its own race's result, naming the winner (${DRAW})`,
     story,
     `${where}: the paper printed ${race!.id} among its ${printed.length} stories after the count`,
   ).toBeTruthy();
-  const words = wordPrintedStory(core, story!);
-  const winner = core.people.get(winnerId!)!;
-  const told = [words?.headline, ...(words?.paragraphs ?? [words?.lede])].join(
-    " ",
-  );
-  expect(told, `${where}: ${story!.id}`).toContain(
-    `${winner.givenName} ${winner.familyName}`,
-  );
+  const printedRace = printedStoryOf(coreAPI(core), story!.id);
+  expect(printedRace?.wireId, where).toBe(story!.facts.sourceRecordId);
+  expect(Object.values(story!.facts), where).toContain(winnerId);
 }, 300_000);

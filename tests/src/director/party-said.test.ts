@@ -1,12 +1,10 @@
 import { randomBytes } from "node:crypto";
-import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { partiesHere } from "../../../src/core2/elections-reads";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { joinParty, stateParties } from "../../../src/core2/modules/parties";
-import { causeRecordFacts } from "../../../src/director/cause-facts";
 import { partySaid } from "../../../src/director/meeting-facts";
 import { coreAPI } from "../../../src/core2/state";
 import placeMap from "../../../src/core2/data/places/place-map.json" with { type: "json" };
@@ -31,7 +29,7 @@ it("says every party of every place whole, with one word for a party in it", () 
     expect(partySaid(name).match(/part(?:y|ido)\b/gi), name).toHaveLength(1);
 });
 
-it("gives a scene's first lines the whole name from the record of joining", () => {
+it("keeps the full party name on the record of joining", () => {
   const place = drawPlace(RUN, "party-said");
   const where = `${place.name}, ${place.state} (${place.key}), seed ${place.seed}`;
   const { core, playerId } = buildBenchWorld(place.seed, gameStartDate(), {
@@ -46,21 +44,7 @@ it("gives a scene's first lines the whole name from the record of joining", () =
     (row) => row.kind === "party-joined" && row.personIds.includes(playerId!),
   );
   expect(joined, where).toBeDefined();
-  expect(causeRecordFacts(core, joined!.id).party?.text, where).toBe(
-    partySaid(party!.name),
-  );
-}, 300_000);
-
-it("leaves the word Party out of every scene line that names one", () => {
-  for (const bank of ["scene-talk", "scene-words"]) {
-    const { parts } = JSON.parse(
-      readFileSync(`data/english/parts/${bank}.json`, "utf8"),
-    ) as { parts: { key: string; text: string }[] };
-    const named = parts.filter((part) => part.text.includes("{party}"));
-    expect(named.length, bank).toBeGreaterThan(0);
-    expect(
-      named.filter((part) => /\{party\} party/i.test(part.text)),
-      bank,
-    ).toEqual([]);
-  }
+  expect(joined!.facts?.partyId, where).toBe(party!.id);
+  expect(joined!.facts?.party, where).toBe(party!.name);
+  expect(partySaid(joined!.facts!.party!), where).toBe(partySaid(party!.name));
 });

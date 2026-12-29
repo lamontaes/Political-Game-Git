@@ -4,8 +4,8 @@ import { drawPlace } from "../../../scripts/core2-year/place";
 import { buildBenchWorld } from "../../../src/bench/world";
 import controls from "../../../src/bench/data/controls.json" with { type: "json" };
 import { searchCorePlaces } from "../../../src/core2/place-lookup";
-import { knownCard, personCard } from "../../../src/bench/card";
-import { employerIsGovernment } from "../../../src/english/journal-words";
+import { personCard } from "../../../src/bench/card";
+import { employerIsGovernment } from "../../../src/english/name-words";
 import { jobTitleByKind, jobTitleSaid } from "../../../src/core2/person-work";
 
 /**
@@ -101,7 +101,7 @@ describe("a job title says its employer's own kind of place", () => {
   }
 
   it(
-    "says a person works for a government, never at it (a drawn place)",
+    "names the government on its employee’s job card (a drawn place)",
     { timeout: 300_000 },
     () => {
       const seed =
@@ -126,17 +126,11 @@ describe("a job title says its employer's own kind of place", () => {
           if (!employer || !person || person.id === viewer.id) continue;
           if (checked >= 12) break;
           if (!employerIsGovernment(employer)) continue;
-          const said = (
-            knownCard(world.core, viewer.id, person.id).summary ?? []
-          ).join(" ");
-          // The card's work sentence ("Holds the job of a town clerk for the
-          // Town of Ranchester."; it began "Works as" before Story's card
-          // wording).
-          if (!/^(Works as|Holds the job of) /.test(said)) continue;
-          // "for the Town of Ranchester", "for Sheridan County": a county is
-          // named without the article in the card's wording.
-          expect(said, `${where}: ${person.id}`).toMatch(/ for /);
-          expect(said, `${where}: ${person.id}`).not.toMatch(/ at the /);
+          const role = personCard(world.core, person.id).job;
+          expect(role?.jobId, where).toBe(job.id);
+          expect(role?.employer, where).toBeTruthy();
+          expect(role?.employer, where).not.toMatch(/treasury/i);
+          expect(role?.title, where).toBe(jobTitleSaid(world.core, job));
           checked += 1;
         }
         if (!checked) {

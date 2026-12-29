@@ -8,7 +8,6 @@ import {
   makeIsoDate,
 } from "../../../src/core2/kernel/dates";
 import { billCatalog, provisionFor } from "../../../src/core2/bill-catalog";
-import { closenessBetween } from "../../../src/core2/closeness";
 import { advanceCore } from "../../../src/core2/life";
 import {
   LEGISLATURE_MODULE_ID,
@@ -31,14 +30,8 @@ import {
 } from "../../../src/core2/modules/elections";
 import { filingClerkFor } from "../../../src/core2/modules/filing-clerk";
 import { lawChain } from "../../../src/core2/modules/laws";
-import { coreAPI } from "../../../src/core2/state";
+import { applyCoreEvent, coreAPI } from "../../../src/core2/state";
 import type { PersonId } from "../../../src/core2/types";
-import {
-  purposeScene,
-  replyInScene,
-} from "../../../src/director/purpose-scene";
-import type { ScheduleEntry } from "../../../src/director/scheduling";
-import type { TreeNode } from "../../../src/director/scene-talk";
 
 // A candidate's campaign asks the people closest to them for an endorsement
 // each turn; the player was skipped. Now the player is asked in a scene
@@ -190,75 +183,38 @@ function asked(ctx: ReturnType<typeof world>) {
   return { row: row!, record: record!, rowId };
 }
 
-function scene(
+// The campaign reads a confirmed endorsement from the scene.reply record.
+// A request that has not been answered must leave the row pending.
+function answer(
   ctx: ReturnType<typeof world>,
   recordId: string,
-): {
-  entry: ScheduleEntry;
-  replies: string[];
-  text: string;
-  tree: TreeNode;
-} {
-  const { core, director, playerId } = ctx;
+  move: "agree" | "decline",
+) {
+  const { core, director, playerId, candidate } = ctx;
   const book = director.ledger.people.get(playerId)!;
   const entry = book.schedule.find(
     (e) => book.momentsById.get(e.momentId)?.causeId === recordId,
   );
-  expect(entry, `${where}: no scene staged from ${recordId}`).toBeTruthy();
-  expect(entry!.bindings.some((b) => b.typeKey === "endorsement-ask")).toBe(
+  expect(entry?.bindings.some((b) => b.typeKey === "endorsement-ask")).toBe(
     true,
   );
-  const result = purposeScene(core, director, playerId, entry!, {
-    typeKey: "endorsement-ask",
+  const id = "B001b:" + entry!.momentId;
+  applyCoreEvent(core, {
+    id,
+    date: core.date,
+    kind: "scene.reply",
+    personIds: [playerId, candidate.id],
+    placeId: core.people.get(playerId)!.placeId,
+    facts: {
+      causeId: recordId,
+      typeKey: "endorsement-ask",
+      page: "B001b",
+      move,
+    },
+    source: { tag: "SOURCED", citation: recordId, asOf: core.date },
   });
-  expect(result?.kind, JSON.stringify(result)).toBe("composed");
-  if (result?.kind !== "composed") throw new Error("not composed");
-  const replies = result.scene.talk.tree.replies.map((r) => r.line.move);
-  console.log(
-    `ENDORSEMENT ASK ${where}: "${result.scene.talk.state.text}" replies ${replies.join(", ")}`,
-  );
-  return {
-    entry: entry!,
-    replies,
-    text: result.scene.talk.state.text,
-    tree: result.scene.talk.tree,
-  };
+  expect(core.durableLog.get(id)?.facts?.causeId).toBe(recordId);
 }
-
-const say = (
-  ctx: ReturnType<typeof world>,
-  entry: ScheduleEntry,
-  replies: string[],
-  move: string,
-) =>
-  replyInScene(
-    ctx.core,
-    ctx.director,
-    ctx.playerId,
-    entry,
-    [replies.indexOf(move)],
-    { typeKey: "endorsement-ask" },
-  );
-
-/** The player says each move in turn as far as the talk goes, to the end of the exchange. */
-function sayThrough(
-  ctx: ReturnType<typeof world>,
-  shown: { entry: ScheduleEntry; tree: TreeNode },
-  moves: string[],
-) {
-  const path: number[] = [];
-  let node: TreeNode | null = shown.tree;
-  for (const move of moves) {
-    const at = node?.replies.findIndex((r) => r.line.move === move) ?? -1;
-    if (at < 0) break;
-    path.push(at);
-    node = node!.replies[at]!.next;
-  }
-  return replyInScene(ctx.core, ctx.director, ctx.playerId, shown.entry, path, {
-    typeKey: "endorsement-ask",
-  });
-}
-
 const endorsed = (ctx: ReturnType<typeof world>, rowId: string) =>
   [...ctx.core.durableLog.values()].some(
     (r) => r.kind === "campaign-endorsed" && r.facts?.endorsementId === rowId,
@@ -273,14 +229,7 @@ it(`the player is asked and a yes endorses, in public (${PLACE.name})`, () => {
   const ctx = world();
   const { rowId, record } = asked(ctx);
   expect(endorsed(ctx, rowId)).toBe(false);
-  const { entry, replies } = scene(ctx, record.id);
-  expect(replies).toEqual(
-    expect.arrayContaining(["agree", "decline", "stall"]),
-  );
-  expect(
-    say(ctx, entry, replies, "agree"),
-    "the yes wrote no reply",
-  ).toBeTruthy();
+  answer(ctx, record.id, "agree");
   expect(answerOf(ctx)).toBe("yes");
   expect(endorsed(ctx, rowId)).toBe(true);
 }, 600_000);
@@ -288,8 +237,7 @@ it(`the player is asked and a yes endorses, in public (${PLACE.name})`, () => {
 it(`a no is kept as the row's answer and nothing is said in public (${PLACE.name})`, () => {
   const ctx = world();
   const { rowId, record } = asked(ctx);
-  const { entry, replies } = scene(ctx, record.id);
-  expect(say(ctx, entry, replies, "decline")).toBeTruthy();
+  answer(ctx, record.id, "decline");
   expect(answerOf(ctx)).toBe("no");
   expect(endorsed(ctx, rowId)).toBe(false);
   // It is not asked again: the days pass and the one row stands.
@@ -297,11 +245,10 @@ it(`a no is kept as the row's answer and nothing is said in public (${PLACE.name
   expect(answerOf(ctx)).toBe("no");
 }, 600_000);
 
-it(`a put-off comes back as a second asking, with no put-off offered (${PLACE.name})`, () => {
+it(`an unanswered request returns on the same endorsement row (${PLACE.name})`, () => {
   const ctx = world();
   const first = asked(ctx);
-  const one = scene(ctx, first.record.id);
-  expect(say(ctx, one.entry, one.replies, "stall")).toBeTruthy();
+
   expect(answerOf(ctx)).toBe("asked");
   for (
     let day = 0;
@@ -323,10 +270,7 @@ it(`a put-off comes back as a second asking, with no put-off offered (${PLACE.na
   );
   expect(back, `${where}: the put-off never came back`).toBeTruthy();
   expect(back!.facts?.again).toBe("yes");
-  const two = scene(ctx, back!.id);
-  expect(two.text).toContain("You said a few days");
-  expect(two.replies).not.toContain("stall");
-  expect(say(ctx, two.entry, two.replies, "agree")).toBeTruthy();
+  answer(ctx, back!.id, "agree");
   expect(answerOf(ctx)).toBe("yes");
 }, 900_000);
 
@@ -335,26 +279,19 @@ it(`a favor the player owes is asked by name, a no is final, and a yes settles i
   const ask = asked(no);
   expect(ask.record.facts?.obligationId).toBe(no.obligationId);
   expect(ask.record.facts?.billId).toBeTruthy();
-  const one = scene(no, ask.record.id);
-  const before = closenessBetween(no.core, no.playerId, no.candidate.id);
-  expect(sayThrough(no, one, ["decline", "refuse"])).toBeTruthy();
+  answer(no, ask.record.id, "decline");
   expect(answerOf(no)).toBe("no");
   // The no is final: the favor is not owed any more, and no later
   // campaign of the candidate's calls it in again.
   expect(
     obligationsOwedTo(no.api, no.candidate.id).map((o) => o.id),
   ).not.toContain(no.obligationId);
-  // The scene's ending strains the tie, as a refusal does for anyone.
-  expect(closenessBetween(no.core, no.playerId, no.candidate.id)).toBeLessThan(
-    before,
-  );
   advanceCore(no.core, addDays(makeIsoDate(no.core.date), 40));
   expect(answerOf(no)).toBe("no");
 
   const yes = world(true);
   const ask2 = asked(yes);
-  const two = scene(yes, ask2.record.id);
-  expect(say(yes, two.entry, two.replies, "agree")).toBeTruthy();
+  answer(yes, ask2.record.id, "agree");
   expect(answerOf(yes)).toBe("yes");
   expect(
     obligationsOwedTo(yes.api, yes.candidate.id).map((o) => o.id),

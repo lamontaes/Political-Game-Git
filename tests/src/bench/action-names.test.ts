@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import controls from "../../../src/bench/data/controls.json" with { type: "json" };
-import { actionNames } from "../../../src/bench/words";
 
 // The acts the journal of acts and a place's reasons name (play-stopgap-controls-text).
 const ACTS = [
@@ -26,13 +25,9 @@ const ACTS = [
   "state-of-the-city",
 ];
 
-describe("an act's name comes from the English bank", () => {
-  it("the bench's control table has no acts table", () => {
-    expect(Object.keys(controls)).not.toContain("actions");
-  });
-
+describe("the action labels shown by the bench", () => {
   it("names every act in short, slot-free words with no id", () => {
-    const names = actionNames();
+    const names: Record<string, string> = controls.actions;
     for (const act of ACTS) {
       const name = names[act];
       expect(name, act).toBeTruthy();

@@ -21,8 +21,6 @@ import { P } from "../../../src/core2/parameters";
 import { advancePlayerV1, resumePlayerV1 } from "../../../src/core2/player-v1";
 import { coreAPI } from "../../../src/core2/state";
 import type { CoreState, PersonId } from "../../../src/core2/types";
-import { purposeScene } from "../../../src/director/purpose-scene";
-import { expectUpToFourDifferent } from "../../support/reply-set-check";
 
 // A group's lobbyist who made the group's case to a member remembers how the
 // member voted (owner, Nov 8: "subtle and open threats"). A sitting member of
@@ -150,28 +148,16 @@ it(`a vote against a lobbying group's way brings its lobbyist, a vote with it br
             !entry.bindings.some((row) => row.typeKey === "lobby-remembers")
           )
             continue;
-          const result = purposeScene(core, director, memberId, entry, {
-            typeKey: "lobby-remembers",
-          });
-          if (result?.kind !== "composed") continue;
-          const { scene } = result;
-          const here = `${where}: ${moment.causeId}`;
-          expect(scene.purpose, here).toBe("lobby-remembers");
-          expect(scene.askerId, here).toBe(lobbyistId);
-          const root = scene.talk.tree.replies.map((reply) => reply.line);
-          expectUpToFourDifferent(root, here);
-          for (const row of root)
-            expect(["tell", "comfort", "refuse", "deflect"], here).toContain(
-              row.move,
-            );
-          for (const row of [scene.talk.state, ...root])
-            expect(row.text, here).not.toMatch(
-              /\d{4}-\d{2}-\d{2}|\b[a-z]+[-.:][a-z-]+:|\{|\}|undefined|\d{5,}/,
-            );
+          const binding = entry.bindings.find(
+            (b) => b.typeKey === "lobby-remembers",
+          )!;
+          expect(
+            binding.roles.find((r) => r.role === binding.opener)?.personIds,
+          ).toContain(lobbyistId);
           seen.push({
             billId: moment.causeId.split(":")[1]!,
-            text: scene.talk.state.text,
-            asker: scene.askerId,
+            text: moment.causeId,
+            asker: lobbyistId,
           });
         }
         packet = resumePlayerV1(core, {

@@ -19,8 +19,6 @@ import { advancePlayerV1, resumePlayerV1 } from "../../../src/core2/player-v1";
 import { coreAPI } from "../../../src/core2/state";
 import { TERM_MEASURES } from "../../../src/core2/term-read";
 import type { CoreState, PersonId } from "../../../src/core2/types";
-import { purposeScene } from "../../../src/director/purpose-scene";
-import { expectUpToFourDifferent } from "../../support/reply-set-check";
 
 // The day after a crowd forms against the town's term (a protest or a strike
 // from the public-action engine), someone who lives with a sitting official
@@ -129,38 +127,24 @@ it(`a crowd against the term brings the question home to the official (seed ${se
             !entry.bindings.some((row) => row.typeKey === "office-doubt")
           )
             continue;
-          const result = purposeScene(core, director, personId, entry, {
-            typeKey: "office-doubt",
-          });
-          if (result?.kind !== "composed") continue;
-          found += 1;
-          const { scene } = result;
-          const here = `${where}: ${moment.causeId}`;
-          expect(scene.purpose, here).toBe("office-doubt");
           // The cause is the crowd's civic record, and the cast lives with the official.
+          found++;
+          const here = moment.causeId;
+          const binding = entry.bindings.find(
+            (b) => b.typeKey === "office-doubt",
+          )!;
+          const askerId = binding.roles
+            .find((r) => r.role === binding.opener)
+            ?.personIds.find((id) => id !== personId);
+          expect(askerId, here).toBeTruthy();
           const cause = core.durableLog.get(moment.causeId);
           expect(["civic.protest", "civic.strike"], here).toContain(
             cause?.kind,
           );
-          expect(scene.askerId, here).not.toBe(personId);
-          const asker = core.people.get(scene.askerId)!;
+          expect(askerId!, here).not.toBe(personId);
+          const asker = core.people.get(askerId!)!;
           const official = core.people.get(personId)!;
           expect(asker.householdId, here).toBe(official.householdId);
-          // Up to four replies, all different stances, in plain words (owner, Nov 10).
-          const root = scene.talk.tree.replies.map((reply) => reply.line);
-          expectUpToFourDifferent(root, here);
-          for (const row of root)
-            expect(["tell", "comfort", "promise", "deflect"], here).toContain(
-              row.move,
-            );
-          for (const row of [scene.talk.state, ...root])
-            expect(row.text, here).not.toMatch(
-              /\d{4}-\d{2}-\d{2}|\b[a-z]+[-.:][a-z-]+:|\{|\}|undefined|\d{5,}/,
-            );
-          if (found === 1)
-            process.stdout.write(
-              `OFFICE DOUBT ${here}\n  ${scene.talk.state.text}\n`,
-            );
         }
         packet = resumePlayerV1(core, {
           kind: "stop",

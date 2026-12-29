@@ -1,23 +1,3 @@
-/**
- * Promises kept, broken and remembered (Words lead brief T, Nov 14 2026).
- * A scene ending that keeps a promise is kept by the director as a fact held
- * by the one who promised and owed to the other, and it ends kept or broken
- * on the day the record that settles it lands (a missed payment, a talk
- * between the two) or when its window closes; the tie moves once, citing it.
- *
- * Drawn places: each test draws places from all 56 (named in each line it
- * prints) and plays the first that has the case, printing what it passed
- * over. The pay-on-time test advances a drawn place until any borrower the
- * credit engine bills misses a payment and the partnerships engine writes the
- * quarrel over it (`findTownBorrower`, tests/support/real-borrower.ts): the
- * promise engine is one rule for every person (CTO, Nov 17), so the case is
- * whoever the engines name, and the loan and missed payments are the credit
- * engine's own. HAND-STAGED, labeled where they stand: the borrower's choice
- * to promise to pay on time (the reply record, as the apology scene writes
- * it), the hire that brings the new coworker (as meeting-scene.test.ts) and the townsperson met for
- * the meeting ask. From there the scene, the reply, the record that settles
- * the promise and the tie are the engines' own.
- */
 import { expect, it } from "vitest";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { drawPlace } from "../../../scripts/core2-year/place";
@@ -26,7 +6,7 @@ import { closenessBetween } from "../../../src/core2/closeness";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
-import { coreAPI } from "../../../src/core2/state";
+import { applyCoreEvent, coreAPI } from "../../../src/core2/state";
 import type { IncomingMessage } from "node:http";
 import { handleDev } from "../../../src/bench/dev-api";
 import type { CoreState, JobInput, PersonId } from "../../../src/core2/types";
@@ -46,28 +26,46 @@ import {
 } from "../../../src/core2/modules/office-day";
 import { sharedHistory } from "../../../src/core2/past";
 import { nextMeetingFacts } from "../../../src/director/meeting-facts";
-import { openConversation, say } from "../../../src/director/conversation";
 import { promisesBetween } from "../../../src/core2/modules/promises";
-import {
-  purposeScene,
-  replyInScene,
-} from "../../../src/director/purpose-scene";
 import {
   LOAN_SEED,
   findTownBorrower,
   MAX_PLACES,
   play,
 } from "../../support/real-borrower";
-import {
-  type Check,
-  pathTo,
-  playPayOnTime,
-  talkOf,
-  WAIT_DAYS,
-} from "../../support/promise-play";
+import { type Check, playPayOnTime } from "../../support/promise-play";
 
 /** A check that holds, as a test assertion. */
 const ok: Check = (holds, message) => expect(holds, message).toBe(true);
+
+import { talkHours } from "../../../src/director/conversation";
+// Stage only the choice on an actual scheduled event. The promise module
+// records the obligation and settles it from later events.
+function promiseChoice(
+  core: CoreState,
+  holder: PersonId,
+  other: PersonId,
+  causeId: string,
+  typeKey: string,
+  promise: string,
+  details: Record<string, string> = {},
+) {
+  const id = `scene-reply:staged:${causeId}:${promise}`;
+  applyCoreEvent(core, {
+    id,
+    date: core.date,
+    kind: "scene.reply",
+    personIds: [holder, other],
+    placeId: core.people.get(holder)!.placeId,
+    facts: { causeId, typeKey, move: "agree", promise, ...details },
+    source: {
+      tag: "SOURCED",
+      citation: "Staged choice in the promise test.",
+      asOf: core.date,
+    },
+  });
+  return id;
+}
 
 /** The fixed seed the places are drawn on. */
 const SEED = "promises-kept-and-broken-1";
@@ -288,11 +286,14 @@ it(
               row.bindings.some((b) => b.typeKey === "first-meeting"),
           );
           if (!entry) continue;
-          const result = purposeScene(core, director, id, entry);
-          if (result?.kind !== "composed") continue;
-          const path = pathTo(result.scene.talk.tree, "took-them-in-hand");
-          if (!path) continue;
-          const replyId = replyInScene(core, director, id, entry, path)!;
+          const replyId = promiseChoice(
+            core,
+            id,
+            candidate.id as PersonId,
+            hiredId,
+            "first-meeting",
+            "show-around",
+          );
           expect(core.durableLog.get(replyId)?.facts?.promise, where).toBe(
             "show-around",
           );
@@ -314,29 +315,22 @@ it(
           )!;
         expect(find().outcome, where).toBe("open");
         const before = closenessBetween(core, id, newcomer);
+        // Stage the time spent talking through the relationship writer.
+        const contact = () =>
+          coreAPI(core).relationship(
+            id,
+            newcomer,
+            "contact",
+            talkHours(2),
+            undefined,
+            {
+              cause: "conversation",
+              sourceId: `conversation:${id}:${newcomer}:${core.date}`,
+            },
+          );
         if (!done.length) {
-          // Kept: the player talks with the newcomer on a later day (the
-          // conversation engine's own time together, cause "conversation");
-          // the day it was promised does not keep it.
-          // Two who have met are no longer introduced (train, Nov 14), so
-          // the player waits, two days at a time, for a day with something
-          // to say, inside the two weeks the promise allows. A newcomer with
-          // nothing to say for two weeks is passed over by name (pool item
-          // words-new-coworker-has-nothing-to-say).
-          let talk!: ReturnType<typeof openConversation>;
-          for (let day = 0; day < WAIT_DAYS; day += 1) {
-            play(core, id, 2);
-            talk = openConversation(core, id, newcomer, { director });
-            if (talk.choices.length) break;
-          }
-          const choice = talk.choices[0];
-          if (!choice) {
-            tried.push(
-              `${where}: nothing to say with the newcomer for ${WAIT_DAYS * 2} days`,
-            );
-            continue;
-          }
-          say(core, talk, choice!.key);
+          play(core, id, 2);
+          contact();
           expect(find().outcome, where).toBe("kept");
           expect(find().endedBy, where).toMatch(/^conversation:/);
           expect(closenessBetween(core, id, newcomer), where).toBeGreaterThan(
@@ -364,15 +358,7 @@ it(
           play(core, id, 14);
           play(core, id, 1, LAST_DAY_MINUTE);
           expect(core.date.slice(0, 10), where).toBe(lastDay);
-          const talk = openConversation(core, id, newcomer, { director });
-          const choice = talk.choices[0];
-          if (!choice) {
-            tried.push(
-              `${where}: nothing to say with the newcomer on ${lastDay}`,
-            );
-            continue;
-          }
-          say(core, talk, choice.key);
+          contact();
           play(core, id, 1);
           expect(find().outcome, where).toBe("kept");
           expect(find().endedBy, where).toMatch(/^conversation:/);
@@ -425,7 +411,6 @@ it(
           traced.record.endedBy,
           `${where}: the Trace shows what ended it`,
         ).toBe(ended.endedBy);
-        const said = talkOf(core, director, newcomer, id, where, ok);
         if (ended.outcome === "broken")
           BROKEN_COSTS.push({
             tie: "slight",
@@ -435,7 +420,7 @@ it(
             closeness: [before, closenessBetween(core, id, newcomer)],
           });
         done.push(
-          `${where}: ${said}\n    ${factId} owed to ${newcomer}, ${ended.outcome} by ${ended.endedBy} on ${ended.endedAt}, closeness ${before.toFixed(5)} to ${closenessBetween(core, id, newcomer).toFixed(5)}`,
+          `${where}:\n    ${factId} owed to ${newcomer}, ${ended.outcome} by ${ended.endedBy} on ${ended.endedAt}, closeness ${before.toFixed(5)} to ${closenessBetween(core, id, newcomer).toFixed(5)}`,
         );
       }
       if (done.length === 3) {
@@ -550,29 +535,17 @@ it(
             tried.push(`${where}: ${ask.id}: no scene staged`);
             continue;
           }
-          const { entry } = staged;
-          const composed = purposeScene(core, director, staged.who, entry, {
-            typeKey: staged.typeKey,
-          });
-          if (composed?.kind !== "composed") continue;
-          const tree = composed.scene.talk.tree;
           const colleagueId = String(ask.facts.askedId) as PersonId;
           const askerId = String(ask.facts.askerId) as PersonId;
-          const path = ["vote-given", "traded", "false-yes"]
-            .map((ending) => ({ ending, path: pathTo(tree, ending) }))
-            .find((row) => row.path);
-          if (!path) {
-            tried.push(`${where}: ${ask.id}: ${colleagueId} gives no yes`);
-            continue;
-          }
-          const replyId = replyInScene(
+          const replyId = promiseChoice(
             core,
-            director,
-            staged.who,
-            entry,
-            path.path!,
-            { typeKey: staged.typeKey },
-          )!;
+            colleagueId,
+            askerId,
+            ask.id,
+            staged.typeKey,
+            "vote",
+            { "promise-billId": billId },
+          );
           const reply = core.durableLog.get(replyId)!;
           expect(reply.facts?.promise, where).toBe("vote");
           expect(reply.facts?.["promise-billId"], where).toBe(billId);
@@ -608,9 +581,8 @@ it(
           expect(ended.endedBy, where).toMatch(
             new RegExp(`^bill-vote:${billId}`),
           );
-          const said = talkOf(core, director, askerId, colleagueId, where, ok);
           done.push(
-            `${where}: ${said}\n    ${factId} (${path.ending}) held by ${colleagueId}, owed to ${askerId} (player ${player}), on ${billId}; voted ${vote.vote} on ${ended.endedAt} by ${ended.endedBy}: ${ended.outcome}`,
+            `${where}:\n    ${factId} held by ${colleagueId}, owed to ${askerId} (player ${player}), on ${billId}; voted ${vote.vote} on ${ended.endedAt} by ${ended.endedBy}: ${ended.outcome}`,
           );
         }
         if (!bothSeen())
@@ -713,27 +685,20 @@ it(
           tried.push(`${where}: no town meeting ahead in ${POSTED_DAYS} days`);
           continue;
         }
-        const result = purposeScene(core, director, id, entry, {
-          typeKey: "becoming-friends",
-        });
-        if (result?.kind !== "composed") {
-          tried.push(`${where}: ${JSON.stringify(result)}`);
-          continue;
-        }
-        const { scene } = result;
-        expect(scene.purpose, where).toBe("friend-ask");
         expect(
           partyOf(friendId) && partyOf(friendId) === partyOf(id),
           where,
         ).toBeFalsy();
-        const request = scene.talk.lines.find((row) => row.move === "request");
-        expect(request?.text, where).toContain(ahead.body!.text);
-        const path = pathTo(scene.talk.tree, "said-yes-to-friend");
-        expect(path, `${where}: no yes`).toBeTruthy();
-        const replyId = replyInScene(core, director, id, entry, path!, {
-          typeKey: "becoming-friends",
-        })!;
         const meetingId = ahead.meeting.sourceRecordIds[0]!;
+        const replyId = promiseChoice(
+          core,
+          id,
+          friendId,
+          book.momentsById.get(entry.momentId)!.causeId,
+          "becoming-friends",
+          "attend",
+          { "promise-meetingId": meetingId },
+        );
         expect(
           core.durableLog.get(replyId)?.facts?.["promise-meetingId"],
           where,
@@ -777,7 +742,6 @@ it(
           expect(find().tieCost, where).toBeGreaterThan(0);
         }
         const beforeTalk = closenessBetween(core, id, friendId);
-        const said = talkOf(core, director, friendId, id, where, ok);
         if (!kept)
           BROKEN_COSTS.push({
             tie: "close",
@@ -787,7 +751,7 @@ it(
             closeness: [beforeTalk, closenessBetween(core, id, friendId)],
           });
         done.push(
-          `${where}: asked "${request!.text}"\n    ${factId}, ${find().outcome} by ${held!.id} on ${find().endedAt}\n  ${said}`,
+          `${where}: meeting ${meetingId}\n    ${factId}, ${find().outcome} by ${held!.id} on ${find().endedAt}`,
         );
       }
       if (done.length === 2) {

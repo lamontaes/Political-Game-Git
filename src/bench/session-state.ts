@@ -277,7 +277,8 @@ function outingNow(current: CoreState, id: PersonId) {
       ? outing.met.filter(
           (otherId) =>
             tapOpens(current, director, id, otherId as PersonId, at) ===
-            "scene",
+              "scene" ||
+            !!offeredDoor(current, id, otherId as PersonId, at, outing),
         )
       : [],
   );

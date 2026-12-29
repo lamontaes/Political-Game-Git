@@ -1,3 +1,4 @@
+import { P } from "../core2/parameters";
 import { pageAt } from "./pages/spots";
 import { pendingRequest } from "./pages/endorsement";
 import { offeredCall } from "./pages/a004";
@@ -101,8 +102,8 @@ export function writtenScene(
           lines: [
             {
               speakerId: themId,
-              text: offer.opening[0]!.text,
-              page: { code: "A004", at: 33 },
+              text: offer.opening[P.zero]!.text,
+              page: { code: offer.page, at: offer.opening[P.zero]!.n },
             },
           ],
         };

@@ -1,0 +1,170 @@
+{
+  "H117": [
+    {
+      "at": 13,
+      "text": "Hi. Can I help you?"
+    },
+    {
+      "at": 15,
+      "text": "Hi. I'm [first name]. I'm running for [the office]."
+    },
+    {
+      "at": 17,
+      "text": "Oh, okay."
+    },
+    {
+      "at": 19,
+      "text": "Have you got a minute?"
+    },
+    {
+      "at": 21,
+      "text": "Sure. What is it?"
+    },
+    {
+      "at": 23,
+      "text": "I'm not selling anything."
+    },
+    {
+      "at": 25,
+      "text": "Okay. What is it, then?"
+    },
+    {
+      "at": 27,
+      "text": "Sorry to bother you."
+    },
+    {
+      "at": 29,
+      "text": "That's all right. What do you need?"
+    },
+    {
+      "at": 33,
+      "text": "Did you need something?"
+    },
+    {
+      "at": 213,
+      "text": "Oh, hi. You came by before."
+    },
+    {
+      "at": 219,
+      "text": "How have you been?"
+    },
+    {
+      "at": 221,
+      "text": "Good. About the same."
+    },
+    {
+      "at": 223,
+      "text": "You remember that?"
+    },
+    {
+      "at": 225,
+      "text": "I think so. You're the one who's running, right?"
+    },
+    {
+      "at": 227,
+      "text": "I'm still running."
+    },
+    {
+      "at": 229,
+      "text": "I figured."
+    },
+    {
+      "at": 233,
+      "text": "What's up?"
+    },
+    {
+      "at": 320,
+      "text": "Can I count on your vote?"
+    },
+    {
+      "at": 322,
+      "text": "I'd like your vote."
+    },
+    {
+      "at": 324,
+      "text": "I hope you'll think about me."
+    },
+    {
+      "at": 326,
+      "text": "It's on [the date]. Will you be there?"
+    },
+    {
+      "at": 330,
+      "text": "You want me to vote for you, right?"
+    },
+    {
+      "at": 332,
+      "text": "Yeah. I will."
+    },
+    {
+      "at": 338,
+      "text": "Yes. I like that you came by and asked."
+    },
+    {
+      "at": 673,
+      "text": "Okay. Have a good one."
+    }
+  ],
+  "H113": [
+    {
+      "at": 17,
+      "text": "I'm [first name]. I'm running for [the office]."
+    },
+    {
+      "at": 21,
+      "text": "How are things going for you?"
+    },
+    {
+      "at": 23,
+      "text": "If you could fix one thing, what would it be?"
+    },
+    {
+      "at": 25,
+      "text": "What do I need to know about around here?"
+    },
+    {
+      "at": 27,
+      "text": "What's been on your mind?"
+    },
+    {
+      "at": 59,
+      "text": "How have you been?"
+    },
+    {
+      "at": 61,
+      "text": "What's new with you?"
+    },
+    {
+      "at": 63,
+      "text": "How's everything at home?"
+    },
+    {
+      "at": 65,
+      "text": "You look like you've got something on your mind."
+    },
+    {
+      "at": 92,
+      "text": "I don't know. It's about the same as it always is."
+    },
+    {
+      "at": 94,
+      "text": "Is that good or bad?"
+    },
+    {
+      "at": 96,
+      "text": "It's all right. I can't complain."
+    },
+    {
+      "at": 98,
+      "text": "Nothing you'd change?"
+    },
+    {
+      "at": 100,
+      "text": "The light at the corner takes too long. That's about it."
+    },
+    {
+      "at": 116,
+      "text": "I don't really follow it, to be honest."
+    }
+  ]
+}

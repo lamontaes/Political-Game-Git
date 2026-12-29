@@ -5,10 +5,13 @@ import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
-import { LEGISLATURE_MODULE_ID } from "../../../src/core2/modules/legislature";
+import { billNameOf } from "../../../src/english/bill-names";
+import {
+  billOf,
+  LEGISLATURE_MODULE_ID,
+} from "../../../src/core2/modules/legislature";
 import { coreAPI } from "../../../src/core2/state";
 import billNames from "../../../data/english/bill-names.json" with { type: "json" };
-import { billName } from "../../../src/director/journal";
 
 // A member's bill to raise or cut one spending line is named for that line,
 // so a meeting's agenda does not list "the Budget Ordinance" twice (pool item
@@ -56,7 +59,8 @@ it("one-line budget bills carry their line's name at Klamath Falls, Oregon", () 
   expect(oneLine.length, `${where}: one-line budget bills`).toBeGreaterThan(2);
   const seen = new Map<string, string>();
   for (const bill of oneLine) {
-    const title = billName(core, bill.id) ?? "";
+    const title = billNameOf(billOf(coreAPI(core), bill.id))?.title;
+    expect(title, where).toBeTruthy();
     expect(title, `${where}: ${bill.id}`).not.toMatch(/Budget Ordinance/);
     // Two bills of one body changing different lines read differently.
     const key = `${bill.bodyOfficeId}|${title}`;

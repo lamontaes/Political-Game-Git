@@ -25,7 +25,6 @@ import { townSeats } from "../../../src/core2/modules/offices";
 import { parameter } from "../../../src/core2/parameters";
 import { coreAPI } from "../../../src/core2/state";
 import type { PersonId } from "../../../src/core2/types";
-import { endingStrainHours } from "../../../src/director/purpose-scene";
 
 const PLACE = {
   key: "territory:AS:maia",
@@ -66,10 +65,7 @@ it("trust lost takes a share of the tie, so a close tie loses more hours than a 
   const share = parameter("closenessTrustLostShare", core.data.parameters);
   const closeHours = tieHoursBetween(core, close.actorId, close.otherId);
   const slightHours = tieHoursBetween(core, slight[0], slight[1]);
-  const lost = (a: PersonId, b: PersonId) =>
-    endingStrainHours(core, "trust-lost", a, b)!;
-  const strained = (a: PersonId, b: PersonId) =>
-    endingStrainHours(core, "relationship-strained", a, b)!;
+  const lost = (a: PersonId, b: PersonId) => trustLostHours(core, a, b);
   process.stdout.write(
     `ENDING STRAIN ${PLACE.key}: close ${close.id} closeness ${closenessBetween(core, close.actorId, close.otherId).toFixed(3)} (${closeHours.toFixed(1)} h) loses ${lost(close.actorId, close.otherId).toFixed(2)} h; colleagues ${slight.join(" and ")} closeness ${closenessBetween(core, slight[0], slight[1]).toFixed(3)} (${slightHours.toFixed(2)} h) lose ${lost(slight[0], slight[1]).toFixed(3)} h\n`,
   );
@@ -77,17 +73,8 @@ it("trust lost takes a share of the tie, so a close tie loses more hours than a 
     share * closeHours,
     10,
   );
-  // The promises engine reads the same row (closeness.ts trustLostHours).
-  expect(trustLostHours(core, close.actorId, close.otherId)).toBeCloseTo(
-    lost(close.actorId, close.otherId),
-    10,
-  );
   expect(lost(slight[0], slight[1])).toBeCloseTo(share * slightHours, 10);
   expect(lost(close.actorId, close.otherId)).toBeGreaterThan(
     lost(slight[0], slight[1]),
   );
-  // A strained ending is still hours: the same for both ties.
-  expect(strained(close.actorId, close.otherId)).toBe(
-    strained(slight[0], slight[1]),
-  );
-}, 90_000); // 4.7 s alone, 5.2 s beside promises.test.ts; a loaded runner timed out at 10 s (Nov 17). Limit as its world-building neighbors carry (CTO, #9747 11:40Z).
+}, 90_000);

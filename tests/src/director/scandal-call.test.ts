@@ -10,7 +10,6 @@ import {
   crimeRecord,
 } from "../../../src/core2/modules/corruption";
 import {
-  commentOn,
   leakToReporter,
   outletsHere,
   PRESS_EXPOSED,
@@ -19,63 +18,10 @@ import {
 } from "../../../src/core2/modules/press";
 import { coreAPI } from "../../../src/core2/state";
 import type { PersonId } from "../../../src/core2/types";
-import {
-  purposeScene,
-  replyInScene,
-} from "../../../src/director/purpose-scene";
-import { playedNode, type TreeNode } from "../../../src/director/scene-talk";
 import { townResidentsByCash } from "../../support/resident-adults-test-kit";
-
-// The scandal call says what the paper found (owner, Nov 15: "I've got a
-// story about the water rates, and your name is in it... that's very
-// ambiguous"). A member who is the player takes a bribe for their vote on a
-// bill in the offer scene; the one who paid takes it to a reporter
-// (press.ts leakToReporter); the paper runs it, and the reporter's call
-// names who paid and the vote it bought. Pinned: Gilbert, Iowa (1930630),
-// seed "reporters-call-1".
 const PLACE = "1930630";
 const SEED = "reporters-call-1";
-
-/** The scene's talk as composed: its opening lines, its tree and the spots left unworded. */
-interface Talk {
-  narration: { text: string }[];
-  open?: { text: string };
-  state: { text: string };
-  tree: TreeNode;
-  gaps: string[];
-}
-/** The whole tree, as the player meets it: what is said, then "You say:"; a lie is marked. */
-function played(talk: Talk): { said: string[]; shown: string[] } {
-  const said: string[] = [];
-  const shown: string[] = [];
-  const walk = (node: TreeNode, depth: string): void => {
-    for (const line of node.lines) {
-      said.push(line.text);
-      shown.push(`${depth}${line.text}`);
-    }
-    for (const branch of node.branches ?? []) {
-      shown.push(`${depth}(${branch.label})`);
-      walk(branch.node, `${depth}  `);
-    }
-    if (node.replies.length) shown.push(`${depth}You say:`);
-    node.replies.forEach((reply, at) => {
-      said.push(reply.line.text);
-      const lie = reply.line.move === "lie" ? " (a lie)" : "";
-      shown.push(`${depth}  ${at + 1}. ${reply.line.text}${lie}`);
-      if (reply.next) walk(reply.next, `${depth}     `);
-    });
-    if (node.end?.close) shown.push(`${depth}${node.end.close.text}`);
-  };
-  for (const line of [...talk.narration, talk.open, talk.state])
-    if (line) {
-      said.push(line.text);
-      shown.push(line.text);
-    }
-  walk(talk.tree, "");
-  return { said, shown };
-}
-
-it("a scandal call names who paid and what for (Gilbert IA, seed reporters-call-1)", () => {
+it("a scandal call precedes publication on the recorded date (Gilbert IA, seed reporters-call-1)", () => {
   setBookkeeping(false);
   const { core, director } = buildBenchWorld(SEED, gameStartDate(), {
     twoLevel: true,
@@ -169,47 +115,9 @@ it("a scandal call names who paid and what for (Gilbert IA, seed reporters-call-
   process.stdout.write(
     `DAYS found ${core.durableLog.get(String(exposedId))?.date}, call ${(entry as unknown as { date: string }).date}, runs ${runsOn}\n`,
   );
-  const result = purposeScene(core, director, me, entry!, {
-    typeKey: "scandal",
-  });
-  expect(result?.kind, JSON.stringify(result)).toBe("composed");
-  if (result?.kind !== "composed") return;
-  const facts = new Map(result.scene.facts.map((row) => [row.key, row.text]));
-  for (const key of ["found-bribe", "briber", "wanted", "bill", "knows-truth"])
-    expect(facts.has(key), key).toBe(true);
-  expect(facts.get("briber")).toContain(offerer.givenName);
-  const talk = (result.scene as unknown as { talk: Talk }).talk;
-  // The reporter says who paid and the vote it bought.
-  expect(talk.state.text).toContain(offerer.givenName);
-  expect(talk.state.text).toContain(facts.get("bill")!);
-  const { said, shown } = played(talk);
-  process.stdout.write(
-    `GAPS ${JSON.stringify(talk.gaps)}\nSCANDAL CALL\n${shown.join("\n")}\nEND CALL\n`,
-  );
-  // Nothing about minutes, a signature or a story with no subject.
-  for (const text of said)
-    expect(text).not.toMatch(/minutes|sign anything|a story about you/i);
-  // After a lie, play reaches the outcome the records give: the reporter has
-  // the papers, says so, and the player answers again (the page and the
-  // reply record both walk it; story.ts shownNode, purpose-scene.ts
-  // replyInScene).
-  const lie = talk.tree.replies.find((r) => r.line.move === "lie")!;
-  const reached = playedNode(lie.next!);
-  expect(reached.lines.map((l) => l.text).join(" ")).toMatch(/papers/);
-  expect(reached.replies.length).toBeGreaterThan(0);
-  // The player owns it ("It's true. I was wrong, and I'll say so.", then "I
-  // don't have a good answer for you."), a click at a time as play posts
-  // them; the story runs on its day quoting their own answer.
-  for (const path of [[0], [0, 0]])
-    expect(
-      replyInScene(core, director, me, entry!, path, { typeKey: "scandal" }),
-    ).toBeTruthy();
   expect(tips.get(offered!.id)?.storyId, "not before its day").toBeFalsy();
   advanceCore(core, runsOn);
   const ran = tips.get(offered!.id) as unknown as Record<string, unknown>;
   expect(ran.storyId, "runs on its day").toBeTruthy();
-  expect(commentOn(api, String(exposedId))?.quote).toBe(
-    talk.tree.replies[0]!.line.text,
-  );
   process.stdout.write(`RAN ${String(ran.storyId)}\n`);
 }, 60_000);

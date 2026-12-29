@@ -1,3 +1,5 @@
+import page from "../../data/english/pages/O100.json" with { type: "json" };
+import controls from "./data/controls.json" with { type: "json" };
 import { coreAPI } from "../core2/state";
 import { filingClerkFor } from "../core2/modules/campaigns";
 import { workSpansOf } from "../director/shift";
@@ -8,6 +10,7 @@ import {
   filingPartyFor,
   filingSideFor,
   playerContests,
+  playerFilingBar,
 } from "../core2/modules/elections";
 import { fileForOffice } from "./government";
 import { hasBackdrop } from "./backdrop-places";
@@ -110,4 +113,75 @@ export function counterOpening(
     if (starts.length) return { date, minuteOfDay: Math.min(...starts) };
   }
   return null;
+}
+
+// Only the fixed lines of the quiet counter, with the selected office filled in.
+function passage(at: number, title: string) {
+  type Line = {
+    at: number;
+    bits: { say?: string; note?: string; blank?: string }[];
+  };
+  const parts: {
+    talks: { opens: Line[]; picks: (Line & { then: Line[] })[] }[];
+  }[] = page.parts;
+  for (const part of parts)
+    for (const talk of part.talks) {
+      const line = [
+        ...talk.opens,
+        ...talk.picks,
+        ...talk.picks.flatMap((p) => p.then),
+      ].find((r) => r.at === at);
+      if (line)
+        return line.bits
+          .map((bit) => {
+            if ("say" in bit) return bit.say;
+            if ("note" in bit) return bit.note;
+            if ("blank" in bit && bit.blank === "the office") return title;
+            throw Error("Unknown O100 field at " + at);
+          })
+          .join("")
+          .replace(/^"|"$/g, "");
+    }
+  throw Error("Missing O100 line " + at);
+}
+
+export function counterVisit(core: CoreState, id: string, filedWith: string) {
+  const api = coreAPI(core);
+  const contest = playerContests(api).find((c) => c.id === id);
+  const party = filingPartyFor(api);
+  const bar = playerFilingBar(api, id, undefined, false, true, party);
+  if (
+    bar ||
+    !contest ||
+    filingOfficeFor(api, id, filingSideFor(api, contest, party)).filedWith !==
+      filedWith
+  )
+    return {
+      refusal:
+        (controls.localRaces.refusal as Record<string, string>)[
+          bar ?? "not-your-office"
+        ] ?? controls.localRaces.refusal["not-your-office"],
+    };
+  const clerk = filingClerkFor(api, id);
+  const person = clerk && core.people.get(clerk.personId);
+  const line = (at: number) => passage(at, contest.title);
+  return {
+    party,
+    title: contest.title,
+    hand: line(18),
+    clerk:
+      person && clerk
+        ? {
+            id: clerk.personId,
+            name: person.givenName + " " + person.familyName,
+            title: clerk.title,
+            hello: line(9),
+            ask: line(10),
+            papers: line(11),
+            yes: line(12),
+            look: line(19),
+            accepted: line(138),
+          }
+        : null,
+  };
 }

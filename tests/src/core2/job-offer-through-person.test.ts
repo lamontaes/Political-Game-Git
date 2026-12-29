@@ -1,13 +1,4 @@
-/**
- * A job offer comes through a person and a scene or not at all (owner,
- * Oct 27). Played in the bench world in a place drawn from all 56 (up to
- * eight draws; GOLDEN_PATH_SEED pins the seed): the player is out of work by
- * the jobs engine's own path, and the first employer that picks them makes the
- * offer through a full person who works there (`offeredBy`). The offer is a
- * `job-offered` record, not a clock stop; the director stages it as a call
- * from that person, who says the job and the pay from the record; the
- * player's yes, said in the scene (`replyInScene`), is what hires them.
- */
+/** The current job offer keeps the person, position and wage and can be accepted once. */
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
@@ -24,17 +15,13 @@ import {
   type JobOfferRow,
 } from "../../../src/core2/modules/jobs";
 import { earliestModuleStopsV1 } from "../../../src/core2/player-stops-v1";
-import {
-  purposeScene,
-  replyInScene,
-} from "../../../src/director/purpose-scene";
-import { dollars } from "../../../src/english/bill-sections";
+import { jobOffersView, answerJobOfferAs } from "../../../src/bench/openings";
 import { coreAPI } from "../../../src/core2/state";
 import type { PersonId } from "../../../src/core2/types";
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(10).toString("hex");
 
-it("an employer's offer reaches the player through a person who works there, in a scene, and a yes hires them", () => {
+it("an employer's offer reaches the player through a person who works there, and accepting it hires them once", () => {
   setBookkeeping(false);
   const tried: string[] = [];
   for (let draw = 0; draw < 8; draw += 1) {
@@ -126,44 +113,27 @@ it("an employer's offer reaches the player through a person who works there, in 
     process.stdout.write(
       `job-offer-through-person: scheduled ${entry!.momentId}\n`,
     );
-    // The call composes: the caller says the job and the pay from the
-    // offer record, and the player has four different answers.
-    const composed = purposeScene(core, director, me, entry!, {
-      typeKey: "job-offer",
+    const offers = jobOffersView(core, me).filter((o) => o.offerId === offerId);
+    expect(offers, where).toHaveLength(1);
+    expect(offers[0], where).toMatchObject({
+      title: facts.title,
+      hourlyMinor: Number(facts.hourlyMinor),
+      from: { personId: offeredBy },
+      deadline: row.deadline,
     });
-    expect(composed?.kind, `${where}: ${JSON.stringify(composed)}`).toBe(
-      "composed",
-    );
-    if (composed?.kind !== "composed") return;
-    const { talk } = composed.scene;
-    expect(talk.narration.length, where).toBeGreaterThan(0);
-    const offer = talk.state.text;
-    const title = String(facts.title).toLowerCase();
-    expect(offer.toLowerCase(), `${where}: ${offer}`).toContain(title);
-    expect(offer, `${where}: ${offer}`).toContain(
-      dollars(Number(facts.hourlyMinor)),
-    );
-    const moves = talk.tree.replies.map((reply) => reply.line.move);
-    expect(new Set(moves).size, `${where}: ${moves.join(", ")}`).toBe(
-      moves.length,
-    );
-    process.stdout.write(
-      `job-offer-through-person: ${talk.narration.map((line) => line.text).join(" ")} / ${offer} / ${talk.tree.replies.map((reply) => `[${reply.line.move}] ${reply.line.text}`).join(" ")}\n`,
-    );
-    // The player's yes, said in the scene.
-    const yes = moves.indexOf("agree");
-    expect(yes, `${where}: ${moves.join(", ")}`).toBeGreaterThanOrEqual(0);
-    const replyId = replyInScene(core, director, me, entry!, [yes], {
-      typeKey: "job-offer",
+    expect(answerJobOfferAs(core, me, offerId, true), where).toEqual({
+      hired: true,
     });
-    expect(replyId, where).toBeTruthy();
+    expect(() => answerJobOfferAs(core, me, offerId, true)).toThrow(
+      "That offer is not open.",
+    );
     const hired = core.jobs.get(core.people.get(me)!.jobId ?? "");
     expect(hired?.organizationId, `${where}: hired by ${org}`).toBe(org);
     expect(
       (jobs.table("offers").get(offerId) as unknown as JobOfferRow).status,
     ).toBe("accepted");
     process.stdout.write(
-      `job-offer-through-person: ${replyId} -> job ${hired!.id} at ${org}\n`,
+      `job-offer-through-person: ${offerId} -> job ${hired!.id} at ${org}\n`,
     );
     return;
   }

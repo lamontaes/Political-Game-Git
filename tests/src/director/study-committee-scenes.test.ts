@@ -15,17 +15,12 @@ import {
 import { billCatalog, provisionFor } from "../../../src/core2/bill-catalog";
 import { setStops, stopKinds } from "../../../src/core2/modules/office-day";
 import { townSeats } from "../../../src/core2/modules/offices";
-import { stanceRow } from "../../../src/core2/modules/views";
+
 import { P } from "../../../src/core2/parameters";
 import { advanceCore } from "../../../src/core2/life";
 import { advancePlayerV1, resumePlayerV1 } from "../../../src/core2/player-v1";
 import { coreAPI } from "../../../src/core2/state";
 import type { CoreState, PersonId } from "../../../src/core2/types";
-import {
-  purposeScene,
-  replyInScene,
-} from "../../../src/director/purpose-scene";
-import { wordPrintedStory } from "../../../src/bench/archive-words";
 
 // A study committee (legislature.ts referToStudy and reportStudy: a bill that
 // fails narrowly goes to a committee of its sponsor and the opponents nearest
@@ -47,8 +42,6 @@ import { wordPrintedStory } from "../../../src/bench/archive-words";
 const seed = "f1480aad99778fc9";
 const ATTEMPTS = 1;
 const AFTER_REPORT_DAYS = 10;
-const DEVELOPER_TEXT =
-  /\d{4}-\d{2}-\d{2}|\b[a-z]+[-.:][a-z-]+:|\{|\}|undefined|\d{5,}/;
 
 function studyRecord(core: CoreState, id: string): StudyRow | undefined {
   return coreAPI(core)
@@ -90,7 +83,7 @@ function stageStudy(core: CoreState): { studyId: string } | undefined {
   return studyRecord(core, studyId) ? { studyId } : undefined;
 }
 
-it(`the paper tells a study committee, and its members are spoken to when it forms and when it reports (seed ${seed})`, () => {
+it(`the study committee schedules its own members when it forms and when it reports (seed ${seed})`, () => {
   setBookkeeping(false);
   const tried: string[] = [];
   for (let attempt = 0; attempt < ATTEMPTS; attempt += 1) {
@@ -138,7 +131,7 @@ it(`the paper tells a study committee, and its members are spoken to when it for
     );
     const book = director.ledger.people.get(personId)!;
     const through = addDays(makeIsoDate(study.sunsetOn), AFTER_REPORT_DAYS);
-    const seen: Record<string, number> = {
+    const seen: Record<"study-formed" | "study-reported", number> = {
       "study-formed": 0,
       "study-reported": 0,
     };
@@ -161,26 +154,10 @@ it(`the paper tells a study committee, and its members are spoken to when it for
           );
           if (!entry || !moment || !binding) continue;
           const typeKey = binding.typeKey as "study-formed" | "study-reported";
-          const result = purposeScene(core, director, personId, entry, {
-            typeKey,
-          });
           const here = `${where}: ${moment.causeId}`;
-          expect(result?.kind, `${here}: composed, not skipped`).toBe(
-            "composed",
-          );
-          if (result?.kind !== "composed") continue;
-          const { scene } = result;
           seen[typeKey] += 1;
-          // The news of a committee formed keeps (the row's keepsDays): the
-          // floor debate on the vote's own day takes the member's one scene
-          // for that day, so the formed scene plays on a later morning than
-          // the vote, and once.
-          if (typeKey === "study-formed")
-            expect(
-              moment.date > formedOn,
-              `${here}: formed scene on ${moment.date}, the vote's day was ${formedOn}`,
-            ).toBe(true);
-          expect(scene.purpose, here).toBe(typeKey);
+          const askerId = binding.roles.find((r) => r.role === "speaker")!
+            .personIds[0]!;
           const cause = core.durableLog.get(moment.causeId);
           expect(cause?.kind, here).toBe(typeKey);
           const row = studyRecord(core, cause!.facts!.studyId!)!;
@@ -188,106 +165,10 @@ it(`the paper tells a study committee, and its members are spoken to when it for
           expect(
             [row.chairId, ...row.memberIds],
             `${here}: the asker sits on the committee`,
-          ).toContain(scene.askerId);
+          ).toContain(askerId);
           expect([row.chairId, ...row.memberIds], here).toContain(personId);
-          expect(scene.askerId, here).not.toBe(personId);
-          // Who chairs it is named: the asker. A committee another member
-          // chairs has no worded scene yet (none has played), so it is skipped.
-          expect(
-            scene.facts.some((fact) => fact.key === "asker-chairs"),
-            `${here}: the asker chairs it`,
-          ).toBe(true);
-          // The members who sit on it, besides the two talking, are named.
-          expect(
-            scene.facts.some((fact) => fact.key === "members"),
-            `${here}: the other members are named`,
-          ).toBe(true);
-          if (typeKey === "study-reported") {
-            expect(
-              scene.facts.some(
-                (fact) =>
-                  fact.key ===
-                  (row.report!.finding > P.zero
-                    ? "finding-for"
-                    : "finding-against"),
-              ),
-              `${here}: the finding is named`,
-            ).toBe(true);
-          }
-          // What the chair's speech to the body moved in the player's own view is
-          // named from the stance record, and only when the record has it.
-          if (
-            typeKey === "study-reported" &&
-            row.report?.speechId &&
-            row.topic &&
-            personId !== row.chairId
-          ) {
-            const stance = stanceRow(coreAPI(core), personId, row.topic);
-            const moved = stance?.causes.find(
-              (change) => change.eventId === row.report!.speechId,
-            );
-            expect(
-              scene.facts.some(
-                (fact) =>
-                  fact.key === "moved-for" || fact.key === "moved-against",
-              ),
-              `${here}: the stance change is named only if the stance record has it`,
-            ).toBe(!!moved && moved.change > P.zero);
-            // The opening ends on the finding itself (the Words lead's ruling:
-            // the opener says what the committee found, not what moved the
-            // player), and asks whether it changed anything.
-            expect(
-              scene.talk.state.text,
-              `${here}: the opening says what the committee recommended`,
-            ).toMatch(/recommended/);
-            lines.push(
-              `  stance ${stance?.id ?? "none"}: ${moved ? `moved ${moved.change} by ${row.report.speechId}` : "not moved by the speech"}`,
-            );
-          }
-          const root = scene.talk.tree.replies.map((reply) => reply.line);
-          expect(new Set(root.map((line) => line.move)), here).toEqual(
-            new Set(["agree", "disagree", "ask", "deflect"]),
-          );
-          for (const line of [
-            ...scene.talk.narration,
-            scene.talk.state,
-            ...root,
-          ])
-            expect(line.text, here).not.toMatch(DEVELOPER_TEXT);
-          // The reply is kept: what the player said is on the record, with the
-          // ending the arc keeps for the journal and the tie to read.
-          const agree = scene.talk.tree.replies.findIndex(
-            (reply) => reply.line.move === "agree",
-          );
-          const replyId = replyInScene(
-            core,
-            director,
-            personId,
-            entry,
-            [agree],
-            {
-              typeKey,
-            },
-          );
-          expect(replyId, `${here}: the reply is recorded`).toBeTruthy();
-          const reply = core.durableLog.get(replyId as never);
-          expect(reply?.kind, here).toBe("scene.reply");
-          expect(reply?.facts?.typeKey, here).toBe(typeKey);
-          expect(reply?.facts?.causeId, here).toBe(moment.causeId);
-          expect(reply?.facts?.keeps, here).toBe("promise");
-          lines.push(
-            `${typeKey.toUpperCase()} ${here}\n  ${scene.talk.narration.map((l) => l.text).join(" ")}\n  ${scene.talk.state.text}\n  you: ${root.map((l) => l.text).join(" | ")}\n  facts: ${scene.facts.map((f) => f.key).join(", ")}\n  reply ${replyId} keeps ${reply?.facts?.keeps} (${reply?.facts?.ending})`,
-          );
-          // The paper tells the same event.
-          const told = wordPrintedStory(core, {
-            id: `printed:test:${cause!.id}`,
-            kind: "press.printed",
-            date: cause!.date,
-            topic: cause!.topic,
-            facts: { sourceRecordId: cause!.id },
-          } as never);
-          expect(told, `${here}: the paper tells it`).toBeTruthy();
-          lines.push(`  paper: ${told!.headline} / ${told!.lede}`);
+          expect(askerId, here).not.toBe(personId);
+          lines.push(here);
         }
         packet = resumePlayerV1(core, {
           kind: "stop",

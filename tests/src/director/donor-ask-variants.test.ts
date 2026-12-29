@@ -32,7 +32,6 @@ import { applyCoreEvent } from "../../../src/core2/state";
 import { closenessBetween } from "../../../src/core2/closeness";
 import { chooseVariant } from "../../../src/director/arc-variant";
 import variantFile from "../../../src/director/data/arc-variants.json" with { type: "json" };
-import { purposeScene } from "../../../src/director/purpose-scene";
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(20).toString("hex");
 const ATTEMPTS = 32;
@@ -176,21 +175,22 @@ it(`a donor's ask plays the variant its records give (seed ${seed})`, () => {
       const entry = book.schedule.find(
         (row) => book.momentsById.get(row.momentId)?.causeId === gift.id,
       )!;
-      const result = purposeScene(
-        core,
-        director,
-        candidate.id as PersonId,
-        entry,
-      );
-      expect(result?.kind, here).toBe("composed");
-      if (result?.kind !== "composed") continue;
-      const chosen = result.scene.variant;
+      expect(
+        entry.bindings.some((b) => b.typeKey === family),
+        here,
+      ).toBe(true);
+      const chosen = chooseVariant(core, {
+        family,
+        askerId: gift.facts!.donorId as PersonId,
+        askedId: candidate.id as PersonId,
+        cause: { id: gift.id, date: gift.date, facts: gift.facts! },
+      });
       expect(chosen, `${here}: no variant`).toBeTruthy();
       // The scene plays the variant with the highest score, and the gift's
       // own record is among the records its reads came from.
       expect(chosen!.scores[0]!.variant, here).toBe(chosen!.variant);
       expect(chosen!.recordIds, here).toContain(gift.id);
-      expect(result.scene.talk.purpose, here).toBe(chosen!.purpose);
+      expect(chosen!.purpose, here).toBeTruthy();
       seen.set(gift.id, chosen!.variant);
     }
     const asked = candidate.id as PersonId;

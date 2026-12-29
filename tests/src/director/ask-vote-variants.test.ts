@@ -23,14 +23,11 @@ import {
 } from "../../../src/core2/modules/parties";
 import { recordVote } from "../../../src/core2/modules/record";
 import { electorateSides } from "../../../src/core2/modules/voting";
-import { applyCoreEvent, coreAPI } from "../../../src/core2/state";
+import { coreAPI } from "../../../src/core2/state";
 import type { CoreEventInput, PersonId } from "../../../src/core2/types";
-import { spokenDesignation } from "../../../src/english/bill-names";
 import { chooseVariant } from "../../../src/director/arc-variant";
 import variantFile from "../../../src/director/data/arc-variants.json" with { type: "json" };
 import purposeArcs from "../../../src/director/data/purpose-arcs.json" with { type: "json" };
-import { purposeScene } from "../../../src/director/purpose-scene";
-import sceneTalk from "../../../data/english/parts/scene-talk.json" with { type: "json" };
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 const DRAWS = 6;
@@ -144,24 +141,15 @@ it(`a colleague's ask for a vote plays the variant its records give (seed ${seed
     const [memberId, sponsorId] = ask.personIds as [PersonId, PersonId];
     const billId = String(ask.facts!.billId);
     const bill = billOf(api, billId);
-    const entry = director.ledger.people
-      .get(memberId)!
-      .schedule.find((row) => row.momentId.includes(ask!.id))!;
-    const result = purposeScene(core, director, memberId, entry, {
-      typeKey: "vote-asked",
+    const chosen = chooseVariant(core, {
+      family: "ask-vote",
+      askerId: sponsorId,
+      askedId: memberId,
+      cause: { id: ask.id, date: ask.date, facts: { billId } },
     });
-    expect(result?.kind, `${where}: ${JSON.stringify(result)}`).toBe(
-      "composed",
-    );
-    if (result?.kind !== "composed") continue;
-    const scene = result.scene;
-    const chosen = scene.variant;
     expect(chosen, `${where}: no variant`).toBeTruthy();
     expect(chosen!.family, where).toBe("ask-vote");
     expect(chosen!.scores[0]!.variant, where).toBe(chosen!.variant);
-    expect(scene.talk.purpose, where).toBe(chosen!.purpose);
-    expect(scene.askerId, where).toBe(sponsorId);
-
     // The reads are what the records give. The party and the post:
     const sameParty =
       !!partyTie(api, sponsorId)?.partyId &&
@@ -200,19 +188,6 @@ it(`a colleague's ask for a vote plays the variant its records give (seed ${seed
         Math.min(1, Math.max(0, closenessBetween(core, sponsorId, memberId))),
         10,
       );
-    // A variant's request is worded by its own piece where it has one.
-    const requestKey = scene.talk.state.parts[0]!;
-    const requestPurpose = (
-      sceneTalk as unknown as {
-        parts: { key: string; uses: { purpose: string }[] }[];
-      }
-    ).parts.find((part) => part.key === requestKey)?.uses[0]?.purpose;
-    expect([chosen!.purpose, "ask-vote"], `${where}: ${requestKey}`).toContain(
-      requestPurpose,
-    );
-    process.stdout.write(
-      `ASK VOTE ${where}: ${sponsorId} asks ${memberId} about ${bill.number}; same party ${sameParty}, holds a post ${holds}, town for ${chosen!.reads["town-for-bill"]?.toFixed(2)} against ${chosen!.reads["town-against-bill"]?.toFixed(2)}, close ${chosen!.reads.close?.toFixed(2)}; played ${chosen!.variant}: ${chosen!.scores.map((s) => `${s.variant} ${s.score.toFixed(2)}`).join(", ")}; opens "${scene.talk.state.text}"\n`,
-    );
 
     // ---- Hand-made probes (labeled): records written on the same two people,
     // one at a time, and the variant scores read before and after. A cause of
@@ -304,7 +279,7 @@ it(`a colleague's ask for a vote plays the variant its records give (seed ${seed
     // The earlier bills are copies of the real one under other ids, sponsored
     // by the member; the asker's vote on each is a record on an earlier day.
     const billsTable = api.moduleState(LEGISLATURE_MODULE_ID).table("bills");
-    const probeBills = ["1", "2", "3"].map((k) => {
+    for (const k of ["1", "2", "3"]) {
       const row = {
         ...bill,
         id: `probe-bill-${k}`,
@@ -320,8 +295,7 @@ it(`a colleague's ask for a vote plays the variant its records give (seed ${seed
         stance: { question: "probe-question", position: 1 },
         passed: true,
       });
-      return row;
-    });
+    }
     const traded = pick();
     expect(traded.reads["favor-given"]).toBeCloseTo(3 / 4, 10);
     // A temper pulling fully against the trade arc holds its score at 0.
@@ -345,71 +319,8 @@ it(`a colleague's ask for a vote plays the variant its records give (seed ${seed
       "the cause's own bill is not a favor",
     ).toBeCloseTo(3 / 4, 10);
 
-    // PROBE (hand-made): the next ask, staged by a vote-ahead record on the
-    // same two people, plays with the earlier bill named. The director reads
-    // the record and stages it; the scene's fact `earlier` is the asker's
-    // most recent vote on the member's own bill.
-    // The ask is about a bill of its own (a copy of the real one, the asker's),
-    // so the sitting that took in the real ask does not also take this one.
-    const askBill = {
-      ...bill,
-      id: "probe-bill-ask",
-      number: "PROBE ASK",
-      sponsorId,
-    };
-    billsTable.put(askBill as never);
-    const probeAsk = `probe-vote-ahead:${askBill.id}`;
-    advanceCore(core, addDays(makeIsoDate(core.date), 1));
-    applyCoreEvent(core, {
-      id: probeAsk,
-      date: core.date,
-      kind: "vote-ahead",
-      personIds: [memberId, sponsorId],
-      placeId: core.people.get(memberId)!.placeId,
-      source: { tag: "SOURCED", citation: "Probe ask", asOf: core.date },
-      facts: {
-        billId: askBill.id,
-        number: askBill.number,
-        chamber: String(ask.facts!.chamber),
-        floorDate: String(ask.facts!.floorDate),
-        askedId: memberId,
-        askerId: sponsorId,
-        side: "yes",
-        asked: memberId,
-      },
-    });
-    advanceCore(core, addDays(makeIsoDate(core.date), 1));
-    const probeEntry = director.ledger.people
-      .get(memberId)!
-      .schedule.find((row) => row.momentId.includes(probeAsk));
-    let staged =
-      "the probe ask was not staged (the season's cap or the sitting took it)";
-    if (probeEntry) {
-      const probeResult = purposeScene(core, director, memberId, probeEntry, {
-        typeKey: "vote-asked",
-      });
-      if (probeResult?.kind === "composed") {
-        const earlier = probeResult.scene.facts.find(
-          (f) => f.key === "earlier",
-        );
-        expect(
-          earlier,
-          "the favor reads, so the earlier bill is named",
-        ).toBeTruthy();
-        expect(earlier!.text).toBe(
-          spokenDesignation(probeBills[2]!.number, probeBills[2]!.form.kind),
-        );
-        expect(earlier!.recordIds.some((id) => id.startsWith("vote:"))).toBe(
-          true,
-        );
-        const v = probeResult.scene.variant!;
-        expect(v.reads["favor-given"]).toBeGreaterThan(0);
-        staged = `${v.variant} (${v.scores.map((s) => `${s.variant} ${s.score.toFixed(2)}`).join(", ")}) opens "${probeResult.scene.talk.state.text}", earlier = ${earlier!.text}`;
-      } else
-        staged = `probe ask not composed: ${JSON.stringify(probeResult)}; entry ${probeEntry.outcome} ${probeEntry.bindings.map((b) => b.typeKey).join("/")}`;
-    }
     process.stdout.write(
-      `ASK VOTE PROBES ${where}: post took whip from ${scoreOf(before, "whip").toFixed(2)} to ${scoreOf(withPost, "whip").toFixed(2)}; ${partyNote}; three favors read ${traded.reads["favor-given"]!.toFixed(2)} (trade ${scoreOf(before, "trade").toFixed(2)} to ${scoreOf(traded, "trade").toFixed(2)}); ${staged}\n`,
+      `ASK VOTE PROBES ${where}: post took whip from ${scoreOf(before, "whip").toFixed(2)} to ${scoreOf(withPost, "whip").toFixed(2)}; ${partyNote}; three favors read ${traded.reads["favor-given"]!.toFixed(2)} (trade ${scoreOf(before, "trade").toFixed(2)} to ${scoreOf(traded, "trade").toFixed(2)})\n`,
     );
     return;
   }

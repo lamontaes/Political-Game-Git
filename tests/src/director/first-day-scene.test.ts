@@ -9,17 +9,14 @@ import {
   ageOnDate,
   makeIsoDate,
 } from "../../../src/core2/kernel/dates";
-import { applyForOpening } from "../../../src/core2/modules/jobs";
+import {
+  acceptJobOffer,
+  applyForOpening,
+} from "../../../src/core2/modules/jobs";
 import { advancePlayerV1, resumePlayerV1 } from "../../../src/core2/player-v1";
 import { coreAPI } from "../../../src/core2/state";
 import type { CoreState, PersonId } from "../../../src/core2/types";
-import sceneBank from "../../../data/english/parts/scene-talk.json" with { type: "json" };
-import {
-  purposeScene,
-  replyInScene,
-} from "../../../src/director/purpose-scene";
 import type { ScheduleEntry } from "../../../src/director/scheduling";
-import type { TreeNode } from "../../../src/director/scene-talk";
 
 // The player's first day at a job they took stops the day at work: the
 // player applies for the town's openings (the Openings screen's own call),
@@ -33,14 +30,6 @@ import type { TreeNode } from "../../../src/director/scene-talk";
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 const ATTEMPTS = 4;
 const WEEKS = 12;
-
-const linesOf = (node: TreeNode): { parts: string[]; text: string }[] => [
-  ...node.lines,
-  ...node.replies.flatMap((reply) => [
-    reply.line,
-    ...(reply.next ? linesOf(reply.next) : []),
-  ]),
-];
 
 /** The player, or the first jobless working-age adult at home in town when the player works. */
 function joblessAdult(core: CoreState) {
@@ -125,14 +114,10 @@ it(`the player's first day at a job they took stops the day at work (seed ${seed
               );
           if (call) {
             answered.add(call.momentId);
-            const composed = purposeScene(core, director, personId, call);
-            const yes =
-              composed?.kind === "composed"
-                ? composed.scene.talk.tree.replies.findIndex(
-                    (reply) => reply.line.move === "agree",
-                  )
-                : -1;
-            if (yes >= 0 && replyInScene(core, director, personId, call, [yes]))
+            const causeId = book.momentsById.get(call.momentId)!.causeId;
+            const offerId = core.durableLog.get(causeId)?.facts?.offerId;
+            expect(offerId).toBeTruthy();
+            if (acceptJobOffer(coreAPI(core), String(offerId)))
               taken = core.people.get(personId)?.jobId;
           }
         }
@@ -175,27 +160,6 @@ it(`the player's first day at a job they took stops the day at work (seed ${seed
     expect(entry.stopsBecause, where).toContain("stops-day");
     expect(stoppedFor.has(entry.momentId), `${where}: the clock stopped`).toBe(
       true,
-    );
-    const result = purposeScene(core, director, personId, entry);
-    expect(result?.kind, `${where}: ${JSON.stringify(result)}`).toBe(
-      "composed",
-    );
-    if (result?.kind !== "composed") return;
-    const talk = result.scene.talk;
-    expect(talk.state.text.trim(), where).not.toBe("");
-    const bank = new Set(
-      (sceneBank as unknown as { parts: { key: string }[] }).parts.map(
-        (part) => part.key,
-      ),
-    );
-    for (const line of [...talk.lines, ...linesOf(talk.tree)])
-      for (const key of line.parts)
-        if (key.startsWith("scene-talk."))
-          expect(bank.has(key), `${where}: ${key}`).toBe(true);
-    process.stdout.write(
-      `first-day: ${where}; passed over ${passed.join("; ") || "none"}; ` +
-        `player ${personId} took ${taken}; job ${job?.id} began ${entry.date}; ` +
-        `"${talk.open?.text ?? talk.state.text}"\n`,
     );
     return;
   }

@@ -6,22 +6,14 @@ import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import {
-  filingOfficeFor,
+  checkEligibility,
+  filingDeadlineFor,
   playerContests,
 } from "../../../src/core2/modules/elections";
 import { filingClerkFor } from "../../../src/core2/modules/filing-clerk";
 import { coreAPI } from "../../../src/core2/state";
-import { pickContest } from "../../../src/director/filing-visit";
-import { openBenchFilingVisit } from "../../../src/bench/filing";
 import { buildBenchWorld } from "../../../src/bench/world";
 
-/**
- * The clerk says which side of the filing window today is on: the check
- * carries `window` ("before-open" or "after-close"), the visit passes it as a
- * fact, and the refusal's line says "hasn't opened" or "closed". The check is
- * a fixture on a drawn place's real contest; the engine's own check is the
- * elections tests'.
- */
 it(
   "a refusal for the filing window says which side of it today is on",
   { timeout: 300_000 },
@@ -45,32 +37,30 @@ it(
       advanceCore(core, addDays(makeIsoDate(core.date), 7));
     const row = playerContests(api).find((c) => filingClerkFor(api, c.id));
     expect(row, `${place.name}: a race with a clerk`).toBeTruthy();
-    const terms = filingOfficeFor(api, row!.id);
-    const said: Record<string, string> = {};
-    for (const window of ["before-open", "after-close"] as const) {
-      const opened = openBenchFilingVisit(
-        core,
-        playerId!,
-        terms.filedWith,
-        600,
-      );
-      const visit = pickContest(core, opened.visit, row!.id, terms, [
-        {
-          rule: "filing-deadline",
-          met: false,
-          required: core.date,
-          actual: core.date,
-          source: "fixture",
-          window,
-        },
-      ]);
-      said[window] = visit.lines.map((line) => line.text).join(" ");
+    const race = row!;
+    const deadline = filingDeadlineFor(api, race);
+    const original = core.date;
+    // Read the live eligibility rule on either side of the same filing window.
+    const opens = race.filingOpens ?? addDays(makeIsoDate(deadline), -1);
+    const oldOpen = race.filingOpens;
+    try {
+      Object.assign(race, { filingOpens: opens });
+      for (const [date, window] of [
+        [addDays(makeIsoDate(opens), -1), "before-open"],
+        [opens, undefined],
+        [deadline, undefined],
+        [addDays(makeIsoDate(deadline), 1), "after-close"],
+      ] as const) {
+        core.date = makeIsoDate(date);
+        const rule = checkEligibility(api, playerId!, race.id).find(
+          (c) => c.rule === "filing-deadline",
+        );
+        expect(rule?.window, place.name).toBe(window);
+        expect(rule?.met, place.name).toBe(window === undefined);
+      }
+    } finally {
+      core.date = original;
+      Object.assign(race, { filingOpens: oldOpen });
     }
-    expect(said["before-open"], place.name).toMatch(
-      /hasn't opened|too early|isn't open/i,
-    );
-    expect(said["after-close"], place.name).toMatch(
-      /closed|ended|stopped taking/i,
-    );
   },
 );

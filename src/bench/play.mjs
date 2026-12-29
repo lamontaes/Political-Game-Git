@@ -1112,6 +1112,23 @@ async function playOn(path, press) {
       if (!(await resyncOpenStop())) await refresh();
       return;
     }
+    // Casting or leaving settles the election morning. A calendar jump
+    // to that morning is already complete. Only continue toward a later date.
+    if (new URLSearchParams(path.split("?")[1]).get("mode") === "calendar") {
+      const held = (await api("/api/title")).life?.packet;
+      const target = result.through;
+      if (
+        held &&
+        (held.kind === "stop" ||
+          held.at.date > target.date ||
+          (held.at.date === target.date &&
+            held.at.minuteOfDay >= target.minuteOfDay))
+      ) {
+        renderPacket(held);
+        await refresh();
+        return present(held, press);
+      }
+    }
     return playOn(path, press);
   }
   await refresh();
@@ -2189,6 +2206,7 @@ function showCampaignTalk(turn) {
     showTalk(false);
     setWho(null, null);
 
+    if (turn.door) return renderScene();
     drawHere(scene, (person) => talkTo(person.personId));
   };
   if (turn.speech) {
@@ -2344,30 +2362,137 @@ $("talk-leave").addEventListener("click", () =>
   }),
 );
 
-// ---- The filing office (step 3): the papers go in and Your campaign opens on the race ----
+// Travel names the office first. Use the same grouped races as Elections.
+async function visitCounter(office) {
+  const ballot = await api("/api/government/local-races");
+  const choices = ballot.races.filter(
+    (r) => office.offices.has(r.filedWith) && r.playerMayFile && !r.cannotFile,
+  );
+  if (!choices.length) return openSheet("campaigns");
+  const choose = (r) => openFiling(r.filedWith, r.contestId);
+  if (choices.length === 1) return choose(choices[0]);
+  closeSheet();
+  renderTalk(undefined);
+  drawHere();
+  setBackdrop({ url: office.presentation.imageUrl });
+  showTalk(true);
+  setScales({ available: false });
+  setWho(null, office.name);
+  onContinue = undefined;
+  exchange = {
+    leave: async () => {
+      renderTalk(undefined);
+      setWho(null, null);
+      await refresh();
+    },
+  };
+  fillTalk({
+    lines: [talkLine({ text: controls.localRaces.fileForIt })],
+    replies: replies(
+      choices.map((r) => ({ ...r, text: r.title })),
+      (r) => talkPress(() => choose(r)),
+    ),
+  });
+  $("talk-silent").hidden = true;
+}
+
 async function openFiling(filedWith, contestId) {
   closeSheet();
   renderTalk(undefined);
-  const filed = await post(
-    `/api/filing/file?${new URLSearchParams({ filedWith, contestId })}`,
-  );
-  if (filed.packet) {
-    me.names = { ...me.names, ...filed.names };
-    renderPacket(filed.packet);
-  }
-  // A closed office takes the papers at its next opening. Something that came up
-  // on the way is lived first, and the papers wait.
-  if (filed.waiting) {
-    const moment = storyStop(filed.packet);
+  const query = new URLSearchParams({ filedWith, contestId });
+  const act = (action) => post("/api/filing/" + action + "?" + query);
+  const visit = await act("open");
+  const update = (value) => {
+    if (value.packet) {
+      me.names = { ...me.names, ...value.names };
+      renderPacket(value.packet);
+    }
+  };
+  update(visit);
+  if (visit.waiting) {
+    const moment = storyStop(visit.packet);
     if (moment) await showStory(moment.recordId);
     return;
   }
-  await refresh();
-  const held = unseenScene(filed.packet);
-  if (held) return showStory(held);
-  if (filed.result.filing) return backToCampaign(filed.result.filing.id);
-  electionsFocus = contestId;
-  await openSheet("campaigns");
+  const finish = async (filed) => {
+    onContinue = undefined;
+    renderTalk(undefined);
+    setWho(null, null);
+    await refresh();
+    const held = unseenScene(filed?.packet ?? visit.packet);
+    if (held) return showStory(held);
+    if (filed?.result?.filing) return backToCampaign(filed.result.filing.id);
+  };
+  const clerk = visit.clerk;
+  drawHere();
+  setBackdrop(await api("/api/goto/counter-picture?" + query));
+  showTalk(true);
+  setScales({ available: false });
+  setWho(clerk?.id, clerk ? clerk.name + " · " + clerk.title : filedWith);
+  onContinue = undefined;
+  const say = (text) => ({ text, speakerId: clerk?.id });
+  const mine = (text) => ({ text, speakerId: me.id });
+  const done = (rows, filed) => {
+    exchange = undefined;
+    fillTalk({ lines: spokenLines(rows), replies: [] });
+    onContinue = () => finish(filed);
+  };
+  if (visit.refusal) return done([{ text: visit.refusal, told: true }]);
+  exchange = {
+    leave: async () => {
+      await act("leave");
+      await finish();
+    },
+  };
+  const prompt = (rows, text, press) => {
+    fillTalk({
+      lines: spokenLines(rows),
+      replies: replies([{ text }], () => talkPress(press)),
+    });
+    $("talk-silent").hidden = true;
+  };
+  const hand = async () => {
+    const filed = await act("hand");
+    update(filed);
+    const filing = filed.result?.filing;
+    if (!filing)
+      return done(
+        [
+          {
+            text:
+              filed.refusal ?? controls.localRaces.refusal["not-your-office"],
+            told: true,
+          },
+        ],
+        filed,
+      );
+    const receipt = [
+      $("card-name").textContent,
+      visit.title,
+      dateWords(filing.filedOn),
+      filing.status === "on-ballot" ? controls.localRaces.youFiled : null,
+    ]
+      .filter(Boolean)
+      .join(" · ");
+    done(
+      [
+        ...(clerk ? [say(clerk.look), say(clerk.accepted)] : []),
+        { text: receipt, told: true },
+      ],
+      filed,
+    );
+  };
+  if (!clerk)
+    return prompt([{ text: visit.title, told: true }], visit.hand, hand);
+  prompt([say(clerk.hello)], clerk.ask, () =>
+    prompt([mine(clerk.ask), say(clerk.papers)], clerk.yes, () =>
+      prompt(
+        [mine(clerk.yes), { text: visit.title, told: true }],
+        visit.hand,
+        hand,
+      ),
+    ),
+  );
 }
 
 // Read the player's own bodies. Federal counts cover the home delegation.
@@ -4654,7 +4779,9 @@ const sheets = {
           name: title,
           filedWith,
           filing: true,
+          offices: new Set(),
         });
+      byOffice.get(name).offices.add(filedWith);
     }
     const counters = await Promise.all(
       [...byOffice.values()].map(async (office) => ({
@@ -4741,7 +4868,7 @@ const sheets = {
           go: {
             label: `${labels.go} ${p.name}`,
             onClick: () =>
-              p.filing ? openSheet("campaigns") : visit(p.organizationId),
+              p.filing ? visitCounter(p) : visit(p.organizationId),
           },
         })),
       ],

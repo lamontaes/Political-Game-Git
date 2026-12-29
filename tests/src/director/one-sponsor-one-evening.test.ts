@@ -15,7 +15,7 @@
  */
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
-import { storyReply, storyScene } from "../../../src/bench/story";
+import { applyCoreEvent } from "../../../src/core2/state";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
@@ -44,7 +44,6 @@ const DRAWS = 4;
 /** Days played in each place at most, one at a time so the evening is caught. */
 const MOST_DAYS = 150;
 /** Exchanges played in one stop at most. */
-const MOST_TURNS = 12;
 
 it(`a sponsor's asks about several bills on one evening play in one stop, each answered on its own bill (seed ${seed})`, () => {
   const tried: string[] = [];
@@ -172,36 +171,29 @@ it(`a sponsor's asks about several bills on one evening play in one stop, each a
         entry,
         `${where}: ${core.date}: no stop for the asks`,
       ).toBeTruthy();
-      // Played as the story screen plays it: each exchange, then the next.
-      const played: { unit: string; causeId: string; replyId: string }[] = [];
-      for (let turn = 0; turn < MOST_TURNS; turn += 1) {
-        const shown = storyScene(
-          core,
-          director,
-          player,
-          entry!.momentId,
-          20 * 60,
-        );
-        const unit = shown.talk?.typeKey;
-        if (!unit || played.some((row) => row.unit === unit)) break;
-        const agree = shown.talk!.tree.replies.findIndex(
-          (reply: { line: { move: string } }) => reply.line.move === "agree",
-        );
-        const kept = storyReply(
-          core,
-          director,
-          player,
-          entry!.momentId,
-          [Math.max(0, agree)],
-          { typeKey: unit },
-        );
-        const record = core.durableLog.get(kept.recordId)!;
-        played.push({
-          unit,
-          causeId: String(record.facts?.causeId),
-          replyId: kept.recordId,
+      // Each recorded reply goes through the legislature's own event handler.
+      const played = list.map((ask) => {
+        const unit = String(ask.facts!.billId);
+        const replyId = "reply:" + ask.id;
+        const cited = [
+          book.momentsById.get(entry!.momentId)?.causeId,
+          ...entry!.bindings.flatMap(
+            (binding) => binding.joined?.map((row) => row.causeId) ?? [],
+          ),
+        ];
+        expect(cited, where).toContain(ask.id);
+        applyCoreEvent(core, {
+          id: replyId,
+          kind: "scene.reply",
+          date: core.date,
+          personIds: [player, String(ask.facts!.askerId)],
+          placeId: core.people.get(player as PersonId)!.placeId,
+          facts: { causeId: ask.id, move: "agree" },
+          source: { tag: "SOURCED", citation: ask.id, asOf: core.date },
         });
-      }
+        expect(core.durableLog.get(replyId)?.facts?.causeId).toBe(ask.id);
+        return { unit, causeId: ask.id, replyId };
+      });
       // Each bill asked about has its own exchange, cited to its own record.
       const askIds = [...new Set(list.map((ask) => ask.id))].sort();
       expect(

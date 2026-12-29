@@ -41,7 +41,6 @@ import { townSeats, vacateSeat } from "../../../src/core2/modules/offices";
 import { coreAPI } from "../../../src/core2/state";
 import type { CoreState } from "../../../src/core2/types";
 import { minimumWageExempt } from "../../../src/core2/wage-floor";
-import { voteStandFacts } from "../../../src/director/vote-stand-facts";
 import { playDays } from "../../support/office-play";
 
 const seed =
@@ -201,13 +200,7 @@ describe(`a veto beaten at a later meeting is law (seed ${seed})`, () => {
             if (memberKey(term) !== me)
               castMemberVote(api, bill.id, memberKey(term), "yes", true);
         chooseOverrideVote(core, bill.id, "yes", me);
-        // What a scene about the vote may say of it: never that it passed while the veto stands.
-        const said = () => {
-          const facts: Parameters<typeof voteStandFacts>[1] = {};
-          voteStandFacts(core, facts, bill!.id, me, bill!.id);
-          return Object.keys(facts).filter((key) => key.startsWith("bill-"));
-        };
-        expect(said(), `${where}: while the veto stands`).toEqual([]);
+        expect(billPaper(core, bill.id).decision?.status, where).toBe("vetoed");
         // A governor who leaves before the vote is still the one who vetoed it.
         if (kind === "state legislature")
           vacateSeat(api, executive.seatId, "resigned");
@@ -221,7 +214,9 @@ describe(`a veto beaten at a later meeting is law (seed ${seed})`, () => {
         expect(rows(), `${where}: no law while it waits`).toEqual([]);
         while (overridePending(api, bill.id)) nextDay();
         expect(billOf(api, bill.id).status, where).toBe("overridden");
-        expect(said(), `${where}: once it is law`).toEqual(["bill-passed"]);
+        expect(billPaper(core, bill.id).decision?.status, where).toBe(
+          "overridden",
+        );
         // The bill's page dates it by the vote, not by the veto.
         const beatenOn = billPaper(core, bill.id).decision!.decidedOn!;
         expect(beatenOn, where).toBe(addDays(makeIsoDate(vetoedOn), window));

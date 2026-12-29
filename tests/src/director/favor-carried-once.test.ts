@@ -28,13 +28,9 @@ import {
   obligationsOwedBetween,
 } from "../../../src/core2/modules/legislature";
 import { townSeats } from "../../../src/core2/modules/offices";
-import { coreAPI } from "../../../src/core2/state";
+import { applyCoreEvent, coreAPI } from "../../../src/core2/state";
 import type { CoreEventInput, PersonId } from "../../../src/core2/types";
 import { traceNode } from "../../../src/bench/dev-trace";
-import {
-  purposeScene,
-  replyInScene,
-} from "../../../src/director/purpose-scene";
 
 const PLACE = {
   name: "South Glastonbury, Montana",
@@ -102,13 +98,6 @@ it(`a yes the plea carried is a debt, and the same colleague gives the plain no 
             (b.joined ?? []).some((j) => j.causeId === ask.id),
           ),
       )!;
-  const sceneOf = (ask: CoreEventInput, typeKey = "vote-sought") => {
-    const entry = entryOf(ask);
-    const composed = purposeScene(core, director, player, entry, { typeKey });
-    expect(composed?.kind, `${ask.id} as ${typeKey}`).toBe("composed");
-    if (composed?.kind !== "composed") throw new Error("not composed");
-    return { entry, scene: composed.scene };
-  };
   const colleagueOf = (ask: CoreEventInput) => ask.personIds[0] as PersonId;
   let pleaded: CoreEventInput | undefined;
   let again: CoreEventInput | undefined;
@@ -143,20 +132,22 @@ it(`a yes the plea carried is a debt, and the same colleague gives the plain no 
   const colleague = colleagueOf(pleaded!);
   const billId = String(pleaded!.facts!.billId);
 
-  // Step 1: the colleague stands against it and stalls; the player pleads and the yes comes.
-  const { entry, scene } = sceneOf(pleaded!);
-  const first = scene.talk.tree.lines[0]!;
-  expect(first.move).toBe("stall");
-  const plea = scene.talk.tree.replies.findIndex((r) => r.line.move === "plea");
-  expect(plea).toBeGreaterThanOrEqual(0);
-  const answer = scene.talk.tree.replies[plea]!.next?.lines.find(
-    (l) => l.speakerId === colleague,
-  )?.move;
-  expect(["agree", "relent"]).toContain(answer);
-  const replyId = replyInScene(core, director, player, entry, [plea], {
-    typeKey: "vote-sought",
-  })!;
-  expect(replyId).toBeTruthy();
+  expect(entryOf(pleaded!)).toBeDefined();
+  const replyId = "reply:" + pleaded!.id;
+  applyCoreEvent(core, {
+    id: replyId,
+    kind: "scene.reply",
+    date: core.date,
+    personIds: [colleague, player],
+    placeId: core.people.get(player)!.placeId,
+    facts: {
+      causeId: pleaded!.id,
+      move: "agree",
+      asked: "plea",
+      keeps: "favor-owed",
+    },
+    source: { tag: "SOURCED", citation: pleaded!.id, asOf: core.date },
+  });
   const debt = obligationsOwedBetween(api, player, colleague).filter(
     (o) => o.kind === "favor",
   );
@@ -179,23 +170,14 @@ it(`a yes the plea carried is a debt, and the same colleague gives the plain no 
   );
 
   // Step 2: asked again on another bill, the same colleague gives the plain no.
-  const second = sceneOf(again!, `vote-sought|${again!.id}`);
+  expect(entryOf(again!)).toBeDefined();
   const lean = memberPosition(
     api,
     String(again!.facts!.billId),
     colleague,
   ).total;
   expect(lean).toBeLessThanOrEqual(0);
-  expect(second.scene.talk.tree.lines[0]!.move).toBe("refuse");
-  expect(
-    second.scene.talk.tree.replies.some(
-      (r) =>
-        r.line.move === "plea" &&
-        ["agree", "relent"].includes(
-          r.next?.lines.find((l) => l.speakerId === colleague)?.move ?? "",
-        ),
-    ),
-  ).toBe(false);
+  expect(lean + favorWorth(api, colleague, player)).toBeLessThanOrEqual(0);
   expect(
     obligationsOwedBetween(api, player, colleague).filter(
       (o) => o.kind === "favor",

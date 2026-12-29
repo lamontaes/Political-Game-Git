@@ -18,7 +18,7 @@ import {
   debateAccept,
 } from "../campaign";
 import type { PersonId } from "../../core2/types";
-import { counterOpening, fileAtCounter } from "../filing";
+import { counterVisit, counterOpening, fileAtCounter } from "../filing";
 import { openingArrivalMinute } from "../../director/opening-evening";
 import { makeIsoDate } from "../../core2/kernel/dates";
 import { parameter } from "../../core2/parameters";
@@ -407,11 +407,44 @@ export const campaignRoutes: readonly Route[] = [
   },
   {
     match: ({ request, url }) =>
-      request.method === "POST" && url.pathname === "/api/filing/file",
-    run: async ({ url, send }) => {
+      request.method === "POST" &&
+      [
+        "/api/filing/open",
+        "/api/filing/leave",
+        "/api/filing/hand",
+        "/api/filing/file",
+      ].includes(url.pathname),
+    run: async ({ url, send, options }) => {
       if (!state.player?.personId) throw new Error("Choose a resident first.");
       const filedWith = url.searchParams.get("filedWith") ?? "";
       const current = requireCore();
+      const id = url.searchParams.get("contestId") ?? "";
+      const player = state.player;
+      const legacy = url.pathname === "/api/filing/file";
+      if (legacy && !options.replaying) throw Error("No filing decision.");
+      const pending = visits.get(player);
+      visits.delete(player);
+      if (url.pathname === "/api/filing/leave") {
+        send(200, {});
+        return;
+      }
+      const hand = url.pathname === "/api/filing/hand";
+      if (!legacy) {
+        const visit = counterVisit(current, id, filedWith);
+        if (visit.refusal) {
+          send(200, visit);
+          return;
+        }
+        if (
+          hand &&
+          (!pending ||
+            pending.packet !== player.packet ||
+            pending.id !== id ||
+            pending.party !== visit.party ||
+            pending.clerk !== visit.clerk?.id)
+        )
+          throw Error("No filing decision.");
+      }
       // The office keeps its clerk's hours: papers for a closed one go in at
       // its next opening, the clock moving there (owner, Nov 1:
       // "it should have started the next day").
@@ -423,6 +456,7 @@ export const campaignRoutes: readonly Route[] = [
             : 12 * 60,
       };
       const opens = counterOpening(current, filedWith, now);
+      if (hand && opens) throw Error("The office is closed.");
       if (opens) {
         const reachedOpening = () => {
           const at = state.player?.packet?.at;
@@ -454,6 +488,29 @@ export const campaignRoutes: readonly Route[] = [
           send(200, { waiting: true, packet: state.player.packet });
           return;
         }
+      }
+      if (!legacy && !hand) {
+        const visit = counterVisit(current, id, filedWith);
+        const packet = player.packet;
+        if (
+          !visit.refusal &&
+          !counterOpening(current, filedWith, packet?.at ?? now)
+        )
+          visits.set(player, {
+            packet,
+            id,
+            party: visit.party,
+            clerk: visit.clerk?.id,
+          });
+        else if (!visit.refusal) {
+          send(200, { waiting: true, packet });
+          return;
+        }
+        send(200, {
+          ...visit,
+          ...(opens && packet ? { packet, names: namesFor(packet) } : {}),
+        });
+        return;
       }
       const result = fileAtCounter(
         current,
@@ -516,7 +573,9 @@ export const campaignRoutes: readonly Route[] = [
   {
     match: ({ request, url }) =>
       request.method === "POST" && url.pathname === "/api/file",
-    run: async ({ url, send }) => {
+    run: async ({ url, send, options }) => {
+      if (!options.replaying && !options.developer)
+        throw Error("No filing decision.");
       if (!state.player?.personId) throw new Error("Choose a resident first.");
       send(
         200,
@@ -530,3 +589,14 @@ export const campaignRoutes: readonly Route[] = [
     },
   },
 ];
+
+// The counter belongs to this life. Moving on, leaving or handing in invalidates it.
+const visits = new WeakMap<
+  object,
+  {
+    packet: unknown;
+    id: string;
+    party: string | null | undefined;
+    clerk: string | undefined;
+  }
+>();

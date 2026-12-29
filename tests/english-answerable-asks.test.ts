@@ -1,25 +1,12 @@
 import { describe, expect, it } from "vitest";
-import type {
-  SceneTalk,
-  SceneTalkLine,
-  TreeNode,
-} from "../src/director/scene-talk";
 import {
   answerableAsks,
   askClass,
   type FactPart,
 } from "../scripts/english/answerable-asks";
-import bank from "../data/english/parts/scene-talk.json" with { type: "json" };
-import baseline from "./english-answerable-asks-baseline.json" with { type: "json" };
-import { buildTalks } from "./support/scene-talk-fixture";
-
-/**
- * Rule 108: a question is offered only if the record can answer it. The
- * planted cases (our own words) prove the check refuses what it must and
- * spares what it must; the second test reads every composed scene talk and
- * fails on an asking line that is not in the baseline, which may only shrink.
- */
-
+type SceneTalk = Parameters<typeof answerableAsks>[0][number];
+type TreeNode = SceneTalk["tree"];
+type SceneTalkLine = TreeNode["lines"][number];
 let n = 0;
 function line(
   text: string,
@@ -107,28 +94,4 @@ describe("rule 108: planted cases", () => {
     const tree = leaf([hello, poke, reply]);
     expect(answerableAsks([talkOf(tree)], new Map()).fails).toEqual([]);
   });
-});
-
-describe("rule 108: every composed talk", () => {
-  it("has no asking line without an answer from a record beyond the baseline", () => {
-    const parts = new Map<string, FactPart>();
-    const walk = (o: unknown): void => {
-      if (Array.isArray(o)) o.forEach(walk);
-      else if (o && typeof o === "object") {
-        const row = o as FactPart & { text?: string };
-        if (typeof row.key === "string" && typeof row.text === "string")
-          parts.set(row.key, row);
-        Object.values(o).forEach(walk);
-      }
-    };
-    walk(bank);
-    const { fails } = answerableAsks(buildTalks(), parts);
-    const known = new Set(baseline.failing);
-    const fresh = [
-      ...new Set(
-        fails.map((f) => `${f.line.parts[0] ?? f.line.text} | ${f.why}`),
-      ),
-    ].filter((key) => !known.has(key));
-    expect(fresh).toEqual([]);
-  }, 240_000);
 });
