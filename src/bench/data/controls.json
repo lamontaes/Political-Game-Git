@@ -1943,6 +1943,16 @@
       "defeated": "Defeated, {yes} to {no}"
     }
   },
+  "billList": {
+    "seeAll": "See all {count}",
+    "fewer": "See fewer",
+    "filed": "Filed {date}",
+    "myRepresentative": "My representative",
+    "mySenator": "My senator",
+    "anotherState": "Another state",
+    "newBill": "New bill",
+    "none": "No bills pending"
+  },
   "billFollow": {
     "empty": "No bill is before your town, county, state or Congress yet."
   },

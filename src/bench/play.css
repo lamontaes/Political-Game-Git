@@ -9698,52 +9698,108 @@ body.less-motion *::after {
   flex-direction: column;
   gap: 10px;
 }
-.bill-index .pager {
+/* The list is as tall as what is on it. */
+#game.in-play #sheet.hugs:has(.bill-index) {
+  bottom: auto;
+  height: auto;
+  min-height: 0;
+}
+#sheet:has(.bill-index) #sheet-body,
+#sheet-body .roster-screen.bills.bill-index {
   flex: 0 1 auto;
 }
-.bill-index .tab-rail {
+/* The Bills list as drawn: a stage named once at the dark end, its bills beside it. */
+.bill-board {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--ui);
+  color: var(--cream);
+}
+.bill-group {
+  display: grid;
+  grid-template-columns: 206px minmax(0, 1fr);
+  gap: 1px;
+}
+.bill-stage-name {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px 18px;
+  border-radius: var(--radius-4) 0 0 var(--radius-4);
+  background: rgba(0, 0, 0, 0.38);
+  font-size: 21px;
+}
+#sheet-body .bill-see {
   margin: 0;
-  max-height: 92px;
-  overflow: auto;
-  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--gold);
+  font: 700 18px var(--ui);
+}
+.bill-rows {
+  min-width: 0;
+  border-radius: 0 var(--radius-4) var(--radius-4) 0;
+  background: rgba(214, 190, 140, 0.09);
+}
+.bill-set {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 #sheet-body .bill-index button.roster-row {
   display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px 220px 150px;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
   width: 100%;
-  grid-template-columns: 16fr 39fr 16fr 18fr 14fr;
-  align-items: stretch;
-  text-align: left;
   margin: 0;
-  padding: 0;
-  min-height: 64px;
+  padding: 6px 12px 6px 22px;
   border: 0;
-  background: var(--wash);
+  box-shadow: none;
+  background: none;
+  text-align: left;
+  font: 500 19px/1.25 var(--ui);
   color: var(--cream);
-  font: 500 19px/1.2 var(--ui);
-  overflow-wrap: anywhere;
 }
 .bill-index .roster-row > * {
   display: flex;
   flex-direction: column;
-  justify-content: center;
   min-width: 0;
-  padding: 7px 13px;
 }
-.bill-index strong {
-  background: #0005;
-  font-size: 21px;
+.bill-index .roster-row b {
+  font: 700 20px/1.25 var(--ui);
 }
-.bill-index small,
-.bill-member small {
-  display: block;
-  color: var(--gold);
-  font-size: 17px;
+.bill-index .roster-row > .bill-sponsor {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
 }
 #sheet-body .bill-index button.roster-row:is(:hover, :focus-visible) {
-  background: #a98a5555;
+  background: rgba(214, 190, 140, 0.2);
+}
+.bill-none {
+  margin: 0;
+  padding: 18px 22px;
+  border-radius: var(--radius-4);
+  background: rgba(214, 190, 140, 0.09);
+}
+.bill-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-top: 10px;
+}
+#sheet-body .bill-foot button {
+  margin: 0;
 }
 #game.in-play #sheet.hugs:has(.bill-reading) {
-  height: min(806px, calc(var(--vh) - 88px));
+  max-height: min(806px, calc(var(--vh) - 88px));
 }
 #sheet:has(.bill-reading) #sheet-title {
   white-space: normal;
@@ -9751,7 +9807,7 @@ body.less-motion *::after {
 }
 #sheet:has(.bill-reading) #sheet-body,
 .bill-reading .roster-page {
-  flex: 1;
+  flex: 0 1 auto;
   min-height: 0;
 }
 .bill-reading .roster-page {
@@ -11527,9 +11583,8 @@ body.less-motion *::after {
   gap: 12px;
   width: 1252px;
   max-width: 100%;
-  /* The drawing's panel holds one height, however few things wait. */
-  height: 556px;
-  max-height: calc(var(--vh) - 232px);
+  /* As tall as what waits, up to the drawing's height. */
+  max-height: min(556px, calc(var(--vh) - 232px));
   min-height: 0;
   font-family: var(--ui);
 }

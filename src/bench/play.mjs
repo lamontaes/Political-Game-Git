@@ -132,7 +132,6 @@ import {
   seatRows as seatRowsIn,
   seatBillStart as seatBillStartIn,
 } from "./ui/seat-screen.mjs";
-import { billsPendingWrap } from "./ui/bill-start-screen.mjs";
 import { billsList } from "./ui/bills-list.mjs";
 import { openBillPaper as openBillPaperIn } from "./ui/bill-paper-screen.mjs";
 import { officeParts as officePartsIn } from "./ui/office-screen.mjs";
@@ -5413,7 +5412,7 @@ const sheets = {
   // (the Starting a bill chooser for officeholders who sit on or send bills to a body).
   async bills() {
     const words = controls.billFollow ?? {};
-    const [list, seat] = await Promise.all([
+    const [list, seat, { placeNames }] = await Promise.all([
       api("/api/bills/following"),
       me?.id
         ? api(`/api/seat?id=${encodeURIComponent(me.id)}`).catch(() => ({
@@ -5422,9 +5421,12 @@ const sheets = {
             requests: [],
           }))
         : Promise.resolve({ bodies: [], bills: [], requests: [] }),
+      api(
+        `/api/government/bodies?${new URLSearchParams({ id: me.id, level: "state", state: "" })}`,
+      ),
     ]);
     const canNew = (seat.bodies?.length ?? 0) > 0;
-    const mode = canNew ? (billsMode ?? "new") : "pending";
+    const mode = canNew ? (billsMode ?? "pending") : "pending";
     if (mode === "new") {
       const node = await seatBillStartIn(screenContext, {
         seat,
@@ -5444,22 +5446,16 @@ const sheets = {
       });
       if (node) return [node];
     }
-    const pendingNodes = !list.length
-      ? [stripSection(1, controls.titles.bills, prose(words.empty))]
-      : billsList(screenContext, list);
-    if (!canNew) return pendingNodes;
-    return [
-      billsPendingWrap({
-        content: pendingNodes,
-        labels: controls.billStart ?? {},
-        canNew: true,
-        onPending: () => {},
-        onNew: () => {
+    const onNew = canNew
+      ? () => {
           billsMode = "new";
           void openSheet("bills");
-        },
-      }),
-    ];
+        }
+      : null;
+    // With nothing pending, the page still carries New bill for somebody who can file.
+    if (!list.length && !canNew)
+      return [stripSection(1, controls.titles.bills, prose(words.empty))];
+    return billsList(screenContext, list, { places: placeNames, onNew });
   },
   /** Dev mode's Watch: what moved since the first dev change, month by month, and the golden path's steps. */
   async watch() {
