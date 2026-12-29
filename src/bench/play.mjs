@@ -3904,7 +3904,9 @@ function lifeSentence(line, labels) {
 }
 /** The Journal's written opening for the player, or null where there is none to show. */
 async function journalOpening() {
-  const response = await fetch("/api/journal/opening");
+  const response = await fetch(
+    `/api/journal/opening?id=${encodeURIComponent(me.id)}`,
+  );
   // STOPGAP: take this line out when the Journal opening's route is joined.
   if (response.status === 404) return null;
   const value = await response.json();
