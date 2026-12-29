@@ -11896,3 +11896,9 @@ body.less-motion *::after {
   padding: 4px 10px;
   cursor: pointer;
 }
+
+/* ---- Work and school: Find a job at the foot of the records ---- */
+.life-foot {
+  margin-top: auto;
+  padding: 16px 24px;
+}

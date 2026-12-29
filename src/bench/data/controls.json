@@ -1146,7 +1146,7 @@
     "myHousemate": "My housemate",
     "tabs": {
       "who": "Who I am",
-      "jobs": "Work and school",
+      "workschool": "Work and school",
       "history": "My life"
     },
     "stretches": {
@@ -1799,10 +1799,6 @@
       "wing": "their wing of the party is against it",
       "budget": "it would take money out of the budget they have to pass"
     }
-  },
-  "journal": {
-    "title": "My story",
-    "empty": "Nothing yet"
   },
   "metrics": {
     "areas": {

@@ -116,7 +116,6 @@ import {
   lifeRows,
   nameLink,
   dotRows,
-  journalScreen,
   rosterTitle,
 } from "./ui/strips.mjs";
 import { savesScreen } from "./ui/saves-screen.mjs";
@@ -4374,6 +4373,44 @@ const sheets = {
       },
     });
   },
+  // Work and school: My life's layout with those two kinds of record, and the way to Find a job.
+  async workschool() {
+    const records = await ownHistory();
+    const labels = controls.who;
+    const lines = [...records]
+      .sort((a, b) => a.date.localeCompare(b.date))
+      .map((line) => ({
+        ...line,
+        year: line.years.join(", "),
+        text: lifeSentence(line, labels),
+      }));
+    const of = (...kinds) => lines.filter((line) => kinds.includes(line.kind));
+    const find = makeButton({
+      className: "action primary",
+      textContent: controls.titles.jobs,
+    });
+    find.addEventListener("click", () => openSheet("jobs"));
+    return lifeScreen({
+      stretches: Object.entries({
+        school: of("school"),
+        work: of("work", "business", "office", "service"),
+      }).map(([key, rows]) => ({
+        key,
+        label: labels.stretches[key],
+        lines: rows,
+      })),
+      chosen: workStretch,
+      opening: null,
+      people: [],
+      picture: me.scene?.backdrop?.url,
+      empty: labels.nothingYet,
+      onPick: (key) => {
+        workStretch = key;
+        void openSheet("workschool");
+      },
+      foot: find,
+    });
+  },
   // My life: your own dated records, the same rows a person's card shows, by stretch of life.
   async history() {
     const [records, opening] = await Promise.all([
@@ -4418,13 +4455,6 @@ const sheets = {
       onOpen: trace?.open,
       trace: trace?.node,
     });
-  },
-  async journal() {
-    const owner = me;
-    const { opening } = await post(
-      `/api/journal/opening?id=${encodeURIComponent(owner.id)}`,
-    );
-    return journalScreen(controls.journal, me === owner ? opening : null);
   },
   async handoff() {
     const people = [
@@ -6022,14 +6052,21 @@ const groups = {
     "budgets",
     "metrics",
   ],
-  who: ["who", "history"],
+  who: ["who", "workschool", "history"],
   // Dev mode's Watch has the Calendar's sheet to itself, as a second tab.
   calendar: ["calendar", "watch"],
 };
 /** The job last applied for on Find a job, kept so the redraw stays on it. */
 let jobApplied = null;
-/** The stretch of your life My life has open. */
+/** The stretch of your life My life has open, and the records Work and school has open. */
 let lifeStretch = "all";
+let workStretch = "school";
+/** My life was opened by the Journal's button, so that button stays lit. */
+let fromJournal = false;
+const railNow = (tab) =>
+  fromJournal && tab === "history"
+    ? "journal"
+    : (railOf[groupOf(tab)] ?? groupOf(tab));
 // A page opened from a button on another lights that one's rail icon.
 const railOf = { jobs: "money" };
 const groupOf = (tab) =>
@@ -6051,6 +6088,11 @@ async function openSheet(tab) {
   const calendarClosed = () => signal && (signal.aborted || !$("front").hidden);
   await controlsReady;
   if (calendarClosed()) return;
+  // The Journal's button opens My life: the two are one page.
+  if (tab === "journal") {
+    fromJournal = true;
+    tab = "history";
+  } else if (tab !== "history") fromJournal = false;
   const fromRail = tab === "politics";
   if (fromRail)
     tab = (politicsLast.for === me?.id && politicsLast.tab) || "government";
@@ -6061,10 +6103,7 @@ async function openSheet(tab) {
   // loads after (CTO, Dec 29).
   const pressed = groupOf(tab);
   for (const b of document.querySelectorAll("[data-tab]"))
-    b.classList.toggle(
-      "active",
-      b.dataset.tab === (railOf[pressed] ?? pressed),
-    );
+    b.classList.toggle("active", b.dataset.tab === railNow(tab));
   $("sheet-title").textContent = controls.titles[pressed];
   if (!$("front").hidden) {
     // The title's own pages (Options, Patch notes) keep their centered panel.
@@ -6103,7 +6142,7 @@ async function openSheet(tab) {
     politics.holdsOffice ||
     politics.seats.some((s) => s.holder?.personId === me.id);
   for (const b of document.querySelectorAll("[data-tab]"))
-    b.classList.toggle("active", b.dataset.tab === (railOf[group] ?? group));
+    b.classList.toggle("active", b.dataset.tab === railNow(tab));
   $("sheet-title").textContent = controls.titles[group];
   // The tabs of the sheet's group that are the player's business today; a
   // group with one tab left (the Calendar outside dev mode) shows no tab row.
@@ -6127,17 +6166,15 @@ async function openSheet(tab) {
     ...(tabNames.length > 1
       ? [
           tabBar({
-            // You names its own tabs; its Work and school opens Find a job.
-            tabs: (group === "who" ? ["who", "jobs", "history"] : tabNames).map(
-              (name) => ({
-                key: name,
-                label:
-                  group === "who"
-                    ? controls.who.tabs[name]
-                    : controls.titles[name],
-                onSelect: () => openSheet(name),
-              }),
-            ),
+            // You names its own tabs.
+            tabs: tabNames.map((name) => ({
+              key: name,
+              label:
+                group === "who"
+                  ? controls.who.tabs[name]
+                  : controls.titles[name],
+              onSelect: () => openSheet(name),
+            })),
             active: tab,
           }),
         ]
@@ -6174,7 +6211,6 @@ async function openSheet(tab) {
     character ||
       tab === "budgets" ||
       tab === "metrics" ||
-      tab === "journal" ||
       tab === "money" ||
       tab === "jobs" ||
       tab === "campaign" ||
@@ -6361,7 +6397,9 @@ void controlsReady.then(() => {
   );
   for (const b of document.querySelectorAll("[data-tab]"))
     b.addEventListener("click", () =>
-      groupOf(openTab) === b.dataset.tab && b.classList.contains("side-button")
+      openTab &&
+      railNow(openTab) === b.dataset.tab &&
+      b.classList.contains("side-button")
         ? closeSheet()
         : openSheet(b.dataset.tab),
     );
