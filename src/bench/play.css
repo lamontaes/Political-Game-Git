@@ -10118,6 +10118,10 @@ body.less-motion *::after {
 #sheet-body .yo .yo-tabs [data-act="write-a-bill"] {
   margin-left: auto;
 }
+/* Several bodies to write for stand together at the right. */
+#sheet-body .yo .yo-tabs [data-act="write-a-bill"] ~ [data-act="write-a-bill"] {
+  margin-left: 0;
+}
 .yo-list-stops .setting {
   flex-direction: row;
   align-items: center;
