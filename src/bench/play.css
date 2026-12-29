@@ -80,6 +80,12 @@
   --month-row: 96px;
   /* A thing named on its day in the calendar's month. */
   --t-cell: 11px;
+  --t-17: 17px;
+  --t-19: 19px;
+  --t-21: 21px;
+  --t-22: 22px;
+  --t-24: 24px;
+  --t-38: 38px;
   color-scheme: dark;
   /* The one menu panel (owner, Nov 5; MENU-LOOK.md): the approved texture, 78%
      solid, about #1C1A17 under it, with its slim brass edge and small corners
@@ -467,7 +473,7 @@ ol {
   left: calc(var(--mine) * (0.36 - var(--head-middle, 0.5)));
 }
 .bust-strip .busts-name {
-  font: 600 var(--t-label) var(--ui);
+  font: 600 var(--t-ui) var(--ui);
   color: var(--brass-hi);
   padding-bottom: 8px;
   margin-top: -4px;
@@ -476,7 +482,7 @@ ol {
 }
 /* The office a scene names someone by, under their name; . */
 .bust-strip .busts-role {
-  font: 500 var(--t-label) var(--ui);
+  font: 500 var(--t-ui) var(--ui);
   color: var(--text);
   padding-bottom: 8px;
   white-space: nowrap;
@@ -524,13 +530,13 @@ ol {
   --mine: calc(var(--bust) * 0.5);
 }
 .bust-strip .busts-person.quiet .busts-name {
-  font-size: var(--t-label);
+  font-size: var(--t-17);
 }
 .bust-strip .busts-person.speaking .busts-face {
   filter: drop-shadow(0 0 10px rgba(236, 200, 128, 0.4));
 }
 .bust-strip .busts-person.speaking .busts-name {
-  font-size: var(--t-ui);
+  font-size: var(--t-19);
 }
 .bust-strip[data-speaker="1"] .busts-person.quiet .busts-face {
   filter: brightness(0.72) saturate(0.85);
@@ -841,7 +847,7 @@ ol {
   color: var(--text-strong);
 }
 .role {
-  font: 400 var(--t-label) var(--ui);
+  font: 400 var(--t-ui) var(--ui);
   color: var(--text-2);
 }
 .speech {
@@ -1376,7 +1382,7 @@ input[type="range"]::-moz-range-thumb {
   gap: 12px;
   padding: 6px 0;
   color: var(--text-2);
-  font-size: var(--t-label);
+  font-size: var(--t-ui);
 }
 .field input {
   width: 170px;
@@ -1450,7 +1456,7 @@ input[type="range"]::-moz-range-thumb {
   flex-direction: column;
   justify-content: flex-start;
   overflow: hidden;
-  font: 600 var(--t-read)/1.65 var(--ui);
+  font: 600 var(--t-read)/calc(33 / 20) var(--ui);
   margin: 0;
   padding: 16px 24px;
   border-radius: 4px;
@@ -1463,7 +1469,7 @@ input[type="range"]::-moz-range-thumb {
 }
 #front.loading #front-status span:last-child {
   color: var(--cream);
-  font-size: var(--t-h3);
+  font-size: var(--t-24);
   opacity: 1;
 }
 #front.loading .progress[aria-busy="true"] span {
@@ -2664,7 +2670,7 @@ body:not(.dev) .dev-only {
   padding: 18px 20px;
 }
 .calendar-day .plate > .label {
-  font: 700 var(--t-label) var(--ui);
+  font: 700 var(--t-17) var(--ui);
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -3955,7 +3961,7 @@ body:not(.dev) .dev-only {
   font: var(--t-label) var(--ui);
 }
 .bill-compare-cell strong {
-  font: 700 var(--t-h3) var(--ui);
+  font: 700 var(--t-22) var(--ui);
 }
 .bill-compare-cell.new {
   border-color: var(--gold);
@@ -7306,7 +7312,7 @@ body.color-blind .meeting-member.vote-abstain {
   justify-content: space-between;
   gap: 16px;
   min-height: 38px;
-  font: 600 var(--t-ui) var(--ui);
+  font: 600 var(--t-19) var(--ui);
   color: var(--cream);
 }
 .options-foot {
@@ -7410,7 +7416,7 @@ body.less-motion *::after {
 }
 .notes-body h4 {
   margin: 0 0 6px;
-  font: 600 var(--t-h3)/1.4 var(--ui);
+  font: 600 var(--t-h3)/calc(32 / 23) var(--ui);
   color: var(--cream);
 }
 .notes-pair {
@@ -7421,7 +7427,7 @@ body.less-motion *::after {
 }
 .notes-pair p {
   margin: 0;
-  font: 400 var(--t-ui)/1.42 var(--ui);
+  font: 400 var(--t-19)/calc(27 / 19) var(--ui);
   color: var(--c-efe5cf);
 }
 .notes-jumps {
@@ -7478,7 +7484,7 @@ body.less-motion *::after {
   min-height: 0;
   padding: 0 10px;
   text-align: left;
-  font: 700 var(--t-ui)/1.2 var(--ui);
+  font: 700 var(--t-19)/1.2 var(--ui);
   background: transparent;
 }
 #sheet-body .guide-page .on {
@@ -7494,7 +7500,7 @@ body.less-motion *::after {
 }
 #sheet-body .guide-entry h2 {
   margin: 0 0 14px;
-  font: 700 var(--t-name)/1.15 var(--ui);
+  font: 700 var(--t-38)/1.15 var(--ui);
   letter-spacing: 0;
   text-transform: none;
   color: var(--cream);
@@ -7503,7 +7509,7 @@ body.less-motion *::after {
   max-width: 900px;
   margin: 0 0 10px;
   font:
-    400 var(--t-read)/1.45 "Alegreya",
+    400 var(--t-21)/1.45 "Alegreya",
     Georgia,
     serif;
   color: var(--text);
@@ -7560,7 +7566,7 @@ body.less-motion *::after {
 #sheet-body .guide-got {
   flex: 0 1 40px;
   min-height: 0;
-  font: 700 var(--t-label)/1.2 var(--ui);
+  font: 700 var(--t-ui)/1.2 var(--ui);
 }
 #sheet-body .guide-also .guide-got {
   margin-top: auto;
@@ -7581,7 +7587,7 @@ body.less-motion *::after {
 #sheet-body .guide-group {
   height: 38px;
   padding: 0 13px;
-  font: 700 var(--t-label)/2.1 var(--ui);
+  font: 700 var(--t-17)/calc(38 / 17) var(--ui);
   white-space: nowrap;
 }
 .guide-foot input {
@@ -7643,7 +7649,7 @@ body.less-motion *::after {
   color: var(--cream);
 }
 #talk-strip .busts-role {
-  font: 700 var(--t-label)/1.3 var(--ui);
+  font: 700 var(--t-ui)/1.3 var(--ui);
   color: var(--gold);
 }
 @keyframes talk-in {
@@ -7659,7 +7665,7 @@ body.less-motion *::after {
 .talk-lines {
   margin: 0 0 8px;
   font:
-    400 var(--t-h3)/1.4 "Alegreya",
+    400 var(--t-h3)/calc(32 / 23) "Alegreya",
     Georgia,
     serif;
 }
@@ -7676,7 +7682,7 @@ body.less-motion *::after {
   gap: 0;
 }
 #talk .reply {
-  font: 500 var(--t-ui)/2 var(--ui);
+  font: 500 var(--t-19)/calc(38 / 19) var(--ui);
   padding: 0;
   text-align: left;
 }
