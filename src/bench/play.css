@@ -4112,19 +4112,10 @@ body:not(.dev) .dev-only {
 .travel-does {
   display: grid;
   gap: 8px;
-  list-style: none;
   margin: 12px 20px 0;
-  padding: 0;
 }
-.travel-does li {
+#sheet-body .travel-screen .travel-do {
   min-height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--control-fill);
-  border-radius: var(--control-radius);
-  padding: 8px 12px;
-  text-align: center;
 }
 .travel-people {
   margin-top: auto;
@@ -11821,4 +11812,12 @@ body.less-motion *::after {
     padding-block: 10px;
     gap: 8px;
   }
+}
+/* ---- Travel (ui/travel-screen.mjs): names never break inside a word ---- */
+.travel-list {
+  grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+}
+#sheet-body .travel-screen .travel-person,
+#sheet-body .travel-screen .travel-person span {
+  overflow-wrap: normal;
 }
