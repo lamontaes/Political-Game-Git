@@ -77,8 +77,8 @@ export function playPayOnTime(
           ]);
     },
   );
-  // HAND-STAGED: a borrower's choice to promise, as the scene's reply records
-  // it (director/purpose-scene.ts, replyInScene). Nothing it settles is
+  // HAND-STAGED: a borrower's choice to promise, as a scene's reply records
+  // it. Nothing it settles is
   // written here.
   const stage = (quarrel: CoreEventInput) => {
     const borrowerId = String(quarrel.facts!.owes) as PersonId;

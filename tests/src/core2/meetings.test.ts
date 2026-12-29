@@ -365,7 +365,7 @@ describe("public meetings", () => {
       const moderator = invitation.facts!.reporterId!;
       const sitting = `${DEBATE_ACCEPTED_EVENT}:${debate.id}`;
       if (accepted) {
-        // The yes the invitation's scene records (purpose-scene.ts replyInScene).
+        // The yes the invitation's scene records.
         applyCoreEvent(core, {
           id: `scene-reply:proof:${debate.id}`,
           date: core.date,

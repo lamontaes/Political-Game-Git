@@ -1,6 +1,6 @@
 {
   "schema": "promise-kinds-v2",
-  "note": "Promises kept, broken and remembered (Words lead brief T, Nov 14 2026; owner, Oct 13: an effect is a read, not a record; owner, Nov 15: the promise record, its settlement and the tie it moves are the engine's). Developer data, never shown to a player. A scene reply that reaches an ending listed in src/director/data/promise-endings.json writes its promise's kind and tie on its `scene.reply` record; the promises engine (src/core2/modules/promises.ts) keeps it as one row held by the one who gave their word and owed to the other, and ends it kept or broken on the day the record that settles it lands, or when its window closes, never by a daily scan. Each kind names the records that settle it (`settle`), its window and what the window's close means.",
+  "note": "Promises kept, broken and remembered (Words lead brief T, Nov 14 2026; owner, Oct 13: an effect is a read, not a record; owner, Nov 15: the promise record, its settlement and the tie it moves are the engine's). Developer data, never shown to a player. A reply that makes a promise writes its kind and tie on its `scene.reply` record; the promises engine (src/core2/modules/promises.ts) keeps it as one row held by the one who gave their word and owed to the other, and ends it kept or broken on the day the record that settles it lands, or when its window closes, never by a daily scan. Each kind names the records that settle it (`settle`), its window and what the window's close means.",
   "kinds": [
     {
       "id": "vote",

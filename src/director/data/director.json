@@ -554,7 +554,7 @@
         "low": 0.3,
         "high": 0.8,
         "unit": "impact",
-        "citation": "Checked against how many letters a played year stages next to the other kin scenes (scripts/dialogue-batch/scene-year.ts)."
+        "citation": "Checked against how many letters a played year stages next to the other kin scenes."
       }
     },
     "directorOwnMarriageImpact": {

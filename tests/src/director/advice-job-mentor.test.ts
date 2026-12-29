@@ -25,8 +25,6 @@ import type { CoreState, PersonId } from "../../../src/core2/types";
 // allowed for a waiting scene): two people the player knows who live apart each take the player
 // under their wing at work, written as the engine writes it (the same record and tie), one at
 // seniority 1 and one at 0.57 (a month apart, since the director tells one kind at most once in 30 days), then the days are played.
-// The party's side, that its mentor's advice still plays, is proved by political-asks.test.ts in
-// played worlds.
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(10).toString("hex");
 const MAX_DRAWS = 6;
 type Json = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any

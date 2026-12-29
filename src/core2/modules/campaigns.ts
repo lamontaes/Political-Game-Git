@@ -4059,8 +4059,7 @@ export function giftOf(
 
 /**
  * Every donor's running total to one campaign, read off the gifts table's
- * `byCampaign` rows: a donor's ask weighs their gift against the rest of what
- * the campaign was given (donor-ask-facts.ts).
+ * `byCampaign` rows.
  */
 export function giftsToCampaign(
   api: CoreAPI,

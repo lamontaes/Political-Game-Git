@@ -191,8 +191,7 @@ function wireLevelOf(
   if (!level) return null;
   // A birth is its own place's news. One outside the town reaches its
   // papers only because a parent holds an office they cover (officeLevel):
-  // a state lawmaker's child is printed statewide, and its story says who
-  // the parent is (printed-words.ts birth). The household of a named
+  // a state lawmaker's child is printed statewide. The household of a named
   // official sits at the state's own place, which alone does not make the
   // birth the state's news.
   if (

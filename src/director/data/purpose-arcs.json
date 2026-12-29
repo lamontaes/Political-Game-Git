@@ -1,6 +1,6 @@
 {
   "schema": "director-purpose-arcs/1",
-  "note": "How a scene with a purpose plays (owner, Oct 15, evening: a setup, a person with a purpose, stakes, and an exchange that plays to resolved or refused). Moves only: no sentence is here; the English engine words each move from data/english/parts/scene-talk.json. A purpose names what the asker states and the player's reply moves (up to four; none says nothing, and leaving is the screen's own Leave control); `follow` is how the asker answers each reply move, chosen by the asker's traits through the shared decision table (each move's act kinds in `scene-talk.move`, data/content/trait-decisions.json, read by the trait engine's lean, the same lean every other decision reads; the highest wins, a tie by the stable hash, so no roll decides it); `again` is the player's replies (up to four) to that answer; `close` ends the exchange by its outcome. A yes or a no never ends a talk: the asker answers it, and the exchange closes only when the purpose is resolved or refused. A purpose may carry its own `follow` and `again`; the engine reads them before the shared ones, so a family talk never borrows a vote's answers.",
+  "note": "How a scene with a purpose plays (owner, Oct 15, evening: a setup, a person with a purpose, stakes, and an exchange that plays to resolved or refused). Moves only: no sentence is here; the words are the writers'. A purpose names what the asker states and the player's reply moves (up to four; none says nothing, and leaving is the screen's own Leave control); `follow` is how the asker answers each reply move, chosen by the asker's traits through the shared decision table (each move's act kinds in `scene-talk.move`, data/content/trait-decisions.json, read by the trait engine's lean, the same lean every other decision reads; the highest wins, a tie by the stable hash, so no roll decides it); `again` is the player's replies (up to four) to that answer; `close` ends the exchange by its outcome. A yes or a no never ends a talk: the asker answers it, and the exchange closes only when the purpose is resolved or refused. A purpose may carry its own `follow` and `again`; the engine reads them before the shared ones, so a family talk never borrows a vote's answers.",
   "parameters": {
     "rounds": {
       "value": 5,
@@ -4045,7 +4045,7 @@
       "counter": "counter-offer"
     },
     "stakes": {
-      "note": "How many beats a scene may open, by how much it matters (owner, Dec 1, Desk Q12: \"Other talks scale with how much they matter\"; interviews run their 8 to 15 exchanges through the sitting engine, sittings.json). A purpose not listed is `mid`.",
+      "note": "How many beats a scene may open, by how much it matters (owner, Dec 1, Desk Q12: \"Other talks scale with how much they matter\"; interviews run their 8 to 15 exchanges). A purpose not listed is `mid`.",
       "levels": {
         "low": {
           "value": 1,

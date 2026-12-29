@@ -7,8 +7,7 @@ import { catalogPolicyIds } from "../../../scripts/story/policies";
  * Every element, and every bank line that names its issues, names them by
  * the bill catalog's own policy ids (the CTO, Nov 24, 7140057819 on #9750:
  * "Every element names the issues it's about ... the bill-catalog policy ids
- * ... or "none" for issue-free moments"), so the coverage map
- * (scripts/story/coverage.ts) and the planner's `policy:<id>` facts read the
+ * ... or "none" for issue-free moments"), so the planner's `policy:<id>` facts read the
  * same ids. `["none"]` marks a moment no policy touches.
  */
 const ROOT = path.resolve(__dirname, "../../..");

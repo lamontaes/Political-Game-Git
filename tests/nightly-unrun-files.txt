@@ -4,6 +4,3 @@
 # To add a file, add its path on a new line. Never make this a required check.
 tests/src/english/bill-sections.test.ts
 tests/src/director/petition-short.test.ts
-tests/src/director/conversation-crime.test.ts
-tests/src/director/conversation-home-lines.test.ts
-tests/src/director/conversation-said.test.ts

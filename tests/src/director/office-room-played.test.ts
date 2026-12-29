@@ -7,8 +7,7 @@
  * resolveSetting). At a pinned place and seed, a legislator, the governor, a
  * mayor and a county official: every setting every scene type lists resolves
  * to somewhere people meet, never a payroll body, and a legislator whose job
- * is their state's treasury meets at the government's seat. The played
- * arrival lines are scripts/words/office-arrival-replay.ts.
+ * is their state's treasury meets at the government's seat.
  */
 import { describe, expect, it } from "vitest";
 import { buildBenchWorld } from "../../../src/bench/world";

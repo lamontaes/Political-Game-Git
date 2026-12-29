@@ -2,8 +2,7 @@
  * One sponsor asking the player about two bills on one evening, staged
  * through the legislature's own records (Words, Nov 2, option three, for
  * legislature-ask-skips-bills-the-committee-will-hold). A played year rarely
- * holds the evening (tests/src/director/one-sponsor-one-evening.test.ts keeps that
- * case for when it does), so here the sponsor files two real bills, the
+ * holds the evening, so here the sponsor files two real bills, the
  * engine schedules both for the same sitting, and the other members' choices
  * are set so the count stands even with the player undecided: the stand-in
  * (ruling 4, test files only). The engine itself writes the asks the evening

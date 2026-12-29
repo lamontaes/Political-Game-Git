@@ -67,7 +67,7 @@ description: >
 
 ## Promises
 
-- The engine is `src/core2/modules/promises.ts`; kinds live in `src/core2/data/promises/promise-kinds.json`, and the scene endings that make one in `src/director/data/promise-endings.json`. Cut a kind that no record can settle. Test in `tests/src/director/promises.test.ts`.
+- The engine is `src/core2/modules/promises.ts`; kinds live in `src/core2/data/promises/promise-kinds.json`. Cut a kind that no record can settle. Test in `tests/src/director/promises.test.ts`.
 
 ## Speed and memory
 

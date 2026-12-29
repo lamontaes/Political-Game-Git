@@ -212,8 +212,8 @@ const ROUTES: readonly Route[] = [
         state.placeName = world.place.displayName;
         state.opening = null;
         const opened = pick ? null : openTheGame(world.playerId!);
-        // Between the drawing steps the server answers the loading
-        // screen, which plays the world's story meanwhile (loading.ts).
+        // Between the drawing steps the server answers the loading screen's
+        // polls.
         const breathe = () => new Promise((resolve) => setImmediate(resolve));
         // The first screen's people and the faces the first menus show
         // (the player's card: household and closest ties) are drawn during

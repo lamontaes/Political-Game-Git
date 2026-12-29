@@ -57,8 +57,6 @@ export interface ServerState {
   /** The election nights each player has watched, and the mornings they canvassed. */
   nightsWatched: Set<string>;
   canvassedOn: Set<string>;
-  /** What the loading screen plays, from the world being built (loading.ts). */
-  /** The loading card's dry lines for the build in progress, with its place said in them. */
   /** Where the build is, for the loading screen's polls. */
   buildProgress: { stage: string; done: number; total: number };
   /** The opening, prepared during loading. */
@@ -306,10 +304,6 @@ export function goOutWith(
     people: scene.people.map((person) => ({ ...person, talkable: false })),
   };
 }
-
-// Where the build is, for the loading screen's polls.
-/** What the loading screen plays, from the world being built (loading.ts). */
-// The opening, prepared during loading.
 
 export const talkView = (value: ServerState["conversation"]) =>
   value && {

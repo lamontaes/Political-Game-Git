@@ -48,53 +48,39 @@ Journal and news
 | What                                   | Where                                                                                                                        |
 | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | The writing team's pages               | `data/english/pages/*.json`; how one comes in: `docs/design/adding-a-page.md`                                                |
-| Older banks of lines, on their way out | `data/english/parts/*.json`                                                                                                  |
-| His notes as testable rules; grades    | `data/english/line-rules.json`, `data/english/grades/`                                                                       |
-| Reviewer verdicts                      | `data/english/judged/`                                                                                                       |
+| The old speech lines, on their way out | `data/english/parts/outline-*.json`                                                                                          |
+| His notes as testable rules            | `data/english/line-rules.json`                                                                                               |
 | What fires a scene                     | `src/director/data/situation-types.json`, `circumstances.json`, `director.json` (`eventImpacts`)                             |
-| Scene shape and variants               | `purpose-arcs.json`, `arc-variants.json`, `src/director/purpose-scene.ts`                                                    |
-| Talk; Journal                          | `src/director/conversation.ts`; `src/director/journal.ts`, `src/english/mined/journal-bank.ts`                               |
+| Scene shape and variants               | `purpose-arcs.json`, `arc-variants.json`, `src/director/arc-variant.ts`                                                      |
+| A scene or a talk as it plays          | `src/director/written-scene.ts`; `src/director/conversation.ts`                                                              |
 | Speeches                               | `src/director/speech-outline.ts`, `speech-outlines.json`, `data/english/outlines.json`, `src/english/outline-planner.ts`     |
-| News wording; which outlet prints      | `src/bench/printed-words.ts`, `src/english/english-newscast.ts`; `src/core2/press-desk.ts`                                   |
-| Promises                               | `src/core2/modules/promises.ts`, `src/core2/data/promises/promise-kinds.json`, `src/director/data/promise-endings.json`      |
+| Which outlet prints a story            | `src/core2/press-desk.ts`                                                                                                    |
+| Promises                               | `src/core2/modules/promises.ts`, `src/core2/data/promises/promise-kinds.json`                                                |
 | Scene pictures                         | `situationPlaces` in `src/bench/data/scene-places.json`                                                                      |
 | Real-life elements and scene patterns  | `docs/story/elements/`, `docs/story/scene-patterns.json`                                                                     |
 | His voice                              | `docs/english/owner-voice.md`, `docs/coordination/voice-notes/`, `docs/english/his-words.md`, `docs/english/owner-grades.md` |
 
 Checks
 
-- `npm run words:rules` (run twice; the second changes nothing) and `npx vitest run tests/guards/english tests/english-parts-banks.test.ts`.
-- Reply pairs a page brings in need verdicts: `words:pairs -- --since <ref>`, `words:review`, `words:verdicts -- --from <dir>`. The session that brought them in does not judge them; plant known good and bad rows.
-- `npm run words:composed -- --check` for whole-text counts; `npm run scene-pictures` for pictures; `npx vitest run tests/src/director/director.test.ts` after director changes.
+- `npx vitest run tests/guards/english`.
+- `npm run scene-pictures` for pictures; `npx vitest run tests/src/director/director.test.ts` after director changes.
 
-Then read it as played, in drawn places at the current commit. `scripts/dialogue-batch/scene-year.ts --seed <seed>` plays a year and names the record behind each scene; `scripts/words/scene-beats.ts <purpose>` prints a reply tree; `scripts/dialogue-batch/printed-kinds.ts` and `paper-year.ts` show the paper. Read every line after the one before, each reply set together, and each opener across several lives. A line no run shows is unproven.
+Then read it as played, in drawn places at the current commit, through the screens a player uses. Read every line after the one before, each reply set together, and each opener across several lives. A line no run shows is unproven.
 
 Real people and their words are research only; nothing shipped uses their names or quotes.
 
 ## Traps
 
-Picking
-
-- Only the most specific fit plays. One new fact on one line hides its untagged siblings; ask the writing team for several versions of each tier.
-- In `scene-talk`, `requiresFacts` and `onlyWhen` both filter and both raise a line's rank, one per fact. Use `onlyWhen` for a fact the line needs true but does not name, and `excludesFacts` to hold it back. A use with a `key` or `beat` fits only that spot.
-- `conversation.json` ignores `onlyWhen`. The Journal bank takes a line's result stage from its own words ("won", "lost", "close") or the row's `stageFact`.
-- In news, words like "won", "passed", "rejected" or "tonight" silently require that fact, so "rejects the nominee" may never print. A story with no usable line prints without it.
-- An event kind printed as news needs its builder in `BUILDERS` (`src/bench/printed-words.ts`).
-- A line's key comes from its words. When the writing team sends a page again with changed words, update `after` and rerun verdicts.
-- Read a slot with every fill: `{about}` can be a gerund, a topic can be plural, `{office}` may print as "the seat", and a short name of an issue has no side, so never "hold the line on {issue}".
-
 Scenes that silently vanish
 
-- A purpose the bank cannot word becomes a journal line or an empty scene, with no error. A tree with fewer than two repliable moves is skipped.
-- A table row is not a record: a scene needs a logged event. An action nothing calls in play never fires; count it first with `scripts/dialogue-batch/event-count.ts`.
+- A moment with no page does not open: `momentOpens` in `src/director/written-scene.ts` says which ones have words.
+- A table row is not a record: a scene needs a logged event. An action nothing calls in play never fires; count it first with `scripts/story/event-count.ts`.
 - A scene about the player's own act may need `stopsDay`, or it never stops the day. `seasonCap` in `director.json` limits repeats.
 - The engine offers and the player decides: write the yes from the player's reply, never for them.
 - Deleting a scene kind can silence talk that read its moments, and can orphan the only way to write a record. Check the causes and menu acts it carried.
 
 Files and builds
 
-- Splice bank edits; a JSON round trip reflows the whole file. Merge banks by piece key, and regenerate verdict files instead of hand-merging.
-- Never `git checkout data/english` to undo an edit: it also throws away verdicts in `judged/`. After adding a grade file, run `npm run words:grade`.
 - Scripts and tests read the working tree, so do not switch branches while one runs.
 - One world run at a time; they take gigabytes.
 

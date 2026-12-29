@@ -310,6 +310,3 @@ export function employerSaid(name: string, record: EmployerRecord): string {
     ? `the ${name}`
     : name;
 }
-
-/** How a race was decided, as talk says it (`src/director/race-margin.ts`). */
-export type RaceMargin = "close" | "wide" | "middle" | "alone";

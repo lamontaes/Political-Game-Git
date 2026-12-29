@@ -23,7 +23,7 @@ import type { PersonId } from "../../../src/core2/types";
 // the dev card's Hold the vote runs the floor at its first margin, "Passes by
 // 5" (dev-bill-card.mjs `decide({})`, DevMode.decideAt): the roll keeps the
 // player's No and the other members fill the margin. Pinned where
-// press-comment-after-vote.test.ts pins the colleague's no: Island Pond,
+// a colleague votes no: Island Pond,
 // Vermont (5035725), seed pr-44:0.
 const SEED = "pr-44:0";
 const KEY = "5035725";
