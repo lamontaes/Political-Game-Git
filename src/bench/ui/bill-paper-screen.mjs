@@ -1,5 +1,7 @@
 /* global URLSearchParams */
 // Moved out of src/bench/play.mjs by scripts/screens/split-client.mjs: openBillPaper takes the page's context first.
+import { face } from "./face.mjs";
+import { el } from "./dom.mjs";
 import { line } from "./text.mjs";
 import { stripSection } from "./strips.mjs";
 import { makeButton } from "./button.mjs";
@@ -30,6 +32,7 @@ export async function openBillPaper(ctx, billId, show, back, backLabel) {
   const law = ["signed", "enacted", "overridden"].includes(stage.status);
   // The bill's number and its body's name over the room that body works in (the government
   // screen's own room picture for that body); none when the body has no picture.
+  const portraits = new Map();
   const band = await ctx
     .api(
       `/api/government/bodies?${new URLSearchParams({
@@ -44,6 +47,9 @@ export async function openBillPaper(ctx, billId, show, back, backLabel) {
     )
     .then((bodies) => {
       const rows = [...bodies.legislative, ...bodies.executive];
+      for (const row of rows)
+        for (const m of row.members ?? [])
+          if (m.cardId && m.face) portraits.set(m.cardId, m.face);
       // A federal bill names its chamber by kind ("federal:us-house"); the list names the
       // viewer's own state's seats of it ("office:US-WA:us-house", or the delegate's).
       const kind = /^federal:(.+)$/.exec(paper.bodyOfficeId ?? "")?.[1];
@@ -186,6 +192,29 @@ export async function openBillPaper(ctx, billId, show, back, backLabel) {
       voteLabel: words.vote ?? "",
       band,
       stage: [...receipts, ...stageNodes],
+      people: (view.yourMembers ?? []).map((m) => {
+        const f = portraits.get(m.memberId),
+          w = ctx.controls.billStage;
+        const v = m.vote
+          ? w[m.vote]
+          : { for: w.toldFor, against: w.toldAgainst, open: w.toldOpen }[
+              m.told
+            ];
+        return el(
+          "div",
+          { className: "bill-member" },
+          ...(f ? [face(f)] : []),
+          el(
+            "div",
+            {},
+            el("b", { textContent: m.name }),
+            el("small", {
+              textContent: [m.title, v].filter(Boolean).join(" · "),
+            }),
+          ),
+        );
+      }),
+      peopleLabel: pageWords.yourMembers,
       estimateLabel: (law ? words.estimateDone : words.estimate) ?? "",
       // The budget lines the bill sets, this year beside last year's.
       extra: billFigures({

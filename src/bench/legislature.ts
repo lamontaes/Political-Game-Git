@@ -3,6 +3,7 @@ import { policySeriesAtLevel } from "../core2/policy-answers";
 import { drawing, townArt } from "./placement";
 import { coreAPI } from "../core2/state";
 import { makeIsoDate } from "../core2/kernel/dates";
+import { governmentProperName } from "../core2/government-proper-name";
 import { AMOUNT_SERIES, lawChain, lawHere } from "../core2/modules/laws";
 import { bodyNumbering } from "../core2/legislature-bill-form";
 import { campaignParameter } from "../core2/campaign-data";
@@ -26,6 +27,8 @@ import {
   localPlaceOf,
   bodyReach,
   bodyRow,
+  carryAsksAwaiting,
+  clotureVotesNeeded,
   currentAmount,
   draftBill,
   FEDERAL_HOUSE,
@@ -44,6 +47,7 @@ import {
   type BillRow,
   type Provision,
 } from "../core2/modules/legislature";
+import { PROMISES_MODULE_ID, promisesOf } from "../core2/modules/promises";
 import { placeWhereItMeets } from "../core2/modules/office-day";
 import {
   allOffices,
@@ -365,6 +369,7 @@ export function seatView(core: CoreState, personId: string) {
     return {
       bodies: [],
       bills: [],
+      requests: [],
       amounts: [],
       questions: [],
       incompatibilities: [],
@@ -374,10 +379,17 @@ export function seatView(core: CoreState, personId: string) {
   const bills = (sponsoredBills(core, personId) as unknown as BillRow[]).map(
     (bill) => {
       const votes = votesOn(api, bill.id);
+      const spoken = spokenDesignation(bill.number, bill.form.kind);
+      const titled = billTitleOf({
+        form: bill.form,
+        provisions: bill.provisions,
+        budgetFor: bill.budgetFor,
+      });
       return {
         bill,
         // The bill said with its form's word ("Ordinance 2025-8"), never bare.
-        spoken: spokenDesignation(bill.number, bill.form.kind),
+        spoken,
+        title: titled?.title ?? spoken,
         ...floorOf(core, bill),
         votes: votes.map((row) => ({
           ...row,
@@ -388,12 +400,64 @@ export function seatView(core: CoreState, personId: string) {
     },
   );
   // Each body's own catalog: what its level can pass, with the amount in force.
-  const bodies = bodiesOf(core, personId).map((body) => ({
-    ...body,
-    menus: menusFor(api, body.level, body.officeId),
-  }));
+  const bodies = bodiesOf(core, personId).map((body) => {
+    const row = bodyOf(api, body.officeId);
+    const office = officeById(api, body.officeId);
+    const rawGov = row?.governmentName ?? office?.governmentName;
+    const jurisdiction = row?.jurisdiction ?? office?.jurisdiction ?? "";
+    return {
+      ...body,
+      government: rawGov
+        ? governmentProperName(rawGov, jurisdiction)
+        : body.title,
+      cloture: clotureVotesNeeded(api, body.officeId),
+      menus: menusFor(api, body.level, body.officeId),
+    };
+  });
+  // Real requests on record for this official: waiting carry-asks and open policy promises.
+  const myKeys = new Set([
+    personId,
+    ...bodies.flatMap((body) =>
+      body.members.filter((m) => m.you).map((m) => m.key),
+    ),
+  ]);
+  const provisionKey = (p: Provision) =>
+    p.kind === "law-amount" && p.series
+      ? `series:${p.series}`
+      : p.kind === "policy-question" && p.question
+        ? `question:${p.question}`
+        : p.kind === "budget-line" && p.line
+          ? `line:${p.line}`
+          : null;
+  const carryRequests = carryAsksAwaiting(api)
+    .filter((ask) => myKeys.has(ask.memberId))
+    .map((ask) => ({
+      personId: ask.askerId,
+      name: personName(core, ask.askerId),
+      face: faceOf(core, ask.askerId.replace(/^official:/, ""), "default"),
+      date: ask.date,
+      source: "carry-ask" as const,
+      bodyOfficeId: ask.bodyOfficeId,
+      keys: ask.provisions
+        .map(provisionKey)
+        .filter((k): k is string => Boolean(k)),
+    }));
+  const promiseRequests = (
+    core.modules.has(PROMISES_MODULE_ID) ? promisesOf(api, personId) : []
+  )
+    .filter((row) => row.outcome === "open" && Boolean(row.question))
+    .map((row) => ({
+      personId: row.otherId,
+      name: personName(core, row.otherId),
+      face: faceOf(core, row.otherId, "default"),
+      date: row.since,
+      source: "promise" as const,
+      bodyOfficeId: null,
+      keys: [`question:${row.question!}`],
+    }));
   return {
     bodies,
+    requests: [...carryRequests, ...promiseRequests],
     // Seats the law made them leave on taking another (offices engine).
     incompatibilities: incompatibilitiesOf(core, personId),
     amounts: lawHere(api, undefined, AMOUNT_SERIES).map((row) => ({

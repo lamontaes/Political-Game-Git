@@ -173,7 +173,7 @@ export function billPaper(paper) {
     prose(paper.title),
     // A field and a name, not prose: the glossary does not underline the label (CTO, Nov 24:
     // "Sponsor is underlined like a link").
-    sponsorLine(paper.sponsor),
+
     ...(views ? [changes] : []),
     // A section the paper has typed above is not listed again; one with no
     // typed clause is listed here, so every section can be clicked once.
@@ -187,6 +187,7 @@ export function billPaper(paper) {
       return open;
     }),
   );
+  typed.append(sponsorLine(paper.sponsor));
   const where = [
     ...(paper.where?.heading
       ? [el("p", { className: "lbig", textContent: paper.where.heading })]
@@ -230,6 +231,7 @@ export function billPaper(paper) {
         // Where the bill stands and what the player may do about it (the
         // committee, the floor, staff, their vote), under where it is.
         ...(paper.stage ?? []),
+        estimateStrip,
       ),
       el(
         "div",
@@ -239,7 +241,9 @@ export function billPaper(paper) {
       el(
         "div",
         { className: "mx3col" },
-        estimateStrip,
+        ...(paper.people?.length
+          ? [stripSection(2, paper.peopleLabel, ...paper.people)]
+          : []),
         ...(paper.extra ?? []),
         ...(votes.length ? [stripSection(2, paper.voteLabel, ...votes)] : []),
       ),

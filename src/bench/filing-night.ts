@@ -32,11 +32,17 @@ export function trackReturn(
     trip.minute ??= at.minuteOfDay;
     if (trip.minute === at.minuteOfDay) return;
   }
-  if (trip.minute !== undefined) pending.delete(core);
+  if (trip?.minute !== undefined) pending.delete(core);
 }
 
 type Night = Conversation & {
-  night: { id: string; contest: string; office: string; knew: boolean };
+  night: {
+    id: string;
+    contest: string;
+    office: string;
+    knew: boolean;
+    shift?: string;
+  };
 };
 export function isNight(t: Conversation): t is Night {
   return "night" in t;
@@ -49,15 +55,25 @@ export function filingNight(
   room: () => readonly string[],
   look = false,
 ) {
+  const known = core.knowledgeByPerson.get(other);
+  const promise = known?.get("home:" + me + ":one-more");
   const trip = pending.get(core);
+  const later =
+    !trip &&
+    promise?.access === "told" &&
+    promise.learnedAt < at.date &&
+    !known?.has("home:" + promise.sourceId + ":asked")
+      ? promise
+      : undefined;
+  const id = trip?.id ?? later?.sourceId;
   if (
-    !trip ||
-    trip.clerk === other ||
+    !id ||
+    trip?.clerk === other ||
     me === other ||
-    (trip.minute !== undefined && trip.minute !== at.minuteOfDay)
+    (trip?.minute !== undefined && trip.minute !== at.minuteOfDay)
   )
     return;
-  const event = core.durableLog.get(trip.id),
+  const event = core.durableLog.get(id),
     contest = event?.facts?.contestId,
     office = event?.facts?.office;
   const person = core.people.get(other);
@@ -65,7 +81,7 @@ export function filingNight(
     !event ||
     !contest ||
     !office ||
-    event.date !== at.date ||
+    event.date !== (later?.learnedAt ?? at.date) ||
     !event.personIds.includes(me) ||
     event.witnessIds?.includes(other) ||
     event.personIds.includes(other) ||
@@ -90,15 +106,25 @@ export function filingNight(
         return;
     }
   }
-  const known = core.knowledgeByPerson.get(other);
+  const filed = known?.get("home:" + id + ":filed");
   if (
-    known?.has("home:" + trip.id + ":filed") ||
-    (known && [...known.values()].some((fact) => fact.sourceId === trip.id))
+    later
+      ? filed?.sourceId !== id
+      : filed ||
+        (known && [...known.values()].some((fact) => fact.sourceId === id))
   )
     return;
   const knew = known?.get("candidate:" + me)?.value === contest;
   if (look) return true;
-  pending.delete(core);
+  if (later)
+    coreAPI(core).observe(other, {
+      key: "home:" + id + ":asked",
+      value: bank[444]!,
+      sourceId: id,
+      learnedAt: at.date,
+      access: "self",
+    });
+  else pending.delete(core);
   keepVoice(core, other);
   return turn(
     {
@@ -112,11 +138,45 @@ export function filingNight(
       used: [],
       recorded: [],
       topics: ["O362"],
-      night: { id: trip.id, contest, office: titleInSentence(office), knew },
+      night: {
+        id,
+        contest,
+        office: titleInSentence(office),
+        knew,
+        shift: later ? undefined : secondStory(core, me, other),
+      },
     },
-    [10],
-    [251, 13, 17, 337],
+    later ? [444] : [10],
+    later ? [62, 447, 449, 451] : [251, 13, 17, 337],
   );
+}
+// W2 needs a worked shift and an earlier day at the same job.
+function secondStory(core: CoreState, me: PersonId, other: PersonId) {
+  const job = core.people.get(me)?.jobId;
+  if (!job) return;
+  const shift = core.work.lastAttendanceByJob.get(job);
+  if (
+    !shift ||
+    shift.date !== core.date ||
+    shift.attendedMinutes <= 0 ||
+    shift.personId !== me
+  )
+    return;
+  for (const fact of core.knowledgeByPerson.get(other)?.values() ?? [])
+    if (fact.sourceId === shift.id) return;
+  for (const day of core.work.detailedAttendance.values())
+    if (
+      day.jobId === job &&
+      day.personId === me &&
+      day.date < core.date &&
+      day.attendedMinutes > 0
+    )
+      return shift.id;
+}
+function closeFiling(t: Night, said: number[]) {
+  return t.night.shift
+    ? turn(t, [...said, 371], [62, 374, 376, 378])
+    : turn(t, [...said, 365]);
 }
 const bank: Record<number, string> = words;
 function turn(t: Night, said: number[], offers: number[] = []): Night {
@@ -145,6 +205,11 @@ export function answerNight(core: CoreState, t: Night, key: string | null) {
   const pick = t.choices.find((x) => x.key === key);
   if (!t.choices.length || (!pick && key !== null))
     throw Error("Not an offered line.");
+  if (!pick && t.choices.some((c) => c.key === "O362:447"))
+    return turn(t, [454]);
+  if (!pick && t.choices.some((c) => c.key === "O362:376"))
+    return turn(t, [381]);
+  if (!pick && t.choices.some((c) => c.key === "O362:64")) return turn(t, [77]);
   if (!pick && t.choices.length === 1) return turn(t, [365]);
   if (!pick)
     return turn(t, [
@@ -188,9 +253,33 @@ export function answerNight(core: CoreState, t: Night, key: string | null) {
     case "O362:259":
       return turn(next, [260], [261]);
     case "O362:261":
-      return turn(next, [365]);
+      return closeFiling(next, []);
     case "O362:262":
-      return turn(next, [263, 365]);
+      return closeFiling(next, [263]);
+    case "O362:374":
+      return turn(next, [375]);
+    case "O362:376":
+      remember("home:" + t.playerId + ":one-more", pick.text);
+      return turn(next, [377]);
+    case "O362:378":
+      return turn(next, [379]);
+    case "O362:447":
+      return turn(next, [448]);
+    case "O362:449":
+      return turn(next, [450]);
+    case "O362:451":
+      return turn(next, [452]);
+    case "O362:62":
+      remember("home:" + id + ":work", pick.text);
+      return turn(next, [63], [64, 66, 69]);
+    case "O362:64":
+      return turn(next, [65]);
+    case "O362:66":
+      return turn(next, [67], [68]);
+    case "O362:68":
+      return turn(next, []);
+    case "O362:69":
+      return turn(next, [70]);
     case "O362:13":
       return turn(next, [14, 365]);
     case "O362:17":
