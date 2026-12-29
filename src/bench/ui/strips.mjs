@@ -5,7 +5,6 @@
 // right, each a header strip of its own depth under a broken gold outline.
 // Every screen of that look builds from these parts, never its own markup.
 import { el } from "./dom.mjs";
-import { rosterScreen } from "./roster-screen.mjs";
 import { partyClass as partyClassOf } from "./map.mjs";
 import { face as drawFace } from "./face.mjs";
 
@@ -334,43 +333,6 @@ export function settingRow(label, control) {
     el("span", { className: "setting-label", textContent: label }),
     control,
   );
-}
-
-/**
- * The patch notes screen on the one list-beside-detail part (`rosterScreen`): the builds
- * listed at the left, newest first, and the chosen build's notes in a strip per heading.
- * `builds`: [{ name, when, groups: [{ heading, notes: [text] }] }], newest first.
- */
-export function patchNotesScreen({ builds, title }) {
-  return rosterScreen({
-    title,
-    className: "patch-notes",
-    // The panel takes the whole window, so the list shows as many builds as the window holds.
-    maxRows: 20,
-    groups: [
-      {
-        entries: builds.map((build, at) => ({
-          key: String(at),
-          label: build.name,
-          aside: build.when,
-          build,
-        })),
-      },
-    ],
-    render: ({ build }) =>
-      build.groups.map((group, at) =>
-        stripSection(
-          Math.min(at + 2, 5),
-          group.heading,
-          // Short bullets under a heading, like a real patch note.
-          el(
-            "ul",
-            { className: "patch-list" },
-            ...group.notes.map((note) => el("li", { textContent: note })),
-          ),
-        ),
-      ),
-  });
 }
 
 /** The journal: its title, and that nothing is written yet. */

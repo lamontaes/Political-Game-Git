@@ -114,7 +114,6 @@ import {
   departmentRow,
   journalScreen,
   rowsBeside,
-  patchNotesScreen,
   seatNumbers,
   voteRows,
   rosterTitle,
@@ -122,6 +121,7 @@ import {
   rosterSide,
 } from "./ui/strips.mjs";
 import { savesScreen } from "./ui/saves-screen.mjs";
+import { patchNotesScreen } from "./ui/patch-notes-screen.mjs";
 import { optionsScreen } from "./ui/options-screen.mjs";
 import {
   lessMotionOn,
@@ -3560,25 +3560,14 @@ function endStoryOnWholeLine(facts) {
   const body = facts.querySelector('[data-life="1"] .secbody');
   if (body) endOnWholeLine(body);
 }
-/**
- * A page of running text that scrolls in its own box (the patch notes) ends on its
- * last whole line too, measured as the story's is; the box is measured again when the page changes
- * and once its faces and pictures are in.
- */
-function endPagesOnWholeLine(root) {
-  const pages = () =>
-    root.querySelectorAll(".roster-screen.patch-notes > .roster-page");
-  const fit = () => {
-    for (const page of pages()) endOnWholeLine(page);
+/** Patch notes' headings in the order the drawing puts them. */
+const NOTE_HEADINGS = ["Added", "Improved", "Changed", "Fixed"];
+function byDrawnHeading(a, b) {
+  const rank = (group) => {
+    const at = NOTE_HEADINGS.indexOf(group.heading);
+    return at < 0 ? NOTE_HEADINGS.length : at;
   };
-  document.fonts?.ready.then(() => requestAnimationFrame(fit));
-  for (const page of pages())
-    for (const image of page.querySelectorAll("img"))
-      if (!image.complete)
-        image.addEventListener("load", () => requestAnimationFrame(fit), {
-          once: true,
-        });
-  requestAnimationFrame(fit);
+  return rank(a) - rank(b);
 }
 /** A box that scrolls is cut back to the foot of the last line it shows whole. */
 function endOnWholeLine(body) {
@@ -4887,41 +4876,30 @@ const sheets = {
       onReset: resetLearned,
     });
   },
-  /**
-   * The title's Patch notes, as the Nov 8 front mock draws it (fr-notes): the builds in a
-   * strip at the left, newest first, and the chosen build's changes in a strip per heading
-   * (Changed, Improved, Fixed), each note's text under it. The release machinery's file is
-   * the only source; no card per note, no chips.
-   */
+  /** The title's Patch notes (ui/patch-notes-screen.mjs), from the release file alone. */
   async patchNotes() {
     const { releases } = await api("/api/patch-notes");
-    const labels = controls.patchNotes ?? {};
-    return [
-      ...patchNotesScreen({
-        title: labels.builds,
-        builds: releases.map((r) => ({
+    return patchNotesScreen({
+      builds: releases.map((r) => {
+        // The release file says "Released November 8, 2026."; the list shows the day.
+        const day = new Date(
+          `${String(r.released ?? "")
+            .replace(/^Released\s+/i, "")
+            .replace(/\.$/, "")} 12:00 UTC`,
+        );
+        return {
           name: r.version,
-          // The release file says "Released November 8, 2026."; the list shows "Nov 8".
-          when: (() => {
-            const day = new Date(
-              String(r.released ?? "")
-                .replace(/^Released\s+/i, "")
-                .replace(/\.$/, ""),
-            );
-            return Number.isNaN(day.getTime())
-              ? ""
-              : day.toLocaleDateString("en-US", {
-                  month: "short",
-                  day: "numeric",
-                });
-          })(),
-          groups: (r.groups ?? []).map((group) => ({
+          when: Number.isNaN(day.getTime())
+            ? ""
+            : dateWords(day.toISOString().slice(0, 10), { year: false }),
+          // The drawn order of headings; any other keeps the file's place after them.
+          groups: [...(r.groups ?? [])].sort(byDrawnHeading).map((group) => ({
             heading: group.heading,
             notes: group.notes.map((note) => note.headline),
           })),
-        })),
+        };
       }),
-    ];
+    });
   },
   /**
    * The title's Saved games (ui/saves-screen.mjs): every saved life, to play or delete.
@@ -6861,20 +6839,6 @@ async function openSheet(tab) {
     "options-sheet",
     tab === "options" || !$("front").hidden,
   );
-  // Patch notes opened from the title sit beside the title menu, never over it (CTO, Nov 24: the panel
-  // overlapped the menu and cut off "Continue as ..."): centered in the room to its right.
-  const sheetEl = $("sheet");
-  if (tab === "patchNotes" && !$("front").hidden) {
-    const scale = uiScale();
-    const edge = $("front").getBoundingClientRect().right / scale + 16;
-    const room = viewWidth() - 24 - edge;
-    const width = Math.min(760, room);
-    sheetEl.style.width = `${width}px`;
-    sheetEl.style.left = `${edge + room / 2}px`;
-  } else {
-    sheetEl.style.width = "";
-    sheetEl.style.left = "";
-  }
   const character = groupOf(tab) === "who";
   // You carries its own bust (the approved strip screen). Jobs and study and
   // Your life are strip screens too: no full-body figure stands beside a menu
@@ -6919,7 +6883,6 @@ async function openSheet(tab) {
   show("sheet", true);
   $("game").classList.add("sheet-open");
   fitPagers($("sheet-body"));
-  endPagesOnWholeLine($("sheet-body"));
 }
 /**
  * No menu scrolls (owner, Oct 29; Lane 4, path 11): once a sheet is on
@@ -7135,7 +7098,6 @@ $("sheet-close").addEventListener("click", leaveSheet);
 // A roster screen's next page is fitted like a sheet just opened (its lists, the panel's height).
 $("sheet-body").addEventListener("roster-page", (event) => {
   fitPagers(event.target);
-  endPagesOnWholeLine($("sheet-body"));
 });
 document.addEventListener("fullscreenchange", () => {
   const checkbox = document.querySelector('[data-testid="options-fullscreen"]');
@@ -7146,7 +7108,6 @@ fitUiScale();
 window.addEventListener("resize", fitUiScale);
 window.addEventListener("resize", () => {
   if (!$("person").hidden) endStoryOnWholeLine($("person-facts"));
-  if (!$("sheet").hidden) endPagesOnWholeLine($("sheet-body"));
 });
 
 // A dock that comes into view under a resting pointer (the click that began the

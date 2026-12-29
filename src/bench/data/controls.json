@@ -1437,10 +1437,6 @@
     "here": "Here",
     "related": "Related"
   },
-  "patchNotes": {
-    "release": "Release",
-    "builds": "Builds"
-  },
   "budgetStrips": {
     "departments": "Departments",
     "comingIn": "Coming in",
