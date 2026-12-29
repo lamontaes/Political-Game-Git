@@ -7130,7 +7130,8 @@ body.color-blind .meeting-member.vote-abstain {
   bottom: auto;
   width: 1312px;
   max-width: calc(var(--vw) - 104px - var(--gutter));
-  height: 806px;
+  /* A short window keeps the date strip clear under the panel. */
+  height: min(806px, calc(var(--vh) - 104px));
   max-height: none;
 }
 #game #sheet:has(.metrics-screen) #sheet-body {
@@ -7171,6 +7172,7 @@ body.color-blind .meeting-member.vote-abstain {
   flex-direction: column;
   gap: 8px;
   min-width: 0;
+  overflow: auto;
 }
 .metrics-areas,
 .metrics-cards > *,
@@ -7239,7 +7241,7 @@ body.color-blind .meeting-member.vote-abstain {
   display: flex;
   flex: none;
   gap: 8px;
-  height: 146px;
+  min-height: 146px;
 }
 .metrics-card {
   display: flex;
@@ -7400,4 +7402,13 @@ body.color-blind .meeting-member.vote-abstain {
   flex: none;
   width: 238px;
   padding: 14px 18px;
+}
+/* At 720 high every row of the first table still shows. */
+@media (max-height: 800px) {
+  #sheet-body .metrics-row {
+    height: 30px;
+  }
+  .metrics-report {
+    min-height: 0;
+  }
 }
