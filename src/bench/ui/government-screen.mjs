@@ -436,19 +436,10 @@ export function governmentScreen({
               "ul",
               { className: "gov-pos-list" },
               ...positions.map((p) =>
-                el(
-                  "li",
-                  { className: "gov-pos-item" },
-                  el("span", {
-                    className: `gov-pos-side ${p.position > 0 ? "for" : "against"}`,
-                    textContent:
-                      p.position > 0 ? labels.partyFavors : labels.partyOpposes,
-                  }),
-                  el("span", {
-                    className: "gov-pos-text",
-                    textContent: p.said,
-                  }),
-                ),
+                el("li", {
+                  className: "gov-pos-item",
+                  textContent: `${p.position > 0 ? labels.standFor : labels.standAgainst} ${p.about}`,
+                }),
               ),
             ),
           )
@@ -600,8 +591,35 @@ export function governmentScreen({
           textContent: fill(labels.seatsTotal, { n: total }),
         });
 
+    // One house of two is named for what it is; a single body keeps its name.
+    const chamberName =
+      body.kind === "legislature-upper" || body.kind === "us-senate"
+        ? labels.senateShort
+        : LOWER_KINDS.has(body.kind)
+          ? labels.houseShort
+          : body.name;
+    const partyWord = (party) =>
+      labels.partySingular?.[party] ?? party ?? labels.nonpartisan;
+    const personNode = (who, role, facts) => {
+      const card = makeButton(
+        {
+          className: `member-card gov-chamber-person ${partyClass(who.party)}`,
+        },
+        drawFace(who.face, { shape: "bust-small", alt: who.name }),
+        el(
+          "span",
+          { className: "gov-person-text" },
+          el("span", { className: "gov-person-role" }, role),
+          el("span", { className: "member-name", textContent: who.name }),
+          el("span", { className: "gov-person-party", textContent: facts }),
+        ),
+      );
+      card.addEventListener("click", () => onOpenPerson(who.cardId));
+      return card;
+    };
+
     const headNodes = [
-      el("h3", { className: "gov-band-title", textContent: body.name }),
+      el("h3", { className: "gov-band-title", textContent: chamberName }),
       seeAllBtn,
     ];
 
@@ -619,58 +637,45 @@ export function governmentScreen({
       const seated = (body.members ?? []).find(
         (m) => m.cardId === leader.cardId,
       );
-      const card = makeButton(
-        {
-          className: `member-card gov-chamber-person ${partyClass(seated?.party ?? null)}`,
-        },
-        drawFace(seated?.face ?? leader.face, {
-          shape: "bust-small",
-          alt: leader.name,
-        }),
-        el(
-          "span",
-          { className: "gov-person-text" },
-          el(
-            "span",
-            { className: "gov-person-role" },
-            termLabel(words(leader.post)),
-          ),
-          el("span", { className: "member-name", textContent: leader.name }),
+      leaderZone.append(
+        personNode(
+          {
+            cardId: leader.cardId,
+            name: leader.name,
+            party: seated?.party ?? null,
+            face: seated?.face ?? leader.face,
+          },
+          termLabel(words(leader.post)),
+          partyWord(seated?.party),
         ),
       );
-      card.addEventListener("click", () => onOpenPerson(leader.cardId));
-      leaderZone.append(card);
     }
 
-    // Zone 3: Actual local representative(s) with busts (allow 2 for federal Senate)
-    const ownMax = body.kind === "us-senate" ? 2 : 2;
+    // Zone 3: the player's own member or members, said as theirs.
     const ownReps = data.state?.own
-      ? (body.members ?? []).filter((m) => m.own).slice(0, ownMax)
+      ? (body.members ?? []).filter((m) => m.own).slice(0, 2)
       : [];
+    const mine =
+      chamberName === labels.senateShort
+        ? labels.mySenator
+        : chamberName === labels.houseShort
+          ? labels.myRepresentative
+          : fill(labels.myMember, {
+              title: String(body.title ?? "").toLowerCase(),
+            });
     const repsZone = el(
       "div",
       {
         className: `gov-chamber-reps${ownReps.length > 1 ? " pair" : ""}`,
       },
       ...ownReps.map((m) => {
-        const seatLine =
+        const seat =
           body.kind === "us-senate" ? "" : seatWords(body, m.district);
-        const roleLine =
-          [seatLine, m.party].filter(Boolean).join(" · ") || body.title;
-        const card = makeButton(
-          {
-            className: `member-card gov-chamber-person ${partyClass(m.party)}`,
-          },
-          drawFace(m.face, { shape: "bust-small", alt: m.name }),
-          el(
-            "span",
-            { className: "gov-person-text" },
-            el("span", { className: "gov-person-role", textContent: roleLine }),
-            el("span", { className: "member-name", textContent: m.name }),
-          ),
+        return personNode(
+          m,
+          mine,
+          [partyWord(m.party), seat].filter(Boolean).join(", "),
         );
-        card.addEventListener("click", () => onOpenPerson(m.cardId));
-        return card;
       }),
     );
 
@@ -687,82 +692,75 @@ export function governmentScreen({
 
   // ---- Band 3 (Local) / Band 4 (State & Federal): Recent votes ----
   const buildVotesBand = (bodies) => {
+    const houses = new Map(
+      bodies.map((b) => [
+        b.name,
+        UPPER_KINDS.has(b.kind) && b.kind !== "legislature-unicameral"
+          ? labels.senateShort
+          : LOWER_KINDS.has(b.kind)
+            ? labels.houseShort
+            : null,
+      ]),
+    );
+    const houseOf = (name) => houses.get(name) ?? null;
     const combined = bodies
       .flatMap((b) =>
-        (b.recentVotes ?? []).map((v) => ({
-          ...v,
-          chamberName: bodies.length > 1 ? b.name : null,
-        })),
+        (b.recentVotes ?? []).map((v) => ({ ...v, chamberName: b.name })),
       )
       .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""))
       .slice(0, RECENT_VOTES_SHOWN);
 
     const rows = combined.map((v) => {
-      const verdictWord = v.repealed
+      const canOpen = Boolean(v.openable || v.rollCall || v.hasRollCall);
+      const verdict = v.repealed
         ? labels.repealed
         : v.passed
           ? labels.passed
           : labels.failed;
-      const tallyText = `${verdictWord} · ${fill(labels.yesCount, { n: v.yes })}, ${fill(labels.noCount, { n: v.no })}`;
-      const canOpen = Boolean(v.openable || v.rollCall || v.hasRollCall);
-
-      let noteNode = null;
+      // At home: how it came out. Above the town: which house, and the count.
+      const result = fill(labels.voteResult, {
+        by:
+          isLocal || v.repealed ? verdict : (houseOf(v.chamberName) ?? verdict),
+        yes: v.yes,
+        no: v.no,
+      });
+      let note = "";
       if (isLocal && v.minority?.length) {
-        const sideLabel = v.passed ? labels.no : labels.yes;
-        const shownNames = v.minority.slice(0, 3).join(", ");
+        const shown = v.minority.slice(0, 3).map(lastNameOf).join(", ");
         const extra = v.minority.length > 3 ? ` +${v.minority.length - 3}` : "";
-        noteNode = el("span", {
-          className: "gov-vote-note",
-          textContent: `${sideLabel}: ${shownNames}${extra}`,
-        });
+        note = `${v.passed ? labels.no : labels.yes}: ${shown}${extra}`;
       } else if (!isLocal && v.ownVotes?.length) {
-        const parts = v.ownVotes.map((ov) =>
-          el(
-            "span",
-            { className: `gov-own-vote ${ov.vote}` },
-            `${lastNameOf(ov.name)}: ${ov.vote === "yes" ? labels.yes : labels.no}`,
-          ),
-        );
-        noteNode = el("span", { className: "gov-vote-note" }, ...parts);
+        const upper = houseOf(v.chamberName) === labels.senateShort;
+        note = v.ownVotes
+          .map((ov) =>
+            fill(labels.ownVoted, {
+              who:
+                v.ownVotes.length > 1
+                  ? lastNameOf(ov.name)
+                  : upper
+                    ? labels.mySenator
+                    : labels.myRepresentative,
+              vote: (ov.vote === "yes" ? labels.yes : labels.no).toLowerCase(),
+            }),
+          )
+          .join(" · ");
       }
-
-      const openBtn = canOpen
-        ? (() => {
-            const btn = makeButton({
-              className: "gov-vote-open",
-              textContent: labels.rollCallOpen,
-            });
-            btn.addEventListener("click", () => openVoteRollCall(v));
-            return btn;
-          })()
-        : null;
-
+      let open = el("span", { className: "gov-vote-spacer" });
+      if (canOpen) {
+        open = makeButton({
+          className: "gov-vote-open",
+          textContent: labels.rollCallOpen,
+        });
+        open.addEventListener("click", () => openVoteRollCall(v));
+      }
       return el(
         "div",
         { className: "gov-vote-row" },
-        el(
-          "div",
-          { className: "gov-vote-main" },
-          el("span", { className: "gov-vote-title", textContent: v.title }),
-          el("span", {
-            className: "gov-vote-date",
-            textContent: [short(v.date), v.chamberName]
-              .filter(Boolean)
-              .join(" · "),
-          }),
-        ),
-        el(
-          "div",
-          { className: "gov-vote-result" },
-          el("span", {
-            className: `gov-vote-verdict ${v.passed && !v.repealed ? "passed" : "failed"}`,
-            textContent: tallyText,
-          }),
-          ...(noteNode ? [noteNode] : []),
-        ),
-        ...(openBtn
-          ? [openBtn]
-          : [el("span", { className: "gov-vote-spacer" })]),
+        el("span", { className: "gov-vote-title", textContent: v.title }),
+        el("span", { className: "gov-vote-date", textContent: short(v.date) }),
+        el("span", { className: "gov-vote-verdict", textContent: result }),
+        el("span", { className: "gov-vote-note", textContent: note }),
+        open,
       );
     });
 

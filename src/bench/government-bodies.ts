@@ -350,7 +350,12 @@ function executiveDetailsOf(
     }
   }
   // Up to 3 true public positions from past-public knowledge (never fabricated).
-  let positions: { question: string; position: number; said: string }[] = [];
+  let positions: {
+    question: string;
+    position: number;
+    said: string;
+    about: string;
+  }[] = [];
   if (core.modules.has(PAST_MODULE_ID) && viewerId) {
     try {
       const known =
@@ -367,6 +372,8 @@ function executiveDetailsOf(
                   question: stand.question,
                   position: stand.position,
                   said: capitalized(about),
+                  // As said mid-sentence, after "For" or "Against".
+                  about,
                 }
               : null;
           })

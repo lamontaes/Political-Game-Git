@@ -11832,20 +11832,125 @@ body.less-motion *::after {
   .government-screen .gov-votes-list {
     gap: 1px;
   }
-  .government-screen .gov-vote-row {
-    padding-block: 0;
-  }
-  .government-screen .gov-vote-main {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: baseline;
-    column-gap: 8px;
-  }
-  .government-screen .gov-vote-result {
-    line-height: 1.2;
-  }
   #sheet-body .government-screen .gov-vote-open {
     min-height: 0;
     padding-block: 0;
+  }
+}
+
+/* As drawn: one face for the page (the capitals face is the page title's alone), no words set in
+   all capitals, and faces that fade at the foot. */
+.government-screen * {
+  text-transform: none !important;
+  letter-spacing: normal !important;
+}
+.government-screen .gov-exec-name-row .nm {
+  font: 700 var(--t-h3) / 1.15 var(--ui);
+}
+.government-screen .crop,
+.government-screen .gov-exec-bust {
+  -webkit-mask-image: linear-gradient(180deg, #000 74%, transparent);
+  mask-image: linear-gradient(180deg, #000 74%, transparent);
+}
+.government-screen .gov-pos-item {
+  display: block;
+  font: 600 var(--t-read) / 1.3 var(--ui);
+  color: var(--cream);
+}
+/* Party counts: the number big in the party's color, its name small beneath. */
+.government-screen .gov-chamber-seats .seat-numbers {
+  flex-wrap: nowrap;
+  gap: 8px 18px;
+}
+.government-screen .gov-chamber-seats .seat-number {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+.government-screen .gov-chamber-seats .seat-number b {
+  font-size: 46px;
+  line-height: 1;
+}
+.government-screen .gov-chamber-seats .seat-number span {
+  color: var(--cream);
+}
+.government-screen .gov-person-party {
+  font: 500 var(--t-label) / 1.25 var(--ui);
+  color: var(--muted);
+}
+#sheet-body .government-screen .gov-see-all {
+  margin-top: 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 600 var(--t-label) / 1.3 var(--ui);
+  color: var(--gold);
+}
+/* Each vote is one line. */
+.government-screen .gov-vote-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) 96px 148px minmax(0, 1fr) 128px;
+  align-items: center;
+  gap: 12px;
+}
+.government-screen .gov-vote-verdict {
+  font-weight: 700;
+  color: var(--cream);
+}
+.government-screen .gov-vote-note {
+  font: 500 var(--t-label) / 1.2 var(--ui);
+  color: var(--cream);
+}
+/* Every place button looks alike, "Another state" with them. */
+#sheet-body .government-screen .gov-area-tab,
+#sheet-body .government-screen .gov-area-other .choice-trigger {
+  border: 0;
+  background: rgba(214, 190, 140, 0.13);
+  color: var(--cream);
+}
+#sheet-body .government-screen .gov-area-tab.on,
+#sheet-body .government-screen .gov-area-other.on .choice-trigger {
+  background: var(--pick-on);
+  color: var(--pick-ink);
+}
+/* A long title or vote takes a second line; the President's band keeps room for its three positions. */
+#sheet-body .government-screen .gov-vote-title,
+.government-screen .gov-vote-note {
+  overflow: visible;
+  white-space: normal;
+  text-overflow: clip;
+}
+.government-screen .gov-band-exec.has-vp .gov-pos-item {
+  font-size: var(--t-label);
+  line-height: 1.25;
+}
+.government-screen .gov-band-exec.has-vp .gov-pos-list {
+  gap: 2px;
+}
+.government-screen .gov-band-exec.has-vp .gov-vp-card .crop {
+  height: 64px;
+}
+@media (max-height: 760px) {
+  .government-screen .gov-pos-item,
+  .government-screen .gov-band-exec.has-vp .gov-pos-item {
+    font-size: 12px;
+    line-height: 1.2;
+  }
+  .government-screen .gov-band-exec.has-vp .gov-vp-card .crop {
+    height: 34px;
+  }
+  .government-screen .gov-chamber-seats .seat-number b {
+    font-size: 28px;
+  }
+  .government-screen .gov-person-party {
+    line-height: 1.1;
+  }
+  .government-screen .gov-vote-row {
+    gap: 8px;
+    font-size: 12px;
+  }
+  .government-screen .gov-vote-title {
+    font-size: 13px;
+    line-height: 1.15;
   }
 }
