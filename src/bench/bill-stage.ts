@@ -17,7 +17,11 @@ import {
 } from "../core2/modules/office-day";
 import { coreAPI } from "../core2/state";
 import { composeBill } from "../english/bill-sections";
-import { spokenDesignation } from "../english/bill-names";
+import { billTitleOf, spokenDesignation } from "../english/bill-names";
+import { lawChain } from "../core2/modules/laws";
+import { chamberLabel } from "./chamber-label";
+import { facePlace } from "./government";
+import { faceOf } from "./scene";
 import {
   amendmentsOn,
   billEnding,
@@ -136,11 +140,10 @@ export type ToldSide = "for" | "against" | "open";
 
 /** A body's own name (the House of Representatives, a council), else its office's title. */
 function bodyNameOf(api: ReturnType<typeof coreAPI>, id: string): string {
-  return (
-    bodyOf(api, id)?.bodyName ??
-    (officeById(api, id) as { title?: string } | undefined)?.title ??
-    ""
-  );
+  const office = officeById(api, id) as
+    { title?: string; kind: string; jurisdiction: string } | undefined;
+  const name = bodyOf(api, id)?.bodyName ?? office?.title ?? "";
+  return chamberLabel(office, name);
 }
 
 /** `asId`: whose word-of-members to read (the player by default; a screen for another seat passes theirs). */
@@ -616,16 +619,30 @@ export function followedBills(
   // The player's own members: the state and federal officials who hold the seats that cover
   // the place, and the town's council and the county's board (any body that is not a legislature
   // but sits in the place's own chain, by the body table).
-  const mine = new Set(
+  const mine = new Map(
     townSeats(api).flatMap(({ office, holder }) =>
       holder &&
       (office.kind.startsWith("legislature-") ||
         office.kind.startsWith("us-") ||
         bodyRow(office.kind) !== undefined)
-        ? [memberKey(holder)]
+        ? [[memberKey(holder), office.kind] as const]
         : [],
     ),
   );
+  const viewerId = asId ?? core.playerId;
+  const place = viewerId ? facePlace(core, viewerId) : "";
+  const chain = lawChain(api);
+  /** Which of the list's places a bill belongs to. */
+  const areaOf = (bill: BillRow) => {
+    if (bill.bodyOfficeId.startsWith("federal:")) return "us";
+    const at = billJurisdiction(api, bill);
+    if (!reachesTown(api, at)) return "other";
+    if (higher(bill.bodyOfficeId)) return "state";
+    return chain.levels.find((row) => row.jurisdiction === at)?.level ===
+      "county"
+      ? "county"
+      : "town";
+  };
   const rows = allBills(api) as unknown as BillRow[];
   // A body restarts its numbers each session, so one body can hold two bills with one number
   // ("HB 3" of this session and of the last): the row says which session when its number and
@@ -651,8 +668,16 @@ export function followedBills(
     )
     .map((bill) => {
       const stage = billStage(core, bill.id, asId);
+      // The short name the game has for it; a bill with none keeps its title.
+      const named = billTitleOf(bill);
       return {
         id: bill.id,
+        short: named?.title ?? null,
+        about: named?.purpose ?? null,
+        area: areaOf(bill),
+        sponsorId: bill.sponsorId,
+        sponsorFace: place ? faceOf(core, bill.sponsorId, place) : null,
+        filed: bill.introduced,
         number: spokenDesignation(bill.number, bill.form.kind),
         // The body that has the bill: two bodies number their own ordinances alike.
         body: bodyNameOf(api, bill.bodyOfficeId),
@@ -670,7 +695,11 @@ export function followedBills(
         mine: [...stage.floor, ...stage.override].flatMap((c) =>
           [...c.yes, ...c.no, ...c.other]
             .filter((v) => mine.has(v.memberId))
-            .map((v) => ({ ...v, chamberTitle: c.chamberTitle })),
+            .map((v) => ({
+              ...v,
+              chamberTitle: c.chamberTitle,
+              seat: mine.get(v.memberId)!,
+            })),
         ),
         reachesYou: reachesTown(api, billJurisdiction(api, bill)),
       };
@@ -1053,10 +1082,11 @@ export function billPageView(core: CoreState, billId: string, asId?: string) {
     /** Where it is: the body it sits in, the committee that has it now, who filed it and when. */
     where: {
       // A bill one chamber passed is in the other chamber now, before that chamber's committee has it.
-      bodyTitle:
-        (here ? here.chamberTitle : waitingIn?.title) ??
-        bodyOf(api, bill.bodyOfficeId)?.bodyName ??
-        null,
+      bodyTitle: here
+        ? here.chamberTitle
+        : waitingIn?.title
+          ? chamberLabel(undefined, waitingIn.title)
+          : bodyNameOf(api, bill.bodyOfficeId) || null,
       committee: here?.committee ?? null,
       filedBy: { id: bill.sponsorId, name: paper.sponsor },
       filedOn: bill.introduced,

@@ -58,22 +58,6 @@ export function billsFooter({ labels, active, canNew, onPending, onNew }) {
   return el("footer", { className: "bill-start-footer" }, ...children);
 }
 
-/** Wraps the existing Pending bills view with the shared Pending bills / New bill footer. */
-export function billsPendingWrap({
-  content,
-  labels,
-  canNew,
-  onPending,
-  onNew,
-}) {
-  return el(
-    "div",
-    { className: "bills-pending-view" },
-    el("div", { className: "bills-pending-body" }, ...content),
-    billsFooter({ labels, active: "pending", canNew, onPending, onNew }),
-  );
-}
-
 /**
  * Starting a bill chooser before the drafter.
  * - `bodies`: [{ officeId, title }] when the player can draft in more than one body.

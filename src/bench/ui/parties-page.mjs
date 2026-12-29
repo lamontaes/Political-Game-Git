@@ -5,12 +5,6 @@ import { face } from "./face.mjs";
 import { chooseTab } from "./tab.mjs";
 import { box, title, list, places, page } from "./politics-pages.mjs";
 
-const weekday = (iso) =>
-  new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", {
-    weekday: "long",
-    timeZone: "UTC",
-  });
-
 const fill = (pattern, values) =>
   Object.entries(values).reduce(
     (text, [k, v]) => text.replaceAll("{" + k + "}", v),
@@ -243,13 +237,16 @@ export function partiesPage({
         ),
       );
     if (!facts?.standsFor.length) positions.append(words.partyNone);
-    const meetsOn = (iso) => weekday(iso) + ", " + dateWords(iso);
     const invited = invitations.find((row) => row.party === name);
     const date = invited?.date ?? facts?.nextMeeting;
     const next = box(
       "party-next",
       title(w.next),
-      el("b", { textContent: date ? meetsOn(date) : words.partyNone }),
+      el("b", {
+        textContent: date
+          ? dateWords(date, { weekday: true })
+          : words.partyNone,
+      }),
     );
     const option = gov.party?.parties.find((p) => p.name === name);
     const hall = destinations.find(

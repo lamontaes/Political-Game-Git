@@ -55,7 +55,7 @@ const sponsorLine = (text) => {
  * billLabel, estimateLabel, voteLabel, sections: [{ text, estimate: { prose, lines } }], lines:
  * [text] (where it is), votes: [{ big, text }] (each chamber's result, then its details),
  * blank: { prose, lines } (the estimate shown when the bill has no sections), extra: [node]
- * (figures under the estimate), where: { heading, rows: [{ label, value }] }, views: { clean, compare }
+ * (figures under the estimate), where: { steps: [{ name, details, now }] }, views: { clean, compare }
  * (the toggle's names), amendsLabel, and each section's `inserted`, `struck` and `amends` (the
  * citation text) }. An estimate may carry `compare`: { todayLabel, today, newLabel,
  * proposed }.
@@ -138,9 +138,9 @@ export function billPaper(paper) {
     );
   let viewBar = "";
   if (views) {
-    drawChanges(true);
+    drawChanges(false);
     viewBar = tabBar({
-      active: "compare",
+      active: "clean",
       attr: "view",
       tabs: [
         {
@@ -189,10 +189,14 @@ export function billPaper(paper) {
   );
   typed.append(sponsorLine(paper.sponsor));
   const where = [
-    ...(paper.where?.heading
-      ? [el("p", { className: "lbig", textContent: paper.where.heading })]
-      : []),
-    ...(paper.where?.rows ?? []).map((row) => typedRow(row.label, row.value)),
+    ...(paper.where?.steps ?? []).map((step) =>
+      el(
+        "div",
+        { className: step.now ? "bill-step-at now" : "bill-step-at" },
+        el("b", { textContent: step.name }),
+        ...step.details.map((text) => el("span", { textContent: text })),
+      ),
+    ),
     ...paper.lines.filter(Boolean).map((text) => line(text)),
   ];
   const votes = (paper.votes ?? []).flatMap((vote) => [

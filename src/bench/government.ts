@@ -657,6 +657,9 @@ export function localRaces(core: CoreState) {
       return {
         contestId: contest.id,
         title: raceTitle(contest.title, contest.district),
+        // Whose office it is, so the page names it with its place.
+        place: officeById(api, contest.officeId)?.governmentName ?? null,
+        district: contest.district ?? null,
         // How many seats the race fills, and every contest it counts.
         seats: group.length,
         contestIds: group.map((seat) => seat.id),
