@@ -160,7 +160,13 @@ export function findRacePage({
         })
       : null;
   if (refusedButton) refusedButton.dataset.testid = "file-for-it-disabled";
-  const filingControl = mayFile && !cannotFile ? fileButton : refusedButton;
+  // Filing that has closed says so in the column, in place of a button that can do nothing.
+  const filingControl =
+    race.filingClosed && !filed.has(race.contestId)
+      ? el("b", { className: "race-closed", textContent: labels.closed })
+      : mayFile && !cannotFile
+        ? fileButton
+        : refusedButton;
   const raceButtons = [
     ...(race.mayAnnounce ? [announceButton] : []),
     ...(opensLater && race.bar === "window-not-open" ? [simButton] : []),
@@ -182,7 +188,7 @@ export function findRacePage({
       {
         name: f.name ?? "",
         line: [
-          f.holds && labels.holderNow.replace("{title}", race.title),
+          f.holds && labels.holderNow.replace("{title}", f.holds),
           f.party,
           f.announced && labels.youAnnounced,
         ]
@@ -293,6 +299,9 @@ export function findRacePage({
     side.append(
       text("h3", labels.nextEligible),
       text("b", nextRace.title),
+      ...(nextRace.filingOpens && nextRace.filingOpens > today()
+        ? [text("span", `${labels.filingOpens} ${date(nextRace.filingOpens)}`)]
+        : []),
       makeButton({
         textContent: labels.lookAtIt,
         onclick: () => onSelect(nextRace.contestId),

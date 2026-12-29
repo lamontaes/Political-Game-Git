@@ -609,10 +609,11 @@ export function localRaces(core: CoreState) {
           return {
             filingId: row.id,
             personId: row.personId,
-            // Holds one of these seats today.
-            holds: group.some(
-              (seat) => whoHolds(api, seat.seatId)?.personId === row.personId,
-            ),
+            // The office they hold in this town's governments today, if any.
+            holds:
+              townSeats(api).find(
+                (held) => held.holder?.personId === row.personId,
+              )?.office.title ?? null,
             // Said they are running; files when the window opens.
             announced: row.status === "announced",
             // The id a click opens and their face: a resident by their

@@ -1642,6 +1642,8 @@
     "nationalGovernment": "United States",
     "governmentLeads": "Town|City|Village|Borough|Township",
     "holderNow": "{title} now",
+    "filingClosedOn": "Filing closed {date}",
+    "closed": "Closed",
     "through": "to",
     "seatsRunning": "{seats} seats, {running}",
     "refusal": {
