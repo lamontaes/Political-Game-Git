@@ -12582,6 +12582,7 @@ body.less-motion *::after {
 .government-screen .gov-band-chamber .gov-band-title {
   font-size: var(--t-h3);
   line-height: 1.18;
+}
 
 /* ---- A signature (ui/signature.mjs) ---- */
 @font-face {
