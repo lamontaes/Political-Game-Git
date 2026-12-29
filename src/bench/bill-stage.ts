@@ -1084,7 +1084,7 @@ export function billPageView(core: CoreState, billId: string, asId?: string) {
       // A bill one chamber passed is in the other chamber now, before that chamber's committee has it.
       bodyTitle: here
         ? here.chamberTitle
-        : waitingIn
+        : waitingIn?.title
           ? chamberLabel(undefined, waitingIn.title)
           : bodyNameOf(api, bill.bodyOfficeId) || null,
       committee: here?.committee ?? null,
