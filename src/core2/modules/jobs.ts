@@ -3620,10 +3620,13 @@ function collectApplications(
   if (candidate) {
     const { player, canRefer } = candidate;
     for (const position of byPlace.get(player.placeId) ?? []) {
-      const application = store(api).table("playerApplications").get(position.id);
+      const application = store(api)
+        .table("playerApplications")
+        .get(position.id);
       if (
         application?.personId === player.personId ||
-        (canRefer && speaksForPlayer(api, position.organizationId, player.personId))
+        (canRefer &&
+          speaksForPlayer(api, position.organizationId, player.personId))
       )
         apply(position.id, player);
     }
@@ -4911,11 +4914,11 @@ function earningsMovedSince(api: CoreAPI, date: string): number {
 
 /**
  * The employer picked the person the player controls: a person at the
- * employer makes the offer and holds the position until the deadline. The offer
- * is the `job-offered` record the director stages as a call from that person
- * (owner, Oct 27: a job offer comes through a person and a scene or not at
- * all); the employer withdraws it unanswered after the deadline. With nobody at
- * the employer to make it, there is no offer.
+ * employer makes the offer and holds the position until the deadline (owner,
+ * Oct 27: a job offer comes through a person). The player answers it on the
+ * Jobs page or in the scene the `job-offered` record stages; the employer
+ * withdraws it unanswered after the deadline. With nobody at the employer to
+ * make it, there is no offer.
  */
 function offerToPlayer(
   api: CoreAPI,

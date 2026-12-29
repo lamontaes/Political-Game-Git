@@ -22,7 +22,12 @@ import {
 import { officeTold } from "../office-told";
 import { calendarItems } from "../calendar";
 import type { PersonId } from "../../core2/types";
-import { applyForOpeningAs, leaveJobAs } from "../openings";
+import {
+  answerJobOfferAs,
+  applyForOpeningAs,
+  jobOffersView,
+  leaveJobAs,
+} from "../openings";
 import { officeCases, decideCase } from "../office-cases";
 import type { Route } from "../session-state";
 import { meetingNow, requireCore, sitDown, state } from "../session-state";
@@ -313,6 +318,36 @@ export const meetingRoutes: readonly Route[] = [
         applyForOpeningAs(
           requireCore(),
           url.searchParams.get("position") ?? "",
+        ),
+      );
+      return;
+    },
+  },
+  {
+    match: ({ request, url }) =>
+      request.method === "GET" && url.pathname === "/api/job/offers",
+    run: async ({ send }) => {
+      send(
+        200,
+        state.player?.personId
+          ? jobOffersView(requireCore(), state.player.personId)
+          : [],
+      );
+      return;
+    },
+  },
+  {
+    match: ({ request, url }) =>
+      request.method === "POST" && url.pathname === "/api/job/answer",
+    run: async ({ url, send }) => {
+      if (!state.player?.personId) throw new Error("Choose a resident first.");
+      send(
+        200,
+        answerJobOfferAs(
+          requireCore(),
+          state.player.personId,
+          url.searchParams.get("offerId") ?? "",
+          url.searchParams.get("take") === "1",
         ),
       );
       return;

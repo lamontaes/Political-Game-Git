@@ -15,6 +15,7 @@ import {
   setBirthday,
 } from "../../support/creator.mjs";
 import { finishTalk } from "../../support/start-life.mjs";
+import { fileForOffice } from "../../support/file-for-office.mjs";
 import { playThroughOpening } from "./opening.mjs";
 import { devModeOn, devRunUntilMayFile } from "../../support/dev-setup.mjs";
 // The run is pinned: BENCH_SEED names the seed the places are drawn from, and
@@ -90,29 +91,6 @@ const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
 let filedContest = "";
 let filedStatus = "";
-// The counter's latest visit, as the filing routes answer it.
-let lastVisit = null;
-page.on("response", async (r) => {
-  if (new URL(r.url()).pathname.startsWith("/api/filing/")) {
-    const body = await r.json().catch(() => null);
-    if (body?.visit) lastVisit = body.visit;
-  }
-  if (new URL(r.url()).pathname === "/api/filing/choose") {
-    try {
-      const j = await r.json();
-      console.log(
-        "CHOOSE RESULT:",
-        JSON.stringify(j.result ?? null).slice(0, 300),
-      );
-      if (["petitioning", "on-ballot"].includes(j.result?.status ?? "")) {
-        filedContest = j.result.filing.contestId;
-        filedStatus = j.result.status;
-      }
-    } catch {
-      // Non-JSON filing response; the UI state below is the evidence.
-    }
-  }
-});
 const draws = [];
 const runSeed = process.env.BENCH_SEED ?? PINNED_SEED;
 console.log("Run seed:", runSeed);
@@ -208,55 +186,12 @@ try {
     "Filing open:",
     (await page.locator("#card-clock").textContent()).replace(/\s+/g, " "),
   );
-  // The town's filing office, from Travel, during its hours.
-  let filed = "";
-  for (let visit = 0; visit < 3 && !filed; visit += 1) {
-    await finishTalk(page);
-    await page
-      .locator('[data-tab="travel"]')
-      .first()
-      .evaluate((e) => e.click());
-    const office = page.locator(".travel-tile[data-filing]").first();
-    await office.waitFor();
-    await office.click();
-    await page.locator('[data-testid="place-go"]').click();
-    await page.locator("#talk:not([hidden])").waitFor();
-    // The narrator sets the counter up first; Continue until the races are offered.
-    const races = page.locator("#talk-choices button", {
-      has: page.locator(".reply-facts"),
-    });
-    for (let line = 0; line < 12 && !(await races.count()); line += 1) {
-      const next = page.locator("#talk-next:visible");
-      if (await next.count()) await next.click();
-      else await page.waitForTimeout(500);
-    }
-    if (!(await races.count())) continue;
-    const texts = await races.allInnerTexts();
-    // A council seat first, as the pager proof wants a full general-election ballot.
-    const at = Math.max(
-      0,
-      texts.findIndex((t) => /council/i.test(t)),
-    );
-    console.log("Race:", texts[at].replace(/\s+/g, " "));
-    await races.nth(at).click();
-    await page.waitForTimeout(800);
-    // The counter's own file choice, by its key in the visit record.
-    const fileText = lastVisit?.choices?.find((c) => c.key === "file")?.text;
-    const choices = page.locator("#talk-choices button");
-    const labels = await choices.allInnerTexts();
-    const fileAt = fileText
-      ? labels.findIndex((l) => l.trim().startsWith(fileText.trim()))
-      : -1;
-    assert.ok(fileAt >= 0, `no File choice: ${labels.join(" | ")}`);
-    const chosen = page.waitForResponse(
-      (r) => new URL(r.url()).pathname === "/api/filing/choose",
-    );
-    await choices.nth(fileAt).click();
-    await chosen;
-    await page.waitForTimeout(800);
-    if (filedContest) filed = `${filedStatus} ${filedContest}`;
-  }
+  // The town's filing office, from Travel. A council seat first, as the pager proof wants a full
+  // general-election ballot.
+  const filed = await fileForOffice(page, { prefer: /council/i });
   assert.ok(filed, "could not file for a seat through the UI");
+  filedContest = filed.contestId;
+  filedStatus = filed.status;
   // A race filed by petition reaches the ballot only with its signatures, which
   // this check does not gather: the draw is named and the run stops honestly.
   assert.equal(
@@ -264,7 +199,7 @@ try {
     "on-ballot",
     `the open race files by petition (${filedContest}); this check gathers no signatures, so draw again`,
   );
-  console.log("PASS filed:", filed);
+  console.log("PASS filed:", filed.title, filedContest);
   // The target election comes from the filed contest, not a fixed date.
   const targetDate = filedContest.split(":").pop();
   const [ty, tm, td] = targetDate.split("-").map(Number);

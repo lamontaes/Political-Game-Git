@@ -1085,7 +1085,12 @@
     "noOpenings": "Nothing is open in town right now.",
     "leaveJob": "Leave this job",
     "apply": "Apply",
-    "applied": "Applied"
+    "applied": "Applied",
+    "offer": "Job offer",
+    "from": "From",
+    "answerBy": "Answer by",
+    "take": "Take the job",
+    "turnDown": "Turn it down"
   },
   "politics": {
     "seats": "Seats",

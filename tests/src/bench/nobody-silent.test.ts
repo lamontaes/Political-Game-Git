@@ -14,7 +14,7 @@ import { benchRequest, benchWorld } from "../../../src/bench/handler";
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 const DAYS = 28;
 /** The most places a speech is tried in. */
-const DRAWS = 5;
+const DRAWS = 8;
 
 const ask = async (method: string, path: string, sent = "") => {
   const reply = await benchRequest(
@@ -152,6 +152,12 @@ it(`a crowd the player spoke to has nobody to tap for nothing (draw ${seed})`, a
       continue;
     }
     const me = benchWorld().player!.personId!;
+    // Who comes to a speech is whoever the doors warmed and whoever volunteered.
+    const outing = new URLSearchParams({ filingId, kind: "canvass" });
+    await ask("POST", `/api/campaign/day?${outing}`);
+    const volunteers = new URLSearchParams({ filingId, kind: "volunteer" });
+    await ask("POST", `/api/campaign/act?${volunteers}`);
+    await ask("POST", "/api/advance?mode=day");
     const { venues } = await ask("GET", `/api/campaign?id=${me}`);
     const question = PLATFORM_QUESTIONS[0]!;
     await ask(

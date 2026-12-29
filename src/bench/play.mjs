@@ -928,7 +928,8 @@ function showTalk(on) {
  * A race the player announced for whose filing is open, or closes within the week, is a toast
  * until they file: the Calendar's own line for it, and File for it opens the counter. Derived from
  * the records on every refresh, so a game loaded onto an open window shows it too; a close is
- * remembered for that stage of that race, and the closing week brings it back.
+ * remembered for that stage of that race, and the closing week brings it back. A job offer is the
+ * same toast until it is answered, and opens Jobs.
  */
 const closedFilingNotes = new Set();
 // The race whose page the Elections tab opens on, once (Sim to a filing day sets it).
@@ -947,28 +948,43 @@ async function landOnFilingMorning() {
   return true;
 }
 async function renderFilingNote() {
-  const notices = await api("/api/government/filing-notices").catch(() => null);
+  const [notices, offers] = await Promise.all([
+    api("/api/government/filing-notices").catch(() => null),
+    api("/api/job/offers").catch(() => null),
+  ]);
   // A read that failed leaves the toast as it is.
-  if (!notices) return;
-  const note = notices.find(
-    (n) => !closedFilingNotes.has(`${n.contestId}:${n.stage}`),
-  );
+  if (!notices || !offers) return;
+  // A job somebody has offered the player waits on their answer first.
+  const waiting = [
+    ...offers.map((offer) => ({
+      key: offer.offerId,
+      label: controls.jobs.offer,
+      line: [offer.title, offer.employer].filter(Boolean).join(", "),
+      open: () => openSheet("jobs"),
+    })),
+    ...notices.map((n) => ({
+      key: `${n.contestId}:${n.stage}`,
+      label: controls.localRaces.fileForIt,
+      line: n.line,
+      open: () => openFiling(n.filedWith, n.contestId),
+    })),
+  ];
+  const note = waiting.find((row) => !closedFilingNotes.has(row.key));
   if (!note) {
     hideToast($("filing-note"));
     return;
   }
-  const key = `${note.contestId}:${note.stage}`;
-  $("filing-note-label").textContent = controls.localRaces.fileForIt;
+  const close = () => {
+    closedFilingNotes.add(note.key);
+    hideToast($("filing-note"));
+  };
+  $("filing-note-label").textContent = note.label;
   $("filing-note-line").textContent = note.line;
   $("filing-note-open").onclick = () => {
-    closedFilingNotes.add(key);
-    hideToast($("filing-note"));
-    openFiling(note.filedWith, note.contestId);
+    close();
+    note.open();
   };
-  $("filing-note-close").onclick = () => {
-    closedFilingNotes.add(key);
-    hideToast($("filing-note"));
-  };
+  $("filing-note-close").onclick = close;
   showToast($("filing-note"));
 }
 /**
@@ -3266,6 +3282,40 @@ const sheets = {
         : [prose(labels.noJob, "record-empty")]),
     );
     work.classList.add("job-plate");
+    // What an employer has offered the player: who made it, and their answer.
+    const answer = (offerId, take, textContent, testid) => {
+      const button = makeButton({ textContent });
+      button.dataset.testid = testid;
+      button.addEventListener("click", async () => {
+        await post(`/api/job/answer?${new URLSearchParams({ offerId, take })}`);
+        await refresh();
+        await renderCard();
+        openSheet("jobs");
+      });
+      return button;
+    };
+    const offers = job ? [] : await api("/api/job/offers");
+    const offered = offers.map((offer) =>
+      stripSection(
+        1,
+        labels.offer,
+        heading(offer.title, "h3"),
+        ...(offer.employer ? [prose(offer.employer, "job-employer")] : []),
+        row(labels.pay, `${moneyWords(offer.hourlyMinor)} ${labels.hourly}`),
+        factRow(
+          termLabel(labels.from),
+          nameLink(offer.from.name, () => {
+            closeSheet();
+            showPerson({ personId: offer.from.personId });
+          }),
+        ),
+        row(labels.answerBy, dateWords(offer.deadline, { year: today() })),
+        buttonRow(
+          answer(offer.offerId, "1", labels.take, "take-job"),
+          answer(offer.offerId, "0", labels.turnDown, "turn-down-job"),
+        ),
+      ),
+    );
     // The jobs open in town, from the position records; shown to a person with no job.
     const { openings } = job
       ? { openings: [] }
@@ -3274,6 +3324,7 @@ const sheets = {
       ownStrip([
         [
           work,
+          ...offered,
           ...(job
             ? []
             : [
