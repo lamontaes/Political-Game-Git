@@ -9164,7 +9164,8 @@ body.less-motion *::after {
   align-items: baseline;
   gap: 16px;
 }
-#game.sheet-open:has(#talk:not([hidden])) #sheet {
+/* Options is centred on its own height, so a forced top would carry it off the screen. */
+#game.sheet-open:has(#talk:not([hidden])) #sheet:not(.options-sheet) {
   top: calc(var(--gutter) + var(--scene-date-room)) !important;
   max-height: calc(
     var(--vh) - var(--gutter) - var(--scene-date-room) - 12px
