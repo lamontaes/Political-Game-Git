@@ -13344,3 +13344,7 @@ body.less-motion *::after {
     margin-top: 0;
   }
 }
+/* An open page sits over the day's question; the card is where it was once the page closes. */
+#game.sheet-open #desk {
+  visibility: hidden;
+}

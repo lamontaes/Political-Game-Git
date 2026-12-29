@@ -1952,6 +1952,8 @@ async function tableUntilLeft(governmentId) {
     table.ready.catch(reject);
   });
 }
+/** Set while the day's question waits: brings its card up to date when a page closes. */
+let recheckDesk = null;
 /**
  * The duties waiting on the player, each with the buttons the server names for it. A budget is put
  * on the table first, where its lines are set; leaving the table brings the answer.
@@ -1960,12 +1962,15 @@ function atOrders() {
   return new Promise((resolve, reject) => {
     const words = controls.orders;
     const opened = new Set();
+    let shown = "";
+    const waiting = (orders) => orders.map((item) => item.entryId).join();
     const toBooks = async (governmentId) => {
       show("desk", false);
       await tableUntilLeft(governmentId);
       draw(await api("/api/orders"));
     };
     const draw = (orders) => {
+      shown = waiting(orders);
       if (!orders.length) return finish();
       const books = orders.find(
         (item) => item.governmentId && !opened.has(item.entryId),
@@ -2050,8 +2055,15 @@ function atOrders() {
       );
     };
     const finish = () => {
+      recheckDesk = null;
       show("desk", false);
       resolve();
+    };
+    // A page can answer the same duty while the card waits under it.
+    recheckDesk = async () => {
+      if ($("desk").hidden) return;
+      const orders = await api("/api/orders");
+      if (waiting(orders) !== shown) draw(orders);
     };
     api("/api/orders").then(draw).catch(reject);
   });
@@ -6520,6 +6532,7 @@ function closeSheet() {
     b.classList.remove("active");
   show("sheet", false);
   $("game").classList.remove("sheet-open");
+  recheckDesk?.().catch(console.error);
 }
 /** x and Escape: a page opened inside a menu (Where I stand, inside Campaign) goes back to it; a menu closes. */
 function leaveSheet() {
