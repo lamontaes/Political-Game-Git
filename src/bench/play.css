@@ -4925,8 +4925,15 @@ body:not(.dev) .dev-only {
   background: #ffffff12;
 }
 
+/* The payments scroll, so the signature's place below them stays in the panel. */
 .budget-payments {
-  flex-shrink: 0;
+  flex: 1 1 0;
+  min-height: 72px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.budget-entries .budget-signature {
+  flex: none;
 }
 .budget-payments summary {
   cursor: pointer;
@@ -12171,11 +12178,11 @@ body.less-motion *::after {
   left: var(--gutter);
   display: grid;
   padding: 10px 22px;
-  border-radius: var(--radius-6);
-  background: var(--c-folder-cover);
-  color: var(--c-paper);
   font: 500 var(--t-label) var(--ui);
-  box-shadow: var(--panel-shadow);
+}
+#folder .term {
+  font: inherit;
+  color: inherit;
 }
 .folder-plate b {
   font-size: var(--t-h3);
