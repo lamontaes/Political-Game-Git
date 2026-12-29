@@ -593,6 +593,8 @@
   },
   "meeting": {
     "tonight": "Tonight",
+    "stated": "Stated positions",
+    "tally": "{yes} to {no}",
     "yes": "Yes",
     "no": "No",
     "abstain": "Abstain",
