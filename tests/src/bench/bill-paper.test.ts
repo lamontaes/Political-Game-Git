@@ -262,10 +262,11 @@ describe(`a bill on paper (${place.name}, seed ${seed})`, () => {
     const budgetPaper = billPaper(world.core, budget.id);
     expect(budgetPaper.sections.length, budget.id).toBeGreaterThan(0);
     expect(budgetPaper.sections[0]!.estimate.line, budget.id).toBe(line);
-    // Each line says its own name and amount for the year (rounded as people say it), not the
-    // bill's one purpose again.
-    expect(budgetPaper.sections[0]!.text, budget.id).toMatch(
-      /: about \$[\d,]+( million| billion| thousand)? for the year/i,
+    // Each line says its own name and amount for the year, not the bill's one
+    // purpose again. A one-line bill says the amount as filed; only a full
+    // budget is rounded as people say it.
+    expect(budgetPaper.sections[0]!.text, budget.id).toContain(
+      ": $100 for the year",
     );
     expect(budgetPaper.sections[0]!.text, budget.id).not.toMatch(
       /the government's spending/,
