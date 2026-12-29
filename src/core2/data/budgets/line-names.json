@@ -96,6 +96,10 @@
       "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Hospitals; Health",
       "said": "public hospitals and health care"
     },
+    "transit": {
+      "name": "Public transit",
+      "source": "Public transit service, a line the project's own engine adds"
+    },
     "highways": {
       "name": "Highways",
       "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Highways",

@@ -74,7 +74,10 @@ const who = (core: CoreState, id: string) => {
 
 /** A bill: its number, whose it is, and what it does in one sentence. */
 function billFacts(core: CoreState, bill: BillRow) {
-  const { title, spoken } = billPaper(core, bill.id);
+  const paper = billPaper(core, bill.id);
+  const { spoken } = paper;
+  // A bill is listed by its short name; one with no named policy has only its full title.
+  const title = paper.shortTitle ?? paper.title;
   // A bill nothing is known of but its number has only that for a title.
   if (title === spoken) throw missing("what a bill does", bill.id);
   return {
@@ -176,7 +179,7 @@ function officeHours(core: CoreState, api: CoreAPI, me: string) {
 }
 
 /** The job someone holds now and who it is with; "none" for someone who holds none. */
-function workOf(core: CoreState, personId: string) {
+export function workOf(core: CoreState, personId: string) {
   const person = core.people.get(personId);
   if (!person) throw missing("the person", personId);
   const job = person.jobId ? core.jobs.get(person.jobId) : undefined;
@@ -344,7 +347,7 @@ function votes(core: CoreState, api: CoreAPI, me: string) {
     members(api, chamberNow(api, bill)).some((term) => memberKey(term) === me),
   );
   return mine.map((bill) => {
-    const { told, aide } = billStage(core, bill.id, me);
+    const { told, aide, yours } = billStage(core, bill.id, me);
     return {
       kind: "vote" as const,
       date,
@@ -355,6 +358,8 @@ function votes(core: CoreState, api: CoreAPI, me: string) {
         date,
       })),
       aide: onRecord(aide, "the aide's guess", bill.id),
+      mayChoose: yours.mayChoose,
+      chosen: yours.chosen ?? null,
       promised: promisedOn(core, api, me, bill),
     };
   });

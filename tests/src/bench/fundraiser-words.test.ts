@@ -21,4 +21,16 @@ describe("the fundraiser's words", () => {
       [],
     );
   });
+
+  it("offers words that name the time only when the clock fits", () => {
+    const choices = Object.values(script.nodes).flatMap((node) => [
+      ...node.choices,
+      node.silent,
+    ]);
+    const timed = choices.filter((choice) =>
+      choice.reply.some((line) => /tonight|weeknight/i.test(line[1]!)),
+    );
+    expect(timed.length).toBeGreaterThan(0);
+    expect(timed.filter((choice) => !("when" in choice))).toEqual([]);
+  });
 });

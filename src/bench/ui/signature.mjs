@@ -1,4 +1,4 @@
-/* global document */
+/* global document, setTimeout */
 // How a person signs: one of six hands, worked out from their own record, so
 // it is the same on every page and in every year. Every place that shows a
 // signature uses this part.
@@ -124,4 +124,13 @@ export function signature(person, caption = person.name) {
     art,
     el("span", { className: "signature-name", textContent: caption }),
   );
+}
+
+/** How long a freshly written signature stays up before the page moves on. */
+const READ_MS = 1600;
+
+/** Signing a bill: `person` signs where the sign button was, and the page waits to be read. */
+export async function writeSignature(slot, person) {
+  slot.replaceChildren(signature(person));
+  await new Promise((resolve) => setTimeout(resolve, READ_MS));
 }

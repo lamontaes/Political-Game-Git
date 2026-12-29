@@ -713,6 +713,7 @@
     "voteNo": "Vote no",
     "abstain": "Abstain",
     "owes": "Owes {amount}",
+    "noSavings": "No savings",
     "savings": "Savings for {n} months",
     "hourly": "{amount} an hour",
     "inCustody": "Family in custody",
@@ -738,13 +739,6 @@
     "aides": "Your staff",
     "hire": "Hire",
     "aideRole": "Aide",
-    "reasons": {
-      "work": "Work",
-      "reach": "Lives near",
-      "workingAge": "Age for the work",
-      "known": "Knows you",
-      "family": "Family"
-    },
     "fromKnown": "Someone you know",
     "fromApplicant": "Applied"
   },
@@ -761,6 +755,13 @@
       "budget-proposal": "send a budget proposal",
       "legislative-leaders": "meet the legislative leaders",
       "clemency": "rule on a clemency request"
+    },
+    "federalActs": {
+      "daily-brief": "read the morning folder",
+      "budget-request": "send the budget request to Congress",
+      "joint-address": "address Congress",
+      "nominate": "nomination",
+      "left-open": "left a post open"
     },
     "stateActDetail": {
       "attend:yes": "attended",
@@ -1518,6 +1519,7 @@
   "results": {
     "past": "Past",
     "winner": "Winner",
+    "wonBy": "Won by {margin}",
     "myBallot": "I voted for {name}",
     "you": "You",
     "yourRace": "Your race",
@@ -1644,6 +1646,11 @@
     "officeIn": "{title}, {place}",
     "nationalGovernment": "United States",
     "governmentLeads": "Town|City|Village|Borough|Township",
+    "holderNow": "{title} now",
+    "filingClosedOn": "Filing closed {date}",
+    "closed": "Closed",
+    "through": "to",
+    "seatsRunning": "{seats} seats, {running}",
     "refusal": {
       "not-your-office": "You can't run for this office.",
       "window-not-open": "Filing for this race hasn't opened yet.",
@@ -2037,8 +2044,27 @@
     "front-pick": "Play as",
     "cr-screen": "Who I am"
   },
+  "budgetTable": {
+    "office": "{title}’s office",
+    "leftOver": "Left over",
+    "nothing": "Nothing",
+    "now": "{amount} now",
+    "raise": "Raise it",
+    "cut": "Cut it",
+    "by": "by",
+    "amount": "Amount",
+    "percent": "Percent",
+    "writeDown": "Write it down",
+    "putBack": "Put it back",
+    "wouldBe": "It would be",
+    "moreThanLast": "More than last year",
+    "lessThanLast": "Less than last year",
+    "percentOf": "{n} percent",
+    "leave": "Leave conversation"
+  },
   "campaignLog": {
     "title": "What I've done",
+    "all": "All of it",
     "reached": "{n} reached",
     "asked": "{n} asked",
     "yes": "{n} said yes",
@@ -2247,6 +2273,7 @@
     "notVoting": "Didn't vote",
     "decides": "Next votes",
     "currentLaw": "Current law",
+    "rolls": "How each member voted",
     "noParty": "No party",
     "yours": "Your member",
     "yourMembers": "Your members"

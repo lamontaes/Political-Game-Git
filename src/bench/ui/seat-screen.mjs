@@ -2,20 +2,14 @@
 // Moved out of src/bench/play.mjs by scripts/screens/split-client.mjs: seatRows takes the page's context first.
 import { plate } from "./plate.mjs";
 import { line } from "./text.mjs";
-import {
-  stripSection,
-  stripBoard,
-  deskList,
-  deskBill,
-  deskTitle,
-} from "./strips.mjs";
-import { pager } from "./pager.mjs";
+import { stripSection, stripBoard, deskBill, deskTitle } from "./strips.mjs";
 import { makeButton } from "./button.mjs";
 import { dateWords, moneyWords } from "../../english/plain-words.mjs";
 import { draftCard } from "./draft-card.mjs";
 import { cap } from "./bill-start-screen.mjs";
 import { billStartScreen } from "./bill-start-screen.mjs";
 import { officeToDo, yourOffice } from "./your-office.mjs";
+import { recordBand } from "./office-screen.mjs";
 
 const itemKey = (item) =>
   item.series
@@ -332,16 +326,17 @@ export async function seatRows(ctx) {
   for (const body of v.bodies) {
     for (const m of body.members)
       ctx.me.names = { ...ctx.me.names, [m.key]: m.name };
+  }
+  // One button for the office: where there are two chambers, the page it opens asks which.
+  if (v.bodies.length) {
     const write = makeButton({
       className: "action",
-      textContent:
-        // More than one body to write for: the button names which.
-        v.bodies.length > 1
-          ? `${seat.title ?? ""} · ${body.title}`
-          : (seat.title ?? ""),
+      textContent: seat.title ?? "",
     });
     write.dataset.act = "write-a-bill";
-    write.addEventListener("click", () => ctx.openBillStart(body.officeId));
+    write.addEventListener("click", () =>
+      ctx.openBillStart(v.bodies[0].officeId),
+    );
     draftNodes.push(write);
   }
   const floor = ctx.controls.floor;
@@ -393,32 +388,20 @@ export async function seatRows(ctx) {
     ctx,
     {
       todo: [...result, ...(await officeToDo(ctx))],
-      staff: boarded(parts.aides),
-      record: boarded(
-        parts.seat,
-        [
-          ...(desk.length
-            ? [
-                stripSection(
-                  1,
-                  labels.onMyDesk,
-                  desk.length > 3
-                    ? pager({
-                        items: desk,
-                        render: (node) => node,
-                        rows: 3,
-                        columns: 1,
-                        rowHeight: 110,
-                        gap: 10,
-                      })
-                    : deskList(...desk),
-                ),
-              ]
-            : []),
-          ...(left.length ? [stripSection(3, labels.left, ...left)] : []),
-        ],
-        parts.deals,
-      ),
+      staff: parts.aides,
+      record: [
+        ...parts.seat,
+        // A bill on the desk is a row too, its button where a row's buttons sit.
+        ...desk.map((paper, at) => {
+          const row = recordBand(at ? "" : (labels.onMyDesk ?? ""), [paper]);
+          row
+            .querySelector(".yo-answers")
+            .append(...paper.querySelectorAll("button"));
+          return row;
+        }),
+        ...(left.length ? [stripSection(3, labels.left, ...left)] : []),
+        ...parts.deals,
+      ],
       stops: boarded(parts.stops),
     },
     draftNodes,

@@ -5,6 +5,9 @@ import { coreAPI } from "../core2/state";
 import type { CoreState, PersonId } from "../core2/types";
 import { contestOf } from "../core2/modules/elections";
 import { officeInSentence } from "../core2/person-work";
+import { officeDayParameter } from "../core2/office-day-calendar";
+import { weekdayOf } from "../core2/kernel/dates";
+import { playerNowV1 } from "../core2/player-stops-v1";
 import {
   askDonorRoom,
   campaignFor,
@@ -19,6 +22,8 @@ interface Choice {
   id: string;
   say?: string;
   asks?: boolean;
+  /** The clock the words name: "tonight", or "a weeknight". */
+  when?: "evening" | "weeknight";
   reply: string[][];
 }
 const NODES = script.nodes as unknown as Record<
@@ -28,6 +33,22 @@ const NODES = script.nodes as unknown as Record<
 const all = (node: Node) => [...NODES[node].choices, NODES[node].silent];
 const picked = (meeting: DonorMeetingRow, node: Node) =>
   all(node).find((c) => meeting.steps.some((s) => s.choiceId === c.id));
+
+/** Whether the words fit the clock the player is standing in. */
+function fits(core: CoreState, candidateId: PersonId, choice: Choice) {
+  if (!choice.when) return true;
+  const now = playerNowV1(core, candidateId);
+  if (now.minuteOfDay < officeDayParameter("eveningMeetingMinute"))
+    return false;
+  const day = weekdayOf(now.date);
+  return choice.when === "evening" || (day >= 1 && day <= 4);
+}
+const offered = (core: CoreState, meeting: DonorMeetingRow, node: Node) => {
+  const candidate = campaignFor(coreAPI(core), meeting.filingId).candidateId;
+  return NODES[node].choices.filter((c) =>
+    fits(core, candidate as PersonId, c),
+  );
+};
 
 /** The question in front of the player, if any. */
 function nodeOf(meeting: DonorMeetingRow): Node | undefined {
@@ -86,7 +107,7 @@ export function fundraiserTalk(core: CoreState, meeting: DonorMeetingRow) {
       ...(node ? NODES[node].lines.map(line) : []),
     ],
     choices: node
-      ? NODES[node].choices.map((c) => ({
+      ? offered(core, meeting, node).map((c) => ({
           key: c.id,
           text: c.say!.replace(/^"|"$/g, ""),
         }))
@@ -104,7 +125,11 @@ export function sayAtFundraiser(
   const api = coreAPI(core);
   const meeting = donorMeetingFor(api, meetingId);
   const node = nodeOf(meeting);
-  const choice = node && all(node).find((c) => c.id === choiceId);
+  const choice =
+    node &&
+    [...offered(core, meeting, node), NODES[node].silent].find(
+      (c) => c.id === choiceId,
+    );
   if (!choice) throw new Error(`That was not there to say: ${choiceId}`);
   const heard =
     meeting.step === "kitchen"

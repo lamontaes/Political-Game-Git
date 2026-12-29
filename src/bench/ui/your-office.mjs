@@ -4,6 +4,7 @@
 // record and Stop me for along the bottom. A band shows only when the office
 // has that thing today or in the week ahead, and a button only when the engine
 // takes that answer now. It lays out what the office views hand it.
+import { writeSignature } from "./signature.mjs";
 import { el } from "./dom.mjs";
 import { makeButton } from "./button.mjs";
 import { face } from "./face.mjs";
@@ -240,11 +241,13 @@ function bands(ctx, data) {
     else next.set(sitting.heading, sitting);
   }
   const nearest = [...next.values()].find(
-    (sitting) => !sitting.bills.some((bill) => bill.hearing),
+    (sitting) =>
+      sitting.bills.length && !sitting.bills.some((bill) => bill.hearing),
   )?.date;
   for (const sitting of next.values()) {
     const row = take(sitting.entryId);
     const mine = sitting.bills.filter((bill) => bill.hearing);
+    if (!sitting.bills.length) continue;
     if (!mine.length && sitting.date !== nearest) continue;
     if (mine.length)
       chaired.push(
@@ -393,7 +396,13 @@ function bands(ctx, data) {
       );
     });
     answers.append(
-      button(t.signIt, () => desk("sign")),
+      button(t.signIt, async () => {
+        await writeSignature(answers, {
+          id: ctx.me.id,
+          name: ctx.me.names[ctx.me.id],
+        });
+        await desk("sign");
+      }),
       veto,
       read(bill.billId),
     );
@@ -404,7 +413,24 @@ function bands(ctx, data) {
     const told = (side) => bill.told.filter((row) => row.side === side);
     // The floor takes a vote only when it holds the clock.
     const open = data.floor.some((row) => row.billId === bill.billId);
-    const floor = (how) => post("/api/floor", { billId: bill.billId, how });
+    // Where the floor holds the clock the vote is cast there; before that the
+    // member's own choice is taken ahead of the day, as the bill's page does.
+    const cast = (how) =>
+      open
+        ? post("/api/floor", { billId: bill.billId, how })
+        : post("/api/bill/vote", { billId: bill.billId, vote: how });
+    const choices =
+      open || bill.mayChoose
+        ? [
+            ["yes", t.voteYes],
+            ["no", t.voteNo],
+            ["abstain", t.abstain],
+          ].map(([how, label]) => {
+            const node = button(label, () => cast(how));
+            node.setAttribute("aria-pressed", String(bill.chosen === how));
+            return node;
+          })
+        : [];
     return band(
       "vote",
       t.floorVote,
@@ -425,16 +451,7 @@ function bands(ctx, data) {
             ),
           ),
       ],
-      [
-        ...(open
-          ? [
-              button(t.voteYes, () => floor("yes")),
-              button(t.voteNo, () => floor("no")),
-              button(t.abstain, () => floor("abstain")),
-            ]
-          : []),
-        read(bill.billId),
-      ],
+      [...choices, read(bill.billId)],
     );
   });
 
@@ -443,7 +460,9 @@ function bands(ctx, data) {
     who.problem === "rent-notice"
       ? fill(t.owes, { amount: moneyWords(who.owedMinor, { rounded: true }) })
       : who.problem === "looking-for-work"
-        ? fill(t.savings, { n: who.monthsOfSavings })
+        ? who.monthsOfSavings > 0
+          ? fill(t.savings, { n: who.monthsOfSavings })
+          : t.noSavings
         : who.problem === "paid-under-minimum-wage"
           ? fill(t.hourly, { amount: moneyWords(who.hourlyMinor) })
           : who.relative.name;
@@ -653,8 +672,8 @@ export async function officeToDo(ctx) {
 export function yourOffice(ctx, tabs, end) {
   const t = ctx.controls.yourOffice;
   const holder = el("div", { className: "office-board yo" });
-  const draw = (key) => {
-    shownTab = key;
+  const draw = (key, chosen = true) => {
+    if (chosen) shownTab = key;
     const bar = el(
       "nav",
       { className: "yo-tabs" },
@@ -675,6 +694,8 @@ export function yourOffice(ctx, tabs, end) {
       bar,
     );
   };
-  draw(shownTab);
+  // With nothing waiting, the office opens on who works there instead of an empty list.
+  if (shownTab === "todo" && !tabs.todo.length) draw("staff", false);
+  else draw(shownTab);
   return [holder];
 }

@@ -25,9 +25,16 @@ export function officeHeading({ title, place, district }, labels) {
     .replace("{title}", title)
     .replace(
       "{place}",
-      said.replace(new RegExp(`^(${labels.governmentLeads}) of `), ""),
+      said
+        .replace(/^(County|Parish) of (.+)$/, "$2 $1")
+        .replace(new RegExp(`^(${labels.governmentLeads}) of `), ""),
     );
 }
+
+const capital = (words) =>
+  typeof words === "string"
+    ? words.charAt(0).toUpperCase() + words.slice(1)
+    : words;
 
 export function raceGroups(races, entryOf, dayWords, labels) {
   const days = [...new Set(races.map((race) => race.electionDate))].sort();
@@ -158,7 +165,13 @@ export function findRacePage({
         })
       : null;
   if (refusedButton) refusedButton.dataset.testid = "file-for-it-disabled";
-  const filingControl = mayFile && !cannotFile ? fileButton : refusedButton;
+  // Filing that has closed says so in the column, in place of a button that can do nothing.
+  const filingControl =
+    race.filingClosed && !filed.has(race.contestId)
+      ? el("b", { className: "race-closed", textContent: labels.closed })
+      : mayFile && !cannotFile
+        ? fileButton
+        : refusedButton;
   const raceButtons = [
     ...(race.mayAnnounce ? [announceButton] : []),
     ...(opensLater && race.bar === "window-not-open" ? [simButton] : []),
@@ -172,13 +185,6 @@ export function findRacePage({
       "header",
       { className: "race-heading" },
       text("h3", officeHeading(race, labels)),
-      text(
-        "span",
-        [
-          date(race.electionDate),
-          ...(race.seats > 1 ? [labels.seatsToFill + " " + race.seats] : []),
-        ].join(" · "),
-      ),
     ),
   );
   const candidates = el("div", { className: "race-candidates-list" });
@@ -186,7 +192,11 @@ export function findRacePage({
     const card = personCard(
       {
         name: f.name ?? "",
-        line: [f.party, f.announced && labels.youAnnounced]
+        line: [
+          f.holds && labels.holderNow.replace("{title}", f.holds),
+          f.party,
+          f.announced && labels.youAnnounced,
+        ]
           .filter(Boolean)
           .join(" · "),
         face: f.face,
@@ -237,7 +247,8 @@ export function findRacePage({
     if (check.rule === "minimum-age")
       add(labels.age, check.required, check.actual);
     if (check.rule === "residency")
-      add(labels.home, check.required, check.actual);
+      // A value in the table starts with a capital, as every other one does.
+      add(labels.home, check.required, capital(check.actual));
   }
   if (race.signaturesAsked > 0)
     add(labels.signatures, race.signaturesAsked.toLocaleString("en-US"));
@@ -246,7 +257,7 @@ export function findRacePage({
     [race.filingOpens, race.filingDeadline]
       .filter(Boolean)
       .map(date)
-      .join(" – "),
+      .join(` ${labels.through} `),
     null,
     filingControl,
   );
@@ -270,14 +281,17 @@ export function findRacePage({
     const winner = last.winnerId
       ? nameLink(last.winner, () => onPerson(last.winnerId))
       : text("b", last.winner);
+    const result = (who, share) =>
+      el("div", { className: "race-result" }, who, text("b", `${share}%`));
     side.append(
       text("h3", labels.lastTime),
       text("span", date(last.date)),
-      el(
-        "div",
-        { className: "race-result" },
-        winner,
-        text("b", `${last.sharePercent}%`),
+      result(winner, last.sharePercent),
+      ...last.others.map((other) =>
+        result(
+          nameLink(other.name, () => onPerson(other.id)),
+          other.sharePercent,
+        ),
       ),
     );
   }
@@ -291,6 +305,9 @@ export function findRacePage({
     side.append(
       text("h3", labels.nextEligible),
       text("b", nextRace.title),
+      ...(nextRace.filingOpens && nextRace.filingOpens > today()
+        ? [text("span", `${labels.filingOpens} ${date(nextRace.filingOpens)}`)]
+        : []),
       makeButton({
         textContent: labels.lookAtIt,
         onclick: () => onSelect(nextRace.contestId),

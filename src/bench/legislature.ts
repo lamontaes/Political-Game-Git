@@ -881,6 +881,8 @@ export function billPaper(core: CoreState, billId: string) {
       composed?.title ??
       titled?.title ??
       spokenDesignation(bill.number, bill.form.kind),
+    // The name a list calls it by, where its policy has one.
+    shortTitle: titled?.title ?? null,
     purpose: titled?.purpose ?? null,
     sponsor: personName(core, bill.sponsorId),
     bodyOfficeId: bill.bodyOfficeId,

@@ -30,6 +30,18 @@ const NOT_SPENDING = new Set([
   "credit.personal-repayment",
   "loan-payment",
 ]);
+/**
+ * Money that moves once, not every month: what a founder or a new site is put
+ * in with, a move, a trip or repairs that came up. A monthly budget leaves
+ * these out. The key is the reason before its record's id.
+ */
+const ONE_TIME = new Set([
+  "founder-equity",
+  "location-funding",
+  "moves.departure.cash",
+  "renewal.unplanned-trip",
+  "household.disaster-repairs",
+]);
 
 interface SpendingLine {
   reasonKey: string;
@@ -117,7 +129,11 @@ export function bankView(core: CoreState, personId: string) {
   ).slice(0, MONTH_LENGTH);
   for (const member of members)
     for (const out of personOutflowsForMonth(core, member!.id, closedMonth)) {
-      if (NOT_SPENDING.has(out.reasonKey)) continue;
+      if (
+        NOT_SPENDING.has(out.reasonKey) ||
+        ONE_TIME.has(out.reasonKey.split(":")[0]!)
+      )
+        continue;
       const line = spending.get(out.reasonKey) ?? {
         reasonKey: out.reasonKey,
         requestedMinor: 0,

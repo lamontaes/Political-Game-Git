@@ -279,8 +279,9 @@ export async function openBillPaper(ctx, billId, show, back, backLabel) {
     billPaper({
       spoken: paper.spoken,
       title: paper.title,
-      sponsor: paper.sponsor,
+      signer: { id: view.sponsor.id, name: view.sponsor.name },
       sponsorSeat: view.sponsorSeat,
+      rollsLabel: pageWords.rolls,
       sectionsLabel: words.sections ?? "",
       whereLabel: pageWords.status ?? "",
       billLabel: words.bill ?? "",

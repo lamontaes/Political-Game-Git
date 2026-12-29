@@ -1,3 +1,4 @@
+import { signature } from "./signature.mjs";
 import { el } from "./dom.mjs";
 import { makeButton } from "./button.mjs";
 import { face } from "./face.mjs";
@@ -165,16 +166,16 @@ function selectedProgram(gov, row, side, controls, setPriority) {
       ledger.append(buttons);
     }
   }
-  if (head)
-    // The place for the signature, which is drawn as its own part.
-    ledger.append(
-      el(
-        "footer",
-        { className: "budget-signature" },
-        label("b", head.name),
-        label("small", head.title),
-      ),
+  if (head) {
+    // Their own hand (ui/signature.mjs), over their job.
+    const signed = signature(
+      { id: row.headRecord.personId, name: head.name },
+      head.name,
     );
+    signed.classList.add("budget-signature");
+    signed.append(label("small", head.title));
+    ledger.append(signed);
+  }
   return pane("selected", hero, ledger);
 }
 function summary(gov, controls, showLeader) {

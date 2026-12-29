@@ -1,17 +1,13 @@
 /* global URLSearchParams */
 // Moved out of src/bench/play.mjs by scripts/screens/split-client.mjs: officeParts takes the page's context first.
-import {
-  stripSection,
-  settingRow,
-  dotRows,
-  deskBill,
-  peopleSentence,
-} from "./strips.mjs";
+import { stripSection, settingRow, dotRows, nameLink } from "./strips.mjs";
 import { pager } from "./pager.mjs";
 import { moneyWords, dateWords } from "../../english/plain-words.mjs";
 import { select } from "./fields.mjs";
-import { makeButton, buttonRow } from "./button.mjs";
-import { line, labeled } from "./text.mjs";
+import { makeButton } from "./button.mjs";
+import { labeled } from "./text.mjs";
+import { el } from "./dom.mjs";
+import { face } from "./face.mjs";
 
 /**
  * The name of an act on "What you have done": the English bank's for the acts a mayor or a member
@@ -64,12 +60,128 @@ export function actRow(act, words) {
   return [actValue(act, words), came].filter(Boolean).join(" · ");
 }
 
+/** A row of My record: its date or heading at the left, then what it says. */
+export function recordBand(label, middle) {
+  return el(
+    "section",
+    { className: "yo-band yo-record" },
+    el(
+      "div",
+      { className: "yo-what" },
+      el("div", { className: "yo-label", textContent: label }),
+    ),
+    el("div", { className: "yo-middle" }, ...middle),
+    el("div", { className: "yo-answers" }),
+  );
+}
+
+/** One person on the staff list: the group's name at the left of its first row. */
+function staffRow(ctx, group, who, lines, buttons) {
+  const open = () => {
+    ctx.closeSheet();
+    ctx.showPerson({ personId: who.id });
+  };
+  return el(
+    "section",
+    { className: "yo-band yo-staff" },
+    el(
+      "div",
+      { className: "yo-what" },
+      el("div", { className: "yo-label", textContent: group }),
+    ),
+    el(
+      "div",
+      { className: "yo-middle" },
+      el(
+        "span",
+        { className: "yo-face" },
+        ...(who.face ? [face(who.face, { shape: "bust-small" })] : []),
+      ),
+      el(
+        "span",
+        { className: "yo-person-words" },
+        el("b", {}, who.hasCard ? nameLink(who.name, open) : who.name),
+        ...lines
+          .filter(Boolean)
+          .map((textContent) => el("span", { textContent })),
+      ),
+    ),
+    el("div", { className: "yo-answers" }, ...buttons),
+  );
+}
+
+/** The player's staff, then those who applied; empty where there is neither. */
+function staffList(ctx, staff, labels) {
+  if (!staff?.serving.length && !staff?.candidates.length) return [];
+  const jobSaid = (who) =>
+    !who.job
+      ? null
+      : typeof who.job === "string"
+        ? who.job
+        : who.job.employer === "out of town"
+          ? who.job.title
+          : `${who.job.title}, ${who.job.employer}`;
+  const hire = (who) => {
+    let busy = false;
+    const node = makeButton({
+      className: "yo-bt",
+      textContent: labels.hire,
+      onclick: async () => {
+        if (busy) return;
+        busy = true;
+        await ctx.post(
+          `/api/office/hire-aide?${new URLSearchParams({ personId: who.id })}`,
+        );
+        ctx.openSheet("office");
+      },
+    });
+    return node;
+  };
+  return [
+    ...staff.serving.map((who, at) =>
+      staffRow(
+        ctx,
+        at ? "" : (labels.aides ?? ""),
+        who,
+        [labels.aideRole ?? "", who.town],
+        [],
+      ),
+    ),
+    // Those who applied, then people the player knows, who did not apply.
+    ...[
+      ["applicant", labels.fromApplicant],
+      ["known", labels.fromKnown],
+    ].flatMap(([from, group]) =>
+      staff.candidates
+        .filter((who) => who.from === from)
+        .map((who, at) =>
+          staffRow(
+            ctx,
+            at ? "" : (group ?? ""),
+            who,
+            [jobSaid(who), who.town],
+            [hire(who)],
+          ),
+        ),
+    ),
+  ];
+}
+
 export async function officeParts(ctx) {
   const v = await ctx.api(`/api/office?id=${encodeURIComponent(ctx.me.id)}`);
   if (!v.jobs.length && !v.stops.length && !v.unpaid.length)
     return { seat: [], aides: [], stops: [], deals: [] };
   const words = ctx.controls.officeStops ?? {};
   const labels = ctx.controls.officeScreen ?? {};
+  // The President's acts are named beside the town's, apart from the state's list.
+  const otherActs = { ...words.federalActs, ...words.townActs };
+  // An act the game has no words for yet is left off, never a date with nothing beside it.
+  const done = v.acts.filter(
+    (a) =>
+      a.line ||
+      a.heading ||
+      actHeading(a.kind, ctx.controls.actions, words.stateActs, otherActs),
+  );
   const paged = (items, { rows, columns, rowHeight, className, growRows }) =>
     pager({
       items,
@@ -111,131 +223,72 @@ export async function officeParts(ctx) {
         ),
       ]
     : [];
+  // My record: the seat, then what was done, each a row as on To do with its date at the left.
+  const seatBand = (lines) =>
+    recordBand(labels.mySeat ?? "", [dotRows(lines.filter(Boolean))]);
   const seat = [
     ...v.unpaid.map((held) =>
-      stripSection(
-        1,
-        labels.mySeat,
-        dotRows(
-          [
-            { label: labels.office, value: held.title },
-            held.government && {
-              label: labels.government,
-              value: held.government,
-            },
-            held.termEnds && {
-              label: labels.until,
-              value: dateWords(held.termEnds),
-            },
-          ].filter(Boolean),
-        ),
-      ),
+      seatBand([
+        { label: labels.office, value: held.title },
+        held.government && { label: labels.government, value: held.government },
+        held.termEnds && {
+          label: labels.until,
+          value: dateWords(held.termEnds),
+        },
+      ]),
     ),
     ...v.jobs.map((job) =>
-      stripSection(
-        1,
-        labels.mySeat,
-        dotRows(
-          [
-            { label: labels.office, value: job.title },
-            {
-              label: labels.pay,
-              value: `${moneyWords(job.annualMinor)} ${words.aYear ?? ""}`,
-            },
-            job.nextMeeting && {
-              label: labels.nextMeeting,
-              value: dateWords(job.nextMeeting),
-            },
-          ].filter(Boolean),
-        ),
-      ),
+      seatBand([
+        { label: labels.office, value: job.title },
+        {
+          label: labels.pay,
+          // Whole dollars: a salary is never said with cents.
+          value: `${moneyWords(Math.round(job.annualMinor / 100) * 100).replace(/\.00$/, "")} ${words.aYear ?? ""}`,
+        },
+        job.nextMeeting && {
+          label: labels.nextMeeting,
+          value: dateWords(job.nextMeeting),
+        },
+      ]),
     ),
-    ...(v.acts.length
-      ? [
-          stripSection(
-            3,
-            labels.acts,
-            paged(
-              v.acts.map((a) =>
-                ctx.row(
-                  // A duty let go by is a line of its own; an act has a name and what came of it.
-                  a.line
-                    ? dateWords(a.date)
-                    : `${dateWords(a.date)} · ${a.heading ?? actHeading(a.kind, ctx.controls.actions, words.stateActs, words.townActs)}`,
-                  actRow(a, words),
-                ),
+    ...done.map((a) => {
+      // A duty let go by is a line of its own. An act is what was done, then who or what
+      // it was about, then how it came about.
+      const said = a.line
+        ? [a.line]
+        : [
+            a.heading ??
+              actHeading(
+                a.kind,
+                ctx.controls.actions,
+                words.stateActs,
+                otherActs,
               ),
-              {
-                rows: 4,
-                columns: 1,
-                rowHeight: 48,
-                className: "office-paged",
-                growRows: true,
-              },
-            ),
-          ),
-        ]
-      : []),
+            [a.about?.name, a.about?.job].filter(Boolean).join(", "),
+            actRow(a, words),
+          ].filter(Boolean);
+      return recordBand(dateWords(a.date), [
+        ...(a.about?.face
+          ? [
+              el(
+                "span",
+                { className: "yo-face" },
+                face(a.about.face, { shape: "bust-small" }),
+              ),
+            ]
+          : []),
+        el(
+          "span",
+          { className: "yo-person-words" },
+          el("b", { textContent: said[0] }),
+          ...said.slice(1).map((textContent) => el("span", { textContent })),
+        ),
+      ]);
+    }),
   ];
-  // Your staff: the aides who serve now, and the people the staff engine would weigh for the
-  // post with its reasons; Hire runs the engine's own hire, paid from the post's budget line.
-  const aides =
-    v.aides?.serving.length || v.aides?.candidates.length
-      ? [
-          stripSection(
-            2,
-            labels.aides,
-            ...v.aides.serving.map((a) =>
-              ctx.row(a.name, labels.aideRole ?? ""),
-            ),
-            ...(v.aides.candidates.length
-              ? [
-                  paged(
-                    v.aides.candidates.map((c) => {
-                      const hire = makeButton({ textContent: labels.hire });
-                      hire.addEventListener("click", async () => {
-                        await ctx.post(
-                          `/api/office/hire-aide?${new URLSearchParams({ personId: c.id })}`,
-                        );
-                        ctx.openSheet("office");
-                      });
-                      const why = Object.entries(c.reasons)
-                        .filter(([, value]) => value > 0)
-                        .map(([key, value]) =>
-                          key === "family"
-                            ? labels.reasons?.family
-                            : `${labels.reasons?.[key] ?? ""} ${Math.round(value * 100)}%`,
-                        )
-                        .join(" · ");
-                      return deskBill(
-                        peopleSentence([
-                          {
-                            name: c.name,
-                            onOpen: () => {
-                              ctx.closeSheet();
-                              ctx.showPerson({ personId: c.id });
-                            },
-                          },
-                        ]),
-                        line(
-                          `${c.from === "known" ? labels.fromKnown : labels.fromApplicant} · ${why}`,
-                        ),
-                        buttonRow(hire),
-                      );
-                    }),
-                    {
-                      rows: 3,
-                      columns: 1,
-                      rowHeight: 116,
-                      className: "office-paged",
-                      growRows: true,
-                    },
-                  ),
-                ]
-              : []),
-          ),
-        ]
-      : [];
+  // Your staff: who works for the player, then who has applied, each a row as on To do with
+  // their face, name, job and town, and only what the records have of them.
+  const aides = staffList(ctx, v.aides, labels);
   // The deal to offer each colleague who votes on a bill of yours when you talk to them.
   const deals = (v.deals ?? []).map((bill) =>
     stripSection(

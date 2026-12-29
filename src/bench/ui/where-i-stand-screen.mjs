@@ -177,6 +177,9 @@ export async function whereIStandPage(ctx, { race, aside }) {
     ...rosterScreen({
       title: words.title,
       headed: false,
+      // Each area's count sits under its name, as drawn.
+      stacked: true,
+      rowHeight: 62,
       className: "stand-areas",
       groups: [
         {

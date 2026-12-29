@@ -65,7 +65,7 @@ import {
   billById,
   memberChoiceOn,
 } from "../core2/modules/bodies-reads";
-import { seatDistrict } from "../core2/modules/offices";
+import { seatsOfOffices } from "../core2/modules/offices";
 import { districtWords } from "./race-words";
 
 const LEGISLATURE = "core2-legislature-v1";
@@ -1126,7 +1126,16 @@ export function billPageView(core: CoreState, billId: string, asId?: string) {
       const office = officeById(api, term.officeId) as
         { title?: string } | undefined;
       return (
-        [office?.title, districtWords(seatDistrict(term.seatId))]
+        [
+          office?.title,
+          districtWords(
+            seatsOfOffices(api, [
+              officeById(api, term.officeId) as Parameters<
+                typeof seatsOfOffices
+              >[1][number],
+            ]).find((row) => row.seat.id === term.seatId)?.seat.district,
+          ),
+        ]
           .filter(Boolean)
           .join(", ") || null
       );

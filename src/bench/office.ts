@@ -56,6 +56,11 @@ import { governmentProperName } from "../core2/government-proper-name";
 import { billOf as legislatureBillOf } from "../core2/modules/legislature";
 import { deskVetoReasons } from "../core2/modules/office-day";
 import type { CoreAPI, CoreState } from "../core2/types";
+import { corePlaceByJurisdictionId } from "../core2/place-lookup";
+import { workOf } from "./office-facts";
+import { faceOf, faceOfIdentity, looksOf, scenePlace } from "./scene";
+import { billPaper } from "./legislature";
+import { cabinetPostTitle } from "../core2/office-day-federal-president";
 import {
   billOf,
   bodyOf,
@@ -628,25 +633,84 @@ function doneLately(core: CoreState, personId: string) {
     ...letGoBy(core, personId, since),
     ...oneForEachTalk(officeActsOf(coreAPI(core), personId), true)
       .filter((act) => act.date >= since && act.detail !== OPENING_ACT)
-      .map((act) =>
-        act.kind === "committee" || act.kind === "interim-committee"
-          ? { ...act, heading: committeeHeading(act.recordId) }
-          : act.kind === "clemency"
-            ? { ...act, line: actTold(core, act) } // whose it was
-            : act,
-      ),
+      .flatMap((act) => {
+        if (act.kind === "nominate") return nominationRow(core, personId, act);
+        const about = billAbout(core, act.recordId);
+        return [
+          act.kind === "committee" || act.kind === "interim-committee"
+            ? { ...act, heading: committeeHeading(act.recordId) }
+            : act.kind === "clemency"
+              ? { ...act, line: actTold(core, act) } // whose it was
+              : about
+                ? { ...act, about }
+                : act,
+        ];
+      }),
   ].sort((a, b) => b.date.localeCompare(a.date));
+}
+
+/** The bill an act was about, by its short title, where the act's record is a bill's. */
+function billAbout(core: CoreState, recordId: string) {
+  const bill = legislatureBillOf(coreAPI(core), recordId);
+  if (!bill) return null;
+  const paper = billPaper(core, recordId);
+  return { name: paper.shortTitle ?? paper.title };
+}
+
+/**
+ * A nomination with the person it named, their face and the post; a post left open with its name.
+ * A record that no longer names anyone is left off the list.
+ */
+function nominationRow<Act extends { recordId: string; detail: string }>(
+  core: CoreState,
+  personId: string,
+  act: Act,
+) {
+  const postId = act.recordId.split(":")[2];
+  const post = cabinetPostTitle(postId ?? "");
+  if (!post) return [];
+  if (act.detail.endsWith(" left open"))
+    return [{ ...act, kind: "left-open", about: { job: post } }];
+  const nomineeId = act.detail.split(" (vote ")[0]!;
+  if (!core.people.has(nomineeId) && !looksOf(core, nomineeId)) return [];
+  const name = personName(core, nomineeId);
+  if (!name || name === nomineeId) return [];
+  const face = faceOf(core, nomineeId, scenePlace(core, personId).place, true);
+  return [{ ...act, about: { name, face, job: post } }];
 }
 
 /** The most candidates the office screen lists for the player's staff. Engineering value (a screen's page). */
 const AIDE_CANDIDATES_SHOWN = 8;
 
-/** The player's aides serving now, and the staff engine's own candidates for the post with the reasons it weighs. */
+/**
+ * What the staff list says about one person: their face, the job they hold now and the town they
+ * live in, each only where the records have it.
+ */
+function staffPerson(core: CoreState, id: string, place: string) {
+  const person = core.people.get(id);
+  const work = person ? workOf(core, id) : "none";
+  return {
+    id,
+    name: personName(core, id),
+    face: faceOf(core, id, place),
+    job: work === "none" ? null : work,
+    town: person ? townName(person.placeId) : null,
+    hasCard: Boolean(person),
+  };
+}
+
+/** A town by its name, or null where the place isn't one the records name. */
+const townName = (placeId: string) =>
+  corePlaceByJurisdictionId(placeId as never)?.displayName ?? null;
+
+/** The player's aides serving now, and the people the staff engine would weigh for the post. */
 function aidesView(core: CoreState, personId: string) {
   const api = coreAPI(core);
+  const { place } = scenePlace(core, personId);
   // The engine can return one person twice (a counted resident and the person
   // filled in from them); the screen offers each person once.
   const seen = new Set<string>();
+  // The engine's own order: its scores rank who is offered and are never shown.
   const ranked = staffCandidates(api, personId)
     .filter(
       (candidate) =>
@@ -661,22 +725,36 @@ function aidesView(core: CoreState, personId: string) {
     .slice(0, AIDE_CANDIDATES_SHOWN);
   return {
     serving: servingStaffOf(api, personId).map((row) => ({
-      id: row.personId,
-      name: personName(core, row.personId),
+      ...staffPerson(core, row.personId, place),
       role: row.role,
     })),
-    candidates: ranked.map(({ candidate, score, reasons }) => ({
-      id: candidate.personId,
-      // A counted resident is filled in as the person they are the moment the player's office weighs them.
-      name: personName(
-        core,
-        personOrFillIn(core, candidate.personId)?.id ?? candidate.personId,
-      ),
-      from: candidate.from,
-      family: !!candidate.familyLinkId,
-      score,
-      reasons,
-    })),
+    candidates: ranked.map(({ candidate, score, reasons }) => {
+      // The screen says who applied and who the player knows; it never shows the weights.
+      const weighed = { from: candidate.from, score, reasons };
+      // An applicant where an out-of-town office sits is recorded as a person only when hired;
+      // the application itself has their name and where they live, and there is no card yet.
+      const seat = candidate.seat;
+      if (seat)
+        return {
+          id: candidate.personId,
+          name: `${seat.givenName} ${seat.familyName}`,
+          face: faceOfIdentity(core, seat, place),
+          job: null,
+          town: townName(seat.placeId),
+          hasCard: false,
+          ...weighed,
+        };
+      // A counted resident is filled in as the person they are the moment the player's office
+      // weighs them.
+      const id =
+        personOrFillIn(core, candidate.personId)?.id ?? candidate.personId;
+      // Hire is asked by the engine's own id for them.
+      return {
+        ...staffPerson(core, id, place),
+        id: candidate.personId,
+        ...weighed,
+      };
+    }),
   };
 }
 

@@ -163,7 +163,7 @@ export function electionNight({
       totals.length > BIG_FACES ? "night-race many" : "night-race",
       ...totals.map((row) =>
         person(
-          "night-person",
+          row.mine ? "night-person mine" : "night-person",
           { id: row.id, ...night.people[row.id] },
           totals.length > BIG_FACES ? "round" : "bust-small",
           el(
@@ -172,7 +172,7 @@ export function electionNight({
             el("b", { textContent: night.people[row.id].name }),
             el("strong", { textContent: said(row.votes) }),
             gold(
-              page.races && night.settled === false
+              page.races && night.settled === false && !row.won
                 ? row.tied
                   ? labels.tied
                   : ""
@@ -191,7 +191,11 @@ export function electionNight({
       ...race.candidates.map((row) =>
         el(
           "div",
-          { className: row.won ? "night-row won" : "night-row" },
+          {
+            className: ["night-row", row.won && "won", row.mine && "mine"]
+              .filter(Boolean)
+              .join(" "),
+          },
           person(
             "",
             row,
@@ -360,8 +364,9 @@ export function electionNight({
   const moving = page.step && !page.races;
   const dial = !next && night.phone?.contact;
   const talks = !next && !night.phone && night.resultMomentId && night.asker;
+  // The rows are only there when the count has them.
   const details =
-    page.races && !page.more && night.settled
+    page.races && !page.more
       ? page.step.rows.filter(
           (row) => row.label === labels.seats || row.label === labels.yourRace,
         )
