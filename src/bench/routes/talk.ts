@@ -1,3 +1,4 @@
+import { filingNight, isNight, answerNight } from "../filing-night";
 import { afterAddress, answerMissed, isMissed } from "../missed-address";
 import { noteTalk, talkStart } from "../../director/talks";
 import { answerJobOfferAs } from "../openings";
@@ -133,6 +134,12 @@ export const talkRoutes: readonly Route[] = [
           return;
         }
         if (opens === "page") return page();
+        const night = filingNight(requireCore(), me, other, at, () => room);
+        if (night && night !== true) {
+          state.conversation = night;
+          send(200, talkView(night));
+          return;
+        }
       }
       const home =
         !state.visit && !state.outing && !state.player.packet
@@ -171,6 +178,15 @@ export const talkRoutes: readonly Route[] = [
       if (!state.conversation) throw new Error("No conversation is open.");
       try {
         const key = url.searchParams.get("key") ?? "";
+        if (isNight(state.conversation)) {
+          state.conversation = answerNight(
+            requireCore(),
+            state.conversation,
+            key,
+          );
+          send(200, talkView(state.conversation));
+          return;
+        }
         if (isMissed(state.conversation)) {
           state.conversation = answerMissed(
             requireCore(),
@@ -230,16 +246,18 @@ export const talkRoutes: readonly Route[] = [
       request.method === "POST" && url.pathname === "/api/talk/silent",
     run: async ({ send }) => {
       if (!state.conversation) throw new Error("No conversation is open.");
-      state.conversation = isMissed(state.conversation)
-        ? answerMissed(requireCore(), state.conversation, null)
-        : isPage(state.conversation)
-          ? answerPage(requireCore(), state.conversation, null)
-          : homeReply(
-              requireCore(),
-              state.director?.ledger.opening,
-              state.conversation,
-              null,
-            );
+      state.conversation = isNight(state.conversation)
+        ? answerNight(requireCore(), state.conversation, null)
+        : isMissed(state.conversation)
+          ? answerMissed(requireCore(), state.conversation, null)
+          : isPage(state.conversation)
+            ? answerPage(requireCore(), state.conversation, null)
+            : homeReply(
+                requireCore(),
+                state.director?.ledger.opening,
+                state.conversation,
+                null,
+              );
       send(200, talkView(state.conversation));
       return;
     },
