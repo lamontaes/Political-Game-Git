@@ -97,9 +97,8 @@ export function calendarScreen({
   const laterFrom = plus(weekStart, WEEKS * 7);
   let tab = 0;
   let laterPage = 0;
-  /** The open day, null for the tab's own choice; then which page of its things and faces. */
+  /** The open day, null for the tab's own choice; then which page of its faces. */
   let selected = null;
-  let itemPage = 0;
   let facePage = 0;
 
   const button = (label, fn, className) => {
@@ -247,7 +246,6 @@ export function calendarScreen({
   const choose = (iso) => {
     if (selected === iso) return;
     selected = iso;
-    itemPage = 0;
     facePage = 0;
     draw();
   };
@@ -288,36 +286,27 @@ export function calendarScreen({
     const what = el("div", { className: "week-what" });
     const room = things.find((item) => item.room)?.room;
     if (room) what.style.setProperty("--room", `url("${room}")`);
-    const stepper = [];
     if (open) {
-      const fits = things.some((item) => item.people.length > 2) ? 2 : 4;
-      const pages = Math.max(1, Math.ceil(things.length / fits));
-      const at = Math.min(itemPage, pages - 1);
-      const shown = things.slice(at * fits, (at + 1) * fits);
-      what.dataset.count = String(shown.length);
+      // Every plan of the day shows at once, with no arrows. Two stand in full;
+      // past two, the one that gathers most does and the rest stand beside it.
+      const lead = things.toSorted(
+        (a, b) => b.people.length - a.people.length,
+      )[0];
+      what.dataset.count = String(things.length);
       what.append(
-        ...(shown.length
-          ? shown.map((item) => openEntry(item, shown.length > 1 ? 4 : 8))
-          : [
+        ...(!things.length
+          ? [
               el("p", {
                 className: "calendar-empty",
                 textContent: labels.nothing,
               }),
-            ]),
+            ]
+          : things.length > 2
+            ? things.map((item) =>
+                item === lead ? openEntry(item, 4) : closedEntry(item),
+              )
+            : things.map((item) => openEntry(item, things.length > 1 ? 4 : 8))),
       );
-      const turn = (by) => () => {
-        itemPage = at + by;
-        draw();
-      };
-      if (pages > 1)
-        stepper.push(
-          el(
-            "div",
-            { className: "week-pages" },
-            pageStep("‹", labels.earlierDays, turn(-1), at === 0),
-            pageStep("›", labels.laterDays, turn(1), at === pages - 1),
-          ),
-        );
     } else {
       what.append(...things.slice(0, ROW_ITEMS).map(closedEntry));
       if (things.length > ROW_ITEMS)
@@ -337,7 +326,6 @@ export function calendarScreen({
         "div",
         { className: "week-when" },
         day,
-        ...stepper,
         ...(open && offersJump({ selected: iso, date, held })
           ? [
               button(
@@ -374,7 +362,7 @@ export function calendarScreen({
           onSelect: () => {
             tab = at;
             selected = null;
-            itemPage = facePage = laterPage = 0;
+            facePage = laterPage = 0;
             draw();
           },
         });

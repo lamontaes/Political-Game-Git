@@ -172,6 +172,8 @@
   --t-label: 18px;
   --t-ui: 18px;
   --t-read: 20px;
+  /* A big figure on a card: twice the label under it, as drawn. */
+  --t-figure: 36px;
   --t-h3: 23px;
   --t-h2: 26px;
   --t-h1: 34px;
@@ -2458,18 +2460,12 @@ body:not(.dev) .dev-only {
   min-width: 0;
   min-height: 0;
 }
-.week-tabs button,
-#sheet-body .week-pages button {
+.week-tabs button {
   margin: 0;
 }
 .week-row.today .week-when {
   background: var(--pick-on);
   color: var(--pick-ink);
-}
-/* The page steps of today's row sit on gold. */
-#sheet-body .week-row.today .week-pages .week-step:not(:disabled) {
-  color: var(--pick-ink);
-  border-color: var(--pick-ink);
 }
 /* A kind that is showing is filled, as drawn (owner, Dec 29). */
 #sheet-body .calendar-key.week-foot .key-chip.on {
@@ -2554,10 +2550,6 @@ body:not(.dev) .dev-only {
 #sheet-body .week-when .go-to-day {
   margin: 0;
 }
-.week-pages {
-  display: flex;
-  gap: 4px;
-}
 .week-what {
   display: flex;
   align-items: stretch;
@@ -2597,12 +2589,7 @@ body:not(.dev) .dev-only {
   overflow: hidden;
 }
 /* Three or four things on the open day stand two by two. */
-.week-row.open .week-what[data-count="3"],
-.week-row.open .week-what[data-count="4"] {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: minmax(0, 1fr);
-}
+
 .week-words {
   display: flex;
   flex-direction: column;
@@ -8580,8 +8567,7 @@ body.less-motion *::after {
   white-space: nowrap;
 }
 .metrics-card b small {
-  font-size: var(--t-read);
-  font-weight: 500;
+  font: inherit;
 }
 .metrics-card span {
   font: 500 var(--t-label) / 1.333 var(--ui);
@@ -9351,6 +9337,11 @@ body.less-motion *::after {
 .side-button[data-name]:focus-visible::before {
   opacity: 1;
   transition-delay: 0.25s;
+}
+/* A button whose page is open shows no name: it would cover the page. */
+.side-button.active[data-name]:is(:hover, :focus-visible)::before {
+  opacity: 0;
+  transition-delay: 0s;
 }
 /* Under a resting pointer nothing lights until the pointer moves (play.mjs, the dock's settle). */
 #dock.settling .side-button:not(.active):hover {
