@@ -243,6 +243,29 @@ export function nominationsOpen(
     }));
 }
 
+/** How the sitting Senate would vote on one name today, by the rule its real vote uses. */
+export function nominationTally(
+  api: CoreAPI,
+  presidentId: string,
+  nomineeId: string,
+): { readonly yes: number; readonly no: number } | null {
+  const candidates = nominationCandidates(api, presidentId).filter(
+    (c) => c.id === nomineeId,
+  );
+  if (!candidates.length) return null;
+  const { confirmation } = nominateAndConfirm({
+    seatKey: "cabinet:US:view",
+    appointerSide: partySide(federalSeatOf(api, presidentId)?.term.party),
+    candidates,
+    confirmingBody: {
+      name: CABINET.confirmation.body,
+      sides: senateLeans(api),
+    },
+    tolerance: campaignParameter("confirmationTolerance"),
+  });
+  return confirmation && { yes: confirmation.yes, no: confirmation.no };
+}
+
 /** The youngest and oldest a person drawn to serve as an acting department head may be. */
 const ACTING_AGE: readonly [number, number] = [40, 66];
 

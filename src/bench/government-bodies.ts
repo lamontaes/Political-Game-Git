@@ -26,6 +26,7 @@ import {
   termById,
   termOnSeat,
 } from "../core2/modules/offices";
+import { chamberLabel } from "./chamber-label";
 import {
   bodyRow,
   floorCountOf,
@@ -1015,7 +1016,7 @@ export function governmentBodies(
       title: office.title,
       // A local body by its own name ("Latimer Board of Aldermen"); a state
       // chamber or an office by its title, its government named apart.
-      name: office.bodyName ?? office.title,
+      name: chamberLabel(office, office.bodyName ?? office.title),
       government: governmentProperName(
         office.governmentName,
         office.jurisdiction,
