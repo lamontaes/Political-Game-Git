@@ -13,7 +13,7 @@ import {
   localRaces,
   governmentView,
 } from "../government";
-import { governmentBodies } from "../government-bodies";
+import { governmentBodies, voteRollCall } from "../government-bodies";
 import type { Route } from "../session-state";
 import { requireCore, state } from "../session-state";
 
@@ -145,6 +145,21 @@ export const governmentRoutes: readonly Route[] = [
     run: async ({ send }) => {
       const core = requireCore();
       send(200, core.playerId ? filingNotices(core, core.playerId) : []);
+      return;
+    },
+  },
+  {
+    match: ({ request, url }) =>
+      request.method === "GET" && url.pathname === "/api/government/roll-call",
+    run: async ({ url, send }) => {
+      send(
+        200,
+        voteRollCall(
+          requireCore(),
+          url.searchParams.get("officeId") ?? "",
+          url.searchParams.get("billId") ?? "",
+        ),
+      );
       return;
     },
   },

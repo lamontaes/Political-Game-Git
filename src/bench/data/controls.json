@@ -1322,7 +1322,12 @@
     "rollCallSponsor": "Sponsor",
     "rollCallYes": "Yes ({n})",
     "rollCallNo": "No ({n})",
-    "rollCallOpen": "How they voted"
+    "rollCallOpen": "How they voted",
+    "upcoming": "upcoming",
+    "seeAll": "see all {n}",
+    "anotherState": "another state",
+    "notChosenHere": "not chosen by voters here",
+    "usSenate": "united states senate"
   },
   "results": {
     "you": "You",

@@ -17,7 +17,6 @@ import { noteLines } from "./ui/office-note.mjs";
 import { followBuild } from "./ui/loading-lines.mjs";
 import { metricsScreen } from "./ui/metrics-screen.mjs";
 import { mountRail } from "./ui/rail.mjs";
-import { chamberHeader } from "./ui/chamber.mjs";
 import { personCard } from "./ui/person-card.mjs";
 import { dateList } from "./ui/date-list.mjs";
 import { pager, wholeRowEdges, wholeRowsWithin } from "./ui/pager.mjs";
@@ -29,7 +28,6 @@ import {
   inForceByDay,
 } from "./ui/issue-filter.mjs";
 import { partiesPage, issuesPage } from "./ui/politics-pages.mjs";
-import { splitScreen } from "./ui/split-screen.mjs";
 import { tabBar, chooseTab } from "./ui/tab.mjs";
 import { plate } from "./ui/plate.mjs";
 import { townRow } from "./ui/town-row.mjs";
@@ -96,6 +94,7 @@ import { electionNight as electionNightScreen } from "./ui/election-night.mjs";
 import { rosterScreen } from "./ui/roster-screen.mjs";
 import { guideScreen } from "./ui/guide-screen.mjs";
 import { travelScreen } from "./ui/travel-screen.mjs";
+import { governmentScreen } from "./ui/government-screen.mjs";
 
 import { meetingItem } from "./ui/meeting-item.mjs";
 import { jobsScreen } from "./ui/jobs-screen.mjs";
@@ -118,8 +117,6 @@ import {
   departmentRow,
   journalScreen,
   rowsBeside,
-  seatNumbers,
-  voteRows,
   rosterTitle,
   rosterCols,
   rosterSide,
@@ -722,11 +719,9 @@ async function renderCard() {
 // The government whose budget the Budgets tab shows, once the player picks one.
 let budgetGovernment;
 let budgetLine;
-// The level and the other state the Government tab shows, once the player picks them.
-let governmentLevel;
+// The area (town, county, state, federal, other) and other state the Government tab shows.
+let governmentArea;
 let governmentState = "";
-// The branch the Government tab shows, Legislative or Executive.
-let governmentBranch;
 // What the Issues tab shows: the laws at a level, in force or not, on a subject.
 const issueFilter = { level: ALL, force: ALL, subject: ALL };
 const partyView = { level: ALL };
@@ -3519,11 +3514,15 @@ function closedOfficeWords(race, labels) {
 // ---- The person card: only what you could know about them ----
 let personRequest = 0;
 let personOpener;
+let personReturn;
 function closePerson() {
   personRequest++;
   show("person", false);
   $("game").classList.remove("person-open");
-  personOpener?.focus();
+  const back = personReturn;
+  personReturn = undefined;
+  if (back) back();
+  else personOpener?.focus();
 }
 /**
  * The approved person card's strip screen for one person, built from their known record
@@ -3533,11 +3532,6 @@ function closePerson() {
 async function personCardNode(...args) {
   return personCardNodeIn(screenContext, ...args);
 }
-/**
- * A member card's height in pixels (`#sheet-body .member-card` in play.css): the row a pager of
- * member cards is cut to, so a card is never taller than its row and the box never scrolls.
- */
-const MEMBER_CARD_ROW = 68;
 /** The person card's bust column, in pixels: --card-bust in play.css. */
 const PERSON_CARD_BUST = 440;
 /** A card's life story section, marked so the card can set it in its second column. */
@@ -3619,12 +3613,13 @@ function endOnWholeLine(body) {
   const height = parseFloat(getComputedStyle(body).height);
   body.style.maxHeight = `${height - (layoutRoom - Math.floor(foot))}px`;
 }
-async function showPerson(person) {
+async function showPerson(person, onClose) {
   const request = ++personRequest;
   const opener = document.activeElement;
   const card = await personCardNode(person, () => request === personRequest);
   if (!card) return;
   personOpener = opener;
+  personReturn = onClose;
   closeSheet();
   $("person-name").textContent = card.name;
   $("person-facts").replaceChildren(card.node);
@@ -3833,7 +3828,7 @@ function billEstimate(paper, section, law = false) {
  * it passed. It closes like every menu, by its tabs and close control (owner,
  * Oct 29: no Back in any menu).
  */
-async function showRollCall(lawId) {
+async function showRollCall(lawId, back) {
   const call = await api(
     `/api/state/roll-call?${new URLSearchParams({ lawId })}`,
   );
@@ -3845,6 +3840,7 @@ async function showRollCall(lawId) {
       (t, [k, v]) => t.replaceAll(`{${k}}`, String(v)),
       text ?? "",
     );
+  if (back) sheetBack = back;
   $("sheet-body").replaceChildren(
     rosterTitle(
       policyLabel(call.series),
@@ -5851,338 +5847,27 @@ const sheets = {
     ];
   },
   async government() {
-    const labels = controls.politics;
-    const [{ states }, gov] = await Promise.all([
+    const [{ states }, gov, localData] = await Promise.all([
       api(`/api/government/state?state=`),
       api(`/api/government?id=${encodeURIComponent(me.id)}`),
+      api(
+        `/api/government/bodies?${new URLSearchParams({ id: me.id, level: "local", state: "" })}`,
+      ),
     ]);
-    const fill = (text, values) =>
-      Object.entries(values).reduce(
-        (t, [k, v]) => t.replaceAll(`{${k}}`, String(v)),
-        text ?? "",
+    const hasTown =
+      localData.legislative.some(
+        (b) => b.level === "city" || b.level === "township",
+      ) ||
+      localData.executive.some(
+        (e) => e.level === "city" || e.level === "township",
       );
-    const short = (iso) => dateWords(iso, { month: "short", year: today() });
-    const open = (cardId) => () => {
-      closeSheet();
-      showPerson({ personId: cardId });
+    const hasCounty =
+      localData.legislative.some((b) => b.level === "county") ||
+      localData.executive.some((e) => e.level === "county");
+    const localMeta = {
+      townName: localData.placeNames?.town ?? null,
+      countyName: hasCounty ? (localData.placeNames?.county ?? null) : null,
     };
-    // A seat as a voter says it: a town's ward, a state's district, at large.
-    const seatWords = (body, district) =>
-      !district
-        ? body.seats > 1
-          ? labels.atLarge
-          : ""
-        : /^\d+$/.test(district)
-          ? fill(labels.district, {
-              n: Number(district),
-            })
-          : district;
-    const card = (body, m, line, large = false) =>
-      personCard(
-        {
-          name: m.name,
-          line,
-          party: m.party,
-          face: m.face,
-          onOpen: open(m.cardId),
-        },
-        { large },
-      );
-    const sinceLine = (m) =>
-      m.party
-        ? fill(labels.partySince, {
-            party: m.party,
-            date: monthWords(m.serviceStart),
-          })
-        : fill(labels.sinceOnly, { date: monthWords(m.serviceStart) });
-    // How many rows of cards fit under the room's picture in this window:
-    // the panel never scrolls, so a short window pages sooner.
-    const rowsFor = (taken, most) =>
-      Math.max(
-        1,
-        Math.min(
-          most,
-          Math.floor((viewHeight() - taken) / (MEMBER_CARD_ROW + 8)),
-        ),
-      );
-    const comingWords = (item) =>
-      item.kind === "meeting"
-        ? labels.regularMeeting
-        : item.kind === "bill"
-          ? // A bill with no composed title is named by the law it changes; a
-            // row never ends in a colon.
-            item.title || item.law
-            ? fill(labels.billOnFloor, {
-                number: item.number ?? "",
-                title: item.title || policyLabel(item.law),
-              })
-            : (item.number ?? "")
-          : (item.title ?? "");
-    const comingList = (items) =>
-      dateList(
-        items.map((item) => ({
-          when: short(item.date),
-          text: comingWords(item),
-        })),
-        labels.nothingComing,
-      );
-    // A body's recent votes beside what is coming up: the newest rows that fit the room left, whole.
-    // The rest are not drawn: no scrolling box and no arrows (owner, Nov 8 and Dec 1).
-    const fitVotes = (allowance, list) => {
-      if (!allowance) return list;
-      const trim = (tries = 0) => {
-        // A list built before its screen is on the page waits for its place.
-        if (!list.isConnected) {
-          if (tries < 60) window.requestAnimationFrame(() => trim(tries + 1));
-          return;
-        }
-        while (
-          list.children.length > 1 &&
-          list.getBoundingClientRect().height > allowance
-        )
-          list.lastElementChild.remove();
-      };
-      window.requestAnimationFrame(() => trim());
-      return list;
-    };
-    const voteList = (votes, allowance = 0) =>
-      votes.length
-        ? [
-            fitVotes(
-              allowance,
-              voteRows(
-                votes.map((v) => ({
-                  title: v.title,
-                  result: `${v.repealed ? labels.repealed : v.passed ? labels.passed : labels.failed} · ${fill(labels.yesCount, { n: v.yes })}, ${fill(labels.noCount, { n: v.no })}`,
-                  when: short(v.date),
-                  // Another state's change: its roll call (play-states-screen-opens-any-state).
-                  ...(v.rollCall
-                    ? {
-                        onOpen: () => showRollCall(v.lawId),
-                      }
-                    : {}),
-                  ...(v.openable
-                    ? {
-                        onOpen: () =>
-                          openBillPaper(
-                            v.billId,
-                            (...nodes) =>
-                              $("sheet-body").replaceChildren(...nodes),
-                            () => openSheet("government"),
-                          ),
-                      }
-                    : {}),
-                })),
-              ),
-            ),
-          ]
-        : [dateList([], labels.noVotes)];
-    // The party split, largest first, as big numbers in the party's color; a nonpartisan body as one.
-    const splitBar = (body) => {
-      const total = fill(labels.seatsTotal, { n: body.seats });
-      const held = body.members.length;
-      const parts = body.parties.length
-        ? body.parties.map((p) => ({
-            party: p.party,
-            seats: p.seats,
-            label:
-              (p.seats === 1 ? labels.partySingular : labels.partyPlural)?.[
-                p.party
-              ] ?? p.party,
-          }))
-        : [{ party: null, seats: held, label: labels.nonpartisan }];
-      const unlisted = held - parts.reduce((sum, p) => sum + p.seats, 0);
-      return seatNumbers(
-        unlisted > 0 && body.parties.length
-          ? [...parts, { party: null, seats: unlisted, label: total }]
-          : parts,
-        body.vacant
-          ? {
-              count: body.vacant,
-              label: fill(labels.vacantCount, { n: body.vacant }),
-            }
-          : null,
-      );
-    };
-    const lawmakingView = (body, executive) => {
-      // The body's name over its room, no line under it (owner, Nov 7: no
-      // subtitles on menus): its seats are in Seats, its meeting and election
-      // in Coming up.
-      const header = chamberHeader({
-        picture: body.picture,
-        name: body.name,
-      });
-      const big = body.seats > 12;
-      // A big chamber: your own members and its leaders first, then everyone
-      // by party, paged; a small body: every member, paged when it must.
-      const leaderIds = new Set(body.leaders.map((l) => l.cardId));
-      const people = big
-        ? [
-            ...body.members
-              .filter((m) => m.own)
-              .map((m) => card(body, m, seatWords(body, m.district))),
-            ...body.leaders.map((l) => {
-              // A leader who sits in this chamber is drawn as its member,
-              // party included; one from elsewhere by name.
-              const seated = body.members.find((m) => m.cardId === l.cardId);
-              // A leader's post is a civic term: underlined until learned, its
-              // meaning on hover, the Guide on a click.
-              return card(
-                body,
-                seated ?? { ...l, party: null },
-                termLabel(words(l.post)),
-              );
-            }),
-            ...[...body.members]
-              .filter((m) => !m.own && !leaderIds.has(m.cardId))
-              .sort(
-                (a, b) =>
-                  (a.party ?? "").localeCompare(b.party ?? "") ||
-                  a.name.localeCompare(b.name),
-              )
-              .map((m) => card(body, m, seatWords(body, m.district))),
-          ]
-        : body.members.map((m) => card(body, m, seatWords(body, m.district)));
-      // The level's chief executive beside its lawmakers, where it has one.
-      const chief = executive.find((e) => e.chief);
-      return {
-        main: [
-          header,
-          stripSection(1, labels.seats, splitBar(body)),
-          stripSection(
-            2,
-            labels.members,
-            pager({
-              items: people,
-              render: (node) => node,
-              rows: big ? rowsFor(700, 3) : rowsFor(620, 4),
-              columns: 2,
-              rowHeight: MEMBER_CARD_ROW,
-              gap: 8,
-              className: "members-pager",
-            }),
-          ),
-        ],
-        side: [
-          {
-            title: null,
-            nodes: [
-              stripSection(
-                3,
-                labels.recentVotes,
-                ...voteList(
-                  body.recentVotes,
-                  // The panel's height less what stands above, the heading, what is coming up (an empty
-                  // list still says so) and the chief executive's card where the level has one.
-                  Math.max(
-                    100,
-                    viewHeight() -
-                      454 -
-                      26 * Math.max(1, body.comingUp.length) -
-                      (chief?.members[0] ? 230 : 0),
-                  ),
-                ),
-              ),
-              stripSection(
-                4,
-                controls.calendar.upcoming,
-                comingList(body.comingUp),
-              ),
-              ...(chief?.members[0]
-                ? [
-                    stripSection(
-                      5,
-                      chief.title,
-                      personCard(
-                        {
-                          face: chief.members[0].face,
-                          name: chief.members[0].name,
-                          party: chief.members[0].party,
-                          line: chief.title,
-                          onOpen: open(chief.members[0].cardId),
-                        },
-                        { layout: "leader", note: sinceLine(chief.members[0]) },
-                      ),
-                    ),
-                  ]
-                : []),
-            ],
-          },
-        ],
-      };
-    };
-    // The executive branch: the chief executive's office on the left, the
-    // level's other elected officers and what is coming up on the right.
-    const executiveView = (executive) => {
-      const chief = executive.find((e) => e.chief) ?? executive[0];
-      const officers = executive.filter((e) => e !== chief);
-      const head = chief?.members[0];
-      const runs = peopleSentence(
-        officers.flatMap((o) =>
-          o.members.map((m) => ({
-            name: m.name,
-            relation: o.title,
-            onOpen: open(m.cardId),
-          })),
-        ),
-      );
-      // What is coming up sits under the chief, and only when something is scheduled (no filler
-      // line for an empty calendar; the CTO, Nov 24).
-      const comingItems = executive
-        .flatMap((o) => o.comingUp)
-        .sort((x, y) => x.date.localeCompare(y.date))
-        .slice(0, 4);
-      const coming = comingItems.length
-        ? [stripSection(3, controls.calendar.upcoming, comingList(comingItems))]
-        : [];
-      return {
-        main: chief
-          ? [
-              chamberHeader({
-                picture: chief.picture,
-                name: chief.title,
-              }),
-              ...(head
-                ? [
-                    stripSection(
-                      1,
-                      chief.title,
-                      personCard(
-                        {
-                          face: head.face,
-                          name: head.name,
-                          party: head.party,
-                          line: chief.title,
-                          onOpen: open(head.cardId),
-                        },
-                        { layout: "leader", note: sinceLine(head) },
-                      ),
-                    ),
-                  ]
-                : []),
-              ...coming,
-            ]
-          : [],
-        side: runs
-          ? [
-              {
-                title: null,
-                nodes: [
-                  stripSection(
-                    2,
-                    fill(labels.whoRuns, {
-                      name: chief?.government ?? chief?.title ?? "",
-                    }),
-                    runs,
-                  ),
-                ],
-              },
-            ]
-          : [],
-      };
-    };
-    // The chosen level, branch, state and body, kept while the sheet is open.
-    let bodyChoice = null;
     const devBills = devModeOn()
       ? await devBillsPanel({
           labels: controls.devBills,
@@ -6201,165 +5886,106 @@ const sheets = {
       ? devPanelsRow(
           devBills.section,
           ...(devBribe ? [devBribe] : []),
-          // Views registered from their own files (ui/dev-views.mjs, slot "panels").
           ...(await devViewNodes("panels", {
             billId: devBills.billId,
             onDone: () => refresh(),
           })),
         )
       : null;
+
+    const initialArea = () => {
+      if (governmentArea) return governmentArea;
+      const tier = gov.ownRace?.tier;
+      if (tier === "state" || tier === "federal") return tier;
+      if (hasTown) return "town";
+      if (hasCounty) return "county";
+      return "state";
+    };
+
     const screen = async () => {
-      const level = governmentLevel ?? gov.ownRace?.tier ?? "local";
-      const stateKey = level === "local" ? "" : governmentState;
-      const v = await api(
-        `/api/government/bodies?${new URLSearchParams({ id: me.id, level, state: stateKey })}`,
-      );
-      // A place with no local government of its own (the District, an unincorporated place)
-      // opens on the level that governs it; Local stays a tab and says so when chosen.
-      const empty = !v.legislative.length && !v.executive.length;
-      if (empty && !governmentLevel && level === "local") {
-        governmentLevel = "state";
-        return screen();
-      }
-      // A branch the level has nothing in is not offered (nothing on screen
-      // does nothing): a township with no executive shows its board alone.
-      // SG-PLAY-government-judicial-no-judges: no Judicial branch yet, since no
-      // judge exists in the world to show (owner, Oct 29: judges read-only).
-      const offered = ["legislative", "executive"].filter((key) =>
-        key === "legislative" ? v.legislative.length : v.executive.length,
-      );
-      const branch = offered.includes(governmentBranch)
-        ? governmentBranch
-        : (offered[0] ?? "legislative");
+      const area = initialArea();
+      const apiLevel =
+        area === "town" || area === "county"
+          ? "local"
+          : area === "federal"
+            ? "federal"
+            : "state";
+      const stateKey = area === "other" ? governmentState : "";
+      const data =
+        apiLevel === "local"
+          ? localData
+          : await api(
+              `/api/government/bodies?${new URLSearchParams({ id: me.id, level: apiLevel, state: stateKey })}`,
+            );
+
       const redraw = async () => {
         const node = await screen();
         if (openTab === "government") {
           $("sheet-body").replaceChildren(node);
-          // A government page with only its main column (a town with only a mayor) is as wide
-          // as what it holds; one with a side column takes the window.
           $("sheet").style.minHeight = "";
-          $("sheet").classList.toggle(
-            "fits",
-            node.classList.contains("single"),
-          );
+          $("sheet").classList.remove("fits");
         }
       };
-      const levels = tabBar({
-        attr: "level",
-        className: "government-picker",
-        active: level,
-        tabs: ["local", "state", "federal"].map((key) => ({
-          key,
-          label: controls.levels?.[key] ?? words(key),
-          onSelect: () => {
-            governmentLevel = key;
-            bodyChoice = null;
-            void redraw();
-          },
-        })),
+
+      return governmentScreen({
+        data,
+        localMeta,
+        states,
+        homeState: gov.homeState,
+        area,
+        otherState: governmentState,
+        controls,
+        helpers: {
+          dateWords,
+          monthWords,
+          policyLabel,
+          termLabel,
+          words,
+          today,
+        },
+        devPanels,
+        onAreaChange: (nextArea, nextState) => {
+          governmentArea = nextArea;
+          if (nextArea === "other") governmentState = nextState;
+          void redraw();
+        },
+        onOpenPerson: (cardId) =>
+          showPerson({ personId: cardId }, () => openSheet("government")),
+        onOpenBill: (billId) => {
+          sheetBack = () => openSheet("government");
+          openBillPaper(
+            billId,
+            (...nodes) => $("sheet-body").replaceChildren(...nodes),
+            () => openSheet("government"),
+          );
+        },
+        onOpenStateRollCall: (lawId) =>
+          showRollCall(lawId, () => openSheet("government")),
+        onOpenInsidePage: ({ title, aside, build }) =>
+          openInsidePage({
+            title,
+            aside,
+            back: () => openSheet("government"),
+            build,
+          }),
+        onLoadStateMembers: async (stKey, kind) => {
+          const fetched = await api(
+            `/api/government/bodies?${new URLSearchParams({ id: me.id, level: "federal", state: stKey })}`,
+          );
+          const match = fetched.legislative.find(
+            (b) =>
+              b.kind === kind ||
+              (kind.startsWith("us-house") && b.kind.startsWith("us-house")),
+          );
+          return match?.members ?? [];
+        },
+        onLoadRollCall: (officeId, billId) =>
+          api(
+            `/api/government/roll-call?${new URLSearchParams({ officeId, billId })}`,
+          ),
       });
-      const branches = tabBar({
-        attr: "branch",
-        className: "government-branch",
-        active: branch,
-        tabs: offered.map((key) => ({
-          key,
-          label: labels.branches?.[key] ?? words(key),
-          onSelect: () => {
-            governmentBranch = key;
-            void redraw();
-          },
-        })),
-      });
-      // The state filter: the kit's dropdown, the player's state by name
-      // first (owner, Oct 28, point 15).
-      const stateFilter =
-        level !== "local"
-          ? select({
-              className: "government-state",
-              label: labels.stateFilter,
-              value: stateKey,
-              options: [
-                { value: "", label: gov.homeState?.name ?? labels.ownState },
-                ...states
-                  .filter((st) => st.key !== gov.homeState?.key)
-                  .map((st) => ({ value: st.key, label: st.name })),
-              ],
-              onChange: (state) => {
-                governmentState = state;
-                bodyChoice = null;
-                void redraw();
-              },
-            })
-          : null;
-      const bodies = v.legislative;
-      const body =
-        bodies.find((b) => b.officeId === bodyChoice) ?? bodies[0] ?? null;
-      // More than one lawmaking body at a level (a town council and the
-      // county board; a state's two chambers): one tab each.
-      const bodyTabs =
-        branch === "legislative" && bodies.length > 1
-          ? [
-              tabBar({
-                attr: "body",
-                className: "government-bodies",
-                active: body?.officeId,
-                tabs: bodies.map((b) => ({
-                  key: b.officeId,
-                  label: b.name,
-                  onSelect: () => {
-                    bodyChoice = b.officeId;
-                    void redraw();
-                  },
-                })),
-              }),
-            ]
-          : [];
-      const view = empty
-        ? {
-            main: [
-              plate(
-                null,
-                prose(
-                  (labels.noLocalGovernment ?? "").replace(
-                    "{state}",
-                    gov.homeState?.name ?? "",
-                  ),
-                ),
-              ),
-            ],
-            side: [],
-          }
-        : branch === "executive" || !body
-          ? executiveView(v.executive)
-          : lawmakingView(body, v.executive);
-      /** The view's room painting, when it opens with one. */
-      const roomOf = (nodes) =>
-        nodes[0]?.classList?.contains("chamber") ? nodes[0] : null;
-      const screenNode = splitScreen({
-        className: "government-screen strip-screen strip-wrap strips ol-g",
-        controls: [
-          levels,
-          stateFilter,
-          offered.length > 1 ? branches : null,
-        ].filter(Boolean),
-        // The room's painting runs across both columns under the tabs, as a
-        // short strip with its name (the approved gov-local, gov-state and
-        // gov-federal mocks); the rest of the view stays in the main column.
-        header: roomOf(view.main),
-        // Dev mode's Bills and Bribe panels sit in the main column under what they act on.
-        main: [
-          ...bodyTabs,
-          ...view.main.filter((node) => node !== roomOf(view.main)),
-          ...(devPanels ? [devPanels] : []),
-        ],
-        side: view.side,
-      });
-      // The panel never scrolls: the members' pager gives up rows first (`fitPagers`, here and
-      // when the sheet opens).
-      fitPagers(screenNode);
-      return screenNode;
     };
+
     return [await screen()];
   },
   async parties(gov) {
