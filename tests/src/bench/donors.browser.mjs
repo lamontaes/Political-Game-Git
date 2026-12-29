@@ -59,10 +59,7 @@ try {
     .click();
   await page.locator(".campaign-board").first().waitFor();
   const raisedBefore = dollarsIn(
-    await page
-      .locator(".campaign-note", { hasText: "raised" })
-      .first()
-      .innerText(),
+    await page.locator('[data-testid="board-calls"] span').first().innerText(),
   );
   console.log("Raised before:", raisedBefore);
   await page.screenshot({ path: `${out}/${mode}-1-campaigns.png` });
@@ -114,7 +111,7 @@ try {
     await page.locator(".campaign-board").first().waitFor();
     const raisedAfter = dollarsIn(
       await page
-        .locator(".campaign-note", { hasText: "raised" })
+        .locator('[data-testid="board-calls"] span')
         .first()
         .innerText(),
     );
@@ -140,7 +137,7 @@ try {
         "Before: the screen after the call reads:",
         (
           await page
-            .locator(".campaign-note", { hasText: "raised" })
+            .locator('[data-testid="board-calls"] span')
             .first()
             .innerText()
         ).slice(0, 300),

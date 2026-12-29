@@ -42,9 +42,6 @@
   },
   "raceStanding": {
     "title": "Where the race stands",
-    "reached": "Voters reached",
-    "warmer": "Warmer to you",
-    "cooler": "Cooler to you",
     "undecided": "Undecided",
     "no-opinion": "No opinion",
     "closes": "Filing closes",
@@ -140,18 +137,18 @@
   },
   "campaignOutings": {
     "doors": "Knock on doors",
-    "calls": "Call donors",
-    "event": "Hold an event",
-    "forum": "Host a forum",
-    "interview": "Ask for an interview",
-    "party": "Meet donors at a supporter's home",
+    "calls": "For money",
+    "event": "Hold a rally",
+    "forum": "Take questions",
+    "interview": "For an interview",
+    "party": "Big donors",
     "hours": "{n} hours",
     "hour": "1 hour"
   },
   "campaignUnavailable": {
     "noHouseholds": "No households in town",
     "noPlatform": "Say where you stand first",
-    "eventMoney": "The hall costs {price}. The campaign has {cash}.",
+    "eventMoney": "{price}, I have {cash}",
     "forumHeld": "You hosted a forum today",
     "noMeetings": "No public meetings here",
     "noOutlet": "No paper or station here",
@@ -163,7 +160,6 @@
     "noHost": "Nobody close to you would host yet"
   },
   "campaignContribute": {
-    "give": "Put in your own money",
     "dollars": "dollars"
   },
   "venues": {
@@ -1464,12 +1460,13 @@
     "raised": "{amount} raised"
   },
   "campaignActs": {
-    "volunteer": "Volunteers",
-    "endorsement": "Endorsements",
-    "ad": "Ad",
-    "mail": "Mail",
-    "poll": "Poll",
-    "circulators": "Pay people to gather signatures"
+    "volunteer": "For help",
+    "endorsement": "For support",
+    "ad": "An ad",
+    "mail": "Mailers",
+    "poll": "A poll",
+    "circulators": "Pay people to gather signatures",
+    "contribute": "Put in my money"
   },
   "campaignResults": {
     "doors": "{n} doors",
@@ -1736,27 +1733,31 @@
   "campaignBoard": {
     "title": "Campaign",
     "groupBuy": "Buy",
-    "money": "The money",
-    "raised": "Raised",
-    "spent": "Spent",
-    "volunteers": "Volunteers",
     "volunteer": "Volunteer",
-    "team": "Your team",
     "staff": "On your staff",
-    "manager": "Campaign manager",
-    "inbox": "Waiting for your answer",
-    "doors": "Doors knocked",
+    "manager": "My manager",
     "signatures": "Signatures",
     "signaturesHeld": "Due {date}",
     "signaturesEnough": "Enough for the ballot",
-    "asking": "Asking for",
-    "askingSignatures": "Signatures",
-    "askingVotes": "Votes",
-    "endorsements": "Endorsements",
     "notToday": "Not today",
-    "groupOut": "Out and about",
     "groupAsk": "Ask",
-    "speech": "Give a speech"
+    "speech": "Give a speech",
+    "groupMeet": "Meet people",
+    "groupWith": "With me",
+    "left": "{amount} left",
+    "free": "Free",
+    "forVotes": "{hours}, for votes",
+    "forSignatures": "{hours}, for signatures",
+    "soFar": "{amount} so far",
+    "noneYet": "None yet",
+    "nobodyYet": "Nobody yet",
+    "saidYes": "{n} said yes",
+    "have": "I have {amount}",
+    "myPoll": "My poll in {month}",
+    "people": "{n} people",
+    "notSure": "{n} not sure yet",
+    "supports": "Supports me",
+    "buy": "Buy"
   },
   "runningMate": {
     "title": "Your running mate",

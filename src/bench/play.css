@@ -122,6 +122,8 @@
   --iron: #1c1a18;
   --gold: #dcc592;
   --red: #b9584a;
+  /* A price the campaign cannot pay, under its button. */
+  --short-ink: #ea9d90;
   --text: #fbf5e6;
   --text-strong: #f6f1e8;
   --text-2: rgba(242, 237, 228, 0.78);
@@ -5145,20 +5147,23 @@ body:not(.dev) .dev-only {
   text-decoration: underline;
 }
 
-/* The Campaign page (the Dec 28 drawing): one row for each thing, its name in a darker block. */
+/* The Campaign page (the Dec 28 drawing): one row for each thing, its name in a darker
+   block; the rows share the panel's height. */
 .campaign-board {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
+  min-height: min(720px, calc(100vh - 180px));
 }
 .campaign-row {
+  flex: 1 0 auto;
   display: grid;
   grid-template-columns: var(--section-name-w) minmax(0, 1fr);
   border-radius: var(--section-radius);
   background: var(--section-fill);
 }
 .campaign-row-name {
-  padding: 4px 12px;
+  padding: 8px 16px;
   background: var(--section-name-fill);
 }
 .campaign-row-name h3 {
@@ -5175,119 +5180,162 @@ body:not(.dev) .dev-only {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 3px 6px;
+  gap: 4px 12px;
   min-width: 0;
-  padding: 3px 8px;
+  padding: 4px 14px;
 }
-.campaign-row-body > .intro,
-.campaign-row-body > p {
-  margin: 0;
+/* Acts side by side, each as wide as the next, what it costs under its name. */
+.act-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 8px;
+  width: 100%;
 }
-.campaign-row-body .acts {
+#sheet-body .campaign-board .act-row .act-button {
   margin: 0;
+  padding: 3px 10px;
+  min-width: 0;
+  white-space: normal;
+}
+#sheet-body .campaign-board .act-button:disabled {
+  opacity: 1;
+}
+#sheet-body .campaign-board .act-button:disabled b {
+  color: var(--muted);
+}
+.act-button span.closed {
+  color: var(--short-ink);
+}
+.campaign-runners {
+  display: flex;
   align-items: center;
+  gap: 8px;
+  width: 100%;
 }
 #sheet-body .campaign-person {
   display: flex;
+  flex: 1 1 0;
   flex-direction: row;
   align-items: center;
   justify-content: flex-start;
-  gap: 8px;
+  gap: 10px;
+  min-width: 0;
+  max-width: 17em;
   margin: 0;
+  padding: 0 4px;
+  background: transparent;
 }
 .campaign-face {
   flex: 0 0 auto;
-  width: 40px;
-  height: 40px;
+  width: clamp(48px, 11vh, 108px);
+  height: clamp(48px, 11vh, 108px);
 }
 .campaign-person-words {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  min-width: 0;
   text-align: left;
 }
 .campaign-person-words strong {
-  font: var(--head-font);
+  font: 700 var(--t-h2) / 1.2 var(--ui);
   color: var(--cream);
 }
 .campaign-person-words span {
   font: 400 var(--t-label) / 1.2 var(--ui);
   color: var(--muted);
 }
-#sheet-body .campaign-board .campaign-row-body > .campaign-person {
-  flex: 1 1 9em;
-  min-width: 0;
-  max-width: 14em;
-  gap: 4px;
-  padding: 2px 4px;
-}
-.campaign-ask {
+.campaign-note-block {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  margin-left: auto;
+  font: 500 var(--t-ui) / 1.35 var(--ui);
+  color: var(--cream);
+}
+.campaign-note-block b {
+  color: var(--gold);
+}
+.campaign-stands {
+  display: flex;
   align-items: center;
-  gap: 6px;
-}
-#sheet-body .campaign-ask button {
-  margin: 0;
-  padding-block: 1px;
-}
-.campaign-team {
+  justify-content: space-between;
+  gap: 12px;
   width: 100%;
+}
+.campaign-stands p,
+.campaign-did p {
+  margin: 0;
 }
 .campaign-coming {
   flex: 1.6 1 320px;
   min-width: 0;
   align-self: start;
 }
+.dated-rows {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1px 14px;
+  font: 500 var(--t-ui) / 1.35 var(--ui);
+  color: var(--cream);
+}
+.dated-actions {
+  display: flex;
+  gap: 6px;
+}
+#sheet-body .dated-actions button {
+  margin: 0;
+  padding-block: 0;
+}
 .campaign-did {
-  flex: 1 1 280px;
+  flex: 1 1 260px;
   min-width: 0;
   align-self: start;
 }
-#sheet-body .campaign-coming > * {
-  min-height: 0;
-  padding-block: 0;
-  margin-block: 0;
-}
-.campaign-did {
-  padding-left: 12px;
-}
 .campaign-did .dotvalue {
   margin-left: 10px;
-}
-/* A narrow window gives the name block's spare width to the buttons, so a row of asks stays one line. */
-@media (max-width: 1365px) {
-  .campaign-row {
-    grid-template-columns:
-      calc(var(--section-name-w) - 36px)
-      minmax(0, 1fr);
-  }
-  .campaign-row-body {
-    column-gap: 4px;
-  }
-  #sheet-body .campaign-board .campaign-row-body > .act-button {
-    flex: 1 1 0;
-    min-width: 0;
-    white-space: normal;
-  }
 }
 .campaign-did h4 {
   margin: 0;
   font: 700 var(--t-ui) / 1.3 var(--ui);
   color: var(--cream);
 }
-#sheet-body .campaign-board .act-button {
-  margin: 0;
-  padding: 2px 8px;
+.campaign-everyone {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
 }
-.campaign-row-body input {
-  width: 4em;
+/* A short window keeps every row in sight: smaller faces and closer rows. */
+@media (max-height: 760px) {
+  .campaign-board {
+    gap: 3px;
+  }
+  .campaign-face {
+    width: 56px;
+    height: 56px;
+  }
+  .campaign-row-body {
+    padding-block: 2px;
+  }
+  .campaign-row-name {
+    padding-block: 4px;
+  }
 }
-/* A debate's day is read plainly: spaced capitals took the width the acts need. */
-.campaign-coming b {
-  font: 600 var(--t-ui) / 1.3 var(--ui);
-  letter-spacing: normal;
-  text-transform: none;
+
+/* A narrow window gives the name block's spare width to the buttons. */
+@media (max-width: 1365px) {
+  .campaign-row {
+    grid-template-columns:
+      calc(var(--section-name-w) - 60px)
+      minmax(0, 1fr);
+  }
+  .campaign-row-name {
+    padding-inline: 10px;
+  }
+  .campaign-row-body {
+    padding-inline: 8px;
+  }
 }
 
 /* An act's button: what it does over what it takes (its hours, its price). */
@@ -6898,18 +6946,42 @@ body.color-blind .meeting-member.vote-abstain {
 }
 
 #sheet-body .draft-card .writing-inline .writing-value {
-  display:inline; padding:0; min-width:0; min-height:0; border:0;
-  border-bottom:2px solid #b08c4e; border-radius:0;
-  background:none; color:#f1cf87; font:inherit; font-weight:bold;
-  cursor:pointer; vertical-align:baseline;
+  display: inline;
+  padding: 0;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  border-bottom: 2px solid #b08c4e;
+  border-radius: 0;
+  background: none;
+  color: #f1cf87;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  vertical-align: baseline;
 }
 #sheet-body .draft-card .writing-inline .writing-value:hover,
 #sheet-body .draft-card .writing-inline .writing-value:focus-visible {
-  color:#17120b; background:#a98a55;
+  color: #17120b;
+  background: #a98a55;
 }
-.draft-card .writing-inline .draft-entry {margin:0;vertical-align:baseline}
-.draft-card .writing-summary:empty,.draft-card .writing-short:empty,
-.draft-card .writing-closing:empty {display:none}
-.draft-card .writing-summary {margin-bottom:14px;line-height:1.6}
-.draft-card .writing-closing {margin-bottom:22px}
-.draft-card .writing-list,.draft-card .writing-areas {scroll-padding:0}
+.draft-card .writing-inline .draft-entry {
+  margin: 0;
+  vertical-align: baseline;
+}
+.draft-card .writing-summary:empty,
+.draft-card .writing-short:empty,
+.draft-card .writing-closing:empty {
+  display: none;
+}
+.draft-card .writing-summary {
+  margin-bottom: 14px;
+  line-height: 1.6;
+}
+.draft-card .writing-closing {
+  margin-bottom: 22px;
+}
+.draft-card .writing-list,
+.draft-card .writing-areas {
+  scroll-padding: 0;
+}

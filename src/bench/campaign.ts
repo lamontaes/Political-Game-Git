@@ -63,6 +63,7 @@ import {
 } from "../core2/modules/press";
 import { readCall, donorAsk } from "./donor-call";
 import { campaignParameter } from "../core2/campaign-data";
+import { campaignPrices, comingUp, lastPollOf, withMe } from "./campaign-page";
 import { backdropFor, faceOf, homeOf, peopleHere } from "./scene";
 import { facePlace } from "./government";
 import { questionAbout } from "../english/question-names";
@@ -289,6 +290,18 @@ export function campaignView(core: CoreState, personId: string) {
         // The sample a poll asks, so the screen's Poll act and its price agree.
         pollSample: POLL_SAMPLE,
         pollMinor: POLL_SAMPLE * campaignParameter("pollCostPerInterviewMinor"),
+        // What each thing costs, the money there is, the player's last poll,
+        // who is with them and what is ahead, for the page's rows.
+        prices: campaignPrices(core, api, filing as FilingRow),
+        poll: lastPollOf(
+          api,
+          filing as FilingRow,
+          causes.map((who) => who.candidateId),
+        ),
+        withMe: withMe(core, api, filing as FilingRow),
+        comingUp: contest
+          ? comingUp(core, api, filing as FilingRow, contest)
+          : [],
         // The day filing closes, while it is still ahead.
         filingCloses:
           contest && filingDeadlineFor(api, contest) >= core.date

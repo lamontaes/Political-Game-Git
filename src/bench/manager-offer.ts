@@ -51,13 +51,26 @@ function pending(filingId: string) {
       facts.contestId === filing.contestId &&
       !core.eventIds.has(replyId)
     )
-      return { core, playerId, entry, helper, causeId, replyId };
+      return {
+        core,
+        playerId,
+        entry,
+        helper,
+        causeId,
+        replyId,
+        date: offer.date,
+      };
   }
 }
 
 export function managerOffer(filingId: string) {
   const row = pending(filingId);
-  if (row) return { id: row.causeId, name: personName(row.core, row.helper) };
+  if (row)
+    return {
+      id: row.causeId,
+      name: personName(row.core, row.helper),
+      date: row.date,
+    };
 }
 
 export function answerManager(q: URLSearchParams) {

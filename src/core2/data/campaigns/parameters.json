@@ -1206,6 +1206,13 @@
       "source": "How far a candidate's sociability moves their event share, and their deliberation their poll share (each trait -1 to 1).",
       "spread": [0.2, 1]
     },
+    "playerAdBuyMinor": {
+      "value": 5000,
+      "role": "level",
+      "tag": "TUNABLE",
+      "source": "The most the player's Ad act on the Campaigns screen spends in one buy, in cents, cut to what the campaign holds and the town's share of the race. The size the screen has always asked for, moved here from its code.",
+      "spread": [2000, 50000]
+    },
     "pollSampleSize": {
       "value": 50,
       "tag": "TUNABLE",

@@ -198,7 +198,7 @@ try {
   await page.waitForTimeout(800);
   await openCampaign(page);
   await page
-    .locator("#sheet-body .campaign", { hasText: words.accepted })
+    .locator("#sheet-body .dated-actions", { hasText: words.accepted })
     .first()
     .waitFor();
   assert.equal(await accept.count(), 0, `${where}: Accept still offered`);

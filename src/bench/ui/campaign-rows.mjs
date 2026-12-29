@@ -21,7 +21,7 @@ export function campaignRow(title, note, ...nodes) {
   );
 }
 
-/** A face beside a name, one line under it and, after a poll, the number who named them. */
+/** A face beside a name, with the number who named them after a poll, or what they are to the campaign. */
 export function campaignPerson({ face, name, detail, figure, onclick }) {
   const picture = drawFace(face, { shape: "bust-small" });
   picture.classList.add("campaign-face");
@@ -32,7 +32,7 @@ export function campaignPerson({ face, name, detail, figure, onclick }) {
     ...(figure === undefined
       ? []
       : [el("strong", { textContent: String(figure) })]),
-    el("span", { textContent: detail }),
+    ...(detail ? [el("span", { textContent: detail })] : []),
   );
   return onclick
     ? makeButton(

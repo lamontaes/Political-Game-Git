@@ -1,40 +1,53 @@
 // The parts of the Campaign board a player presses: an act's button and a debate's
 // invitation. Screens call these and never draw their own.
 import { el } from "./dom.mjs";
-import { buttonRow, makeButton } from "./button.mjs";
-import { listRow } from "./list-row.mjs";
+import { moneyWords } from "../../english/plain-words.mjs";
+import { makeButton } from "./button.mjs";
 
-/** An act on the board: what it does, and under it what it takes (its hours, its price) when it takes anything. */
-export function actButton({ label, takes = "", testid, ...props }) {
+/** Whole dollars where the sum is whole, cents where it is not. */
+export const dollars = (minor) => moneyWords(minor).replace(/\.00$/, "");
+
+/**
+ * An act on the page: what it does, and under it one short fact (its price, its hours, what it has
+ * brought in). `closed` is why it can't be done now: the button is dim and says so in red, and on hover.
+ */
+export function actButton({
+  label,
+  takes = "",
+  closed = "",
+  testid,
+  ...props
+}) {
+  const under = closed || takes;
   const node = makeButton(
-    { ...props, className: "action act-button" },
+    {
+      ...props,
+      className: "action act-button",
+      ...(closed ? { disabled: true, reason: closed } : {}),
+    },
     el("b", { textContent: label }),
-    ...(takes ? [el("span", { textContent: takes })] : []),
+    ...(under
+      ? [el("span", { className: closed ? "closed" : "", textContent: under })]
+      : []),
   );
   node.dataset.testid = testid;
   return node;
 }
 
-/**
- * A debate the outlet invited the player to: Accept (the sitting comes on its day, where the
- * questions are answered) or Decline (the debate goes on without them). Once accepted, the
- * card says so and offers nothing more.
- */
-export function debateCard({ words, debate, onAccept, onDecline }) {
-  const button = (label, testid, onclick) => {
-    const node = makeButton({ textContent: label, onclick });
-    node.dataset.testid = testid;
-    return node;
-  };
-  return listRow(
-    "campaign",
-    {},
-    el("b", { textContent: `${words.title} · ${debate.date}` }),
-    debate.accepted
-      ? el("span", { textContent: words.accepted })
-      : buttonRow(
-          button(words.accept, "debate-accept", onAccept),
-          button(words.decline, "debate-decline", onDecline),
-        ),
+/** Acts side by side, each as wide as the next. */
+export function actRow(...buttons) {
+  return el("div", { className: "act-row" }, ...buttons);
+}
+
+/** What is ahead, a line each: the day, what it is, and the buttons that answer it when it asks something. */
+export function datedRows(rows) {
+  return el(
+    "div",
+    { className: "dated-rows" },
+    ...rows.flatMap(({ date, words, actions = [] }) => [
+      el("b", { textContent: date }),
+      el("span", { textContent: words }),
+      el("div", { className: "dated-actions" }, ...actions),
+    ]),
   );
 }

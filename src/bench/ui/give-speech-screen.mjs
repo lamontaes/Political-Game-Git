@@ -66,7 +66,9 @@ export async function giveSpeechPage(ctx, { race, venues, aside }) {
     ctx.campaignFrom = filingId;
     ctx.campaignResult = [
       ctx.controls.campaignBoard.speech,
-      ctx.controls.campaignResults.reached.replace("{n}", result.reached),
+      ...(result.reached
+        ? [ctx.controls.campaignResults.reached.replace("{n}", result.reached)]
+        : []),
     ].join(" · ");
     // A speech is seen where it was given, with the people it reached.
     ctx.closeSheet();
