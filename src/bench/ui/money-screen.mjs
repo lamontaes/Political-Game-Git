@@ -20,8 +20,8 @@ const headed = (title, rows) =>
         }),
       )
     : null;
-const button = (text, testid, onclick, className = "action") => {
-  const node = makeButton({ className, textContent: text, onclick });
+const button = (text, testid, onclick, reason, className = "action") => {
+  const node = makeButton({ className, textContent: text, onclick, reason });
   node.dataset.testid = testid;
   return node;
 };
@@ -55,9 +55,13 @@ export function moneyScreen({
           "div",
           { className: "money-steps" },
           ...campaign.steps.map((step, at) => {
-            const node = button(step.text, `money-give-${at}`, step.onclick);
+            const node = button(
+              step.text,
+              `money-give-${at}`,
+              step.onclick,
+              step.disabled ? step.why : "",
+            );
             node.disabled = step.disabled;
-            if (step.disabled) node.title = step.why;
             return node;
           }),
         ),
@@ -123,7 +127,13 @@ export function moneyScreen({
         "div",
         { className: "money-donors-foot" },
         el("span", { textContent: campaign.others }),
-        button(labels.askForMoney, "money-ask", campaign.ask, "action primary"),
+        button(
+          labels.askForMoney,
+          "money-ask",
+          campaign.ask,
+          "",
+          "action primary",
+        ),
       ),
     ),
   );

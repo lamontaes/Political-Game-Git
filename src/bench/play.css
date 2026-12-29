@@ -5514,6 +5514,10 @@ body:not(.dev) .dev-only {
   .money-account {
     gap: 8px;
   }
+  /* A budget line with an unpaid part stays on one line. */
+  .money-page.campaigning {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  }
 }
 .money-campaign {
   position: relative;
