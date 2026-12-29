@@ -67,6 +67,7 @@ import { watchTerms } from "./ui/term-mark.mjs";
 import { clockLines } from "./ui/room.mjs";
 import { bustStrip } from "./ui/bust-strip.mjs";
 import { tvGlass } from "./ui/tv-set.mjs";
+import { folderScreen } from "./ui/folder-screen.mjs";
 import { electionsScreen } from "./ui/elections-screen.mjs";
 import { calendarScreen } from "./ui/calendar.mjs";
 import {
@@ -131,7 +132,6 @@ import {
   seatRows as seatRowsIn,
   seatBillStart as seatBillStartIn,
 } from "./ui/seat-screen.mjs";
-import { billsPendingWrap } from "./ui/bill-start-screen.mjs";
 import { billsList } from "./ui/bills-list.mjs";
 import { openBillPaper as openBillPaperIn } from "./ui/bill-paper-screen.mjs";
 import { officeParts as officePartsIn } from "./ui/office-screen.mjs";
@@ -492,6 +492,8 @@ let hereClick;
  */
 function drawHere(scene, onClick) {
   here = { people: scene?.people ?? [], more: scene?.more ?? 0 };
+  const strangers = scene?.moneyRoom?.strangers ?? {};
+  const known = (person) => !strangers[person.personId] && openCard(person);
   hereClick = onClick;
   $("here").replaceChildren(
     ...(here.people.length
@@ -503,12 +505,12 @@ function drawHere(scene, onClick) {
             onClick: onClick
               ? (person) =>
                   !$("talk").hidden
-                    ? openCard(person)
+                    ? known(person)
                     : person.door
                       ? openDoor(person)
                       : hereClick?.(person)
               : undefined,
-            onCard: openCard,
+            onCard: known,
           }),
         ]
       : []),
@@ -517,8 +519,13 @@ function drawHere(scene, onClick) {
     labels: controls.moneyRoom,
     when: $("card-clock").innerText,
     money: moneyWords,
-    ask: (meetingId) =>
-      post(`/api/campaign/ask-room?${new URLSearchParams({ meetingId })}`),
+    people: here.people,
+    move: async (name, meetingId) => {
+      await post(
+        `/api/campaign/party/${name}?${new URLSearchParams({ meetingId })}`,
+      );
+      await renderScene();
+    },
   });
   drawTalkStrip();
 }
@@ -1222,6 +1229,7 @@ async function refresh(scene = {}, week) {
   // notification that a law took effect?"): a law that reaches the player is
   // told by its own scene and story, which say how.
   if (await landOnFilingMorning()) return;
+  offerFolder().catch(console.error);
   if (openTab) await openSheet(openTab);
 }
 
@@ -1372,7 +1380,7 @@ const goOn = () =>
 /** The panel each office stop opens; a stop with none goes on. */
 const PANELS = {
   "office-day.meeting": inMeeting,
-  "office-day.desk": atDesk,
+  "office-day.desk": folderOr(atDesk),
   "office-day.duty": atOrders,
   "office-day.executive-order": atOrders,
   "office-day.state-of-the-state": atOrders,
@@ -1386,7 +1394,7 @@ const PANELS = {
   "office-day.budget-proposal": atOrders,
   "office-day-federal.budget-request": atOrders,
   "office-day-federal.joint-address": atOrders,
-  "office-day-federal.nomination": atNominations,
+  "office-day-federal.nomination": folderOr(atNominations),
   "office-day-federal.floor-vote": atFloor,
   "office-day-state.floor-vote": atFloor,
 };
@@ -1570,6 +1578,88 @@ function inMeeting() {
   });
 }
 // End Council wiring
+/** The morning the President last closed the folder, so it is offered once. */
+let folderShut = null;
+
+/** The President's morning folder, until it is closed or nothing is left in it. */
+function atFolder(first) {
+  return new Promise((resolve, reject) => {
+    let folder = first;
+    let open = null;
+    let choosing = false;
+    const finish = () => {
+      folderShut = folder.date;
+      show("folder", false);
+      resolve();
+    };
+    const reload = async () => {
+      folder = await api("/api/office/morning");
+      open = null;
+      choosing = false;
+      if (folder.pages.length) draw();
+      else finish();
+    };
+    const act = (path) => () => post(path).then(reload).catch(reject);
+    const draw = () =>
+      $("folder").replaceChildren(
+        folderScreen({
+          pages: folder.pages,
+          open,
+          choosing,
+          labels: controls.folder,
+          desk: controls.desk,
+          on: {
+            open: (i) => {
+              open = i;
+              draw();
+            },
+            close: () => {
+              if (open === null) return finish();
+              open = null;
+              choosing = false;
+              draw();
+            },
+            startVeto: () => {
+              choosing = true;
+              draw();
+            },
+            stopVeto: () => {
+              choosing = false;
+              draw();
+            },
+            nominate: (entry, nomineeId) =>
+              act(
+                `/api/nominations?${new URLSearchParams({ post: entry, nomineeId })}`,
+              )(),
+            sign: (billId) =>
+              act(
+                `/api/desk?${new URLSearchParams({ billId, how: "sign" })}`,
+              )(),
+            veto: (billId, reason) =>
+              act(
+                `/api/desk?${new URLSearchParams({ billId, how: "veto", reason })}`,
+              )(),
+          },
+        }),
+      );
+    draw();
+    show("folder", true);
+  });
+}
+/** A President's stop opens the folder; anyone else gets the panel for it. */
+function folderOr(panel) {
+  return async () => {
+    const folder = await api("/api/office/morning");
+    return folder.president && folder.pages.length ? atFolder(folder) : panel();
+  };
+}
+/** Each morning the President has something waiting, the folder is on the desk. */
+async function offerFolder() {
+  const minute = clockAt?.minuteOfDay ?? me.minuteOfDay ?? 0;
+  if (!$("folder").hidden || minute >= 12 * 60) return;
+  const folder = await api("/api/office/morning");
+  if (folder.pages.length && folder.date !== folderShut) await atFolder(folder);
+}
 function atDesk() {
   return new Promise((resolve, reject) => {
     const words = controls.desk ?? {};
@@ -3923,7 +4013,7 @@ function lifeSentence(line, labels) {
   if (line.key === "school.stage" && line.named)
     return labels.startedStage.replace("{stage}", line.named.toLowerCase());
   if (!line.named) return line.label;
-  const joiner = /\b(in|to|at|with|of)$/i.test(line.label) ? " " : ", ";
+  const joiner = /\b(in|to|at|with|of|from)$/i.test(line.label) ? " " : ", ";
   // A length of time follows the comma as words, not as a name.
   const named =
     line.key === "work.out-for" ? line.named.toLowerCase() : line.named;
@@ -5412,7 +5502,7 @@ const sheets = {
   // (the Starting a bill chooser for officeholders who sit on or send bills to a body).
   async bills() {
     const words = controls.billFollow ?? {};
-    const [list, seat] = await Promise.all([
+    const [list, seat, { placeNames }] = await Promise.all([
       api("/api/bills/following"),
       me?.id
         ? api(`/api/seat?id=${encodeURIComponent(me.id)}`).catch(() => ({
@@ -5421,9 +5511,12 @@ const sheets = {
             requests: [],
           }))
         : Promise.resolve({ bodies: [], bills: [], requests: [] }),
+      api(
+        `/api/government/bodies?${new URLSearchParams({ id: me.id, level: "state", state: "" })}`,
+      ),
     ]);
     const canNew = (seat.bodies?.length ?? 0) > 0;
-    const mode = canNew ? (billsMode ?? "new") : "pending";
+    const mode = canNew ? (billsMode ?? "pending") : "pending";
     if (mode === "new") {
       const node = await seatBillStartIn(screenContext, {
         seat,
@@ -5443,22 +5536,16 @@ const sheets = {
       });
       if (node) return [node];
     }
-    const pendingNodes = !list.length
-      ? [stripSection(1, controls.titles.bills, prose(words.empty))]
-      : billsList(screenContext, list);
-    if (!canNew) return pendingNodes;
-    return [
-      billsPendingWrap({
-        content: pendingNodes,
-        labels: controls.billStart ?? {},
-        canNew: true,
-        onPending: () => {},
-        onNew: () => {
+    const onNew = canNew
+      ? () => {
           billsMode = "new";
           void openSheet("bills");
-        },
-      }),
-    ];
+        }
+      : null;
+    // With nothing pending, the page still carries New bill for somebody who can file.
+    if (!list.length && !canNew)
+      return [stripSection(1, controls.titles.bills, prose(words.empty))];
+    return billsList(screenContext, list, { places: placeNames, onNew });
   },
   /** Dev mode's Watch: what moved since the first dev change, month by month, and the golden path's steps. */
   async watch() {
@@ -5613,15 +5700,8 @@ const sheets = {
       await Promise.all([
         api("/api/asks"),
         localBodies(["local", "state", "federal"]),
-        gov.party?.member
-          ? api("/api/goto?id=" + encodeURIComponent(me.id))
-          : [],
+        api("/api/goto?id=" + encodeURIComponent(me.id)),
       ]);
-    const office = destinations.find(
-      (d) =>
-        d.organizationId === gov.party?.member?.organizationId &&
-        d.reasons.some((r) => r.kind === "member"),
-    );
     return [
       partiesPage({
         gov,
@@ -5632,7 +5712,7 @@ const sheets = {
         },
         bodies,
         controls,
-        office,
+        destinations,
         visit,
         state: partyView,
         dateWords,
@@ -6106,6 +6186,9 @@ async function openSheet(tab) {
       tab === "news",
   );
   $("sheet-body").replaceChildren(...body);
+  // A page's own choices (weeks, groups) join the heading row beside the close.
+  for (const node of body)
+    if (node.headTabs) $("sheet-tabs").append(node.headTabs);
   sheetBodyTab = tab;
   $("sheet-body").classList.remove("compact", "tight");
   $("sheet-body").classList.toggle(

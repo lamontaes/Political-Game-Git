@@ -71,12 +71,14 @@ try {
     await openCard(page, n);
     const found = await page.evaluate(() => ({
       name: document
-        .querySelector("#person-facts .strip-name")
+        .querySelector("#person-facts .person-sheet-name")
         .textContent.trim(),
-      // A strip with nothing under it is an empty heading.
-      empty: [...document.querySelectorAll("#person-facts .sec")]
+      // A band with nothing under it is an empty heading.
+      empty: [...document.querySelectorAll("#person-facts .person-band")]
         .filter((sec) => !sec.querySelector(".secbody")?.textContent.trim())
-        .map((sec) => sec.querySelector(".sechead")?.textContent.trim()),
+        .map((sec) =>
+          sec.querySelector(".person-band-label")?.textContent.trim(),
+        ),
     }));
     console.log(`${found.name}: ${found.empty.length} empty`, found.empty);
     assert.deepEqual(

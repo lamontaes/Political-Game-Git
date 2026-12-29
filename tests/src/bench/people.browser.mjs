@@ -57,7 +57,8 @@ try {
     "someone stands on the map twice",
   );
   // A face opens that person's card, and closing it lands back on the map.
-  const shown = () => page.locator("#person-facts .strip-name").innerText();
+  const shown = () =>
+    page.locator("#person-facts .person-sheet-name").textContent();
   let followed = "no name to follow on any card in this draw";
   for (let at = 0; at < Math.min(ids.length, 6); at++) {
     const name = (await faces(page).nth(at).innerText()).split("\n")[0];
@@ -65,14 +66,14 @@ try {
     const from = await shown();
     assert.equal(from.toLowerCase(), name.toLowerCase(), "the wrong card");
     // A name on a card opens that person, and Close still returns to the map.
-    const link = page.locator("#person-facts .nm.pick").first();
+    const link = page.locator("#person-facts .person-relative").first();
     const has = await link.count();
     if (has) {
       await link.click();
       await page.waitForFunction(
         (name) =>
-          document.querySelector("#person-facts .strip-name")?.textContent !==
-          name,
+          document.querySelector("#person-facts .person-sheet-name")
+            ?.textContent !== name,
         from,
       );
       followed = `${from} -> ${await shown()}`;

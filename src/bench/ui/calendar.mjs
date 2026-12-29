@@ -4,6 +4,7 @@
 // cannot hold is counted on it or paged inside it. A day has a room picture only when the
 // record names a room; a child has a name and no face.
 import { el } from "./dom.mjs";
+import { makeTab } from "./tab.mjs";
 import { makeButton } from "./button.mjs";
 import { giveReason } from "./hover-reason.mjs";
 import { personCard } from "./person-card.mjs";
@@ -111,13 +112,15 @@ export function calendarScreen({
   };
   const more = (count) => labels.more.replace("{count}", String(count));
 
-  const tabs = el("nav", { className: "week-tabs" });
+  // The weeks sit in the page's heading row, like every page's tabs.
+  const tabs = el("nav", { className: "tab-rail week-tabs" });
   const rows = el("div", { className: "week-rows" });
   const foot = el("nav", {
     className: "week-foot calendar-key",
     "aria-label": labels.key,
   });
-  const root = el("div", { className: "calendar-board" }, tabs, rows, foot);
+  const root = el("div", { className: "calendar-board" }, rows, foot);
+  root.headTabs = tabs;
 
   const person = (who, named) =>
     personCard(
@@ -363,17 +366,19 @@ export function calendarScreen({
     ];
     tabs.replaceChildren(
       ...named.map((name, at) => {
-        const b = button(
-          name,
-          () => {
+        const b = makeTab({
+          key: String(at),
+          label: name,
+          attr: "week",
+          active: at === tab,
+          onSelect: () => {
             tab = at;
             selected = null;
             itemPage = facePage = laterPage = 0;
             draw();
           },
-          "week-tab",
-        );
-        b.setAttribute("aria-pressed", String(at === tab));
+        });
+        b.classList.add("week-tab");
         return b;
       }),
     );

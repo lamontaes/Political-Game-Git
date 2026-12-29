@@ -198,7 +198,7 @@ export function peopleMapScreen({ me, around, people, labels, onOpen }) {
   search.setAttribute("aria-label", labels.search);
   // Refit portraits when the window changes, keeping the filter and search.
   const fit = () => {
-    const height = Math.min(HIGH, Math.max(420, viewHeight() - 214));
+    const height = Math.min(HIGH, Math.max(420, viewHeight() - 206));
     if (scale === height / HIGH) return;
     scale = height / HIGH;
     stage.style.height = `${height}px`;
@@ -209,10 +209,8 @@ export function peopleMapScreen({ me, around, people, labels, onOpen }) {
   new ResizeObserver(() => {
     if (holder.isConnected) fit();
   }).observe(holder);
+  // The groups sit in the page's heading row, like every page's tabs.
+  holder.headTabs = el("nav", { className: "people-chips" }, ...chips);
   holder.append(stage, search);
-  // The groups stand on the title's own row, left of the close.
-  return {
-    tools: el("div", { className: "people-chips" }, ...chips),
-    body: [holder],
-  };
+  return [holder];
 }
