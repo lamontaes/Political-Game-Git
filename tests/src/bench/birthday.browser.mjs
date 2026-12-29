@@ -3,6 +3,7 @@
 // birthday under Coming up, and pressing Week across that day stops on it
 // with the journal saying so.
 // Run against a fresh bench: node tests/src/bench/birthday.browser.mjs [screenshot-dir]
+import { showDay } from "../../support/calendar-week.mjs";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { playOpening } from "../../support/start-life.mjs";
@@ -56,38 +57,19 @@ try {
     .locator('[data-tab="calendar"]')
     .first()
     .evaluate((e) => e.click());
-  const upcoming = page.locator(".calendar-side");
-  await upcoming.waitFor();
+  assert.ok(own, "the calendar has no birthday of the player's own");
+  console.log("Turns 18:", own.date);
+  // Their own birthday has its row, in one of the weeks or in Later.
+  const row = await showDay(page, own.date);
+  assert.ok(row, `no row for ${words(own.date)}`);
   if (shots)
     await page.screenshot({
       path: `${shots}/${process.env.SHOT_NAME ?? "after"}-coming-up.png`,
     });
-  assert.ok(own, "Coming up has no birthday of the player's own");
-  console.log("Turns 18:", own.date);
-  let listed = false;
-  for (let p = 0; p < 20 && !listed; p++) {
-    // Coming up names the day as "Feb 6" beside the line.
-    listed = await upcoming.locator(".calendar-entry").evaluateAll(
-      (rows, day) =>
-        rows.some(
-          (row) =>
-            row.querySelector(".when")?.textContent.trim() === day &&
-            /your birthday/i.test(row.textContent),
-        ),
-      new Date(`${own.date}T12:00:00Z`).toLocaleDateString("en-US", {
-        month: "short",
-        day: "numeric",
-        timeZone: "UTC",
-      }),
-    );
-    if (listed) break;
-    const next = upcoming.locator("button", { hasText: /continue|next|›|→/i });
-    if (!(await next.count()) || (await next.last().isDisabled())) break;
-    await next.last().click();
-  }
-  assert.ok(
-    listed,
-    `Coming up does not list ${words(own.date)}, your birthday`,
+  assert.match(
+    await row.textContent(),
+    /your birthday/i,
+    `the row for ${words(own.date)} does not name your birthday`,
   );
   // One press of Escape closes the open menu.
   await page.keyboard.press("Escape");

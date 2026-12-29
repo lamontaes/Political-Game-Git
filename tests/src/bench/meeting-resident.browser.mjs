@@ -7,6 +7,7 @@
 // People. BENCH_SEED replays a world; SHOTS_DIR saves the screens. BEFORE=<days>,<date>
 // only plays that many days and pictures that date's plate (for a picture of main).
 // Run against a fresh bench: node tests/src/bench/meeting-resident.browser.mjs
+import { showDay } from "../../support/calendar-week.mjs";
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
@@ -67,22 +68,14 @@ const idle = async () =>
   !(await visible("continue")) &&
   !(await visible("meeting")) &&
   !(await page.locator("#day").isDisabled());
-/** Open the Calendar on a date's plate. */
+/** Open the Calendar on a date's row. */
 async function openDay(date) {
   await page
     .locator('[data-tab="calendar"]')
     .first()
     .evaluate((e) => e.click());
-  await page.locator(".calendar-board").waitFor();
-  for (let i = 0; i < 3; i += 1) {
-    const cell = page.locator(`.month .day[data-date="${date}"]`);
-    if (await cell.count()) {
-      await cell.click();
-      return;
-    }
-    await page.getByRole("button", { name: "Next month", exact: true }).click();
-  }
-  throw new Error(`the calendar never showed ${date}`);
+  if (!(await showDay(page, date)))
+    throw new Error(`the calendar never showed ${date}`);
 }
 try {
   if (process.env.BENCH_SEED)
@@ -163,7 +156,7 @@ try {
       }
       assert.ok(open, "no posted meeting was offered on the Calendar");
       await openDay(open.attend.date);
-      const control = page.locator(".calendar-day .attend-meeting").first();
+      const control = page.locator(".week-row.open .attend-meeting").first();
       await control.waitFor();
       assert.equal((await control.innerText()).trim(), "Attend");
       console.log(
@@ -172,11 +165,11 @@ try {
       if (!meetings) await shot(page, "after-1-calendar-attend");
       await control.click();
       const pressed = page.locator(
-        '.calendar-day .attend-meeting[aria-pressed="true"]',
+        '.week-row.open .attend-meeting[aria-pressed="true"]',
       );
       await pressed.waitFor();
       const plan = (
-        await page.locator(".calendar-day .attend-plan").first().innerText()
+        await page.locator(".week-row.open .attend-starts").first().innerText()
       ).trim();
       assert.match(plan, /\d (a|p)\.m\./, "the plan says the hour");
       assert.equal((await pressed.first().innerText()).trim(), "Not going");

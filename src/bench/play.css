@@ -2454,6 +2454,17 @@ body:not(.dev) .dev-only {
   background: var(--gold);
   color: var(--iron);
 }
+/* The page steps of today's row sit on gold. */
+#sheet-body .week-row.today .week-pages .week-step:not(:disabled) {
+  color: var(--iron);
+  border-color: var(--iron);
+}
+/* A kind that is showing is filled, as drawn (owner, Dec 29). */
+#sheet-body .calendar-key.week-foot .key-chip.on {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--iron);
+}
 .week-rows {
   flex: 1;
   display: flex;

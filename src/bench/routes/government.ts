@@ -108,10 +108,7 @@ export const governmentRoutes: readonly Route[] = [
     match: ({ request, url }) =>
       request.method === "GET" && url.pathname === "/api/calendar",
     run: async ({ url, send }) => {
-      send(
-        200,
-        calendarWeek(requireCore(), url.searchParams.get("id") ?? ""),
-      );
+      send(200, calendarWeek(requireCore(), url.searchParams.get("id") ?? ""));
       return;
     },
   },

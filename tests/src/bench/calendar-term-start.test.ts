@@ -50,6 +50,8 @@ describe("a won office's first day is on the calendar", () => {
               date: result.takesOffice,
               kind: "takes-office",
               line: contest.title,
+              label: "",
+              name: contest.title,
               own: true,
               recordIds: [result.id],
             },
