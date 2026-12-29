@@ -154,6 +154,7 @@
   --clock-key: rgba(214, 190, 140, 0.17);
   /* The menu, the clock bar and a page sit together, centered on a wide window. */
   --side-left: max(16px, calc((var(--vw) - 1408px) / 2));
+  --scene-date-room: 76px;
   --page-left: calc(var(--side-left) + var(--side-width) + 12px);
   --raised: linear-gradient(#4a4a50, #2a2a2e);
   --lying: #ffc9bd;
@@ -9177,6 +9178,20 @@ body.less-motion *::after {
   white-space: nowrap;
   padding: 0;
   color: var(--gold);
+}
+
+/* A page opened during a scene starts below the date, so both are read. The place and the
+   time share one line, which keeps that plate one height. */
+#game.sheet-open:has(#talk:not([hidden])) #card {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+#game.sheet-open:has(#talk:not([hidden])) #sheet {
+  top: calc(var(--gutter) + var(--scene-date-room)) !important;
+  max-height: calc(
+    var(--vh) - var(--gutter) - var(--scene-date-room) - 12px
+  ) !important;
 }
 
 /* ---- You and My life (ui/you-screen.mjs) ---- */
