@@ -197,7 +197,7 @@ export function draftCard({
   const check = () => {
     const unchanged = steps.length
       ? steps.every((s) => s.value === base)
-      : value === item.current;
+      : value === base;
     const reason = !ordered()
       ? words.dateNeeded
       : unchanged
@@ -220,8 +220,7 @@ export function draftCard({
   function drawEstimate() {
     const before = inForce() ? worth(base) : words.none;
     const year = steps.length ? steps.at(-1).date.slice(0, 4) : "";
-    const after =
-      end() === item.current && !steps.length ? before : worth(end());
+    const after = end() === base && !steps.length ? before : worth(end());
     estimate.replaceChildren(
       text("h3", "writing-heading", bill.estimate),
       figure(bill.before, before),
@@ -298,7 +297,7 @@ export function draftCard({
       });
     } else {
       // Nothing changed yet asks how much, never "raised from $5 to $5".
-      const blank = inForce() && value === base;
+      const blank = value === base;
       const [number, unit] = blank
         ? [words.howMuch, ""]
         : parted(copy?.token ?? item.display(value));
