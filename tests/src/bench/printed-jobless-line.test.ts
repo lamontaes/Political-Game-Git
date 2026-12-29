@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { metricsView } from "../../../src/bench/metrics";
 import { metricsRows } from "../../support/metrics-rows";
-import { wordPrintedStory } from "../../../src/bench/archive-words";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { advanceCore } from "../../../src/core2/life";
