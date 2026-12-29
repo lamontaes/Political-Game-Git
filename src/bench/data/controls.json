@@ -761,7 +761,9 @@
       "appointment": "appoint someone to a post",
       "budget-proposal": "send a budget proposal",
       "legislative-leaders": "meet the legislative leaders",
-      "clemency": "rule on a clemency request",
+      "clemency": "rule on a clemency request"
+    },
+    "federalActs": {
       "daily-brief": "read the morning folder",
       "budget-request": "send the budget request to Congress",
       "joint-address": "address Congress",

@@ -70,12 +70,14 @@ export async function officeParts(ctx) {
     return { seat: [], aides: [], stops: [], deals: [] };
   const words = ctx.controls.officeStops ?? {};
   const labels = ctx.controls.officeScreen ?? {};
+  // The President's acts are named beside the town's, apart from the state's list.
+  const otherActs = { ...words.federalActs, ...words.townActs };
   // An act the game has no words for yet is left off, never a date with nothing beside it.
   const done = v.acts.filter(
     (a) =>
       a.line ||
       a.heading ||
-      actHeading(a.kind, ctx.controls.actions, words.stateActs, words.townActs),
+      actHeading(a.kind, ctx.controls.actions, words.stateActs, otherActs),
   );
   const paged = (items, { rows, columns, rowHeight, className, growRows }) =>
     pager({
@@ -168,7 +170,7 @@ export async function officeParts(ctx) {
                   // A duty let go by is a line of its own; an act has a name and what came of it.
                   a.line
                     ? dateWords(a.date)
-                    : `${dateWords(a.date)} · ${a.heading ?? actHeading(a.kind, ctx.controls.actions, words.stateActs, words.townActs)}`,
+                    : `${dateWords(a.date)} · ${a.heading ?? actHeading(a.kind, ctx.controls.actions, words.stateActs, otherActs)}`,
                   actRow(a, words),
                 ),
               ),
