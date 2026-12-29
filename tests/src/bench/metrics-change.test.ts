@@ -77,3 +77,17 @@ describe("Metrics change from last year comes from the shown figures", () => {
     });
   });
 });
+
+// The approved drawing (Dec 28): an hour's pay reads in cents, and a change under a dollar in ¢.
+describe("Metrics figures under a hundred dollars keep their cents", () => {
+  it("shows $28.32 against $27.47 and up 85¢", () => {
+    const r = { unit: "dollars", now: 28.3214, before: 27.4712 };
+    expect(metricsFigure(r, r.now, "%")).toBe("$28.32");
+    expect(metricsFigure(r, r.before, "%")).toBe("$27.47");
+    expect(metricsChange(r)).toEqual({ direction: "up", size: "85¢" });
+  });
+
+  it("writes a percent with no space", () => {
+    expect(metricsFigure({ unit: "percent" }, 4.04, "%")).toBe("4.0%");
+  });
+});

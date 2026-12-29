@@ -15,14 +15,14 @@ try {
     .locator('#rings [data-tab="guide"]')
     .first()
     .evaluate((tab) => tab.click());
-  await page.locator(".roster-row").first().waitFor();
+  await page.locator(".guide-group", { hasText: "In the chamber" }).click();
   const quorum = page
-    .locator(".roster-row", { hasText: /^\s*Quorum\s*$/ })
+    .locator(".guide-word", { hasText: /^\s*Quorum\s*$/ })
     .first();
   await quorum.scrollIntoViewIfNeeded();
   await quorum.click();
   await page.waitForTimeout(800);
-  const text = await page.locator(".roster-page").innerText();
+  const text = await page.locator(".guide-entry").innerText();
   assert.match(text, /Quorum/, "the Quorum entry did not open");
   assert.doesNotMatch(
     text,

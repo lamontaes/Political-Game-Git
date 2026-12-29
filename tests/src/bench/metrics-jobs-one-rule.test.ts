@@ -15,6 +15,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { metricsView } from "../../../src/bench/metrics";
+import { metricsRows } from "../../support/metrics-rows";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { advanceCore } from "../../../src/core2/life";
@@ -66,7 +67,7 @@ describe("the town's jobless are counted once", () => {
           kept.residentsEmployed + kept.unemployed,
         );
         const view = metricsView(world.core, world.placeId);
-        const city = view.sections.find((s) => s.key === "city")!.rows;
+        const city = metricsRows(view, "city");
         const looking = city.find((r) => r.key === "seekers") as
           { now: number; of?: number } | undefined;
         expect(looking?.now, here).toBe(kept.residentsLooking);

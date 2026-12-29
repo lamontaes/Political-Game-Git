@@ -75,13 +75,10 @@ try {
   // The rail names each entry for a reader and on hover (aria-label and data-name).
   assert.equal(await ring.getAttribute("aria-label"), "Guide");
   await ring.click();
-  await page
-    .locator("#sheet-body .roster-screen.guide .roster-row")
-    .first()
-    .waitFor();
+  await page.locator("#sheet-body .guide-page .guide-word").first().waitFor();
   const heading = (await page.locator("#sheet-title").innerText()).trim();
   const entries = await page
-    .locator("#sheet-body .roster-screen.guide .roster-row")
+    .locator("#sheet-body .guide-page .guide-word")
     .count();
   console.log(`rail Guide: "${heading}", ${entries} terms`);
   assert.equal(heading, "Guide");

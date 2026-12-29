@@ -3,9 +3,19 @@
 // up $2,200"). Each figure is shown rounded; the change is the difference of the shown figures.
 import { moneyWords } from "../../english/plain-words.mjs";
 
-// The number a money figure shows once rounded the way moneyWords says it: whole dollars to
-// three figures below a million, one decimal of a million, billion or trillion above.
+const cents = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+});
+
+// Under a hundred dollars (an hour's pay) a figure keeps its cents.
+const inCents = (dollars) => dollars !== 0 && Math.abs(dollars) < 100;
+
+// The number a money figure shows: cents under a hundred dollars; then, the way moneyWords says
+// it, whole dollars to three figures below a million, one decimal of a million, billion or
+// trillion above.
 function shownDollars(dollars) {
+  if (inCents(dollars)) return Math.round(dollars * 100) / 100;
   const sign = dollars < 0 ? -1 : 1;
   const whole = Math.round(Math.abs(dollars));
   if (whole < 1e6) return sign * Number(whole.toPrecision(3));
@@ -23,12 +33,14 @@ export function shownValue(row, value) {
 
 /** A row's figure as the screen says it. */
 export function metricsFigure(row, value, percentWord) {
-  if (row.unit === "dollars")
-    return moneyWords(Math.round(value * 100), { rounded: true });
-  if (row.unit === "money")
-    return moneyWords(Math.round(value), { rounded: true });
+  if (row.unit === "dollars" || row.unit === "money") {
+    const dollars = row.unit === "dollars" ? value : value / 100;
+    return inCents(dollars)
+      ? cents.format(dollars)
+      : moneyWords(Math.round(dollars * 100), { rounded: true });
+  }
   if (row.unit === "count") return Math.round(value).toLocaleString("en-US");
-  return `${value.toFixed(1)} ${percentWord}`;
+  return `${value.toFixed(1)}${percentWord}`;
 }
 
 /**
@@ -39,12 +51,17 @@ export function metricsChange(row, pointsWord) {
   if (row.before === null || row.before === undefined)
     return { direction: null, size: "" };
   const moved = shownValue(row, row.now) - shownValue(row, row.before);
-  if (moved === 0 || Math.abs(moved) < 0.05)
+  // Two shown figures that match differ only by the float's dust.
+  if (Math.abs(moved) < (row.unit === "percent" ? 0.05 : 0.005))
     return { direction: "same", size: "" };
   const size = Math.abs(moved);
   const text =
     row.unit === "dollars" || row.unit === "money"
-      ? moneyWords(Math.round(size * 100), { rounded: true })
+      ? size < 1
+        ? `${Math.round(size * 100)}¢`
+        : inCents(size)
+          ? cents.format(size)
+          : moneyWords(Math.round(size * 100), { rounded: true })
       : row.unit === "count"
         ? size.toLocaleString("en-US")
         : `${size.toFixed(1)} ${pointsWord}`;

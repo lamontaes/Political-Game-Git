@@ -4230,7 +4230,7 @@ const sheets = {
       owner: o.owner && {
         name: o.owner.name,
         face: o.owner.face,
-        line: o.owner.title ?? labels.owner,
+        line: labels.owner,
         onOpen: () => {
           closeSheet();
           showPerson({ personId: o.owner.personId });
@@ -4376,9 +4376,8 @@ const sheets = {
   async metrics() {
     const view = await api("/api/metrics");
     const screen = metricsScreen({
-      sections: view.sections,
+      levels: view.levels,
       words: controls.metrics,
-      title: controls.titles.metrics,
     });
     // Views registered from their own files (ui/dev-views.mjs, slot "metrics"), under the board.
     const devViews = devModeOn()

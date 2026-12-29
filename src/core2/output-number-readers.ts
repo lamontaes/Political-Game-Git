@@ -19,6 +19,7 @@ import { countryStateMonth, openingStateMonth } from "./modules/macro";
 import { macroMonthAt, macroMonthCount } from "./macro-reads";
 import { LATEST_MONTH_LAG, regionOfPlace } from "./modules/regional";
 import {
+  keptOutputHistory,
   keptOutputNumber,
   outputNumber,
   type OutputReading,
@@ -231,4 +232,103 @@ export function readOutputNumber(reads: OutputReads, id: string): Reading {
     return keptOutputNumber(reads.core, reads.api, id, reads.placeId);
   const [name, field] = (number.reader ?? "").split(":") as [string, string];
   return READERS[name]?.(reads, field) ?? null;
+}
+
+/** A figure's year-by-year record, oldest first and ending with the figure shown today. */
+export interface OutputPoint {
+  readonly year: number;
+  readonly value: number;
+}
+
+const yearOfMonth = (month: string) => Number(month.slice(0, "YYYY".length));
+
+const HISTORIES: Readonly<
+  Record<
+    string,
+    (reads: OutputReads, field: string, limit: number) => OutputPoint[]
+  >
+> = {
+  // The same month of each earlier year, back to the first one the economy did not keep.
+  "macro-month": (reads, field, limit) => {
+    const months = nationMonths(reads);
+    if (!months) return [];
+    const p = (key: string) => reads.api.parameter(key);
+    const points: OutputPoint[] = [];
+    for (let back = 0; back < limit; back += 1) {
+      const month = shiftMonth(
+        months.now.month,
+        -back * p("macroMonthsPerYear"),
+        p,
+      );
+      const row =
+        back === 0
+          ? months.now
+          : (macroMonthAt(reads.api, month) ??
+            (back === 1 ? months.before : undefined));
+      const value = row?.[field as keyof MacroMonth];
+      if (typeof value !== "number") break;
+      points.unshift({ year: yearOfMonth(month), value });
+    }
+    return points;
+  },
+  "country-state": (reads, field, limit) => {
+    const state = stateMonths(reads);
+    if (!state) return [];
+    const p = (key: string) => reads.api.parameter(key);
+    const key = field as "unemploymentPct" | "hourlyPay" | "jobs";
+    const points: OutputPoint[] = [];
+    for (let back = 0; back < limit; back += 1) {
+      const month = shiftMonth(
+        state.now.month,
+        -back * p("macroMonthsPerYear"),
+        p,
+      );
+      const row =
+        back === 0
+          ? state.now
+          : (countryStateMonth(reads.api, state.fips, month) ??
+            (back === 1 ? state.before : null));
+      if (!row) break;
+      points.unshift({ year: yearOfMonth(month), value: row[key] });
+    }
+    return points;
+  },
+  "town-budget": (reads, field, limit) => {
+    const gov = townGovernment(reads.api, reads.placeId);
+    if (!gov) return [];
+    const byYear = new Map(
+      budgetsOf(reads.api, gov.id).map((row) => [row.fiscalYear, row]),
+    );
+    const lines = field as "revenueMinor" | "spendingMinor";
+    const points: OutputPoint[] = [];
+    let year = Math.max(...byYear.keys());
+    for (let row = byYear.get(year); row && points.length < limit;) {
+      points.unshift({
+        year,
+        value: Object.values(row[lines]).reduce((sum, n) => sum + n, 0),
+      });
+      year -= 1;
+      row = byYear.get(year);
+    }
+    return points;
+  },
+};
+
+/**
+ * A registered figure's years for the place: the kept year rows, or the
+ * owning engine's own dated records. A year nothing kept is not there.
+ */
+export function readOutputHistory(
+  reads: OutputReads,
+  id: string,
+  limit: number,
+): OutputPoint[] {
+  const number = outputNumber(id);
+  if (!number) throw new Error(`No output number "${id}".`);
+  if (number.kept)
+    return keptOutputHistory(reads.core, reads.api, id, reads.placeId, limit);
+  const [name, field] = (number.reader ?? "").split(":") as [string, string];
+  const history = HISTORIES[name];
+  if (!history) throw new Error(`No history reader for "${number.reader}".`);
+  return history(reads, field, limit);
 }
