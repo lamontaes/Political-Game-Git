@@ -33,8 +33,16 @@ const scenes = {
   welfareAndMedicaid: "benefits-office",
   naturalResources: "park",
 };
-function illustrate(node, line) {
-  const scene = scenes[line];
+// Money coming in has no department of its own: its picture is the seat of
+// the government that takes it in.
+const seats = {
+  city: "city-hall-exterior",
+  county: "city-hall-exterior",
+  state: "capitol-hallway",
+  federal: "capitol-hallway",
+};
+function illustrate(node, line, level) {
+  const scene = level ? seats[level] : scenes[line];
   if (scene)
     node.style.setProperty(
       "--budget-scene",
@@ -80,7 +88,7 @@ function selectedProgram(gov, row, side, controls, setPriority) {
   const delta = movement(row, controls, gov.level);
   if (delta) facts.append(label("small", delta));
   hero.append(facts);
-  illustrate(hero, row.line);
+  illustrate(hero, row.line, side === "revenue" ? gov.level : undefined);
   const ledger = pane("entries");
   const prior = gov.prior?.[side]?.find((item) => item.line === row.line);
   if (side === "revenue" && row.line === "chargesAndFees") {
