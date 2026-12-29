@@ -710,6 +710,7 @@
     "voteNo": "Vote no",
     "abstain": "Abstain",
     "owes": "Owes {amount}",
+    "noSavings": "No savings",
     "savings": "Savings for {n} months",
     "hourly": "{amount} an hour",
     "inCustody": "Family in custody",
@@ -757,7 +758,11 @@
       "appointment": "appoint someone to a post",
       "budget-proposal": "send a budget proposal",
       "legislative-leaders": "meet the legislative leaders",
-      "clemency": "rule on a clemency request"
+      "clemency": "rule on a clemency request",
+      "daily-brief": "read the morning folder",
+      "budget-request": "send the budget request to Congress",
+      "joint-address": "address Congress",
+      "nominate": "nominate someone"
     },
     "stateActDetail": {
       "attend:yes": "attended",

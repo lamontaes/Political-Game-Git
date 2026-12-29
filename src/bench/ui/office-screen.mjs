@@ -70,6 +70,13 @@ export async function officeParts(ctx) {
     return { seat: [], aides: [], stops: [], deals: [] };
   const words = ctx.controls.officeStops ?? {};
   const labels = ctx.controls.officeScreen ?? {};
+  // An act the game has no words for yet is left off, never a date with nothing beside it.
+  const done = v.acts.filter(
+    (a) =>
+      a.line ||
+      a.heading ||
+      actHeading(a.kind, ctx.controls.actions, words.stateActs, words.townActs),
+  );
   const paged = (items, { rows, columns, rowHeight, className, growRows }) =>
     pager({
       items,
@@ -150,13 +157,13 @@ export async function officeParts(ctx) {
         ),
       ),
     ),
-    ...(v.acts.length
+    ...(done.length
       ? [
           stripSection(
             3,
             labels.acts,
             paged(
-              v.acts.map((a) =>
+              done.map((a) =>
                 ctx.row(
                   // A duty let go by is a line of its own; an act has a name and what came of it.
                   a.line
@@ -211,10 +218,14 @@ export async function officeParts(ctx) {
                         peopleSentence([
                           {
                             name: c.name,
-                            onOpen: () => {
-                              ctx.closeSheet();
-                              ctx.showPerson({ personId: c.id });
-                            },
+                            ...(c.hasCard
+                              ? {
+                                  onOpen: () => {
+                                    ctx.closeSheet();
+                                    ctx.showPerson({ personId: c.id });
+                                  },
+                                }
+                              : {}),
                           },
                         ]),
                         line(

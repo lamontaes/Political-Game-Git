@@ -11732,6 +11732,8 @@ body.less-motion *::after {
   gap: 12px;
   width: 1252px;
   max-width: 100%;
+  /* As tall as what waits, up to the drawing's height. */
+  max-height: min(556px, calc(var(--vh) - 232px));
   min-height: 0;
   font-family: var(--ui);
 }
@@ -12673,16 +12675,7 @@ body.less-motion *::after {
     padding-block: 2px;
   }
 }
-/* Your office fills the page whether there is one thing to do or nothing. */
-#game.in-play #sheet.politics-wide.fits:has(.yo) {
-  height: min(764px, calc(var(--vh) - 100px));
-}
-#sheet.politics-wide:has(.yo) #sheet-body {
-  flex: 1;
-  min-height: 0;
-}
 #sheet.politics-wide #sheet-body .yo {
-  height: 100%;
   /* Never wider than the page, so the answers at the right stay on it. */
   width: 100%;
   max-width: 1252px;

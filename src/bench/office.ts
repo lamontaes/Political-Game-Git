@@ -668,10 +668,15 @@ function aidesView(core: CoreState, personId: string) {
     candidates: ranked.map(({ candidate, score, reasons }) => ({
       id: candidate.personId,
       // A counted resident is filled in as the person they are the moment the player's office weighs them.
-      name: personName(
-        core,
-        personOrFillIn(core, candidate.personId)?.id ?? candidate.personId,
-      ),
+      // An applicant where an out-of-town office sits is recorded as a person only when hired; their
+      // name is on the application itself, and there is no card to open yet.
+      name: candidate.seat
+        ? `${candidate.seat.givenName} ${candidate.seat.familyName}`
+        : personName(
+            core,
+            personOrFillIn(core, candidate.personId)?.id ?? candidate.personId,
+          ),
+      hasCard: !candidate.seat,
       from: candidate.from,
       family: !!candidate.familyLinkId,
       score,
