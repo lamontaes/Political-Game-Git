@@ -1,4 +1,69 @@
 {
+  "groups": [
+    {
+      "key": "whos-who",
+      "terms": [
+        "mayor",
+        "alderman",
+        "council-member",
+        "county-commissioner",
+        "trustee",
+        "selectman",
+        "governor",
+        "lieutenant-governor",
+        "speaker",
+        "presiding-officer",
+        "pro-tem",
+        "majority-leader",
+        "majority-whip"
+      ]
+    },
+    {
+      "key": "chamber",
+      "terms": [
+        "quorum",
+        "roll-call",
+        "recorded-vote",
+        "session",
+        "adjournment",
+        "caucus",
+        "cloture",
+        "committee-chair",
+        "ranking-member",
+        "committee-assignment",
+        "minority-leader",
+        "president-pro-tempore"
+      ]
+    },
+    {
+      "key": "law",
+      "terms": [
+        "docket",
+        "sponsor",
+        "cosponsor",
+        "committee-referral",
+        "first-reading",
+        "second-reading",
+        "third-reading",
+        "amendment",
+        "germane-amendment",
+        "concurrence",
+        "enrollment",
+        "presentment",
+        "veto",
+        "veto-override"
+      ]
+    },
+    { "key": "money", "terms": ["appropriation", "obligation", "fiscal-note"] },
+    {
+      "key": "running",
+      "terms": ["primary", "filing-deadline", "endorsement", "volunteer"]
+    },
+    {
+      "key": "press",
+      "terms": ["on-the-record", "on-background", "off-the-record"]
+    }
+  ],
   "terms": [
     {
       "semanticKey": "quorum",

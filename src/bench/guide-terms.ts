@@ -78,6 +78,21 @@ export const GUIDE_TERMS: readonly GuideTermEntry[] = (
   },
 }));
 
+/** The Guide's groups of words, in the order its page lists them. Every term is in one. */
+export const GUIDE_GROUPS: readonly {
+  readonly key: string;
+  readonly terms: readonly string[];
+}[] = (
+  glossary as { groups: readonly { key: string; terms: readonly string[] }[] }
+).groups;
+
+/** The group a term is listed under; a term in none is a fault in the catalog. */
+export function guideGroupOf(semanticKey: string): string {
+  const group = GUIDE_GROUPS.find((g) => g.terms.includes(semanticKey));
+  if (!group) throw new Error(`Guide term "${semanticKey}" is in no group.`);
+  return group.key;
+}
+
 const BY_KEY: ReadonlyMap<string, GuideTermEntry> = new Map(
   GUIDE_TERMS.map((entry) => [entry.semanticKey, entry]),
 );

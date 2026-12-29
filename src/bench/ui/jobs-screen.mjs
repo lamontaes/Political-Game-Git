@@ -61,7 +61,7 @@ export function jobsScreen({ title, jobs, chosen, current, filters, labels }) {
       "div",
       { className: "find-job-facts" },
       ...job.rows.map((row) => factRow(row.label, row.value)),
-      ...currentNodes(),
+      factRow(current.row.label, current.row.value),
     ),
     ...(job.owner
       ? [
@@ -69,7 +69,13 @@ export function jobsScreen({ title, jobs, chosen, current, filters, labels }) {
           personCard(job.owner, { layout: "beside" }),
         ]
       : []),
-    el("div", { className: "find-job-actions" }, ...job.actions.map(action)),
+    el(
+      "div",
+      { className: "find-job-actions" },
+      ...[...(current.leave ? [current.leave] : []), ...job.actions].map(
+        action,
+      ),
+    ),
   ];
   const draw = (filter) => {
     const shown = jobs.filter(

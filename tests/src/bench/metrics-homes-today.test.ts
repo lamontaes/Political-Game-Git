@@ -9,6 +9,7 @@ import { advanceCore } from "../../../src/core2/life";
 import { lawChain } from "../../../src/core2/modules/laws";
 import { coreAPI } from "../../../src/core2/state";
 import { metricsView } from "../../../src/bench/metrics";
+import { metricsRows } from "../../support/metrics-rows";
 
 // Metrics' typical rent and home value are the town's latest monthly figures, not the
 // opening's: two years into Joseph City, Arizona the screen still read "Typical monthly
@@ -39,9 +40,7 @@ it(`Metrics reads the town's latest monthly rent and home value, a year on, seed
       .table("months")
       .get(`metrics:${town}:${core.date.slice(0, "YYYY-MM".length)}-02`) as
       { medianRentMinor?: number; medianHomeValueMinor?: number } | undefined;
-    const rows = (metricsView(core, town).sections.find(
-      (section) => section.key === "housing",
-    )?.rows ?? []) as { key: string; now: number }[];
+    const rows = metricsRows(metricsView(core, town), "housing");
     const shown = (key: string) => rows.find((row) => row.key === key);
     // A town with no renter, or no owned home, on record shows no such row: never a
     // zero, and never the opening's figure standing in for it.
