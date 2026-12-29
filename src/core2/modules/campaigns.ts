@@ -7040,6 +7040,20 @@ function pollFrame(
   return out;
 }
 
+/** A campaign's own latest poll; null before it has had one. */
+export function lastOwnPoll(api: CoreAPI, filingId: string): PollRow | null {
+  const campaign = campaignFor(api, filingId);
+  return (
+    (
+      table(api, "polls").query("byContest", [
+        campaign.contestId,
+      ]) as unknown as PollRow[]
+    )
+      .filter((row) => row.campaignId === campaign.id)
+      .at(-1) ?? null
+  );
+}
+
 export function commissionPoll(
   api: CoreAPI,
   input: { readonly filingId: string; readonly sampleSize: number },

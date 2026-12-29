@@ -1,7 +1,10 @@
 import type { CoreState, PersonId } from "../core2/types";
 import { statementSpeechId } from "../core2/modules/campaigns";
 import { SPEECH_HEARD } from "../core2/modules/speech";
-import { firstSpeech } from "../director/pages/first-speech";
+import {
+  firstSpeech,
+  firstSpeechWritten,
+} from "../director/pages/first-speech";
 import type { PageMoment } from "../director/pages/page-world";
 import {
   pageAt,
@@ -53,6 +56,45 @@ function screen(v: Visit) {
         speech: v.lines[step],
         step,
       };
+}
+
+/**
+ * For a first speech, the stands and places the writers have words for; null
+ * when nothing is written for this speaker (they have spoken before, or none
+ * of their stands is one of the written ones), and every place is offered.
+ */
+export function writtenFirstSpeech(
+  core: CoreState,
+  playerId: PersonId,
+  contestId: string,
+  stands: readonly { question: string; position: number }[],
+  venues: readonly string[],
+) {
+  const found = stands.flatMap((stand) =>
+    venues
+      .filter((venue) =>
+        firstSpeechWritten(
+          {
+            core,
+            playerId,
+            // Nothing written for a first speech turns on the hour.
+            at: { date: core.date, minuteOfDay: 0, outing: true },
+            byPhone: false,
+            contestId,
+            subject: stand.question,
+          },
+          venue,
+          stand.position,
+        ),
+      )
+      .map((venue) => ({ question: stand.question, venue })),
+  );
+  return found.length
+    ? {
+        questions: [...new Set(found.map((row) => row.question))],
+        venues: [...new Set(found.map((row) => row.venue))],
+      }
+    : null;
 }
 
 export function afterSpeech(

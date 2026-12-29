@@ -1,5 +1,4 @@
 import { drawing, townArt } from "./placement";
-import { spokenDate } from "../core2/kernel/dates";
 import { coreAPI, personOrFillIn } from "../core2/state";
 import {
   answerDonationAsk,
