@@ -8891,7 +8891,8 @@ body.less-motion *::after {
   color: var(--people-color);
 }
 .people-stage .people-me b {
-  font: 800 calc(var(--people-me-size) * var(--people-scale)) / 1.3 "Cinzel",
+  font:
+    800 calc(var(--people-me-size) * var(--people-scale)) / 1.3 "Cinzel",
     serif;
   text-transform: uppercase;
 }
@@ -8900,1094 +8901,1095 @@ body.less-motion *::after {
   left: 0;
   bottom: 0;
   width: 250px;
-/* ==== The side menu (drawing of Dec 29): one framed column beside the clock bar. ==== */
-#rings {
-  display: flex;
-  flex-direction: column;
-  width: var(--side-width);
-  padding: 12px 8px;
-}
-.side-button {
-  position: relative;
-  width: 60px;
-  height: 58px;
-  padding: 0;
-  border: 0;
-  border-radius: var(--control-radius);
-  background: none;
-  cursor: pointer;
-}
-.side-button svg {
-  display: block;
-  width: 48px;
-  height: 48px;
-  margin: 5px 6px;
-}
-.side-button:hover {
-  background: radial-gradient(
-    closest-side,
-    var(--side-glow),
-    var(--side-glow-far)
-  );
-}
-.side-button:hover svg {
-  filter: brightness(1.08) drop-shadow(0 0 7px var(--side-light));
-}
-.side-button:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: -2px;
-}
-.side-button.active {
-  background: var(--side-on);
-  box-shadow: inset 0 0 0 1px var(--side-on-edge);
-}
-.side-button.active svg {
-  filter: none;
-}
-/* The name, in a small framed plate after a quarter second of hover or focus. */
-.side-button[data-name]::before {
-  content: attr(data-name);
-  position: absolute;
-  left: calc(100% + 18px);
-  top: 50%;
-  transform: translateY(-50%);
-  padding: 6px 16px;
-  white-space: nowrap;
-  font: 600 var(--t-label) var(--ui);
-  color: var(--text-strong);
-  border: 2.5px solid transparent;
-  border-image: var(--panel-art) 64 fill / var(--panel-edge-small) stretch;
-  background: var(--side-tip) padding-box;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.14s ease 0s;
-  z-index: 8;
-}
-.side-button[data-name]:hover::before,
-.side-button[data-name]:focus-visible::before {
-  opacity: 1;
-  transition-delay: 0.25s;
-}
-/* Under a resting pointer nothing lights until the pointer moves (play.mjs, the dock's settle). */
-#dock.settling .side-button:not(.active):hover {
-  background: none;
-}
-#dock.settling .side-button:hover svg {
-  filter: none;
-}
-#dock.settling .side-button[data-name]:hover::before {
-  opacity: 0;
-  transition-delay: 0s;
-}
-/* Every page sits where the drawings put it: 10 down, lined up with the clock bar, and clear of
+  /* ==== The side menu (drawing of Dec 29): one framed column beside the clock bar. ==== */
+  #rings {
+    display: flex;
+    flex-direction: column;
+    width: var(--side-width);
+    padding: 12px 8px;
+  }
+  .side-button {
+    position: relative;
+    width: 60px;
+    height: 58px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--control-radius);
+    background: none;
+    cursor: pointer;
+  }
+  .side-button svg {
+    display: block;
+    width: 48px;
+    height: 48px;
+    margin: 5px 6px;
+  }
+  .side-button:hover {
+    background: radial-gradient(
+      closest-side,
+      var(--side-glow),
+      var(--side-glow-far)
+    );
+  }
+  .side-button:hover svg {
+    filter: brightness(1.08) drop-shadow(0 0 7px var(--side-light));
+  }
+  .side-button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: -2px;
+  }
+  .side-button.active {
+    background: var(--side-on);
+    box-shadow: inset 0 0 0 1px var(--side-on-edge);
+  }
+  .side-button.active svg {
+    filter: none;
+  }
+  /* The name, in a small framed plate after a quarter second of hover or focus. */
+  .side-button[data-name]::before {
+    content: attr(data-name);
+    position: absolute;
+    left: calc(100% + 18px);
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 6px 16px;
+    white-space: nowrap;
+    font: 600 var(--t-label) var(--ui);
+    color: var(--text-strong);
+    border: 2.5px solid transparent;
+    border-image: var(--panel-art) 64 fill / var(--panel-edge-small) stretch;
+    background: var(--side-tip) padding-box;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.14s ease 0s;
+    z-index: 8;
+  }
+  .side-button[data-name]:hover::before,
+  .side-button[data-name]:focus-visible::before {
+    opacity: 1;
+    transition-delay: 0.25s;
+  }
+  /* Under a resting pointer nothing lights until the pointer moves (play.mjs, the dock's settle). */
+  #dock.settling .side-button:not(.active):hover {
+    background: none;
+  }
+  #dock.settling .side-button:hover svg {
+    filter: none;
+  }
+  #dock.settling .side-button[data-name]:hover::before {
+    opacity: 0;
+    transition-delay: 0s;
+  }
+  /* Every page sits where the drawings put it: 10 down, lined up with the clock bar, and clear of
    it below. */
-#game.in-play #sheet:not(.options-sheet) {
-  left: var(--page-left) !important;
-  right: auto !important;
-  top: 10px !important;
-  transform: none !important;
-  max-height: calc(var(--vh) - 100px) !important;
-}
-#game.in-play #sheet:not(.options-sheet, .fits) {
-  bottom: 90px;
-  width: min(1312px, calc(var(--vw) - var(--page-left) - 16px));
-}
-#game.in-play #sheet.fits:not(.options-sheet) {
-  max-width: min(1312px, calc(var(--vw) - var(--page-left) - 16px));
-}
+  #game.in-play #sheet:not(.options-sheet) {
+    left: var(--page-left) !important;
+    right: auto !important;
+    top: 10px !important;
+    transform: none !important;
+    max-height: calc(var(--vh) - 100px) !important;
+  }
+  #game.in-play #sheet:not(.options-sheet, .fits) {
+    bottom: 90px;
+    width: min(1312px, calc(var(--vw) - var(--page-left) - 16px));
+  }
+  #game.in-play #sheet.fits:not(.options-sheet) {
+    max-width: min(1312px, calc(var(--vw) - var(--page-left) - 16px));
+  }
 
-/* ---- Ask for money (the approved drawing): who to call, and the one picked ---- */
-.phone-who {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  min-height: 0;
-  font-family: var(--ui);
-}
-.phone-who > .roster-screen {
-  width: 100%;
-  grid-template-columns: minmax(0, 430fr) minmax(0, 816fr);
-  gap: 8px;
-  align-items: stretch;
-  min-height: var(--phone-who-h);
-}
-.phone-who .roster,
-.phone-who .roster-page {
-  min-width: 0;
-  padding: 10px 12px;
-  background: var(--wash);
-}
-/* The rows are counted to fit, so the list is never cut inside its panel. */
-#sheet-body .phone-who .pick-list.roster {
-  margin: 0;
-  height: auto;
-  max-height: none;
-  overflow: visible;
-}
-.phone-who-more {
-  position: absolute;
-  left: 12px;
-  bottom: 12px;
-}
-#sheet-body .phone-who .pick-list .pick {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: 12px;
-  row-gap: 0;
-}
-.phone-who .pick small {
-  grid-column: 1;
-  grid-row: 2;
-  font: var(--pick-aside-font);
-  color: var(--gold);
-}
-.phone-who .pick span {
-  grid-column: 2;
-  grid-row: 2;
-  color: var(--cream);
-}
-.phone-who .roster-page {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-.phone-who .person-record {
-  flex: 1;
-  align-self: stretch;
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  align-content: start;
-  gap: 16px;
-}
-.person-record-face {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  padding-top: 24px;
-}
-.person-record-facts {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding-top: 24px;
-}
-.person-record-facts h3,
-.person-record-facts p {
-  margin: 0;
-}
-.person-record-facts > p {
-  color: var(--gold);
-}
-.person-record-facts > :not(h3, p) {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0;
-  margin-top: 12px;
-}
-#sheet-body .person-record-facts > :not(h3, p) {
-  color: var(--gold);
-}
-#sheet-body .person-record-facts .record-value {
-  color: var(--cream);
-}
-.phone-who-actions {
-  align-self: stretch;
-  display: flex;
-  justify-content: flex-end;
-}
-#sheet-body .phone-who-actions .action,
-#sheet-body .phone-who-more .action {
-  margin: 0;
-}
-#sheet-body .phone-who-actions .action {
-  min-width: 260px;
-}
-/* Budget detail — the selected Everything else panel (Dec 29). */
-.budget-programs {
-  box-sizing: border-box;
-  min-width: 0;
-  min-height: 0;
-  height: 100%;
-  overflow: auto;
-  padding: 18px clamp(14px, 1.67vw, 24px);
-  background: rgb(38 33 27 / 70%);
-  border-radius: 4px;
-  color: #f3eadb;
-}
-.budget-programs h2 {
-  font:
-    700 clamp(25px, 2.36vw, 34px)/1.15 "Andada Pro",
-    Georgia,
-    serif;
-  margin: 0;
-}
-.budget-programs-total {
-  display: block;
-  margin-top: 3px;
-  font:
-    700 clamp(32px, 3.33vw, 48px)/1.12 "Fira Sans",
-    sans-serif;
-  overflow-wrap: anywhere;
-}
-.budget-programs-prior {
-  margin: 10px 0 0;
-  color: #dec78e;
-  font-weight: 600;
-}
-.budget-programs-list {
-  margin-top: clamp(16px, 3.3vh, 32px);
-}
-.budget-programs-line {
-  width: 100%;
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-  padding: 7px 0;
-  min-height: 40px;
-  text-align: left;
-  background: transparent;
-  color: inherit;
-  border: 0;
-  font:
-    500 clamp(15px, 1.33vw, 19px)/1.25 "Fira Sans",
-    sans-serif;
-  cursor: pointer;
-}
-.budget-programs-leader {
-  flex: 1 0 6px;
-  border-bottom: 2px dotted rgb(216 198 157 / 0.38);
-}
-.budget-programs-line b {
-  white-space: nowrap;
-}
-.budget-programs-line:hover,
-.budget-programs-line:focus-visible {
-  color: #e3c686;
-}
-.budget-programs-receipts {
-  margin: 1rem 0;
-}
-.budget-programs-receipts summary {
-  cursor: pointer;
-  font-weight: 600;
-}
-.budget-programs-payment {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: 8px;
-  padding: 6px 0;
-}
-.budget-programs-payment time {
-  grid-column: 1;
-  grid-row: auto;
-  font-size: 0.85em;
-}
-.budget-programs-payment b {
-  grid-column: 2;
-  grid-row: span 2;
-  align-self: end;
-}
-/* End budget detail. */
-/* Find a race — upcoming contest details, Agrippa Dec 28. */
-.find-a-race {
-  --candidate-size: clamp(80px, calc(var(--vh) - 640px), 116px);
-  display: grid;
-  height: 100%;
-  min-height: 0;
-  grid-template-rows: minmax(0, 300fr) minmax(0, 340fr);
-  gap: 8px;
-  text-align: left;
-}
-.find-a-race :is(section, article, div) {
-  min-width: 0;
-}
-.find-a-race .race-candidates,
-.find-a-race .race-details {
-  background: rgba(63, 54, 41, 0.63);
-  border-radius: 3px;
-  padding: clamp(8px, calc(var(--vh) - 720px), 16px) 20px;
-  min-height: 0;
-  overflow: auto;
-  scrollbar-width: thin;
-}
-.find-a-race h3 {
-  margin: 0 0 12px;
-  line-height: 1.2;
-}
-.race-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  flex-wrap: wrap;
-  column-gap: 12px;
-}
-.race-heading span {
-  color: #d7be8b;
-}
-.race-candidates-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px 20px;
-}
-#sheet-body .find-a-race .campaign-person {
-  width: 100%;
-  max-width: none;
-  min-height: var(--candidate-size);
-  padding: 0;
-  gap: 12px;
-  text-align: left;
-}
-.find-a-race .campaign-face {
-  width: var(--candidate-size);
-  height: var(--candidate-size);
-}
-.find-a-race p {
-  margin: 6px 0 0;
-}
-.race-details {
-  display: grid;
-  grid-template-columns: minmax(0, 2.27fr) minmax(0, 1fr);
-  gap: 20px;
-  align-content: start;
-}
-.race-fact {
-  display: grid;
-  grid-template-columns: 21% minmax(0, 1.45fr) minmax(0, 1fr);
-  min-height: clamp(32px, 4.66vh, 42px);
-  align-items: center;
-  column-gap: 8px;
-}
-.race-fact span {
-  color: #d7be8b;
-}
-.race-fact:not(:has(button)) b:only-of-type {
-  grid-column: 2 / -1;
-}
-#sheet-body .race-fact [data-testid="file-for-it"] {
-  color: #211c16;
-  background: #ad8f58;
-  margin: 0;
-}
-.race-result {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-}
-.race-first-steps h3:not(:first-child) {
-  margin-top: clamp(6px, calc(var(--vh) - 720px), 20px);
-}
-.race-first-steps > b {
-  display: block;
-  margin-bottom: 8px;
-}
-.race-filing-actions {
-  display: grid;
-  gap: 8px;
-}
-#sheet-body .find-a-race .race-filing-actions .action {
-  width: 100%;
-  margin: 0;
-}
-@media (max-width: 800px) {
-  .race-details,
+  /* ---- Ask for money (the approved drawing): who to call, and the one picked ---- */
+  .phone-who {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 0;
+    font-family: var(--ui);
+  }
+  .phone-who > .roster-screen {
+    width: 100%;
+    grid-template-columns: minmax(0, 430fr) minmax(0, 816fr);
+    gap: 8px;
+    align-items: stretch;
+    min-height: var(--phone-who-h);
+  }
+  .phone-who .roster,
+  .phone-who .roster-page {
+    min-width: 0;
+    padding: 10px 12px;
+    background: var(--wash);
+  }
+  /* The rows are counted to fit, so the list is never cut inside its panel. */
+  #sheet-body .phone-who .pick-list.roster {
+    margin: 0;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+  .phone-who-more {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+  }
+  #sheet-body .phone-who .pick-list .pick {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 12px;
+    row-gap: 0;
+  }
+  .phone-who .pick small {
+    grid-column: 1;
+    grid-row: 2;
+    font: var(--pick-aside-font);
+    color: var(--gold);
+  }
+  .phone-who .pick span {
+    grid-column: 2;
+    grid-row: 2;
+    color: var(--cream);
+  }
+  .phone-who .roster-page {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .phone-who .person-record {
+    flex: 1;
+    align-self: stretch;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-content: start;
+    gap: 16px;
+  }
+  .person-record-face {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 24px;
+  }
+  .person-record-facts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 24px;
+  }
+  .person-record-facts h3,
+  .person-record-facts p {
+    margin: 0;
+  }
+  .person-record-facts > p {
+    color: var(--gold);
+  }
+  .person-record-facts > :not(h3, p) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    margin-top: 12px;
+  }
+  #sheet-body .person-record-facts > :not(h3, p) {
+    color: var(--gold);
+  }
+  #sheet-body .person-record-facts .record-value {
+    color: var(--cream);
+  }
+  .phone-who-actions {
+    align-self: stretch;
+    display: flex;
+    justify-content: flex-end;
+  }
+  #sheet-body .phone-who-actions .action,
+  #sheet-body .phone-who-more .action {
+    margin: 0;
+  }
+  #sheet-body .phone-who-actions .action {
+    min-width: 260px;
+  }
+  /* Budget detail — the selected Everything else panel (Dec 29). */
+  .budget-programs {
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    overflow: auto;
+    padding: 18px clamp(14px, 1.67vw, 24px);
+    background: rgb(38 33 27 / 70%);
+    border-radius: 4px;
+    color: #f3eadb;
+  }
+  .budget-programs h2 {
+    font:
+      700 clamp(25px, 2.36vw, 34px)/1.15 "Andada Pro",
+      Georgia,
+      serif;
+    margin: 0;
+  }
+  .budget-programs-total {
+    display: block;
+    margin-top: 3px;
+    font:
+      700 clamp(32px, 3.33vw, 48px)/1.12 "Fira Sans",
+      sans-serif;
+    overflow-wrap: anywhere;
+  }
+  .budget-programs-prior {
+    margin: 10px 0 0;
+    color: #dec78e;
+    font-weight: 600;
+  }
+  .budget-programs-list {
+    margin-top: clamp(16px, 3.3vh, 32px);
+  }
+  .budget-programs-line {
+    width: 100%;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 7px 0;
+    min-height: 40px;
+    text-align: left;
+    background: transparent;
+    color: inherit;
+    border: 0;
+    font:
+      500 clamp(15px, 1.33vw, 19px)/1.25 "Fira Sans",
+      sans-serif;
+    cursor: pointer;
+  }
+  .budget-programs-leader {
+    flex: 1 0 6px;
+    border-bottom: 2px dotted rgb(216 198 157 / 0.38);
+  }
+  .budget-programs-line b {
+    white-space: nowrap;
+  }
+  .budget-programs-line:hover,
+  .budget-programs-line:focus-visible {
+    color: #e3c686;
+  }
+  .budget-programs-receipts {
+    margin: 1rem 0;
+  }
+  .budget-programs-receipts summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .budget-programs-payment {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 8px;
+    padding: 6px 0;
+  }
+  .budget-programs-payment time {
+    grid-column: 1;
+    grid-row: auto;
+    font-size: 0.85em;
+  }
+  .budget-programs-payment b {
+    grid-column: 2;
+    grid-row: span 2;
+    align-self: end;
+  }
+  /* End budget detail. */
+  /* Find a race — upcoming contest details, Agrippa Dec 28. */
+  .find-a-race {
+    --candidate-size: clamp(80px, calc(var(--vh) - 640px), 116px);
+    display: grid;
+    height: 100%;
+    min-height: 0;
+    grid-template-rows: minmax(0, 300fr) minmax(0, 340fr);
+    gap: 8px;
+    text-align: left;
+  }
+  .find-a-race :is(section, article, div) {
+    min-width: 0;
+  }
+  .find-a-race .race-candidates,
+  .find-a-race .race-details {
+    background: rgba(63, 54, 41, 0.63);
+    border-radius: 3px;
+    padding: clamp(8px, calc(var(--vh) - 720px), 16px) 20px;
+    min-height: 0;
+    overflow: auto;
+    scrollbar-width: thin;
+  }
+  .find-a-race h3 {
+    margin: 0 0 12px;
+    line-height: 1.2;
+  }
+  .race-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    column-gap: 12px;
+  }
+  .race-heading span {
+    color: #d7be8b;
+  }
   .race-candidates-list {
-    grid-template-columns: minmax(0, 1fr);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 20px;
   }
-}
-
-/* Bills — index, reading and writing */
-#game.in-play #sheet.hugs:has(.bills) {
-  top: 10px;
-  left: calc(50% + 40px);
-  right: auto;
-  transform: translateX(-50%);
-  width: min(1312px, calc(var(--vw) - 128px));
-  max-height: calc(var(--vh) - 88px);
-  padding: 20px 24px;
-}
-#sheet-body:has(.bill-index) {
-  overflow: hidden;
-}
-#sheet-body .bills {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.bill-index .pager {
-  flex: 0 1 auto;
-}
-.bill-index .tab-rail {
-  margin: 0;
-  max-height: 92px;
-  overflow: auto;
-  flex: none;
-}
-#sheet-body .bill-index button.roster-row {
-  display: grid;
-  width: 100%;
-  grid-template-columns: 16fr 39fr 16fr 18fr 14fr;
-  align-items: stretch;
-  text-align: left;
-  margin: 0;
-  padding: 0;
-  min-height: 64px;
-  border: 0;
-  background: var(--wash);
-  color: var(--cream);
-  font: 500 19px/1.2 var(--ui);
-  overflow-wrap: anywhere;
-}
-.bill-index .roster-row > * {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-width: 0;
-  padding: 7px 13px;
-}
-.bill-index strong {
-  background: #0005;
-  font-size: 21px;
-}
-.bill-index small,
-.bill-member small {
-  display: block;
-  color: var(--gold);
-  font-size: 17px;
-}
-#sheet-body .bill-index button.roster-row:is(:hover, :focus-visible) {
-  background: #a98a5555;
-}
-#game.in-play #sheet.hugs:has(.bill-reading) {
-  height: min(806px, calc(var(--vh) - 88px));
-}
-#sheet:has(.bill-reading) #sheet-title {
-  white-space: normal;
-  font-size: clamp(20px, 2.1vw, 30px);
-}
-#sheet:has(.bill-reading) #sheet-body,
-.bill-reading .roster-page {
-  flex: 1;
-  min-height: 0;
-}
-.bill-reading .roster-page {
-  overflow: auto;
-}
-.bill-reading .bill-band {
-  display: none;
-}
-#sheet-body .bill-reading .board-cols {
-  grid-template-columns: minmax(0, 244fr) minmax(0, 694fr) minmax(0, 310fr);
-  gap: 8px;
-}
-#sheet-body .bill-reading .board-cols > .mx3col {
-  max-height: none;
-  overflow-wrap: anywhere;
-}
-.bill-reading .sec {
-  background: var(--wash);
-  border-radius: 4px;
-}
-.bill-reading .sechead {
-  font: 700 21px/1.25 var(--ui);
-  background: none;
-  color: var(--cream);
-}
-.bill-reading .bill-doc {
-  gap: 17px;
-  font:
-    19px/1.65 "Courier Prime",
-    monospace;
-}
-.bill-reading .bill-doc .prose {
-  font: inherit;
-  font-weight: bold;
-  color: var(--gold);
-}
-.bill-reading .bill-doc > div:last-child {
-  text-align: right;
-  font:
-    italic 23px/1.25 "Andada Pro",
-    serif;
-}
-.bill-reading .bill-clause {
-  font: inherit;
-  color: var(--cream);
-}
-.bill-reading .bill-clause u {
-  text-decoration: underline 2px #b08c4e;
-  text-underline-offset: 5px;
-}
-.bill-member {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  padding: 7px 0;
-}
-.bill-member .headshot {
-  flex: none;
-  width: 49px;
-  height: 49px;
-}
-/* End Bills */
-
-/* Council meeting and roll call */
-#game:has(#meeting:not([hidden]) .council) #here,
-#meeting:has(.council) > #meeting-title {
-  display: none;
-}
-#meeting:has(.council) {
-  inset: var(--gutter);
-  width: auto;
-  padding: 0;
-  border: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  box-shadow: none;
-  display: grid;
-  gap: 0 3.6%;
-  grid-template-columns: minmax(0, 40.5fr) minmax(0, 55.9fr);
-  grid-template-rows: minmax(0, 1fr) minmax(0, 28%) auto;
-}
-#meeting:has(.council)::before {
-  display: none;
-}
-#meeting-items:has(> .council),
-#meeting-items > .council {
-  display: contents;
-}
-.council .panel {
-  position: relative;
-  padding: 18px 22px;
-  min-width: 0;
-  overflow: auto;
-}
-.cm-left {
-  grid-area: 1/1;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-height: 0;
-  padding-bottom: 14px;
-}
-.cm-clock {
-  width: fit-content;
-  max-width: 100%;
-  display: grid;
-  color: var(--gold);
-}
-.cm-clock b,
-.cm-member b {
-  color: var(--cream);
-}
-.cm-list {
-  max-height: calc(var(--vh) * 0.36);
-}
-.cm-list .pick[aria-pressed="true"] {
-  background: var(--pick-on);
-}
-.cm-list .pick[aria-pressed="true"] * {
-  color: var(--pick-ink);
-}
-.cm-list .pick:hover,
-.cm-member:is(button):hover,
-.cm-main .reply:hover {
-  box-shadow: var(--pick-hover-glow);
-}
-.cm-rail {
-  grid-area: 1/2;
-  align-self: start;
-  max-height: 95%;
-}
-.cm-people,
-.cm-groups {
-  display: flex;
-  gap: 8px;
-  align-items: start;
-  overflow-x: auto;
-}
-.cm-side {
-  flex: none;
-  color: var(--gold);
-  padding-right: 12px;
-}
-.cm-member {
-  text-align: center;
-  flex: 1 0 78px;
-  min-width: 0;
-  max-width: 160px;
-  overflow-wrap: anywhere;
-  line-height: 1.16;
-  color: var(--cream);
-}
-.cm-member .crop {
-  width: min(94%, 86px);
-  margin: auto;
-}
-.cm-side .cm-member {
-  width: 92px;
-}
-.cm-main,
-.cm-base,
-#meeting:has(.council) > .acts {
-  margin-inline: 5.4%;
-}
-.cm-base {
-  grid-area: 2/1/4/3;
-  pointer-events: none;
-}
-.cm-main {
-  grid-area: 2/1/3/3;
-  display: flex;
-  gap: 20px;
-  overflow: auto;
-  padding: 18px 32px 4px;
-  z-index: 1;
-}
-.cm-pane {
-  flex: 1;
-  min-width: 0;
-}
-.cm-pane > .cm-small {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.cm-small {
-  font: 500 var(--t-label)/1.25 var(--ui);
-  color: var(--gold);
-}
-.cm-result,
-.cm-speaker {
-  flex: 0 0 18%;
-  overflow-wrap: anywhere;
-}
-.cm-result {
-  font: 600 var(--t-name)/1.1 var(--ui);
-}
-.cm-result .cm-small {
-  margin-block: 8px;
-}
-.cm-speaker .cm-member .crop {
-  width: min(100%, 140px);
-}
-.cm-speaker .cm-member {
-  margin: auto;
-}
-#meeting:has(.council) > .acts {
-  grid-area: 3/1/4/3;
-  grid-template-columns: minmax(0, 1fr) auto;
-  z-index: 1;
-  padding: 6px 32px 18px;
-}
-#meeting:has(.council) #meeting-adjourn {
-  grid-column: 2;
-}
-#meeting:has(.council) #meeting-adjourn-note {
-  margin: 0;
-}
-#meeting-items:has(.council) > .meeting-note {
-  position: absolute;
-  top: 50%;
-  z-index: 2;
-  background: var(--panel-tint);
-  padding: var(--control-pad);
-}
-/* End Council meeting and roll call */
-
-/* ---- Starting a bill (bill-start-screen.mjs) ---- */
-#game.in-play #sheet:has(.bill-start) {
-  width: min(1312px, calc(var(--vw) - 128px));
-  left: calc(50% + 40px);
-  transform: translateX(-50%);
-  right: auto;
-  max-width: none;
-  min-width: 0;
-  bottom: auto;
-  top: 10px;
-  height: min(804px, calc(var(--vh) - 86px));
-  padding: 14px 22px 12px;
-}
-#sheet #sheet-body:has(> .bill-start) {
-  flex: 1;
-  min-height: 0;
-  max-width: none;
-  columns: auto;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  margin-top: 8px;
-}
-.bill-start {
-  flex: 1;
-  min-height: 0;
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) 52px;
-  gap: 0;
-  color: var(--cream);
-  font: 500 var(--t-ui) / 1.25 var(--ui);
-}
-.bill-start-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 248fr) minmax(0, 560fr) minmax(0, 440fr);
-  gap: 8px;
-  min-height: 0;
-}
-.bill-start-categories,
-.bill-start-middle,
-.bill-start-card {
-  background: var(--wash);
-  border-radius: var(--section-radius);
-  min-width: 0;
-  min-height: 0;
-  overflow: hidden;
-}
-.bill-start-categories {
-  padding: 6px 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.bill-start-bodies .tab-rail {
-  margin: 0;
-  flex-wrap: wrap;
-}
-.bill-start-cat-list {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  scrollbar-width: thin;
-  scrollbar-color: var(--brass) transparent;
-}
-#sheet-body .bill-start-cat {
-  flex: none;
-  width: 100%;
-  min-height: 45px;
-  margin: 0;
-  padding: 4px 10px;
-  border: 0;
-  border-radius: var(--control-radius);
-  background: none;
-  box-shadow: none;
-  text-align: left;
-  color: var(--cream);
-  font: 500 var(--t-ui) / 1.15 var(--ui);
-  font-size: 0.9em;
-  white-space: normal;
-  overflow-wrap: break-word;
-}
-#sheet-body .bill-start-cat:hover:not(:disabled) {
-  background: var(--pick-hover);
-  box-shadow: var(--pick-hover-glow);
-  color: var(--cream);
-}
-#sheet-body .bill-start-cat[aria-pressed="true"],
-#sheet-body .bill-start-cat[aria-pressed="true"]:hover {
-  background: var(--pick-on);
-  color: var(--pick-ink);
-  font-weight: 600;
-  box-shadow: none;
-}
-.bill-start-middle {
-  display: grid;
-  grid-template-rows: 246px minmax(0, 1fr);
-}
-.bill-start-hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: flex;
-  align-items: flex-end;
-  padding: 14px 20px 12px;
-}
-.bill-start-hero img {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.bill-start-hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(transparent 28%, var(--shade) 95%);
-}
-.bill-start-hero h3 {
-  margin: 0;
-  font: 700 var(--t-h3) / 1.15 var(--ui);
-  color: var(--cream);
-}
-.bill-start-measures {
-  min-height: 0;
-  overflow-y: auto;
-  padding: 6px 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  scrollbar-width: thin;
-  scrollbar-color: var(--brass) transparent;
-}
-#sheet-body .bill-start-measure {
-  flex: none;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  min-height: 72px;
-  margin: 0;
-  padding: 8px 14px;
-  border: 0;
-  border-radius: var(--control-radius);
-  background: none;
-  box-shadow: none;
-  text-align: left;
-  color: var(--cream);
-  font: 500 var(--t-ui) / 1.25 var(--ui);
-}
-#sheet-body
-  .bill-start-measure[data-blocked="true"]:not([aria-pressed="true"]) {
-  opacity: 0.62;
-}
-#sheet-body .bill-start-measure:hover:not(:disabled) {
-  background: var(--pick-hover);
-  box-shadow: var(--pick-hover-glow);
-  color: var(--cream);
-}
-#sheet-body .bill-start-measure[aria-pressed="true"],
-#sheet-body .bill-start-measure[aria-pressed="true"]:hover {
-  background: var(--pick-on);
-  color: var(--pick-ink);
-  box-shadow: none;
-}
-.bill-start-measure-name {
-  white-space: normal;
-  overflow-wrap: break-word;
-  font-weight: 600;
-}
-.bill-start-measure-status {
-  text-align: right;
-  color: var(--gold);
-  white-space: nowrap;
-  font-variant-numeric: lining-nums tabular-nums;
-}
-#sheet-body
-  .bill-start-measure[aria-pressed="true"]
-  .bill-start-measure-status {
-  color: var(--pick-ink);
-  font-weight: 600;
-}
-.bill-start-side {
-  display: grid;
-  grid-template-rows: 216px 212px minmax(0, 1fr);
-  gap: 8px;
-  min-width: 0;
-  min-height: 0;
-}
-.bill-start-side.no-requests {
-  grid-template-rows: 216px minmax(0, 1fr);
-}
-.bill-start-card {
-  padding: 14px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.bill-start-card h3 {
-  margin: 0;
-  font: 700 var(--t-h3) / 1.18 var(--ui);
-  color: var(--cream);
-}
-.bill-start-facts {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-height: 0;
-  overflow-y: auto;
-}
-.bill-start-meta {
-  margin: 0;
-  font: 400 var(--t-label) / 1.3 var(--ui);
-  color: var(--muted);
-}
-.bill-start-meta.blocked {
-  color: var(--short);
-}
-#sheet-body .bill-start-write {
-  margin: auto 0 0;
-  width: 100%;
-  min-height: 40px;
-  height: 40px;
-  justify-content: center;
-}
-.bill-start-requesters {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  scrollbar-width: thin;
-  scrollbar-color: var(--brass) transparent;
-}
-#sheet-body .bill-start-requester {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  min-height: 0;
-  margin: 0;
-  padding: 4px 6px;
-  border: 0;
-  border-radius: var(--control-radius);
-  background: none;
-  box-shadow: none;
-  text-align: left;
-  color: var(--cream);
-}
-#sheet-body .bill-start-requester:hover:not(:disabled) {
-  background: var(--pick-hover);
-  box-shadow: var(--pick-hover-glow);
-}
-.bill-start-requester .crop {
-  width: 52px;
-  height: 52px;
-  flex: none;
-  mask-image: linear-gradient(black 68%, transparent);
-}
-.bill-start-requester-text {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.bill-start-requester-text strong {
-  font: 600 var(--t-ui) / 1.2 var(--ui);
-  color: var(--cream);
-}
-.bill-start-requester-text span {
-  font: 400 var(--t-label) / 1.2 var(--ui);
-  color: var(--muted);
-}
-.bill-start-sponsored-list {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  scrollbar-width: thin;
-  scrollbar-color: var(--brass) transparent;
-}
-.bill-start-bill-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: 10px;
-}
-#sheet-body .bill-start-bill-link {
-  margin: 0;
-  padding: 0;
-  min-height: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  box-shadow: none;
-  text-align: left;
-  color: var(--cream);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  font: 500 var(--t-label) / 1.3 var(--ui);
-  white-space: normal;
-  cursor: pointer;
-}
-#sheet-body .bill-start-bill-link:hover:not(:disabled) {
-  background: none;
-  box-shadow: none;
-  color: var(--gold);
-}
-.bill-start-bill-meta {
-  color: var(--gold);
-  font: 400 var(--t-label) / 1.3 var(--ui);
-  white-space: nowrap;
-  text-align: right;
-  font-variant-numeric: lining-nums tabular-nums;
-}
-.bill-start-empty {
-  margin: 0;
-  color: var(--muted);
-  font: 400 var(--t-label) / 1.3 var(--ui);
-}
-.bill-start-footer {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 10px 0 0 20px;
-}
-#sheet-body .bill-start-tab {
-  min-width: 132px;
-  min-height: 36px;
-  margin: 0;
-  padding: 6px 14px;
-  border: 0;
-  border-radius: var(--control-radius);
-  background: var(--control-fill);
-  box-shadow: none;
-  color: var(--cream);
-  font: 600 var(--t-ui) / 1.2 var(--ui);
-}
-#sheet-body .bill-start-tab:hover:not(:disabled) {
-  background: var(--pick-hover);
-  box-shadow: var(--pick-hover-glow);
-  color: var(--cream);
-}
-#sheet-body .bill-start-tab[aria-pressed="true"],
-#sheet-body .bill-start-tab[aria-pressed="true"]:hover {
-  background: var(--pick-on);
-  color: var(--pick-ink);
-  box-shadow: none;
-}
-.bills-pending-view {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-  height: 100%;
-}
-.bills-pending-body {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-@media (max-height: 820px) {
-  .bill-start-middle {
-    grid-template-rows: 168px minmax(0, 1fr);
+  #sheet-body .find-a-race .campaign-person {
+    width: 100%;
+    max-width: none;
+    min-height: var(--candidate-size);
+    padding: 0;
+    gap: 12px;
+    text-align: left;
   }
-  .bill-start-side {
-    grid-template-rows: minmax(186px, auto) minmax(0, 1fr) minmax(0, 1fr);
+  .find-a-race .campaign-face {
+    width: var(--candidate-size);
+    height: var(--candidate-size);
   }
-  .bill-start-side.no-requests {
-    grid-template-rows: minmax(186px, auto) minmax(0, 1fr);
+  .find-a-race p {
+    margin: 6px 0 0;
+  }
+  .race-details {
+    display: grid;
+    grid-template-columns: minmax(0, 2.27fr) minmax(0, 1fr);
+    gap: 20px;
+    align-content: start;
+  }
+  .race-fact {
+    display: grid;
+    grid-template-columns: 21% minmax(0, 1.45fr) minmax(0, 1fr);
+    min-height: clamp(32px, 4.66vh, 42px);
+    align-items: center;
+    column-gap: 8px;
+  }
+  .race-fact span {
+    color: #d7be8b;
+  }
+  .race-fact:not(:has(button)) b:only-of-type {
+    grid-column: 2 / -1;
+  }
+  #sheet-body .race-fact [data-testid="file-for-it"] {
+    color: #211c16;
+    background: #ad8f58;
+    margin: 0;
+  }
+  .race-result {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .race-first-steps h3:not(:first-child) {
+    margin-top: clamp(6px, calc(var(--vh) - 720px), 20px);
+  }
+  .race-first-steps > b {
+    display: block;
+    margin-bottom: 8px;
+  }
+  .race-filing-actions {
+    display: grid;
+    gap: 8px;
+  }
+  #sheet-body .find-a-race .race-filing-actions .action {
+    width: 100%;
+    margin: 0;
+  }
+  @media (max-width: 800px) {
+    .race-details,
+    .race-candidates-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* Bills — index, reading and writing */
+  #game.in-play #sheet.hugs:has(.bills) {
+    top: 10px;
+    left: calc(50% + 40px);
+    right: auto;
+    transform: translateX(-50%);
+    width: min(1312px, calc(var(--vw) - 128px));
+    max-height: calc(var(--vh) - 88px);
+    padding: 20px 24px;
+  }
+  #sheet-body:has(.bill-index) {
+    overflow: hidden;
+  }
+  #sheet-body .bills {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .bill-index .pager {
+    flex: 0 1 auto;
+  }
+  .bill-index .tab-rail {
+    margin: 0;
+    max-height: 92px;
+    overflow: auto;
+    flex: none;
+  }
+  #sheet-body .bill-index button.roster-row {
+    display: grid;
+    width: 100%;
+    grid-template-columns: 16fr 39fr 16fr 18fr 14fr;
+    align-items: stretch;
+    text-align: left;
+    margin: 0;
+    padding: 0;
+    min-height: 64px;
+    border: 0;
+    background: var(--wash);
+    color: var(--cream);
+    font: 500 19px/1.2 var(--ui);
+    overflow-wrap: anywhere;
+  }
+  .bill-index .roster-row > * {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: 7px 13px;
+  }
+  .bill-index strong {
+    background: #0005;
+    font-size: 21px;
+  }
+  .bill-index small,
+  .bill-member small {
+    display: block;
+    color: var(--gold);
+    font-size: 17px;
+  }
+  #sheet-body .bill-index button.roster-row:is(:hover, :focus-visible) {
+    background: #a98a5555;
+  }
+  #game.in-play #sheet.hugs:has(.bill-reading) {
+    height: min(806px, calc(var(--vh) - 88px));
+  }
+  #sheet:has(.bill-reading) #sheet-title {
+    white-space: normal;
+    font-size: clamp(20px, 2.1vw, 30px);
+  }
+  #sheet:has(.bill-reading) #sheet-body,
+  .bill-reading .roster-page {
+    flex: 1;
+    min-height: 0;
+  }
+  .bill-reading .roster-page {
+    overflow: auto;
+  }
+  .bill-reading .bill-band {
+    display: none;
+  }
+  #sheet-body .bill-reading .board-cols {
+    grid-template-columns: minmax(0, 244fr) minmax(0, 694fr) minmax(0, 310fr);
+    gap: 8px;
+  }
+  #sheet-body .bill-reading .board-cols > .mx3col {
+    max-height: none;
+    overflow-wrap: anywhere;
+  }
+  .bill-reading .sec {
+    background: var(--wash);
+    border-radius: 4px;
+  }
+  .bill-reading .sechead {
+    font: 700 21px/1.25 var(--ui);
+    background: none;
+    color: var(--cream);
+  }
+  .bill-reading .bill-doc {
+    gap: 17px;
+    font:
+      19px/1.65 "Courier Prime",
+      monospace;
+  }
+  .bill-reading .bill-doc .prose {
+    font: inherit;
+    font-weight: bold;
+    color: var(--gold);
+  }
+  .bill-reading .bill-doc > div:last-child {
+    text-align: right;
+    font:
+      italic 23px/1.25 "Andada Pro",
+      serif;
+  }
+  .bill-reading .bill-clause {
+    font: inherit;
+    color: var(--cream);
+  }
+  .bill-reading .bill-clause u {
+    text-decoration: underline 2px #b08c4e;
+    text-underline-offset: 5px;
+  }
+  .bill-member {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 7px 0;
+  }
+  .bill-member .headshot {
+    flex: none;
+    width: 49px;
+    height: 49px;
+  }
+  /* End Bills */
+
+  /* Council meeting and roll call */
+  #game:has(#meeting:not([hidden]) .council) #here,
+  #meeting:has(.council) > #meeting-title {
+    display: none;
+  }
+  #meeting:has(.council) {
+    inset: var(--gutter);
+    width: auto;
+    padding: 0;
+    border: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+    display: grid;
+    gap: 0 3.6%;
+    grid-template-columns: minmax(0, 40.5fr) minmax(0, 55.9fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 28%) auto;
+  }
+  #meeting:has(.council)::before {
+    display: none;
+  }
+  #meeting-items:has(> .council),
+  #meeting-items > .council {
+    display: contents;
+  }
+  .council .panel {
+    position: relative;
+    padding: 18px 22px;
+    min-width: 0;
+    overflow: auto;
+  }
+  .cm-left {
+    grid-area: 1/1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+    padding-bottom: 14px;
+  }
+  .cm-clock {
+    width: fit-content;
+    max-width: 100%;
+    display: grid;
+    color: var(--gold);
+  }
+  .cm-clock b,
+  .cm-member b {
+    color: var(--cream);
+  }
+  .cm-list {
+    max-height: calc(var(--vh) * 0.36);
+  }
+  .cm-list .pick[aria-pressed="true"] {
+    background: var(--pick-on);
+  }
+  .cm-list .pick[aria-pressed="true"] * {
+    color: var(--pick-ink);
+  }
+  .cm-list .pick:hover,
+  .cm-member:is(button):hover,
+  .cm-main .reply:hover {
+    box-shadow: var(--pick-hover-glow);
+  }
+  .cm-rail {
+    grid-area: 1/2;
+    align-self: start;
+    max-height: 95%;
+  }
+  .cm-people,
+  .cm-groups {
+    display: flex;
+    gap: 8px;
+    align-items: start;
+    overflow-x: auto;
+  }
+  .cm-side {
+    flex: none;
+    color: var(--gold);
+    padding-right: 12px;
+  }
+  .cm-member {
+    text-align: center;
+    flex: 1 0 78px;
+    min-width: 0;
+    max-width: 160px;
+    overflow-wrap: anywhere;
+    line-height: 1.16;
+    color: var(--cream);
+  }
+  .cm-member .crop {
+    width: min(94%, 86px);
+    margin: auto;
+  }
+  .cm-side .cm-member {
+    width: 92px;
+  }
+  .cm-main,
+  .cm-base,
+  #meeting:has(.council) > .acts {
+    margin-inline: 5.4%;
+  }
+  .cm-base {
+    grid-area: 2/1/4/3;
+    pointer-events: none;
+  }
+  .cm-main {
+    grid-area: 2/1/3/3;
+    display: flex;
+    gap: 20px;
+    overflow: auto;
+    padding: 18px 32px 4px;
+    z-index: 1;
+  }
+  .cm-pane {
+    flex: 1;
+    min-width: 0;
+  }
+  .cm-pane > .cm-small {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .cm-small {
+    font: 500 var(--t-label)/1.25 var(--ui);
+    color: var(--gold);
+  }
+  .cm-result,
+  .cm-speaker {
+    flex: 0 0 18%;
+    overflow-wrap: anywhere;
+  }
+  .cm-result {
+    font: 600 var(--t-name)/1.1 var(--ui);
+  }
+  .cm-result .cm-small {
+    margin-block: 8px;
+  }
+  .cm-speaker .cm-member .crop {
+    width: min(100%, 140px);
+  }
+  .cm-speaker .cm-member {
+    margin: auto;
+  }
+  #meeting:has(.council) > .acts {
+    grid-area: 3/1/4/3;
+    grid-template-columns: minmax(0, 1fr) auto;
+    z-index: 1;
+    padding: 6px 32px 18px;
+  }
+  #meeting:has(.council) #meeting-adjourn {
+    grid-column: 2;
+  }
+  #meeting:has(.council) #meeting-adjourn-note {
+    margin: 0;
+  }
+  #meeting-items:has(.council) > .meeting-note {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    background: var(--panel-tint);
+    padding: var(--control-pad);
+  }
+  /* End Council meeting and roll call */
+
+  /* ---- Starting a bill (bill-start-screen.mjs) ---- */
+  #game.in-play #sheet:has(.bill-start) {
+    width: min(1312px, calc(var(--vw) - 128px));
+    left: calc(50% + 40px);
+    transform: translateX(-50%);
+    right: auto;
+    max-width: none;
+    min-width: 0;
+    bottom: auto;
+    top: 10px;
+    height: min(804px, calc(var(--vh) - 86px));
+    padding: 14px 22px 12px;
+  }
+  #sheet #sheet-body:has(> .bill-start) {
+    flex: 1;
+    min-height: 0;
+    max-width: none;
+    columns: auto;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .bill-start {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) 52px;
+    gap: 0;
+    color: var(--cream);
+    font: 500 var(--t-ui) / 1.25 var(--ui);
+  }
+  .bill-start-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 248fr) minmax(0, 560fr) minmax(0, 440fr);
+    gap: 8px;
+    min-height: 0;
+  }
+  .bill-start-categories,
+  .bill-start-middle,
+  .bill-start-card {
+    background: var(--wash);
+    border-radius: var(--section-radius);
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .bill-start-categories {
+    padding: 6px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .bill-start-bodies .tab-rail {
+    margin: 0;
+    flex-wrap: wrap;
+  }
+  .bill-start-cat-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--brass) transparent;
   }
   #sheet-body .bill-start-cat {
-    min-height: 36px;
+    flex: none;
+    width: 100%;
+    min-height: 45px;
+    margin: 0;
     padding: 4px 10px;
+    border: 0;
+    border-radius: var(--control-radius);
+    background: none;
+    box-shadow: none;
+    text-align: left;
+    color: var(--cream);
+    font: 500 var(--t-ui) / 1.15 var(--ui);
+    font-size: 0.9em;
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+  #sheet-body .bill-start-cat:hover:not(:disabled) {
+    background: var(--pick-hover);
+    box-shadow: var(--pick-hover-glow);
+    color: var(--cream);
+  }
+  #sheet-body .bill-start-cat[aria-pressed="true"],
+  #sheet-body .bill-start-cat[aria-pressed="true"]:hover {
+    background: var(--pick-on);
+    color: var(--pick-ink);
+    font-weight: 600;
+    box-shadow: none;
+  }
+  .bill-start-middle {
+    display: grid;
+    grid-template-rows: 246px minmax(0, 1fr);
+  }
+  .bill-start-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    padding: 14px 20px 12px;
+  }
+  .bill-start-hero img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .bill-start-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(transparent 28%, var(--shade) 95%);
+  }
+  .bill-start-hero h3 {
+    margin: 0;
+    font: 700 var(--t-h3) / 1.15 var(--ui);
+    color: var(--cream);
+  }
+  .bill-start-measures {
+    min-height: 0;
+    overflow-y: auto;
+    padding: 6px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--brass) transparent;
   }
   #sheet-body .bill-start-measure {
-    min-height: 58px;
-    padding: 6px 12px;
+    flex: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 72px;
+    margin: 0;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: var(--control-radius);
+    background: none;
+    box-shadow: none;
+    text-align: left;
+    color: var(--cream);
+    font: 500 var(--t-ui) / 1.25 var(--ui);
+  }
+  #sheet-body
+    .bill-start-measure[data-blocked="true"]:not([aria-pressed="true"]) {
+    opacity: 0.62;
+  }
+  #sheet-body .bill-start-measure:hover:not(:disabled) {
+    background: var(--pick-hover);
+    box-shadow: var(--pick-hover-glow);
+    color: var(--cream);
+  }
+  #sheet-body .bill-start-measure[aria-pressed="true"],
+  #sheet-body .bill-start-measure[aria-pressed="true"]:hover {
+    background: var(--pick-on);
+    color: var(--pick-ink);
+    box-shadow: none;
+  }
+  .bill-start-measure-name {
+    white-space: normal;
+    overflow-wrap: break-word;
+    font-weight: 600;
+  }
+  .bill-start-measure-status {
+    text-align: right;
+    color: var(--gold);
+    white-space: nowrap;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  #sheet-body
+    .bill-start-measure[aria-pressed="true"]
+    .bill-start-measure-status {
+    color: var(--pick-ink);
+    font-weight: 600;
+  }
+  .bill-start-side {
+    display: grid;
+    grid-template-rows: 216px 212px minmax(0, 1fr);
+    gap: 8px;
+    min-width: 0;
+    min-height: 0;
+  }
+  .bill-start-side.no-requests {
+    grid-template-rows: 216px minmax(0, 1fr);
   }
   .bill-start-card {
-    padding: 10px 14px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .bill-start-card h3 {
+    margin: 0;
+    font: 700 var(--t-h3) / 1.18 var(--ui);
+    color: var(--cream);
+  }
+  .bill-start-facts {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-height: 0;
+    overflow-y: auto;
+  }
+  .bill-start-meta {
+    margin: 0;
+    font: 400 var(--t-label) / 1.3 var(--ui);
+    color: var(--muted);
+  }
+  .bill-start-meta.blocked {
+    color: var(--short);
+  }
+  #sheet-body .bill-start-write {
+    margin: auto 0 0;
+    width: 100%;
+    min-height: 40px;
+    height: 40px;
+    justify-content: center;
+  }
+  .bill-start-requesters {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
     gap: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--brass) transparent;
+  }
+  #sheet-body .bill-start-requester {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 4px 6px;
+    border: 0;
+    border-radius: var(--control-radius);
+    background: none;
+    box-shadow: none;
+    text-align: left;
+    color: var(--cream);
+  }
+  #sheet-body .bill-start-requester:hover:not(:disabled) {
+    background: var(--pick-hover);
+    box-shadow: var(--pick-hover-glow);
+  }
+  .bill-start-requester .crop {
+    width: 52px;
+    height: 52px;
+    flex: none;
+    mask-image: linear-gradient(black 68%, transparent);
+  }
+  .bill-start-requester-text {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .bill-start-requester-text strong {
+    font: 600 var(--t-ui) / 1.2 var(--ui);
+    color: var(--cream);
+  }
+  .bill-start-requester-text span {
+    font: 400 var(--t-label) / 1.2 var(--ui);
+    color: var(--muted);
+  }
+  .bill-start-sponsored-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--brass) transparent;
+  }
+  .bill-start-bill-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 10px;
+  }
+  #sheet-body .bill-start-bill-link {
+    margin: 0;
+    padding: 0;
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    text-align: left;
+    color: var(--cream);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font: 500 var(--t-label) / 1.3 var(--ui);
+    white-space: normal;
+    cursor: pointer;
+  }
+  #sheet-body .bill-start-bill-link:hover:not(:disabled) {
+    background: none;
+    box-shadow: none;
+    color: var(--gold);
+  }
+  .bill-start-bill-meta {
+    color: var(--gold);
+    font: 400 var(--t-label) / 1.3 var(--ui);
+    white-space: nowrap;
+    text-align: right;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  .bill-start-empty {
+    margin: 0;
+    color: var(--muted);
+    font: 400 var(--t-label) / 1.3 var(--ui);
+  }
+  .bill-start-footer {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 0 0 20px;
+  }
+  #sheet-body .bill-start-tab {
+    min-width: 132px;
+    min-height: 36px;
+    margin: 0;
+    padding: 6px 14px;
+    border: 0;
+    border-radius: var(--control-radius);
+    background: var(--control-fill);
+    box-shadow: none;
+    color: var(--cream);
+    font: 600 var(--t-ui) / 1.2 var(--ui);
+  }
+  #sheet-body .bill-start-tab:hover:not(:disabled) {
+    background: var(--pick-hover);
+    box-shadow: var(--pick-hover-glow);
+    color: var(--cream);
+  }
+  #sheet-body .bill-start-tab[aria-pressed="true"],
+  #sheet-body .bill-start-tab[aria-pressed="true"]:hover {
+    background: var(--pick-on);
+    color: var(--pick-ink);
+    box-shadow: none;
+  }
+  .bills-pending-view {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    height: 100%;
+  }
+  .bills-pending-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  @media (max-height: 820px) {
+    .bill-start-middle {
+      grid-template-rows: 168px minmax(0, 1fr);
+    }
+    .bill-start-side {
+      grid-template-rows: minmax(186px, auto) minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .bill-start-side.no-requests {
+      grid-template-rows: minmax(186px, auto) minmax(0, 1fr);
+    }
+    #sheet-body .bill-start-cat {
+      min-height: 36px;
+      padding: 4px 10px;
+    }
+    #sheet-body .bill-start-measure {
+      min-height: 58px;
+      padding: 6px 12px;
+    }
+    .bill-start-card {
+      padding: 10px 14px;
+      gap: 6px;
+    }
   }
 }
