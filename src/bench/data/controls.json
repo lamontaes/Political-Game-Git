@@ -2508,6 +2508,7 @@
     "promised": "promised"
   },
   "writing": {
+    "percentWord": "percent",
     "file": "File it",
     "raise": "Raise",
     "lower": "Lower",

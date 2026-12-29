@@ -70,10 +70,15 @@ export function draftCard({
   });
 
   // What the lit number shows and takes: a fee its percent change, money in dollars.
-  const shown = (n) => (fee ? round((n / base - 1) * 100) : n / scale);
-  const read = (typed) =>
+  // Each step of a fee says its change from the step before it, as the filed
+  // bill words it.
+  const change = (n, from) => Number((Math.abs(n / from - 1) * 100).toFixed(1));
+  const before = (i) => (i ? steps[i - 1].value : base);
+  const shown = (n, from = base) =>
+    fee ? Number(((n / from - 1) * 100).toFixed(1)) : n / scale;
+  const read = (typed, from = base) =>
     fee
-      ? round(base * (1 + Number(typed) / 100))
+      ? round(from * (1 + Number(typed) / 100))
       : round(Number(typed) * scale);
 
   const lit = (label, key, raw, commit, on = false) => {
@@ -245,18 +250,26 @@ export function draftCard({
             : i === steps.length - 2
               ? words.and
               : ",";
-        const [number, unit] = parted(
-          stepCopies[i]?.token ?? item.display(step.value),
-        );
+        const [number, unit] = fee
+          ? [String(change(step.value, before(i))), ` ${words.percentWord}`]
+          : parted(stepCopies[i]?.token ?? item.display(step.value));
         const line = el(
           "div",
           { className: "draft-raise-line" },
           lit(
             number,
             `step:${i}`,
-            shown(step.value),
+            fee ? change(step.value, before(i)) : shown(step.value),
             (typed) => {
-              step.value = read(typed);
+              const was = step.value;
+              step.value = read(
+                fee ? direction * Math.abs(Number(typed)) : typed,
+                before(i),
+              );
+              // The later steps keep their own percents.
+              if (fee && was)
+                for (const later of steps.slice(i + 1))
+                  later.value = round((later.value * step.value) / was);
               picked = i;
             },
             picked === i,
