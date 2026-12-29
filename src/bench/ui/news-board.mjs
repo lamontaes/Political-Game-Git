@@ -1,23 +1,31 @@
-// News (play mock pl-news, on the owner's Nov 16 ruling that every story opens on a click): the
-// outlets as tabs, the paper's name and the day, then every story as a headline in a list at the
-// left and the chosen story at the right, set in type on the dark panel (never a cream sheet:
-// owner, Nov 7). The screen hands it the outlets with their stories in words, the labels, the day and how to name
-// a story. Every story is a headline in a list at the left; clicking one opens it at the right.
+/* global requestAnimationFrame */
 import { el } from "./dom.mjs";
 import { makeButton } from "./button.mjs";
 import { tabBar, chooseTab } from "./tab.mjs";
 import { pickRow } from "./list-row.mjs";
 import { dateWords } from "../../english/plain-words.mjs";
 import { editionDate, storyText } from "./newspaper.mjs";
+import { picture } from "./picture.mjs";
+import { tvNews } from "./tv-news.mjs";
+
+// Match outletOf. The modern layout includes radio and online as well as TV.
+const typeOf = (o) => o?.id?.split(":")[2];
+const icons = {
+  paper:
+    "M4 4h13v16H5a1 1 0 0 1-1-1zM17 8h3v11a1 1 0 0 1-3 0M7 8h7M7 12h7M7 16h4",
+  tv: "M3 7h18v12H3zM8 3l4 4 4-4M8 22h8",
+  radio: "M3 9h18v11H3zM6 9l11-6M8 14.5a2 2 0 1 0 .01 0M14 13h4M14 16h4",
+};
+const isTV = (o) => ["television", "cable"].includes(typeOf(o));
 
 export function newsBoard({
   outlets,
   labels,
   date,
+  placeName,
   headlineOf,
   photoOf,
   chosenKey,
-  /** A story the page opens on (the toast's Open), by id; else the fullest. */
   chosenStoryId,
   onChoose,
   followsAny = true,
@@ -26,139 +34,224 @@ export function newsBoard({
   onFollow,
 }) {
   let chosen = outlets.has(chosenKey) ? chosenKey : outlets.keys().next().value;
-  let opened = chosenStoryId ?? null;
+  let opened = chosenStoryId;
   const holder = el("div", { className: "news-board" });
+  if (!outlets.size) return holder;
   const tabs = tabBar({
     attr: "outlet",
     active: chosen,
-    tabs: [...outlets.entries()].map(([key, outlet]) => ({
+    tabs: [...outlets].map(([key, outlet]) => ({
       key,
       label: outlet.name ?? labels.title,
-      onSelect: () => {
+      onSelect() {
+        if (!holder.isConnected) return;
         chosen = key;
+        opened = undefined;
         onChoose?.(key);
-        opened = null;
         chooseTab(tabs, "outlet", key);
         draw();
       },
     })),
   });
-  // A tab shrunk to fit its row shows the paper's full name on hover.
-  for (const tab of tabs.querySelectorAll(".tab")) tab.title = tab.textContent;
-  // The control reads the record's answer, which the screen refreshes after each press.
-  const followControl = (key) => {
-    const on = followed.get(key);
-    return makeButton({
-      className: "action news-follow",
-      textContent: on ? labels.unfollow : labels.follow,
-      onclick: () => onFollow?.(key, !on),
-    });
-  };
-  const draw = () => {
-    const outlet = outlets.get(chosen);
-    holder.dataset.outlet = chosen;
+  for (const tab of tabs.querySelectorAll(".tab")) {
+    const outlet = outlets.get(tab.dataset.outlet);
+    tab.dataset.medium = isTV(outlet)
+      ? "tv"
+      : typeOf(outlet) === "radio"
+        ? "radio"
+        : "paper";
+    const icon = el("span", {});
+    icon.innerHTML =
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' +
+      icons[tab.dataset.medium] +
+      '"/></svg>';
+    tab.prepend(icon);
+  }
+  const rail = el("div", { className: "news-rail" }, tabs);
+  const follow = el("div", {});
+  rail.append(follow);
+  holder.append(rail);
+  function draw() {
+    const key = chosen;
+    const outlet = outlets.get(key);
     const stories = outlet.stories;
-    // Every story is a headline in the list at the left and opens at the right when clicked
-    // (owner, Nov 16: "News stories open on click"). The page opens on its fullest story.
-    const told = (story) => storyText(story);
-    const lead =
-      stories.find((story) => story.id === opened) ??
-      stories.reduce(
-        (best, story) =>
-          best && told(best).length >= told(story).length ? best : story,
-        undefined,
-      );
-    // The day the story ran, as a paper says it ("February 21"); the year
-    // only when it is another year. A clipping keeps its own day.
-    const when = (story) =>
-      story.date ? dateWords(story.date, { year: date }) : undefined;
-    const rows = stories.map((story) => {
-      const row = pickRow({
-        label: headlineOf(story),
-        aside: when(story),
-        className: "news-row",
-      });
-      row.querySelector("b").classList.add("news-headline");
-      row.dataset.key = story.id;
-      row.setAttribute("aria-pressed", String(story === lead));
-      row.addEventListener("click", () => {
-        opened = story.id;
-        draw();
-      });
-      return row;
-    });
-    // The lead carries the picture of the place its record is about, when the art has painted it.
-    const photoUrl = lead ? photoOf?.(lead) : undefined;
-    const page = lead
-      ? el(
-          "article",
-          { className: "news-story lead" },
-          el("h3", {
-            className: "news-headline lead",
-            textContent: headlineOf(lead),
-          }),
-          ...(when(lead)
-            ? [
-                el("span", {
-                  className: "news-dateline",
-                  textContent: when(lead),
-                }),
-              ]
-            : []),
-          ...(photoUrl
-            ? [el("img", { className: "story-image", src: photoUrl, alt: "" })]
-            : []),
-          el(
-            "div",
-            { className: "news-text" },
-            ...storyText(lead).map((text) =>
-              el("p", { className: "intro", textContent: text }),
-            ),
-          ),
-          // What the story's record opens (another state's change: its roll call).
-          ...(actionOf?.(lead) ? [actionOf(lead)] : []),
-        )
-      : el(
-          "div",
-          {},
-          // A paper that has printed nothing shows nothing under its masthead; only a player who
-          // follows no paper is told what to do (the CTO, Nov 24: no filler line).
-          ...(followsAny
-            ? []
-            : [
-                el("p", {
-                  className: "intro",
-                  textContent: labels.followsNone,
-                }),
-              ]),
-        );
-    if (lead) page.dataset.key = lead.id;
-    // One paper needs no tab over its own masthead.
-    holder.replaceChildren(
-      ...(outlets.size > 1 ? [tabs] : []),
-      el(
-        "header",
-        { className: "news-masthead" },
-        // A paper with no name of its own (or the sheet's own) would repeat the title.
-        ...(outlet.name && outlet.name !== labels.title
-          ? [el("h2", { textContent: outlet.name })]
-          : []),
-        el("span", {
-          textContent: dateWords(editionDate(stories, date), { weekday: true }),
-        }),
-        // Follow or stop following this paper or station (an outlet the press engine keeps).
-        ...(followed?.has(chosen) ? [followControl(chosen)] : []),
-      ),
-      el(
-        "div",
-        { className: "news-screen" },
-        ...(rows.length
-          ? [el("div", { className: "pick-list news-list" }, ...rows)]
-          : []),
-        el("div", { className: "news-page" }, page),
-      ),
+    const selected = stories.find((s) => s.id === opened);
+    const deskStory = stories.reduce(
+      (a, b) => (a && storyText(a).length >= storyText(b).length ? a : b),
+      undefined,
     );
-  };
+    const lead = selected ?? deskStory;
+    const onSelect = (story) => {
+      if (
+        !holder.isConnected ||
+        holder.lastChild !== page ||
+        (story && !stories.includes(story))
+      )
+        return;
+      opened = story?.id;
+      draw();
+      if (!isTV(outlet)) holder.lastChild.focus({ preventScroll: true });
+    };
+    holder.dataset.outlet = key;
+    follow.replaceChildren();
+    if (followed?.has(key) && onFollow) {
+      const on = followed.get(key);
+      follow.append(
+        makeButton({
+          className: "action news-follow",
+          textContent: on ? labels.unfollow : labels.follow,
+          onclick: () => {
+            if (holder.isConnected && holder.lastChild === page)
+              onFollow(key, !on);
+          },
+        }),
+      );
+    }
+    const props = {
+      outlet,
+      lead,
+      headlineOf,
+      photoOf,
+      actionOf,
+      onSelect,
+      labels,
+      date,
+      followsAny,
+    };
+    const page = isTV(outlet)
+      ? tvNews({ ...props, deskStory })
+      : paper({ ...props, placeName, detail: !!selected });
+    if (holder.lastChild === rail) holder.append(page);
+    else holder.lastChild.replaceWith(page);
+  }
   draw();
+  requestAnimationFrame(() => {
+    if (holder.isConnected)
+      tabs.querySelector(".on")?.scrollIntoView({ block: "nearest" });
+  });
   return holder;
+}
+
+function paper({
+  outlet,
+  lead,
+  headlineOf,
+  photoOf,
+  actionOf,
+  onSelect,
+  labels,
+  date,
+  placeName,
+  followsAny,
+  detail,
+}) {
+  const stories = outlet.stories;
+  const issued = editionDate(stories, date);
+  const national =
+    outlet.id === "nation" || typeOf(outlet) === "national-paper";
+  const sheet = el("div", {
+    className:
+      "news-page news-paper " +
+      (detail ? "news-detail" : national ? "news-national" : "news-local"),
+    lang: "en",
+    tabIndex: 0,
+  });
+  const name = outlet.name ?? labels.title;
+  const title = detail
+    ? makeButton({
+        className: "news-home",
+        textContent: name,
+        onclick: () => onSelect(),
+      })
+    : name;
+  const line = el("div", { className: "news-edition" });
+  if (!national && outlet.home && placeName)
+    line.append(el("span", { textContent: placeName }));
+  line.append(
+    el("span", { textContent: dateWords(issued, { weekday: true }) }),
+  );
+  sheet.append(
+    el("header", { className: "news-masthead" }, el("h2", {}, title), line),
+  );
+  if (!lead) {
+    sheet.classList.add("news-quiet");
+    if (!followsAny)
+      sheet.append(
+        el("p", { className: "intro", textContent: labels.followsNone }),
+      );
+    return sheet;
+  }
+  const when = (s) =>
+    s.date && s.date !== issued ? dateWords(s.date, { year: date }) : "";
+  const row = (s, lines) => {
+    const button = pickRow({
+      label: headlineOf(s),
+      className: "news-row",
+      aside: s === lead && !lines ? "" : when(s),
+    });
+    button.dataset.key = s.id;
+    button.removeAttribute("aria-pressed");
+    if (lines)
+      for (const text of storyText(s).slice(0, lines))
+        button.append(
+          el("span", { className: "news-summary", textContent: text }),
+        );
+    button.addEventListener("click", () => onSelect(s));
+    return button;
+  };
+  const briefs = (items) =>
+    el("div", { className: "news-briefs" }, ...items.map((s) => row(s, 1)));
+  if (
+    !detail &&
+    outlet.id === "nation" &&
+    stories.every((s) => s.kind === "nation.law")
+  ) {
+    sheet.append(briefs(stories));
+    return sheet;
+  }
+  const article = el("article", { className: "news-story lead" });
+  article.dataset.key = lead.id;
+  const heading = el(
+    "h3",
+    { className: "news-headline lead" },
+    detail ? headlineOf(lead) : row(lead, 0),
+  );
+  const rest = stories.filter((s) => s !== lead);
+  const nationalFront = national && !detail;
+  const side = nationalFront ? [] : rest.slice(0, detail ? rest.length : 2);
+  const split = el("div", { className: "news-columns" });
+  const main = el("div", { className: "news-main" });
+  const top = detail || nationalFront ? article : main;
+  top.append(heading);
+  if (when(lead))
+    top.append(
+      el("span", { className: "news-dateline", textContent: when(lead) }),
+    );
+  const src = photoOf?.(lead);
+  if (src) {
+    const img = picture({ src, className: "story-image" });
+    if (detail) main.append(img);
+    else {
+      const photo = makeButton(
+        { className: "news-photo", onclick: () => onSelect(lead) },
+        img,
+      );
+      photo.setAttribute("aria-label", headlineOf(lead));
+      main.append(photo);
+    }
+  }
+  const paragraphs = storyText(lead);
+  const copy = el("div", { className: "news-text" });
+  for (const text of detail ? paragraphs : paragraphs.slice(0, 3))
+    copy.append(el("p", { className: "intro", textContent: text }));
+  const action = actionOf?.(lead);
+  if (action) copy.append(action);
+  main.append(copy);
+  split.append(main);
+  if (side.length)
+    split.append(el("aside", {}, ...side.map((s) => row(s, detail ? 0 : 2))));
+  article.append(split);
+  sheet.append(article);
+  if (rest.length > side.length) sheet.append(briefs(rest.slice(side.length)));
+  return sheet;
 }

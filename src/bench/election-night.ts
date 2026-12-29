@@ -151,10 +151,28 @@ export function electionNight(core: CoreState, personId: string) {
   const api = coreAPI(core);
   const races = electionResults(core, personId);
   const night = races.filter((race) => race.date === races[0]?.date);
-  const race =
+  let race =
     night.find((row) => row.mine) ??
     night.find((row) => row.ballot?.voted) ??
     null;
+  // At large, the totals include every candidate on every seat. Only the
+  // seat whose result names this person carries their victory or loss.
+  // Keep the shared returns if the count has no personal result yet.
+  if (race?.mine && race.seats > 1) {
+    const record = (id: string) => core.durableLog.get(`election-result:${id}`);
+    const group = record(race.contestId)?.facts?.race;
+    if (group) {
+      const personal = night.find((row) => {
+        if (!row.mine) return false;
+        const result = record(row.contestId);
+        return (
+          result?.facts?.race === group &&
+          result.personIds.includes(personId as PersonId)
+        );
+      });
+      if (personal) race = personal;
+    }
+  }
   if (!race) return null;
   // Election night is the night of the count and the day after: a night counted earlier is the
   // record's, not news, so no reload or restart reopens it weeks later.

@@ -19,7 +19,7 @@ try {
     });
     page.setDefaultTimeout(60000);
     const life = await startLife(page, { fresh: true });
-    await page.locator('.ring[data-tab="politics"]').click();
+    await page.locator('.side-button[data-tab="politics"]').click();
     await page.locator("#sheet:not([hidden])").waitFor();
     await page.locator('.government-picker .tab[data-level="local"]').click();
     await page

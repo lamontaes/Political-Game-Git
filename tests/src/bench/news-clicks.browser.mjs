@@ -47,7 +47,7 @@ try {
       .click();
     await page.waitForTimeout(500);
   }
-  await page.locator('.ring[data-tab="news"]').click();
+  await page.locator('.side-button[data-tab="news"]').click();
   await page.locator("#sheet-body .news-story").first().waitFor();
   await page.waitForTimeout(800);
   // Every story in the list is a button that opens its own story.

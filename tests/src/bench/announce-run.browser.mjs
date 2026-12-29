@@ -53,7 +53,7 @@ let scenes = 0;
 async function openRace(contestId) {
   const close = page.locator("#sheet-close");
   if (await close.isVisible()) await close.click();
-  const ring = page.locator('.ring[data-tab="politics"]');
+  const ring = page.locator('.side-button[data-tab="politics"]');
   // A scene still on screen (a talk that goes on after its last line) is
   // played out before the menu, as a player does.
   // A jump goes on after each scene it stopped on, so one press can meet

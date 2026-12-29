@@ -29,7 +29,7 @@ try {
   }
 
   // Politics has no Guide tab.
-  await page.locator('.ring[data-tab="politics"]').click();
+  await page.locator('.side-button[data-tab="politics"]').click();
   await page.locator("#sheet:not([hidden])").waitFor();
   await page.locator("#sheet-tabs button").first().waitFor();
   const tabs = await page.locator("#sheet-tabs button").allInnerTexts();
@@ -70,7 +70,7 @@ try {
     });
 
   // The Guide is its own entry on the rail and opens the Guide.
-  const ring = page.locator('#rings .ring[data-tab="guide"]');
+  const ring = page.locator('#rings .side-button[data-tab="guide"]');
   assert.equal(await ring.count(), 1, "no Guide entry on the rail");
   // The rail names each entry for a reader and on hover (aria-label and data-name).
   assert.equal(await ring.getAttribute("aria-label"), "Guide");

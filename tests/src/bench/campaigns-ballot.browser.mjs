@@ -30,7 +30,7 @@ try {
   const ballot = await (
     await page.request.get(`${base}/api/government/local-races`)
   ).json();
-  await page.locator('.ring[data-tab="politics"]').click();
+  await page.locator('.side-button[data-tab="politics"]').click();
   await page.locator("#sheet:not([hidden])").waitFor();
   await page.locator('#sheet-tabs [data-tab="campaigns"]').click();
   // A place with no race on its coming ballot (a territory between its

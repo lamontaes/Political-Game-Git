@@ -1072,6 +1072,7 @@ export function campaignDay(
     outletId?: string;
     oneCall?: boolean;
     minute?: number;
+    askPersonId?: string;
   },
 ) {
   const api = coreAPI(core);
@@ -1104,7 +1105,11 @@ export function campaignDay(
   const askedBefore = campaignFor(api, input.filingId).doorSignAsks ?? 0;
   const result = takeCampaignDayChoice(api, input.filingId, kind, {
     ...(kind === "raise-money" && input.oneCall
-      ? { hours: oneCallHours(), callMinute: input.minute }
+      ? {
+          hours: oneCallHours(),
+          callMinute: input.minute,
+          ...(input.askPersonId ? { askPersonId: input.askPersonId } : {}),
+        }
       : {}),
     ...(input.outletId ? { outletId: input.outletId } : {}),
   });
