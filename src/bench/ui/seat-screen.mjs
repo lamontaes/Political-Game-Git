@@ -152,6 +152,9 @@ function seatActions(ctx) {
       body,
       bill: ctx.controls.bill,
       sponsor: body.members.find((m) => m.you)?.name ?? ctx.me.name,
+      sponsorId:
+        body.members.find((m) => m.you)?.key.replace(/^official:/, "") ??
+        ctx.me.id,
       today: String(ctx.today()).slice(0, 10),
       words: {
         title: seat.title ?? "",

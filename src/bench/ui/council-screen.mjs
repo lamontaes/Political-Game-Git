@@ -209,7 +209,11 @@ export function councilScreen(
         ),
       ),
     );
-  } else if (roll || !open(item)) {
+  }
+  // A finished item's result stands along the bottom: the count, then who voted
+  // which way, in place of the strip at the top.
+  const decided = !member && (roll || !open(item));
+  if (decided) {
     const next = items.find(open);
     main.append(
       box(
@@ -220,6 +224,23 @@ export function councilScreen(
           btn(c.time.continue, () => choose(next.billId), "action primary"),
       ),
     );
+    for (const k of ["yes", "no", "abstain"]) {
+      const voted = members.filter((m) =>
+        votes.some((v) => v.memberKey === m.key && v.vote === k),
+      );
+      if (voted.length)
+        main.append(
+          box(
+            "cm-group",
+            box("cm-small", w[k]),
+            box(
+              "cm-people",
+              ...voted.map((m) => seat(m, m.you ? c.results.you : "")),
+            ),
+          ),
+        );
+    }
+    if (roll) rail.remove();
   }
   for (const side of [true, false]) {
     const names = item.remarks
@@ -251,8 +272,9 @@ export function councilScreen(
   // The talk box stands only while somebody is talking; otherwise the item and
   // what you can do about it are on the agenda panel.
   if (member) main.append(pane);
+  else if (decided) agenda.append(pane);
   else {
-    agenda.append(...main.childNodes, pane);
+    agenda.append(pane);
     quiet();
   }
   return page;
