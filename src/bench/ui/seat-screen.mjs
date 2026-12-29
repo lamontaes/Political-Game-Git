@@ -5,17 +5,16 @@ import { line } from "./text.mjs";
 import {
   stripSection,
   stripBoard,
-  deskList,
   deskBill,
   deskTitle,
 } from "./strips.mjs";
-import { pager } from "./pager.mjs";
 import { makeButton } from "./button.mjs";
 import { dateWords, moneyWords } from "../../english/plain-words.mjs";
 import { draftCard } from "./draft-card.mjs";
 import { cap } from "./bill-start-screen.mjs";
 import { billStartScreen } from "./bill-start-screen.mjs";
 import { officeToDo, yourOffice } from "./your-office.mjs";
+import { recordBand } from "./office-screen.mjs";
 
 const itemKey = (item) =>
   item.series
@@ -383,31 +382,19 @@ export async function seatRows(ctx) {
     {
       todo: [...result, ...(await officeToDo(ctx))],
       staff: parts.aides,
-      record: boarded(
-        parts.seat,
-        [
-          ...(desk.length
-            ? [
-                stripSection(
-                  1,
-                  labels.onMyDesk,
-                  desk.length > 3
-                    ? pager({
-                        items: desk,
-                        render: (node) => node,
-                        rows: 3,
-                        columns: 1,
-                        rowHeight: 110,
-                        gap: 10,
-                      })
-                    : deskList(...desk),
-                ),
-              ]
-            : []),
-          ...(left.length ? [stripSection(3, labels.left, ...left)] : []),
-        ],
-        parts.deals,
-      ),
+      record: [
+        ...parts.seat,
+        // A bill on the desk is a row too, its button where a row's buttons sit.
+        ...desk.map((paper, at) => {
+          const row = recordBand(at ? "" : (labels.onMyDesk ?? ""), [paper]);
+          row
+            .querySelector(".yo-answers")
+            .append(...paper.querySelectorAll("button"));
+          return row;
+        }),
+        ...(left.length ? [stripSection(3, labels.left, ...left)] : []),
+        ...parts.deals,
+      ],
       stops: boarded(parts.stops),
     },
     draftNodes,

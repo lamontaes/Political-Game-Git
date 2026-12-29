@@ -60,6 +60,21 @@ export function actRow(act, words) {
   return [actValue(act, words), came].filter(Boolean).join(" · ");
 }
 
+/** A row of My record: its date or heading at the left, then what it says. */
+export function recordBand(label, middle) {
+  return el(
+    "section",
+    { className: "yo-band yo-record" },
+    el(
+      "div",
+      { className: "yo-what" },
+      el("div", { className: "yo-label", textContent: label }),
+    ),
+    el("div", { className: "yo-middle" }, ...middle),
+    el("div", { className: "yo-answers" }),
+  );
+}
+
 /** One person on the staff list: the group's name at the left of its first row. */
 function staffRow(ctx, group, who, lines, buttons) {
   const open = () => {
@@ -132,14 +147,22 @@ function staffList(ctx, staff, labels) {
         [],
       ),
     ),
-    ...staff.candidates.map((who, at) =>
-      staffRow(
-        ctx,
-        at ? "" : (labels.fromApplicant ?? ""),
-        who,
-        [jobSaid(who), who.town],
-        [hire(who)],
-      ),
+    // Those who applied, then people the player knows, who did not apply.
+    ...[
+      ["applicant", labels.fromApplicant],
+      ["known", labels.fromKnown],
+    ].flatMap(([from, group]) =>
+      staff.candidates
+        .filter((who) => who.from === from)
+        .map((who, at) =>
+          staffRow(
+            ctx,
+            at ? "" : (group ?? ""),
+            who,
+            [jobSaid(who), who.town],
+            [hire(who)],
+          ),
+        ),
     ),
   ];
 }
@@ -200,71 +223,68 @@ export async function officeParts(ctx) {
         ),
       ]
     : [];
+  // My record: the seat, then what was done, each a row as on To do with its date at the left.
+  const seatBand = (lines) =>
+    recordBand(labels.mySeat ?? "", [dotRows(lines.filter(Boolean))]);
   const seat = [
     ...v.unpaid.map((held) =>
-      stripSection(
-        1,
-        labels.mySeat,
-        dotRows(
-          [
-            { label: labels.office, value: held.title },
-            held.government && {
-              label: labels.government,
-              value: held.government,
-            },
-            held.termEnds && {
-              label: labels.until,
-              value: dateWords(held.termEnds),
-            },
-          ].filter(Boolean),
-        ),
-      ),
+      seatBand([
+        { label: labels.office, value: held.title },
+        held.government && { label: labels.government, value: held.government },
+        held.termEnds && {
+          label: labels.until,
+          value: dateWords(held.termEnds),
+        },
+      ]),
     ),
     ...v.jobs.map((job) =>
-      stripSection(
-        1,
-        labels.mySeat,
-        dotRows(
-          [
-            { label: labels.office, value: job.title },
-            {
-              label: labels.pay,
-              value: `${moneyWords(job.annualMinor)} ${words.aYear ?? ""}`,
-            },
-            job.nextMeeting && {
-              label: labels.nextMeeting,
-              value: dateWords(job.nextMeeting),
-            },
-          ].filter(Boolean),
-        ),
-      ),
+      seatBand([
+        { label: labels.office, value: job.title },
+        {
+          label: labels.pay,
+          // Whole dollars: a salary is never said with cents.
+          value: `${moneyWords(Math.round(job.annualMinor / 100) * 100).replace(/\.00$/, "")} ${words.aYear ?? ""}`,
+        },
+        job.nextMeeting && {
+          label: labels.nextMeeting,
+          value: dateWords(job.nextMeeting),
+        },
+      ]),
     ),
-    ...(done.length
-      ? [
-          stripSection(
-            3,
-            labels.acts,
-            paged(
-              done.map((a) =>
-                ctx.row(
-                  // A duty let go by is a line of its own; an act has a name and what came of it.
-                  a.line
-                    ? dateWords(a.date)
-                    : `${dateWords(a.date)} · ${a.heading ?? actHeading(a.kind, ctx.controls.actions, words.stateActs, otherActs)}`,
-                  actRow(a, words),
-                ),
+    ...done.map((a) => {
+      // A duty let go by is a line of its own. An act is what was done, then who or what
+      // it was about, then how it came about.
+      const said = a.line
+        ? [a.line]
+        : [
+            a.heading ??
+              actHeading(
+                a.kind,
+                ctx.controls.actions,
+                words.stateActs,
+                otherActs,
               ),
-              {
-                rows: 4,
-                columns: 1,
-                rowHeight: 48,
-                className: "office-paged",
-                growRows: true,
-              },
-            ),
-          ),
-        ]
-      : []),
+            [a.about?.name, a.about?.job].filter(Boolean).join(", "),
+            actRow(a, words),
+          ].filter(Boolean);
+      return recordBand(dateWords(a.date), [
+        ...(a.about?.face
+          ? [
+              el(
+                "span",
+                { className: "yo-face" },
+                face(a.about.face, { shape: "bust-small" }),
+              ),
+            ]
+          : []),
+        el(
+          "span",
+          { className: "yo-person-words" },
+          el("b", { textContent: said[0] }),
+          ...said.slice(1).map((textContent) => el("span", { textContent })),
+        ),
+      ]);
+    }),
   ];
   // Your staff: who works for the player, then who has applied, each a row as on To do with
   // their face, name, job and town, and only what the records have of them.

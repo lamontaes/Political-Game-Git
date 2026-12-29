@@ -13237,3 +13237,59 @@ body.less-motion *::after {
     --yo-rows: 2;
   }
 }
+
+/* My record: the same rows as Staff, the date or heading at the left. */
+#sheet-body .yo .yo-list-record {
+  gap: 6px;
+  max-height: calc(var(--yo-rows, 4) * 110px - 6px);
+  scroll-snap-type: y mandatory;
+}
+#sheet-body .yo .yo-record {
+  height: 104px;
+  min-height: 104px;
+  scroll-snap-align: start;
+}
+#sheet-body .yo .yo-record .yo-middle {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-block: 4px;
+}
+#sheet-body .yo .yo-record .yo-person-words {
+  font-size: 17px;
+  line-height: 22px;
+}
+#sheet-body .yo .yo-record .dotrows {
+  width: 100%;
+}
+#sheet-body .yo .yo-record .dotrow {
+  display: flex;
+  gap: 10px;
+}
+#sheet-body .yo .yo-record .dotleader {
+  flex: 1;
+}
+#sheet-body .yo .yo-record .desk-bill {
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+@media (max-height: 899px) {
+  #sheet-body .yo .yo-list-record {
+    --yo-rows: 3;
+  }
+}
+@media (max-height: 640px) {
+  #sheet-body .yo .yo-list-record {
+    --yo-rows: 2;
+  }
+}
+/* Stop me for: normal letters, and room between the switches. */
+#sheet-body .yo .yo-list-stops .setting {
+  margin-block: 0 6px;
+}
+#sheet-body .yo .yo-list-stops .setting-label {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 19px;
+}
