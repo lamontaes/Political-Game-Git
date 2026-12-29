@@ -1,4 +1,5 @@
 /** The Money screen reads the bank's published books and the household's claim. */
+import { organizationName } from "../director/words";
 import { bankDeposit, personOutflowsForMonth } from "../core2/budgets-treasury";
 import { addDays, makeIsoDate } from "../core2/kernel/dates";
 import { HOUSING_MODULE_ID } from "../core2/modules/housing";
@@ -131,7 +132,7 @@ export function bankView(core: CoreState, personId: string) {
   const payerName = (organizationId: string) => {
     const payer = core.organizations.get(organizationId as never);
     if (!payer) throw new Error(`No organization on record: ${organizationId}`);
-    return payer.name;
+    return organizationName(payer);
   };
   // Everyone in the house who earns, by their paychecks' own records: what
   // they brought home after withholding in the month just closed, the one the

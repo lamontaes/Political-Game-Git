@@ -5559,6 +5559,10 @@ body:not(.dev) .dev-only {
 .money-income {
   font-weight: 700;
 }
+/* A long employer's name takes the second line; an amount never breaks. */
+.money-account .record-value {
+  white-space: nowrap;
+}
 .money-steps {
   display: flex;
   gap: 8px;

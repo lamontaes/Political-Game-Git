@@ -12,6 +12,7 @@ import { advanceCore } from "../../../src/core2/life";
 import { withholdingOf } from "../../../src/core2/modules/budgets";
 import { coreAPI } from "../../../src/core2/state";
 import { bankView } from "../../../src/bench/bank";
+import { organizationName } from "../../../src/director/words";
 import { buildBenchWorld } from "../../../src/bench/world";
 
 const seed = process.env.BANK_EARNERS_SEED ?? randomBytes(8).toString("hex");
@@ -63,13 +64,12 @@ describe("the Money page's earners", () => {
             : months.at(-1)!;
           // The line is named for who paid: the organization on the pay's own
           // record, or the office an official is paid for.
-          const theirs = rows.filter(
-            (row) =>
-              row.date.startsWith(month) &&
-              (row.post ??
-                core.organizations.get(row.paidById as never)?.name) ===
-                earner.payer,
-          );
+          const theirs = rows.filter((row) => {
+            if (!row.date.startsWith(month)) return false;
+            if (row.post) return row.post === earner.payer;
+            const org = core.organizations.get(row.paidById as never);
+            return org !== undefined && organizationName(org) === earner.payer;
+          });
           expect(theirs.length, `${where}: ${earner.payer}`).toBeGreaterThan(0);
           const gross = theirs.reduce((total, row) => total + row.paidMinor, 0);
           expect(earner.takeHomeMinor, where).toBeGreaterThan(0);
