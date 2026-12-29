@@ -583,6 +583,7 @@ function drawPartyTalk(room) {
  * the box by the face their card gave.
  */
 let talkFace;
+let talkTitle = "";
 /** Who you are talking to, when someone speaks; nobody while the narrator does. */
 let talkPersonId;
 // A call or a letter: the one who rings or writes is not in the room, so the strip
@@ -593,7 +594,7 @@ function drawTalkStrip() {
   const inRoom = here.people.some((p) => p.personId === talkPersonId);
   const speaker =
     talkPersonId && !inRoom && !talkApart && talkFace
-      ? [{ personId: talkPersonId, name, face: talkFace }]
+      ? [{ personId: talkPersonId, name, face: talkFace, role: talkTitle }]
       : [];
   const speaking = talkApart
     ? []
@@ -2460,12 +2461,15 @@ $("continue").addEventListener("click", () =>
 // The scales toggled on: the whole set of choices turns false, each a different move.
 let lying = false;
 /** Who you are talking to: their name on the box, and their bust lit on the strip above it. */
-async function setWho(personId, name, apart = false) {
+async function setWho(personId, name, apart = false, title = "") {
   // The same speaker on the next part keeps their bust: no blink on a Continue.
   const same = Boolean(personId) && personId === talkPersonId && !apart;
   talkPersonId = personId;
   talkApart = apart;
   $("talk-name").textContent = name ?? "";
+  // Their office, on its own line under the name, never joined into it.
+  talkTitle = title;
+  $("talk-name").dataset.title = title;
   if (!same) talkFace = undefined;
   show("talk-who", Boolean(name));
   drawTalkStrip();
@@ -2820,7 +2824,7 @@ async function openFiling(filedWith, contestId) {
   setBackdrop(await api("/api/goto/counter-picture?" + query));
   showTalk(true);
   setScales({ available: false });
-  setWho(clerk?.id, clerk ? clerk.name + " · " + clerk.title : filedWith);
+  setWho(clerk?.id, clerk ? clerk.name : filedWith, false, clerk?.title);
   onContinue = undefined;
   const say = (text) => ({ text, speakerId: clerk?.id });
   const mine = (text) => ({ text, speakerId: me.id });

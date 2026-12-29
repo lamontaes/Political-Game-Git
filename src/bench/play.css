@@ -13390,3 +13390,12 @@ body.less-motion *::after {
     overflow: auto;
   }
 }
+
+/* ---- Talk box: a speaker's title on its own line under the name ---- */
+#talk-name[data-title]:not([data-title=""])::after {
+  content: attr(data-title);
+  display: block;
+  font: 500 var(--t-label) var(--ui);
+  letter-spacing: normal;
+  color: var(--text-2);
+}
