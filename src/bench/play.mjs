@@ -5614,15 +5614,8 @@ const sheets = {
       await Promise.all([
         api("/api/asks"),
         localBodies(["local", "state", "federal"]),
-        gov.party?.member
-          ? api("/api/goto?id=" + encodeURIComponent(me.id))
-          : [],
+        api("/api/goto?id=" + encodeURIComponent(me.id)),
       ]);
-    const office = destinations.find(
-      (d) =>
-        d.organizationId === gov.party?.member?.organizationId &&
-        d.reasons.some((r) => r.kind === "member"),
-    );
     return [
       partiesPage({
         gov,
@@ -5633,7 +5626,7 @@ const sheets = {
         },
         bodies,
         controls,
-        office,
+        destinations,
         visit,
         state: partyView,
         dateWords,

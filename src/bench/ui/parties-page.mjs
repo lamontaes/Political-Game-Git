@@ -3,8 +3,13 @@ import { makeButton } from "./button.mjs";
 import { factRow } from "./list-row.mjs";
 import { face } from "./face.mjs";
 import { chooseTab } from "./tab.mjs";
-import { ALL } from "./issue-filter.mjs";
 import { box, title, list, places, page } from "./politics-pages.mjs";
+
+const weekday = (iso) =>
+  new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", {
+    weekday: "long",
+    timeZone: "UTC",
+  });
 
 const fill = (pattern, values) =>
   Object.entries(values).reduce(
@@ -16,7 +21,7 @@ export function partiesPage({
   gov,
   bodies,
   controls,
-  office,
+  destinations = [],
   visit,
   state,
   open,
@@ -37,12 +42,13 @@ export function partiesPage({
     ]),
   ];
   if (!names.length) return box("record-empty", words.noParties);
+  if (!names.includes("Independent")) names.push("Independent");
   const levels = places(
     gov,
     bodies,
     bodies.map((b) => b.level),
   );
-  if (!levels.some(([k]) => k === state.level)) state.level = ALL;
+  if (!levels.some(([k]) => k === state.level)) state.level = levels[0]?.[0];
   // A party that has asked the player to a meeting opens first.
   if (!names.includes(state.party)) {
     state.party =
@@ -65,6 +71,21 @@ export function partiesPage({
   );
   const count = (body, name) =>
     body.parties.find((p) => p.party === name)?.seats ?? 0;
+  const total = (name) =>
+    gov.parties.find((p) => p.party === name)?.seats.length ?? 0;
+  const here = (name) => {
+    const body = bodies.find((b) => b.level === state.level);
+    const n = body ? count(body, name) : 0;
+    if (n) return fill(w.count, { n, body: body.name });
+    return total(name) ? fill(w.inOfficeHere, { n: total(name) }) : w.nobody;
+  };
+  // The strongest parties here first, as the page is read.
+  names.sort((a, b) => total(b) - total(a));
+  const leaderLabel = {
+    county: w.theCounty,
+    state: w.theState,
+    federal: w.theCountry,
+  };
   const full = (name) =>
     words.partyPlural[name] && name === "Independent"
       ? words.partyPlural[name]
@@ -85,16 +106,8 @@ export function partiesPage({
     const name = state.party;
     const facts = gov.partyFacts?.[name.trim().toLowerCase()];
     const held = gov.parties.find((p) => p.party === name)?.seats ?? [];
-    const shown = bodies.filter(
-      (b) => state.level === ALL || b.level === state.level,
-    );
-    const entries = names.map((n) => [
-      n,
-      full(n),
-      shown.length
-        ? fill(w.count, { n: count(shown[0], n), body: shown[0].name })
-        : null,
-    ]);
+    const shown = levels.flatMap(([k]) => bodies.filter((b) => b.level === k));
+    const entries = names.map((n) => [n, full(n), here(n)]);
     const menu = list("party", entries, name, (key) => {
       state.party = key;
       draw();
@@ -136,17 +149,20 @@ export function partiesPage({
           }),
         );
     }
+    // One each: the town's party chair, then the party's first chamber leader
+    // at the county, the state and the country.
     const leaders = [];
-    if (facts?.chair) leaders.push(portrait(facts.chair, words.partyChair));
-    for (const body of shown) {
-      for (const leader of body.leaders) {
-        if (
-          body.members.some(
-            (m) => m.cardId === leader.cardId && m.party === name,
-          )
-        )
-          leaders.push(portrait(leader, body.name));
-      }
+    if (facts?.chair) leaders.push(portrait(facts.chair, levels[0][1]));
+    for (const level of ["county", "state", "federal"]) {
+      if (level === levels[0]?.[0] && facts?.chair) continue;
+      const leader = shown
+        .filter((body) => body.level === level)
+        .flatMap((body) =>
+          body.leaders.filter((l) =>
+            body.members.some((m) => m.cardId === l.cardId && m.party === name),
+          ),
+        )[0];
+      if (leader) leaders.push(portrait(leader, leaderLabel[level]));
     }
     const banner = box(
       "party-banner",
@@ -206,64 +222,69 @@ export function partiesPage({
           onclick: () => showHolders(name, held),
         }),
       );
-    const positions = box("party-positions", title(w.priorities));
+    const positions = box(
+      "party-positions",
+      title(fill(w.prioritiesIn, { town: levels[0]?.[1] ?? "" })),
+    );
     for (const s of facts?.standsFor ?? [])
       positions.append(
         box(
           "priority",
           el("b", {
-            textContent: s.favors ? words.partyFavors : words.partyOpposes,
+            textContent: s.favors ? w.favors : w.opposes,
           }),
           " ",
           s.said ?? policyLabel(s.question),
         ),
       );
     if (!facts?.standsFor.length) positions.append(words.partyNone);
-    const when = el("span", {
-      textContent: facts?.nextMeeting
-        ? dateWords(facts.nextMeeting)
-        : words.partyNone,
-    });
-    const next = box("party-next", title(w.next), when);
-    if (office && member?.name === name)
+    const meetsOn = (iso) => weekday(iso) + ", " + dateWords(iso);
+    const invited = invitations.find((row) => row.party === name);
+    const date = invited?.date ?? facts?.nextMeeting;
+    const next = box(
+      "party-next",
+      title(w.next),
+      el("b", { textContent: date ? meetsOn(date) : words.partyNone }),
+    );
+    const option = gov.party?.parties.find((p) => p.name === name);
+    const hall = destinations.find(
+      (d) => option && d.organizationId === option.organizationId,
+    );
+    if (hall?.name) next.append(el("span", { textContent: hall.name }));
+    if (invited && invited.answer !== "asked")
       next.append(
+        el("span", { textContent: controls.askAnswers[invited.answer] }),
+      );
+    const reply = (move, textContent) =>
+      makeButton({
+        className: "action",
+        textContent,
+        onclick: async (e) => {
+          const buttons =
+            e.currentTarget.parentElement.querySelectorAll("button");
+          for (const button of buttons) button.disabled = true;
+          try {
+            await answer(invited.id, move);
+          } finally {
+            for (const button of buttons) button.disabled = false;
+          }
+        },
+      });
+    const acts = box("party-acts");
+    if (invited && invited.answer === "asked")
+      acts.append(
+        reply("agree", w.going),
+        reply("decline", controls.partyInvite.no),
+      );
+    if (hall)
+      acts.append(
         makeButton({
           className: "action primary",
           textContent: w.visit,
-          onclick: () => visit(office.organizationId),
+          onclick: () => visit(hall.organizationId),
         }),
       );
-    // Asked to this meeting: the yes and the no sit on the date's own line.
-    const invited = invitations.find((row) => row.party === name);
-    if (invited && invited.answer !== "asked") {
-      when.replaceWith(
-        factRow(dateWords(invited.date), controls.askAnswers[invited.answer]),
-      );
-    } else if (invited) {
-      const reply = (move, textContent) =>
-        makeButton({
-          className: move === "agree" ? "action primary" : "action",
-          textContent,
-          onclick: async (e) => {
-            const buttons =
-              e.currentTarget.parentElement.querySelectorAll("button");
-            for (const button of buttons) button.disabled = true;
-            try {
-              await answer(invited.id, move);
-            } finally {
-              for (const button of buttons) button.disabled = false;
-            }
-          },
-        });
-      when.replaceWith(
-        box(
-          "party-invite",
-          el("span", { textContent: dateWords(invited.date) }),
-          reply("agree", controls.calendar.attend),
-          reply("decline", controls.partyInvite.no),
-        ),
-      );
-    }
+    if (acts.childElementCount) next.append(acts);
     if (facts) next.append(factRow(words.partyMembers, String(facts.members)));
     panel.replaceChildren(
       box(
