@@ -5,12 +5,6 @@ import { el } from "./dom.mjs";
 import { makeButton } from "./button.mjs";
 import { budgetMoney } from "./budget-money.mjs";
 
-const offices = {
-  city: "mayor-office",
-  county: "county-office-cramped",
-  state: "governor-office",
-  federal: "oval-office",
-};
 const SCALE = { thousand: 1e3, million: 1e6, billion: 1e9, trillion: 1e12 };
 
 /** What was typed, as a plain number: "$60 million", "60,000" or "2.5". */
@@ -47,6 +41,8 @@ export function budgetTable({ controls, stamp, load, write, leave }) {
 
   // The change the card in hand would make: null while nothing usable is typed.
   const drafted = () => {
+    // A saved change reopened and left as it was stays the amount saved.
+    if (draft.exact !== undefined) return draft.sign * draft.exact;
     const row = rows().find((item) => item.line === picked);
     const typed = row && typedNumber(draft.text);
     if (!typed) return null;
@@ -76,11 +72,11 @@ export function budgetTable({ controls, stamp, load, write, leave }) {
     const left = gov.latest.revenueMinor - going;
     return el(
       "header",
-      { className: "bt-totals" },
+      { className: "panel bt-totals" },
       figure(controls.budgetStrips.comingIn, money(gov.latest.revenueMinor)),
       figure(controls.budgetStrips.goingOut, money(going)),
       left < 0
-        ? figure(words.short, money(-left), "bt-short")
+        ? figure(controls.budgetStrips.shortfall, money(-left), "bt-short")
         : figure(words.leftOver, left ? money(left) : words.nothing),
     );
   };
@@ -123,6 +119,7 @@ export function budgetTable({ controls, stamp, load, write, leave }) {
         sign: change < 0 ? -1 : 1,
         text: change ? money(Math.abs(change)).replace("−", "") : "",
         mode: "amount",
+        exact: change ? Math.abs(change) : undefined,
       };
       draw(".bt-field");
     };
@@ -158,6 +155,7 @@ export function budgetTable({ controls, stamp, load, write, leave }) {
     // Typing redraws the totals and the result, never the field under the hand.
     field.oninput = () => {
       draft.text = field.value;
+      delete draft.exact;
       root.querySelector(".bt-totals").replaceWith(totals());
       root.querySelector(".bt-result").replaceWith(result(row));
       write_.disabled = drafted() === null;
@@ -176,6 +174,7 @@ export function budgetTable({ controls, stamp, load, write, leave }) {
     const mode = (value) => () => {
       draft.mode = value;
       draft.text = "";
+      delete draft.exact;
       draw(".bt-field");
     };
     return el(
@@ -259,19 +258,26 @@ export function budgetTable({ controls, stamp, load, write, leave }) {
       onclick: leave,
     });
     out.dataset.testid = "bt-leave";
-    root.style.backgroundImage = `url("/art/backdrops/${offices[gov.level]}__midday.jpg")`;
+    const room = gov.executive?.backdrop;
+    if (room)
+      root.style.backgroundImage = `url("/art/backdrops/${room}__midday.jpg")`;
     root.replaceChildren(
       el(
         "div",
-        { className: "bt-stamp" },
-        el("b", { textContent: words.office[gov.level] }),
-        el("span", { textContent: stamp }),
+        { className: "panel bt-stamp" },
+        el("b", {
+          textContent: words.office.replace("{title}", gov.executive.title),
+        }),
+        // The day and hour, as drawn: no weekday or year.
+        el("span", {
+          textContent: stamp.replace(/^\w+day, /, "").replace(/, \d{4}/, ""),
+        }),
       ),
       totals(),
       cards(),
       el(
         "footer",
-        { className: "bt-desk" + (picked ? " open" : "") },
+        { className: "panel bt-desk" + (picked ? " open" : "") },
         ...(picked ? [editor()] : []),
         out,
       ),

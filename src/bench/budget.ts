@@ -32,6 +32,8 @@ import {
 import { countedJobHeads, countedJobsOf } from "../core2/counted-job-heads";
 import { jobTitleSaid } from "../core2/person-work";
 import { facePlace, holderFace } from "./government";
+import { hasBackdrop } from "./backdrop-places";
+import scenePlaces from "./data/scene-places.json" with { type: "json" };
 import type { CoreState } from "../core2/types";
 import lineNames from "../core2/data/budgets/line-names.json" with { type: "json" };
 import { headsExecutive } from "../core2/offices-executives";
@@ -250,6 +252,11 @@ function headsOf(
  * offices record holds them: a name, the card to open and the bust. Null where the seat is
  * vacant or the government has none.
  */
+const OFFICE_ROOMS = scenePlaces.officeWorkplaces as unknown as Record<
+  string,
+  readonly string[] | undefined
+>;
+
 function chiefOf(core: CoreState, governmentId: string, viewerId: string) {
   const api = coreAPI(core);
   for (const row of servingTerms(api)) {
@@ -268,6 +275,8 @@ function chiefOf(core: CoreState, governmentId: string, viewerId: string) {
     return {
       name: `${row.identity.givenName} ${row.identity.familyName}`,
       title: office.title ?? null,
+      // The room this office is worked in, from the scene-places list.
+      backdrop: (OFFICE_ROOMS[office.kind] ?? []).find(hasBackdrop),
       party: row.party,
       cardId,
       face,
