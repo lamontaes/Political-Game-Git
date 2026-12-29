@@ -1,17 +1,13 @@
 /* global URLSearchParams */
 // Moved out of src/bench/play.mjs by scripts/screens/split-client.mjs: officeParts takes the page's context first.
-import {
-  stripSection,
-  settingRow,
-  dotRows,
-  deskBill,
-  peopleSentence,
-} from "./strips.mjs";
+import { stripSection, settingRow, dotRows, nameLink } from "./strips.mjs";
 import { pager } from "./pager.mjs";
 import { moneyWords, dateWords } from "../../english/plain-words.mjs";
 import { select } from "./fields.mjs";
-import { makeButton, buttonRow } from "./button.mjs";
-import { line, labeled } from "./text.mjs";
+import { makeButton } from "./button.mjs";
+import { labeled } from "./text.mjs";
+import { el } from "./dom.mjs";
+import { face } from "./face.mjs";
 
 /**
  * The name of an act on "What you have done": the English bank's for the acts a mayor or a member
@@ -62,6 +58,90 @@ export function actRow(act, words) {
         ? words.adjourned
         : "";
   return [actValue(act, words), came].filter(Boolean).join(" · ");
+}
+
+/** One person on the staff list: the group's name at the left of its first row. */
+function staffRow(ctx, group, who, lines, buttons) {
+  const open = () => {
+    ctx.closeSheet();
+    ctx.showPerson({ personId: who.id });
+  };
+  return el(
+    "section",
+    { className: "yo-band yo-staff" },
+    el(
+      "div",
+      { className: "yo-what" },
+      el("div", { className: "yo-label", textContent: group }),
+    ),
+    el(
+      "div",
+      { className: "yo-middle" },
+      el(
+        "span",
+        { className: "yo-face" },
+        ...(who.face ? [face(who.face, { shape: "bust-small" })] : []),
+      ),
+      el(
+        "span",
+        { className: "yo-person-words" },
+        el("b", {}, who.hasCard ? nameLink(who.name, open) : who.name),
+        ...lines
+          .filter(Boolean)
+          .map((textContent) => el("span", { textContent })),
+      ),
+    ),
+    el("div", { className: "yo-answers" }, ...buttons),
+  );
+}
+
+/** The player's staff, then those who applied; empty where there is neither. */
+function staffList(ctx, staff, labels) {
+  if (!staff?.serving.length && !staff?.candidates.length) return [];
+  const jobSaid = (who) =>
+    !who.job
+      ? null
+      : typeof who.job === "string"
+        ? who.job
+        : who.job.employer === "out of town"
+          ? who.job.title
+          : `${who.job.title}, ${who.job.employer}`;
+  const hire = (who) => {
+    let busy = false;
+    const node = makeButton({
+      className: "yo-bt",
+      textContent: labels.hire,
+      onclick: async () => {
+        if (busy) return;
+        busy = true;
+        await ctx.post(
+          `/api/office/hire-aide?${new URLSearchParams({ personId: who.id })}`,
+        );
+        ctx.openSheet("office");
+      },
+    });
+    return node;
+  };
+  return [
+    ...staff.serving.map((who, at) =>
+      staffRow(
+        ctx,
+        at ? "" : (labels.aides ?? ""),
+        who,
+        [labels.aideRole ?? "", who.town],
+        [],
+      ),
+    ),
+    ...staff.candidates.map((who, at) =>
+      staffRow(
+        ctx,
+        at ? "" : (labels.fromApplicant ?? ""),
+        who,
+        [jobSaid(who), who.town],
+        [hire(who)],
+      ),
+    ),
+  ];
 }
 
 export async function officeParts(ctx) {
@@ -186,69 +266,9 @@ export async function officeParts(ctx) {
         ]
       : []),
   ];
-  // Your staff: the aides who serve now, and the people the staff engine would weigh for the
-  // post with its reasons; Hire runs the engine's own hire, paid from the post's budget line.
-  const aides =
-    v.aides?.serving.length || v.aides?.candidates.length
-      ? [
-          stripSection(
-            2,
-            labels.aides,
-            ...v.aides.serving.map((a) =>
-              ctx.row(a.name, labels.aideRole ?? ""),
-            ),
-            ...(v.aides.candidates.length
-              ? [
-                  paged(
-                    v.aides.candidates.map((c) => {
-                      const hire = makeButton({ textContent: labels.hire });
-                      hire.addEventListener("click", async () => {
-                        await ctx.post(
-                          `/api/office/hire-aide?${new URLSearchParams({ personId: c.id })}`,
-                        );
-                        ctx.openSheet("office");
-                      });
-                      const why = Object.entries(c.reasons)
-                        .filter(([, value]) => value > 0)
-                        .map(([key, value]) =>
-                          key === "family"
-                            ? labels.reasons?.family
-                            : `${labels.reasons?.[key] ?? ""} ${Math.round(value * 100)}%`,
-                        )
-                        .join(" · ");
-                      return deskBill(
-                        peopleSentence([
-                          {
-                            name: c.name,
-                            ...(c.hasCard
-                              ? {
-                                  onOpen: () => {
-                                    ctx.closeSheet();
-                                    ctx.showPerson({ personId: c.id });
-                                  },
-                                }
-                              : {}),
-                          },
-                        ]),
-                        line(
-                          `${c.from === "known" ? labels.fromKnown : labels.fromApplicant} · ${why}`,
-                        ),
-                        buttonRow(hire),
-                      );
-                    }),
-                    {
-                      rows: 3,
-                      columns: 1,
-                      rowHeight: 116,
-                      className: "office-paged",
-                      growRows: true,
-                    },
-                  ),
-                ]
-              : []),
-          ),
-        ]
-      : [];
+  // Your staff: who works for the player, then who has applied, each a row as on To do with
+  // their face, name, job and town, and only what the records have of them.
+  const aides = staffList(ctx, v.aides, labels);
   // The deal to offer each colleague who votes on a bill of yours when you talk to them.
   const deals = (v.deals ?? []).map((bill) =>
     stripSection(

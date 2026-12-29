@@ -13184,3 +13184,39 @@ body.less-motion *::after {
     padding-block: 8px;
   }
 }
+
+/* The staff list: one row a person, all one height, scrolling a whole row at a time. */
+#sheet-body .yo .yo-list-staff {
+  gap: 6px;
+  max-height: calc(var(--yo-rows, 4) * 110px - 6px);
+  scroll-snap-type: y mandatory;
+}
+#sheet-body .yo .yo-staff {
+  height: 104px;
+  min-height: 104px;
+  scroll-snap-align: start;
+}
+#sheet-body .yo .yo-staff .yo-middle {
+  gap: 14px;
+  padding-block: 6px;
+}
+#sheet-body .yo .yo-staff .yo-person-words {
+  font-size: 17px;
+  line-height: 23px;
+}
+#sheet-body .yo .yo-staff .yo-person-words span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* As many whole rows as the page has room for. */
+@media (max-height: 899px) {
+  #sheet-body .yo .yo-list-staff {
+    --yo-rows: 3;
+  }
+}
+@media (max-height: 640px) {
+  #sheet-body .yo .yo-list-staff {
+    --yo-rows: 2;
+  }
+}

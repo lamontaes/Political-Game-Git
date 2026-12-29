@@ -933,6 +933,23 @@ function whoOf(core: CoreState, id: string, looks: Looks): Who {
 export interface PersonFace {
   bust: PersonBust;
 }
+/**
+ * The face of someone drawn but not yet recorded as a person (an applicant for a post where an
+ * out-of-town office sits), from the same identity they will be recorded with.
+ */
+export function faceOfIdentity(
+  core: CoreState,
+  identity: { id: string; birthDate: string; gender?: string },
+  place: string,
+): PersonFace | null {
+  const bust = bustOf(
+    core,
+    { ...whoOf(core, identity.id, identity), official: false },
+    place,
+  );
+  return bust ? { bust } : null;
+}
+
 /** The person as a bust, dressed as they would be in `place`; null for a child. */
 export function faceOf(
   core: CoreState,
