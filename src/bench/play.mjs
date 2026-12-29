@@ -115,7 +115,6 @@ import {
   lifeRows,
   nameLink,
   dotRows,
-  journalScreen,
   rosterTitle,
 } from "./ui/strips.mjs";
 import { savesScreen } from "./ui/saves-screen.mjs";
@@ -3927,14 +3926,13 @@ function lifeSentence(line, labels) {
     line.key === "work.out-for" ? line.named.toLowerCase() : line.named;
   return `${line.label}${joiner}${named}`;
 }
-/** The Journal's written opening for the player, or null where there is none to show. */
-async function journalOpening() {
-  const response = await fetch(
+/** Only a deliberate Journal visit may select an opening. */
+async function journalOpening(fromJournal) {
+  const { opening } = await api(
     `/api/journal/opening?id=${encodeURIComponent(me.id)}`,
+    fromJournal ? "POST" : "GET",
   );
-  const value = await response.json();
-  if (!response.ok) throw new Error(value.error);
-  return value.opening;
+  return opening;
 }
 /** The household as the faces You and My life show. */
 function kinOfMine() {
@@ -4291,11 +4289,13 @@ const sheets = {
     });
   },
   // My life: your own dated records, the same rows a person's card shows, by stretch of life.
-  async history() {
+  async history(fromJournal) {
+    const owner = me.id;
     const [records, opening] = await Promise.all([
       ownHistory(),
-      journalOpening(),
+      journalOpening(fromJournal),
     ]);
+    if (owner !== me?.id) return [];
     const labels = controls.who;
     const year = today().slice(0, 4);
     const lines = [...records]
@@ -4334,13 +4334,6 @@ const sheets = {
       onOpen: trace?.open,
       trace: trace?.node,
     });
-  },
-  async journal() {
-    const owner = me;
-    const { opening } = await post(
-      `/api/journal/opening?id=${encodeURIComponent(owner.id)}`,
-    );
-    return journalScreen(controls.journal, me === owner ? opening : null);
   },
   async handoff() {
     const people = [
@@ -5939,6 +5932,8 @@ const groups = {
 let jobApplied = null;
 /** The stretch of your life My life has open. */
 let lifeStretch = "all";
+// Keep Journal lit through My life filters and redraws without repeating the write.
+let journalLit = false;
 // A page opened from a button on another lights that one's rail icon.
 const railOf = { jobs: "money" };
 const groupOf = (tab) =>
@@ -5960,6 +5955,13 @@ async function openSheet(tab) {
   const calendarClosed = () => signal && (signal.aborted || !$("front").hidden);
   await controlsReady;
   if (calendarClosed()) return;
+  const fromJournal = tab === "journal";
+  if (fromJournal) {
+    tab = "history";
+    lifeStretch = "all";
+  }
+  journalLit =
+    fromJournal || (tab === "history" && openTab === "history" && journalLit);
   const fromRail = tab === "politics";
   if (fromRail)
     tab = (politicsLast.for === me?.id && politicsLast.tab) || "government";
@@ -5969,11 +5971,9 @@ async function openSheet(tab) {
   // The menu button lights and the frame and title show at the press; what goes in the page
   // loads after (CTO, Dec 29).
   const pressed = groupOf(tab);
+  const rail = journalLit ? "journal" : (railOf[pressed] ?? pressed);
   for (const b of document.querySelectorAll("[data-tab]"))
-    b.classList.toggle(
-      "active",
-      b.dataset.tab === (railOf[pressed] ?? pressed),
-    );
+    b.classList.toggle("active", b.dataset.tab === rail);
   $("sheet-title").textContent = controls.titles[pressed];
   if (!$("front").hidden) {
     // The title's own pages (Options, Patch notes) keep their centered panel.
@@ -6012,7 +6012,7 @@ async function openSheet(tab) {
     politics.holdsOffice ||
     politics.seats.some((s) => s.holder?.personId === me.id);
   for (const b of document.querySelectorAll("[data-tab]"))
-    b.classList.toggle("active", b.dataset.tab === (railOf[group] ?? group));
+    b.classList.toggle("active", b.dataset.tab === rail);
   $("sheet-title").textContent = controls.titles[group];
   // The tabs of the sheet's group that are the player's business today; a
   // group with one tab left (the Calendar outside dev mode) shows no tab row.
@@ -6063,7 +6063,9 @@ async function openSheet(tab) {
   try {
     body = await (tab === "parties" || tab === "issues"
       ? sheets[tab](politics)
-      : sheets[tab]());
+      : tab === "history"
+        ? sheets.history(fromJournal)
+        : sheets[tab]());
   } catch (error) {
     if (signal && obsolete()) return;
     throw error;
@@ -6083,7 +6085,6 @@ async function openSheet(tab) {
     character ||
       tab === "budgets" ||
       tab === "metrics" ||
-      tab === "journal" ||
       tab === "money" ||
       tab === "jobs" ||
       tab === "campaign" ||
@@ -6270,12 +6271,14 @@ void controlsReady.then(() => {
   );
   for (const b of document.querySelectorAll("[data-tab]"))
     b.addEventListener("click", () =>
-      groupOf(openTab) === b.dataset.tab && b.classList.contains("side-button")
+      (journalLit ? "journal" : groupOf(openTab)) === b.dataset.tab &&
+      b.classList.contains("side-button")
         ? closeSheet()
         : openSheet(b.dataset.tab),
     );
 });
 function closeSheet() {
+  journalLit = false;
   openTab = undefined;
   sheetBack = undefined;
   sheetBodyTab = undefined;
