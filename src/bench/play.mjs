@@ -757,6 +757,8 @@ let governmentBranch;
 const issueFilter = { level: ALL, force: ALL, subject: ALL };
 const partyView = { level: ALL };
 let guideQuery = "";
+// The word the Guide has open, by its key.
+let guideKey;
 // Each civic term and its one-line definition.
 let guideTerms = new Map();
 api("/api/guide?q=").then((rows) => {
@@ -769,9 +771,11 @@ api("/api/guide?q=").then((rows) => {
       onHover: (node, key) => showTip(node, key),
       onLeave: hideTipSoon,
       onClose: () => show("tip", false),
-      onOpen: (text) => {
+      // By its key, so a plural in a sentence opens the word's own entry.
+      onOpen: (key) => {
         show("tip", false);
-        guideQuery = text;
+        guideQuery = "";
+        guideKey = key;
         openSheet("guide");
       },
     },
@@ -824,23 +828,26 @@ function hideTipSoon() {
 $("tip").addEventListener("mouseleave", hideTipSoon);
 $("tip-learned").addEventListener("click", () => {
   if (!tipTerm) return;
-  learned.add(tipTerm.key);
+  learnTerm(tipTerm.key);
+  show("tip", false);
+});
+/** Marks a term learned: every underline of it, under any plural, goes at once. */
+function learnTerm(key) {
+  learned.add(key);
   try {
     localStorage.setItem(LEARNED_KEY, JSON.stringify([...learned]));
   } catch {
     // Without storage the underline returns next session.
   }
-  // Learned everywhere: every underline of the term, under any plural, goes at once.
   for (const node of document.querySelectorAll(
-    `[data-term-key="${tipTerm.key}"], .term`,
+    `[data-term-key="${key}"], .term`,
   ))
     if (
-      node.dataset.termKey === tipTerm.key ||
-      node.textContent.trim().toLowerCase() === tipTerm.key
+      node.dataset.termKey === key ||
+      node.textContent.trim().toLowerCase() === key
     )
       node.classList.remove("term");
-  show("tip", false);
-});
+}
 /** The Guide's reset: every term the player marked learned is underlined again. */
 function resetLearned() {
   learned.clear();
@@ -851,6 +858,38 @@ function resetLearned() {
   }
   for (const node of document.querySelectorAll("[data-term-key]"))
     node.classList.add("term");
+}
+/**
+ * Who holds, over the player's town, the office a Guide word names: the office's own title, or a
+ * chamber leader's post. Their own member where a body has several. Null when nobody does.
+ */
+function guideHolder(views, term) {
+  const name = term.toLowerCase();
+  const is = (text) => String(text ?? "").toLowerCase() === name;
+  for (const view of views)
+    for (const office of [...view.executive, ...view.legislative]) {
+      const leader = office.leaders?.find((l) => is(words(l.post)));
+      const member = leader
+        ? (office.members.find((m) => m.cardId === leader.cardId) ?? leader)
+        : is(office.title)
+          ? (office.members.find((m) => m.own) ?? office.members[0])
+          : null;
+      if (member)
+        return {
+          name: member.name,
+          face: member.face,
+          line: member.serviceStart
+            ? controls.guide.since
+                .replace("{office}", term)
+                .replace("{year}", member.serviceStart.slice(0, 4))
+            : term,
+          onOpen: () => {
+            closeSheet();
+            showPerson({ personId: member.cardId });
+          },
+        };
+    }
+  return null;
 }
 /**
  * A label shown on screen, underlined when the whole label is a Guide term
@@ -867,7 +906,8 @@ function termLabel(text) {
     onLeave: hideTipSoon,
     onOpen: () => {
       show("tip", false);
-      guideQuery = text;
+      guideQuery = "";
+      guideKey = guideTerms.get(key).key;
       openSheet("guide");
     },
   });
@@ -4862,18 +4902,37 @@ const sheets = {
   // two across, and the chosen term's article beside them; the search narrows
   // the cards as it is typed.
   async guide() {
-    const terms = await api(`/api/guide?q=${encodeURIComponent(guideQuery)}`);
+    const [terms, views] = await Promise.all([
+      api("/api/guide?q="),
+      Promise.all(
+        ["local", "state", "federal"].map((level) =>
+          api(
+            "/api/government/bodies?" +
+              new URLSearchParams({ id: me.id, level }),
+          ),
+        ),
+      ),
+    ]);
+    const room = views[0].legislative[0]?.picture ?? null;
     return guideScreen({
       terms,
-      query: guideQuery,
       labels: controls.guide,
+      query: guideQuery,
+      chosen: guideKey,
+      room,
+      place: me.placeName,
+      holder: (term) => guideHolder(views, term),
+      learned: (key) => learned.has(key),
+      onChoose: (key) => {
+        guideKey = key;
+      },
       onSearch: async (text) => {
         guideQuery = text;
         const found = await api(`/api/guide?q=${encodeURIComponent(text)}`);
         // A slower answer to an older query never replaces a newer one.
         return text === guideQuery ? found : null;
       },
-      onReset: resetLearned,
+      onLearned: learnTerm,
     });
   },
   /** The title's Patch notes (ui/patch-notes-screen.mjs), from the release file alone. */

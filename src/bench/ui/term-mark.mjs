@@ -131,9 +131,9 @@ function wordFor(text, key, isLearned, hooks) {
       event.stopPropagation();
       hooks.onClose?.();
     }
-    if (event.key === "Enter") hooks.onOpen(text);
+    if (event.key === "Enter") hooks.onOpen(key);
   });
-  word.addEventListener("click", () => hooks.onOpen(text));
+  word.addEventListener("click", () => hooks.onOpen(key));
   return word;
 }
 

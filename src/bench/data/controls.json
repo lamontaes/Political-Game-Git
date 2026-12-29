@@ -546,7 +546,7 @@
     "on": "On",
     "off": "Off",
     "display": "Display",
-    "interruptions": "Interruptions",
+    "interruptions": "Stop me for",
     "lessMotion": "Less motion",
     "dates": "Dates",
     "dateLong": "February 3",
@@ -1431,11 +1431,18 @@
   "guide": {
     "search": "Search",
     "none": "No term matches that.",
-    "resetLearned": "Underline learned terms again",
-    "title": "Words",
-    "whatItIs": "What it is",
-    "here": "Here",
-    "related": "Related"
+    "groups": {
+      "whos-who": "Who\u2019s who",
+      "chamber": "In the chamber",
+      "law": "Making a law",
+      "money": "Money",
+      "running": "Running for office",
+      "press": "The press"
+    },
+    "inPlace": "In {place}",
+    "seeAlso": "See also",
+    "gotIt": "Got it, stop underlining this",
+    "since": "{office} since {year}"
   },
   "budgetStrips": {
     "departments": "Departments",
