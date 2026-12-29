@@ -149,18 +149,22 @@ function seatActions(ctx) {
       series: item.series,
       line: item.line,
       question: item.question,
-      current: item.today?.value,
-      canRepeal: item.canRepeal,
+      onOff: item.onOff,
+      // With no law on the books a switch stands as allowed.
+      current: item.onOff ? (item.today?.value ?? 1) : item.today?.value,
+      canRepeal: item.onOff || item.canRepeal,
       cents: item.unit?.startsWith("minor") || Boolean(item.line),
       yearly: item.charge ? Number(item.charge.yearlyMinor) : null,
       display: (n) =>
         item.line
           ? moneyWords(n)
-          : item.question
-            ? n
-              ? ctx.controls.politics.yes
-              : ctx.controls.politics.no
-            : ctx.amount(n, item.unit),
+          : item.onOff
+            ? ctx.controls.billStart?.[n ? "allowed" : "notAllowed"]
+            : item.question
+              ? n
+                ? ctx.controls.politics.yes
+                : ctx.controls.politics.no
+              : ctx.amount(n, item.unit),
       label: cap(measureName(ctx, item)),
     };
     return draftCard({
@@ -192,8 +196,12 @@ function seatActions(ctx) {
       today: String(ctx.today()).slice(0, 10),
       words: {
         ...(ctx.controls.writing ?? {}),
-        yes: ctx.controls.politics.yes,
-        no: ctx.controls.politics.no,
+        yes: item.onOff
+          ? ctx.controls.billStart?.allowed
+          : ctx.controls.politics.yes,
+        no: item.onOff
+          ? ctx.controls.billStart?.notAllowed
+          : ctx.controls.politics.no,
         newAmount: ctx.controls.bill.newAmount,
         none: ctx.controls.bill.none,
         dateNeeded: seat.riseDateNeeded,
@@ -281,10 +289,14 @@ export async function seatBillStart(
     bodyOfficeId: body.officeId,
     onBody,
     groups,
-    jurisdiction: (body.government || body.title).replace(
-      /^(City|Town|Village|Borough|Township) of /,
-      "",
-    ),
+    // "Current law in Fort Oglethorpe", never "in City of Fort Oglethorpe".
+    jurisdiction:
+      body.level === "federal"
+        ? (ctx.controls.billStart?.unitedStates ?? "")
+        : (body.government || body.title).replace(
+            /^(City|Town|Village|Borough|Township|State|Commonwealth) of /,
+            "",
+          ),
     bodyWord: ctx.controls.billStart?.bodyWords?.[body.kind] ?? body.title,
     seatsCount: body.seats ?? body.members?.length ?? 0,
     cloture: body.cloture ?? 0,

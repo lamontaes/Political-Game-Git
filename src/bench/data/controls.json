@@ -2462,6 +2462,7 @@
     "localSay": "Towns deciding {name} for themselves",
     "allowed": "Allowed",
     "notAllowed": "Not allowed",
+    "unitedStates": "the United States",
     "bodyWords": {
       "council": "council",
       "county-board": "board",
@@ -2497,6 +2498,9 @@
     "takeOut": "Take it out",
     "votes": "The votes",
     "toPass": "To pass",
+    "yesSoFar": "Yes so far",
+    "noSoFar": "No so far",
+    "haventSaid": "Haven't said",
     "byYear": "{value} by {year}",
     "noChange": ""
   }

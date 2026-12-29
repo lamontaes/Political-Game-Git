@@ -3802,64 +3802,12 @@ body:not(.dev) .dev-only {
 /* Writing a bill (ui/draft-card.mjs): the pick list of subjects beside the
    chosen subject's page. Its look is the roster screen's; these are only the
    term's own line. */
-.draft-today {
-  font: 600 var(--t-h3) var(--ui);
-}
-.draft-entry {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 12px;
-}
-.draft-entry .number-box {
-  width: 140px;
-}
-/* The amount is a field the player types in: it shows its box at rest, as
-   the creator's fields do. */
-.draft-entry .number-box {
-  border-color: rgba(242, 237, 228, 0.28);
-  background-color: rgba(8, 8, 9, 0.45);
-}
-.draft-entry .draft-unit {
-  font: 600 var(--t-read) var(--ui);
-  color: var(--cream);
-}
 /* A phase-in's estimate: each step beside the others, a rule between. */
 .bill-step + .bill-step {
   margin-top: 12px;
   padding-top: 12px;
   border-top: 1px solid rgba(242, 237, 228, 0.18);
 }
-/* A phase-in's rows: the amount with its unit, then when it takes effect. */
-.draft-step {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px 12px;
-  margin-bottom: 4px;
-}
-/* A phase-in by a percent a year: the percent, the years and the first day, a row each. */
-.draft-rise {
-  margin-bottom: 8px;
-}
-.draft-rise-row {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px 12px;
-  margin-bottom: 4px;
-}
-.draft-when {
-  color: var(--text-2);
-  font: var(--t-label) var(--ui);
-}
-/* A subject this body may not write a bill about: listed, and dimmed. */
-.draft-note {
-  margin: 0 0 12px;
-  color: var(--text-2);
-  font: var(--t-label) var(--ui);
-}
-
 /* Today's amount beside the new one on the bill paper's estimate card. */
 .bill-compare {
   display: flex;
@@ -7747,6 +7695,7 @@ body.color-blind .meeting-member.vote-abstain {
   margin-top: 14px;
 }
 .draft-card {
+  position: relative;
   display: grid;
   height: 100%;
   grid-template-columns: minmax(0, 800fr) minmax(0, 444fr);
@@ -7800,20 +7749,21 @@ body.color-blind .meeting-member.vote-abstain {
 .draft-card .draft-raise-line {
   padding-left: 26px;
 }
-.draft-card .draft-out {
-  margin-left: 14px;
+#sheet-body .draft-card .draft-out {
+  margin-left: 18px;
 }
 #sheet-body .draft-card :is(.draft-lit, .draft-date .date-trigger) {
   display: inline;
   min-width: 0;
   min-height: 0;
   margin: 0;
-  padding: 0 4px;
+  padding: 0 1px;
   border: 0;
-  border-bottom: 2px solid var(--brass);
   border-radius: 0;
   background: none;
   box-shadow: none;
+  text-decoration: underline 2px var(--brass);
+  text-underline-offset: 6px;
   color: var(--gold);
   font: inherit;
   cursor: pointer;
@@ -7824,8 +7774,16 @@ body.color-blind .meeting-member.vote-abstain {
   background: var(--pick-on);
   color: var(--pick-ink);
 }
+/* The open calendar stands over the paper, never clipped inside it. */
 .draft-card .draft-date {
+  position: static;
   display: inline-block;
+}
+.draft-card .draft-date .date-plate {
+  top: 56px;
+  bottom: 56px;
+  left: 40px;
+  overflow-y: auto;
 }
 .draft-card .draft-type {
   width: 6em;
@@ -7873,12 +7831,25 @@ body.color-blind .meeting-member.vote-abstain {
 .draft-card .writing-members {
   grid-area: 3/1/4/-1;
   display: flex;
-  flex-wrap: wrap;
-  align-content: start;
-  gap: 8px 18px;
+  align-items: flex-start;
+  gap: 8px 14px;
 }
 .draft-card .writing-tally {
-  flex: 0 0 170px;
+  flex: 0 0 190px;
+}
+/* Counts alone run across the strip. */
+.draft-card .writing-counts .writing-tally {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  column-gap: 40px;
+}
+.draft-card .writing-counts .writing-heading {
+  flex-basis: 100%;
+}
+.draft-card .writing-counts .writing-figure {
+  min-width: 190px;
 }
 .draft-card .writing-heading {
   font: 600 23px/1.14 var(--ui);
@@ -7906,7 +7877,8 @@ body.color-blind .meeting-member.vote-abstain {
   align-items: center;
   text-align: center;
   gap: 4px;
-  width: 112px;
+  flex: 0 1 112px;
+  min-width: 0;
 }
 .draft-card .writing-person strong {
   display: block;
@@ -7964,14 +7936,13 @@ body.color-blind .meeting-member.vote-abstain {
     gap: 4px 16px;
   }
   .draft-card .writing-author .signature svg {
-    height: 18px;
+    height: 26px;
   }
   .draft-card .writing-person .headshot {
     width: 28px;
     height: 28px;
   }
   .draft-card .writing-person {
-    width: 108px;
     font-size: 14px;
     gap: 0;
   }

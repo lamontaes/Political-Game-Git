@@ -18,7 +18,7 @@ const addMonths = (iso, months) => {
 
 /**
  * `item`: the law being written on: { value, label, current, cents, series, line,
- * question, yearly, canRepeal, display }; `current` is what is in force in the
+ * question, onOff, yearly, canRepeal, display }; `current` is what is in force in the
  * record's own units (cents where `cents`), `yearly` a fee's yearly take in cents.
  * `preview(value)` returns the bill's words for a value. `onFile(typed, steps)` files
  * it: `typed` and each step's `amount` are in the units the player reads.
@@ -42,11 +42,14 @@ export function draftCard({
   const box = (className, ...children) =>
     el("section", { className }, ...children);
   const scale = item.cents ? 100 : 1;
-  const round = (n) => (item.cents ? Math.round(n) : Math.round(n * 100) / 100);
+  // Cents are whole; a rate keeps the four places the engine keeps.
+  const round = (n) =>
+    item.cents ? Math.round(n) : Math.round(n * 10_000) / 10_000;
+  const chosen = Boolean(item.question || item.onOff);
   // A fee's record holds a percent of today's fee; the player reads the change to it.
   const fee = item.yearly != null;
   const base = item.current ?? 0;
-  const phases = Boolean(item.series) && !body.byRequest;
+  const phases = Boolean(item.series) && !item.onOff && !body.byRequest;
 
   let value = base;
   let steps = [];
@@ -203,7 +206,7 @@ export function draftCard({
       end() === item.current && !steps.length ? before : worth(end());
     estimate.replaceChildren(
       text("h3", "writing-heading", bill.estimate),
-      figure(bill.before, before, "draft-today"),
+      figure(bill.before, before),
       figure(
         bill.afterLaw,
         year
@@ -218,8 +221,8 @@ export function draftCard({
     const title = copy?.title;
     const parts = [];
     if (title) parts.push(text("p", "writing-purpose", title));
-    if (item.question) {
-      parts.push(text("p", "", copy?.section ?? ""));
+    if (chosen) {
+      parts.push(el("p", {}, ...opening(copy?.section ?? "")));
     } else if (steps.length) {
       parts.push(el("p", {}, ...opening((copy?.left ?? "").trimEnd())));
       steps.forEach((step, i) => {
@@ -268,8 +271,8 @@ export function draftCard({
         parts.push(line);
       });
     } else {
-      // A fee nobody has changed yet asks how much, never "raised by 0 percent".
-      const blank = fee && value === base;
+      // Nothing changed yet asks how much, never "raised from $5 to $5".
+      const blank = inForce() && value === base;
       const [number, unit] = blank
         ? [words.howMuch, ""]
         : parted(copy?.token ?? item.display(value));
@@ -281,14 +284,19 @@ export function draftCard({
           value = read(typed);
         },
       );
+      // A budget line's section has no amount to light, so the amount follows it.
       parts.push(
-        el(
-          "p",
-          {},
-          ...opening(copy?.left ?? ""),
-          amount,
-          unit + (copy?.right ?? ""),
-        ),
+        ...(copy?.token || !copy?.section
+          ? [
+              el(
+                "p",
+                {},
+                ...opening(copy?.left ?? ""),
+                amount,
+                unit + (copy?.right ?? ""),
+              ),
+            ]
+          : [el("p", {}, ...opening(copy.section)), el("p", {}, amount, unit)]),
       );
     }
     if (!steps.length && copy?.effective)
@@ -303,7 +311,7 @@ export function draftCard({
     return b;
   };
   const drawControls = () => {
-    if (item.question) {
+    if (chosen) {
       controls.replaceChildren(
         ...[
           [1, words.yes],
@@ -449,41 +457,59 @@ export function draftCard({
   const paper = box("writing-paper", clause, controls);
 
   const seats = body.seats ?? body.members.length;
+  // A chamber too big for one row of faces reads as counts: no bill is filed
+  // yet, so nobody has told the player anything about it.
+  const others = body.members.filter((m) => !m.you).length;
+  const many = body.members.length > 9;
   const tally = el(
     "div",
     { className: "writing-tally" },
     text("h3", "writing-heading", words.votes),
     figure(words.toPass, String(Math.floor(seats / 2) + 1)),
+    ...(many
+      ? [
+          figure(words.yesSoFar, "0"),
+          figure(words.noSoFar, "0"),
+          figure(words.haventSaid, String(others)),
+        ]
+      : []),
   );
-  const rows = body.members.map((m) =>
-    el(
-      "div",
-      { className: "writing-person" },
-      el(
-        "div",
-        {},
-        text("strong", "", m.name),
-        text(
-          "span",
-          m.you ? "" : "draft-silent",
-          m.you ? words.you : words.silent,
+  const rows = many
+    ? []
+    : body.members.map((m) =>
+        el(
+          "div",
+          { className: "writing-person" },
+          el(
+            "div",
+            {},
+            text("strong", "", m.name),
+            text(
+              "span",
+              m.you ? "" : "draft-silent",
+              m.you ? words.you : words.silent,
+            ),
+          ),
         ),
-      ),
-    ),
+      );
+  const members = box(
+    many ? "writing-members writing-counts" : "writing-members",
+    tally,
+    ...rows,
   );
-  const members = box("writing-members", tally, ...rows);
-  roster?.()
-    .then((view) => {
-      if (!view) return;
-      const byId = new Map(view.members.map((m) => [m.cardId, m]));
-      body.members.forEach((m, i) => {
-        const record = byId.get(m.key);
-        if (record?.face) rows[i].prepend(face(record.face));
+  if (rows.length)
+    roster?.()
+      .then((view) => {
+        if (!view) return;
+        const byId = new Map(view.members.map((m) => [m.cardId, m]));
+        body.members.forEach((m, i) => {
+          const record = byId.get(m.key);
+          if (record?.face) rows[i].prepend(face(record.face));
+        });
+      })
+      .catch(() => {
+        /* Keep the seat roster if the optional portraits are unavailable. */
       });
-    })
-    .catch(() => {
-      /* Keep the seat roster if the optional portraits are unavailable. */
-    });
 
   draw();
   return el(
