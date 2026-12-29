@@ -410,7 +410,9 @@ export function recordOpeningStory(
       news: true,
       facts,
     },
-    pendingListener(core, playerId, story.president.id),
+    pendingListener(core, playerId, story.president.id)
+      ? witnessIds
+      : undefined,
     true,
   );
   return story;

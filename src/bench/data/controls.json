@@ -167,7 +167,7 @@
     "dollars": "dollars"
   },
   "venues": {
-    "rally-courthouse-square": "Courthouse square",
+    "rally-courthouse-square": "Rally courthouse square",
     "rally-downtown-plaza": "Downtown plaza",
     "rally-county-fairground": "County fairground",
     "school-gym-town-hall": "School gym",
@@ -176,7 +176,11 @@
     "rally-airport-hangar": "Airport hangar",
     "city-hall-steps-event": "City hall steps",
     "lodge-hall": "Lodge hall",
-    "church-supper-hall": "Church hall"
+    "church-supper-hall": "Church hall",
+    "rally-town-square": "Rally town square",
+    "rally-high-school-gym": "Rally high school gym",
+    "courthouse-steps": "Courthouse steps",
+    "courthouse-square": "Courthouse square"
   },
   "loading": {},
   "worldSettings": {

@@ -23,6 +23,7 @@ import {
 import {
   CAMPAIGNS_MODULE_ID,
   campaignFor,
+  type CauseRow,
   doorsKnockedOf,
 } from "../../../src/core2/modules/campaigns";
 import { interviewsFor } from "../../../src/core2/modules/press";
@@ -239,14 +240,35 @@ function play(
     (c) => c.filing.id === filing.id,
   )!;
   expect(after.campaign.doors, where).toBe(taken.doorsKnocked);
-  // Where the race stands says how many voters the doors reached, in the engine's words.
-  const saidReached = Number(
-    /(\d+) voters/.exec(after.standing[0] ?? "")?.[1] ?? Number.NaN,
-  );
-  expect(
-    saidReached,
-    `the voters reached, in the standing "${after.standing[0]}": ${where}`,
-  ).toBeGreaterThanOrEqual(taken.reached);
+  // This race has just opened for the player. Count everyone reached since
+  // filing, including people who heard from a neighbor. Several records for
+  // one voter move that voter by their net change in warmth.
+  const records = api
+    .moduleState(CAMPAIGNS_MODULE_ID)
+    .table("causes")
+    .rows() as unknown as readonly CauseRow[];
+  const changes = new Map<string, number>();
+  for (const row of records) {
+    if (
+      row.candidateId !== personId ||
+      row.date < (filing.announcedOn ?? filing.filedOn)
+    )
+      continue;
+    changes.set(
+      row.voterId,
+      (changes.get(row.voterId) ?? 0) + (row.warmthAfter - row.warmthBefore),
+    );
+  }
+  const net = [...changes.values()];
+  const mine = after.causes.filter((who) => who.you);
+  expect(mine, where).toHaveLength(1);
+  expect(mine[0], where).toMatchObject({
+    filingId: filing.id,
+    candidateId: personId,
+    reached: changes.size,
+    warmer: net.filter((delta) => delta > 0).length,
+    cooler: net.filter((delta) => delta < 0).length,
+  });
 
   // An interview asked of an outlet that covers the race writes the engine's own interview row.
   const interview = view.outings.find((c) => c.outing === "interview")!;
@@ -280,10 +302,26 @@ function play(
       .outings.find((c) => c.outing === name)!;
   for (let day = 0; !eventControl().available; day++) {
     if (day > 400) throw new Error(`the campaign days never ran dry: ${where}`);
+    // The phone button places one call at the player's current minute.
+    // Use 10 AM for the calling session in this engine-level test.
+    const minute = 10 * 60;
     const calls = campaignDay(core, personId, {
       filingId: filing.id,
       kind: "raise-money",
+      oneCall: true,
+      minute,
     });
+    expect(calls.calls.length, where).toBeLessThanOrEqual(1);
+    if (calls.calls.length)
+      expect(
+        campaignFor(api, filing.id).callHistory?.at(-1),
+        where,
+      ).toMatchObject({
+        personId: calls.calls[0].personId,
+        givenMinor: calls.raisedMinor,
+        single: true,
+        minute,
+      });
     if (eventControl().available) break;
     if (!outing("doors").available) break;
     const knocked = doorCauseIds(api, personId);

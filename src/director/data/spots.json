@@ -16,6 +16,50 @@
   },
   "spots": [
     {
+      "key": "home-child-97",
+      "on": "after-address",
+      "where": "home",
+      "page": "O337",
+      "part": "O337:97#c5a1bd65",
+      "is": ["them.lives-with"],
+      "when": ["talk.just-ended", "them.seven-to-twelve", "them.saw-address", "you.saw-address"],
+      "leaveOut": ["O337:104#a6dc965d", "O337:108#14397c0b", "O337:116#2070bcf8", "O337:125#1895832e"]
+    },
+    {
+      "key": "home-after-51",
+      "on": "after-address",
+      "where": "home",
+      "page": "O357",
+      "part": "O357:51#88b35247",
+      "line": "page",
+      "is": ["them.lives-with"],
+      "when": [
+        "talk.just-ended",
+        "them.grown",
+        "them.lives-with",
+        "them.saw-address",
+        "!you.saw-address"
+      ],
+      "leaveOut": ["O357:68#81bc2d7a", "O357:75#ad4570a0"]
+    },
+    {
+      "key": "home-after-498",
+      "on": "after-address",
+      "where": "home",
+      "page": "O357",
+      "part": "O357:498#d271d0a1",
+      "line": "page",
+      "is": ["them.lives-with"],
+      "when": [
+        "talk.just-ended",
+        "them.grown",
+        "them.lives-with",
+        "them.saw-address",
+        "you.saw-address"
+      ],
+      "leaveOut": []
+    },
+    {
       "key": "candidate-asks-resident",
       "on": "endorsement-ask",
       "where": "home",
@@ -102,7 +146,7 @@
       "page": "A002",
       "part": "A002:216#46436e27",
       "is": ["jobs.new-coworker"],
-      "when": ["!talk.know-each-other", "jobs.greets-first"],
+      "when": ["jobs.first-introduction", "jobs.greets-first"],
       "line": "page"
     },
     {
@@ -112,7 +156,7 @@
       "page": "A002",
       "part": "A002:252#8b39fba0",
       "is": ["jobs.new-coworker"],
-      "when": ["!talk.know-each-other", "!jobs.greets-first"],
+      "when": ["jobs.first-introduction", "!jobs.greets-first"],
       "line": "page"
     },
     {

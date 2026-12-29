@@ -11,6 +11,8 @@ import type { CoreState } from "../../../core2/types";
 import { workSpansOnDateV1 } from "../../../core2/work-spans-v1";
 import { isOnShift } from "../../shift";
 import { speakerVoice } from "../../speaker-voice";
+import { sharedHoursBetween } from "../../../core2/closeness";
+import { relationFacts } from "../../relation-facts";
 import { jobSpeaker, talksWith } from "../../talks";
 import type { PageMoment, ReaderGroup } from "../page-world";
 
@@ -160,6 +162,26 @@ export const jobs: ReaderGroup = {
     },
     "jobs.awaiting-owner": (moment) => listing(moment)?.applied,
     "jobs.new-coworker": firstTogether,
+    // Hiring introduces the whole staff in the records before the first
+    // shift. Only this hire's own introduction can stand in for a stranger.
+    "jobs.first-introduction": ({ core, playerId, themId, recordId }) => {
+      if (!themId || !recordId) return false;
+      const tie = relationFacts(core, playerId, themId);
+      if (!tie.acquainted) return true;
+      if (tie.kin || tie.partners || sharedHoursBetween(core, playerId, themId))
+        return false;
+      const met = core.knowledgeByPerson
+        .get(playerId)
+        ?.get(`person:${themId}:met`);
+      const other = core.knowledgeByPerson
+        .get(themId)
+        ?.get(`person:${playerId}:met`);
+      return (
+        !!met &&
+        met.sourceId === `job-change:${met.learnedAt}:${recordId}:hire` &&
+        other?.sourceId === met.sourceId
+      );
+    },
     "jobs.greets-first": ({ core, playerId, themId, recordId }) => {
       if (!themId || !recordId) return;
       const prior = jobSpeaker(core, playerId, recordId, "A002:218");

@@ -7128,7 +7128,10 @@ async function openCreator() {
   markLookButtons();
   frontPanel("cr-screen");
 }
-$("new-life").addEventListener("click", () => frontPanel("front-new"));
+$("new-life").addEventListener("click", () => {
+  $("front-status").textContent = "";
+  frontPanel("front-new");
+});
 $("new-advanced").addEventListener("click", () => {
   drawWorldRows();
   frontPanel("front-advanced");

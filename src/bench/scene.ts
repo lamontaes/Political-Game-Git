@@ -978,7 +978,10 @@ export function benchScene(
               job?.occupationClassification === "trade:machinist" &&
               place === "factory-floor"
             ? drawing("Machine-Shop")
-            : backdropFor(core, place, minute, personId);
+            : employer === "enterprise:building-services" &&
+                !officeWorkplace(core, personId)
+              ? drawing("Peck-Services")
+              : backdropFor(core, place, minute, personId);
   const { people, more } = peopleHere(
     core,
     backdrop.file,

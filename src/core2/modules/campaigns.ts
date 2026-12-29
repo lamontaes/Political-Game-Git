@@ -376,6 +376,8 @@ export type CampaignAct = (typeof CAMPAIGN_ACTS)[number];
 
 /** Why one person's view of one candidate changed, once. */
 export interface CauseRow {
+  /** A named resident explicitly preferred a rival at this knock. No entry for a silent door. */
+  readonly doorRivalId?: string;
   readonly id: string;
   readonly voterId: string;
   readonly candidateId: string;
@@ -1128,7 +1130,27 @@ function answerAtDoor(
   const choice = doorChoiceOf(api, voterId, campaign.contestId, visit);
   const yes =
     choice === undefined ? warmth > 0 : choice === campaign.candidateId;
-  if (!yes) return;
+  if (!yes) {
+    // Keep only the player's own spoken refusal at this visit. Null can
+    // mean ineligible, an empty field, a tie or opposition to a lone runner.
+    // None of those tells us a person named somebody else.
+    if (
+      choice &&
+      causeId &&
+      canvasserId === campaign.candidateId &&
+      canvasserId === (api.state as CoreState).playerId
+    ) {
+      const row = table(api, "causes").get(causeId) as unknown as
+        CauseRow | undefined;
+      if (
+        row?.act === "door" &&
+        row.voterId === voterId &&
+        row.actorId === canvasserId
+      )
+        keepCause(api, { ...row, doorRivalId: choice });
+    }
+    return;
+  }
   // A new word replaces an earlier one to a rival in the same contest.
   for (const earlier of pledgesOf(api, voterId))
     if (

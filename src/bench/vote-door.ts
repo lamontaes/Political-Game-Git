@@ -33,13 +33,10 @@ export function voteDoor(
 ) {
   const api = coreAPI(core);
   const pledge = pledgeOf(api, themId, playerId, contestId);
-  if (
-    !pledge ||
-    pledge.date !== core.date ||
-    pledge.causeId !== recordId ||
-    pledge.canvasserId !== playerId
-  )
-    return;
+  const yes =
+    pledge?.date === core.date &&
+    pledge.causeId === recordId &&
+    pledge.canvasserId === playerId;
   const contest = contestOf(api, contestId);
   const filing = filingsOfPerson(api, playerId).find(
     (f) => f.contestId === contestId,
@@ -54,7 +51,8 @@ export function voteDoor(
     !other?.alive
   )
     return;
-  const previous = !first && !!pledge.firstDate && pledge.firstDate < core.date;
+  const previous =
+    !first && yes && !!pledge.firstDate && pledge.firstDate < core.date;
   if (!first && !previous) return;
   const cause = api
     .moduleState(CAMPAIGNS_MODULE_ID)
@@ -68,6 +66,12 @@ export function voteDoor(
     cause.act !== "door"
   )
     return;
+  // Use the answer at the knock, never a fresh ranking when the player taps.
+  const rival =
+    cause.doorRivalId && cause.doorRivalId !== playerId
+      ? core.people.get(cause.doorRivalId)
+      : undefined;
+  if (!yes && !rival) return;
   const warmer = cause.warmthAfter > cause.warmthBefore;
   // H117 D1 requires ordinary mood. Otherwise let the player begin with
   // the writer's own question instead of assigning a mood to the resident.
@@ -144,7 +148,15 @@ export function voteDoor(
           done: true,
           said: {
             lines: [
-              ...lines("H117", warmer ? 338 : 332).lines,
+              ...(yes
+                ? lines("H117", warmer ? 338 : 332).lines
+                : lines("H117", 396).lines.map((line) => ({
+                    ...line,
+                    text: line.text.replace(
+                      "[the other candidate]",
+                      () => rival!.givenName + " " + rival!.familyName,
+                    ),
+                  }))),
               ...lines("H117", 673).lines,
             ],
             keeps: [],

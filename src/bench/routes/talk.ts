@@ -1,3 +1,4 @@
+import { afterAddress, answerMissed, isMissed } from "../missed-address";
 import { noteTalk, talkStart } from "../../director/talks";
 import { answerJobOfferAs } from "../openings";
 import { writtenScene } from "../../director/written-scene";
@@ -122,6 +123,10 @@ export const talkRoutes: readonly Route[] = [
         if (opened) state.conversation = opened;
         send(200, talkView(opened) ?? null);
       };
+      if (on === "after-address") {
+        send(200, null);
+        return;
+      }
       if (on !== "tap") return page();
       if (state.director) {
         const at = togetherNow(requireCore(), me);
@@ -156,6 +161,14 @@ export const talkRoutes: readonly Route[] = [
               room,
             )
           : undefined;
+      if (!home) {
+        const missed = afterAddress(requireCore(), me, other, room);
+        if (missed && missed !== true) {
+          state.conversation = missed;
+          send(200, talkView(missed));
+          return;
+        }
+      }
       if (!home) return page();
       state.talkStart = talkStart(requireCore(), me, other, {
         date: requireCore().date,
@@ -175,6 +188,15 @@ export const talkRoutes: readonly Route[] = [
       if (!state.conversation) throw new Error("No conversation is open.");
       try {
         const key = url.searchParams.get("key") ?? "";
+        if (isMissed(state.conversation)) {
+          state.conversation = answerMissed(
+            requireCore(),
+            state.conversation,
+            key,
+          );
+          send(200, talkView(state.conversation));
+          return;
+        }
         if (isPage(state.conversation)) {
           const { now, moment } = state.conversation.page;
           const join =
@@ -225,14 +247,16 @@ export const talkRoutes: readonly Route[] = [
       request.method === "POST" && url.pathname === "/api/talk/silent",
     run: async ({ send }) => {
       if (!state.conversation) throw new Error("No conversation is open.");
-      state.conversation = isPage(state.conversation)
-        ? answerPage(requireCore(), state.conversation, null)
-        : homeReply(
-            requireCore(),
-            state.director?.ledger.opening,
-            state.conversation,
-            null,
-          );
+      state.conversation = isMissed(state.conversation)
+        ? answerMissed(requireCore(), state.conversation, null)
+        : isPage(state.conversation)
+          ? answerPage(requireCore(), state.conversation, null)
+          : homeReply(
+              requireCore(),
+              state.director?.ledger.opening,
+              state.conversation,
+              null,
+            );
       send(200, talkView(state.conversation));
       return;
     },

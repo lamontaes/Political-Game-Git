@@ -1,3 +1,4 @@
+import { nextShift, rememberShift, usedShift } from "./next-shift";
 import firstShiftOwner from "../../../data/english/exchanges/A002-owner.json" with { type: "json" };
 /**
  * Opens a writer's page. The spots are rows (src/director/data/spots.json): which page,
@@ -50,6 +51,7 @@ import { heardSpeech, progress } from "./world/speech";
 import { pageWorld, type PageMoment } from "./page-world";
 
 export type SpotStart =
+  | "after-address"
   | "tap"
   | "party"
   | "ask"
@@ -309,6 +311,24 @@ export function pageAt(
       moment = { ...moment, recordId: job };
   }
   const world = pageWorld(moment);
+  if (on === "tap" && moment.recordId && moment.themId && moment.at.roomId) {
+    const follow: SpotRow = {
+      key: "shared-shift-return",
+      on,
+      where: "our-work",
+      page: "A002",
+      part: "next-shift",
+      when: [],
+    };
+    if (isAt(follow, moment, world)) {
+      const voice = speakerVoice(moment.core, moment.themId);
+      const talk = nextShift(moment, voice);
+      if (talk) {
+        const view = viewTalk(talk, pageOf(follow.page).meanings, world);
+        if (view) return { spot: follow, moment, world, voice, talk, view };
+      }
+    }
+  }
   const here = SPOTS.filter(
     (spot) => spot.on === on && isAt(spot, moment, world),
   );
@@ -379,6 +399,7 @@ export function openPage(
   const { playerId, themId, at } = moment;
   const start = talkStart(core, playerId, themId!, at);
   keepVoice(core, themId!);
+  if (spot.key === "shared-shift-return") usedShift(moment);
   for (const line of view.opens.lines.filter(isTheirs)) {
     const ref = `${spot.page}:${line.at}`;
     keepHeard(core, playerId, themId!, ref);
@@ -429,12 +450,25 @@ export function answerPage(
   const over = { ...talk, choices: [], page: { code, moment, start, met } };
   // With nothing written for a silence, nothing is said and the talk is over.
   const answer = answerTo(now, pick?.at ?? null);
+  if (code === "A002" && now.spot.key !== "shared-shift-return")
+    rememberShift(
+      moment,
+      now.spot.key,
+      now.voice,
+      pick ? String(pick.at) : "silent",
+    );
   if (!answer) return over;
   if (now.spot.on === "party")
     for (const kept of answer.keeps)
       keepHeard(core, talk.playerId, talk.otherId, `${code}:${kept}`);
   if (met && !talk.page.met) meet(core, talk.playerId, start);
-  if (pick && met && moment.recordId && (code === "A001" || code === "A002"))
+  if (
+    pick &&
+    met &&
+    moment.recordId &&
+    now.spot.key !== "shared-shift-return" &&
+    (code === "A001" || code === "A002")
+  )
     keepWorkReply(
       core,
       talk.playerId,

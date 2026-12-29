@@ -1,3 +1,4 @@
+import { afterAddress } from "./missed-address";
 import { offeredDoor } from "./petition-visit";
 // The play server's shared state and the few helpers the route files call, in the one module both handler.ts
 // and src/bench/routes/ import (a route file never imports handler.ts). Moved by scripts/screens/split-routes.mjs.
@@ -255,13 +256,20 @@ export function withTalkable<Scene extends Pick<BenchScene, "people">>(
             !state.player?.packet &&
             !state.outing &&
             !state.visit &&
-            !!homeTalk(
+            (afterAddress(
               current,
-              director.ledger.opening,
               id,
               otherId,
               roomIds(current, id, state.player?.packet, at.minuteOfDay),
-            )),
+              true,
+            ) === true ||
+              !!homeTalk(
+                current,
+                director.ledger.opening,
+                id,
+                otherId,
+                roomIds(current, id, state.player?.packet, at.minuteOfDay),
+              ))),
       };
     }),
   };

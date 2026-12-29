@@ -96,7 +96,7 @@ import {
 } from "../electorate-registration";
 import { departureRateFor, withinCountyRateFor } from "./moves";
 import { dwellingMovedIn } from "./housing";
-import { breakElectionTie } from "../election-ties";
+import { breakElectionTie, type TieRow } from "../election-ties";
 import { ageOnElection, turnoutWeb } from "../turnout-web";
 import {
   openingVoterCarry,
@@ -3468,9 +3468,11 @@ export function secondElection(
     .moduleState(ELECTIONS_MODULE_ID)
     .table("contests")
     .put(next as unknown as ModuleRow);
-  for (const f of ballot(api, contest.id).filter((f) =>
-    tied.includes(f.personId),
-  ))
+  // In a pooled race the finalists can have filed for different seats.
+  const field = atLargeGroup(api, contest).flatMap((seat) =>
+    ballot(api, seat.id),
+  );
+  for (const f of field.filter((f) => tied.includes(f.personId)))
     api
       .moduleState(ELECTIONS_MODULE_ID)
       .table("filings")
@@ -4171,13 +4173,13 @@ function parseTally(raw: unknown): Record<string, number> {
  * stays with its holder or vacant until the next contest; a tie at the last
  * place goes to the place's tie law (`breakElectionTie`), as a single seat's.
  */
-function atLargeWinner(
+function atLargeDecision(
   api: CoreAPI,
   group: readonly ContestRow[],
   contest: ContestRow,
   ranked: readonly (readonly [string, number])[],
   electorate?: number,
-): string | null {
+): { winner: string | null; cutoffWinner: string | null } {
   const seats = group.length;
   const { top, straddled } = atLargeCut(ranked, seats);
   const assigned = new Map<string, string>();
@@ -4196,14 +4198,23 @@ function atLargeWinner(
       const next = rest.shift();
       if (next) assigned.set(row.id, next);
     }
-  const seated = assigned.get(contest.id);
-  if (seated) return seated;
-  // The last seat is the one nobody was assigned: the same tie law as a
-  // single seat's decides it (a second election, a lot or the body).
-  const lastSeat = group.filter((row) => !assigned.has(row.id))[0];
-  return straddled.length && lastSeat?.id === contest.id
-    ? breakElectionTie(api, contest, straddled, secondElection, electorate)
-    : null;
+  const seated = assigned.get(contest.id) ?? null;
+  if (!straddled.length) return { winner: seated, cutoffWinner: null };
+  // Every seat publishes its result as soon as it is counted. Settle the
+  // cutoff once under the unassigned seat's law, even if it is counted last.
+  // A recorded null is a pending second election, never a reason to retry.
+  const lastSeat = group.find((row) => !assigned.has(row.id))!;
+  const tie = api
+    .moduleState(ELECTIONS_MODULE_ID)
+    .table("ties")
+    .get(`tie:${lastSeat.id}`) as unknown as TieRow | undefined;
+  const cutoffWinner = tie
+    ? tie.winnerId
+    : breakElectionTie(api, lastSeat, straddled, secondElection, electorate);
+  return {
+    winner: lastSeat.id === contest.id ? cutoffWinner : seated,
+    cutoffWinner,
+  };
 }
 
 /** Count a contest: named ballots, then the wider electorate's groups. */
@@ -4586,6 +4597,7 @@ export function holdElection(api: CoreAPI, contestId: string): ResultRow {
       )
     : null;
   const takesOffice = termStartsOn(api, contest);
+  let cutoffWinner: string | null = null;
   const result = keepCount(api, {
     id: contestId,
     date,
@@ -4607,28 +4619,39 @@ export function holdElection(api: CoreAPI, contestId: string): ResultRow {
     // the office; one name on the ballot wins unopposed, whatever the
     // turnout; no one wins on no votes (the seat stays with its holder, or
     // vacant, until the next contest).
-    decide: (ranked, electorate) =>
-      seats > 1
-        ? atLargeWinner(api, group, contest, ranked, electorate)
-        : tiedFirst(ranked)
-          ? breakElectionTie(
-              api,
-              contest,
-              ranked.filter((r) => r[1] === ranked[0]![1]).map((r) => r[0]),
-              secondElection,
-              electorate,
-            )
-          : ranked.length === 1
+    decide: (ranked, electorate) => {
+      if (seats > 1) {
+        const decision = atLargeDecision(
+          api,
+          group,
+          contest,
+          ranked,
+          electorate,
+        );
+        cutoffWinner = decision.cutoffWinner;
+        return decision.winner;
+      }
+      return tiedFirst(ranked)
+        ? breakElectionTie(
+            api,
+            contest,
+            ranked.filter((r) => r[1] === ranked[0]![1]).map((r) => r[0]),
+            secondElection,
+            electorate,
+          )
+        : ranked.length === 1
+          ? ranked[0]![0]
+          : ranked.length && ranked[0]![1] > 0
             ? ranked[0]![0]
-            : ranked.length && ranked[0]![1] > 0
-              ? ranked[0]![0]
-              : null,
+            : null;
+    },
     winnerOf: (candidateId) => winningPersonId(api, candidateId),
     takesOffice,
     stateKey: town(api).stateKey,
     office: contest.title,
   });
   const decided = settleCount(api, {
+    cutoffWinner,
     contest,
     group,
     filings,
@@ -4651,6 +4674,8 @@ function settleCount(
   api: CoreAPI,
   input: {
     readonly contest: ContestRow;
+    /** Winner of a resolved tie for the final place in this pooled race. */
+    readonly cutoffWinner?: string | null;
     /** A body's at-large seats up together, else the contest alone. */
     readonly group: readonly ContestRow[];
     readonly filings: readonly FilingRow[];
@@ -4697,6 +4722,18 @@ function settleCount(
     .map((f) => person(f.personId))
     .filter((id) => api.state.people.has(id))
     .sort();
+  // The public list belongs to the whole race. Keep the per-seat people
+  // and loss events below unchanged: only the deciding seat names the pair.
+  const raceOut =
+    input.cutoffWinner && !settledTie
+      ? [
+          ...out,
+          ...cut.straddled
+            .filter((id) => id !== input.cutoffWinner && !cut.top.includes(id))
+            .map(person)
+            .filter((id) => api.state.people.has(id)),
+        ].sort()
+      : out;
   const undecided = !winnerCandidateId || settledTie;
   const naming =
     seats > 1
@@ -4729,7 +4766,7 @@ function settleCount(
       office: contest.title,
       winnerId: winnerId ?? "",
       totals: JSON.stringify(totals),
-      outIds: JSON.stringify(out),
+      outIds: JSON.stringify(raceOut),
       // An at-large race: the race (its first seat's contest) and its seats.
       ...(seats > 1 ? { race: counting.id, seats: String(seats) } : {}),
       ...mandateLean(api, winnerId),

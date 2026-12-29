@@ -213,6 +213,52 @@
   },
   "rows": [
     {
+      "says": "(part)",
+      "at": ["O357:498#d271d0a1"],
+      "needs": [
+        "talk.just-ended",
+        "them.grown",
+        "them.lives-with",
+        "them.saw-address",
+        "you.saw-address"
+      ]
+    },
+    {
+      "says": "They go. You can hear the water run for a minute, and then you can't.",
+      "at": ["O357:501#62ca73c1"],
+      "shown": true
+    },
+    {
+      "says": "It ends there for now. What you keep: THEY WENT TO BED, AND YOU GOT THE LIGHT.",
+      "at": ["O357:502#64e63a44"],
+      "keeps": "speech-night.502"
+    },
+    {
+      "says": "It ends there for now. What you keep: THEY WENT TO BED, AND YOU STAYED UP.",
+      "at": ["O357:505#0dc166de"],
+      "keeps": "speech-night.505"
+    },
+    {
+      "says": "It ends there for now. What you keep: THEY'LL THINK OF IT TOMORROW.",
+      "at": ["O357:508#89d65377"],
+      "keeps": "speech-night.508"
+    },
+    {
+      "says": "They look at it. They look at you. They get it.",
+      "at": ["O357:510#2c93e024"],
+      "shown": true
+    },
+    {
+      "says": "It ends there for now. What you keep: YOU'RE IN THE DARK.",
+      "at": ["O357:511#3e6841bd"],
+      "keeps": "speech-night.511"
+    },
+    {
+      "says": "It ends there for now. What you keep: THEY WENT TO BED, AND YOU GOT THE LIGHT.",
+      "at": ["O357:514#64e63a44"],
+      "keeps": "speech-night.514"
+    },
+    {
       "says": "Pick one.",
       "at": [
         "H122:480#05ebb0b9"
@@ -2101,7 +2147,7 @@
       ],
       "needs": [
         "jobs.new-coworker",
-        "!talk.know-each-other",
+        "jobs.first-introduction",
         "jobs.greets-first"
       ]
     },
@@ -2133,7 +2179,7 @@
       ],
       "needs": [
         "jobs.new-coworker",
-        "!talk.know-each-other"
+        "jobs.first-introduction"
       ]
     },
     {

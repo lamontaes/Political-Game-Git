@@ -1,0 +1,260 @@
+{
+  "rows": {
+    "first-shift": {
+      "255": 267,
+      "261": 268,
+      "silent": 268
+    },
+    "first-shift-greeting": {
+      "220": 231,
+      "222": 232,
+      "224": 241,
+      "226": 242,
+      "silent": 251
+    },
+    "first-shift-owner": {
+      "197": 231,
+      "199": 232,
+      "silent": 207
+    }
+  },
+  "parts": {
+    "207": {
+      "opens": [
+        {
+          "at": 207,
+          "who": "Them",
+          "bits": [
+            {
+              "say": "Hey, [first name]."
+            }
+          ]
+        }
+      ],
+      "picks": [],
+      "silence": null
+    },
+    "231": {
+      "opens": [
+        {
+          "at": 231,
+          "who": "Them",
+          "bits": [
+            {
+              "say": "I thought of another one. Don't trade shifts with anybody till it's up on the schedule. I got stuck that way."
+            }
+          ]
+        }
+      ],
+      "picks": [],
+      "silence": null
+    },
+    "232": {
+      "opens": [
+        {
+          "at": 232,
+          "who": "Them",
+          "bits": [
+            {
+              "say": "Is it going away?"
+            }
+          ]
+        }
+      ],
+      "picks": [
+        {
+          "at": 233,
+          "bits": [
+            {
+              "say": "\"A little.\""
+            }
+          ],
+          "then": [
+            {
+              "at": 234,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Good."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 235,
+          "bits": [
+            {
+              "say": "\"No.\""
+            }
+          ],
+          "then": [
+            {
+              "at": 236,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Give it the week."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 237,
+          "bits": [
+            {
+              "say": "\"I forgot about it till you said that.\""
+            }
+          ],
+          "then": [
+            {
+              "at": 238,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "Then forget it again."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "silence": [
+        {
+          "at": 240,
+          "who": "Them",
+          "bits": [
+            {
+              "say": "That's a no."
+            }
+          ]
+        }
+      ]
+    },
+    "241": {
+      "opens": [
+        {
+          "at": 241,
+          "who": "Them",
+          "bits": [
+            {
+              "say": "You can get in the way a little."
+            }
+          ]
+        }
+      ],
+      "picks": [],
+      "silence": null
+    },
+    "242": {
+      "opens": [
+        {
+          "at": 242,
+          "who": "Them",
+          "bits": [
+            {
+              "say": "So is it? Working out?"
+            }
+          ]
+        }
+      ],
+      "picks": [
+        {
+          "at": 245,
+          "bits": [
+            {
+              "say": "\"I don't know. Do you think they like me?\""
+            }
+          ],
+          "then": [
+            {
+              "at": 246,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "They don't say. If they didn't, you'd know."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 247,
+          "bits": [
+            {
+              "say": "\"I'm tired.\""
+            }
+          ],
+          "then": [
+            {
+              "at": 248,
+              "who": "Them",
+              "bits": [
+                {
+                  "say": "That's just the job."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "silence": [
+        {
+          "at": 250,
+          "who": "Them",
+          "bits": [
+            {
+              "say": "You don't have to tell me."
+            }
+          ]
+        }
+      ]
+    },
+    "251": {
+      "opens": [
+        {
+          "at": 251,
+          "who": "Them",
+          "bits": [
+            {
+              "say": "Hey. [First name], right? It's on the schedule."
+            }
+          ]
+        }
+      ],
+      "picks": [],
+      "silence": null
+    },
+    "267": {
+      "opens": [
+        {
+          "at": 267,
+          "who": "Them",
+          "bits": [
+            {
+              "say": "Hey, [first name]."
+            }
+          ]
+        }
+      ],
+      "picks": [],
+      "silence": null
+    },
+    "268": {
+      "opens": [
+        {
+          "at": 268,
+          "who": "Them",
+          "bits": [
+            {
+              "say": "Hey."
+            }
+          ]
+        }
+      ],
+      "picks": [],
+      "silence": null
+    }
+  }
+}

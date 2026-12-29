@@ -447,6 +447,7 @@
       "id": "ONE. IT JUST ENDED, AND THEY WERE IN THERE BY THEMSELVES / THEY COME OUT OF THERE",
       "at": 51,
       "level": 2,
+      "voices": [7],
       "notes": [],
       "talks": [
         {
@@ -1814,6 +1815,7 @@
       "id": "TWO. IT'S THE NEXT MORNING, AND THEY'VE BEEN THINKING / THEY'VE GOT ONE SHOE ON",
       "at": 185,
       "level": 2,
+      "voices": [9],
       "notes": [],
       "talks": [
         {
@@ -3935,6 +3937,7 @@
       "id": "FOUR. YOU LIVE WITH YOUR MOTHER OR YOUR FATHER / THEY'VE GOT THE CHAIR",
       "at": 394,
       "level": 2,
+      "voices": [11],
       "notes": [],
       "talks": [
         {
@@ -4373,6 +4376,7 @@
       "id": "FIVE. THEY DON'T SAY THEY WATCHED IT / IT'S STILL ON THAT CHANNEL",
       "at": 435,
       "level": 2,
+      "voices": [7],
       "notes": [
         {
           "at": 436,
@@ -5007,6 +5011,7 @@
       "id": "SIX. NEW WORDS FOR \"IT'S LATE\" / WILL YOU GET THE LIGHT",
       "at": 498,
       "level": 2,
+      "voices": [7],
       "notes": [],
       "talks": [
         {

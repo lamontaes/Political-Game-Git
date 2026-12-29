@@ -2245,7 +2245,7 @@ function recordEntry(
 export function applyCoreEvent(
   core: CoreState,
   event: CoreEventInput,
-  deferredWitness?: PersonId,
+  deferredWitness?: PersonId | readonly PersonId[],
   stageFirst = false,
 ): void {
   if (makeIsoDate(event.date) !== core.date)
@@ -2266,7 +2266,11 @@ export function applyCoreEvent(
   queueEventId(core, event.id);
   // Keep the intended audience for scene scheduling, but only record actual listeners.
   const witnesses = deferredWitness
-    ? event.witnessIds?.filter((id) => id !== deferredWitness)
+    ? event.witnessIds?.filter((id) =>
+        typeof deferredWitness === "string"
+          ? id !== deferredWitness
+          : !deferredWitness.includes(id),
+      )
     : event.witnessIds;
   retainLog(
     core,

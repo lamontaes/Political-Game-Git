@@ -1,0 +1,300 @@
+{
+  "subjects": {
+    "us-federal-positions:labor-commerce.raise-federal-minimum-wage": {
+      "name": "the minimum wage",
+      "for": "They want Congress to raise it.",
+      "against": "They won't raise it. They said the states can."
+    },
+    "us-federal-positions:health.medicare-drug-price-negotiation": {
+      "name": "what medicine costs",
+      "for": "They want Medicare to talk the price down."
+    },
+    "us-federal-positions:trade.raise-tariffs": {
+      "name": "tariffs",
+      "for": "They want to charge more on stuff that comes from other countries.",
+      "against": "They won't sign one. They said you're the one who pays it."
+    },
+    "us-federal-positions:housing.vouchers-for-every-eligible-family": {
+      "name": "help with the rent",
+      "for": "There's a list of people waiting for it, and they want to pay for all of them."
+    },
+    "us-federal-positions:science-communications.national-data-privacy": {
+      "name": "who's got your information",
+      "for": "They want companies to have to ask you first."
+    },
+    "us-federal-positions:justice-rights.reduce-mandatory-minimums": {
+      "name": "prison",
+      "for": "They want the judge to decide how long you go.",
+      "against": "They want it to stay the same, no matter who the judge is."
+    },
+    "us-federal-positions:immigration.admit-more-immigrants": {
+      "name": "immigration",
+      "for": "They want to let more people come here, the legal way.",
+      "against": "They won't let more people in than they do now."
+    },
+    "us-federal-positions:government.ban-congressional-stock-trading": {
+      "name": "Congress buying stocks",
+      "for": "They want them to have to quit it."
+    },
+    "us-federal-positions:energy-environment.limit-power-plant-carbon": {
+      "name": "power plants",
+      "for": "They want a limit on what comes out of them.",
+      "against": "They won't sign a limit. They said it'd be on your light bill."
+    },
+    "us-federal-positions:monetary-financial.cap-consumer-loan-interest": {
+      "name": "what it costs to borrow money",
+      "for": "They want a limit on what they can charge you."
+    },
+    "us-federal-positions:education.forgive-student-loans": {
+      "name": "student loans",
+      "for": "They want to wipe them out.",
+      "against": "They won't wipe them out. They said it isn't fair to people who never went."
+    },
+    "us-federal-positions:transport-water.expand-passenger-rail": {
+      "name": "trains",
+      "for": "They want to put them back where there used to be some."
+    },
+    "us-federal-positions:tax.raise-top-income-tax-rate": {
+      "name": "taxes on people who make the most",
+      "for": "They want to raise them.",
+      "against": "They won't raise them. They want to spend less."
+    },
+    "us-federal-positions:defense.grow-defense-spending": {
+      "name": "the military",
+      "for": "They want to spend more on it."
+    },
+    "us-federal-positions:agriculture.cut-farm-subsidies": {
+      "name": "the money for farms",
+      "for": "They want to cut it. They said the big ones get most of it."
+    },
+    "us-federal-positions:foreign-affairs.increase-foreign-aid": {
+      "name": "helping other countries",
+      "for": "They want to spend more on it."
+    },
+    "us-federal-positions:territories-culture.statehood-for-dc": {
+      "name": "making D.C. a state",
+      "for": "They want to do it.",
+      "against": "They don't want to do it."
+    },
+    "us-federal-positions:social-insurance.raise-retirement-age": {
+      "name": "when you get to retire",
+      "for": "They want to make it later, if you're still a long way off.",
+      "against": "They won't make it later."
+    },
+    "us-federal-positions:emergencies.states-share-disaster-costs": {
+      "name": "who pays after a storm",
+      "for": "They want the states to pay more of it."
+    }
+  },
+  "words": {
+    "46": "I yelled at the President! (They've got a spoon, and they're pointing it at you.) Out loud! In there! All by myself!",
+    "72": "Okay, you're supposed to ask me what I yelled.",
+    "48": ["What did you yell?"],
+    "52": ["They can't hear you."],
+    "54": "I KNOW they can't hear me! That's when I got louder!",
+    "58": ["Did you win?"],
+    "60": "No! They kept right on going! They didn't even stop!",
+    "64": ["Is that my spoon?"],
+    "66": "(They look at it.) I was pointing with it.",
+    "76": "I yelled, \"YES!\" It was about [the subject]. I stood up and everything! And then I was just standing there, so I sat back down.",
+    "78": "I yelled, \"NO!\" It was about [the subject]. And then I felt bad, so I said, \"No, thank you.\"",
+    "80": "I yelled, \"WHAT?\" It was about [the subject], and I didn't get it. Like they were going to back up and say it again for me!",
+    "110": "You're making that face. I know. I KNOW. It's a TV.",
+    "82": ["What do they want to do about it?", "What'd they say about it?"],
+    "84": "[What was said, the long way.] And they were so CALM! They said it like they were reading off a cereal box!",
+    "102": ["I'd have paid to see that."],
+    "104": "You could've seen it for free! (They point with the spoon again.) You LIVE here!",
+    "150": "Well, I feel better. I should do that every day.",
+    "114": ["I'm with the President on that one."],
+    "116": "You ARE? I had a whole speech ready for you!",
+    "118": "Oh, no. Oh, no. I LIVE with you.",
+    "120": "Good! Then you explain it to me. Go slow.",
+    "124": ["I'd have yelled no."],
+    "126": "You would NOT. (They look at you.) You would! Oh, we'd have been so loud!",
+    "128": "THANK you! You should've been in there! We could've done it together!",
+    "130": "Why? No, wait, don't tell me. No, tell me. Why?",
+    "134": ["Is it really going to happen?"],
+    "136": "I don't know! I was yelling! I think Congress has to do it. Is that a long time?",
+    "138": "Not if they won't sign it. Right? Isn't that how it works? I think that's how it works.",
+    "204": "They've got a couch cushion under one arm.",
+    "206": "Hey. You seen the remote? I've been looking for it since you got up.",
+    "238": "No worries. I'll just watch whatever's on. Forever.",
+    "208": [
+      "So you watched the President because you couldn't find the remote?"
+    ],
+    "210": "It's cool. (They look under the cushion. It's the same one.) It wasn't that bad.",
+    "214": ["You can change it on the TV. There's a button."],
+    "216": "(They look at the TV.) There's a button?",
+    "230": ["What'd they say?"],
+    "232": "Bunch of stuff. I was behind the couch for some of it.",
+    "242": "There was this one part, though. It was about [the subject]. I quit looking for a minute.",
+    "244": "There was this one part, though. It was about [the subject]. (They put the cushion down.) That wasn't cool.",
+    "246": "There was this one part, though. It was about [the subject]. I don't know, man. I'm still kind of on that one.",
+    "280": "Anyway. If you see it, it's got tape on the back.",
+    "248": ["What'd they say about it?"],
+    "250": "[What was said, the long way.] (They wait to see if you've got a face about it.) So, yeah.",
+    "254": ["So you're mad.", "So you liked it."],
+    "256": "I'm not going to buy the shirt or anything. (They're kind of smiling.) It was all right, though.",
+    "258": "Nah. (They pick the cushion back up. They put it back down.) Yeah. I guess I am.",
+    "260": "I'll let you know, man.",
+    "272": ["It's only a speech."],
+    "274": "That's what I said. I said it to the couch.",
+    "284": "It's whatever. (It isn't. They've quit looking for the remote.)",
+    "318": "You're doing that thing where you wait. (They sit down on the couch. There's no cushion there.) It's fine, man. I'm good.",
+    "286": ["It doesn't sound like whatever."],
+    "288": "I just didn't think anybody was going to say it. On TV. With the flags and everything.",
+    "290": "It's just how they said it, man. Like everybody already said okay. I didn't say okay.",
+    "292": "I keep hearing both sides, and it's both me.",
+    "296": ["You could call somebody about it."],
+    "298": "Like who? The President? (They think about that a lot longer than you'd figure.) Who IS that? Who do you call?",
+    "310": ["Okay. If you say so."],
+    "312": "Yeah. It's cool.",
+    "378": "That poor thing. (The TV's off, and they're still looking at it.) All that time on their feet, and I didn't see one person bring them a drink of water.",
+    "406": "You look worn out, too. You and the President, I swear.",
+    "380": ["Who?"],
+    "382": "The President, honey! Who'd you think?",
+    "386": ["You feel sorry for the President?"],
+    "388": "I feel sorry for anybody who's got to stand up straight that long. I'd have had my shoes off.",
+    "392": ["Did they say anything good?"],
+    "394": "They said a lot about [the subject]. I kept thinking, \"Slow down, honey. Breathe.\"",
+    "398": ["They've got people for that."],
+    "400": "They've got people to tell them what to say. That's not the same as somebody who tells them to sit down.",
+    "410": "Now, how are you? Are you all right?",
+    "438": "All right. You don't have to talk. I'll be right in here.",
+    "412": ["I'm fine. What did you think of it?"],
+    "414": "Oh, don't worry about what I think, honey. I just like to see that they got through it.",
+    "418": ["I'm tired."],
+    "420": "I knew it. I could tell. Go lie down. I'll keep it quiet out here.",
+    "424": ["You didn't say what THEY said."],
+    "426": "Well, it was a lot of things. (They start fixing the pillows. The pillows were fine.) You don't want to hear all that.",
+    "430": ["I can take care of myself, you know."],
+    "432": "I know you can. (They get up and start folding a blanket.) I'm only asking.",
+    "470": "You go on, honey. It'll keep.",
+    "444": ["No, really. What did you think?"],
+    "446": "Really? (They sit down.)",
+    "450": ["It's okay. You don't have to tell me."],
+    "452": "Well, now I want to.",
+    "456": ["Are you all right?"],
+    "458": "Me? (It takes them a second.)",
+    "462": ["Okay. Good."],
+    "464": "Good. (They were about to say something. You could tell, and now it's gone.)",
+    "480": "I think they're right about [the subject]. I've thought so for a long time. Nobody ever asked me.",
+    "482": "I didn't like what they said about [the subject]. It bothered me. It was easier to worry about their feet.",
+    "484": "They got to [the subject], and I didn't follow it. I nodded the whole way through, like they could see me.",
+    "512": "There. That's all it was. (They look a lot better.) Now. Back to you.",
+    "486": ["What'd they say about it?"],
+    "488": "[What was said, the long way.] That's how I heard it, anyway.",
+    "492": ["I'm glad you told me."],
+    "494": "Well, don't you go worrying about it. (They're sitting back in the chair now. They weren't before.)",
+    "498": ["You ought to tell somebody that."],
+    "500": "I just did. (They look at you like you're slow, but in a nice way.) I told you.",
+    "504": ["The President can take care of the President."],
+    "506": "No, they can't. Nobody can. That's why you've got people."
+  },
+  "steps": {
+    "42": {
+      "voice": 1,
+      "opened": [46],
+      "quiet": [72, 75],
+      "choices": {
+        "48": [0, 75],
+        "52": [54, 75],
+        "58": [60, 75],
+        "64": [66, 75]
+      }
+    },
+    "75": {
+      "voice": 1,
+      "opened": [[76, 78, 80]],
+      "quiet": [110],
+      "choices": {
+        "82": [84, 113],
+        "102": [104]
+      }
+    },
+    "113": {
+      "voice": 1,
+      "opened": [],
+      "quiet": [150],
+      "choices": {
+        "114": [[116, 118, 120]],
+        "124": [[126, 128, 130]],
+        "134": [[136, 138]]
+      }
+    },
+    "199": {
+      "voice": 4,
+      "opened": [204, 206],
+      "quiet": [238],
+      "choices": {
+        "208": [210, 241],
+        "214": [216, 241],
+        "230": [232, 241]
+      }
+    },
+    "241": {
+      "voice": 4,
+      "opened": [[242, 244, 246]],
+      "quiet": [280],
+      "choices": {
+        "248": [250, 283],
+        "254": [[256, 258, 260], 283],
+        "272": [274, 283]
+      }
+    },
+    "283": {
+      "voice": 4,
+      "opened": [284],
+      "quiet": [318],
+      "choices": {
+        "286": [[288, 290, 292]],
+        "296": [298],
+        "310": [312]
+      }
+    },
+    "373": {
+      "voice": 8,
+      "opened": [378],
+      "quiet": [406, 409],
+      "choices": {
+        "380": [382, 409],
+        "386": [388, 409],
+        "392": [394, 409],
+        "398": [400, 409]
+      }
+    },
+    "409": {
+      "voice": 8,
+      "opened": [410],
+      "quiet": [438],
+      "choices": {
+        "412": [414, 441],
+        "418": [420],
+        "424": [426, 441],
+        "430": [432]
+      }
+    },
+    "441": {
+      "voice": 8,
+      "opened": [],
+      "quiet": [470],
+      "choices": {
+        "444": [446, 473],
+        "450": [452, 473],
+        "456": [458, 473],
+        "462": [464]
+      }
+    },
+    "473": {
+      "voice": 8,
+      "opened": [[480, 482, 484]],
+      "quiet": [512],
+      "choices": {
+        "486": [488],
+        "492": [494],
+        "498": [500],
+        "504": [506]
+      }
+    }
+  }
+}

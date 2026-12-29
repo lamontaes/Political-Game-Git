@@ -1,6 +1,7 @@
+import { isMissed } from "./missed-address";
 import { writtenScene } from "../director/written-scene";
 import { trackListening, pendingListener } from "../director/listening";
-import { hearPart } from "./broadcast";
+import { hearPart, seatAudience } from "./broadcast";
 import type { BenchRequestOptions, Route, ServerState } from "./session-state";
 import { isPage } from "../director/pages/spots";
 import {
@@ -142,10 +143,7 @@ function openTheGame(personId: string) {
   // Selection schedules the show from the person's event index. Only the
   // schedule survives until they finish watching, not the witness credit.
   if (story && pendingListener(core, personId, story.president.id)) {
-    const row = core.durableLog.get(story.id)!;
-    row.witnessIds = row.witnessIds?.filter((id) => id !== personId);
-    if (!row.personIds.includes(personId))
-      core.logByPerson.get(personId)?.delete(story.id);
+    seatAudience(core, personId, story.id);
   }
   state.opening = story && openingFrames(core, personId, story);
   return {
@@ -329,7 +327,8 @@ const ROUTES: readonly Route[] = [
               saveId: state.lifeId,
               playing: true,
               ...returningStop(),
-              ...(state.conversation && isPage(state.conversation)
+              ...(state.conversation &&
+              (isPage(state.conversation) || isMissed(state.conversation))
                 ? { pageTalk: talkView(state.conversation) }
                 : {}),
               ...(state.conversation?.afterAddress
@@ -363,7 +362,8 @@ const ROUTES: readonly Route[] = [
         ...(state.conversation?.afterAddress
           ? { homeTalk: talkView(state.conversation) }
           : {}),
-        ...(state.conversation && isPage(state.conversation)
+        ...(state.conversation &&
+        (isPage(state.conversation) || isMissed(state.conversation))
           ? { pageTalk: talkView(state.conversation) }
           : {}),
       });
