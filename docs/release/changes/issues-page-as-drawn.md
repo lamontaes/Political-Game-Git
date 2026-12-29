@@ -1,5 +1,6 @@
 ---
 id: issues-page-as-drawn
+title: The Issues page is laid out as drawn
 impact: patch
 section: Changed
 ---
