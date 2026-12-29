@@ -9181,8 +9181,19 @@ body.less-motion *::after {
 }
 /* My life and Work and school end where their words end. */
 #game.in-play #sheet.fits:has(.life-page) {
+  display: flex;
+  flex-direction: column;
   height: auto;
   max-height: calc(var(--vh) - 100px);
+}
+/* A long life scrolls inside the panel. */
+#sheet:has(.life-page) #sheet-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+#sheet-body > .life-page {
+  min-height: 0;
 }
 #sheet-body:has(.you-page, .life-page) {
   max-width: none;
