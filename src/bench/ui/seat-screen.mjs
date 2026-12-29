@@ -127,6 +127,7 @@ function seatActions(ctx) {
   const draftBlock = (body, initialValue = "") => {
     const seat = ctx.controls.seat ?? {};
     const node = draftCard({
+      selected: initialValue || null,
       roster: async () => {
         const level = ["state", "federal"].includes(body.level)
           ? body.level
@@ -264,12 +265,6 @@ function seatActions(ctx) {
         return body.byRequest ? chooseMember(body, params) : act(params);
       },
     });
-    if (initialValue) {
-      const target = [...node.querySelectorAll(".pick")].find(
-        (b) => b.dataset.value === initialValue,
-      );
-      target?.click();
-    }
     return node;
   };
   return { draftBlock };

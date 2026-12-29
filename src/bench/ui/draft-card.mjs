@@ -431,26 +431,30 @@ export function draftCard({
     );
     const paper = box(
       "writing-paper",
-      box("writing-copy", caption, amountFields, ...(note ? [note] : [])),
-      ...(body.byRequest ? [] : [byline]),
-      el("div", { className: "writing-actions" }, draft),
+      box("writing-copy", amountFields, ...(note ? [note] : [])),
     );
+    const head = box("writing-head", caption);
+    const actions = el("div", { className: "writing-actions" }, draft);
+    if (!root.classList.contains("draft-listed")) {
+      const list = makeButton({ className: "action", textContent: subjects });
+      list.addEventListener("click", () => {
+        root.classList.add("draft-listed");
+        for (const n of root.querySelectorAll(".draft-subjects")) n.remove();
+      });
+      list.classList.add("draft-subjects");
+      actions.append(list);
+    }
+    if (!body.byRequest) actions.append(byline);
     const estimate = box(
       "writing-estimate",
       heading(bill.estimate),
-      figure(bill.before, text("strong", "", current)),
+      figure(bill.before, text("strong", "draft-today", current)),
       figure(bill.afterLaw, proposal),
       ...(item.value.startsWith("line:") && Number.isFinite(item.current)
         ? [figure(bill.totalChange, change)]
         : []),
     );
-    const law = box(
-      "writing-law",
-      heading(words.today),
-      text("div", "writing-subject", item.label),
-      text("strong", "draft-today", current),
-    );
-    return [law, paper, estimate];
+    return [head, paper, estimate, actions];
   };
   const list = box("writing-list");
   const subjectsButton = makeButton({
@@ -495,6 +499,8 @@ export function draftCard({
       /* Keep the seat roster if the optional portraits are unavailable. */
     });
   const root = el("div", { className: "draft-card" }, browse, members);
+  // Arriving with no subject chosen, the list of subjects stands beside the paper.
+  if (selected == null) root.classList.add("draft-listed");
   // Clip the scrollable list at a whole row, including when the UI scale changes.
   const observe = new globalThis.ResizeObserver((entries) => {
     for (const { target } of entries) fit(target);

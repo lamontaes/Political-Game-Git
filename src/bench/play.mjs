@@ -1612,6 +1612,8 @@ function inMeeting() {
           }),
         );
       end.disabled = false;
+      // What leaving does to your open votes shows when you point at the button.
+      end.title = $("meeting-adjourn-note")?.textContent ?? "";
       end.textContent = scene.seated ? w.adjourn : w.leave;
       end.onclick = () =>
         act(

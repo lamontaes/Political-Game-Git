@@ -33,16 +33,23 @@ export function councilScreen(
     items.find(open) ??
     items[0];
 
-  const status = (i, withState = true) => {
-    const state = c.floor.status[i.status],
-      n = tallyOf(i.votes);
-    if (!i.votes.length) return open(i) ? "" : state;
-    return join(
-      withState && state,
-      ...["yes", "no", "abstain"]
-        .filter((k) => k !== "abstain" || n[k])
-        .map((k) => w[k] + " " + n[k]),
-    );
+  // A count reads as the drawing has it: "Passed", "3 to 2".
+  const outcome = (i) => {
+    const carried = [
+      "enacted",
+      "signed",
+      "overridden",
+      "awaiting-signature",
+    ].includes(i.status);
+    return c.floor.status[carried ? "passed" : i.status];
+  };
+  const count = (i) => {
+    const n = tallyOf(i.votes);
+    return w.tally.replace("{yes}", n.yes ?? 0).replace("{no}", n.no ?? 0);
+  };
+  const status = (i) => {
+    if (!i.votes.length) return open(i) ? "" : c.floor.status[i.status];
+    return `${outcome(i)}, ${count(i)}`;
   };
 
   // An evening meeting is tonight's, as the drawing heads it.
@@ -123,71 +130,54 @@ export function councilScreen(
 
   const positions = box("cm-people"),
     estimate = box("cm-small");
+  // Under each name, what they have said on this item: their vote once cast,
+  // else what they told you, else what they said from their seat.
   function stated(stage) {
     const sides = new Map(stage?.told?.map((t) => [t.memberId, t.side]));
     positions.replaceChildren(
       ...members.map((m) => {
-        const side = sides.get(m.key);
-        // Where each stands: their vote once cast, else what you were told.
         const cast = votes.find((v) => v.memberKey === m.key)?.vote;
-        return seat(
+        const told = { for: w.yes, against: w.no }[sides.get(m.key)];
+        const remark = item?.remarks.find((r) => r.name === m.name);
+        const said = cast
+          ? cast === "absent"
+            ? c.billPage.notVoting
+            : w[cast]
+          : (told ?? (remark && (remark.position > 0 ? w.yes : w.no)));
+        const node = seat(
           m,
-          cast
-            ? cast === "absent"
-              ? c.billPage.notVoting
-              : w[cast]
-            : m.you
-              ? c.results.you
-              : stage
-                ? ({ for: s.toldFor, against: s.toldAgainst, open: s.toldOpen }[
-                    side
-                  ] ?? c.whereIStand.silent)
-                : m.title,
+          said ?? (m.you ? c.results.you : c.whereIStand.silent),
         );
+        if (!said && !m.you) node.classList.add("cm-silent");
+        return node;
       }),
     );
-    if (scene.seated && stage?.aide?.heard > 0)
-      estimate.textContent = join(
-        s["aide-" + stage.aide.outlook],
-        s.aideCaveat,
-      );
+    if (scene.seated && stage?.aide?.heard > 0) {
+      estimate.textContent = s["aide-" + stage.aide.outlook];
+      estimate.title = s.aideCaveat;
+    }
   }
+  const heading = el("h3", { className: "cm-heading", textContent: w.stated });
   stated();
   if (!item) {
-    rail.append(positions);
+    rail.append(heading, positions);
     quiet();
     return page;
   }
 
-  const ask = btn(s.told, async () => {
-    ask.disabled = true;
-    try {
-      const data = await ctx.api(
-        "/api/bill/stage?billId=" + encodeURIComponent(billId),
-      );
+  rail.append(heading, estimate, positions);
+  ctx
+    .api("/api/bill/stage?billId=" + encodeURIComponent(billId))
+    .then((data) => {
       if (
-        !page.isConnected ||
-        $("meeting").hidden ||
-        $("meeting-adjourn").disabled
+        data?.id === billId &&
+        data.status === item.status &&
+        Array.isArray(data.told)
       )
-        return;
-      if (
-        data?.id !== billId ||
-        data.status !== item.status ||
-        !Array.isArray(data.told)
-      )
-        throw Error();
-      stated(data);
-      ask.replaceWith(el("b", {}, s.told));
-    } catch {
-      if (page.isConnected && !$("meeting-adjourn").disabled)
-        ask.disabled = false;
-    }
-  });
-  rail.append(
-    box("meeting-acts", open(item) ? ask : null, estimate),
-    positions,
-  );
+        stated(data);
+    })
+    // Without it the names still carry their votes and remarks.
+    .catch((error) => globalThis.console.error(error));
 
   const head = box("cm-small", join(item.number, item.sponsor));
   const pane = box("cm-pane", head);
@@ -218,8 +208,8 @@ export function councilScreen(
     main.append(
       box(
         "cm-result",
-        c.floor.status[item.status],
-        roll && box("cm-small", status(item, false)),
+        roll ? outcome(item) : c.floor.status[item.status],
+        roll && box("cm-small", count(item)),
         next &&
           btn(c.time.continue, () => choose(next.billId), "action primary"),
       ),

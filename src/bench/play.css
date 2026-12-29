@@ -7893,11 +7893,14 @@ body.color-blind .meeting-member.vote-abstain {
 .draft-card {
   display: grid;
   height: 100%;
-  grid-template-columns: minmax(0, 244fr) minmax(0, 690fr) minmax(0, 310fr);
-  grid-template-rows: minmax(0, 378fr) minmax(0, 42fr) minmax(0, 268fr);
-  gap: 10px;
+  grid-template-columns: minmax(0, 800fr) minmax(0, 444fr);
+  grid-template-rows: auto minmax(0, 392fr) minmax(0, 204fr) auto;
+  gap: 8px;
   color: #fbf5e6;
   font: 500 19px/1.25 var(--ui);
+}
+.draft-card.draft-listed {
+  grid-template-columns: minmax(0, 244fr) minmax(0, 690fr) minmax(0, 310fr);
 }
 .draft-card > section {
   min-width: 0;
@@ -7911,12 +7914,18 @@ body.color-blind .meeting-member.vote-abstain {
   scrollbar-color: #987c50 transparent;
 }
 .draft-card .writing-browse {
-  grid-area: 1/1/3/2;
+  grid-area: 2/1/5/2;
   padding: 0 8px 10px;
-  display: flex;
+  display: none;
   flex-direction: column;
   gap: 6px;
   overflow: hidden;
+}
+.draft-card.draft-listed .writing-browse {
+  display: flex;
+}
+.draft-card .writing-head {
+  grid-area: 1/1/2/-1;
 }
 .draft-card .writing-list,
 .draft-card .writing-areas {
@@ -7928,22 +7937,35 @@ body.color-blind .meeting-member.vote-abstain {
 .draft-card .writing-areas {
   padding-top: 8px;
 }
-.draft-card .writing-law {
-  grid-area: 3/1;
-}
 .draft-card .writing-paper {
-  grid-area: 1/2/4/3;
+  grid-area: 2/1;
   display: flex;
   flex-direction: column;
-  padding: 18px 22px;
+  padding: 18px 40px;
   gap: 14px;
   overflow: hidden;
 }
 .draft-card .writing-estimate {
-  grid-area: 1/3;
+  grid-area: 2/2;
 }
 .draft-card .writing-members {
-  grid-area: 2/3/4/4;
+  grid-area: 3/1/4/-1;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: 8px 18px;
+}
+.draft-card.draft-listed .writing-paper {
+  grid-area: 2/2;
+}
+.draft-card.draft-listed .writing-estimate {
+  grid-area: 2/3;
+}
+.draft-card.draft-listed .writing-members {
+  grid-area: 3/2/4/-1;
+}
+.draft-card.draft-listed .writing-actions {
+  grid-area: 4/2/5/-1;
 }
 .draft-card .writing-heading {
   font: 600 23px/1.14 var(--ui);
@@ -7982,24 +8004,17 @@ body.color-blind .meeting-member.vote-abstain {
   overflow: auto;
   scrollbar-width: thin;
 }
-.draft-card .writing-caption,
 .draft-card .writing-title {
   font:
-    bold 19px/1.4 "Courier Prime",
-    "Liberation Mono",
-    monospace;
-  color: #dcc592;
-  margin: 0;
-}
-.draft-card .writing-caption {
-  text-transform: uppercase;
+    700 32px/1.2 var(--serif, "Andada Pro"),
+    serif;
+  color: var(--cream);
+  margin: 0 0 6px;
 }
 .draft-card .writing-editor {
-  margin-top: 28px;
   font:
-    18px/1.5 "Courier Prime",
-    "Liberation Mono",
-    monospace;
+    23px/1.6 "Andada Pro",
+    serif;
 }
 .draft-card .writing-editor h3 {
   font: inherit;
@@ -8015,14 +8030,16 @@ body.color-blind .meeting-member.vote-abstain {
   border-bottom: 2px solid #b08c4e;
 }
 .draft-card .writing-author {
-  align-self: flex-end;
+  margin-left: auto;
   text-align: center;
   color: #dcc592;
   font-size: 18px;
 }
 .draft-card .writing-actions {
   display: flex;
-  justify-content: flex-end;
+  justify-content: flex-start;
+  gap: 10px;
+  grid-area: 4/1/5/-1;
 }
 .draft-card .writing-actions .action {
   min-width: 120px;
@@ -8042,10 +8059,6 @@ body.color-blind .meeting-member.vote-abstain {
   font-weight: 600;
   margin-left: auto;
 }
-.draft-card .writing-subject {
-  color: #dcc592;
-  margin-bottom: 10px;
-}
 
 .draft-card .writing-person strong {
   display: block;
@@ -8059,15 +8072,20 @@ body.color-blind .meeting-member.vote-abstain {
   display: none;
 }
 
+.draft-card .writing-members .writing-heading {
+  flex: 0 0 150px;
+}
 .draft-card .writing-person {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 9px;
-  margin: 0 0 4px;
+  text-align: center;
+  gap: 4px;
+  width: 112px;
 }
 .draft-card .writing-person .headshot {
-  width: 42px;
-  height: 42px;
+  width: 72px;
+  height: 72px;
   flex: none;
 }
 .draft-card .writing-summary {
@@ -8089,21 +8107,29 @@ body.color-blind .meeting-member.vote-abstain {
 .draft-card .writing-members .writing-heading {
   margin-bottom: 8px;
 }
-@media (max-height: 860px) {
-  .draft-card .writing-members .writing-heading {
-    font-size: 19px;
-    margin-bottom: 5px;
+@media (max-height: 760px) {
+  .draft-card {
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
   }
-  .draft-card .writing-members {
-    padding: 10px 14px;
+  .draft-card > section {
+    padding-block: 8px;
+  }
+  .draft-card .writing-author .signature svg {
+    height: 30px;
+  }
+  .draft-card .writing-title {
+    font-size: 24px;
+  }
+  .draft-card .writing-editor {
+    font-size: 19px;
   }
   .draft-card .writing-person .headshot {
-    width: 34px;
-    height: 34px;
+    width: 44px;
+    height: 44px;
   }
   .draft-card .writing-person {
-    margin-bottom: 2px;
-    font-size: 17px;
+    width: 96px;
+    font-size: 16px;
   }
 }
 
@@ -10297,9 +10323,6 @@ body.less-motion *::after {
 #meeting:has(.council) #meeting-adjourn {
   grid-column: 2;
 }
-#meeting:has(.council) #meeting-adjourn-note {
-  margin: 0;
-}
 #meeting-items:has(.council) > .meeting-note {
   position: absolute;
   top: 50%;
@@ -10312,21 +10335,39 @@ body.less-motion *::after {
   grid-template-rows: minmax(0, 1fr);
 }
 .cm-quiet .cm-list {
+  anchor-name: --agenda;
   display: flex;
   flex-direction: column;
-  flex: 1;
+  flex: 0 1 auto;
   max-height: none;
   justify-content: flex-start;
-  padding-bottom: 130px;
+  padding-bottom: 76px;
 }
 .cm-quiet .cm-list > * {
   flex: 0 0 auto;
 }
+/* Leave stands at the foot of the agenda panel, which ends under it. */
 #meeting:has(.cm-quiet) > .acts {
-  grid-area: 1/1;
-  align-self: end;
+  position: absolute;
+  position-anchor: --agenda;
+  grid-area: auto;
+  top: auto;
+  left: anchor(left);
+  right: anchor(right);
+  bottom: anchor(bottom);
   margin: 0;
-  padding: 0 22px 32px;
+  padding: 0 22px 22px;
+}
+#meeting:has(.council) #meeting-adjourn-note {
+  display: none;
+}
+.cm-heading {
+  margin: 0 0 8px;
+  font: 600 var(--t-label) var(--ui);
+  color: var(--gold);
+}
+.cm-silent .cm-small {
+  color: var(--text-2);
 }
 .cm-quiet .cm-list .cm-pane {
   flex: 0 0 auto;
@@ -10339,8 +10380,13 @@ body.less-motion *::after {
 .cm-main .cm-group .cm-people {
   margin-top: 8px;
 }
-.cm-rail .meeting-acts {
-  justify-content: flex-start;
+/* A narrow panel: the outcome goes under the item's name instead of over the next row. */
+#meeting .cm-list > button.pick {
+  height: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 12px;
 }
 /* A member's card opens over the meeting, which waits out of sight. */
 #game:has(#person:not([hidden])) #meeting {
