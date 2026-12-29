@@ -2047,6 +2047,7 @@
   },
   "campaignLog": {
     "title": "What I've done",
+    "all": "All of it",
     "reached": "{n} reached",
     "asked": "{n} asked",
     "yes": "{n} said yes",

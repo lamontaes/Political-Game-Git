@@ -4660,13 +4660,7 @@ body:not(.dev) .dev-only {
 }
 
 /* Budget overview · department register, selected line and fiscal summary. */
-#game.in-play
-  #sheet.fits:has(
-    .budget-overview,
-    .elections-board,
-    .news-board,
-    .campaign-board
-  ) {
+#game.in-play #sheet.fits:has(.budget-overview, .elections-board, .news-board) {
   height: calc(var(--vh) - 100px);
 }
 #sheet-body:has(.budget-overview) {
@@ -5208,21 +5202,31 @@ body:not(.dev) .dev-only {
 
 /* The Campaign page (the Dec 28 drawing): one row for each thing, its name in a darker
    block; the rows share the panel's height. */
+/* The campaign page (the approved Dec 28 drawing): rows of the drawing's heights,
+   each a darker name panel on the page and its own section beside it. */
 .campaign-board {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  min-height: 100%;
+  gap: 6px;
 }
 .campaign-row {
-  flex: 1 0 auto;
+  flex: none;
   display: grid;
   grid-template-columns: var(--section-name-w) minmax(0, 1fr);
-  border-radius: var(--section-radius);
-  background: var(--section-fill);
+  min-height: min(72px, 8vh);
+}
+.campaign-row:first-child {
+  min-height: min(140px, 15.6vh);
+}
+.campaign-row:has(.campaign-person-words span) {
+  min-height: min(110px, 12.2vh);
+}
+.campaign-row:has(.campaign-stands) {
+  min-height: min(78px, 8.7vh);
 }
 .campaign-row-name {
-  padding: 8px 16px;
+  padding: 18px 18px 6px;
+  border-radius: var(--section-radius) 0 0 var(--section-radius);
   background: var(--section-name-fill);
 }
 .campaign-row-name h3 {
@@ -5242,6 +5246,18 @@ body:not(.dev) .dev-only {
   gap: 4px 12px;
   min-width: 0;
   padding: 4px 14px;
+  border-radius: 0 var(--section-radius) var(--section-radius) 0;
+  background: var(--section-fill);
+}
+.campaign-next {
+  grid-template-columns:
+    var(--section-name-w) minmax(0, 584fr)
+    minmax(0, 454fr);
+  min-height: min(130px, 14.4vh);
+}
+.campaign-next .campaign-row-body {
+  align-content: start;
+  padding: 16px;
 }
 /* Acts side by side, each as wide as the next, what it costs under its name. */
 .act-row {
@@ -5252,8 +5268,9 @@ body:not(.dev) .dev-only {
   width: 100%;
 }
 #sheet-body .campaign-board .act-row .act-button {
+  min-height: min(54px, 6vh);
   margin: 0;
-  padding: 3px 10px;
+  padding: 3px 14px;
   min-width: 0;
   white-space: normal;
 }
@@ -5287,8 +5304,12 @@ body:not(.dev) .dev-only {
 }
 .campaign-face {
   flex: 0 0 auto;
-  width: clamp(48px, 11vh, 108px);
-  height: clamp(48px, 11vh, 108px);
+  width: clamp(48px, 12.9vh, 116px);
+  height: clamp(48px, 12.9vh, 116px);
+}
+.campaign-row:has(.campaign-person-words span) .campaign-face {
+  width: clamp(48px, 10vh, 92px);
+  height: clamp(48px, 10vh, 92px);
 }
 .campaign-person-words {
   display: flex;
@@ -5322,14 +5343,21 @@ body:not(.dev) .dev-only {
   gap: 12px;
   width: 100%;
 }
+.campaign-stand-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 24px;
+  flex: 1 1 auto;
+  max-width: 860px;
+  font: 700 var(--t-ui) / 1.35 var(--ui);
+}
 .campaign-stands p,
 .campaign-did p {
   margin: 0;
 }
 .campaign-coming {
-  flex: 1.6 1 320px;
+  width: 100%;
   min-width: 0;
-  align-self: start;
 }
 .dated-rows {
   display: grid;
@@ -5348,37 +5376,102 @@ body:not(.dev) .dev-only {
   padding-block: 0;
 }
 .campaign-did {
-  flex: 1 1 260px;
   min-width: 0;
-  align-self: start;
+  margin-left: 8px;
+  padding: 12px 14px 12px 18px;
+  border-radius: var(--section-radius);
+  background: var(--section-fill);
 }
-.campaign-did .dotvalue {
-  margin-left: 10px;
+.campaign-did header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+#sheet-body .campaign-did header button {
+  margin: 0;
 }
 .campaign-did h4 {
   margin: 0;
   font: 700 var(--t-ui) / 1.3 var(--ui);
   color: var(--cream);
 }
+.campaign-everyone .dated-rows {
+  grid-column: 1 / -1;
+}
 .campaign-everyone {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
+/* With people beside me there is one row more: the others give it room. */
+.campaign-board:has(.campaign-person-words span) .campaign-row {
+  min-height: min(56px, 6.2vh);
+}
+.campaign-board:has(.campaign-person-words span) .campaign-row:first-child {
+  min-height: min(118px, 13.1vh);
+}
+.campaign-board:has(.campaign-person-words span) .campaign-next {
+  min-height: min(108px, 12vh);
+}
+.campaign-board:has(.campaign-person-words span) .campaign-face {
+  width: clamp(48px, 9vh, 92px);
+  height: clamp(48px, 9vh, 92px);
+}
+.campaign-board:has(.campaign-person-words span)
+  .campaign-row:first-child
+  .campaign-face {
+  width: clamp(48px, 11.6vh, 104px);
+  height: clamp(48px, 11.6vh, 104px);
+}
+.campaign-board:has(.campaign-person-words span) .campaign-row-name {
+  padding-top: 10px;
+}
+.campaign-board:has(.campaign-person-words span)
+  .campaign-next
+  .campaign-row-body {
+  padding-block: 10px;
+}
+
 /* A short window keeps every row in sight: smaller faces and closer rows. */
 @media (max-height: 760px) {
   .campaign-board {
     gap: 3px;
   }
-  .campaign-face {
-    width: 56px;
-    height: 56px;
+  #sheet-body .campaign-board .campaign-row {
+    min-height: 0;
+  }
+  #sheet-body .campaign-board .campaign-row .campaign-face {
+    width: 48px;
+    height: 48px;
+  }
+  .campaign-board .dated-rows {
+    line-height: 1.2;
+  }
+  #sheet-body .campaign-board .campaign-did header button {
+    padding-block: 0;
+    min-height: 0;
   }
   .campaign-row-body {
     padding-block: 2px;
   }
+  .campaign-next .campaign-row-body {
+    padding-block: 6px;
+  }
+  .campaign-did {
+    padding-block: 4px;
+  }
   .campaign-row-name {
     padding-block: 4px;
+  }
+  #sheet-body .campaign-board .act-row .act-button {
+    min-height: 0;
+    padding: 1px 8px;
+  }
+  #sheet-body .campaign-board .act-row .act-button * {
+    font-size: 14px;
+    line-height: 1.2;
   }
 }
 
@@ -5388,6 +5481,12 @@ body:not(.dev) .dev-only {
     grid-template-columns:
       calc(var(--section-name-w) - 60px)
       minmax(0, 1fr);
+  }
+  .campaign-board .campaign-next {
+    grid-template-columns:
+      calc(var(--section-name-w) - 60px)
+      minmax(0, 584fr)
+      minmax(0, 454fr);
   }
   .campaign-row-name {
     padding-inline: 10px;
