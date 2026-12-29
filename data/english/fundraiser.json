@@ -1,0 +1,144 @@
+{
+  "source": "HS05, Asking the room for money (Dec 28)",
+  "nodes": {
+    "what": {
+      "lines": [
+        ["host", "I've never had this many people in here. I moved the couch."],
+        ["host", "So what do you want me to say about you?"]
+      ],
+      "choices": [
+        {
+          "id": "HS05.what.1",
+          "say": "\"Just my name. I'll do the rest.\"",
+          "reply": [
+            ["host", "Okay. Good. I was up half the night worrying about it."]
+          ]
+        },
+        {
+          "id": "HS05.what.3",
+          "say": "\"Did you tell them I'm going to ask for money?\"",
+          "reply": [
+            ["host", "No. Should I have?"],
+            ["host", "I told them it was a get-together."]
+          ]
+        },
+        {
+          "id": "HS05.what.4",
+          "when": "neverHeldOffice",
+          "say": "\"Why are you doing this for me?\"",
+          "reply": [
+            ["host", "Because nobody ever asked me to do anything like this."]
+          ]
+        }
+      ],
+      "silent": {
+        "id": "HS05.what.nothing",
+        "reply": [
+          [
+            "host",
+            "I'll just say your name, then. *(go to EVERYBODY LOOKS AT YOU)*"
+          ]
+        ]
+      }
+    },
+    "looks": {
+      "lines": [["host", "Everybody? Everybody, this is [your first name]."]],
+      "choices": [
+        {
+          "id": "HS05.looks.1",
+          "say": "(Tell them why you came, right away.)",
+          "reply": [
+            [
+              "you",
+              "Thank you for having me. I'm going to ask you for money tonight. I'm telling you now so you can eat, and you don't have to sit there wondering when it's coming."
+            ],
+            ["", "A few people laugh. You can feel them sit back."]
+          ]
+        },
+        {
+          "id": "HS05.looks.4",
+          "say": "\"We're going to win this.\"",
+          "reply": [
+            ["you", "We're going to win this. I can feel it."],
+            ["", "Somebody claps, all by themselves, and quits."]
+          ]
+        }
+      ],
+      "silent": {
+        "id": "HS05.looks.nothing",
+        "reply": [
+          ["host", "They're running for [the office]."],
+          ["host", "Go ahead, honey."]
+        ]
+      }
+    },
+    "why": {
+      "lines": [],
+      "choices": [
+        {
+          "id": "HS05.why.2",
+          "say": "(Say it for the kind of year it is.)",
+          "reply": [
+            [
+              "you",
+              "It costs money to run, and I don't have it. That's all. If I had it, I'd have used mine and not bothered you on a weeknight."
+            ]
+          ]
+        },
+        {
+          "id": "HS05.why.4",
+          "say": "\"Don't you want to say you were here at the start of it?\"",
+          "reply": [
+            [
+              "you",
+              "When this is over, people are going to say they were here at the start of it. I want you to be able to say it, and have it be true."
+            ],
+            [
+              "",
+              "Somebody likes that. Somebody else says, to their plate, \"Of what?\""
+            ]
+          ]
+        }
+      ],
+      "silent": {
+        "id": "HS05.why.nothing",
+        "reply": [
+          ["host", "They need money."],
+          ["host", "There. Somebody had to say it."]
+        ]
+      }
+    },
+    "how": {
+      "lines": [],
+      "choices": [
+        {
+          "id": "HS05.how.2",
+          "asks": true,
+          "say": "\"If you can't give, I still want your help.\"",
+          "reply": [
+            [
+              "you",
+              "If you can't give, I don't want you to feel bad. Take some of these home and give them to your neighbors. I need that just as much."
+            ]
+          ]
+        },
+        {
+          "id": "HS05.how.4",
+          "say": "(Stop there. Don't really ask.)",
+          "reply": [
+            ["you", "Well. So that's what it's for. Thank you for having me."],
+            [
+              "",
+              "They clap. Everybody goes back to the food. You see her look at the forms on the table."
+            ]
+          ]
+        }
+      ],
+      "silent": {
+        "id": "HS05.how.nothing",
+        "asks": true,
+        "reply": [["host", "The forms are by the door, everybody!"]]
+      }
+    }
+  }
+}

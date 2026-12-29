@@ -1,9 +1,6 @@
+import { goOnAtFundraiser, sayAtFundraiser } from "../fundraiser";
 import { handedIn } from "../filing-night";
-import {
-  askDonorRoom,
-  donorMeetingToday,
-  enterDonorRoom,
-} from "../../core2/modules/campaigns";
+import { donorMeetingToday } from "../../core2/modules/campaigns";
 import { coreAPI } from "../../core2/state";
 import { playerNowV1 } from "../../core2/player-stops-v1";
 import { keepVoice } from "../../director/speaker-voice";
@@ -459,8 +456,13 @@ export const campaignRoutes: readonly Route[] = [
       if (!meeting || meeting.id !== url.searchParams.get("meetingId"))
         throw new Error("That evening is over.");
       const move = url.pathname.slice("/api/campaign/party/".length);
-      if (move === "room") enterDonorRoom(api, meeting.id);
-      else if (move === "ask") askDonorRoom(api, meeting.id);
+      if (move === "room") goOnAtFundraiser(core, meeting.id);
+      else if (move === "say")
+        sayAtFundraiser(
+          core,
+          meeting.id,
+          url.searchParams.get("choiceId") ?? "",
+        );
       else if (move === "leave") state.outing = undefined;
       else if (move === "return") {
         state.visit = undefined;
