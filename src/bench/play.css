@@ -5783,8 +5783,7 @@ body:has(#sheet:not([hidden]) .politics-page) {
   margin: 0;
   color: var(--cream);
 }
-.politics-places,
-.issue-stance {
+.politics-places {
   display: flex;
   gap: 10px;
   justify-content: space-between;
@@ -5800,10 +5799,7 @@ body:has(#sheet:not([hidden]) .politics-page) {
 }
 .party-grid,
 .party-info,
-.party-side,
-.issues-subjects,
-.issues-laws,
-.issue-detail {
+.party-side {
   display: grid;
   gap: 8px;
 }
@@ -5825,11 +5821,7 @@ body:has(#sheet:not([hidden]) .politics-page) {
     .party-seats,
     .party-people,
     .party-positions,
-    .party-next,
-    .issues-subjects .roster,
-    .issue-hero,
-    .issue-record,
-    .issue-stance
+    .party-next
   ) {
   background: rgba(106, 92, 70, 0.23);
   border-radius: 3px;
@@ -5990,61 +5982,6 @@ body:has(#sheet:not([hidden]) .politics-page) {
 .party-seats > * {
   flex: none;
 }
-.issues-subjects {
-  grid-template-columns: 20fr minmax(0, 80fr);
-  grid-template-rows: minmax(0, 1fr);
-}
-.issues-laws {
-  grid-template-columns: 42fr 57fr;
-  grid-template-rows: minmax(0, 1fr);
-}
-.issues-laws .roster img {
-  object-fit: cover;
-  width: calc(100% + 16px);
-  margin: -8px -8px 6px;
-  min-height: 0;
-  flex: 1 1 0;
-}
-#sheet-body .issues-laws .pick-list .pick {
-  padding: 10px 13px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-}
-#sheet-body .issues-laws .pick-list .pick:has(span) {
-  grid-template-columns: minmax(0, 1fr) fit-content(46%);
-}
-#sheet-body .issues-laws .pick-list .pick span {
-  max-width: none;
-  text-align: right;
-}
-.issue-detail {
-  grid-template-rows: minmax(72px, 1fr) minmax(0, auto) auto;
-  overflow: auto;
-}
-.politics-page .issue-hero {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  isolation: isolate;
-  overflow: hidden;
-}
-.issue-hero img,
-.issue-hero:before {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: -2;
-}
-.issue-hero:before {
-  content: "";
-  background: linear-gradient(transparent 30%, #19130ff0);
-  z-index: -1;
-}
-.issue-detail.compact-art {
-  grid-template-rows: minmax(90px, 1fr) minmax(0, auto) auto;
-}
 #sheet-body .issue-record .secbody {
   background: none;
   padding: 8px 0;
@@ -6053,13 +5990,6 @@ body:has(#sheet:not([hidden]) .politics-page) {
   padding: 0;
   margin: 4px 0;
   font: 600 20px/1.2 var(--ui);
-}
-.politics-page .issue-stance {
-  padding: 12px 16px;
-  overflow: visible;
-}
-.issue-stance h3 {
-  font-size: 20px;
 }
 @media (max-height: 800px), (max-width: 1350px) {
   .politics-page {
@@ -6117,9 +6047,6 @@ body:has(#sheet:not([hidden]) .politics-page) {
 }
 #sheet-body .politics-page .party-next {
   gap: 10px;
-}
-#sheet-body .politics-page .issue-stance {
-  align-content: center;
 }
 #sheet-body .politics-page .party-name span {
   color: var(--gold);
@@ -8032,4 +7959,211 @@ body.less-motion *::after {
 #game:has(#talk:not([hidden])) #card-clock {
   padding: 0;
   color: var(--gold);
+}
+
+/* ---- Issues (ui/issues-page.mjs), the approved drawing ---- */
+.issues-page .politics-places {
+  flex-wrap: nowrap;
+}
+.issues-page .issues-subjects {
+  display: grid;
+  grid-template-columns: minmax(248px, 248fr) 1016fr;
+  grid-template-rows: minmax(0, 1fr);
+  gap: 8px;
+}
+.issues-page .issues-laws {
+  display: grid;
+  grid-template-columns: 424fr 576fr;
+  grid-template-rows: minmax(0, 1fr);
+  gap: 8px;
+}
+.issues-page .issue-subject-list,
+.issues-page .issue-law-list,
+.issues-page .issue-hero,
+.issues-page .issue-box,
+.issues-page .record-empty {
+  background: rgba(222, 200, 154, 0.085);
+  border-radius: 4px;
+}
+#sheet-body .issues-page .pick-list.roster {
+  margin: 0;
+  padding: 8px;
+  gap: 4px;
+  overflow: hidden;
+}
+#sheet-body .issues-page .issue-subject-list .pick {
+  height: 45px;
+  min-height: 45px;
+  padding: 0 10px;
+}
+#sheet-body .issues-page .issue-subject-list .pick b {
+  font: 500 19px/45px var(--ui);
+  white-space: nowrap;
+}
+#sheet-body .issues-page .issue-law-list .pick {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 12px;
+  padding: 0 14px;
+}
+#sheet-body .issues-page .issue-law-list .pick b {
+  flex: 1;
+  min-width: 0;
+}
+#sheet-body .issues-page .issue-law-list .pick b {
+  font: 500 20px/25px var(--ui);
+  text-align: left;
+}
+#sheet-body .issues-page .issue-law-list .pick span {
+  font: 400 19px var(--ui);
+  text-align: right;
+  white-space: nowrap;
+  max-width: none;
+}
+.issues-page .issue-list-art {
+  flex: 1 1 0;
+  margin: -8px -8px 0;
+  overflow: hidden;
+  border-radius: 4px 4px 0 0;
+}
+.issues-page .issue-list-art img,
+.issues-page .issue-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#sheet-body .issues-page .issue-more {
+  flex: none;
+  width: 100%;
+  margin-top: auto;
+}
+.issues-page .issue-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+  padding: 0;
+}
+.issues-page .issue-hero {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 6px;
+}
+.issues-page .issue-art {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 56px;
+  overflow: hidden;
+  border-radius: 4px 4px 0 0;
+}
+.issues-page .issue-art img {
+  position: absolute;
+  inset: 0;
+}
+#sheet-body .issues-page .issue-open {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 28px 20px 8px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: linear-gradient(transparent, rgba(16, 12, 8, 0.88));
+  text-align: left;
+  font: 600 23px/28px var(--ui);
+  color: var(--cream);
+  white-space: normal;
+}
+.issues-page .issue-fact {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 0 20px;
+  font: 500 19px/34px var(--ui);
+}
+.issues-page .issue-hero .issue-fact {
+  line-height: 42px;
+}
+.issues-page .issue-fact > :first-child {
+  white-space: nowrap;
+}
+.issues-page .issue-fact > :last-child {
+  font-weight: 400;
+  text-align: right;
+}
+.issues-page .issue-box {
+  flex: none;
+  padding: 14px 0 6px;
+}
+.issues-page .issue-box h3 {
+  font: 600 20px/26px var(--ui);
+  padding: 0 20px;
+}
+.issues-page .issue-box .issue-fact {
+  padding: 0 20px;
+}
+.issues-page .issue-stance {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px 12px 0;
+}
+.issues-page .issue-stance .tab-rail {
+  margin: 0;
+}
+#sheet-body .issues-page .issue-bill {
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid #b08c4e;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+  min-height: 0;
+  font: 500 19px/25px var(--ui);
+  color: var(--cream);
+  text-align: left;
+}
+.issues-page .issue-bills .issue-fact > :first-child {
+  white-space: normal;
+}
+.issues-page .issue-bills .issue-fact > :last-child {
+  white-space: nowrap;
+}
+.issues-page .issue-record p {
+  margin: 0 20px 8px;
+}
+.issues-page .issue-slot {
+  flex: none;
+}
+.issues-page .issue-slot:empty {
+  display: none;
+}
+.issues-page .issue-acts {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 16px;
+}
+.issues-page .issue-repeals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#sheet-body .issues-page .issue-acts .action {
+  min-width: 176px;
+}
+.issues-page .issue-detail > .issue-back {
+  align-self: flex-start;
+}
+.issues-page .issue-detail > .roster-title {
+  margin: 0 20px;
+}
+.issues-page .issue-record {
+  flex: 1 1 0;
+  overflow: auto;
 }

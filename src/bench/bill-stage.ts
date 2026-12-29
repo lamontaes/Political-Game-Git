@@ -602,7 +602,11 @@ export function callAmendmentVote(
  * cover the player's place) voted on it, and whether it reaches the player's place.
  * Read from the one stage view; nothing is counted here.
  */
-export function followedBills(core: CoreState, asId?: string) {
+export function followedBills(
+  core: CoreState,
+  asId?: string,
+  only: (bill: BillRow) => boolean = () => true,
+) {
   if (!core.modules.has(LEGISLATURE)) return [];
   const api = coreAPI(core);
   // A bill of a legislature's chamber (a state's or Congress's), by the body table.
@@ -636,7 +640,8 @@ export function followedBills(core: CoreState, asId?: string) {
       (bill) =>
         higher(bill.bodyOfficeId) ||
         reachesTown(api, billJurisdiction(api, bill)),
-    );
+    )
+    .filter(only);
   for (const bill of followed)
     sameLabel.set(labelOf(bill), (sameLabel.get(labelOf(bill)) ?? 0) + 1);
   return followed
@@ -670,6 +675,32 @@ export function followedBills(core: CoreState, asId?: string) {
         reachesYou: reachesTown(api, billJurisdiction(api, bill)),
       };
     });
+}
+
+/**
+ * The followed bills with a section on one law, newest first, each with where it
+ * stands and the day of that: decided, else the day the floor takes it up.
+ */
+export function billsAbout(core: CoreState, series: string, asId?: string) {
+  const about = (bill: BillRow) =>
+    bill.provisions.some(
+      (part) =>
+        (part.kind === "law-amount" && part.series === series) ||
+        (part.kind === "policy-question" && part.question === series),
+    );
+  return followedBills(core, asId, about).map(({ id, title, status }) => {
+    const paper = billPaper(core, id);
+    return {
+      id,
+      title,
+      status,
+      date:
+        paper.decision?.decidedOn ??
+        paper.floorDate ??
+        paper.agendaDate ??
+        null,
+    };
+  });
 }
 
 /**

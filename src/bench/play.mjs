@@ -28,7 +28,8 @@ import {
   didDays,
   inForceByDay,
 } from "./ui/issue-filter.mjs";
-import { partiesPage, issuesPage } from "./ui/politics-pages.mjs";
+import { partiesPage } from "./ui/politics-pages.mjs";
+import { issuesPage } from "./ui/issues-page.mjs";
 import { splitScreen } from "./ui/split-screen.mjs";
 import { tabBar, chooseTab } from "./ui/tab.mjs";
 import { plate } from "./ui/plate.mjs";
@@ -6622,66 +6623,8 @@ const sheets = {
       const votes = (law.votes ?? []).map((vote) =>
         row(vote.name, controls.meeting?.[vote.vote] ?? ""),
       );
-      // Repeal from the player's seat: an officeholder whose body has the
-      // power drafts the repeal through the one bill engine (a draft with
-      // the value 0, an amount zeroed or a yes-or-no law answered No, the
-      // same call dev mode's Repeal button makes) and opens its paper; where
-      // the player's bodies lack the power the page names the bodies that
-      // have it. A resident with no office sees neither.
-      const repealButtons = [];
-      const repealLines = [];
-      for (const level of law.levels) {
-        if (!level.row || !level.repeal) continue;
-        if (level.repeal.officeId) {
-          const officeId = level.repeal.officeId;
-          const params = { kind: "draft", officeId, value: "0" };
-          if (law.yesNo) params.question = law.series;
-          else params.series = law.series;
-          const button = makeButton({
-            className: "action",
-            textContent: `${labels.repeal} · ${setBy(level.level)}`,
-          });
-          button.addEventListener("click", async () => {
-            const out = await post(
-              `/api/seat/act?${new URLSearchParams(params)}`,
-            );
-            openBillPaper(
-              out.id,
-              (...nodes) => $("sheet-body").replaceChildren(...nodes),
-              () => openSheet("issues"),
-            );
-          });
-          repealButtons.push(button);
-        } else if (level.repeal.body) {
-          repealLines.push(
-            row(
-              setBy(level.level),
-              labels.repealElsewhere.replace("{body}", level.repeal.body),
-            ),
-          );
-        }
-      }
       return [
         stripSection(1, labels.inForce, ...inForce, ...statutes),
-        ...(repealButtons.length ? [buttonRow(...repealButtons)] : []),
-        ...(repealLines.length
-          ? [stripSection(5, labels.repeal, ...repealLines)]
-          : []),
-        ...(v.receipts?.series.includes(law.series)
-          ? [
-              stripSection(
-                2,
-                labels.board.impact,
-                row(
-                  labels.board.receipts.replace(
-                    "{date}",
-                    dateWords(v.receipts.since),
-                  ),
-                  roundedMoney(v.receipts.collectedMinor),
-                ),
-              ),
-            ]
-          : []),
         ...(measures.length ? [buttonRow(...measures)] : []),
         ...(coming.length ? [stripSection(2, labels.coming, ...coming)] : []),
         ...(changed.length
@@ -6700,6 +6643,34 @@ const sheets = {
         races: campaign.campaigns,
         post,
         state: issueFilter,
+        town: me.placeName.split(",")[0],
+        lawText,
+        dateWords,
+        money: roundedMoney,
+        billsAbout: (series) =>
+          api(`/api/bills/about?${new URLSearchParams({ series })}`),
+        openBill: (billId) =>
+          openBillPaper(
+            billId,
+            (...nodes) => $("sheet-body").replaceChildren(...nodes),
+            () => openSheet("issues"),
+          ),
+        // A repeal is drafted on the spot from the body that holds the power;
+        // any other bill is written on the office's own page.
+        writeBill: async (law, officeId) => {
+          if (!officeId) return openSheet("office");
+          const params = { kind: "draft", officeId, value: "0" };
+          if (law.yesNo) params.question = law.series;
+          else params.series = law.series;
+          const out = await post(
+            `/api/seat/act?${new URLSearchParams(params)}`,
+          );
+          openBillPaper(
+            out.id,
+            (...nodes) => $("sheet-body").replaceChildren(...nodes),
+            () => openSheet("issues"),
+          );
+        },
         groupOf,
         policyLabel,
         valueText,
