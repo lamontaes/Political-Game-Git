@@ -5433,10 +5433,22 @@ body:not(.dev) .dev-only {
 }
 .where-i-stand .roster-screen {
   width: 100%;
+  gap: 8px;
+  align-items: stretch;
+}
+/* The areas and the questions each sit on their own tile, as drawn. */
+.where-i-stand .roster-screen > .roster,
+.where-i-stand .roster-screen > .roster-page {
+  padding: 12px;
+  border-radius: 4px;
+  background: var(--section-fill);
+}
+#sheet-body .where-i-stand .roster-page {
+  padding: 16px 24px;
 }
 .stand-table {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto repeat(var(--rivals), 88px);
+  grid-template-columns: minmax(0, 1fr) auto repeat(var(--rivals), 110px);
   column-gap: 14px;
   row-gap: 8px;
   align-items: center;
@@ -5486,6 +5498,7 @@ body:not(.dev) .dev-only {
   flex-wrap: nowrap;
 }
 #sheet-body .stand-said {
+  white-space: nowrap;
   text-align: center;
   font: 500 var(--t-label)/1.2 var(--ui);
   color: var(--cream);
@@ -9056,6 +9069,11 @@ body.less-motion *::after {
   height: calc(var(--vh) - 100px);
   min-width: 0;
 }
+/* My life and Work and school end where their words end. */
+#game.in-play #sheet.fits:has(.life-page) {
+  height: auto;
+  max-height: calc(var(--vh) - 100px);
+}
 #sheet-body:has(.you-page, .life-page) {
   max-width: none;
 }
@@ -9251,6 +9269,11 @@ body.less-motion *::after {
 }
 #sheet:has(.life-page) #sheet-tabs button:not(.on) {
   background: rgba(24, 21, 17, 0.8);
+}
+/* No picture on record: the heading stands alone. */
+.life-head.bare {
+  height: auto;
+  margin: 0;
 }
 .life-head h2 {
   margin: 0;

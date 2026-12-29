@@ -1,4 +1,5 @@
 import { talksWith } from "../director/talks";
+import { schoolsAttended } from "../core2/past-school";
 import { drawing, isPlacement } from "./placement";
 import { historyOf } from "../core2/past";
 import { officeById, servingTermsOf, termById } from "../core2/modules/offices";
@@ -205,6 +206,27 @@ export function workplaceOf(core: CoreState, person: PersonState): string {
     ),
     job.organizationId,
   );
+}
+
+/** Work and school's own pictures: the latest school attended, and where they work now; null where no record gives one. */
+export function lifePictures(
+  core: CoreState,
+  personId: string,
+  minuteOfDay: number,
+): { school: string | null; work: string | null } {
+  const person = core.people.get(personId as PersonId);
+  if (!person) throw new Error("No such person.");
+  const url = (place: string | null) =>
+    place ? backdropFor(core, place, minuteOfDay, personId).url : null;
+  const school = schoolsAttended(core, personId).at(-1);
+  return {
+    school: url(school ? orgPlace(core, school.schoolId) : null),
+    work: url(
+      person.jobId || servingOfficeKinds(core, personId).length
+        ? workplaceOf(core, person)
+        : null,
+    ),
+  };
 }
 
 /** The place's state (USPS code), from the core's place records. */

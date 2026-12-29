@@ -4,6 +4,7 @@
 // record and Stop me for along the bottom. A band shows only when the office
 // has that thing today or in the week ahead, and a button only when the engine
 // takes that answer now. It lays out what the office views hand it.
+import { writeSignature } from "./signature.mjs";
 import { el } from "./dom.mjs";
 import { makeButton } from "./button.mjs";
 import { face } from "./face.mjs";
@@ -393,7 +394,13 @@ function bands(ctx, data) {
       );
     });
     answers.append(
-      button(t.signIt, () => desk("sign")),
+      button(t.signIt, async () => {
+        await writeSignature(answers, {
+          id: ctx.me.id,
+          name: ctx.me.names[ctx.me.id],
+        });
+        await desk("sign");
+      }),
       veto,
       read(bill.billId),
     );

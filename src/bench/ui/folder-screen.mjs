@@ -114,7 +114,9 @@ function openPage(page, { labels, desk, choosing, on }) {
         button(desk.back, on.stopVeto),
       ]
     : [
-        button(desk.sign, () => on.sign(page.billId)),
+        button(desk.sign, (event) =>
+          on.sign(page.billId, event.currentTarget.parentElement),
+        ),
         button(desk.veto, on.startVeto),
       ];
   return [

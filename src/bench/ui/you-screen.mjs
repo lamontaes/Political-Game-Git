@@ -122,6 +122,7 @@ export function lifeScreen({
     el("h2", { textContent: current.label }),
   );
   if (picture) head.style.setProperty("--room", `url("${picture}")`);
+  else head.classList.add("bare");
   return [
     el(
       "div",

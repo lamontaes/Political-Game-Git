@@ -1,6 +1,7 @@
 /* global AbortController, document, fetch, getComputedStyle, requestAnimationFrame, NodeFilter, URLSearchParams, setTimeout, setInterval, window, localStorage, ResizeObserver, MutationObserver, Image, console */
 // The game screen on the new core: one scene, the player card, the menus.
 // Words on screen are record data, engine text and control names only.
+import { writeSignature } from "./ui/signature.mjs";
 import { lifeScreen, whoScreen } from "./ui/you-screen.mjs";
 import { makeButton, buttonRow } from "./ui/button.mjs";
 import { giveReason } from "./ui/hover-reason.mjs";
@@ -1676,10 +1677,14 @@ function atFolder(first) {
               act(
                 `/api/nominations?${new URLSearchParams({ post: entry, nomineeId })}`,
               )(),
-            sign: (billId) =>
-              act(
-                `/api/desk?${new URLSearchParams({ billId, how: "sign" })}`,
-              )(),
+            sign: (billId, slot) =>
+              writeSignature(slot, { id: me.id, name: me.names[me.id] })
+                .then(
+                  act(
+                    `/api/desk?${new URLSearchParams({ billId, how: "sign" })}`,
+                  ),
+                )
+                .catch(reject),
             veto: (billId, reason) =>
               act(
                 `/api/desk?${new URLSearchParams({ billId, how: "veto", reason })}`,
@@ -1762,6 +1767,11 @@ function atDesk() {
                         choosing = item.billId;
                         return draw(bills);
                       }
+                      if (how === "sign")
+                        await writeSignature(b.parentElement, {
+                          id: me.id,
+                          name: me.names[me.id],
+                        });
                       draw(await decide(item.billId, how));
                     });
                     return b;
@@ -4431,7 +4441,10 @@ const sheets = {
   },
   // Work and school: My life's layout with those two kinds of record, and the way to Find a job.
   async workschool() {
-    const records = await ownHistory();
+    const [records, pictures] = await Promise.all([
+      ownHistory(),
+      api(`/api/life-pictures?id=${encodeURIComponent(me.id)}`),
+    ]);
     const labels = controls.who;
     const lines = [...records]
       .sort((a, b) => a.date.localeCompare(b.date))
@@ -4458,7 +4471,7 @@ const sheets = {
       chosen: workStretch,
       opening: null,
       people: [],
-      picture: me.scene?.backdrop?.url,
+      picture: pictures[workStretch ?? "school"],
       empty: labels.nothingYet,
       onPick: (key) => {
         workStretch = key;

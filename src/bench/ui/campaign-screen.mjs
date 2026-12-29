@@ -1,5 +1,6 @@
 /* global URLSearchParams, window */
 // Moved out of src/bench/play.mjs by scripts/screens/split-client.mjs: campaignParts takes the page's context first.
+import { officeHeading } from "./find-a-race-screen.mjs";
 import { line } from "./text.mjs";
 import { makeButton } from "./button.mjs";
 import { amountPage, everyonePage } from "./campaign-ask-screen.mjs";
@@ -245,7 +246,7 @@ export async function campaignParts(ctx) {
     const part = { filing, contest };
     // The race and its day, in the head of a page opened from the board.
     const aside = contest
-      ? `${contest.title}, ${dateWords(contest.electionDate, { year: false })}`
+      ? `${officeHeading(contest, ctx.controls.localRaces)}, ${dateWords(contest.electionDate, { year: false })}`
       : "";
     const stood = standsSet(race);
     // What the last act from this board did.
