@@ -74,7 +74,10 @@ const who = (core: CoreState, id: string) => {
 
 /** A bill: its number, whose it is, and what it does in one sentence. */
 function billFacts(core: CoreState, bill: BillRow) {
-  const { title, spoken } = billPaper(core, bill.id);
+  const paper = billPaper(core, bill.id);
+  const { spoken } = paper;
+  // A bill is listed by its short name; one with no named policy has only its full title.
+  const title = paper.shortTitle ?? paper.title;
   // A bill nothing is known of but its number has only that for a title.
   if (title === spoken) throw missing("what a bill does", bill.id);
   return {

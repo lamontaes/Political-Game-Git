@@ -11928,8 +11928,6 @@ body.less-motion *::after {
   gap: 12px;
   width: 1252px;
   max-width: 100%;
-  /* As tall as what waits, up to the drawing's height. */
-  max-height: min(556px, calc(var(--vh) - 232px));
   min-height: 0;
   font-family: var(--ui);
 }
@@ -12151,10 +12149,6 @@ body.less-motion *::after {
 }
 #sheet-body .yo .yo-tabs [data-act="write-a-bill"] {
   margin-left: auto;
-}
-/* Several bodies to write for stand together at the right. */
-#sheet-body .yo .yo-tabs [data-act="write-a-bill"] ~ [data-act="write-a-bill"] {
-  margin-left: 0;
 }
 .yo-list-stops .setting {
   flex-direction: row;
@@ -12908,5 +12902,36 @@ body.less-motion *::after {
   #sheet-body .find-a-race .race-details button {
     min-height: 26px;
     padding-block: 2px;
+  }
+}
+/* Your office fills the page whether there is one thing to do or nothing. */
+#game.in-play #sheet.politics-wide.fits:has(.yo) {
+  height: min(764px, calc(var(--vh) - 100px));
+}
+#sheet.politics-wide:has(.yo) #sheet-body {
+  flex: 1;
+  min-height: 0;
+}
+#sheet.politics-wide #sheet-body .yo {
+  height: 100%;
+  /* Never wider than the page, so the answers at the right stay on it. */
+  width: 100%;
+  max-width: 1252px;
+  min-width: 0;
+}
+/* In a narrow window three callers share less room, so faces and type shrink to fit. */
+@media (max-width: 1360px) {
+  #sheet-body .yo .yo-pick .yo-face {
+    width: 56px;
+    height: 60px;
+  }
+  #sheet-body .yo .yo-pick .yo-person {
+    gap: 8px;
+  }
+  #sheet-body .yo .yo-pick .yo-person-words {
+    font: 400 15px/19px var(--ui);
+  }
+  #sheet-body .yo .yo-pick .yo-person-words b {
+    font: 500 16px/20px var(--ui);
   }
 }

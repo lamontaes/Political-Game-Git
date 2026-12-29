@@ -347,16 +347,17 @@ export async function seatRows(ctx) {
   for (const body of v.bodies) {
     for (const m of body.members)
       ctx.me.names = { ...ctx.me.names, [m.key]: m.name };
+  }
+  // One button for the office: where there are two chambers, the page it opens asks which.
+  if (v.bodies.length) {
     const write = makeButton({
       className: "action",
-      textContent:
-        // More than one body to write for: the button names which.
-        v.bodies.length > 1
-          ? `${seat.title ?? ""} · ${body.title}`
-          : (seat.title ?? ""),
+      textContent: seat.title ?? "",
     });
     write.dataset.act = "write-a-bill";
-    write.addEventListener("click", () => ctx.openBillStart(body.officeId));
+    write.addEventListener("click", () =>
+      ctx.openBillStart(v.bodies[0].officeId),
+    );
     draftNodes.push(write);
   }
   const floor = ctx.controls.floor;
