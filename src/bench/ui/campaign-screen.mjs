@@ -1,6 +1,5 @@
 /* global URLSearchParams */
 // Moved out of src/bench/play.mjs by scripts/screens/split-client.mjs: campaignParts takes the page's context first.
-import { el } from "./dom.mjs";
 import { numberBox } from "./fields.mjs";
 import { bold, line } from "./text.mjs";
 import { makeButton, buttonRow } from "./button.mjs";
@@ -38,16 +37,11 @@ function standingRows(ctx, { causes, filingCloses, poll }) {
     { label: words.warmer, value: String(mine?.warmer ?? 0) },
     { label: words.cooler, value: String(mine?.cooler ?? 0) },
     ...others.map((who) => ({
-      label: words.against,
-      value: el(
-        "span",
-        {},
-        nameLink(who.name, () => {
-          ctx.closeSheet();
-          ctx.showPerson({ personId: who.candidateId });
-        }),
-        ` · ${ctx.controls.campaignResults.reached.replace("{n}", who.reached)}`,
-      ),
+      label: nameLink(who.name, () => {
+        ctx.closeSheet();
+        ctx.showPerson({ personId: who.candidateId });
+      }),
+      value: ctx.controls.campaignResults.reached.replace("{n}", who.reached),
     })),
     ...(filingCloses
       ? [{ label: words.closes, value: dateWords(filingCloses) }]
@@ -185,7 +179,10 @@ export async function campaignParts(ctx) {
                   ? `${ctx.controls.campaignActs[kind] ?? ""}: ${result.contacted} · ${Object.entries(
                       result.answers,
                     )
-                      .map(([k, n]) => `${ctx.plain(k) ?? ""} ${n}`)
+                      .map(
+                        ([k, n]) =>
+                          `${ctx.controls.raceStanding[k] ?? ctx.plain(k) ?? ""} ${n}`,
+                      )
                       .join(" · ")}`
                   : result.reached !== undefined
                     ? `${ctx.controls.campaignActs[kind] ?? ""}: ${ctx.controls.campaignResults.reached.replace("{n}", result.reached)}`
@@ -195,13 +192,8 @@ export async function campaignParts(ctx) {
         ctx.campaignLines = result.answers
           .filter((a) => a.yes)
           .map((a) => a.name);
-      // A speech is seen where it was given, with the people it reached.
-      if (result.scene) {
-        ctx.closeSheet();
-        ctx.setBackdrop(result.scene.backdrop);
-        ctx.drawHere(result.scene);
-        return;
-      }
+      // It's done where it happens; what came of it shows on the board, over that room.
+      if (result.scene) ctx.setBackdrop(result.scene.backdrop);
       ctx.backToCampaign(filing.id);
     };
     const T = ctx.controls.campaignBoard;

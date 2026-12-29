@@ -44,7 +44,8 @@
     "reached": "Voters reached",
     "warmer": "Warmer to you",
     "cooler": "Cooler to you",
-    "against": "Running against",
+    "undecided": "Undecided",
+    "no-opinion": "No opinion",
     "closes": "Filing closes",
     "poll": "Last poll",
     "asked": "{n} asked"

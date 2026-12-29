@@ -27,6 +27,7 @@ import {
   requireCore,
   sitDown,
   state,
+  withTalkable,
 } from "../session-state";
 
 export const campaignRoutes: readonly Route[] = [
@@ -170,14 +171,17 @@ export const campaignRoutes: readonly Route[] = [
       request.method === "POST" && url.pathname === "/api/campaign/speech",
     run: async ({ url, send }) => {
       if (!state.player?.personId) throw new Error("Choose a resident first.");
-      send(
-        200,
-        speechGive(requireCore(), state.player.personId, {
-          filingId: url.searchParams.get("filingId") ?? "",
-          question: url.searchParams.get("question") ?? "",
-          venue: url.searchParams.get("venue") ?? "",
-        }),
-      );
+      const id = state.player.personId as PersonId;
+      const given = speechGive(requireCore(), id, {
+        filingId: url.searchParams.get("filingId") ?? "",
+        question: url.searchParams.get("question") ?? "",
+        venue: url.searchParams.get("venue") ?? "",
+      });
+      send(200, {
+        ...given,
+        // Only someone in the crowd who has something to say can be tapped.
+        scene: withTalkable(requireCore(), id, given.scene),
+      });
       return;
     },
   },

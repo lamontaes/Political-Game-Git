@@ -2017,8 +2017,8 @@ $("hour").addEventListener("click", () => {
 let seenNews;
 async function newsCount() {
   const rows = await api(`/api/news?id=${encodeURIComponent(me.id)}`);
-  // Every row News lists (its public records), the same rows its screen draws.
-  return rows.length;
+  // Only what News has to show: a record with no headline lights no dot.
+  return rows.filter(storyHeadline).length;
 }
 async function markNews(read) {
   const count = await newsCount();
@@ -2382,7 +2382,7 @@ function ticketSection(filing, ticket) {
     );
     await openSheet("campaign");
   };
-  // Asking is a conversation: it plays as a scene, and the answer is theirs.
+  // The answer is theirs. With no scene to play, the race shows who said yes.
   const ask = async (personId) => {
     const asked = await post(
       `/api/campaign/running-mate/ask?${new URLSearchParams({ filingId: filing.id, personId })}`,
@@ -2393,6 +2393,7 @@ function ticketSection(filing, ticket) {
     // The sit-down itself first; anything else that came up waits behind it.
     if (asked.story) await showStory(asked.story);
     else if (moment) await showStory(moment.recordId);
+    else await openSheet("campaign");
   };
   const rowLabel = (c) =>
     (c.work && c.place

@@ -1,6 +1,7 @@
 // The play server's shared state and the few helpers the route files call, in the one module both handler.ts
 // and src/bench/routes/ import (a route file never imports handler.ts). Moved by scripts/screens/split-routes.mjs.
 import type { CoreState, PersonId } from "../core2/types";
+import { momentOpens } from "../director/written-scene";
 import { fullName } from "../english/said-as";
 import type { Director } from "../director/ledger";
 import type { BenchPlayer } from "./player";
@@ -336,7 +337,10 @@ export function sitDown(
   );
   const spent = state.player?.spend(asked.hours);
   return {
-    ...(staged ? { story: staged.momentId } : {}),
+    ...(staged &&
+    momentOpens(requireCore(), state.director!, personId, staged.momentId)
+      ? { story: staged.momentId }
+      : {}),
     ...(spent ? { packet: spent.packet, names: namesFor(spent.packet) } : {}),
   };
 }

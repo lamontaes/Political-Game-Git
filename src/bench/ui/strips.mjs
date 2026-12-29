@@ -186,7 +186,9 @@ export function dotRows(rows, { oneLine = false } = {}) {
       el(
         "div",
         { className: "dotrow" },
-        el("span", { className: "dotlabel", textContent: row.label }),
+        row.label instanceof Node
+          ? el("span", { className: "dotlabel" }, row.label)
+          : el("span", { className: "dotlabel", textContent: row.label }),
         el("span", { className: "dotleader" }),
         row.value instanceof Node
           ? el("span", { className: "dotvalue" }, row.value)
