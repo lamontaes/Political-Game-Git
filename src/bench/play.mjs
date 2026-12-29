@@ -284,6 +284,9 @@ const screenContext = {
   get leanWord() {
     return leanWord;
   },
+  get lifeSentence() {
+    return lifeSentence;
+  },
   get lifeSection() {
     return lifeSection;
   },

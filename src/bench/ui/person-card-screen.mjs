@@ -25,9 +25,6 @@ export async function personCardNode(
   const labels = ctx.controls.person;
   const known = c.publicKnowledge;
   const stance = ctx.voteWords();
-  const pronoun = c.pronouns;
-  const fill = (text) =>
-    text.replace(/\{(\w+)\}/g, (_all, slot) => pronoun?.[slot] ?? "");
   const sub = [c.toMe && capitalized(c.toMe), c.age]
     .filter((part) => part !== null && part !== undefined && part !== "")
     .join(", ");
@@ -37,12 +34,25 @@ export async function personCardNode(
     ...(known
       ? [
           ["party", known.party],
-          ["since", ctx.dateOrValue(known.serviceStart)],
+          // The office's own row already says since when.
+          [
+            "since",
+            (c.summary ?? []).some((row) =>
+              row.value.includes(
+                labels.sinceYear.replace(
+                  "{year}",
+                  String(known.serviceStart).slice(0, 4),
+                ),
+              ),
+            )
+              ? null
+              : ctx.dateOrValue(known.serviceStart),
+          ],
           ["votes", known.votesOnRecord],
           ["sponsored", known.lawsSponsored],
           ["signed", known.lawsSigned],
         ]
-          .filter(([, value]) => value !== null && value !== undefined)
+          .filter(([, value]) => value !== null && value !== undefined && value)
           .map(([key, value]) => ({
             label: labels.publicRecord[key],
             value: String(value),
@@ -51,13 +61,7 @@ export async function personCardNode(
   ];
   // Where they stand: what you have learned of their leaning, and each public
   // position under For or Against.
-  const view = c.view
-    ? ctx.leanWord(c.view)
-    : c.viewUnknown
-      ? pronoun
-        ? fill(ctx.controls.who.viewUnknown)
-        : ctx.controls.who.viewUnknownThey
-      : null;
+  const view = c.view ? ctx.leanWord(c.view) : null;
   const positions = known?.positions ?? [];
   const side = (title, rows) =>
     rows.length
@@ -137,7 +141,18 @@ export async function personCardNode(
         )
       : null,
     c.history?.length
-      ? ctx.markLife(band(labels.biography, ...ctx.lifeSection(c.history)))
+      ? ctx.markLife(
+          band(
+            labels.biography,
+            ...ctx.lifeSection(
+              c.history.map((line) => ({
+                ...line,
+                label: line.years.join(", "),
+                value: ctx.lifeSentence(line, ctx.controls.who),
+              })),
+            ),
+          ),
+        )
       : null,
   ].filter(Boolean);
   const extras = [];

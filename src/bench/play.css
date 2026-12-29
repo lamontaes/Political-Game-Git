@@ -11859,17 +11859,20 @@ body.less-motion *::after {
   margin: 0;
 }
 .person-sides {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  gap: 24px;
+  display: flex;
+  align-items: start;
+  gap: 32px;
+}
+.person-side-list {
+  flex: 0 1 auto;
+  min-width: 0;
 }
 .person-side-list h4 {
   margin: 0 0 4px;
   font: 700 var(--t-label) / 1.3 var(--ui);
   color: var(--gold);
 }
-.person-relative-row {
+.person-relatives {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 22px;
@@ -11890,6 +11893,7 @@ body.less-motion *::after {
 }
 .person-relative b,
 .person-relative i {
+  white-space: nowrap;
   display: block;
   font: 700 var(--t-read) / 1.35 var(--ui);
   font-style: normal;
@@ -11942,4 +11946,19 @@ body.less-motion *::after {
     padding-block: 6px;
     line-height: 1.3;
   }
+}
+/* The frame ends where the content ends, and their shoulders sit on its edge. */
+#game.in-play #person.dossier {
+  bottom: auto;
+  height: auto;
+  max-height: calc(var(--vh) - 100px);
+  padding-bottom: 0;
+}
+.person-bands {
+  padding-bottom: 14px;
+}
+/* Family goes across: each takes only its own width. */
+#person-facts .person-relatives > .person-relative {
+  width: auto;
+  flex: 0 0 auto;
 }
