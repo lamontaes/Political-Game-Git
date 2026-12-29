@@ -4012,16 +4012,22 @@ body:not(.dev) .dev-only {
 }
 /* Approved Travel: nine places, the chosen destination, then the two control rows. */
 #game.in-play #sheet.fits:has(.travel-screen) {
-  right: var(--gutter);
-  bottom: 84px;
-  width: auto;
+  left: max(104px, calc((var(--vw) - 1312px) / 2));
+  right: auto;
+  top: 10px;
+  bottom: auto;
+  width: min(1312px, calc(var(--vw) - 104px - var(--gutter)));
   max-width: none;
-  padding: 20px 24px 15px;
+  height: min(804px, calc(var(--vh) - 86px));
+  max-height: none;
+  padding: 16px 24px 12px;
 }
 #sheet.fits #sheet-body:has(.travel-screen) {
   flex: 1;
+  min-height: 0;
   max-width: none;
   overflow: hidden;
+  margin-top: 8px;
 }
 .travel-screen,
 .travel-left,
@@ -4033,26 +4039,26 @@ body:not(.dev) .dev-only {
 }
 .travel-screen {
   height: 100%;
-  grid-template-columns: minmax(0, 1.84fr) minmax(342px, 1fr);
+  grid-template-columns: minmax(0, 808fr) minmax(342px, 440fr);
   gap: 16px;
-  font: 600 var(--t-ui)/1.2 var(--ui);
+  font: 600 var(--t-ui) / 1.2 var(--ui);
 }
 .travel-left,
 .travel-preview {
-  grid-template-rows: minmax(0, 1fr) auto;
-  gap: 12px;
+  grid-template-rows: minmax(0, 1fr) 40px;
+  gap: 14px;
 }
 .travel-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: repeat(3, minmax(0, 1fr));
   gap: 8px;
-  padding: 3px;
+  padding: 0;
 }
 #sheet-body .travel-screen button {
   margin: 0;
   white-space: normal;
   overflow-wrap: anywhere;
-  font: 600 var(--t-ui)/1.12 var(--ui);
+  font: 600 var(--t-ui) / 1.12 var(--ui);
 }
 #sheet-body .travel-tile {
   display: flex;
@@ -4092,9 +4098,9 @@ body:not(.dev) .dev-only {
   font-weight: 600;
 }
 #sheet-body .travel-tile:is(:hover, :focus-visible, [aria-pressed="true"]) {
-  box-shadow:
-    0 0 0 3px #ae8d55,
-    var(--halo-glow);
+  outline: 3px solid var(--pick-on);
+  outline-offset: -3px;
+  box-shadow: var(--halo-glow);
 }
 .travel-nav,
 .travel-tabs {
@@ -4104,83 +4110,106 @@ body:not(.dev) .dev-only {
 }
 .travel-nav {
   justify-content: space-between;
-  padding-inline: 3px;
+  padding-inline: 0;
 }
 #sheet-body .travel-nav button,
 #sheet-body .travel-go {
   min-height: 40px;
   padding: 6px 13px;
 }
+#sheet-body .travel-more {
+  min-width: 168px;
+}
 #sheet-body .travel-tabs button[aria-pressed="true"],
 #sheet-body .travel-go {
-  background: #ae8d55;
-  color: #21190f;
+  background: var(--pick-on);
+  color: var(--pick-ink);
 }
 #sheet-body .travel-go {
   width: calc(100% - 40px);
   justify-self: start;
 }
 .travel-detail {
-  background: rgba(214, 190, 140, 0.08);
+  background: var(--wash);
+  border-radius: var(--section-radius);
   min-height: 0;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
   overflow-y: auto;
   scrollbar-width: thin;
   padding-bottom: 12px;
 }
 .travel-hero {
   position: relative;
+  flex: none;
   width: 100%;
-  aspect-ratio: 16 / 9;
-  max-height: calc(var(--vh) * 0.28);
-}
-/* Leave room for a second row of people in shorter windows. */
-.travel-detail:has(.travel-person:nth-child(5)) .travel-hero {
-  max-height: calc(var(--vh) * 0.2);
+  height: 256px;
+  max-height: calc(var(--vh) * 0.29);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
 }
 .travel-hero::after {
-  background: linear-gradient(transparent 55%, #302920);
+  background: linear-gradient(transparent 32%, var(--shade) 96%);
 }
-#sheet-body .travel-detail h2,
-#sheet-body .travel-detail h3 {
-  font: 600 22px/1.12 var(--ui);
+#sheet-body .travel-hero h2 {
+  position: relative;
+  z-index: 1;
+  font: 700 var(--t-h3) / 1.15 var(--ui);
   color: var(--text);
   text-transform: none;
-  margin: 0 20px 5px;
+  margin: 0 20px 10px;
   letter-spacing: normal;
   overflow-wrap: anywhere;
 }
 #sheet-body .travel-detail h3 {
-  font-size: 20px;
-  margin-top: 18px;
+  font: 600 var(--t-read) / 1.15 var(--ui);
+  color: var(--text);
+  text-transform: none;
+  margin: 0 20px 8px;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}
+.travel-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 8px 20px 0;
 }
 .travel-time,
 .travel-status {
-  margin: 4px 20px;
+  margin: 0;
 }
 .travel-time {
   color: var(--gold);
 }
 .travel-does {
   display: grid;
-  gap: 7px;
+  gap: 8px;
   list-style: none;
-  margin: 14px 20px 0;
+  margin: 12px 20px 0;
   padding: 0;
 }
 .travel-does li {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: var(--control-fill);
-  padding: 9px 8px;
+  border-radius: var(--control-radius);
+  padding: 8px 12px;
   text-align: center;
+}
+.travel-people {
+  margin-top: auto;
+  padding-top: 14px;
 }
 .travel-list {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 4px;
+  gap: 6px;
   padding: 0 12px;
-}
-.travel-list:has(> :nth-child(5)):not(:has(> :nth-child(7))) {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 #sheet-body .travel-screen .travel-person {
   background: transparent;
@@ -4189,7 +4218,7 @@ body:not(.dev) .dev-only {
   align-items: center;
   padding: 2px;
   min-width: 0;
-  font-size: 16px;
+  font-size: 0.88em;
 }
 .travel-person .crop {
   position: relative;
@@ -4201,6 +4230,11 @@ body:not(.dev) .dev-only {
 }
 .travel-person span:last-child {
   max-width: 100%;
+}
+@media (max-height: 820px) {
+  .travel-hero {
+    height: 176px;
+  }
 }
 
 /* ---- Money (on framed plates): the cash large, each month's
