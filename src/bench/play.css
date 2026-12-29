@@ -5512,6 +5512,10 @@ body:not(.dev) .dev-only {
   height: 100%;
   min-height: 0;
 }
+/* A short budget still leaves the job and home pictures their whole row. */
+.money-page:not(.campaigning) {
+  grid-template-rows: minmax(min(620px, 66vh), 1fr);
+}
 .money-page.jobless > .money-tile {
   grid-column: span 2;
 }
