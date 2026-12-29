@@ -47,6 +47,7 @@ import {
   organizationName,
   stateInSentence,
 } from "../director/words";
+import { jurisdictionName, whatTheyAreTo } from "./people-map";
 import { relationWord, schoolsOf } from "./words";
 import { faceOf, scenePlace } from "./scene";
 import {
@@ -1362,6 +1363,7 @@ function officialCard(core: CoreState, viewerId: string, id: string) {
     ],
     history: historyRows(lines),
     colleagues: [],
+    toMe: office?.title ?? null,
     // The public record's "since" is the run's first term too.
     publicKnowledge: withSince(
       publicKnowledge ?? {
@@ -1419,16 +1421,6 @@ function tieBetween(core: CoreState, viewerId: string, otherId: string) {
         ((row.actorId === viewerId && row.otherId === otherId) ||
           (row.otherId === viewerId && row.actorId === otherId)),
     );
-}
-
-/** A jurisdiction by its place's name; one the world keeps only at its state's level, by the state's; none for the nation. */
-function jurisdictionName(jurisdiction: string | undefined): string | null {
-  if (!jurisdiction || jurisdiction === "US") return null;
-  const place = corePlaceByJurisdictionId(jurisdiction as never);
-  if (place) return place.displayName;
-  const state = coreStateKeyOfJurisdictionId(jurisdiction);
-  const name = state ? coreStateName(state.replace(/^US-/, "")) : null;
-  return name ? stateInSentence(name) : null;
 }
 
 /** One office a person has held: its title, the place it serves and its years (`to` null while they serve). */
@@ -1661,6 +1653,19 @@ export function knownCard(core: CoreState, viewerId: string, otherId: string) {
         }
       : null;
   const held = officesHeld(core, termsOfPerson(coreAPI(core), otherId));
+  // Family and past show only to someone who has met them; a stranger sees
+  // what is public, the offices they have held (CTO, Dec 29).
+  const met =
+    viewerId === otherId || family || housemate || coworker || Boolean(tie);
+  const pronouns =
+    viewerId === otherId
+      ? null
+      : pronounWords(
+          other.looks?.pronouns ?? pronounSetOfGender(other.looks?.gender),
+        );
+  const facePlaceId = scenePlace(core, viewerId).place;
+  const theirs = pronouns?.possessive.toLowerCase() ?? controls.person.their;
+  const mineOf = familyFactsOf(viewer);
   const summaryNow = {
     office: run,
     held,
@@ -1678,7 +1683,10 @@ export function knownCard(core: CoreState, viewerId: string, otherId: string) {
       : null,
     school: school?.name ?? null,
     place: homePlace,
-    born: { year: other.birthDate.slice(0, 4), place: bornIn },
+    born:
+      met || held.length
+        ? { year: other.birthDate.slice(0, 4), place: bornIn }
+        : null,
     before: priorOffice,
   };
   return {
@@ -1707,15 +1715,23 @@ export function knownCard(core: CoreState, viewerId: string, otherId: string) {
     // family, housemate, coworker or friend knows the whole family; anyone
     // knows an officeholder's partner, as the public does. The viewer is never
     // listed among them: "Between us" already says their tie.
-    family: familyOf(core, other).filter(
-      (kin) =>
-        kin.personId !== viewerId &&
-        (family ||
-          housemate ||
-          coworker ||
-          tie ||
-          (kin.partner && servingOffices(core, otherId).length > 0)),
-    ),
+    family: familyOf(core, other)
+      .filter(
+        (kin) =>
+          kin.personId !== viewerId &&
+          (met || (kin.partner && servingOffices(core, otherId).length > 0)),
+      )
+      .map((kin) => {
+        // A child of the two of you is "our".
+        const ours =
+          mineOf.get(otherId as PersonId)?.relation === "partner" &&
+          mineOf.get(kin.personId as PersonId)?.relation === "child";
+        return {
+          ...kin,
+          said: `${ours ? controls.person.our : theirs} ${kin.relation}`,
+          face: faceOf(core, kin.personId, facePlaceId),
+        };
+      }),
     // Where family, housemates and coworkers live, by their record.
     placeName:
       (family || housemate || coworker) &&
@@ -1745,12 +1761,12 @@ export function knownCard(core: CoreState, viewerId: string, otherId: string) {
       return { view: label, viewUnknown: !label };
     })(),
     // Their pronouns as words, for the headings on their card (she, her, Her); null for they.
-    pronouns:
-      viewerId === otherId
-        ? null
-        : pronounWords(
-            other.looks?.pronouns ?? pronounSetOfGender(other.looks?.gender),
-          ),
+    pronouns,
+    // What they are to you, under their name: the People map's own words.
+    toMe:
+      viewerId !== otherId && other.alive
+        ? whatTheyAreTo(core, viewerId, otherId).label
+        : null,
     work:
       (family || housemate || coworker) && job
         ? {
@@ -1814,9 +1830,15 @@ export function knownCard(core: CoreState, viewerId: string, otherId: string) {
     }),
     // Their history from the one history every engine reads, oldest first, for
     // everyone the viewer opens, told as a story.
-    history: historyRows(lines),
+    history: historyRows(
+      met ? lines : lines.filter((row) => OFFICE_KEYS.includes(row.key)),
+    ),
     // An officeholder's colleagues in office, by their tie records.
-    colleagues: colleaguesOf(core, otherId),
+    colleagues:
+      colleaguesOf(core, otherId)?.map((row) => ({
+        ...row,
+        face: faceOf(core, row.personId, facePlaceId),
+      })) ?? null,
     // What the public knows of a figure the viewer may never have met (the
     // past module's public tier), serving since the run's first term; null
     // for anyone else.

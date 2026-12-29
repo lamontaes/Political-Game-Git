@@ -172,6 +172,14 @@
   --t-h3: 23px;
   --t-h2: 26px;
   --t-h1: 34px;
+  /* The person card's name, traits and bands. */
+  --person-name-font: 700 32px/1.2 "Cinzel", serif;
+  --person-trait-size: 22px;
+  --person-label-column: 190px;
+  --person-bands-top: 30px;
+  --person-row-label: 56px;
+  --person-band: rgba(255, 240, 210, 0.07);
+  --person-band-label: rgba(0, 0, 0, 0.34);
   /* The People map's line color for each group, and its words. */
   --people-home: #efe3c4;
   --people-family: #dcb65c;
@@ -4355,6 +4363,8 @@ body:not(.dev) .dev-only {
   );
 }
 .strip-screen .mxbust,
+.person-about .mxbust,
+.person-kin .mxbust,
 .person-node .mxbust,
 .new-busts .mxbust {
   position: relative;
@@ -4398,7 +4408,7 @@ body:not(.dev) .dev-only {
   flex-direction: column;
   height: auto;
   max-height: calc(var(--vh) - 2 * var(--gutter));
-  width: min(1180px, calc(var(--vw) - 2 * var(--gutter)));
+  width: min(1312px, calc(var(--vw) - 2 * var(--gutter)));
 }
 #person.dossier .heading {
   line-height: 1.32;
@@ -9994,4 +10004,168 @@ body.less-motion *::after {
   left: 0;
   bottom: 0;
   width: 250px;
+}
+
+/* ---- The person card (the approved drawing): them at the left, what you know beside ---- */
+.person-sheet {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 26px;
+  font-family: var(--ui);
+}
+.person-about {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.person-about > .mxglow {
+  margin: auto auto 0;
+}
+.person-sheet-name {
+  margin: 0;
+  font: var(--person-name-font);
+  text-transform: uppercase;
+  color: var(--cream);
+}
+.person-sheet-sub {
+  margin: 6px 0 0;
+  font: 700 var(--t-read) / 1.3 var(--ui);
+  color: var(--gold);
+}
+.person-traits {
+  margin-top: 16px;
+  color: var(--cream);
+}
+.person-traits h3 {
+  margin: 0 0 4px;
+  font: 700 var(--t-label) / 1.3 var(--ui);
+  color: var(--gold);
+}
+.person-traits p {
+  margin: 0;
+  font: 700 var(--person-trait-size) / 1.34 var(--ui);
+}
+.person-bands {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  margin-top: var(--person-bands-top);
+}
+.person-band {
+  display: grid;
+  grid-template-columns: var(--person-label-column) minmax(0, 1fr);
+  flex: 0 0 auto;
+  background: var(--person-band);
+}
+.person-band[data-life] {
+  flex: 1 1 auto;
+  min-height: 90px;
+  grid-template-rows: minmax(0, 1fr);
+}
+.person-band-label {
+  margin: 0;
+  padding: 12px 18px;
+  font: 700 var(--t-read) / 1.4 var(--ui);
+  color: var(--cream);
+  background: var(--person-band-label);
+}
+.person-band-body {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: 11px 18px;
+  font: 400 var(--t-read) / 1.45 var(--ui);
+  color: var(--cream);
+}
+.person-band-body p {
+  margin: 0;
+}
+.person-sides {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+.person-side-list h4 {
+  margin: 0 0 4px;
+  font: 700 var(--t-label) / 1.3 var(--ui);
+  color: var(--gold);
+}
+.person-kin-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+}
+.person-kin,
+#person-facts .person-kin,
+#person-facts .person-kin:hover {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  text-align: left;
+}
+.person-kin b,
+.person-kin i {
+  display: block;
+  font: 700 var(--t-read) / 1.35 var(--ui);
+  font-style: normal;
+  color: var(--cream);
+}
+.person-kin i {
+  font-weight: 400;
+  color: var(--text);
+}
+/* It stands where every page stands, beside the side menu and over the clock. */
+#game.in-play #person.dossier {
+  left: var(--page-left);
+  top: 10px;
+  bottom: 90px;
+  transform: none;
+  max-height: none;
+  width: min(1312px, calc(var(--vw) - var(--page-left) - 16px));
+}
+/* A record row: what it is in gold, then what the record says. */
+.person-band-body .dotrow {
+  display: flex;
+  gap: 12px;
+}
+.person-band-body .dotlabel {
+  flex: none;
+  min-width: var(--person-row-label);
+  font-weight: 700;
+  color: var(--gold);
+}
+/* The life's rows run in two columns, so more of it stands on the card. */
+.person-band[data-life] .dotrows {
+  columns: 2;
+  column-gap: 26px;
+}
+.person-band[data-life] .dotrow {
+  break-inside: avoid;
+}
+.person-band-body .dotleader {
+  display: none;
+}
+/* A short window: the bands close up, so the life still has room. */
+@media (max-height: 760px) {
+  .person-bands {
+    gap: 4px;
+    margin-top: 0;
+    padding-top: 30px;
+  }
+  .person-band-label,
+  .person-band-body {
+    padding-block: 6px;
+    line-height: 1.3;
+  }
 }

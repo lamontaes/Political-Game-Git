@@ -4,7 +4,12 @@
 import type { CoreState, PersonId } from "../core2/types";
 import { currentCloseness, familyFactsOf } from "../core2/closeness";
 import { personWorkOf } from "../core2/person-work";
-import { corePlaceByJurisdictionId } from "../core2/place-lookup";
+import {
+  corePlaceByJurisdictionId,
+  coreStateKeyOfJurisdictionId,
+  coreStateName,
+} from "../core2/place-lookup";
+import { stateInSentence } from "../director/words";
 import { fullName } from "../english/said-as";
 import { faceOf } from "./scene";
 import { facePlace } from "./government";
@@ -15,10 +20,22 @@ export type MapGroup = "home" | "family" | "work" | "town";
 /** The order the groups stand in around the player. */
 const AROUND: readonly MapGroup[] = ["family", "town", "work", "home"];
 
+/** A place by name: a town with its state, or a state on its own. */
+export function jurisdictionName(
+  jurisdiction: string | undefined,
+): string | null {
+  if (!jurisdiction || jurisdiction === "US") return null;
+  const place = corePlaceByJurisdictionId(jurisdiction as never);
+  if (place) return place.displayName;
+  const state = coreStateKeyOfJurisdictionId(jurisdiction);
+  const name = state ? coreStateName(state.replace(/^US-/, "")) : null;
+  return name ? stateInSentence(name) : null;
+}
+
 /** The town's name without its state, as drawn. */
-function townOf(placeId: string): string {
-  const name = corePlaceByJurisdictionId(placeId as never)?.displayName;
-  if (!name) throw new Error(`No name for the place ${placeId}.`);
+function townOf(jurisdiction: string): string {
+  const name = jurisdictionName(jurisdiction);
+  if (!name) throw new Error(`No name for the place ${jurisdiction}.`);
   return name.split(",")[0]!.trim();
 }
 
