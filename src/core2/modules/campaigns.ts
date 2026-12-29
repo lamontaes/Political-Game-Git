@@ -262,13 +262,8 @@ export interface CampaignRow {
   /** Doors that opened and were asked for a signature (a door past the petition's target asks for the vote instead). */
   readonly doorSignAsks?: number;
   /** What each ad bought reached: the outlet, the full followers and the counted adults, one record per buy. */
-  readonly adReaches?: readonly {
-    readonly id: string;
-    readonly date: string;
-    readonly outletId: string;
-    readonly full: number;
-    readonly counted: number;
-  }[];
+  /** Each ad and mailing it paid for: what was paid, and whom it reached in the town and in the rest of the race. */
+  readonly buys?: readonly Buy[];
   /** The share of an event the town has been owed but not yet had (`heldInTown`), 0 up to one. */
   readonly townEventCredit?: number;
   /** The same for the interviews the town's outlets ask of the candidate (`interviewHeldInTown`). */
@@ -3179,10 +3174,14 @@ function townElectorate(api: CoreAPI): number {
   return total;
 }
 
-const townShares = new WeakMap<
-  object,
-  Map<string, { readonly asOf: string; readonly share: number }>
->();
+interface RaceSplit {
+  readonly asOf: string;
+  readonly share: number;
+  /** The race's eligible voters who live outside the town. */
+  readonly outside: number;
+}
+
+const townShares = new WeakMap<object, Map<string, RaceSplit>>();
 
 /**
  * The share of a race's voters who live in the town, 0 to 1: one for a town
@@ -3191,19 +3190,67 @@ const townShares = new WeakMap<
  * quarter after it was last read, since a town's size moves slowly.
  */
 export function townShareOfRace(api: CoreAPI, contestId: string): number {
-  const held = townShares.get(api.state) ?? new Map();
+  return raceSplit(api, contestId).share;
+}
+
+function raceSplit(api: CoreAPI, contestId: string): RaceSplit {
+  const held = townShares.get(api.state) ?? new Map<string, RaceSplit>();
   townShares.set(api.state, held);
   const kept = held.get(contestId);
-  if (kept && daysBetween(kept.asOf, api.state.date) < 90) return kept.share;
+  if (kept && daysBetween(kept.asOf, api.state.date) < 90) return kept;
   const contest = elections(api, "contests").get(contestId) as unknown as
     ContestRow | undefined;
   const whole = contest ? raceElectorate(api, contest) : 0;
-  const share =
-    !contest || !basePlaces(api, contest).places.length || whole <= 0
-      ? 1
-      : Math.min(1, townElectorate(api) / whole);
-  held.set(contestId, { asOf: api.state.date, share });
-  return share;
+  const wider =
+    !!contest && basePlaces(api, contest).places.length > 0 && whole > 0;
+  const town = wider ? townElectorate(api) : 0;
+  const split = {
+    asOf: api.state.date,
+    share: wider ? Math.min(1, town / whole) : 1,
+    outside: wider ? Math.max(0, whole - town) : 0,
+  };
+  held.set(contestId, split);
+  return split;
+}
+
+/** The least each kind of buy costs: ad time that reaches one person, and one home's mailer. */
+export function leastBuys(api: CoreAPI) {
+  return {
+    adMinor: Math.ceil(1000 / campaignParameter("adContactsPerThousandMinor")),
+    mailerMinor: unitPrice(api, "mailer-print") + unitPrice(api, "postage"),
+  };
+}
+
+export interface Buy {
+  readonly id: string;
+  readonly date: string;
+  readonly kind: "ad" | "mail";
+  readonly paidMinor: number;
+  /** Adults reached in the town, full and counted. */
+  readonly town: number;
+  /** Adults reached in the rest of the race, counted only. */
+  // stopgapId: SG-GOV-buys-outside-the-town-are-counts
+  readonly outside: number;
+}
+
+function noteBuy(
+  api: CoreAPI,
+  filingId: string,
+  buy: Omit<Buy, "id" | "date">,
+) {
+  const campaign = campaignFor(api, filingId);
+  const buys = campaign.buys ?? [];
+  save(api, {
+    ...campaign,
+    buys: [
+      ...buys,
+      {
+        ...buy,
+        id: `buy:${campaign.id}:${api.state.date}:${buys.length}`,
+        date: api.state.date,
+      },
+    ],
+  });
 }
 
 /**
@@ -5669,29 +5716,36 @@ export function runAd(
   },
 ): readonly CauseRow[] {
   const campaign = campaignFor(api, input.filingId);
-  const account = api.state.organizations.get(campaign.organizationId)!;
   const available = (api.state as CoreState).cashJournal.accounts.get(
     `cash:${campaign.organizationId}:residual`,
   )
     ? freeMinor(campaign)
     : 0;
-  // A campaign for an office the town is only part of spreads its ad money
-  // over the whole district, so this town's outlet sells it the town's share.
-  const amount = Math.floor(
-    Math.min(input.amountMinor, available) *
-      townShareOfRace(api, campaign.contestId),
-  );
-  void account;
+  const amount = Math.floor(Math.min(input.amountMinor, available));
   if (amount <= 0) return [];
-  const sold = adAudience(api, amount);
+  // A campaign for an office the town is only part of spreads its ad money
+  // over the whole district: the town's outlet sells it the town's share and
+  // sellers outside the town sell it the rest, at the same rate.
+  const split = raceSplit(api, campaign.contestId);
+  const townMinor = Math.floor(amount * split.share);
+  const sold = adAudience(api, townMinor);
   if (!sold) return [];
   const { media, viewers, countedViewers } = sold;
-  spend(api, input.filingId, {
-    kind: "ad",
-    sellerId: media,
-    amountMinor: amount,
-    citation: "Ad buy from the outlet's ad time",
-  });
+  if (townMinor > 0)
+    spend(api, input.filingId, {
+      kind: "ad",
+      sellerId: media,
+      amountMinor: townMinor,
+      citation: "Ad buy from the outlet's ad time",
+    });
+  const outsideMinor = amount - townMinor;
+  if (outsideMinor > 0)
+    spend(api, input.filingId, {
+      kind: "ad",
+      sellerId: outsideSeller(api),
+      amountMinor: outsideMinor,
+      citation: "Ad time bought in the rest of the race",
+    });
   const target = input.attackFilingId
     ? campaignFor(api, input.attackFilingId)
     : campaign;
@@ -5704,22 +5758,17 @@ export function runAd(
       countedReached: (reached.countedReached ?? 0) + countedViewers,
     });
   }
-  if (viewers.length + countedViewers > 0) {
-    const buyer = campaignFor(api, campaign.filingId);
-    save(api, {
-      ...buyer,
-      adReaches: [
-        ...(buyer.adReaches ?? []),
-        {
-          id: `ad-reach:${campaign.id}:${api.state.date}:${buyer.spentMinor}`,
-          date: api.state.date,
-          outletId: media,
-          full: viewers.length,
-          counted: countedViewers,
-        },
-      ],
-    });
-  }
+  noteBuy(api, input.filingId, {
+    kind: "ad",
+    paidMinor: amount,
+    town: viewers.length + countedViewers,
+    outside: Math.min(
+      split.outside,
+      Math.floor(
+        (outsideMinor / 1000) * campaignParameter("adContactsPerThousandMinor"),
+      ),
+    ),
+  });
   const causes: CauseRow[] = [];
   for (const { p } of viewers) {
     // An attack ad shows the viewer the rival's record at its worst for them:
@@ -7452,28 +7501,39 @@ export function sendMail(
     ? freeMinor(campaign)
     : 0;
   // The mail a district campaign sends is spread over the district: the
-  // town gets its share of the pieces.
+  // town gets its share of the pieces and the rest go outside it.
+  const split = raceSplit(api, campaign.contestId);
+  const budget = Math.max(0, Math.min(amountMinor, available));
   const pieces = Math.min(
     list.length,
-    Math.floor(
-      (Math.min(amountMinor, available) *
-        townShareOfRace(api, campaign.contestId)) /
-        perPiece,
-    ),
+    Math.floor((budget * split.share) / perPiece),
   );
-  if (pieces <= 0) return [];
+  const outsidePieces = Math.min(
+    split.outside,
+    Math.floor(budget / perPiece) - pieces,
+  );
+  const bought = pieces + outsidePieces;
+  if (bought <= 0) return [];
   // The printer is paid for the print and the Postal Service, never in town,
   // for the postage (campaign-unit-prices mailer-print and postage rows).
-  spend(api, filingId, {
-    kind: "mail",
-    sellerId: seller(api, "mail"),
-    amountMinor: pieces * printPerPiece,
-    citation: "Mailers at the campaign-unit-prices mailer-print row",
-  });
+  if (pieces > 0)
+    spend(api, filingId, {
+      kind: "mail",
+      sellerId: seller(api, "mail"),
+      amountMinor: pieces * printPerPiece,
+      citation: "Mailers at the campaign-unit-prices mailer-print row",
+    });
+  if (outsidePieces > 0)
+    spend(api, filingId, {
+      kind: "mail",
+      sellerId: outsideSeller(api),
+      amountMinor: outsidePieces * printPerPiece,
+      citation: "Mailers for the rest of the race, printed outside the town",
+    });
   spend(api, filingId, {
     kind: "mail",
     sellerId: outsideSeller(api),
-    amountMinor: pieces * postagePerPiece,
+    amountMinor: bought * postagePerPiece,
     citation: "Postage at the campaign-unit-prices postage row",
   });
   let cursor = campaign.mailCursor ?? 0;
@@ -7507,6 +7567,12 @@ export function sendMail(
     ...after,
     mailCursor: cursor % Math.max(1, list.length),
     countedReached: (after.countedReached ?? 0) + counted,
+  });
+  noteBuy(api, filingId, {
+    kind: "mail",
+    paidMinor: bought * perPiece,
+    town: causes.length + counted,
+    outside: outsidePieces,
   });
   if (!quiet)
     emitMessage(api, after, {

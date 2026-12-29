@@ -530,6 +530,12 @@ function volunteersApart(campaign: {
   return campaign.volunteerIds.filter((id) => !campaign.staffIds.includes(id));
 }
 
+/** Everyone the buys made since `from` reached, in the town and outside it. */
+const boughtReach = (campaign: ReturnType<typeof campaignFor>, from: number) =>
+  (campaign.buys ?? [])
+    .slice(from)
+    .reduce((sum, buy) => sum + buy.town + buy.outside, 0);
+
 const summary = (causes: readonly CauseRow[]) => ({
   reached: causes.length,
   causes: causes.slice(0, 20),
@@ -637,6 +643,7 @@ export function campaignAct(
     case "ad": {
       // The ad is bought at the outlet; the player stands at the buy.
       const before = campaign.spentMinor;
+      const buys = campaign.buys?.length ?? 0;
       const rows = summary(
         runAd(api, {
           filingId: input.filingId,
@@ -647,6 +654,7 @@ export function campaignAct(
       const spentMinor = after.spentMinor - before;
       return {
         ...rows,
+        reached: boughtReach(after, buys),
         spentMinor,
         scene: askScene(core, personId, OUTING_PLACES.ad!),
       };
@@ -655,10 +663,13 @@ export function campaignAct(
       // Mailers to the town's next households, as many as the amount the
       // player chose buys (never past what the campaign holds).
       const before = campaign.spentMinor;
+      const buys = campaign.buys?.length ?? 0;
       const read = sendMail(api, input.filingId, input.amountMinor ?? 0);
+      const after = campaignFor(api, input.filingId);
       return {
         ...summary(read),
-        spentMinor: campaignFor(api, input.filingId).spentMinor - before,
+        reached: boughtReach(after, buys),
+        spentMinor: after.spentMinor - before,
       };
     }
     case "circulators": {

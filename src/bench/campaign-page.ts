@@ -8,7 +8,7 @@ import {
   campaignFor,
   endorsementsOf,
   freeMinor,
-  townShareOfRace,
+  leastBuys,
   unitPrice,
   type PollRow,
 } from "../core2/modules/campaigns";
@@ -58,17 +58,11 @@ export function campaignPrices(
   api: CoreAPI,
   filing: FilingRow,
 ) {
-  // The town's outlets and addresses are sold the town's share of a wider race.
-  const share = townShareOfRace(api, filing.contestId);
   return {
     cashMinor: Math.max(0, freeMinor(campaignFor(api, filing.id))),
     ownMinor: Math.max(
       0,
       core.people.get(filing.personId as never)?.liquidMinor ?? 0,
-    ),
-    /** The least the campaign must put to an ad for it to reach one person. */
-    adMinor: Math.ceil(
-      Math.ceil(1000 / campaignParameter("adContactsPerThousandMinor")) / share,
     ),
     /** The people a poll asks. */
     pollSample: campaignParameter("pollSampleSize"),
@@ -77,10 +71,8 @@ export function campaignPrices(
       campaignParameter("pollSampleSize") *
       campaignParameter("pollCostPerInterviewMinor"),
     pollEachMinor: campaignParameter("pollCostPerInterviewMinor"),
-    /** One home's mailer: its printing and its postage. */
-    mailerMinor: Math.ceil(
-      (unitPrice(api, "mailer-print") + unitPrice(api, "postage")) / share,
-    ),
+    /** The least an ad takes, and one home's mailer. */
+    ...leastBuys(api),
     signatureMinor: unitPrice(api, "petition-signature"),
   };
 }

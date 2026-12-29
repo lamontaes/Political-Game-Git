@@ -2226,5 +2226,17 @@
     "addedAt": "2026-12-07",
     "replacement": "The federal budget and debt carried year by year through the history from 1925, each year's deficit from that year's laws and economy.",
     "status": "open"
+  },
+  {
+    "id": "SG-GOV-buys-outside-the-town-are-counts",
+    "kind": "partial-model",
+    "file": "src/core2/modules/campaigns.ts",
+    "line": 3232,
+    "whatItFakes": "An ad or mailing for a race wider than the town reaches the rest of the race only as a count: outside sellers are paid and the number reached is kept on the campaign, but no outside voter hears of the candidate or has their view moved by it. The buy counts there only through the campaign's total spending, which every voter in the race reads.",
+    "why": "Voters outside the town are counted by place, with no outlet, address list or heard-of record of their own.",
+    "addedBy": "campaign ad accounting",
+    "addedAt": "2026-12-29",
+    "replacement": "Outside places keep how much of them a campaign's ads and mail have reached, and the count of their votes reads it, as the town's counted adults are read.",
+    "status": "open"
   }
 ]

@@ -28,7 +28,9 @@ import {
 } from "../../../src/core2/modules/elections";
 import {
   CAMPAIGN_MONEY_KINDS,
+  adTimeForSale,
   campaignFor,
+  leastBuys,
   openCampaigns,
   townShareOfRace,
   unitPrice,
@@ -89,8 +91,11 @@ function campaignPayments<T>(act: () => T): [T, CampaignPayment[]] {
   }
 }
 
-function world() {
-  const place = drawPlace(runSeed, "campaign-mail");
+function world(statewide = false, draw = 0) {
+  const place = drawPlace(
+    runSeed,
+    draw ? `campaign-mail-${draw}` : "campaign-mail",
+  );
   const where = `${place.name}, ${place.state} (${place.key}), run seed ${runSeed}, place seed ${place.seed}`;
   // Said before the town is built, so a run cut off by its limit names it.
   process.stdout.write(`campaign mail: ${where}\n`);
@@ -136,7 +141,8 @@ function world() {
     const local = open
       .filter((c) => c.level !== "federal" && c.level !== "state")
       .sort((a, b) => townShareOfRace(api, b.id) - townShareOfRace(api, a.id));
-    for (const contest of local.length ? local : open) {
+    const wide = open.filter((c) => c.level === "state");
+    for (const contest of statewide ? wide : local.length ? local : open) {
       const filed = fileCandidacy(api, {
         personId: candidate.id,
         contestId: contest.id,
@@ -221,19 +227,25 @@ it("mail spends what the player set on mailers and reaches the households it buy
       }) as { reached: number; spentMinor: number; causes: CauseRow[] },
   );
   const after = campaignFor(api, id);
-  // Whole mailers, as many as the town's share of the amount buys: never more.
+  // Whole mailers, the whole amount's worth: the town gets its share of them
+  // and the rest of the race the others.
   expect(sent.spentMinor, where).toBeGreaterThan(0);
   expect(sent.spentMinor % perPiece, where).toBe(0);
-  expect(sent.spentMinor, where).toBeLessThanOrEqual(amount * share);
-  expect(amount * share - sent.spentMinor, where).toBeLessThan(perPiece);
+  expect(sent.spentMinor, where).toBeLessThanOrEqual(amount);
+  expect(amount - sent.spentMinor, where).toBeLessThan(perPiece);
+  const buy = after.buys!.at(-1)!;
+  expect(buy.paidMinor, where).toBe(sent.spentMinor);
+  expect(sent.reached, where).toBe(buy.town + buy.outside);
+  if (share < 1) expect(buy.outside, where).toBeGreaterThan(0);
+  else expect(buy.outside, where).toBe(0);
   expect(after.spentMinor - before.spentMinor, where).toBe(sent.spentMinor);
   expect(
     (after.spentByKind?.mail ?? 0) - (before.spentByKind?.mail ?? 0),
     where,
   ).toBe(sent.spentMinor);
-  // The print is one purchase on the cash journal, out of the campaign's
-  // cash; the postage is a transfer to the outside account (the Postal
-  // Service is never in town), so the print is the whole spend less it.
+  // The town's print is one purchase on the cash journal, out of the
+  // campaign's cash; the postage (the Postal Service is never in town) and
+  // any print bought outside the town are transfers to the outside account.
   expect(
     payments.map((p) => p.kind),
     `on the journal: ${where}`,
@@ -244,15 +256,15 @@ it("mail spends what the player set on mailers and reaches the households it buy
     )?.deltaMinor ?? 0
   );
   expect(printed, where).toBeGreaterThan(0);
-  expect(sent.spentMinor - printed, `postage: ${where}`).toBe(
-    (sent.spentMinor / perPiece) * unitPrice(api, "postage"),
+  const pieces = sent.spentMinor / perPiece;
+  expect(sent.spentMinor - printed, `outside: ${where}`).toBe(
+    pieces * unitPrice(api, "postage") +
+      (pieces - printed / unitPrice(api, "mailer-print")) *
+        unitPrice(api, "mailer-print"),
   );
   // Each full adult it reached is a recorded mail cause; counted households
   // are counted as reached.
-  expect(
-    sent.reached + (after.countedReached ?? 0) - (before.countedReached ?? 0),
-    `mail reached someone: ${where}`,
-  ).toBeGreaterThan(0);
+  expect(buy.town, `mail reached someone: ${where}`).toBeGreaterThan(0);
   for (const cause of sent.causes) {
     expect(cause.act, where).toBe("mail");
     expect(cause.candidateId, where).toBe(personId);
@@ -310,4 +322,54 @@ it("offers the house party by its control word and runs the engine's donor meeti
   // Seen in the host's home, the people in the room around the candidate.
   const scene = outingScene(core, personId, out, new Set());
   expect(scene.people.length + scene.more, where).toBeGreaterThan(0);
+});
+
+it("a buy takes the whole amount and reaches the town and the rest of its race", () => {
+  for (const statewide of [false, true]) {
+    // Draw again where nobody could file for a race of this width today.
+    let drawn = world(statewide);
+    for (let draw = 1; !drawn.filing && draw < 6; draw += 1)
+      drawn = world(statewide, draw);
+    const { core, api, filing, where } = drawn;
+    expect(filing, `nobody could file: ${where}`).not.toBeNull();
+    const { id, personId } = filing!;
+    const share = townShareOfRace(api, filing!.contestId);
+    campaignAct(core, personId, {
+      filingId: id,
+      kind: "contribute",
+      amountMinor: core.people.get(personId)!.liquidMinor,
+    });
+    const least = leastBuys(api);
+    const budget = 30 * least.mailerMinor;
+    for (const kind of ["ad", "mail"] as const) {
+      const before = campaignFor(api, id).spentMinor;
+      const sent = campaignAct(core, personId, {
+        filingId: id,
+        kind,
+        amountMinor: budget,
+      }) as { reached: number; spentMinor: number };
+      const paid = campaignFor(api, id).spentMinor - before;
+      // A town with no paper or station sells no ad time.
+      if (kind === "ad" && !adTimeForSale(api)) {
+        expect(paid, where).toBe(0);
+        expect(sent.reached, where).toBe(0);
+        continue;
+      }
+      const buy = campaignFor(api, id).buys!.at(-1)!;
+      process.stdout.write(
+        `${kind} ${filing!.contestId} share ${share}: asked ${budget}, paid ${paid}, reached ${buy.town} in town and ${buy.outside} outside (${where})\n`,
+      );
+      expect(buy.kind, where).toBe(kind);
+      expect(sent.spentMinor, where).toBe(paid);
+      expect(buy.paidMinor, where).toBe(paid);
+      expect(sent.reached, where).toBe(buy.town + buy.outside);
+      // All of it but the change from the last whole mailer.
+      expect(budget - paid, where).toBeGreaterThanOrEqual(0);
+      expect(budget - paid, where).toBeLessThan(least.mailerMinor);
+      expect(sent.reached, where).toBeGreaterThan(0);
+      if (share < 1) expect(buy.outside, where).toBeGreaterThan(0);
+      else expect(buy.outside, where).toBe(0);
+    }
+    if (statewide) expect(share, where).toBeLessThan(1);
+  }
 });
