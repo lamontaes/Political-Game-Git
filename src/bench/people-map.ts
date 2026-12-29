@@ -28,7 +28,7 @@ export function jurisdictionName(
   const place = corePlaceByJurisdictionId(jurisdiction as never);
   if (place) return place.displayName;
   const state = coreStateKeyOfJurisdictionId(jurisdiction);
-  const name = state ? coreStateName(state.replace(/^US-/, "")) : null;
+  const name = coreStateName((state ?? jurisdiction).replace(/^US-/, ""));
   return name ? stateInSentence(name) : null;
 }
 

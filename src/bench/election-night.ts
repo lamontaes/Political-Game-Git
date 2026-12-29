@@ -15,6 +15,7 @@ import {
 } from "../core2/modules/campaigns";
 import {
   ELECTIONS_MODULE_ID,
+  atLargeGroup,
   contestOf,
   filingsOfPerson,
   type ContestRow,
@@ -29,12 +30,14 @@ import type { EntityId } from "../core2/kernel/brands";
 import type { CoreAPI, CoreState, PersonId } from "../core2/types";
 import type { Director } from "../director/ledger";
 import controls from "./data/controls.json" with { type: "json" };
+import { faceOf } from "./scene";
 import { nameList } from "./race-words";
 import {
   electionResults,
   governorRacesTonight,
   placeWords,
   resultsScene,
+  settledSeats,
 } from "./results";
 
 /** A row of the night's page: what it is, and the record's value. */
@@ -151,6 +154,14 @@ export function electionNight(core: CoreState, personId: string) {
   const api = coreAPI(core);
   const races = electionResults(core, personId);
   const night = races.filter((race) => race.date === races[0]?.date);
+  type Race = (typeof night)[number];
+  const group = (r: Race) => {
+    const contest = contestOf(api, r.contestId);
+    return contest
+      ? atLargeGroup(api, contest).map((seat) => seat.id)
+      : [r.contestId];
+  };
+  const key = (r: Race) => group(r)[0] ?? r.contestId;
   let race =
     night.find((row) => row.mine) ??
     night.find((row) => row.ballot?.voted) ??
@@ -180,38 +191,131 @@ export function electionNight(core: CoreState, personId: string) {
   const result = resultOf(api, race.contestId);
   if (!result) return null;
   const recordId = `election-result:${race.contestId}`;
-  const names = new Map(race.candidates.map((row) => [row.id, row.name]));
-  const steps: {
-    /** The place that just reported, on the count's own steps. */
-    place?: string;
-    rows: Row[];
-    totals: { name: string; votes: number }[];
-  }[] = [];
-  // The places report in the order the count kept: smallest first.
-  const places = (returnsOf(api, race.contestId)?.reports ?? []).filter(
-    (row) => row.cast > 0 && Object.values(row.votes).some((n) => n > 0),
+  // Reuse the 135 group decision and keep the ballot key separate from the person.
+  const outcome = (r: Race) => {
+    const current = resultOf(api, r.contestId);
+    const seated =
+      r.settled && current
+        ? settledSeats(
+            group(r).map((id) => resultOf(api, id)),
+            current.totals,
+          )
+        : null;
+    const cut = r.candidates[r.seats - 1]?.votes ?? 0;
+    const tied = !seated && cut > 0 && r.candidates[r.seats]?.votes === cut;
+    const by =
+      r.seats === 1 && r.candidates.length > 1
+        ? r.candidates[0]!.votes - r.candidates[1]!.votes
+        : 0;
+    return r.candidates.map(({ id, name, votes }) => {
+      const person = seated?.get(id) ?? id;
+      const cardId = core.people.has(person)
+        ? person
+        : core.people.has(id)
+          ? id
+          : null;
+      return {
+        id,
+        name,
+        votes,
+        cardId,
+        face: cardId ? faceOf(core, cardId, "") : null,
+        won: seated?.has(id) || undefined,
+        by: seated?.has(id) && by > 0 ? by : undefined,
+        tied: (tied && votes === cut) || undefined,
+      };
+    });
+  };
+  const final = outcome(race);
+  const order = [...race.candidates].sort(
+    (a, b) =>
+      Number(b.id === personId) - Number(a.id === personId) ||
+      a.name.localeCompare(b.name),
   );
-  const board = (running: Readonly<Record<string, number>>) =>
-    race.candidates
-      .map((row) => ({
-        name: row.name,
-        votes: running[row.id] ?? 0,
-      }))
-      .sort((a, b) => b.votes - a.votes || a.name.localeCompare(b.name));
-  steps.push({ rows: [], totals: board({}) });
-  if (!race.unopposed)
-    for (const row of places)
-      steps.push({
-        place: placeWords(row.placeId, row.name, race.district),
-        rows: Object.entries(row.votes)
-          .filter(([id]) => names.has(id))
-          .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-          .map(([id, votes]) => ({
-            label: names.get(id)!,
-            value: count(votes),
-          })),
-        totals: board(row.running),
-      });
+  const reports = race.unopposed
+    ? []
+    : (returnsOf(api, race.contestId)?.reports ?? []);
+  // A municipal roll can count the remaining residents in its own place record.
+  const rest = reports.find(
+    (p) => p.placeId === "town:" + lawChain(api).townPlaceId + ":rest",
+  );
+  const places = reports
+    .filter((p) => p !== rest && p.cast > 0)
+    .map((row) => ({
+      name: placeWords(row.placeId, row.name, race.district),
+      cast: row.cast,
+      votes: row.votes,
+    }));
+  // Merge the town's three components once. Turnout is ballots, not marks.
+  const town = townName(api);
+  const local = result.namedTurnout + result.countedTurnout + (rest?.cast ?? 0);
+  if (!race.unopposed && town && local > 0)
+    places.push({
+      name: town,
+      cast: local,
+      votes: Object.fromEntries(
+        order.map(({ id }) => [
+          id,
+          (result.namedVotes[id] ?? 0) +
+            (result.countedVotes[id] ?? 0) +
+            (rest?.votes[id] ?? 0),
+        ]),
+      ),
+    });
+  // If old per-place records have gone, give only the retained count.
+  if (
+    places.reduce((s, p) => s + p.cast, 0) !== race.electorate ||
+    order.some(
+      ({ id, votes }) =>
+        places.reduce((s, p) => s + (p.votes[id] ?? 0), 0) !== votes,
+    )
+  )
+    places.length = 0;
+  const running: Record<string, number> = {};
+  const steps: {
+    rows: Row[];
+    lines: never[];
+    in: number;
+    totals: {
+      id: string;
+      name: string;
+      votes: number;
+      won?: boolean;
+      by?: number;
+      tied?: boolean;
+      ahead?: number;
+    }[];
+    places: typeof places;
+    waiting: string[];
+  }[] = [];
+  const stride = Math.min(7, Math.max(1, Math.ceil(places.length / 7)));
+  for (let at = 0, before = 0; ;) {
+    const totals = order.map(({ id, name }) => ({
+      id,
+      name,
+      votes: running[id] ?? 0,
+    }));
+    const ranked = [...totals].sort((a, b) => b.votes - a.votes);
+    const lead = ranked[0],
+      by = (lead?.votes ?? 0) - (ranked[1]?.votes ?? 0);
+    steps.push({
+      rows: [],
+      lines: [],
+      in: at,
+      totals: totals.map((row) =>
+        row === lead && by > 0 ? { ...row, ahead: by } : row,
+      ),
+      places: places.slice(places.length <= 7 ? 0 : before, at),
+      waiting: places.length <= 7 ? places.slice(at).map((p) => p.name) : [],
+    });
+    if (at === places.length) break;
+    const end = Math.min(at + stride, places.length);
+    for (const p of places.slice(at, end))
+      for (const { id } of order)
+        running[id] = (running[id] ?? 0) + (p.votes[id] ?? 0);
+    before = at;
+    at = end;
+  }
   // The call: the count's own totals, every ballot in the race.
   const called: Row[] = [];
   if (race.settled && race.winners.length) {
@@ -236,11 +340,21 @@ export function electionNight(core: CoreState, personId: string) {
   );
   steps.push({
     rows: called,
-    totals: race.candidates.map((row) => ({
-      name: row.name,
-      votes: row.votes,
+    lines: [],
+    in: places.length,
+    places: [],
+    waiting: [],
+    totals: final.map(({ id, name, votes, won, by, tied }) => ({
+      id,
+      name,
+      votes,
+      ...(won ? { won } : {}),
+      ...(by ? { by } : {}),
+      ...(tied ? { tied } : {}),
     })),
   });
+  const unique = new Map(night.map((r) => [key(r), r] as const));
+  unique.delete(key(race));
   return {
     contestId: race.contestId,
     recordId,
@@ -248,7 +362,18 @@ export function electionNight(core: CoreState, personId: string) {
     date: race.date,
     mine: race.mine,
     settled: race.settled,
+    seats: race.seats,
     steps,
+    places: places.length,
+    voted: race.electorate,
+    people: Object.fromEntries(
+      final.map(({ id, name, face, cardId }) => [id, { name, face, cardId }]),
+    ),
+    others: [...unique.values()].map((r) => ({
+      title: r.title,
+      settled: r.settled,
+      candidates: outcome(r),
+    })),
     nation: {
       races: nation.map((row) => ({
         state: row.state,

@@ -63,10 +63,10 @@ try {
     .first()
     .evaluate((e) => e.click());
   await page.locator(".calendar-board").waitFor();
-  for (let i = 0; i < 3; i += 1)
-    await page.getByRole("button", { name: "Next month", exact: true }).click();
-  await page.locator(".month .day:not(.past)").last().click();
-  await page.locator(".calendar-day .go-to-day").click();
+  // The last day of the third week is a later day whatever today is.
+  await page.locator(".week-tab").nth(2).click();
+  await page.locator(".week-row .week-date").last().click();
+  await page.locator(".week-row.open .go-to-day").click();
   await page.waitForTimeout(3000);
   const shown = await page.evaluate(() => ({
     continueShown: !document.getElementById("continue").hidden,

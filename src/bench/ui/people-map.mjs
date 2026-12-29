@@ -1,4 +1,4 @@
-/* global document */
+/* global document, ResizeObserver */
 // People (the approved drawing): you in the middle, everyone you know around
 // you, a line to each in their group's color, and the groups as filters. It
 // only places what the map view hands it.
@@ -84,16 +84,9 @@ const at = (node, x, y) => {
 };
 
 export function peopleMapScreen({ me, around, people, labels, onOpen }) {
-  const height = Math.min(HIGH, Math.max(420, viewHeight() - 206));
-  const scale = height / HIGH;
   const holder = el("div", { className: "people-map" });
   const stage = el("div", { className: "people-stage" });
-  stage.style.height = `${height}px`;
-  // The words shrink with the faces, but stay readable.
-  stage.style.setProperty(
-    "--people-scale",
-    String(Math.min(1, Math.max(0.76, scale))),
-  );
+  let scale;
   let group = null;
   let typed = "";
   const lines = document.createElementNS(SVG, "svg");
@@ -203,7 +196,19 @@ export function peopleMapScreen({ me, around, people, labels, onOpen }) {
   });
   search.classList.add("people-search");
   search.setAttribute("aria-label", labels.search);
-  draw();
+  // Refit portraits when the window changes, keeping the filter and search.
+  const fit = () => {
+    const height = Math.min(HIGH, Math.max(420, viewHeight() - 214));
+    if (scale === height / HIGH) return;
+    scale = height / HIGH;
+    stage.style.height = `${height}px`;
+    stage.style.setProperty("--people-scale", String(Math.max(0.76, scale)));
+    draw();
+  };
+  fit();
+  new ResizeObserver(() => {
+    if (holder.isConnected) fit();
+  }).observe(holder);
   holder.append(stage, search);
   // The groups stand on the title's own row, left of the close.
   return {

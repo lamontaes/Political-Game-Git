@@ -113,7 +113,7 @@ export async function personCardNode(
         face: k.face,
         onOpen: () => openOther({ personId: k.personId }),
       },
-      { layout: "kin" },
+      { layout: "relative" },
     );
   const people = [
     ...(c.family ?? []).map((k) => kin(k, k.said)),
@@ -133,7 +133,7 @@ export async function personCardNode(
     people.length
       ? band(
           c.colleagues?.length ? labels.familyAndStaff : labels.family,
-          el("div", { className: "person-kin-row" }, ...people),
+          el("div", { className: "person-relatives" }, ...people),
         )
       : null,
     c.history?.length

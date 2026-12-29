@@ -38,7 +38,10 @@ import {
 import { pressPostOf } from "../core2/modules/press";
 import { promisesOf } from "../core2/modules/promises";
 import { termsOfSentence } from "../core2/modules/justice";
-import { addDays, makeIsoDate } from "../core2/kernel/dates";
+import { addDays, ageOnDate, makeIsoDate } from "../core2/kernel/dates";
+import { postAsks } from "../core2/modules/serve-asks";
+import { pronounSetOfGender, pronounWords } from "../english/pronoun-words";
+import { committeeHeading } from "./office-duties";
 import { personWorkOf, workHeld } from "../core2/person-work";
 import { coreAPI, personOrFillIn } from "../core2/state";
 import type { CoreAPI, CoreState, PersonId } from "../core2/types";
@@ -219,27 +222,42 @@ function workOf(core: CoreState, personId: string) {
 
 /** Each open job the officeholder fills, and what everyone it could go to does now; nobody, where nobody there could take it. */
 function jobsToFill(core: CoreState, api: CoreAPI, me: string) {
-  const town = postsToFill(api, me).map((post) => ({
-    kind: "job-to-fill" as const,
-    post: post.key,
-    title: post.title,
-    candidates: headCandidates(api, post.key).map(({ candidateId }) => ({
-      ...who(core, candidateId),
-      work: workOf(core, candidateId),
-    })),
-  }));
+  /** Whether someone who turned the officeholder down may be asked again. */
+  const asks = (post: string) => {
+    const kept = new Map(
+      postAsks(api, me, post).map((a) => [a.personId, a.mayAsk]),
+    );
+    return (id: string) => kept.get(id) ?? true;
+  };
+  const town = postsToFill(api, me).map((post) => {
+    const mayAsk = asks(post.key);
+    return {
+      kind: "job-to-fill" as const,
+      post: post.key,
+      title: post.title,
+      candidates: headCandidates(api, post.key).map(({ candidateId }) => ({
+        ...who(core, candidateId),
+        work: workOf(core, candidateId),
+        mayAsk: mayAsk(candidateId),
+      })),
+    };
+  });
   const state = statePostsToFill(api, me).map((post) => {
     // Someone drawn from the state's people is read as they were drawn, not filled in to be shown.
     const drawn = stateCandidateWork(api, post.key);
+    const mayAsk = asks(post.key);
     return {
       kind: "job-to-fill" as const,
       post: post.key,
       title: post.title,
       candidates: stateCandidates(api, me, post.key).map(({ candidateId }) => {
         const far = drawn.get(candidateId);
-        return far
-          ? { personId: candidateId, name: far.name, work: far.work }
-          : { ...who(core, candidateId), work: workOf(core, candidateId) };
+        return {
+          ...(far
+            ? { personId: candidateId, name: far.name, work: far.work }
+            : { ...who(core, candidateId), work: workOf(core, candidateId) }),
+          mayAsk: mayAsk(candidateId),
+        };
       }),
     };
   });
@@ -249,7 +267,13 @@ function jobsToFill(core: CoreState, api: CoreAPI, me: string) {
 /** A prisoner's plea: what they did, what they said in court, and the term. */
 function plea(core: CoreState, api: CoreAPI, entry: StateDayEntry) {
   const { custody, sentence, trial } = termsOfSentence(api, entry.subject);
+  const prisoner = core.people.get(custody.personId)!;
+  const said = pronounWords(
+    prisoner.looks?.pronouns ?? pronounSetOfGender(prisoner.looks?.gender),
+  );
   return {
+    age: ageOnDate(prisoner.birthDate, core.date),
+    object: said?.object ?? "them",
     kind: "clemency" as const,
     date: entry.date,
     entryId: entry.id,
@@ -297,6 +321,7 @@ function committee(
     entryId: entry.id,
     chamber,
     committee: name,
+    heading: committeeHeading(entry.subject),
     bills: committeeAgendaOn(api, entry.date)
       .filter((row) => row.chamber === chamber && row.committee === name)
       .map(({ bill }) => {
@@ -348,7 +373,7 @@ export function officeFacts(core: CoreState) {
     : [];
   const of = (kind: StateDayEntry["kind"]) =>
     ahead.filter((entry) => entry.kind === kind);
-  return [
+  return withFaces(core, me, [
     ...toSign(core, api, me),
     ...votes(core, api, me),
     ...of("clemency").map((entry) => plea(core, api, entry)),
@@ -357,7 +382,30 @@ export function officeFacts(core: CoreState) {
     ),
     ...jobsToFill(core, api, me),
     ...officeHours(core, api, me),
-  ];
+  ]);
+}
+
+/**
+ * The same facts with each person's face, read where the player stands. Someone
+ * known only from the state's count has no looks on record and gets none.
+ */
+function withFaces<T>(core: CoreState, me: string, facts: T): T {
+  const { place } = scenePlace(core, me);
+  const walk = (value: unknown): unknown => {
+    if (Array.isArray(value)) return value.map(walk);
+    if (!value || typeof value !== "object") return value;
+    const row = value as Record<string, unknown>;
+    const out = Object.fromEntries(
+      Object.entries(row).map(([key, held]) => [
+        key,
+        key === "face" ? held : walk(held),
+      ]),
+    );
+    if (typeof row.personId === "string" && !("face" in row))
+      out.face = faceOf(core, row.personId, place);
+    return out;
+  };
+  return walk(facts) as T;
 }
 
 /** The chair's word on one bill before the player's own committee: hear it, or hold it back. */

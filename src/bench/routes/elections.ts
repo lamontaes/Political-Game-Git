@@ -1,4 +1,5 @@
 // The elections screen's routes of the play server, moved from handler.ts by scripts/screens/split-routes.mjs.
+import { writtenScene } from "../../director/written-scene";
 import { callOffer, resultCall } from "../result-call";
 import { pastRaces } from "../past-elections";
 import { electionResults } from "../results";
@@ -53,17 +54,36 @@ export const electionsRoutes: readonly Route[] = [
         night?.settled && state.director
           ? resultMomentOf(state.director, id, night.recordId)
           : null;
-      send(
-        200,
-        night && !state.nightsWatched.has(`${id}|${night.contestId}`)
-          ? {
-              ...night,
-              resultMomentId: result,
-              phone:
-                state.player?.personId === id ? callOffer(night) : undefined,
-            }
-          : null,
-      );
+      if (!night || state.nightsWatched.has(id + "|" + night.contestId)) {
+        send(200, null);
+        return;
+      }
+      const own = state.player?.personId === id;
+      const phone = own ? callOffer(night) : undefined;
+      const director = state.director;
+      const entry =
+        own && result && director && !phone
+          ? director.ledger.people
+              .get(id)
+              ?.schedule.find((row) => row.momentId === result)
+          : undefined;
+      const written =
+        entry && director
+          ? writtenScene(requireCore(), director, id, entry, {
+              minuteOfDay: state.player?.packet?.at.minuteOfDay ?? 12 * 60,
+            })
+          : undefined;
+      const first = written?.lines[0]?.speakerId;
+      const asker =
+        first && first !== id ? requireCore().people.get(first) : undefined;
+      send(200, {
+        ...night,
+        resultMomentId: result,
+        phone,
+        ...(asker?.alive
+          ? { asker: { id: asker.id, name: asker.givenName } }
+          : {}),
+      });
       return;
     },
   },

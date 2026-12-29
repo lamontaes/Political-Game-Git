@@ -87,6 +87,16 @@ export function donorReceipt(
     if (page.code !== "H122" || page.text !== "7714b1a25894e13f") return null;
     part = gift ? 530 : 726;
     allowed = gift ? [533, 535] : [734];
+  } else if (
+    prior.length === 0 &&
+    row.givenMinor === 0 &&
+    ["not-warm", "small", "at-limit"].includes(row.why) &&
+    (row.declinePart === 1114 ||
+      (row.declinePart === 698 && row.why !== "at-limit"))
+  ) {
+    if (page.code !== "H122" || page.text !== "7714b1a25894e13f") return null;
+    part = row.declinePart;
+    allowed = part === 698 ? [701] : [];
   } else return null;
   const talk = page.parts.find((p) => p.at === part)?.talks[0];
   if (!talk) return null;
@@ -95,7 +105,9 @@ export function donorReceipt(
   if (!view) return null;
   const picks = view.picks.filter((p) => allowed.includes(p.at));
   if (
-    !picks.length ||
+    (part === 1114
+      ? view.picks.length !== 0 || view.opens.lines[0]?.at !== 1116
+      : !picks.length) ||
     (replyAt !== undefined && !picks.some((p) => p.at === replyAt))
   )
     return null;

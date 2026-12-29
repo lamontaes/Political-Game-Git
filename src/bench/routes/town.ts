@@ -1,4 +1,5 @@
 // The town screen's routes of the play server, moved from handler.ts by scripts/screens/split-routes.mjs.
+import { townNameOf } from "../../core2/place-lookup";
 import { fullName } from "../../english/said-as";
 import { townPlaces, visitPlace } from "../places";
 import { backdropFile, benchScene, faceOf } from "../scene";
@@ -415,6 +416,7 @@ export const townRoutes: readonly Route[] = [
       const core = requireCore();
       send(200, {
         ...personCard(core, url.searchParams.get("id") ?? ""),
+        town: townNameOf(core),
         at: state.player?.packet?.at
           ? {
               ...state.player.packet.at,

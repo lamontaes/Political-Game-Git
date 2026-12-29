@@ -61,6 +61,7 @@ try {
   // Every subject in the list, its first law's page: the in-force rows name their level
   // ("Commonwealth law").
   await eachSubject(page, async () => {
+    await page.locator("#sheet-body .issues-laws .issue-open").click();
     await page
       .locator("#sheet-body .issues-laws .roster-page .sec")
       .first()

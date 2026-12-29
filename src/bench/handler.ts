@@ -1,3 +1,5 @@
+import { page21 } from "./journal21";
+import { openHistory } from "../core2/past";
 import { isNight, trackReturn } from "./filing-night";
 import { isMissed } from "./missed-address";
 import { writtenScene } from "../director/written-scene";
@@ -185,7 +187,93 @@ function returningStop() {
     packet: { ...packet, stop: { ...packet.stop, modules } },
   };
 }
+const journalPath = "/api/journal/opening";
+type J21 = {
+  id: string;
+  home: string;
+  page: ReturnType<typeof page21>;
+};
+
+function stored21(cmd: SaveCommand) {
+  return cmd.kind === BENCH_REQUEST
+    ? (cmd.payload as { journal21?: J21 })?.journal21
+    : undefined;
+}
+
+function journal21(id: string | null, commit: boolean, saved?: SaveCommand) {
+  const c = requireCore(),
+    g = state.life,
+    p = id && c.people.get(id);
+  if (!id || !p || !p.alive || id !== state.player?.personId || g?.core !== c)
+    throw Error("Journal owner");
+
+  // Play as changes the active resident. The world can retain its original player ID.
+  const rows = g.commands.map(stored21).filter((x): x is J21 => !!x?.page);
+  const prev = rows.find((x) => x.id === id);
+  const used = new Set(
+    rows.filter((x) => x.home === p.householdId).map((x) => x.page!.key),
+  );
+
+  if (saved) {
+    const v = stored21(saved);
+    if (
+      !v ||
+      v.id !== id ||
+      v.home !== p.householdId ||
+      saved.date !== c.date ||
+      prev ||
+      (v.page &&
+        (used.has(v.page.key) ||
+          !Array.isArray(v.page.paragraphs) ||
+          !v.page.paragraphs.every((x) => typeof x === "string" && !!x.trim())))
+    )
+      throw Error("Journal replay");
+    openHistory(c, id);
+    g.commands.push(saved);
+    return;
+  }
+
+  if (prev || !commit)
+    return { opening: prev?.page?.paragraphs.join("\n\n") ?? null };
+
+  if (replaying || !state.lifeId) throw Error("Journal life");
+
+  const before = readWrites(c),
+    page = page21(c, id, used);
+  if (page || readWrites(c) > before) {
+    const journal21 = { id, home: p.householdId, page };
+    g.commands.push({
+      kind: BENCH_REQUEST,
+      date: c.date,
+      payload: {
+        method: "POST",
+        url: journalPath + "?id=" + encodeURIComponent(id),
+        journal21,
+      },
+    });
+    try {
+      if (!saveLifeNow()) throw Error("Journal save");
+    } catch (e) {
+      g.commands.pop();
+      throw e;
+    }
+  }
+  return { opening: page?.paragraphs.join("\n\n") ?? null };
+}
+
 const ROUTES: readonly Route[] = [
+  {
+    match: ({ request, url }) =>
+      ["GET", "POST"].includes(request.method) && url.pathname === journalPath,
+    run: async ({ request, url, send }) => {
+      if (url.searchParams.getAll("id").length !== 1) throw Error("Journal id");
+      send(
+        200,
+        journal21(url.searchParams.get("id"), request.method === "POST"),
+      );
+    },
+  },
+
   ...artRoutes,
   ...talkRoutes,
   ...pageRoutes,
@@ -592,6 +680,7 @@ registerCommand<{ method: string; url: string }>(BENCH_REQUEST, () => {
 });
 /** Requests that write files or load a save, not the world: never recorded. */
 const UNRECORDED = new Set([
+  journalPath,
   "/api/grade",
   "/api/gap",
   "/api/load",
@@ -746,6 +835,17 @@ async function replayCommands(
 ): Promise<Pick<Game, "skipped" | "upgradedFrom">> {
   return replaySave(save, async (command) => {
     const { method, url } = command.payload as { method: string; url: string };
+    const j = stored21(command);
+    if (j) {
+      if (
+        method !== "POST" ||
+        url !== journalPath + "?id=" + encodeURIComponent(j.id)
+      )
+        throw Error("Journal path");
+      journal21(j.id, false, command);
+      return;
+    }
+
     const reply = await benchRequest(method, new URL(url, "http://bench"), {
       ...options,
       replaying: true,

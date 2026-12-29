@@ -3,7 +3,7 @@
 // card itself. It words only what each save's cover holds.
 import { el } from "./dom.mjs";
 import { makeButton } from "./button.mjs";
-import { face as drawFace } from "./face.mjs";
+import { personCard } from "./person-card.mjs";
 
 /**
  * `lives`: [{ name, face, role, picture, place, date, onPlay, onDelete }], newest first; `role`
@@ -33,11 +33,14 @@ export function savesScreen({ lives, labels, onNew }) {
       el(
         "div",
         { className: "save-face" },
-        ...(life.face ? [drawFace(life.face, { shape: "bust", column })] : []),
+        ...(life.face
+          ? [personCard({ face: life.face }, { layout: "portrait", column })]
+          : []),
       ),
       el("div", { className: "save-words" }, who, role, where, when, acts),
     );
     node.dataset.testid = "saved-life";
+    node.style.setProperty("--face", `${column}px`);
     if (life.picture)
       node.prepend(
         el("div", {
