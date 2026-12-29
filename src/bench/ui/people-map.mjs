@@ -84,7 +84,7 @@ const at = (node, x, y) => {
 };
 
 export function peopleMapScreen({ me, around, people, labels, onOpen }) {
-  const height = Math.min(HIGH, Math.max(420, viewHeight() - 230));
+  const height = Math.min(HIGH, Math.max(420, viewHeight() - 242));
   const scale = height / HIGH;
   const holder = el("div", { className: "people-map" });
   const stage = el("div", { className: "people-stage" });
