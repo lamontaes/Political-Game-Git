@@ -33,8 +33,10 @@ export function callSitting({
       }
       talk(r, () => {
         const words = [totalWords(1, donor.givenMinor)];
-        // A call to one picked person is over when it is over.
-        if (!once && r.packet?.kind === "complete") ready(words);
+        // A call to one picked person is over when it is over: its total,
+        // then Continue back to Campaign.
+        if (once) end(words);
+        else if (r.packet?.kind === "complete") ready(words);
         else tell(words);
       });
     });
