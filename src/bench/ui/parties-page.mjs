@@ -191,7 +191,8 @@ export function partiesPage({
       seats.replaceWith(people);
       back.focus();
     }
-    for (const body of shown) {
+    // A place with no such seat (a territory has no senator) has no row.
+    for (const body of shown.filter((b) => b.seats > 0)) {
       // A federal body lists the home delegation. Its denominator is not the whole chamber.
       const label =
         body.level === "federal" && gov.homeState
