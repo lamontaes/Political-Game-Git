@@ -8,7 +8,7 @@ import { pickGroup, pickHead, pickRow } from "./list-row.mjs";
 import { pager } from "./pager.mjs";
 
 /**
- * `groups`: [{ title?, entries: [{ key, label, aside?, onSelect?, data? }] }]; `render(entry, show)`
+ * `groups`: [{ title?, entries: [{ key, label, note?, aside?, onSelect?, data? }] }]; `render(entry, show)`
  * gives the page nodes (or a promise of them), or calls `show(...nodes)` itself, now and
  * whenever the page changes, and `shows(key)` when the page moves on to another entry's
  * subject (`null` for one not in the list); `className`
@@ -90,6 +90,7 @@ export function rosterScreen({
     if (heading) return pickGroup(heading, "roster-group");
     const row = pickRow({
       label: entry.label,
+      note: entry.note,
       aside: entry.aside,
       className: "roster-row",
     });

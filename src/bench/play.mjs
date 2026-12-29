@@ -56,7 +56,6 @@ import {
   setColorBlind,
 } from "./ui/palette-setting.mjs";
 import { factRow, noteLine } from "./ui/list-row.mjs";
-import { picture as pictureFrame } from "./ui/picture.mjs";
 import { select, numberBox, statusLine } from "./ui/fields.mjs";
 import { lookRow } from "./ui/look-row.mjs";
 import { setChoiceWords } from "./ui/choice-menu.mjs";
@@ -81,6 +80,10 @@ import {
 } from "../english/plain-words.mjs";
 /** A government's sum in a readable unit ("$5.2 trillion", "$48,300"). */
 const roundedMoney = (minor) => moneyWords(minor, { rounded: true });
+// Whole dollars, so the figures agree from page to page to the dollar; only a
+// home's worth, an estimate, is rounded further.
+const wholeDollars = (minor) =>
+  moneyWords(Math.round(minor / 100) * 100).replace(/\.00$/, "");
 // A views label (the views engine's key, "veryLiberal") in the player's words (controls.leanWords).
 const leanWord = (label) =>
   controls.leanWords?.[label === "not-sure" ? "notSure" : label] ?? "";
@@ -95,10 +98,11 @@ import { guideScreen } from "./ui/guide-screen.mjs";
 import { travelScreen } from "./ui/travel-screen.mjs";
 
 import { meetingItem } from "./ui/meeting-item.mjs";
+import { jobsScreen } from "./ui/jobs-screen.mjs";
 import { moneyScreen } from "./ui/money-screen.mjs";
 import { callSitting } from "./ui/phone-calls.mjs";
 
-import { line, prose, heading } from "./ui/text.mjs";
+import { line, prose } from "./ui/text.mjs";
 import { show, mountCloseButtons, mountPanelHeads } from "./ui/panel.mjs";
 import {
   stripScreen,
@@ -4029,10 +4033,7 @@ const sheets = {
       api(`/api/campaign?id=${encodeURIComponent(me.id)}`),
     ]);
     const labels = controls.money;
-    // Whole dollars, so the figures agree with the Campaign page to the
-    // dollar; only a home's worth, an estimate, is rounded further.
-    const dollars = (minor) =>
-      moneyWords(Math.round(minor / 100) * 100).replace(/\.00$/, "");
+    const dollars = wholeDollars;
     const debtName = (kind) => labels.debtKinds[kind] ?? words(kind);
     // What was paid out in the month just closed, one row for each thing by
     // its worded label, with what was left unpaid beside it.
@@ -4180,173 +4181,129 @@ const sheets = {
     ];
   },
   async jobs() {
-    // On framed plates: your job with its workplace's
-    // painting, its title in the name type, pay and hours; beside it the work
-    // and school of your life as sentences, from the one history every
-    // card reads. Never a scroll.
     const labels = controls.jobs;
     const job = me.card.job;
-    const life = await ownHistory();
-    const worked = life.filter((h) => h.kind === "work" || h.kind === "school");
-    const work = stripSection(
-      1,
-      labels.work,
-      ...(job
-        ? [
-            ...(job.presentation?.imageUrl
-              ? [
-                  pictureFrame({
-                    src: job.presentation.imageUrl,
-                    className: "job-picture",
-                  }),
-                ]
-              : []),
-            heading(job.title, "h3"),
-            ...(job.employer ? [prose(job.employer, "job-employer")] : []),
-            row(
-              labels.pay,
-              job.hourlyMinor == null
-                ? `${moneyWords(job.wageDailyMinor)} ${labels.daily}`
-                : `${moneyWords(job.hourlyMinor)} ${labels.hourly}`,
-            ),
-            ...(job.week
-              ? [
-                  row(
-                    labels.hours,
-                    labels.weekHours
-                      .replace(
-                        "{hours}",
-                        String(Math.round(job.week.weeklyMinutes / 60)),
-                      )
-                      .replace("{from}", timeWords(job.week.startMinute))
-                      .replace("{to}", timeWords(job.week.endMinute)),
-                  ),
-                ]
-              : []),
-            // Leaving is the holder's own press. A post held by office, or a
-            // business you own, has its own way out and shows no button.
-            ...(job.leave === null
-              ? [
-                  (() => {
-                    const leave = makeButton({
-                      textContent: labels.leaveJob,
-                    });
-                    leave.dataset.testid = "leave-job";
-                    leave.addEventListener("click", async () => {
-                      await post("/api/job/leave");
-                      await renderCard();
-                      openSheet("jobs");
-                    });
-                    return leave;
-                  })(),
-                ]
-              : []),
-          ]
-        : [prose(labels.noJob, "record-empty")]),
-    );
-    work.classList.add("job-plate");
-    // What an employer has offered the player: who made it, and their answer.
-    const answer = (offerId, take, textContent, testid) => {
-      const button = makeButton({ textContent });
-      button.dataset.testid = testid;
-      button.addEventListener("click", async () => {
-        await post(`/api/job/answer?${new URLSearchParams({ offerId, take })}`);
-        await refresh();
-        await renderCard();
-        openSheet("jobs");
-      });
-      return button;
+    const view = await api(`/api/openings?id=${encodeURIComponent(me.id)}`);
+    const again = async () => {
+      await refresh();
+      await renderCard();
+      openSheet("jobs");
     };
-    const offers = job ? [] : await api("/api/job/offers");
-    const offered = offers.map((offer) =>
-      stripSection(
-        1,
-        labels.offer,
-        heading(offer.title, "h3"),
-        ...(offer.employer ? [prose(offer.employer, "job-employer")] : []),
-        row(labels.pay, `${moneyWords(offer.hourlyMinor)} ${labels.hourly}`),
-        factRow(
-          termLabel(labels.from),
-          nameLink(offer.from.name, () => {
-            closeSheet();
-            showPerson({ personId: offer.from.personId });
-          }),
-        ),
-        row(labels.answerBy, dateWords(offer.deadline, { year: today() })),
-        buttonRow(
-          answer(offer.offerId, "1", labels.take, "take-job"),
-          answer(offer.offerId, "0", labels.turnDown, "turn-down-job"),
-        ),
-      ),
-    );
-    // The jobs open in town, from the position records; shown to a person with no job.
-    const { openings } = job
-      ? { openings: [] }
-      : await api(`/api/openings?id=${encodeURIComponent(me.id)}`);
-    return [
-      ownStrip([
-        [
-          work,
-          ...offered,
-          ...(job
-            ? []
+    const answer = (offerId, take, text, testid) => ({
+      text,
+      testid,
+      main: take === "1",
+      onclick: async () => {
+        await post(`/api/job/answer?${new URLSearchParams({ offerId, take })}`);
+        await again();
+      },
+    });
+    // Somebody already working cannot be offered another job, so the button
+    // says why it will not press.
+    const applyTo = (o) => ({
+      text: o.applied ? labels.applied : labels.apply,
+      testid: "apply-for-opening",
+      main: true,
+      reason: job ? labels.leaveFirst : o.applied ? labels.applied : undefined,
+      onclick: async () => {
+        // The page redraws on the job just applied for, not the first one.
+        jobApplied = o.recordId;
+        await post(
+          `/api/job/apply?${new URLSearchParams({ position: o.recordId })}`,
+        );
+        openSheet("jobs");
+      },
+    });
+    const pay = (hourly) => labels.anHour.replace("{pay}", moneyWords(hourly));
+    const jobs = view.openings.map((o) => ({
+      key: o.recordId,
+      title: o.title,
+      employer: o.employer,
+      pay: moneyWords(o.hourlyMinor),
+      filter: o.filter,
+      picture: o.picture,
+      rows: [
+        {
+          label: labels.pay,
+          value: `${pay(o.hourlyMinor)}, ${labels.aYear.replace("{pay}", wholeDollars(o.yearlyMinor))}`,
+        },
+        ...(view.schooling
+          ? [
+              {
+                label: labels.education,
+                value: labels.schooling[view.schooling],
+              },
+            ]
+          : []),
+        ...(o.offer
+          ? [
+              {
+                label: labels.from,
+                value: nameLink(o.offer.from.name, () => {
+                  closeSheet();
+                  showPerson({ personId: o.offer.from.personId });
+                }),
+              },
+              {
+                label: labels.answerBy,
+                value: dateWords(o.offer.deadline, { year: today() }),
+              },
+            ]
+          : []),
+      ],
+      owner: o.owner && {
+        name: o.owner.name,
+        face: o.owner.face,
+        line: o.owner.title ?? labels.owner,
+        onOpen: () => {
+          closeSheet();
+          showPerson({ personId: o.owner.personId });
+        },
+      },
+      actions: o.offer
+        ? [
+            answer(o.offer.offerId, "0", labels.turnDown, "turn-down-job"),
+            answer(o.offer.offerId, "1", labels.take, "take-job"),
+          ]
+        : [applyTo(o)],
+    }));
+    const offered = view.openings.find((o) => o.offer);
+    const filters = ["all", "office", "trades", "health", "schools"]
+      .filter((key) => key === "all" || jobs.some((j) => j.filter === key))
+      .map((key) => ({ key, label: labels.filters[key] }));
+    return jobsScreen({
+      title: controls.titles.jobs,
+      jobs,
+      chosen: offered?.recordId ?? jobApplied,
+      filters,
+      labels,
+      current: {
+        row: {
+          label: labels.currentJob,
+          value: !job
+            ? labels.noJob
             : [
-                stripSection(
-                  1,
-                  labels.openings,
-                  ...(openings.length
-                    ? openings.flatMap((o) => [
-                        heading(o.title, "h3"),
-                        ...(o.employer
-                          ? [prose(o.employer, "job-employer")]
-                          : []),
-                        row(
-                          labels.pay,
-                          `${moneyWords(o.hourlyMinor)} ${labels.hourly}`,
-                        ),
-                        ...(o.ask
-                          ? [
-                              (() => {
-                                const ask = makeButton({
-                                  textContent: o.ask.text,
-                                });
-                                ask.dataset.testid = "ask-about-opening";
-                                ask.addEventListener("click", () =>
-                                  talkTo(o.ask.otherId, undefined, {
-                                    on: "ask",
-                                    about: o.recordId,
-                                  }),
-                                );
-                                return ask;
-                              })(),
-                            ]
-                          : []),
-                        (() => {
-                          const apply = makeButton({
-                            textContent: o.applied
-                              ? labels.applied
-                              : labels.apply,
-                          });
-                          apply.dataset.testid = "apply-for-opening";
-                          apply.disabled = o.applied;
-                          apply.addEventListener("click", async () => {
-                            await post(
-                              `/api/job/apply?${new URLSearchParams({ position: o.recordId })}`,
-                            );
-                            openSheet("jobs");
-                          });
-                          return apply;
-                        })(),
-                      ])
-                    : [prose(labels.noOpenings, "record-empty")]),
-                ),
-              ]),
-        ],
-        worked.length
-          ? [stripSection(2, labels.workAndSchool, ...lifeSection(worked))]
-          : [],
-      ]),
-    ];
+                job.employer ?? job.title,
+                job.hourlyMinor == null
+                  ? `${moneyWords(job.wageDailyMinor)} ${labels.daily}`
+                  : pay(job.hourlyMinor),
+              ].join(", "),
+        },
+        // Leaving is the holder's own press. A post held by office, or a
+        // business you own, has its own way out and shows no button.
+        leave:
+          job && job.leave === null
+            ? {
+                text: labels.leaveJob,
+                testid: "leave-job",
+                onclick: async () => {
+                  await post("/api/job/leave");
+                  await again();
+                },
+              }
+            : null,
+      },
+    });
   },
   // Your own life in dated rows, the same rows a person's card shows of anyone you open.
   async history() {
@@ -6765,10 +6722,14 @@ const groups = {
     "budgets",
     "metrics",
   ],
-  who: ["who", "jobs", "history"],
+  who: ["who", "history"],
   // Dev mode's Watch has the Calendar's sheet to itself, as a second tab.
   calendar: ["calendar", "watch"],
 };
+/** The job last applied for on Find a job, kept so the redraw stays on it. */
+let jobApplied = null;
+// A page opened from a button on another lights that one's rail icon.
+const railOf = { jobs: "money" };
 const groupOf = (tab) =>
   Object.entries(groups).find(([, tabs]) => tabs.includes(tab))?.[0] ?? tab;
 // The Politics tab the player was last on, for this life: the rail button reopens it there
@@ -6814,7 +6775,7 @@ async function openSheet(tab) {
     politics.holdsOffice ||
     politics.seats.some((s) => s.holder?.personId === me.id);
   for (const b of document.querySelectorAll("[data-tab]"))
-    b.classList.toggle("active", b.dataset.tab === group);
+    b.classList.toggle("active", b.dataset.tab === (railOf[group] ?? group));
   $("sheet-title").textContent = controls.titles[group];
   // The tabs of the sheet's group that are the player's business today; a
   // group with one tab left (the Calendar outside dev mode) shows no tab row.
@@ -6879,6 +6840,7 @@ async function openSheet(tab) {
       tab === "metrics" ||
       tab === "journal" ||
       tab === "money" ||
+      tab === "jobs" ||
       tab === "campaign" ||
       tab === "calendar" ||
       tab === "watch" ||
@@ -7278,6 +7240,7 @@ async function refreshTitle() {
     ),
   );
 }
+void refreshTitle();
 restoreLessMotion();
 void restoreDateStyle().then(refreshTitle);
 /**

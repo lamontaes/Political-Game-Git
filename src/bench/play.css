@@ -189,6 +189,10 @@
   --t-h3: 23px;
   --t-h2: 26px;
   --t-h1: 34px;
+  /* The workplace picture over a job on Find a job, and on a low window. */
+  --job-picture-h: 290px;
+  --job-picture-h-low: 130px;
+  --job-label-w: 150px;
   /* One donor's face on the Money page. */
   --donor-face: 112px;
   --t-name: 40px;
@@ -4209,25 +4213,6 @@ body:not(.dev) .dev-only {
 /* A ring of the parts of a whole, the whole in its middle, the key beside it. */
 /* The kit's chart colors, in order: muted, never navy. */
 
-/* Jobs and study (on framed plates): the workplace's painting
-   across the top of the job plate, the title in the name type. */
-.job-picture {
-  width: 100%;
-  aspect-ratio: 3 / 1;
-  object-fit: cover;
-  border: 1px solid rgba(156, 131, 80, 0.6);
-  border-radius: var(--control-radius);
-  margin: 0 0 10px;
-}
-.job-plate .heading {
-  font: 800 var(--t-fluid-20-28-002) / 1.15 var(--name);
-  margin: 0;
-}
-.job-plate .job-employer {
-  margin: 2px 0 10px;
-  color: var(--text-2);
-}
-
 /* Budget (on framed plates): the government, its year and total
    in the name type; three plates in a row; the rings' keys carry amounts. */
 .budget-adopted {
@@ -7171,6 +7156,122 @@ body.color-blind .meeting-member.vote-abstain {
 }
 .saves-foot .action {
   min-width: 284px;
+}
+
+/* ---- Find a job (the approved drawing): the openings, the chosen one under
+   its workplace's picture, the filters below ---- */
+.find-job {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-height: 0;
+  font-family: var(--ui);
+}
+.find-job > .roster-screen {
+  width: 100%;
+  grid-template-columns: minmax(0, 520fr) minmax(0, 736fr);
+  gap: 8px;
+  align-items: stretch;
+}
+.find-job .roster,
+.find-job .roster-page {
+  min-width: 0;
+  padding: 10px 12px;
+  background: var(--wash);
+}
+#sheet-body .find-job .pick-list .pick {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  column-gap: 12px;
+  row-gap: 0;
+}
+.find-job .pick small {
+  grid-column: 1;
+  grid-row: 2;
+  font: var(--pick-aside-font);
+  color: var(--gold);
+}
+.find-job .pick span {
+  grid-column: 2;
+  grid-row: 2;
+  color: var(--cream);
+}
+.find-job .roster-page {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+/* The supervisor's card stands at its own height, its face inside it. */
+#sheet-body .find-job .campaign-person {
+  flex: 0 0 auto;
+  align-self: flex-start;
+  height: auto;
+  max-width: none;
+}
+.find-job-head {
+  position: relative;
+  height: var(--job-picture-h);
+  overflow: hidden;
+}
+.find-job-head img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.find-job-head-words {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  padding: 36px 16px 10px;
+  background: linear-gradient(transparent, var(--shade) 70%);
+}
+.find-job-head-words h3 {
+  margin: 0;
+}
+.find-job-head-words span {
+  color: var(--gold);
+}
+/* A fact's gold label in one column, its value beside it. */
+.find-job-facts > :not(.acts) {
+  display: grid;
+  grid-template-columns: var(--job-label-w) minmax(0, 1fr);
+  justify-items: start;
+  text-align: left;
+}
+.find-job-facts > :not(.acts) > :first-child {
+  color: var(--gold);
+}
+#sheet-body .find-job-facts .record-value {
+  color: var(--cream);
+}
+.find-job-actions,
+.find-job-filters {
+  display: flex;
+  gap: 8px;
+}
+.find-job-actions {
+  justify-content: flex-end;
+  margin-top: auto;
+}
+#sheet-body .find-job-actions .action,
+#sheet-body .find-job-filters .action {
+  margin: 0;
+}
+#sheet-body .find-job-filters .action[aria-pressed="true"] {
+  background: var(--pick-on);
+  color: var(--pick-ink);
+}
+@media (max-height: 800px) {
+  .find-job-head {
+    height: var(--job-picture-h-low);
+  }
+}
+#sheet-body .find-job .campaign-person-words span {
+  color: var(--gold);
 }
 
 /* ---- Options (ui/options-screen.mjs) ---- */

@@ -1,5 +1,5 @@
 /* global process, console */
-// The jobs sheet's Apply control, on the bench (npm run bench): a new life, the
+// Find a job's Apply control, on the bench (npm run bench): a new life, the
 // player's job left so openings list, one opening applied for, the button read
 // as Applied. Run: BENCH_BROWSER=/opt/pw-browsers/chromium node tests/src/bench/apply-for-opening.browser.mjs <shots dir>
 import assert from "node:assert/strict";
@@ -16,10 +16,10 @@ const page = await browser.newPage({
 page.setDefaultTimeout(60000);
 try {
   await startLife(page);
-  await page.locator('#rings [data-tab="who"]').evaluate((e) => e.click());
-  await page.locator('#sheet-tabs [data-tab="jobs"]').waitFor();
-  await page.locator('#sheet-tabs [data-tab="jobs"]').click();
-  await page.waitForTimeout(2000);
+  // Find a job opens from its button on the Money page.
+  await page.locator('#rings [data-tab="money"]').evaluate((e) => e.click());
+  await page.locator('[data-testid="money-find-job"]').click();
+  await page.locator("#sheet-body .find-job").waitFor();
   if (await page.locator('[data-testid="leave-job"]').count()) {
     await page.locator('[data-testid="leave-job"]').click();
     await page.waitForTimeout(2500);

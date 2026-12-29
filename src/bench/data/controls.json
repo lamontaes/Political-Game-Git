@@ -1100,14 +1100,11 @@
   },
   "jobs": {
     "work": "Work",
-    "study": "Study",
     "pay": "Pay",
     "hours": "Hours",
     "daily": "per day",
     "weekHours": "{hours} hours a week, {from} to {to}",
     "noJob": "No current job",
-    "workAndSchool": "Work and school",
-    "openings": "Open in town",
     "hourly": "per hour",
     "noOpenings": "Nothing is open in town right now.",
     "leaveJob": "Leave this job",
@@ -1117,7 +1114,27 @@
     "from": "From",
     "answerBy": "Answer by",
     "take": "Take the job",
-    "turnDown": "Turn it down"
+    "turnDown": "Turn it down",
+    "education": "Education",
+    "currentJob": "Current job",
+    "supervisor": "Supervisor",
+    "owner": "Owner",
+    "anHour": "{pay} an hour",
+    "aYear": "{pay} a year",
+    "leaveFirst": "Leave your job to apply",
+    "schooling": {
+      "less-than-high-school": "No high school diploma",
+      "no-college": "A high school diploma",
+      "some-college": "Some college",
+      "college": "A college degree"
+    },
+    "filters": {
+      "all": "All",
+      "office": "Office",
+      "trades": "Trades",
+      "health": "Health",
+      "schools": "Schools"
+    }
   },
   "politics": {
     "seats": "Seats",
@@ -1624,7 +1641,7 @@
     "people": "People",
     "who": "You",
     "money": "Money",
-    "jobs": "Jobs and school",
+    "jobs": "Find a job",
     "journal": "Journal",
     "politics": "Politics",
     "government": "Government",

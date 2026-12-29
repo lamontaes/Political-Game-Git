@@ -36,14 +36,15 @@ export function noteLine(text) {
 /**
  * The one row a player picks in a list that sits beside its page (People, the
  * Guide, Elections, Parties, Issues, Bills): the name, and a short aside at
- * the right when there is one. Its look is `.pick` in play.css; `className`
+ * the right when there is one; `note` is a second line under the name. Its look is `.pick` in play.css; `className`
  * is the screen's own hook for its checks, never a second look.
  */
-export function pickRow({ label, aside, className = "" }) {
+export function pickRow({ label, note, aside, className = "" }) {
   const row = makeButton(
     { className: className ? `pick ${className}` : "pick" },
     el("b", { textContent: label }),
   );
+  if (note) row.append(el("small", { textContent: note }));
   if (aside) row.append(el("span", { textContent: aside }));
   row.setAttribute("aria-pressed", "false");
   return row;
