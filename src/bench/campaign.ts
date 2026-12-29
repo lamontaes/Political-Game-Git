@@ -234,6 +234,8 @@ export function campaignView(core: CoreState, personId: string) {
       // The race by its own record: the office and the day it is decided.
       const contest = contestOf(api, filing.contestId) as unknown as
         ContestRow | undefined;
+      const place = facePlace(core, personId);
+      const faceFor = (id: string) => (place ? faceOf(core, id, place) : null);
       return {
         filing,
         // The other candidates on the contest's filings, by name.
@@ -262,10 +264,12 @@ export function campaignView(core: CoreState, personId: string) {
           staff: campaign.staffIds.map((id) => ({
             id,
             name: personName(core, id),
+            face: faceFor(id),
           })),
           volunteers: volunteersApart(campaign).map((id) => ({
             id,
             name: personName(core, id),
+            face: faceFor(id),
           })),
         },
         polls: polls.slice(-3),
@@ -278,7 +282,10 @@ export function campaignView(core: CoreState, personId: string) {
         log: campaignLog(api, filing.id),
         petition: petitionView(api, filing.id),
         // What the contest turns on: each candidate's acts and how the people they reached came to feel.
-        causes,
+        causes: causes.map((who) => ({
+          ...who,
+          face: faceFor(who.candidateId),
+        })),
         // The sample a poll asks, so the screen's Poll act and its price agree.
         pollSample: POLL_SAMPLE,
         pollMinor: POLL_SAMPLE * campaignParameter("pollCostPerInterviewMinor"),

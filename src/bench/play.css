@@ -68,9 +68,6 @@
 
 /* ---- Kit 13 tokens ---- */
 :root {
-  /* The campaign board's header strip and the space around it. */
-  --campaign-gap: 14px;
-  --campaign-head-pad: 0 4px 12px;
   /* A creator row's lock, and a day of the date picker. */
   --lock-size: 26px;
   --date-cell: 38px;
@@ -5148,62 +5145,125 @@ body:not(.dev) .dev-only {
   text-decoration: underline;
 }
 
-/* The campaign board: where the race stands, where the player stands, the money and every act.
-   The money column keeps room for its figures, so a row such as "Signatures
-   0 of 21, due May 1, 2026" sits on one line, and the button keeps its words
-   on one line; when the sheet is narrow (the roster of several races beside
-   it, or a 1024-wide window) the button moves under the two columns instead
-   of squeezing them. */
-.strip-board.campaign-board .board-cols {
+/* The Campaign page (the Dec 28 drawing): one row for each thing, its name in a darker block. */
+.campaign-board {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.campaign-row {
+  display: grid;
+  grid-template-columns: var(--section-name-w) minmax(0, 1fr);
+  border-radius: var(--section-radius);
+  background: var(--section-fill);
+}
+.campaign-row-name {
+  padding: 4px 12px;
+  background: var(--section-name-fill);
+}
+.campaign-row-name h3 {
+  margin: 0;
+  font: 700 var(--t-ui) / 1.3 var(--ui);
+  color: var(--cream);
+}
+.campaign-row-name span {
+  display: block;
+  font: 600 var(--t-label) / 1.3 var(--ui);
+  color: var(--gold);
+}
+.campaign-row-body {
   display: flex;
   flex-wrap: wrap;
-}
-.strip-board.campaign-board .board-cols > .mx3col:nth-child(1) {
-  flex: 1 1 200px;
-  min-width: 200px;
-}
-.strip-board.campaign-board .board-cols > .mx3col:nth-child(2) {
-  flex: 1.6 1 310px;
-  min-width: 310px;
-}
-.strip-board.campaign-board .board-cols > .mx3col:nth-child(3) {
-  flex: 0 0 auto;
-}
-.strip-board.campaign-board .board-cols button,
-.strip-board.campaign-board .dotlabel,
-.strip-board.campaign-board .dotvalue {
-  white-space: nowrap;
-}
-
-/* Sums the player types, each beside the button that spends it, and the buttons under a section's lines, keep air above them. */
-.strip-board.campaign-board .secbody > * + .acts {
-  margin-top: 10px;
-}
-.strip-board.campaign-board .acts {
   align-items: center;
-  row-gap: 6px;
+  gap: 3px 6px;
+  min-width: 0;
+  padding: 3px 8px;
 }
-/* The panel ends this column, not a height of its own, so a long log gives rows up instead of being
-   cut off (a debate, the team and a year of volunteers' days, Berry, Kentucky). */
-.strip-board.campaign-board .board-cols > .mx3col:last-child {
-  max-height: none;
+.campaign-row-body > .intro,
+.campaign-row-body > p {
+  margin: 0;
 }
-.strip-board.campaign-board .mx3col .row {
-  padding-block: 2px;
+.campaign-row-body .acts {
+  margin: 0;
+  align-items: center;
+}
+#sheet-body .campaign-person {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  margin: 0;
+}
+.campaign-face {
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+}
+.campaign-person-words {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+.campaign-person-words strong {
+  font: var(--head-font);
+  color: var(--cream);
+}
+.campaign-person-words span {
+  font: 400 var(--t-label) / 1.2 var(--ui);
+  color: var(--muted);
+}
+.campaign-team {
+  width: 100%;
+}
+.campaign-coming,
+.campaign-did {
+  flex: 1 1 320px;
+  min-width: 0;
+  align-self: start;
+}
+#sheet-body .campaign-coming > * {
+  min-height: 0;
+  padding-block: 0;
+  margin-block: 0;
+}
+.campaign-did {
+  padding-left: 12px;
+}
+.campaign-did .dotvalue {
+  margin-left: 10px;
+}
+/* A narrow window gives the name block's spare width to the buttons, so a row of asks stays one line. */
+@media (max-width: 1365px) {
+  .campaign-row {
+    grid-template-columns:
+      calc(var(--section-name-w) - 36px)
+      minmax(0, 1fr);
+  }
+  .campaign-row-body {
+    column-gap: 4px;
+  }
+}
+.campaign-did h4 {
+  margin: 0;
+  font: 700 var(--t-ui) / 1.3 var(--ui);
+  color: var(--cream);
+}
+#sheet-body .campaign-board .act-button {
+  margin: 0;
+  padding: 2px 8px;
+}
+.campaign-row-body input {
+  width: 4em;
 }
 /* A debate's day is read plainly: spaced capitals took the width the acts need. */
-.strip-board.campaign-board .mx3col:nth-child(3) b {
-  font: 600 var(--t-ui)/1.3 var(--ui);
+.campaign-coming b {
+  font: 600 var(--t-ui) / 1.3 var(--ui);
   letter-spacing: normal;
   text-transform: none;
 }
-/* A race can have five rivals: the rows sit close enough that the whole board ends inside the panel. */
-#sheet-body .campaign-board .act-button {
-  padding: 3px 12px;
-}
-.strip-board.campaign-board .intro {
-  font: 400 var(--t-label)/1.35 var(--f-story);
-}
+
 /* An act's button: what it does over what it takes (its hours, its price). */
 #sheet-body .act-button {
   display: inline-flex;
@@ -5304,43 +5364,6 @@ body:not(.dev) .dev-only {
 .give-speech > .acts {
   grid-column: 1 / -1;
   justify-self: end;
-}
-
-/* The race across the top (2026-11-04 mock): the office and its day at the
-   left, the money raised at the right, on one strip over the columns. */
-.campaign-page {
-  display: flex;
-  flex-direction: column;
-  gap: var(--campaign-gap);
-}
-.campaign-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--campaign-gap);
-  padding: var(--campaign-head-pad);
-  border-bottom: 1px solid var(--brass-lo);
-}
-.campaign-head h2 {
-  margin: 0 0 4px;
-  font:
-    600 var(--t-h2)/1.32 "Playfair Display",
-    Georgia,
-    serif;
-  color: var(--cream);
-}
-.campaign-raised {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  color: var(--gold);
-  font: 600 var(--t-label) var(--ui);
-}
-#sheet-body .campaign-raised .money-figure {
-  margin: 0;
-  font: 600 var(--t-h2)/1.32 var(--ui);
-  font-variant-numeric: lining-nums tabular-nums;
-  color: var(--cream);
 }
 
 /* Money (Nov 8 play mock, pl-money): the cash in large type over typed rows. */

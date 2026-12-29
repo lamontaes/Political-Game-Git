@@ -121,6 +121,8 @@ These keep what was said or shipped. A path they name may be long gone, and the 
 
 | Old path | Now | When | Why |
 | --- | --- | --- | --- |
+| `src/bench/ui/campaign-head.mjs` | `src/bench/ui/campaign-rows.mjs` | 2026-12-29 | The Campaign page is one page of rows; the head strip is gone. |
+| `tests/src/bench/campaign-board-head.browser.mjs` | `tests/src/bench/campaign.browser.mjs` | 2026-12-29 | It checked the removed head strip. |
 | `tests/src/director/speech-closes-fit.test.ts` | `tests/src/director/speech-outline.test.ts` | 2026-12-07 | Slim-down: tested the deleted composer's closes. |
 | `tests/src/english/opening-speech-ties.test.ts` | nothing stands in its place: the bank it tied is gone | 2026-12-07 | Slim-down: tested the deleted bank. |
 | `tests/src/english/english-opening-speech.test.ts` | tests/src/director/speech-outline.test.ts (every planned kind has a told row with greeting first and close last) | 2026-12-07 | Slim-down: tested the deleted bank. |

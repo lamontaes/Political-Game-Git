@@ -359,6 +359,18 @@
   ],
   "replaced": [
     {
+      "old": "src/bench/ui/campaign-head.mjs",
+      "now": "src/bench/ui/campaign-rows.mjs",
+      "when": "2026-12-29",
+      "why": "The Campaign page is one page of rows; the head strip is gone."
+    },
+    {
+      "old": "tests/src/bench/campaign-board-head.browser.mjs",
+      "now": "tests/src/bench/campaign.browser.mjs",
+      "when": "2026-12-29",
+      "why": "It checked the removed head strip."
+    },
+    {
       "old": "tests/src/director/speech-closes-fit.test.ts",
       "now": "tests/src/director/speech-outline.test.ts",
       "when": "2026-12-07",

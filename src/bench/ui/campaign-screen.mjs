@@ -3,13 +3,8 @@
 import { numberBox } from "./fields.mjs";
 import { bold, line } from "./text.mjs";
 import { makeButton, buttonRow } from "./button.mjs";
-import {
-  stripBoard,
-  stripSection,
-  stripSectionBare,
-  dotRows,
-  nameLink,
-} from "./strips.mjs";
+import { dotRows } from "./strips.mjs";
+import { campaignRow, campaignPerson } from "./campaign-rows.mjs";
 import { moneyWords, dateWords } from "../../english/plain-words.mjs";
 import { actButton, debateCard } from "./campaign-acts.mjs";
 import {
@@ -19,49 +14,13 @@ import {
 } from "./where-i-stand-screen.mjs";
 import { giveSpeechPage } from "./give-speech-screen.mjs";
 import { pager } from "./pager.mjs";
+import { el } from "./dom.mjs";
 import { factRow } from "./list-row.mjs";
-import { campaignPage } from "./campaign-head.mjs";
 
 /** What the Ad button spends. */
 const AD_MINOR = 5000;
 /** The player's own stands the board lists at once; the rest are on Where I stand. */
 const STANDS_ON_BOARD = 2;
-
-/** Where the race stands: the voters each candidate has reached and moved, and the last poll, as labels and numbers. */
-function standingRows(ctx, { causes, filingCloses, poll }) {
-  const words = ctx.controls.raceStanding;
-  const mine = causes.find((who) => who.you);
-  const others = causes.filter((who) => !who.you);
-  return [
-    { label: words.reached, value: String(mine?.reached ?? 0) },
-    { label: words.warmer, value: String(mine?.warmer ?? 0) },
-    { label: words.cooler, value: String(mine?.cooler ?? 0) },
-    ...others.map((who) => ({
-      label: nameLink(who.name, () => {
-        ctx.closeSheet();
-        ctx.showPerson({ personId: who.candidateId });
-      }),
-      value: ctx.controls.campaignResults.reached.replace("{n}", who.reached),
-    })),
-    ...(filingCloses
-      ? [{ label: words.closes, value: dateWords(filingCloses) }]
-      : []),
-    ...(poll
-      ? [
-          {
-            label: words.poll,
-            value: `${dateWords(poll.date)} · ${words.asked.replace("{n}", poll.contacted)}`,
-          },
-          ...causes
-            .filter((who) => poll.answers[who.candidateId] !== undefined)
-            .map((who) => ({
-              label: who.name,
-              value: String(poll.answers[who.candidateId]),
-            })),
-        ]
-      : []),
-  ];
-}
 
 export async function campaignParts(ctx) {
   const v = await ctx.api(`/api/campaign?id=${encodeURIComponent(ctx.me.id)}`);
@@ -281,7 +240,12 @@ export async function campaignParts(ctx) {
       (kind) => {
         const b = actButton({
           label: ctx.controls.campaignActs[kind],
-          takes: kind === "ad" ? moneyWords(AD_MINOR) : "",
+          takes: {
+            volunteer: ctx.volunteerCount(campaign.volunteers),
+            endorsement: ctx.endorsementCount(campaign.endorsements),
+            ad: moneyWords(AD_MINOR),
+            poll: moneyWords(pollMinor),
+          }[kind],
           testid: `board-${kind}`,
         });
         b.addEventListener("click", () =>
@@ -350,233 +314,274 @@ export async function campaignParts(ctx) {
       onclick: () => whereIStandPage(ctx, { race, aside }),
     });
     change.dataset.testid = "board-where-i-stand";
-    // The race across the top (the 2026-11-04 campaign board mock): its office, the day it is
-    // decided and the money raised, so the board says which race it is before anything else.
-    const board = stripBoard({
-      className: "campaign-board",
-      columns: [
-        [
-          stripSection(
-            1,
-            ctx.controls.raceStanding.title,
-            dotRows([
-              ...standingRows(ctx, {
-                causes,
-                filingCloses,
-                poll: polls.at(-1),
-              }),
-              // Raised stands in the header strip, large.
-              { label: T.spent, value: moneyWords(campaign.spentMinor) },
-              { label: T.volunteers, value: String(campaign.volunteers) },
-              { label: T.doors, value: String(campaign.doors) },
-              // The petition record: the signatures held against those the
-              // law asks, and the day they are due (owner, Nov 14: the tab keeps
-              // the running total). A race that asks no signatures shows none.
-              ...(petition?.needed
-                ? [
-                    {
-                      label: T.signatures,
-                      value: (petition.signed >= petition.needed
-                        ? T.signaturesEnough
-                        : T.signaturesHeld
-                      ).replace("{date}", dateWords(petition.due)),
-                    },
-                  ]
-                : []),
-              // What the doors ask for now: signatures while the petition is short of its
-              // target, votes after it.
-              ...(petition?.gatherTarget
-                ? [
-                    {
-                      label: T.asking,
-                      value: petition.asksAtDoors
-                        ? T.askingSignatures
-                        : T.askingVotes,
-                    },
-                  ]
-                : []),
-              ...(campaign.endorsements
-                ? [
-                    {
-                      label: T.endorsements,
-                      value: String(campaign.endorsements),
-                    },
-                  ]
-                : []),
-            ]),
-          ),
-          stripSection(
-            2,
-            ctx.controls.whereIStand.title,
-            ...(stood.length
-              ? stood
-                  .slice(0, STANDS_ON_BOARD)
-                  .map(({ stand, position }) =>
-                    line(standWords(ctx, stand, position)),
-                  )
-              : [line(ctx.controls.whereIStand.none)]),
-            ...(stood.length > STANDS_ON_BOARD
-              ? [
-                  line(
-                    ctx.controls.whereIStand.more.replace(
-                      "{n}",
-                      String(stood.length - STANDS_ON_BOARD),
-                    ),
+    // The page (the approved Dec 28 drawing): who is running, then one row for each thing the
+    // player can do, who is with them, where they stand, and what is coming and done.
+    const poll = polls.at(-1);
+    const openCard = (personId) => () => {
+      ctx.closeSheet();
+      ctx.showPerson({ personId });
+    };
+    const outButton = (outing) =>
+      outButtons[(outings ?? []).findIndex((o) => o.outing === outing)];
+    const askButton = (kind) =>
+      askButtons[["volunteer", "endorsement", "ad", "poll"].indexOf(kind)];
+    const present = (...nodes) => nodes.filter(Boolean);
+    const signatures = petition?.needed
+      ? (petition.signed >= petition.needed
+          ? T.signaturesEnough
+          : T.signaturesHeld
+        ).replace("{date}", dateWords(petition.due))
+      : "";
+    const team_ = [
+      ...(team?.staff ?? []).map((p) => ({ ...p, role: T.staff })),
+      ...(team?.volunteers ?? []).map((p) => ({ ...p, role: T.volunteer })),
+    ];
+    const log_ = log?.length || race.calls?.length;
+    const board = el(
+      "div",
+      { className: "campaign-board" },
+      campaignRow(
+        contest?.title ?? "",
+        contest?.electionDate
+          ? dateWords(contest.electionDate, { year: false })
+          : "",
+        ...causes.map((who) =>
+          campaignPerson({
+            face: who.face,
+            name: who.name,
+            detail: ctx.controls.campaignResults.reached.replace(
+              "{n}",
+              who.reached,
+            ),
+            figure: poll?.answers[who.candidateId],
+            onclick: who.you ? undefined : openCard(who.candidateId),
+          }),
+        ),
+        ...(poll
+          ? [
+              dotRows([
+                {
+                  label: ctx.controls.raceStanding.poll,
+                  value: dateWords(poll.date),
+                },
+                {
+                  label: ctx.controls.raceStanding.asked.replace(
+                    "{n}",
+                    poll.contacted,
                   ),
-                ]
-              : []),
-            buttonRow(change),
-          ),
-        ],
-        [
-          ...(did.length
-            ? [stripSectionBare(1, ...did.map((text) => line(text)))]
-            : []),
-          stripSection(1, T.groupOut, buttonRow(...outButtons, speech)),
-          stripSection(
-            2,
-            T.groupAsk,
-            buttonRow(...askButtons),
-            // A poll's price stands where it is bought.
-            dotRows([
-              {
-                label: ctx.controls.campaignActs.poll,
-                value: moneyWords(pollMinor),
-              },
-            ]),
-          ),
-          stripSection(2, T.money, ...sums),
-          ...(runningMate ? [ctx.ticketSection(filing, runningMate)] : []),
-        ],
-        [
-          // The inbox is empty until a person or an outlet actually asks.
-          ...(race.manager || debates?.length
-            ? [
-                stripSection(
-                  3,
-                  T.inbox,
-                  ...(race.manager
-                    ? [
-                        ctx.row(race.manager.name, T.manager),
-                        buttonRow(
-                          managerAnswer("agree", ctx.controls.debate.accept),
-                          managerAnswer("decline", ctx.controls.debate.decline),
-                        ),
-                      ]
-                    : []),
-                  ...debates.map((debate) =>
-                    debateCard({
-                      words: ctx.controls.debate,
-                      debate: { ...debate, date: dateWords(debate.date) },
-                      // Yes: the sitting goes on the record, and the director stages it.
-                      onAccept: async () => {
-                        await ctx.post(
-                          `/api/campaign/debate/accept?${new URLSearchParams({
-                            debateId: debate.id,
-                          })}`,
-                        );
-                        ctx.backToCampaign(filing.id);
-                      },
-                      // No: the debate is held without the player's answers.
-                      onDecline: async () => {
-                        await ctx.post(
-                          `/api/campaign/debate?${new URLSearchParams({
-                            debateId: debate.id,
-                            answers: "[]",
-                          })}`,
-                        );
-                        ctx.backToCampaign(filing.id);
-                      },
-                    }),
-                  ),
-                ),
-              ]
-            : []),
-          // The team: the people on the campaign's own record, who runs it and who helps.
-          ...(team?.staff.length || team?.volunteers.length
-            ? [
-                stripSection(
-                  4,
-                  T.team,
-                  ...team.staff.map((p) => ctx.row(p.name, T.staff)),
-                  ...team.volunteers.map((p) => ctx.row(p.name, T.volunteer)),
-                ),
-              ]
-            : []),
-          // The log: each day's acts and what they did, from the campaign's records.
-          ...(log?.length || race.calls?.length
-            ? [
-                stripSection(
-                  5,
-                  ctx.controls.campaignLog.title,
-                  pager({
-                    items: [
-                      ...(race.calls ?? [])
-                        .slice()
-                        .reverse()
-                        .map((c) => ({
-                          label: dateWords(c.date) + " · " + c.name,
-                          value: [
-                            c.givenMinor
-                              ? moneyWords(c.givenMinor)
-                              : ctx.controls.campaignContact.declined,
-                            c.dialogue?.picks.find((p) => p.at === c.replyAt)
-                              ?.text,
-                            ...(c.dialogue?.reply?.lines ?? []).map(
-                              (l) => l.text,
-                            ),
-                          ]
-                            .filter(Boolean)
-                            .join(" · "),
-                        })),
-                      ...log.map((entry) => ({
-                        label: dateWords(entry.date),
-                        value: [
-                          ctx.controls.campaignLog.acts[entry.act] ?? "",
-                          (entry.yes === undefined
-                            ? ctx.controls.campaignLog.reached
-                            : ctx.controls.campaignLog.asked
-                          ).replace("{n}", entry.reached),
-                          entry.yes === undefined
-                            ? ""
-                            : ctx.controls.campaignLog.yes.replace(
-                                "{n}",
-                                entry.yes,
-                              ),
-                        ]
-                          .filter(Boolean)
-                          .join(" \u00b7 "),
-                      })),
-                    ],
-                    render: (entry) => dotRows([entry]),
-                    rows: 5,
-                    columns: 1,
-                    rowHeight: 32,
-                    gap: 4,
-                    growRows: true,
-                    wholeRows: true,
-                    className: "campaign-log",
-                  }),
-                ),
-              ]
-            : []),
-        ],
-      ],
-    });
-    part.tab = campaignPage({
-      title: contest?.title ?? "",
-      facts: contest?.electionDate
+                  value: "",
+                },
+              ]),
+            ]
+          : []),
+      ),
+      campaignRow(
+        T.groupMeet,
+        petition?.gatherTarget
+          ? `${T.asking}: ${petition.asksAtDoors ? T.askingSignatures : T.askingVotes}`
+          : ctx.controls.campaignResults.doors.replace("{n}", campaign.doors),
+        ...present(
+          speech,
+          outButton("doors"),
+          outButton("event"),
+          outButton("forum"),
+        ),
+      ),
+      campaignRow(
+        T.groupAsk,
+        ctx.controls.campaignResults.raised.replace(
+          "{amount}",
+          moneyWords(campaign.raisedMinor),
+        ),
+        ...present(
+          outButton("calls"),
+          outButton("party"),
+          askButton("volunteer"),
+          askButton("endorsement"),
+          outButton("interview"),
+        ),
+      ),
+      campaignRow(
+        T.groupBuy,
+        ctx.controls.campaignResults.spent.replace(
+          "{amount}",
+          moneyWords(campaign.spentMinor),
+        ),
+        askButton("ad"),
+        askButton("poll"),
+        ...sums,
+      ),
+      ...(team_.length || runningMate
         ? [
-            factRow(
-              ctx.controls.localRaces.electionDay,
-              dateWords(contest.electionDate),
+            campaignRow(
+              T.groupWith,
+              "",
+              ...(team_.length
+                ? [
+                    pager({
+                      items: team_,
+                      render: (p) =>
+                        campaignPerson({
+                          face: p.face,
+                          name: p.name,
+                          detail: p.role,
+                          onclick: openCard(p.id),
+                        }),
+                      rows: 1,
+                      columns: 3,
+                      rowHeight: 50,
+                      gap: 8,
+                      className: "campaign-team",
+                    }),
+                  ]
+                : []),
+              ...(runningMate ? [ctx.ticketSection(filing, runningMate)] : []),
             ),
           ]
-        : [],
-      raisedLabel: T.raised,
-      raised: moneyWords(campaign.raisedMinor),
-      board,
-    });
+        : []),
+      campaignRow(
+        ctx.controls.whereIStand.title,
+        "",
+        ...(stood.length
+          ? stood
+              .slice(0, STANDS_ON_BOARD)
+              .map(({ stand, position }) =>
+                line(standWords(ctx, stand, position)),
+              )
+          : [line(ctx.controls.whereIStand.none)]),
+        ...(stood.length > STANDS_ON_BOARD
+          ? [
+              line(
+                ctx.controls.whereIStand.more.replace(
+                  "{n}",
+                  String(stood.length - STANDS_ON_BOARD),
+                ),
+              ),
+            ]
+          : []),
+        change,
+      ),
+      campaignRow(
+        T.groupComing,
+        "",
+        el(
+          "div",
+          { className: "campaign-coming" },
+          // A person or an outlet that has asked and waits for an answer.
+          ...(race.manager
+            ? [
+                ctx.row(race.manager.name, T.manager),
+                buttonRow(
+                  managerAnswer("agree", ctx.controls.debate.accept),
+                  managerAnswer("decline", ctx.controls.debate.decline),
+                ),
+              ]
+            : []),
+          ...debates.map((debate) =>
+            debateCard({
+              words: ctx.controls.debate,
+              debate: { ...debate, date: dateWords(debate.date) },
+              // Yes: the sitting goes on the record, and the director stages it.
+              onAccept: async () => {
+                await ctx.post(
+                  `/api/campaign/debate/accept?${new URLSearchParams({
+                    debateId: debate.id,
+                  })}`,
+                );
+                ctx.backToCampaign(filing.id);
+              },
+              // No: the debate is held without the player's answers.
+              onDecline: async () => {
+                await ctx.post(
+                  `/api/campaign/debate?${new URLSearchParams({
+                    debateId: debate.id,
+                    answers: "[]",
+                  })}`,
+                );
+                ctx.backToCampaign(filing.id);
+              },
+            }),
+          ),
+          ...(signatures ? [factRow(T.signatures, signatures)] : []),
+          ...(filingCloses
+            ? [
+                factRow(
+                  ctx.controls.raceStanding.closes,
+                  dateWords(filingCloses),
+                ),
+              ]
+            : []),
+          ...(contest?.electionDate
+            ? [
+                factRow(
+                  ctx.controls.localRaces.electionDay,
+                  dateWords(contest.electionDate),
+                ),
+              ]
+            : []),
+        ),
+        el(
+          "div",
+          { className: "campaign-did" },
+          el("h4", { textContent: ctx.controls.campaignLog.title }),
+          // What the last act from this page did.
+          ...(did.length ? [line(did.join(" · "))] : []),
+          ...(log_
+            ? [
+                pager({
+                  items: [
+                    ...(race.calls ?? [])
+                      .slice()
+                      .reverse()
+                      .map((c) => ({
+                        label: dateWords(c.date) + " · " + c.name,
+                        value: [
+                          c.givenMinor
+                            ? moneyWords(c.givenMinor)
+                            : ctx.controls.campaignContact.declined,
+                          c.dialogue?.picks.find((p) => p.at === c.replyAt)
+                            ?.text,
+                          ...(c.dialogue?.reply?.lines ?? []).map(
+                            (l) => l.text,
+                          ),
+                        ]
+                          .filter(Boolean)
+                          .join(" · "),
+                      })),
+                    ...log.map((entry) => ({
+                      label: dateWords(entry.date),
+                      value: [
+                        ctx.controls.campaignLog.acts[entry.act] ?? "",
+                        (entry.yes === undefined
+                          ? ctx.controls.campaignLog.reached
+                          : ctx.controls.campaignLog.asked
+                        ).replace("{n}", entry.reached),
+                        entry.yes === undefined
+                          ? ""
+                          : ctx.controls.campaignLog.yes.replace(
+                              "{n}",
+                              entry.yes,
+                            ),
+                      ]
+                        .filter(Boolean)
+                        .join(" \u00b7 "),
+                    })),
+                  ],
+                  render: (entry) => dotRows([entry]),
+                  rows: 3,
+                  columns: 1,
+                  rowHeight: 32,
+                  gap: 4,
+                  growRows: true,
+                  wholeRows: true,
+                  className: "campaign-log",
+                }),
+              ]
+            : []),
+        ),
+      ),
+    );
+    part.tab = board;
     parts.push(part);
   }
   return parts;

@@ -1712,7 +1712,7 @@
     "cr-screen": "Who I am"
   },
   "campaignLog": {
-    "title": "Log",
+    "title": "What I've done",
     "reached": "{n} reached",
     "asked": "{n} asked",
     "yes": "{n} said yes",
@@ -1735,6 +1735,10 @@
   },
   "campaignBoard": {
     "title": "Campaign",
+    "groupMeet": "Meet people",
+    "groupBuy": "Buy",
+    "groupWith": "With me",
+    "groupComing": "Coming up",
     "money": "The money",
     "raised": "Raised",
     "spent": "Spent",
