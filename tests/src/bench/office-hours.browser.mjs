@@ -139,7 +139,7 @@ try {
   const jump = process.env.BENCH_JUMP;
   for (let tries = 0; jump && tries < 40; tries += 1) {
     await leaveScenes();
-    await page.locator('.ring[data-tab="calendar"]').click();
+    await page.locator('.side-button[data-tab="calendar"]').click();
     await page.locator("#sheet-body .calendar-month").waitFor();
     for (
       let m = 0;
@@ -190,7 +190,7 @@ try {
   const clock = async () =>
     (await page.locator("#card-clock").innerText()).replace(/\s+/g, " ").trim();
   const toOffice = async () => {
-    await page.locator('.ring[data-tab="travel"]').click();
+    await page.locator('.side-button[data-tab="travel"]').click();
     if (process.env.BENCH_TRACE) {
       await page.locator(".travel-tile").first().waitFor();
       console.log(

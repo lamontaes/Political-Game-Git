@@ -14,7 +14,7 @@ const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 page.setDefaultTimeout(60000);
 try {
   const life = await startLife(page, { fresh: true });
-  await page.locator('.ring[data-tab="politics"]').click();
+  await page.locator('.side-button[data-tab="politics"]').click();
   await page.locator("#sheet:not([hidden])").waitFor();
   await page.locator('.tab:has-text("Budgets")').first().click();
   await page.locator(".strip-board .board-cols").waitFor();

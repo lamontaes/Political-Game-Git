@@ -6,7 +6,7 @@ import { makeButton } from "./button.mjs";
 import { pickRow } from "./list-row.mjs";
 import { chooseTab, tabBar } from "./tab.mjs";
 import { ALL, filterLaws, levelChoices, levelsOf } from "./issue-filter.mjs";
-import { places } from "./politics-places.mjs";
+import { places } from "./politics-pages.mjs";
 import { recordStand } from "./where-i-stand-screen.mjs";
 
 const box = (className, ...children) => el("div", { className }, ...children);
