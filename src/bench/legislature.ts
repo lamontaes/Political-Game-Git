@@ -14,6 +14,7 @@ import {
   dollars,
   valueWords,
   feeChangeWords,
+  amountWords,
 } from "../english/bill-sections";
 import {
   billTitleOf,
@@ -1131,6 +1132,10 @@ function menusFor(
           : {}),
         ...(row.line ? { line: row.line } : {}),
         ...(row.series ? { series: row.series } : {}),
+        // A law that only grants or withdraws is picked, never typed.
+        ...(row.series && amountWords(row.series)?.grant
+          ? { onOff: true }
+          : {}),
         ...(row.unit ? { unit: row.unit } : {}),
         // A fee: what the government's charge for it brings in, which the draft card shows as today's.
         ...(row.charge ? { charge: row.charge } : {}),
