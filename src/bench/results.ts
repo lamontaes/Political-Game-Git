@@ -364,10 +364,10 @@ export function resultsScene(core: CoreState, playerId: string) {
       reason: id === playerId ? ("you" as const) : ("household" as const),
     };
   });
-  const level = contestOf(
-    coreAPI(core),
-    newest.find((r) => r.mine)?.contestId ?? "",
-  )?.level;
+  const ownRace = newest.find((race) => race.mine);
+  const level = ownRace
+    ? contestOf(coreAPI(core), ownRace.contestId)?.level
+    : undefined;
   const town = townArt(core);
   const backdrop =
     ran && place === "election-night-venue" && level

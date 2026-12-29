@@ -60,10 +60,10 @@ export function afterSpeech(
   playerId: PersonId,
   input: Parameters<typeof speechGive>[2],
   scene: Scene,
-  written = false,
+  page: "B008c-square" | "B008c-square-v2" | null,
 ) {
   present.delete(core);
-  if (!written) return null;
+  if (!page) return null;
   const minuteOfDay = shownMinute();
   const filing = filingsOfPerson(coreAPI(core), playerId).find(
     (f) => f.id === input.filingId,
@@ -84,11 +84,14 @@ export function afterSpeech(
     typeof recordId !== "string"
   )
     return null;
-  for (const person of scene.people) {
+  // Earlier saved requests ended at an empty scene. Do not open a new
+  // conversation while replaying them.
+  const empty = page === "B008c-square-v2" && event.witnessIds?.length === 0;
+  for (const person of empty ? [undefined] : scene.people) {
     const moment: PageMoment = {
       core,
       playerId,
-      themId: person.personId as PersonId,
+      ...(person && { themId: person.personId as PersonId }),
       at: { date: core.date, minuteOfDay, outing: true },
       byPhone: false,
       contestId: filing.contestId,
@@ -172,7 +175,7 @@ export function atSquare(
       return null;
     v.step++;
     if (v.step < v.lines.length) return screen(v);
-    approach(core, v);
+    if (v.moment.themId) approach(core, v);
     if (v.listener) return screen(v);
   } else if (action !== (r.answer ? "continue" : "leave")) {
     if (r.answer || !r.talk.page.now) return null;

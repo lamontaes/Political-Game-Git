@@ -2211,7 +2211,13 @@ function showCampaignTalk(turn) {
   };
   if (turn.speech) {
     exchange = undefined;
-    fillTalk({ lines: [talkLine({ text: turn.speech.text })], replies: [] });
+    const runs = turn.speech.runs ?? [turn.speech];
+    fillTalk({
+      lines: runs.map(({ who, text }) =>
+        talkLine({ kind: who ? "speech" : "narration", text }),
+      ),
+      replies: [],
+    });
     onContinue = () => press("continue");
     return;
   }

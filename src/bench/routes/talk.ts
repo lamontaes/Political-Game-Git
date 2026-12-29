@@ -10,7 +10,6 @@ import { pageWorld } from "../../director/pages/page-world";
 import { joinPartyAs } from "../government";
 import { personOrFillIn } from "../../core2/state";
 import { openingArrivalMinute } from "../../director/opening-evening";
-import { roomIds } from "../scene";
 import { meetOverTalk } from "../../director/conversation";
 import { homeTalk, homeReply } from "../opening-talk";
 import {
@@ -32,6 +31,7 @@ import {
   gapMarker,
   namesFor,
   requireCore,
+  roomIdsNow,
   roomNow,
   sceneNow,
   state,
@@ -85,24 +85,7 @@ export const talkRoutes: readonly Route[] = [
       const otherId = url.searchParams.get("otherId") ?? "";
       if (!personOrFillIn(requireCore(), otherId)?.alive)
         throw new Error("Talk to a living resident.");
-      // The minute the talk is had at: the opening day is that evening at
-      // home, when the household gets home (the opening's talks spend their
-      // minutes from the clock's morning); else the clock.
-      const clockMinute = state.player.packet?.at.minuteOfDay;
-      const arrivalMinute =
-        state.director?.ledger.opening?.date === requireCore().date
-          ? openingArrivalMinute(requireCore(), state.player.personId)
-          : undefined;
-      const minuteOfDay =
-        arrivalMinute === undefined
-          ? clockMinute
-          : Math.max(clockMinute ?? arrivalMinute, arrivalMinute);
-      const room = roomIds(
-        requireCore(),
-        state.player.personId,
-        state.player.packet,
-        arrivalMinute === undefined ? undefined : minuteOfDay,
-      );
+      const room = roomIdsNow(requireCore(), state.player.personId);
       // The scene that is the reason the two of them are together (a door the
       // player knocked, a donor on the phone, a mentor who waited to see
       // them) plays now, in place of the talk; a reason with no scene here
@@ -434,7 +417,7 @@ export const talkRoutes: readonly Route[] = [
       request.method === "POST" &&
       (url.pathname === "/api/story/reply" ||
         url.pathname === "/api/story/pass"),
-    run: async ({ url, send, options }) => {
+    run: async ({ url, send }) => {
       if (!state.player?.personId || !state.director)
         throw new Error("Choose a resident first.");
       const momentId = url.searchParams.get("momentId") ?? "";

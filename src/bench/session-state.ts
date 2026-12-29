@@ -9,7 +9,6 @@ import type { Director } from "../director/ledger";
 import type { BenchPlayer } from "./player";
 import { type Conversation } from "../director/conversation";
 import { homeTalk } from "./opening-talk";
-import { roomIds } from "./scene";
 import type { openingFrames } from "./opening";
 import { openingArrivalMinute } from "../director/opening-evening";
 import { DevMode } from "./dev-mode";
@@ -28,6 +27,7 @@ import {
   dutyScene,
   homeRooms,
   isWorkShift,
+  roomIds,
   scenePlace,
 } from "./scene";
 import type { StoryRoom } from "./story";
@@ -115,6 +115,20 @@ export function shownMinute(): number | undefined {
   return Math.max(minute ?? arrival, arrival);
 }
 
+// Only the opening before the first packet takes place at home by rule.
+// Passing a minute for a later packet would also force a work shift home.
+function openingAtHome(current: CoreState, id: string) {
+  return state.player?.personId === id &&
+    !state.player.packet &&
+    state.director?.ledger.opening?.date === current.date
+    ? openingArrivalMinute(current, id)
+    : undefined;
+}
+
+export function roomIdsNow(current: CoreState, id: string) {
+  return roomIds(current, id, state.player?.packet, openingAtHome(current, id));
+}
+
 export function sceneNow(current: CoreState, id: string) {
   const scene = whereNow(current, id);
   // Whoever is there for a duty waits on the player's answer, and a talk waits with them.
@@ -126,10 +140,6 @@ export function sceneNow(current: CoreState, id: string) {
 /** Where a person is and who is there with them, before anyone is asked what they have to say. */
 export function whereNow(current: CoreState, id: string) {
   const playing = state.player?.personId === id;
-  const openingDay =
-    playing &&
-    !state.player!.packet &&
-    state.director?.ledger.opening?.date === current.date;
   // A place the player went to is where they are for the rest of that day:
   // a talk there, or an hour's wait, leaves them in the same room. The visit
   // ends with the day (the next morning is at home), with another trip, or
@@ -168,7 +178,7 @@ export function whereNow(current: CoreState, id: string) {
         current,
         id,
         playing ? state.player!.packet : undefined,
-        openingDay ? openingArrivalMinute(current, id) : undefined,
+        openingAtHome(current, id),
       );
 }
 
@@ -201,13 +211,22 @@ export function roomNow(current: CoreState, id: PersonId): StoryRoom {
 
 /** Where the player is and when, for what a tap on someone there opens. */
 export function togetherNow(current: CoreState, id: PersonId): Together {
-  const { date, minuteOfDay } = playerNowV1(current, id);
-  const when = { date, minuteOfDay };
+  const clock = playerNowV1(current, id);
+  const opening = openingAtHome(current, id);
+  // Before play advances, the simulation frontier is already tomorrow.
+  const date = opening === undefined ? clock.date : current.date;
+  const when = { date, minuteOfDay: opening ?? clock.minuteOfDay };
   const meetingId = heldAtMeeting();
   if (meetingId) return { outing: false, meetingId, ...when };
   if (state.outing?.date === date) return { outing: true, ...when };
   const person = current.people.get(id)!;
-  const { place, why } = scenePlace(current, id, state.player?.packet);
+  const { place, why } = scenePlace(
+    current,
+    id,
+    state.player?.packet,
+    when.minuteOfDay,
+    opening !== undefined,
+  );
   const roomId =
     state.visit?.organizationId ??
     (isWorkShift(why)
@@ -236,6 +255,7 @@ export function withTalkable<Scene extends Pick<BenchScene, "people">>(
   const { director } = state;
   if (!director) return scene;
   const at = togetherNow(current, id);
+  let room: string[] | undefined;
   return {
     ...scene,
     people: scene.people.map((person) => {
@@ -260,7 +280,7 @@ export function withTalkable<Scene extends Pick<BenchScene, "people">>(
               current,
               id,
               otherId,
-              roomIds(current, id, state.player?.packet, at.minuteOfDay),
+              (room ??= roomIdsNow(current, id)),
               true,
             ) === true ||
               !!homeTalk(
@@ -268,7 +288,7 @@ export function withTalkable<Scene extends Pick<BenchScene, "people">>(
                 director.ledger.opening,
                 id,
                 otherId,
-                roomIds(current, id, state.player?.packet, at.minuteOfDay),
+                (room ??= roomIdsNow(current, id)),
               ))),
       };
     }),

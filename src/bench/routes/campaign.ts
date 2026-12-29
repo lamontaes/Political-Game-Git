@@ -194,7 +194,9 @@ export const campaignRoutes: readonly Route[] = [
       };
       const result = speechGive(core, id, input);
       // A saved speech from before the page has no spoken steps.
-      const written = url.searchParams.get("page") === "B008c-square";
+      const page = url.searchParams.get("page");
+      const written =
+        page === "B008c-square" || page === "B008c-square-v2" ? page : null;
       const scene = withTalkable(core, id, result.scene);
       const reaction = afterSpeech(core, id, input, scene, written);
       if (written) {

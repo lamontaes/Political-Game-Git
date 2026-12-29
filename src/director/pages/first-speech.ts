@@ -3,7 +3,7 @@ import facts from "../../../data/english/pages/facts.json" with { type: "json" }
 import type { WrittenPage } from "./page-format";
 import { pieceText, meaningsFor, type MeaningRow } from "./page-talk";
 import { pageWorld, type PageMoment } from "./page-world";
-import { heardSpeech } from "./world/speech";
+import { delivery, heardSpeech } from "./world/speech";
 
 const pieces = (page as unknown as WrittenPage).parts.flatMap((p) => p.pieces);
 const means = meaningsFor(page.code, facts.rows as unknown as MeaningRow[]);
@@ -29,14 +29,17 @@ function standAt(subject: string, position: number) {
 
 // A different kind of public address is not a previous campaign speech.
 export function firstSpeech(moment: PageMoment) {
-  const heard = heardSpeech(moment);
+  // The speaker can deliver the empty-square page without claiming a listener.
+  // With a listener, their own knowledge and cause must still match.
+  const empty = moment.themId === undefined;
+  const speech = empty ? delivery(moment) : heardSpeech(moment);
   if (
-    !heard ||
+    !speech ||
     ![
       "rally-town-square",
       "rally-courthouse-square",
       "courthouse-square",
-    ].includes(heard.venue)
+    ].includes(speech.venue)
   )
     return;
   const world = pageWorld(moment);
@@ -44,18 +47,19 @@ export function firstSpeech(moment: PageMoment) {
     world.fact("race.running") !== true ||
     world.fact("race.sets-this") !== true ||
     world.fact("you.gave-speech-before") !== false ||
-    world.fact("audience.any") !== true
+    world.fact("audience.any") !== (moment.themId !== undefined)
   )
     return;
-  const body = standAt(heard.stance.question, heard.stance.position);
+  const body = standAt(speech.stance.question, speech.stance.position);
   if (!body) return;
   const lines = [];
-  for (const at of [38, body, 168]) {
+  for (const at of empty ? [35, body, 172] : [38, body, 168]) {
     const piece = pieces.find((p) => p.at === at);
     if (!piece) return;
     const said = pieceText(piece.bits, at, means, world);
-    if (said?.length !== 1 || !said[0]?.text) return;
-    lines.push(said[0]);
+    if (!said?.[0]?.who || !said[0].text) return;
+    // Keep the closing words and the action between them on the same page.
+    lines.push(said.length === 1 ? said[0] : { ...said[0], runs: said });
   }
   return lines;
 }
