@@ -3824,12 +3824,18 @@ const sheets = {
       await renderCard();
       await openSheet("money");
     };
+    const household = dollars(bank?.cash.nowMinor ?? me.card.liquidMinor);
+    // What the candidate can put in is their own money, not the household's:
+    // the buttons grey on it, so it is shown beside them when the two differ.
+    const own = row && dollars(row.prices.ownMinor);
+    const ownWords =
+      row && controls.campaignBoard.have.replace("{amount}", own);
     return [
       moneyScreen({
         labels,
         account: {
           title: bank?.name ?? labels.cash,
-          figure: dollars(bank?.cash.nowMinor ?? me.card.liquidMinor),
+          figure: household,
         },
         budget,
         debts,
@@ -3899,12 +3905,10 @@ const sheets = {
           steps: labels.contributeSteps.map((minor) => ({
             text: dollars(minor),
             disabled: minor > row.prices.ownMinor,
-            why: controls.campaignBoard.have.replace(
-              "{amount}",
-              dollars(row.prices.ownMinor),
-            ),
+            why: ownWords,
             onclick: () => give(minor),
           })),
+          own: own === household ? null : ownWords,
           contributed: row.donors.ownMinor
             ? dollars(row.donors.ownMinor)
             : null,

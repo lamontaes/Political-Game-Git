@@ -65,7 +65,9 @@ try {
     "the Money panel scrolls",
   );
   await page.evaluate(() => document.fonts.ready);
-  await page.screenshot({ path: "docs/reports/money-layout/money.png" });
+  await page.screenshot({
+    path: `${process.env.SHOTS ?? "test-results/proof/money"}/money.png`,
+  });
   assert.equal(await page.locator("#card-clock").textContent(), clock);
   assert.deepEqual(errors, []);
   console.log("PASS actual balance view without time");

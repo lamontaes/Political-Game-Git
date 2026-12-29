@@ -121,6 +121,7 @@ These keep what was said or shipped. A path they name may be long gone, and the 
 
 | Old path | Now | When | Why |
 | --- | --- | --- | --- |
+| `docs/reports/money-layout/money.png` | nothing: the shot is not kept in Git | 2026-12-29 | A picture of the old Money page; the browser check saves its shot under test-results. |
 | `src/bench/ui/campaign-head.mjs` | `src/bench/ui/campaign-rows.mjs` | 2026-12-29 | The Campaign page is one page of rows; the head strip is gone. |
 | `tests/src/bench/campaign-board-head.browser.mjs` | `tests/src/bench/campaign.browser.mjs` | 2026-12-29 | It checked the removed head strip. |
 | `tests/src/director/speech-closes-fit.test.ts` | `tests/src/director/speech-outline.test.ts` | 2026-12-07 | Slim-down: tested the deleted composer's closes. |

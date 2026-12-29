@@ -65,6 +65,7 @@ export function moneyScreen({
             return node;
           }),
         ),
+        campaign.own && el("span", { textContent: campaign.own }),
         ...(campaign.contributed
           ? [factRow(labels.contributed, campaign.contributed)]
           : []),

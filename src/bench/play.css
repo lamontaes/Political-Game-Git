@@ -5481,6 +5481,12 @@ body:not(.dev) .dev-only {
 }
 .money-campaign > .money-list {
   flex: 0 1 20em;
+  min-width: 0;
+}
+/* The title keeps its line; Spending takes what is left. */
+.money-campaign > .money-list:first-of-type {
+  flex: 0 0 auto;
+  max-width: 65%;
 }
 .money-page h3 {
   margin: 0;
