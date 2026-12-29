@@ -26,6 +26,7 @@ import {
   termById,
   termOnSeat,
 } from "../core2/modules/offices";
+import { chamberLabel } from "./chamber-label";
 import {
   bodyRow,
   floorCountOf,
@@ -33,6 +34,8 @@ import {
   LEGISLATURE_MODULE_ID,
   votesOn,
   type BillRow,
+  memberKey,
+  members as seatedIn,
 } from "../core2/modules/legislature";
 import {
   familyFactsOf,
@@ -115,6 +118,17 @@ type Office = {
   readonly bodyName?: string;
   readonly seats: number;
 };
+/**
+ * A leader's party, from the seat they hold, which may be another state's and
+ * so not among the members the page lists.
+ */
+function leaderParty(api: Api, row: { id: string; officeId: string }) {
+  return (
+    seatedIn(api, row.officeId).find((term) => memberKey(term) === row.id)
+      ?.party ?? null
+  );
+}
+
 type SeatRow = {
   readonly office: Office;
   readonly seat: { readonly id: string; readonly district: string | null };
@@ -350,7 +364,12 @@ function executiveDetailsOf(
     }
   }
   // Up to 3 true public positions from past-public knowledge (never fabricated).
-  let positions: { question: string; position: number; said: string }[] = [];
+  let positions: {
+    question: string;
+    position: number;
+    said: string;
+    about: string;
+  }[] = [];
   if (core.modules.has(PAST_MODULE_ID) && viewerId) {
     try {
       const known =
@@ -367,6 +386,8 @@ function executiveDetailsOf(
                   question: stand.question,
                   position: stand.position,
                   said: capitalized(about),
+                  // As said mid-sentence, after "For" or "Against".
+                  about,
                 }
               : null;
           })
@@ -973,6 +994,7 @@ export function governmentBodies(
       .map((row) => ({
         cardId: row.id,
         name: row.name,
+        party: leaderParty(api, row),
         post: row.leads!.post,
         face: place
           ? (faceOf(core, row.id, place) ??
@@ -994,7 +1016,7 @@ export function governmentBodies(
       title: office.title,
       // A local body by its own name ("Latimer Board of Aldermen"); a state
       // chamber or an office by its title, its government named apart.
-      name: office.bodyName ?? office.title,
+      name: chamberLabel(office, office.bodyName ?? office.title),
       government: governmentProperName(
         office.governmentName,
         office.jurisdiction,
@@ -1084,6 +1106,7 @@ export function governmentBodies(
       .map((row) => ({
         cardId: row.id,
         name: row.name,
+        party: leaderParty(api, row),
         post: row.leads!.post,
         face: place
           ? (faceOf(core, row.id, place) ??

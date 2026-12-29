@@ -1,14 +1,9 @@
 /* global URLSearchParams */
 // Moved out of src/bench/play.mjs by scripts/screens/split-client.mjs: personCardNode takes the page's context first.
-import {
-  introText,
-  sharedSaid,
-  peopleSentence,
-  stripSection,
-  perkList,
-  dotRows,
-  stripScreen,
-} from "./strips.mjs";
+import { sharedSaid, dotRows } from "./strips.mjs";
+import { el, viewHeight } from "./dom.mjs";
+import { face as drawFace } from "./face.mjs";
+import { personCard } from "./person-card.mjs";
 import { capitalized, dateWords } from "../../english/plain-words.mjs";
 import { devModeOn } from "./dev-setting.mjs";
 import { devMemorySection } from "./dev-memory.mjs";
@@ -30,139 +25,137 @@ export async function personCardNode(
   const labels = ctx.controls.person;
   const known = c.publicKnowledge;
   const stance = ctx.voteWords();
-  const pronoun = c.pronouns;
-  const fill = (text) =>
-    text.replace(/\{(\w+)\}/g, (_all, slot) => pronoun?.[slot] ?? "");
-  const heading = (key, theyKey) =>
-    pronoun ? fill(labels[key]) : labels[theyKey ?? key];
-  const capital = capitalized;
-  const role = [
-    c.relation && capital(c.relation),
-    known?.party,
-    c.age !== null && c.age !== undefined ? `${labels.age} ${c.age}` : null,
-  ]
+  const sub = [c.toMe && capitalized(c.toMe), c.age]
     .filter((part) => part !== null && part !== undefined && part !== "")
-    .join(" · ");
-  const sharedLines = sharedSaid(c.shared, labels.sharedWords).map((line) =>
-    introText(line),
-  );
-  // When you were last in touch and why, read from the tie's own record (the
-  // card's tie row: its latestChange); an event only, never how close you are
-  // (owner, Oct 29: no band word for how someone feels, on any screen); a
-  // person with no tie to you has no line.
+    .join(", ");
+  // Who they are, as rows from their records, with what is public of them.
+  const background = [
+    ...(c.summary ?? []),
+    ...(known
+      ? [
+          ["party", known.party],
+          // The office's own row already says since when.
+          [
+            "since",
+            (c.summary ?? []).some((row) =>
+              row.value.includes(
+                labels.sinceYear.replace(
+                  "{year}",
+                  String(known.serviceStart).slice(0, 4),
+                ),
+              ),
+            )
+              ? null
+              : ctx.dateOrValue(known.serviceStart),
+          ],
+          ["votes", known.votesOnRecord],
+          ["sponsored", known.lawsSponsored],
+          ["signed", known.lawsSigned],
+        ]
+          .filter(([, value]) => value !== null && value !== undefined && value)
+          .map(([key, value]) => ({
+            label: labels.publicRecord[key],
+            value: String(value),
+          }))
+      : []),
+  ];
+  // Where they stand: what you have learned of their leaning, and each public
+  // position under For or Against.
+  const view = c.view ? ctx.leanWord(c.view) : null;
+  const positions = known?.positions ?? [];
+  const side = (title, rows) =>
+    rows.length
+      ? [
+          el(
+            "div",
+            { className: "person-side-list" },
+            el("h4", { textContent: title }),
+            ...rows.map((p) =>
+              el("p", { textContent: p.said ?? ctx.policyLabel(p.question) }),
+            ),
+          ),
+        ]
+      : [];
+  const sides = [
+    ...side(
+      stance.for,
+      positions.filter((p) => p.position > 0),
+    ),
+    ...side(
+      stance.against,
+      positions.filter((p) => p.position <= 0),
+    ),
+  ];
+  const stands = [
+    ...(view ? [el("p", { textContent: view })] : []),
+    ...(sides.length
+      ? [el("div", { className: "person-sides" }, ...sides)]
+      : []),
+  ];
+  // What the two of you did or share, and when you were last in touch, from
+  // the tie's own record: an event only, never how close you are (owner, Oct 29).
   const change = person.latestChange;
-  const changeLine = change
-    ? introText(
-        [
-          labels.lastInTouch,
-          labels.tieCauses[change.cause],
-          dateWords(change.date),
+  const ours = [
+    ...sharedSaid(c.shared, labels.sharedWords),
+    ...(change
+      ? [
+          [
+            labels.lastInTouch,
+            labels.tieCauses[change.cause],
+            dateWords(change.date),
+          ]
+            .filter(Boolean)
+            .join(" · "),
         ]
-          .filter(Boolean)
-          .join(" · "),
-      )
-    : null;
-  if (changeLine) sharedLines.push(changeLine);
-  // Their public record, from the past module's public tier: a fact the record does not hold is left out.
-  const recordRows = known
-    ? [
-        ["since", ctx.dateOrValue(known.serviceStart)],
-        ["votes", known.votesOnRecord],
-        ["sponsored", known.lawsSponsored],
-        ["signed", known.lawsSigned],
-      ]
-        .filter(([, value]) => value !== null && value !== undefined)
-        .map(([key, value]) => ({
-          label: labels.publicRecord[key],
-          value: String(value),
-        }))
-        .concat(
-          known.positions.map((p) => ({
-            label: p.said ?? ctx.policyLabel(p.question),
-            value: p.position > 0 ? (stance.for ?? "") : (stance.against ?? ""),
-          })),
+      : []),
+  ].map((line) => el("p", { textContent: line }));
+  const kin = (k, line) =>
+    personCard(
+      {
+        name: k.name,
+        line,
+        face: k.face,
+        onOpen: () => openOther({ personId: k.personId }),
+      },
+      { layout: "relative" },
+    );
+  const people = [
+    ...(c.family ?? []).map((k) => kin(k, k.said)),
+    ...(c.colleagues ?? []).map((k) => kin(k, k.office)),
+  ];
+  const band = (title, ...nodes) =>
+    el(
+      "section",
+      { className: "person-band" },
+      el("h3", { className: "person-band-label", textContent: title }),
+      el("div", { className: "person-band-body secbody" }, ...nodes),
+    );
+  const bands = [
+    background.length ? band(labels.background, dotRows(background)) : null,
+    stands.length ? band(labels.positions, ...stands) : null,
+    ours.length ? band(labels.ourHistory, ...ours) : null,
+    people.length
+      ? band(
+          c.colleagues?.length ? labels.familyAndStaff : labels.family,
+          el("div", { className: "person-relatives" }, ...people),
         )
-    : [];
-  // Their family from their own records, then the colleagues they serve with
-  // (owner, Nov 23, P26: "who he's married to, if he's married").
-  const people = peopleSentence([
-    ...(c.family ?? []).map((k) => ({
-      name: k.name,
-      relation: k.relation,
-      onOpen: () => openOther({ personId: k.personId }),
-    })),
-    ...(c.colleagues ?? []).map((k) => ({
-      name: k.name,
-      relation: k.office,
-      onOpen: () => openOther({ personId: k.personId }),
-    })),
-  ]);
-  const firstColumn = [
-    // Who they are, told from their records: the offices they have held with
-    // where and when, their work and where they were born (owner, Nov 7, row
-    // 54: the card in your words, never a sheet of facts; Nov 23, P17, P23).
-    ...(c.summary?.length
-      ? [stripSection(1, heading("whoIs", "whoAre"), dotRows(c.summary))]
-      : []),
-    ...(c.traitLines?.length
-      ? [
-          stripSection(
-            2,
-            heading("howISee", "howISeeThem"),
-            perkList(c.traitLines.map((t) => ({ name: t.label }))),
-          ),
-        ]
-      : []),
-    // Where they place themselves politically, once the player has learned it; until then the
-    // card says so (the world still holds the real view).
-    ...(c.view || c.viewUnknown
-      ? [
-          stripSection(
-            2,
-            ctx.controls.who.views,
-            introText(
-              c.view
-                ? ctx.leanWord(c.view)
-                : pronoun
-                  ? fill(ctx.controls.who.viewUnknown)
-                  : ctx.controls.who.viewUnknownThey,
+      : null,
+    c.history?.length
+      ? ctx.markLife(
+          band(
+            labels.biography,
+            ...ctx.lifeSection(
+              c.history.map((line) => ({
+                ...line,
+                label: line.years.join(", "),
+                value: ctx.lifeSentence(line, ctx.controls.who),
+              })),
             ),
           ),
-        ]
-      : []),
-    ...(sharedLines.length
-      ? [stripSection(5, labels.betweenUs, ...sharedLines)]
-      : []),
-    // Their life from the records, oldest first, as the card has told it since
-    // #6772 and #7090: the card is sent the story and draws it (owner's
-    // playtest, Nov 8).
-    ...(c.history?.length
-      ? [
-          ctx.markLife(
-            stripSection(
-              5,
-              capital(heading("lifeStory", "lifeStoryThey")),
-              ...ctx.lifeSection(c.history),
-            ),
-          ),
-        ]
-      : []),
-  ];
-  // Their life sits under the bust, in the bust's own column (owner on
-  // People, Nov 16: "still lots of empty space"); with no bust it takes the
-  // second column, beside who they are.
-  const lifeAt = firstColumn.findIndex((node) => node.dataset?.life === "1");
-  const life = lifeAt >= 0 ? firstColumn.splice(lifeAt, 1) : [];
-  const underBust = c.face ? life : [];
-  const secondColumn = [
-    ...(c.face ? [] : life),
-    ...(people
-      ? [stripSection(3, capital(heading("herPeople", "theirPeople")), people)]
-      : []),
-    ...(recordRows.length
-      ? [stripSection(4, labels.publicRecordTitle, dotRows(recordRows))]
-      : []),
-  ];
+        )
+      : null,
+  ].filter(Boolean);
+  const extras = [];
   // Dev mode: what they remember, a section only while dev mode is on.
   const memory = devModeOn()
     ? await devMemorySection({
@@ -171,9 +164,9 @@ export async function personCardNode(
         dateOf: (iso) => dateWords(iso),
       })
     : null;
-  if (memory) secondColumn.push(memory);
+  if (memory) extras.push(memory);
   if (devModeOn())
-    secondColumn.push(
+    extras.push(
       await devRecordsSection({
         personId: person.personId,
         labels: ctx.controls.devRecords,
@@ -190,19 +183,34 @@ export async function personCardNode(
       })),
     );
   if (!stillWanted()) return null;
+  const traits = c.traitLines?.length
+    ? [
+        el("h3", { textContent: labels.personality }),
+        ...c.traitLines.map((t) => el("p", { textContent: t.label })),
+      ]
+    : [];
   return {
     name: c.name,
-    node: stripScreen({
-      name: c.name,
-      role,
-      nameBeside: true,
-      // The approved card's bust stands as tall as its sections (pl-people).
-      bustColumn: ctx.PERSON_CARD_BUST,
-      underBust,
-      face: c.face ?? null,
-      columns: secondColumn.length
-        ? [firstColumn, secondColumn]
-        : [firstColumn],
-    }),
+    node: el(
+      "div",
+      { className: "person-sheet" },
+      el(
+        "div",
+        { className: "person-about" },
+        el("h2", { className: "person-sheet-name", textContent: c.name }),
+        ...(sub
+          ? [el("p", { className: "person-sheet-sub", textContent: sub })]
+          : []),
+        ...(traits.length
+          ? [el("div", { className: "person-traits" }, ...traits)]
+          : []),
+        drawFace(c.face ?? null, {
+          shape: "bust",
+          alt: c.name,
+          column: Math.min(400, Math.round(viewHeight() * 0.42)),
+        }),
+      ),
+      el("div", { className: "person-bands" }, ...bands, ...extras),
+    ),
   };
 }

@@ -16,7 +16,7 @@ let watching = false;
 // The panels that take the stage: the talk, a person's card, a menu, and the scenes and held
 // decisions (the meeting, the desk, the floor vote, nominations and orders, election day, its
 // returns and the ballot).
-const STAGE = ["talk", "person", "sheet", "folder", ...SCENE_PANELS];
+const STAGE = ["talk", "person", "sheet", ...SCENE_PANELS];
 const stagePanels = () =>
   STAGE.map((id) => document.getElementById(id)).filter(Boolean);
 const stageTaken = () => stagePanels().some((panel) => !panel.hidden);
@@ -28,12 +28,9 @@ function watchStage() {
   const observer = new MutationObserver(() => {
     if (stageTaken()) {
       // A toast already up was seen: it comes down and is dropped, not shown again.
-      // One the President's folder covers opened in the same press, so it waits instead.
-      const folder = document.getElementById("folder");
       for (const node of [...shown]) {
         shown.delete(node);
         node.hidden = true;
-        if (folder && !folder.hidden) waiting.add(node);
       }
       return;
     }

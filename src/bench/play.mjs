@@ -132,7 +132,6 @@ import {
   seatRows as seatRowsIn,
   seatBillStart as seatBillStartIn,
 } from "./ui/seat-screen.mjs";
-import { billsPendingWrap } from "./ui/bill-start-screen.mjs";
 import { billsList } from "./ui/bills-list.mjs";
 import { openBillPaper as openBillPaperIn } from "./ui/bill-paper-screen.mjs";
 import { officeParts as officePartsIn } from "./ui/office-screen.mjs";
@@ -284,6 +283,9 @@ const screenContext = {
   },
   get leanWord() {
     return leanWord;
+  },
+  get lifeSentence() {
+    return lifeSentence;
   },
   get lifeSection() {
     return lifeSection;
@@ -490,6 +492,8 @@ let hereClick;
  */
 function drawHere(scene, onClick) {
   here = { people: scene?.people ?? [], more: scene?.more ?? 0 };
+  const strangers = scene?.moneyRoom?.strangers ?? {};
+  const known = (person) => !strangers[person.personId] && openCard(person);
   hereClick = onClick;
   $("here").replaceChildren(
     ...(here.people.length
@@ -501,12 +505,12 @@ function drawHere(scene, onClick) {
             onClick: onClick
               ? (person) =>
                   !$("talk").hidden
-                    ? openCard(person)
+                    ? known(person)
                     : person.door
                       ? openDoor(person)
                       : hereClick?.(person)
               : undefined,
-            onCard: openCard,
+            onCard: known,
           }),
         ]
       : []),
@@ -515,10 +519,54 @@ function drawHere(scene, onClick) {
     labels: controls.moneyRoom,
     when: $("card-clock").innerText,
     money: moneyWords,
-    ask: (meetingId) =>
-      post(`/api/campaign/ask-room?${new URLSearchParams({ meetingId })}`),
+    people: here.people,
+    move: moveAtParty,
   });
   drawTalkStrip();
+  drawPartyTalk(scene?.moneyRoom);
+}
+async function moveAtParty(name, meetingId, more) {
+  await post(
+    `/api/campaign/party/${name}?${new URLSearchParams({ meetingId, ...more })}`,
+  );
+  await renderScene();
+}
+/** The evening's talk, on the one talk box; put away when the evening has none. */
+let partyTalking = false;
+function drawPartyTalk(room) {
+  const value = room?.talk;
+  if (!value) {
+    if (!partyTalking) return;
+    partyTalking = false;
+    exchange = undefined;
+    onContinue = undefined;
+    showTalk(false);
+    setWho(null, null);
+    return;
+  }
+  partyTalking = true;
+  showTalk(true);
+  setScales({ available: false });
+  setWho(value.speakerId, value.name);
+  const say = (choiceId) => moveAtParty("say", room.meetingId, { choiceId });
+  const leave = () => moveAtParty("leave", room.meetingId);
+  exchange = { silent: () => say(value.silent), leave };
+  // After the last reply, Continue walks into the room, or puts the box away.
+  onContinue = value.choices.length
+    ? undefined
+    : room.step === "kitchen"
+      ? () => moveAtParty("room", room.meetingId)
+      : async () => drawPartyTalk({ ...room, talk: undefined });
+  fillTalk({
+    lines: transcript(value.lines, {
+      mineWho: controls.talkBox.you,
+      theirWho: value.name,
+    }),
+    replies: replies(value.choices, (choice) =>
+      talkPress(() => say(choice.key)),
+    ),
+  });
+  $("talk-silent").hidden = !value.silent;
 }
 /**
  * The speaker of a talk: their bust on the talk box. The rest of the room stay in
@@ -4019,14 +4067,13 @@ function lifeSentence(line, labels) {
     line.key === "work.out-for" ? line.named.toLowerCase() : line.named;
   return `${line.label}${joiner}${named}`;
 }
-/** The Journal's written opening for the player, or null where there is none to show. */
-async function journalOpening() {
-  const response = await fetch(
+/** Only a deliberate Journal visit may select an opening. */
+async function journalOpening(fromJournal) {
+  const { opening } = await api(
     `/api/journal/opening?id=${encodeURIComponent(me.id)}`,
+    fromJournal ? "POST" : "GET",
   );
-  const value = await response.json();
-  if (!response.ok) throw new Error(value.error);
-  return value.opening;
+  return opening;
 }
 /** The household as the faces You and My life show. */
 function kinOfMine() {
@@ -4421,11 +4468,13 @@ const sheets = {
     });
   },
   // My life: your own dated records, the same rows a person's card shows, by stretch of life.
-  async history() {
+  async history(fromJournal) {
+    const owner = me.id;
     const [records, opening] = await Promise.all([
       ownHistory(),
-      journalOpening(),
+      journalOpening(fromJournal),
     ]);
+    if (owner !== me?.id) return [];
     const labels = controls.who;
     const year = today().slice(0, 4);
     const lines = [...records]
@@ -5407,10 +5456,7 @@ const sheets = {
       );
     const entryOf = (race, own) => ({
       key: race.contestId,
-      label:
-        race.officeLevel === "county"
-          ? `${race.title} · ${labels.countyOffice}`
-          : race.title,
+      label: race.title,
       // A race the player filed for says so before anything about filing:
       // its page offers no filing, so its line must not either. Every row has
       // an aside, so every row breaks alike: a race with no one filed says so.
@@ -5536,7 +5582,7 @@ const sheets = {
   // (the Starting a bill chooser for officeholders who sit on or send bills to a body).
   async bills() {
     const words = controls.billFollow ?? {};
-    const [list, seat] = await Promise.all([
+    const [list, seat, { placeNames }] = await Promise.all([
       api("/api/bills/following"),
       me?.id
         ? api(`/api/seat?id=${encodeURIComponent(me.id)}`).catch(() => ({
@@ -5545,9 +5591,12 @@ const sheets = {
             requests: [],
           }))
         : Promise.resolve({ bodies: [], bills: [], requests: [] }),
+      api(
+        `/api/government/bodies?${new URLSearchParams({ id: me.id, level: "state", state: "" })}`,
+      ),
     ]);
     const canNew = (seat.bodies?.length ?? 0) > 0;
-    const mode = canNew ? (billsMode ?? "new") : "pending";
+    const mode = canNew ? (billsMode ?? "pending") : "pending";
     if (mode === "new") {
       const node = await seatBillStartIn(screenContext, {
         seat,
@@ -5567,22 +5616,16 @@ const sheets = {
       });
       if (node) return [node];
     }
-    const pendingNodes = !list.length
-      ? [stripSection(1, controls.titles.bills, prose(words.empty))]
-      : billsList(screenContext, list);
-    if (!canNew) return pendingNodes;
-    return [
-      billsPendingWrap({
-        content: pendingNodes,
-        labels: controls.billStart ?? {},
-        canNew: true,
-        onPending: () => {},
-        onNew: () => {
+    const onNew = canNew
+      ? () => {
           billsMode = "new";
           void openSheet("bills");
-        },
-      }),
-    ];
+        }
+      : null;
+    // With nothing pending, the page still carries New bill for somebody who can file.
+    if (!list.length && !canNew)
+      return [stripSection(1, controls.titles.bills, prose(words.empty))];
+    return billsList(screenContext, list, { places: placeNames, onNew });
   },
   /** Dev mode's Watch: what moved since the first dev change, month by month, and the golden path's steps. */
   async watch() {
@@ -5737,15 +5780,8 @@ const sheets = {
       await Promise.all([
         api("/api/asks"),
         localBodies(["local", "state", "federal"]),
-        gov.party?.member
-          ? api("/api/goto?id=" + encodeURIComponent(me.id))
-          : [],
+        api("/api/goto?id=" + encodeURIComponent(me.id)),
       ]);
-    const office = destinations.find(
-      (d) =>
-        d.organizationId === gov.party?.member?.organizationId &&
-        d.reasons.some((r) => r.kind === "member"),
-    );
     return [
       partiesPage({
         gov,
@@ -5756,7 +5792,7 @@ const sheets = {
         },
         bodies,
         controls,
-        office,
+        destinations,
         visit,
         state: partyView,
         dateWords,
@@ -6067,15 +6103,11 @@ const groups = {
 };
 /** The job last applied for on Find a job, kept so the redraw stays on it. */
 let jobApplied = null;
-/** The stretch of your life My life has open, and the records Work and school has open. */
+/** The stretch of your life My life has open. */
 let lifeStretch = "all";
 let workStretch = "school";
-/** My life was opened by the Journal's button, so that button stays lit. */
-let fromJournal = false;
-const railNow = (tab) =>
-  fromJournal && tab === "history"
-    ? "journal"
-    : (railOf[groupOf(tab)] ?? groupOf(tab));
+// Keep Journal lit through My life filters and redraws without repeating the write.
+let journalLit = false;
 // A page opened from a button on another lights that one's rail icon.
 const railOf = { jobs: "money" };
 const groupOf = (tab) =>
@@ -6097,11 +6129,13 @@ async function openSheet(tab) {
   const calendarClosed = () => signal && (signal.aborted || !$("front").hidden);
   await controlsReady;
   if (calendarClosed()) return;
-  // The Journal's button opens My life: the two are one page.
-  if (tab === "journal") {
-    fromJournal = true;
+  const fromJournal = tab === "journal";
+  if (fromJournal) {
     tab = "history";
-  } else if (tab !== "history") fromJournal = false;
+    lifeStretch = "all";
+  }
+  journalLit =
+    fromJournal || (tab === "history" && openTab === "history" && journalLit);
   const fromRail = tab === "politics";
   if (fromRail)
     tab = (politicsLast.for === me?.id && politicsLast.tab) || "government";
@@ -6111,8 +6145,9 @@ async function openSheet(tab) {
   // The menu button lights and the frame and title show at the press; what goes in the page
   // loads after (CTO, Dec 29).
   const pressed = groupOf(tab);
+  const rail = journalLit ? "journal" : (railOf[pressed] ?? pressed);
   for (const b of document.querySelectorAll("[data-tab]"))
-    b.classList.toggle("active", b.dataset.tab === railNow(tab));
+    b.classList.toggle("active", b.dataset.tab === rail);
   $("sheet-title").textContent = controls.titles[pressed];
   if (!$("front").hidden) {
     // The title's own pages (Options, Patch notes) keep their centered panel.
@@ -6151,7 +6186,7 @@ async function openSheet(tab) {
     politics.holdsOffice ||
     politics.seats.some((s) => s.holder?.personId === me.id);
   for (const b of document.querySelectorAll("[data-tab]"))
-    b.classList.toggle("active", b.dataset.tab === railNow(tab));
+    b.classList.toggle("active", b.dataset.tab === rail);
   $("sheet-title").textContent = controls.titles[group];
   // The tabs of the sheet's group that are the player's business today; a
   // group with one tab left (the Calendar outside dev mode) shows no tab row.
@@ -6200,7 +6235,9 @@ async function openSheet(tab) {
   try {
     body = await (tab === "parties" || tab === "issues"
       ? sheets[tab](politics)
-      : sheets[tab]());
+      : tab === "history"
+        ? sheets.history(fromJournal)
+        : sheets[tab]());
   } catch (error) {
     if (signal && obsolete()) return;
     throw error;
@@ -6228,6 +6265,9 @@ async function openSheet(tab) {
       tab === "news",
   );
   $("sheet-body").replaceChildren(...body);
+  // A page's own choices (weeks, groups) join the heading row beside the close.
+  for (const node of body)
+    if (node.headTabs) $("sheet-tabs").append(node.headTabs);
   sheetBodyTab = tab;
   $("sheet-body").classList.remove("compact", "tight");
   $("sheet-body").classList.toggle(
@@ -6406,14 +6446,14 @@ void controlsReady.then(() => {
   );
   for (const b of document.querySelectorAll("[data-tab]"))
     b.addEventListener("click", () =>
-      openTab &&
-      railNow(openTab) === b.dataset.tab &&
+      (journalLit ? "journal" : groupOf(openTab)) === b.dataset.tab &&
       b.classList.contains("side-button")
         ? closeSheet()
         : openSheet(b.dataset.tab),
     );
 });
 function closeSheet() {
+  journalLit = false;
   openTab = undefined;
   sheetBack = undefined;
   sheetBodyTab = undefined;

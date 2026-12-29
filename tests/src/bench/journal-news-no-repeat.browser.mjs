@@ -1,8 +1,5 @@
 /* global process, console, document */
-// Two screens that said a thing twice or said nothing in words, in a real browser on the bench
-// (npm run bench), from the owner's Nov 24 grading packet: the Journal shows a chapter's date once
-// (the chosen row, not again over its page: "Monday, January 20 | 2025 | Monday, January 20"),
-// and a paper that has printed nothing shows no "Nothing from ... yet." line under its masthead.
+// My life needs its title only in the frame. A quiet newspaper needs no filler.
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { startLife } from "../../support/start-life.mjs";
@@ -17,29 +14,12 @@ try {
     .locator('#rings [data-tab="journal"]')
     .first()
     .evaluate((tab) => tab.click());
-  await page.locator(".roster-screen.journal").waitFor();
-  await page.waitForTimeout(800);
-  const journal = await page.evaluate(() => {
-    const rows = [...document.querySelectorAll(".roster-screen.journal .pick")];
-    const chosen = rows.at(-1)?.querySelector("b")?.textContent.trim() ?? "";
-    const sameText = [...document.querySelectorAll("#sheet-body *")].filter(
-      (node) =>
-        node.children.length === 0 &&
-        !node.closest(".pick") &&
-        node.textContent.trim() === chosen,
-    ).length;
-    return {
-      chosen,
-      sameText,
-      heads: document.querySelectorAll(".roster-screen.journal .sechead")
-        .length,
-    };
-  });
-  assert.ok(journal.chosen, `${life.placeName}: no chapter row in the Journal`);
+  await page.locator(".life-story").waitFor();
+  const title = await page.locator("#sheet-title").innerText();
+  assert.equal(title, "My life");
   assert.equal(
-    journal.sameText,
+    await page.locator("#sheet-body").getByText(title, { exact: true }).count(),
     0,
-    `${life.placeName}: the Journal shows "${journal.chosen}" again over its page`,
   );
   if (process.env.SHOT_DIR)
     await page.screenshot({
@@ -65,7 +45,7 @@ try {
     `${life.placeName}: a filler line on the News page`,
   );
   console.log(
-    `ok: ${life.placeName}: the Journal row "${journal.chosen}" is not repeated over its page; News (${news.stories} headlines) has no filler line`,
+    `ok: ${life.placeName}: the title "${title}" is not repeated over its page; News (${news.stories} headlines) has no filler line`,
   );
 } finally {
   await browser.close();

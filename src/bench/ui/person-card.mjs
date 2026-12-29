@@ -31,6 +31,8 @@ import { stripSection, nameLink } from "./strips.mjs";
  *   (Where I stand, the Money page's donors, with `figure` under the name); a
  *   button when `onOpen` is given. `crop` is the face part's shape ("head"
  *   where none; the donors take the shoulders too).
+ * - `relative`: a small bust beside the name and what they are (the person
+ *   card's family); a child has the words alone.
  * - `node`: a bust with the name and line under it, or over it when `above`
  *   (the People map); a child has the words alone, and a button when `onOpen`
  *   is given.
@@ -68,6 +70,7 @@ export function personCard(
   if (layout === "head") return headCard(person, figure, crop);
   if (layout === "beside") return besideCard(person, figure);
   if (layout === "node") return nodeCard(person, column, above);
+  if (layout === "relative") return relativeCard(person);
   if (layout === "record") return recordCard(person, column);
   const card = memberLayout(person, large);
   return person.more
@@ -164,6 +167,24 @@ function besideCard(person, figure) {
     { className: "action campaign-person" },
     picture,
     words,
+  );
+  card.addEventListener("click", person.onOpen);
+  return card;
+}
+
+function relativeCard(person) {
+  const picture = person.face
+    ? [drawFace(person.face, { shape: "bust", alt: person.name, column: 56 })]
+    : [];
+  const card = makeButton(
+    { className: "person-relative" },
+    ...picture,
+    el(
+      "span",
+      {},
+      el("b", { textContent: person.name }),
+      el("i", { textContent: person.line }),
+    ),
   );
   card.addEventListener("click", person.onOpen);
   return card;

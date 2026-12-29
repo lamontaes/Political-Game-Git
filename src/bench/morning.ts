@@ -3,6 +3,7 @@
  * them that morning (a new monthly jobs figure, an empty cabinet post, a bill
  * on the desk). A number the records do not hold is left off its page.
  */
+import { fullName } from "../english/said-as";
 import { daysBetween, makeIsoDate } from "../core2/kernel/dates";
 import { nationalPanel } from "../core2/macro-reads";
 import {
@@ -71,7 +72,7 @@ function postPages(core: CoreState, me: string) {
       const job = person?.jobId ? core.jobs.get(person.jobId) : undefined;
       return {
         id,
-        name: person ? `${person.givenName} ${person.familyName}` : id,
+        name: person ? fullName(person) : id,
         work: job && job.endsAt === undefined ? job.title : null,
         face: faceOf(core, id, place, true),
         senate: nominationTally(api, me, id),

@@ -251,6 +251,15 @@
     "lifeStoryThey": "Their story",
     "herPeople": "{possessive} people",
     "theirPeople": "Their people",
+    "their": "their",
+    "our": "our",
+    "personality": "Personality",
+    "background": "Background",
+    "positions": "Positions",
+    "ourHistory": "Our history",
+    "family": "Family",
+    "familyAndStaff": "Family and staff",
+    "biography": "Biography",
     "age": "Age",
     "work": "Work",
     "place": "Home",
@@ -1186,6 +1195,7 @@
     "myRelation": "my {relation}",
     "livesWithMe": "lives with me",
     "onBody": "on the {body}",
+    "inBody": "in the {body}",
     "worksWithMe": "works with me",
     "workedWithMe": "worked with me",
     "livesIn": "lives in {place}"
@@ -1315,6 +1325,15 @@
       "seats": "Seats",
       "now": "Now",
       "count": "{n} on the {body}",
+      "inOfficeHere": "{n} in office here",
+      "nobody": "Nobody in office here",
+      "theCounty": "The county",
+      "theState": "The state",
+      "theCountry": "The country",
+      "prioritiesIn": "Priorities in {town}",
+      "favors": "For",
+      "opposes": "Against",
+      "going": "Say I’ll go",
       "delegation": "{name} · {body}",
       "of": "{count} of {total}",
       "priorities": "Priorities",
@@ -1457,6 +1476,15 @@
     "partyMembers": "Members",
     "partyNextMeeting": "Meets",
     "partyStandsFor": "Positions",
+    "standFor": "For",
+    "standAgainst": "Against",
+    "senateShort": "Senate",
+    "houseShort": "House",
+    "mySenator": "My senator",
+    "myRepresentative": "My representative",
+    "myMember": "My {title}",
+    "voteResult": "{by}, {yes} to {no}",
+    "ownVoted": "{who} voted {vote}",
     "partyFavors": "Favors",
     "partyOpposes": "Opposes",
     "partyNone": "None",
@@ -1609,7 +1637,10 @@
     "cantFileResidency": "You can't file for this race. It serves {required}, and your address is in {actual}.",
     "cantFileAge": "You can't file for this race yet. The age to file is {required}, and you are {actual}. You reach it on {day}.",
     "cantFile": "You can't file for this race.",
-    "countyOffice": "County office",
+    "officeOf": "{title} of {place}",
+    "officeIn": "{title}, {place}",
+    "nationalGovernment": "United States",
+    "governmentLeads": "Town|City|Village|Borough|Township",
     "refusal": {
       "not-your-office": "You can't run for this office.",
       "window-not-open": "Filing for this race hasn't opened yet.",
@@ -1627,8 +1658,30 @@
   },
   "moneyRoom": {
     "title": "Asking for money at {host}’s",
-    "ask": "Ask the room for money",
-    "raised": "Raised {money}"
+    "kitchen": "{host}’s kitchen",
+    "elsewhere": "In the living room",
+    "goIn": "Go into the living room",
+    "leave": "Leave conversation",
+    "back": "Back to {host}’s",
+    "raised": "Raised {money}",
+    "someone": "Someone you haven’t met",
+    "close": "Close",
+    "noName": {
+      "she": "I don’t know her name",
+      "he": "I don’t know his name",
+      "they": "I don’t know their name"
+    },
+    "notMet": "We haven’t met",
+    "why": {
+      "she": "Why she’s here",
+      "he": "Why he’s here",
+      "they": "Why they’re here"
+    },
+    "asked": {
+      "she": "{host} asked her to come",
+      "he": "{host} asked him to come",
+      "they": "{host} asked them to come"
+    }
   },
   "here": {
     "more": "and {count} more"
@@ -1669,17 +1722,34 @@
       "higherEducation": "Colleges",
       "corrections": "Prisons"
     },
+    "asked": "Requested",
+    "total": "Total",
+    "reserves": "Reserves",
+    "debt": "Debt",
+    "surplus": "Surplus",
+    "shortfall": "Short",
+    "upSince": "Up {amount} since last year",
+    "downSince": "Down {amount} since last year",
+    "sameAsLast": "Same as last year",
+    "proposedBy": "Proposed by",
+    "bodyVote": "{body} vote",
+    "vote": "Vote",
+    "toCount": "{yes} to {no}",
+    "passed": "Passed",
     "departments": "Departments",
     "comingIn": "Coming in",
     "goingOut": "Going out",
-    "balance": "Balance",
     "short": "short",
     "ahead": "ahead",
-    "savings": "Savings",
     "whoWrote": "Who wrote it",
-    "adoptedBy": "Adopted by",
     "fiscalYear": "Fiscal year",
-    "asked": "Asked",
+    "budgetOf": {
+      "city": "Town budget",
+      "county": "County budget",
+      "state": "State budget",
+      "federal": "National budget"
+    },
+    "andMore": "{names} and more",
     "myChange": "My change"
   },
   "saves": {
@@ -1957,6 +2027,16 @@
       "defeated": "Defeated, {yes} to {no}"
     }
   },
+  "billList": {
+    "seeAll": "See all {count}",
+    "fewer": "See fewer",
+    "filed": "Filed {date}",
+    "myRepresentative": "My representative",
+    "mySenator": "My senator",
+    "anotherState": "Another state",
+    "newBill": "New bill",
+    "none": "No bills pending"
+  },
   "billFollow": {
     "empty": "No bill is before your town, county, state or Congress yet."
   },
@@ -2167,7 +2247,8 @@
   },
   "billPage": {
     "filedBy": "Filed by",
-    "filedOn": "Filed on",
+    "status": "Status",
+    "filedOn": "Filed",
     "reached": "Taken up",
     "clean": "Clean copy",
     "compare": "Compare",
