@@ -2685,7 +2685,7 @@ export interface RecordedIdentity {
  * Returns the existing person if already full.
  */
 /** A stored look for someone filled in, under the recipe of the people already here. */
-function lookOf(
+export function lookOf(
   core: CoreState,
   personId: string,
 ): { appearanceSeed: string; recipeVersion: string } {

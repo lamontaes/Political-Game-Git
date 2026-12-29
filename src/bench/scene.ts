@@ -15,7 +15,7 @@ import {
 import { backdropStaging } from "./staging";
 import { isOnShift } from "../director/shift";
 import type { CoreState, PersonId, PersonState } from "../core2/types";
-import { coreAPI, fillInPerson, personOrFillIn } from "../core2/state";
+import { coreAPI, fillInPerson, lookOf, personOrFillIn } from "../core2/state";
 import { fullName } from "../english/said-as";
 import { residentsRuntime } from "../core2/modules/residents";
 import { HOUSING_MODULE_ID, dwellingKind } from "../core2/modules/housing";
@@ -736,21 +736,26 @@ function chosenLook(text: string | undefined): FigurePerson["look"] {
   }
 }
 const OFFICES = "core2-offices-v1";
+/** How someone is drawn, from the look their record stores. */
+function looksFrom(
+  id: string,
+  birthDate: string,
+  stored: PersonState["looks"],
+): Looks {
+  const look = chosenLook(stored?.recipe);
+  return {
+    id,
+    birthDate,
+    ...(stored?.gender ? { gender: stored.gender } : {}),
+    ...(stored?.origin ? { origin: stored.origin } : {}),
+    ...(stored?.appearanceSeed ? { seed: stored.appearanceSeed } : {}),
+    ...(look ? { look } : {}),
+  };
+}
+
 export function looksOf(core: CoreState, id: string): Looks | null {
   const person = core.people.get(id);
-  if (person) {
-    const look = chosenLook(person.looks?.recipe);
-    return {
-      id: person.id,
-      birthDate: person.birthDate,
-      ...(person.looks?.gender ? { gender: person.looks.gender } : {}),
-      ...(person.looks?.origin ? { origin: person.looks.origin } : {}),
-      ...(person.looks?.appearanceSeed
-        ? { seed: person.looks.appearanceSeed }
-        : {}),
-      ...(look ? { look } : {}),
-    };
-  }
+  if (person) return looksFrom(person.id, person.birthDate, person.looks);
   const term = termById(coreAPI(core), id) as
     | {
         identity?: { birthDate: string; gender: string };
@@ -912,9 +917,14 @@ export function faceOfIdentity(
   identity: { id: string; birthDate: string; gender?: string },
   place: string,
 ): PersonFace | null {
+  // The look their record will store when they are hired, so the face does not change then.
+  const looks = looksFrom(identity.id, identity.birthDate, {
+    ...(identity.gender ? { gender: identity.gender } : {}),
+    ...lookOf(core, identity.id),
+  });
   const bust = bustOf(
     core,
-    { ...whoOf(core, identity.id, identity), official: false },
+    { ...whoOf(core, identity.id, looks), official: false },
     place,
   );
   return bust ? { bust } : null;

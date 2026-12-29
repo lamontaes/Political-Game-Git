@@ -736,6 +736,7 @@
     "aides": "Your staff",
     "hire": "Hire",
     "aideRole": "Aide",
+    "fromKnown": "Someone you know",
     "fromApplicant": "Applied"
   },
   "officeStops": {
@@ -756,7 +757,8 @@
       "daily-brief": "read the morning folder",
       "budget-request": "send the budget request to Congress",
       "joint-address": "address Congress",
-      "nominate": "nominate someone"
+      "nominate": "nomination",
+      "left-open": "left a post open"
     },
     "stateActDetail": {
       "attend:yes": "attended",
