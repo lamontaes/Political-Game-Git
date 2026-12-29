@@ -25,7 +25,9 @@ export function officeHeading({ title, place, district }, labels) {
     .replace("{title}", title)
     .replace(
       "{place}",
-      said.replace(new RegExp(`^(${labels.governmentLeads}) of `), ""),
+      said
+        .replace(/^(County|Parish) of (.+)$/, "$2 $1")
+        .replace(new RegExp(`^(${labels.governmentLeads}) of `), ""),
     );
 }
 
@@ -172,13 +174,6 @@ export function findRacePage({
       "header",
       { className: "race-heading" },
       text("h3", officeHeading(race, labels)),
-      text(
-        "span",
-        [
-          date(race.electionDate),
-          ...(race.seats > 1 ? [labels.seatsToFill + " " + race.seats] : []),
-        ].join(" · "),
-      ),
     ),
   );
   const candidates = el("div", { className: "race-candidates-list" });
@@ -186,7 +181,11 @@ export function findRacePage({
     const card = personCard(
       {
         name: f.name ?? "",
-        line: [f.party, f.announced && labels.youAnnounced]
+        line: [
+          f.holds && labels.holderNow.replace("{title}", race.title),
+          f.party,
+          f.announced && labels.youAnnounced,
+        ]
           .filter(Boolean)
           .join(" · "),
         face: f.face,
@@ -246,7 +245,7 @@ export function findRacePage({
     [race.filingOpens, race.filingDeadline]
       .filter(Boolean)
       .map(date)
-      .join(" – "),
+      .join(` ${labels.through} `),
     null,
     filingControl,
   );
@@ -270,14 +269,17 @@ export function findRacePage({
     const winner = last.winnerId
       ? nameLink(last.winner, () => onPerson(last.winnerId))
       : text("b", last.winner);
+    const result = (who, share) =>
+      el("div", { className: "race-result" }, who, text("b", `${share}%`));
     side.append(
       text("h3", labels.lastTime),
       text("span", date(last.date)),
-      el(
-        "div",
-        { className: "race-result" },
-        winner,
-        text("b", `${last.sharePercent}%`),
+      result(winner, last.sharePercent),
+      ...last.others.map((other) =>
+        result(
+          nameLink(other.name, () => onPerson(other.id)),
+          other.sharePercent,
+        ),
       ),
     );
   }

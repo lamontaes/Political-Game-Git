@@ -1514,6 +1514,7 @@
   "results": {
     "past": "Past",
     "winner": "Winner",
+    "wonBy": "Won by {margin}",
     "myBallot": "I voted for {name}",
     "you": "You",
     "yourRace": "Your race",
@@ -1640,6 +1641,9 @@
     "officeIn": "{title}, {place}",
     "nationalGovernment": "United States",
     "governmentLeads": "Town|City|Village|Borough|Township",
+    "holderNow": "{title} now",
+    "through": "to",
+    "seatsRunning": "{seats} seats, {running}",
     "refusal": {
       "not-your-office": "You can't run for this office.",
       "window-not-open": "Filing for this race hasn't opened yet.",

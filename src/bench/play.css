@@ -12454,3 +12454,9 @@ body.less-motion *::after {
 .politics-wide .elections-board {
   width: 100%;
 }
+#sheet.politics-wide #sheet-body .elections-periods button {
+  background-color: rgba(214, 190, 140, 0.13);
+}
+#sheet.politics-wide #sheet-body .elections-periods button.on {
+  background-color: var(--pick-on);
+}

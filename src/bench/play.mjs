@@ -5255,7 +5255,14 @@ const sheets = {
       filed.has(race.contestId)
         ? labels.youFiled
         : race.filers.length
-          ? labels.running.replace("{n}", race.filers.length)
+          ? race.seats > 1
+            ? labels.seatsRunning
+                .replace("{seats}", race.seats)
+                .replace(
+                  "{running}",
+                  labels.running.replace("{n}", race.filers.length),
+                )
+            : labels.running.replace("{n}", race.filers.length)
           : labels.noFilers;
     const nextRace =
       ballot.races.find(
