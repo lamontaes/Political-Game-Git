@@ -3,9 +3,12 @@ import first from "../../data/english/pages/H122.json" with { type: "json" };
 import repeat from "../../data/english/pages/B023.json" with { type: "json" };
 import {
   campaignFor,
+  contributionLimit,
+  giftOf,
   CAMPAIGNS_MODULE_ID,
   type CampaignRow,
 } from "../core2/modules/campaigns";
+import { ELECTIONS_MODULE_ID } from "../core2/modules/elections";
 import { coreAPI } from "../core2/state";
 import type { CoreState, PersonId } from "../core2/types";
 import type { WrittenPage } from "../director/pages/page-format";
@@ -17,6 +20,73 @@ const h = first as unknown as WrittenPage,
 export function donorAsk() {
   return donorRequest(h, { fact: () => undefined, fill: () => undefined });
 }
+export function nextCall(core: CoreState, filingId: string) {
+  return campaignFor(coreAPI(core), filingId).callHistory?.length ?? 0;
+}
+
+// Freeze eligibility on the completed call. Reads and replies never re-evaluate it.
+export function noteDecline(core: CoreState, filingId: string, index: number) {
+  const api = coreAPI(core);
+  const c = campaignFor(api, filingId);
+  const history = c.callHistory;
+  const row = history?.[index];
+  if (
+    !history ||
+    index !== history.length - 1 ||
+    !row?.single ||
+    row.declinePart !== undefined ||
+    row.replyAt !== undefined ||
+    row.date !== core.date ||
+    row.givenMinor !== 0 ||
+    !["not-warm", "small", "at-limit"].includes(row.why) ||
+    history.slice(0, index).some((r) => r.personId === row.personId)
+  )
+    return;
+  const donor = core.people.get(row.personId);
+  if (
+    !donor?.alive ||
+    !donor.givenName ||
+    !donor.familyName ||
+    c.candidateId === row.personId
+  )
+    return;
+  const filings = api
+    .moduleState(ELECTIONS_MODULE_ID)
+    .table("filings")
+    .query("byPerson", [c.candidateId]);
+  const limit = contributionLimit(api, c.contestId);
+  // Require known living ties and only this first filing before using plain No.
+  const ties = new Set([...donor.familyIds, ...donor.knownIds]);
+  let known = true;
+  for (const id of core.relationshipsByPerson.get(row.personId) ?? []) {
+    const tie = core.relationships.get(id);
+    if (!tie) {
+      known = false;
+      break;
+    }
+    ties.add(tie.actorId === row.personId ? tie.otherId : tie.actorId);
+  }
+  const plain =
+    row.why !== "at-limit" &&
+    !limit.estimate &&
+    (limit.minor === null || limit.minor >= 100) &&
+    filings.length === 1 &&
+    filings[0]?.id === filingId &&
+    !giftOf(api, filingId, row.personId) &&
+    known &&
+    [...ties].every((id) => core.people.get(id)?.alive);
+  api
+    .moduleState(CAMPAIGNS_MODULE_ID)
+    .table("campaigns")
+    .put({
+      ...c,
+      callHistory: [
+        ...history.slice(0, index),
+        { ...row, declinePart: plain ? 698 : 1114 },
+      ],
+    } as unknown as ModuleRow);
+}
+
 export function readCall(
   core: CoreState,
   campaign: CampaignRow,

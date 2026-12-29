@@ -108,6 +108,7 @@ export async function campaignParts(ctx) {
                           filingId: filing.id,
                           kind: "raise-money",
                           oneCall: "1",
+                          callIndex: String(race.calls?.length ?? 0),
                           personId,
                           ask: String(choice.ask.at),
                           ...(sitting === undefined ? {} : { sitting }),

@@ -76,10 +76,12 @@
   --section-radius: 4px;
   /* The ballot's panel at most this tall; a longer ballot goes on to a next page. */
   --ballot-max-h: calc(var(--vh) * 0.86);
-  /* A week's row in the calendar's month: room for two things named on a day. */
-  --month-row: 96px;
-  /* A thing named on its day in the calendar's month. */
-  --t-cell: 11px;
+  /* The calendar's week: its date column, a closed day's most height, the open day, and faces. */
+  --week-date: 158px;
+  --week-row: 72px;
+  --week-open: 172px;
+  --week-face: 64px;
+  --week-face-small: 40px;
   color-scheme: dark;
   /* The one menu panel (owner, Nov 5; MENU-LOOK.md): the approved texture, 78%
      solid, about #1C1A17 under it, with its slim brass edge and small corners
@@ -593,27 +595,26 @@ ol {
   padding-top: 6px;
 }
 #here .busts-person[role="button"] {
-  outline: 1px solid rgba(255, 248, 230, 0.38);
-  outline-offset: 2px;
   border-radius: var(--control-radius);
 }
-#here .busts-person[role="button"]:is(:hover, :focus-visible) {
+#here .busts-person[role="button"]:focus-visible {
   outline: 2px solid var(--text);
-  background: rgba(255, 255, 255, 0.06);
+}
+#here .busts-face {
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    rgba(240, 206, 136, 0.3),
+    transparent 68%
+  );
 }
 #here .busts-more {
   align-self: center;
-}
-#here .bust-strip::before {
-  inset: -2.5px;
-  backdrop-filter: grayscale(1);
-  -webkit-backdrop-filter: grayscale(1);
 }
 #here .busts-name {
   color: var(--text);
 }
 #here .busts-role {
-  color: var(--muted);
+  color: var(--gold);
 }
 #here .busts-person[role="button"]:is(:hover, :focus-visible) .busts-face {
   filter: brightness(1.12) drop-shadow(0 0 8px rgba(255, 255, 255, 0.7));
@@ -2252,7 +2253,7 @@ body:not(.dev) .dev-only {
   text-underline-offset: 3px;
 }
 .talk-lines .why {
-  font: 400 var(--t-label)/1.3 var(--ui);
+  font: 400 23px/32px var(--speech);
   color: var(--text-3);
   overflow-wrap: anywhere;
 }
@@ -2434,199 +2435,256 @@ body:not(.dev) .dev-only {
   -webkit-backdrop-filter: none;
 }
 
-/* Calendar, to its mock: a compact month of day tiles with small icons, the chosen day on
-   a plate between, Coming up paged inside its box beside them. Nothing scrolls. */
+/* Calendar, as drawn: a week in rows with faces. The rows share the panel's height and the
+   open one takes what its faces need, so nothing scrolls. */
 #sheet-body:has(.calendar-board) {
   max-width: none;
   display: flex;
+  overflow: hidden;
 }
-.calendar-month,
-.calendar-day,
-.calendar-side {
+.calendar-board {
+  flex: 1 1 560px;
   display: flex;
   flex-direction: column;
-  min-height: 0;
+  gap: 6px;
   min-width: 0;
+  min-height: 0;
 }
-.calendar-board h3 {
-  font: 600 var(--t-h3) var(--name);
-  color: var(--gold);
+.week-tabs {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+}
+#sheet-body .week-tabs button,
+#sheet-body .week-pages button {
   margin: 0;
 }
-.calendar-heading {
+#sheet-body .week-tab[aria-pressed="true"],
+.week-row.today .week-when {
+  background: var(--gold);
+  color: var(--iron);
+}
+/* The page steps of today's row sit on gold. */
+#sheet-body .week-row.today .week-pages .week-step:not(:disabled) {
+  color: var(--iron);
+  border-color: var(--iron);
+}
+/* A kind that is showing is filled, as drawn (owner, Dec 29). */
+#sheet-body .calendar-key.week-foot .key-chip.on {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--iron);
+}
+.week-rows {
+  flex: 1;
   display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-.calendar-heading h3 {
-  min-width: 150px;
-  text-align: center;
-}
-#sheet-body .calendar-heading .month-step {
-  margin: 0;
-}
-#sheet-body .calendar-heading .today-step {
-  margin-left: auto;
-}
-#sheet-body .month {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  grid-template-rows: auto;
-  grid-auto-rows: var(--month-row);
-  gap: 0 8px;
-  min-height: 0;
-  max-height: 640px;
-}
-.month .weekday {
-  grid-row: 1;
-  height: auto;
-  font: 600 var(--t-label) var(--ui);
-  color: var(--gold);
-  text-align: center;
-  padding: 0 0 2px;
-}
-#sheet-body .month .day {
-  display: flex;
-  min-height: 0;
   flex-direction: column;
-  align-items: stretch;
-  justify-content: space-between;
+  gap: 4px;
+  min-height: 0;
+}
+.week-row {
+  flex: 1 1 0;
+  display: grid;
+  grid-template-columns: var(--week-date) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   gap: 2px;
   min-height: 0;
-  height: auto;
-  margin: 0;
-  padding: 5px 5px;
+  max-height: var(--week-row);
   overflow: hidden;
-  text-align: left;
-  font-weight: 400;
-  /* The month is days set by spacing and type: no grid lines, no boxes (owner, Nov 16). */
-  background: none;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
 }
-.month .day .num {
-  font: 600 var(--t-label) var(--ui);
+.week-row.open {
+  flex: 0 0 var(--week-open);
+  max-height: none;
 }
-.month .day.past {
+/* In a short window the open day gives the other rows room for both their lines. */
+@media (max-height: 800px) {
+  .week-row.open {
+    flex-basis: calc(var(--week-open) - 24px);
+  }
+  .week-row:not(.open) :is(.week-kind, .week-words .what) {
+    line-height: 1.1;
+  }
+}
+.week-row.past {
   opacity: 0.55;
 }
-.month .day.today {
-  color: var(--gold);
-  background: rgba(214, 189, 132, 0.1);
-}
-.month .day.selected {
-  background: rgba(214, 189, 132, 0.2);
-  outline: 0;
-}
-.month .day::after {
-  display: none;
-}
-/* A thing on its day: its icon, then its own line, cut to the cell's width. */
-#sheet-body .month .day {
-  justify-content: flex-start;
-}
-.month .mark {
+.week-when {
   display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px;
+  border-radius: var(--section-radius);
+  background: var(--section-fill);
+}
+.week-row.open .week-when {
+  justify-content: flex-start;
+  padding-top: 10px;
+}
+#sheet-body .week-when .week-date {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  color: inherit;
+  text-align: left;
+}
+.week-date .num {
+  font: 700 var(--t-h3) var(--ui);
+  white-space: nowrap;
+}
+.week-date .weekday {
+  font: 600 var(--t-label) var(--ui);
+}
+/* Later's dates carry a month, and a year when it is not this one: the weekday goes under. */
+#sheet-body .week-rows.later .week-date {
+  flex-direction: column;
   align-items: flex-start;
-  gap: 3px;
+  gap: 0;
+}
+.week-rows.later .week-date .num {
+  font-size: var(--t-ui);
+}
+#sheet-body .week-when .go-to-day {
+  margin: 0;
+}
+.week-pages {
+  display: flex;
+  gap: 4px;
+}
+.week-what {
+  display: flex;
+  align-items: stretch;
+  gap: 18px;
   min-width: 0;
-  font: 500 var(--t-cell) var(--ui);
-  line-height: 1.2;
+  min-height: 0;
+  padding: 0 14px;
+  border-radius: var(--section-radius);
+  background:
+    linear-gradient(90deg, var(--iron) 45%, transparent 100%),
+    var(--room, none) right center / auto 100% no-repeat,
+    var(--section-fill);
 }
-.month .mark .what {
-  display: -webkit-box;
+.week-row.open .week-what {
+  padding: 8px 14px;
+  background:
+    linear-gradient(rgba(28, 26, 23, 0.55), rgba(28, 26, 23, 0.82)),
+    var(--room, none) center / cover no-repeat,
+    var(--section-fill);
+}
+.week-row:not(.open) .calendar-entry {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
   overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
 }
-.month .mark .day-icon {
-  width: var(--t-cell);
-  height: var(--t-cell);
-  margin-top: 1px;
+.week-row.open .calendar-entry {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
 }
-.month .mark.own .what {
+/* Three or four things on the open day stand two by two. */
+.week-row.open .week-what[data-count="3"],
+.week-row.open .week-what[data-count="4"] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+}
+.week-words {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.week-kind,
+.week-more,
+.attend-starts {
+  font: 600 var(--t-label) var(--ui);
   color: var(--gold);
 }
-.month .day-icon,
-.calendar-entry .day-icon {
-  flex: none;
-  width: 16px;
-  height: 16px;
-  object-fit: contain;
-  filter: brightness(2.2);
+.week-more {
+  align-self: center;
+  white-space: nowrap;
+}
+.week-words .what {
+  overflow: hidden;
+  font: 600 var(--t-label)/1.25 var(--ui);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.week-row.open .week-words .what {
+  font-size: var(--t-ui);
 }
 .calendar-entry.own .what {
   color: var(--gold);
 }
-.calendar-day .plate {
+.week-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.week-title {
+  min-width: 0;
+}
+#sheet-body .week-head button {
+  flex: none;
+  margin: 0;
+}
+.week-faces {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  min-width: 0;
+}
+#sheet-body .day-person {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  width: 100%;
-  padding: 18px 20px;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 1 auto;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
 }
-.calendar-day .plate > .label {
-  font: 700 var(--t-label) var(--ui);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+.day-person .crop {
+  width: var(--week-face-small);
+  height: var(--week-face-small);
 }
-.calendar-day .plate h3 {
-  font-size: var(--t-h1);
+.week-row.open .day-person .crop {
+  width: var(--week-face);
+  height: var(--week-face);
 }
-.calendar-day-list {
-  min-height: 96px;
+.day-person-name {
+  max-width: 100%;
+  overflow: hidden;
+  font: 500 var(--t-label) var(--ui);
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
-.calendar-day-list .calendar-entry {
-  display: grid;
-  grid-template-columns: 20px minmax(0, 1fr);
-  align-items: start;
-  gap: 10px;
-  font: var(--t-ui)/1.35 var(--ui);
-}
-.calendar-entry .attend-starts {
-  display: block;
-  margin: 4px 0 0;
-  color: var(--muted, var(--text));
-}
-.calendar-entry .attend-meeting {
-  display: block;
-  margin: 6px 0 0;
+#sheet-body .week-more-faces {
+  align-self: center;
+  margin: 0;
 }
 .calendar-empty {
   margin: 0;
+  align-self: center;
   color: var(--muted, var(--text));
   font: var(--t-label) var(--ui);
-}
-.calendar-day .plate > .action {
-  margin: 10px 0 0;
-  width: 100%;
-}
-#sheet-body .calendar-pager .calendar-entry {
-  display: grid;
-  grid-template-columns: 76px 18px minmax(0, 1fr);
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  padding: 4px 8px;
-  text-align: left;
-  font: var(--t-label)/1.25 var(--ui);
-  background: none;
-  box-shadow: none;
-  border: 0;
-  overflow: hidden;
-}
-.calendar-entry .what {
-  text-align: left;
-}
-.calendar-entry .when {
-  white-space: nowrap;
-  font: 600 var(--t-label) var(--ui);
-  color: var(--gold);
 }
 
 /* The person card (on framed plates, owner Oct 29): their standing
@@ -5020,23 +5078,8 @@ body:not(.dev) .dev-only {
   display: none;
 }
 
-/* Calendar (Nov 8 play mock, pl-calendar): the month, then Today and Coming up, on strips. */
 .strip-board .board-cols {
   width: 100%;
-}
-.calendar-board .board-cols,
-.calendar-board .board-cols.two {
-  grid-template-columns: minmax(0, 1.38fr) minmax(300px, 1fr);
-}
-.calendar-board .calendar-day,
-.calendar-board .calendar-side {
-  display: block;
-  /* The day's panel keeps its own height, so "Coming up" never sits over its button. */
-  flex: none;
-  margin-bottom: 14px;
-}
-.calendar-board {
-  flex: 1 1 560px;
 }
 /* Dev mode's Run and Watch sit beside the month and drop below it when the sheet is narrow,
    so the month's tiles are never squeezed under each other. */
@@ -6799,36 +6842,6 @@ body:has(#sheet:not([hidden]) .politics-page) {
   color: var(--gold);
 }
 
-/* Your office (pl-office): my seat, my desk and the budget and deals in three columns. */
-#sheet-body:has(.office-board) {
-  max-width: none;
-}
-.strip-board.office-board {
-  width: 1080px;
-  max-width: 100%;
-}
-.office-board .board-cols {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
-}
-/* Each kind that can stop you is one row, its name and its switch, so every kind shows at once. */
-.strip-board.office-board .setting {
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin: 0;
-  padding: 0;
-}
-.strip-board.office-board .setting-label {
-  letter-spacing: normal;
-  text-transform: none;
-  white-space: nowrap;
-}
-.strip-board.office-board .setting .tab-rail {
-  flex: none;
-  margin: 0;
-  padding: 0;
-}
 .desk-bill {
   display: flex;
   flex-direction: column;
@@ -7995,6 +8008,10 @@ body.color-blind .meeting-member.vote-abstain {
 }
 
 /* ---- Saved games (ui/saves-screen.mjs) ---- */
+#game:has(#sheet.options-sheet:not([hidden]))
+  :is(#front, #front-continue-bust) {
+  visibility: hidden;
+}
 #game #sheet.options-sheet:has(.saves-page) {
   width: min(1312px, calc(var(--vw) - 2 * var(--gutter)));
   padding: 30px 24px 22px;
@@ -8027,10 +8044,16 @@ body.color-blind .meeting-member.vote-abstain {
 }
 .saves-page .save-face {
   position: relative;
+  display: flex;
+  align-items: flex-end;
   align-self: flex-start;
+  width: var(--face);
+  height: var(--face);
+  overflow: hidden;
   margin: 24px 0 0 35px;
 }
 .save-words {
+  margin-top: auto;
   position: relative;
   align-self: stretch;
   display: grid;
@@ -8121,6 +8144,7 @@ body.color-blind .meeting-member.vote-abstain {
 }
 .saves-foot {
   grid-column: 1 / -1;
+  margin-top: 14px;
 }
 .saves-foot .action {
   min-width: 284px;
@@ -8771,10 +8795,7 @@ body.less-motion *::after {
 .guide-entry p {
   max-width: 900px;
   margin: 0 0 10px;
-  font:
-    400 21px/1.45 "Alegreya",
-    Georgia,
-    serif;
+  font: 400 21px/1.45 var(--speech);
   color: var(--text);
 }
 .guide-entry .guide-short {
@@ -8941,6 +8962,7 @@ body.less-motion *::after {
     serif;
 }
 .talk-lines .history {
+  font-family: var(--speech);
   font-size: 18px;
   line-height: 26px;
   color: var(--text-3);
@@ -8995,6 +9017,8 @@ body.less-motion *::after {
 }
 #game:has(#talk:not([hidden])) #card {
   display: block;
+  width: max-content;
+  max-width: none;
   padding: 16px 26px;
 }
 /* In a talk the card names the place as well as the time. */
@@ -9031,7 +9055,7 @@ body.less-motion *::after {
 .you-page,
 .life-page {
   display: grid;
-  height: 100%;
+  max-height: 100%;
   gap: 8px;
   font-family: var(--ui);
   color: var(--cream);
@@ -9050,7 +9074,7 @@ body.less-motion *::after {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 0 22px 20px;
+  padding: 24px 22px 20px;
 }
 .you-person .mxbust {
   flex: 1 1 auto;
@@ -9179,16 +9203,43 @@ body.less-motion *::after {
   gap: 12px;
   min-height: 0;
 }
+/* The picture fades at its edges and runs up behind the tabs. */
 .life-head {
-  flex: 0 1 220px;
+  flex: none;
   display: flex;
   align-items: flex-end;
+  height: 270px;
+  margin: -92px 0 0;
   padding: 0 24px 8px;
-  border-radius: var(--radius-4);
-  background-image:
-    linear-gradient(transparent 40%, rgba(24, 21, 17, 0.95)), var(--room);
-  background-size: cover;
-  background-position: center;
+  position: relative;
+  isolation: isolate;
+}
+.life-head::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--room) center / cover;
+  mask-image:
+    linear-gradient(
+      90deg,
+      transparent,
+      var(--c-000) 14%,
+      var(--c-000) 90%,
+      transparent
+    ),
+    linear-gradient(180deg, var(--c-000) 55%, transparent);
+  mask-composite: intersect;
+}
+#sheet:has(.life-page) .sheet-head {
+  position: relative;
+  z-index: 2;
+}
+#sheet-body:has(.life-page) {
+  overflow: visible;
+}
+#sheet:has(.life-page) #sheet-tabs button:not(.on) {
+  background: rgba(24, 21, 17, 0.8);
 }
 .life-head h2 {
   margin: 0;
@@ -9205,35 +9256,28 @@ body.less-motion *::after {
 }
 .life-opening p {
   margin: 0 0 10px;
-  font: 400 var(--t-read)/1.55 var(--ui);
+  font: 400 var(--t-read)/1.55 var(--speech);
 }
 .life-rows {
-  flex: 1 1 auto;
+  flex: 0 1 auto;
   min-height: 0;
   overflow-y: auto;
   scrollbar-width: thin;
   padding: 0 24px;
 }
-.life-rows .dotrows {
-  columns: 2;
-  column-gap: 40px;
-}
-.life-rows .dotlabel {
-  white-space: nowrap;
-}
-.life-rows .dotrow {
-  break-inside: avoid;
+.life-row {
   display: flex;
-  align-items: baseline;
-  gap: 8px;
+  gap: 18px;
   font-size: var(--t-read);
   line-height: 1.7;
 }
-.life-rows .dotleader {
-  flex: 1;
+.life-row b {
+  flex: none;
+  min-width: 56px;
+  color: var(--gold);
 }
 .life-empty {
-  flex: 1 1 auto;
+  flex: none;
   padding: 0 24px;
   font-size: var(--t-read);
 }
@@ -11426,4 +11470,296 @@ body.less-motion *::after {
   left: 0;
   bottom: 0;
   width: 250px;
+}
+
+/* ---- Asking a room for money: the evening's title, top left ---- */
+.money-room-title {
+  position: absolute;
+  top: var(--gutter);
+  left: var(--gutter);
+  display: flex;
+  flex-direction: column;
+  padding: 16px 26px;
+  font: 700 20px/1.3 var(--ui);
+  color: var(--cream);
+}
+.money-room-title span {
+  font-size: var(--t-ui);
+  color: var(--gold);
+}
+.money-room-acts {
+  position: absolute;
+  right: var(--gutter);
+  bottom: var(--gutter);
+  padding: 12px 18px;
+}
+#game:has(#talk:not([hidden])) .money-room-acts,
+#game.sheet-open .money-room-acts,
+#game:has(#front:not([hidden])) .money-room-acts {
+  display: none;
+}
+/* A talk has its own card up there, and an open page covers the room. */
+#game:has(#talk:not([hidden])) .money-room-title,
+#game.sheet-open .money-room-title,
+#game:has(#front:not([hidden])) .money-room-title {
+  display: none;
+}
+
+#talk-strip .busts-name,
+#talk-strip .busts-role {
+  max-width: 248px;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+/* Your office, as drawn: a band for each thing that waits (what it is at the dark end, who and why,
+   your answers), and the four tabs along the bottom. */
+#sheet-body:has(.office-board) {
+  max-width: none;
+}
+.yo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 1252px;
+  max-width: 100%;
+  /* The drawing's panel holds one height, however few things wait. */
+  height: 556px;
+  max-height: calc(var(--vh) - 232px);
+  min-height: 0;
+  font-family: var(--ui);
+}
+.yo .yo-board {
+  width: 100%;
+}
+.yo-list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+  overflow-y: auto;
+}
+.yo-band {
+  display: grid;
+  flex: none;
+  grid-template-columns: 206px minmax(0, 1fr) auto;
+  min-height: 124px;
+  border-radius: 4px;
+  background: linear-gradient(
+    90deg,
+    rgba(9, 7, 5, 0.5) 0 206px,
+    rgba(222, 200, 154, 0.085) 206px 100%
+  );
+}
+.yo-what {
+  padding: 18px 12px 12px 18px;
+}
+.yo-label {
+  font: 600 21px/26px var(--ui);
+  color: var(--cream);
+}
+.yo-by {
+  margin-top: 3px;
+  font: 500 18px/22px var(--ui);
+  color: var(--gold);
+}
+.yo-middle {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  min-width: 0;
+  padding: 8px 8px 8px 22px;
+}
+.yo-answers {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 16px 16px 8px;
+}
+#sheet-body .yo .yo-bt {
+  width: 172px;
+  min-height: 40px;
+  margin: 0;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 3px;
+  background: rgba(214, 190, 140, 0.17);
+  color: #f4eddc;
+  font: 500 18px var(--ui);
+  letter-spacing: normal;
+  text-transform: none;
+}
+#sheet-body .yo .yo-bt[aria-pressed="true"] {
+  background: #a98a55;
+  color: #17120b;
+}
+.yo-bill {
+  flex: 1;
+  min-width: 0;
+}
+.yo-title {
+  font: 600 23px/28px var(--ui);
+  color: var(--cream);
+}
+.yo-line {
+  margin-top: 3px;
+  font: 400 19px/26px var(--ui);
+  color: #e2d7bf;
+}
+/* A bill keeps the drawing's column beside its vote. */
+.yo-sign .yo-bill,
+.yo-vote .yo-bill {
+  flex: 0 0 412px;
+}
+.yo-figures {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 150px;
+}
+.yo-figure-name {
+  font: 500 18px/22px var(--ui);
+  color: var(--gold);
+}
+.yo-figure {
+  margin-top: 3px;
+  font: 500 20px/25px var(--ui);
+  color: var(--cream);
+}
+.yo-side {
+  flex: none;
+}
+.yo-faces {
+  display: flex;
+}
+.yo-faces .yo-face {
+  width: 62px;
+  height: 66px;
+  margin-right: -10px;
+}
+.yo-face {
+  display: block;
+  flex: none;
+  width: 84px;
+  height: 90px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, #000 74%, transparent);
+}
+.yo-face .crop {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.yo-prisoner .yo-face {
+  width: 134px;
+  height: 144px;
+}
+.yo-person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  text-align: left;
+}
+.yo-person-words {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font: 400 19px/26px var(--ui);
+  color: #e2d7bf;
+}
+.yo-person-words b {
+  font: 500 20px/25px var(--ui);
+  color: var(--cream);
+}
+.yo-pager {
+  flex: 1;
+  min-width: 0;
+}
+#sheet-body .yo .yo-pick {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 6px;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  letter-spacing: normal;
+  text-transform: none;
+}
+#sheet-body .yo .yo-pick[aria-pressed="true"] {
+  background: rgba(220, 186, 128, 0.19);
+}
+.yo-chair .yo-middle {
+  grid-column: 2 / 4;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+.yo-hearing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px auto auto;
+  align-items: center;
+  gap: 10px;
+}
+.yo-hearing .yo-title,
+.yo-hearing .yo-line {
+  font-size: 19px;
+  line-height: 25px;
+}
+.yo-hearing .yo-face {
+  width: 56px;
+  height: 58px;
+}
+.yo-committees {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 16px;
+}
+.yo-committees .yo-face {
+  width: 52px;
+  height: 54px;
+}
+.yo-tabs {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+#sheet-body .yo .yo-tabs button {
+  min-height: 38px;
+  margin: 0;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 3px;
+  background: rgba(214, 190, 140, 0.13);
+  color: #f4eddc;
+  font: 500 18px var(--ui);
+  letter-spacing: normal;
+  text-transform: none;
+}
+#sheet-body .yo .yo-tabs .yo-tab[aria-pressed="true"] {
+  background: #a98a55;
+  color: #17120b;
+}
+#sheet-body .yo .yo-tabs [data-act="write-a-bill"] {
+  margin-left: auto;
+}
+.yo-list-stops .setting {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+}
+.yo-list-stops .setting .tab-rail {
+  flex: none;
+  margin: 0;
+  padding: 0;
 }

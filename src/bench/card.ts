@@ -21,7 +21,11 @@ import {
 } from "../core2/kernel/dates";
 import { reachOn } from "../core2/modules/laws";
 import { coreAPI, personOrFillIn } from "../core2/state";
-import { currentCloseness, lastMetOnRow } from "../core2/closeness";
+import {
+  currentCloseness,
+  familyRelation,
+  lastMetOnRow,
+} from "../core2/closeness";
 import {
   familyFactsOf,
   livesElsewhere,
@@ -119,6 +123,13 @@ export function personCard(core: CoreState, personId: string) {
   const jobOrg = job ? core.organizations.get(job.organizationId) : undefined;
   const outsideWork = !!jobOrg && isOutsideMarket(jobOrg);
   const household = core.households.get(person.householdId);
+  // Family at home by either one's record; sharing the home alone is no tie.
+  const tieAtHome = (id: string) => {
+    const kin =
+      relationOf(id) ??
+      familyRelation(core, personId as PersonId, id as PersonId);
+    return kin === "household" ? null : kin;
+  };
   // Faces for the People map: each the figure a room here would draw.
   const place = scenePlace(core, personId).place;
   // The People screen's groups a tie falls in: family by kind, by a relation
@@ -193,7 +204,7 @@ export function personCard(core: CoreState, personId: string) {
         .map((id) => ({
           personId: id,
           name: name(id),
-          relation: relationWord(core, id, relationOf(id)),
+          relation: relationWord(core, id, tieAtHome(id)),
           groups: ["family"],
           alive: core.people.get(id)?.alive ?? true,
           face: faceOf(core, id, place),
@@ -947,6 +958,9 @@ function historyRows(lines: readonly HistoryLine[]) {
       const years = [line.date.slice(0, 4), ...(line.again ?? [])];
       return {
         date: line.date,
+        key: line.key,
+        named,
+        years,
         label,
         value: [named, ...years].filter(Boolean).join(", "),
         kind: line.key.split(".")[0]!,

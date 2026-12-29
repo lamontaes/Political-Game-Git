@@ -74,6 +74,7 @@ import { contestPositions } from "../../../src/core2/contest-positions";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import {
+  askDonorRoom,
   CAMPAIGNS_MODULE_ID,
   CAMPAIGN_STEPPED_UP_EVENT,
   endorsementsOf,
@@ -239,7 +240,7 @@ interface Race {
   readonly hallIds: readonly string[];
   /**
    * The donor meetings the player held: the day and the host each one added
-   * to the campaign's `donorMeetingHostIds` (`holdDonorMeeting`); the bench's
+   * to the campaign's `donorMeetingHostIds` (`openDonorMeeting`); the bench's
    * `campaignDay` returns no meeting.
    */
   readonly donorMeetings: readonly { date: string; hostId: string }[];
@@ -522,7 +523,7 @@ function playRace(
         out = campaignDay(core, me, { filingId: filing.id, kind });
       } catch (error) {
         // Only the donor meeting's host may refuse on the day (campaign-day.ts:
-        // the choice offered a host, `holdDonorMeeting` found no meeting to
+        // the choice offered a host, `openDonorMeeting` found no meeting to
         // hold); any other error is a defect and fails the draw.
         const message = error instanceof Error ? error.message : String(error);
         if (
@@ -539,6 +540,9 @@ function playRace(
       week.doors += out.doorsKnocked;
       week.reached += out.reached;
       week.raised += out.raisedMinor;
+      // The evening raises nothing until the candidate asks the room.
+      if (out.donorMeetingId)
+        week.raised += askDonorRoom(api, out.donorMeetingId).raisedMinor;
       if (kind === "event") week.events += 1;
       if (kind === "forum") week.forums += 1;
       if (kind === "donor-meeting") week.donorMeetings += 1;
@@ -754,7 +758,7 @@ function namedGifts(played: Race): {
  * contest (`donationAnswer`, `namedGifts`) with their public `campaign-gift`
  * records (`recordGift`), and a donor meeting the player held at a host who
  * is not running (a host the day added to the campaign's
- * `donorMeetingHostIds`, `holdDonorMeeting`), where one of the meeting's
+ * `donorMeetingHostIds`, `openDonorMeeting`), where one of the meeting's
  * donors gave: the `campaign-donor-meeting` record for that filing, day and
  * host names the donors, and that donor's gift and record are dated that day.
  * Missing when there is no such gift, when no donor meeting was held, when

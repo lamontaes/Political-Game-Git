@@ -23,6 +23,7 @@ import {
   reachablePeople,
   parsePlatform,
   type CauseRow,
+  donorMeetingToday,
 } from "../core2/modules/campaigns";
 import {
   campaignDayChoices,
@@ -970,9 +971,22 @@ export function outingScene(
                 core.people.get(met[0]!)?.alive
               ? drawing("Walkup-Landing")
               : backdropFor(core, place, minute, party ? met[0] : undefined);
+  const meeting = party ? donorMeetingToday(coreAPI(core), met[0]!) : null;
   return {
     place,
     backdrop,
+    // Whose house the evening is at (the page's title names them), and the
+    // meeting whose room is still to be asked.
+    ...(party
+      ? {
+          moneyRoom: {
+            hostName: core.people.get(met[0]!)!.givenName,
+            ...(meeting && meeting.step !== "asked"
+              ? { meetingId: meeting.id }
+              : {}),
+          },
+        }
+      : {}),
     ...peopleHere(
       core,
       backdrop.file,
@@ -1160,6 +1174,8 @@ export function campaignDay(
     gifts: result.giftIds.length,
     // A forum's town hall: the meetings engine's row, who came and what they asked.
     townHallId: result.townHall?.id ?? null,
+    // The donor meeting this day opened; its room is still to be asked.
+    donorMeetingId: result.donorMeeting?.id ?? null,
     interview: result.interview
       ? {
           id: result.interview.id,

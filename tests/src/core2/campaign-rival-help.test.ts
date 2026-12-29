@@ -67,7 +67,7 @@ import {
   endorsementsOf,
   enlistVolunteer,
   eveningReason,
-  holdDonorMeeting,
+  openDonorMeeting,
   hostCircle,
   askToManage,
   managerReason,
@@ -259,7 +259,7 @@ const offerScore = (
   person: Readonly<PersonState>,
 ) => withVolunteerLean(core, person, offerReason(api, campaign, person));
 
-/** The trait decisions that settle an evening's reasons: coming to a candidate's event (`whoComes`), and lending one's home for their donor meeting (`holdDonorMeeting`). */
+/** The trait decisions that settle an evening's reasons: coming to a candidate's event (`whoComes`), and lending one's home for their donor meeting (`openDonorMeeting`). */
 const ATTEND = {
   id: "parties.attend",
   yes: "attend",
@@ -696,7 +696,7 @@ describe("a candidate never helps a rival in their own race", () => {
         `${where}: ${fa.id}'s donor-meeting host, chosen while ${b.id} was not running, once ${b.id} filed ${fb.id}`,
       ).not.toBe(b.id);
       expect(
-        holdDonorMeeting(api, fa.id, b.id),
+        openDonorMeeting(api, fa.id, b.id),
         `${where}: ${b.id} (${fb.id}) holds ${fa.id}'s donor meeting`,
       ).toBeNull();
 

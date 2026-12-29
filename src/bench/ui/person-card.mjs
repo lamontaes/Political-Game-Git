@@ -25,6 +25,8 @@ import { stripSection, nameLink } from "./strips.mjs";
  * - `section`: a strip section headed `heading` (the name where none),
  *   holding a bust, then the name and line when a heading is given, then
  *   `more` and `actions` as a row of buttons (Play as).
+ * - `day`: the headshot on a calendar row, the name under it when `named`; a child, who
+ *   has no face, is the name alone.
  * - `head`: the head over the name, at the top of a column of what they say
  *   (Where I stand, the Money page's donors, with `figure` under the name); a
  *   button when `onOpen` is given. `crop` is the face part's shape ("head"
@@ -52,6 +54,7 @@ export function personCard(
     figure,
     crop,
     above,
+    named = false,
   } = {},
 ) {
   if (layout === "leader") return leaderCard(person, note);
@@ -61,6 +64,7 @@ export function personCard(
   if (layout === "kin") return kinCard(person);
   if (layout === "section")
     return sectionCard(person, { heading, actions, column });
+  if (layout === "day") return dayCard(person, named);
   if (layout === "head") return headCard(person, figure, crop);
   if (layout === "beside") return besideCard(person, figure);
   if (layout === "node") return nodeCard(person, column, above);
@@ -127,6 +131,19 @@ function leaderCard(person, note) {
       ...(note ? [el("p", { className: "intro", textContent: note })] : []),
     ),
   );
+}
+
+function dayCard(person, named) {
+  const card = makeButton(
+    { className: "day-person" },
+    ...(person.face ? [drawFace(person.face, { shape: "bust-small" })] : []),
+    ...(named || !person.face
+      ? [el("span", { className: "day-person-name", textContent: person.name })]
+      : []),
+  );
+  card.setAttribute("aria-label", person.fullName);
+  if (person.onOpen) card.addEventListener("click", person.onOpen);
+  return card;
 }
 
 function besideCard(person, figure) {

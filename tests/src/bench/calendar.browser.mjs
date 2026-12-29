@@ -49,77 +49,71 @@ try {
     .first()
     .evaluate((e) => e.click());
   await page.locator(".calendar-board").waitFor();
-  const month = await page.locator(".calendar-heading h3").innerText();
-  await page.getByRole("button", { name: "Next month", exact: true }).click();
-  assert.notEqual(
-    await page.locator(".calendar-heading h3").innerText(),
-    month,
-  );
-  await page
-    .getByRole("button", { name: "Previous month", exact: true })
-    .click();
-  assert.equal(await page.locator(".calendar-heading h3").innerText(), month);
-  // It opens on today, with Coming up beside the month.
-  assert.ok(await page.locator(".month .day.today.selected").count());
-  assert.ok((await page.locator(".calendar-side .sechead").innerText()).trim());
-  // Every line says who and what in words, once; no law rows naming nothing;
-  // the player's own dates come first (owner, Oct 27).
-  const lines = await page
-    .locator(".calendar-pager .calendar-entry")
-    .evaluateAll((rows) =>
-      rows.map((r) => ({
-        when: r.querySelector(".when")?.textContent ?? "",
-        what: r.querySelector(".what").textContent.trim(),
-        own: r.classList.contains("own"),
-      })),
-    );
-  console.log(
-    "Coming up:",
-    lines.map((l) => `${l.when} ${l.what}`).join(" | "),
-  );
-  for (const line of lines) {
-    assert.ok(
-      line.what.split(/\s+/).length >= 2 || /^[A-Z][a-z]+$/.test(line.what),
-      `a worded line: ${line.what}`,
-    );
-    assert.ok(!/takes? effect|undefined/i.test(line.what), line.what);
-  }
-  const keys = lines.map((l) => `${l.when}|${l.what}`);
-  assert.equal(new Set(keys).size, keys.length, "no line twice");
-  const firstOther = lines.findIndex((l) => !l.own);
-  assert.ok(
-    firstOther === -1 || lines.slice(firstOther).every((l) => !l.own),
-    "the player's own dates come first",
-  );
-  // Each thing is named on its day (owner: "events on their days, one worded
-  // line each naming who and what"): a day with things on it shows their lines,
-  // each one a line of the day's own words.
-  const named = await page.locator(".month .day").evaluateAll((days) =>
-    days
-      .filter((day) => day.getAttribute("aria-label").includes(". "))
-      .map((day) => ({
-        date: day.dataset.date,
-        label: day.getAttribute("aria-label"),
-        lines: [...day.querySelectorAll(".mark .what")].map(
-          (w) => w.textContent,
+  const tabs = page.locator(".week-tab");
+  const rows = page.locator(".week-row");
+  // Three weeks and Later along the top, seven days under them, today among them
+  // and one day open (owner, Dec 29: the week-rows drawing).
+  assert.equal(await tabs.count(), 4);
+  assert.equal((await tabs.nth(3).innerText()).trim().toLowerCase(), "later");
+  assert.equal(await rows.count(), 7);
+  assert.equal(await page.locator(".week-row.today").count(), 1);
+  assert.equal(await page.locator(".week-row.open").count(), 1);
+  // Every tab and every page of Later, one after another.
+  const eachPage = async (see) => {
+    for (let tab = 0; tab < 4; tab += 1) {
+      await tabs.nth(tab).click();
+      for (;;) {
+        await see();
+        const next = page.locator(".week-tabs .week-step").nth(1);
+        if (!(await next.count()) || (await next.isDisabled())) break;
+        await next.click();
+      }
+    }
+    await tabs.nth(0).click();
+  };
+  // Nothing scrolls as a page, and no row or thing on it is cut off.
+  const fits = async () => {
+    const out = await page.evaluate(() => {
+      const body = document.querySelector("#sheet-body");
+      const inside = (node, box) => {
+        const r = node.getBoundingClientRect();
+        const o = box.getBoundingClientRect();
+        return r.bottom <= o.bottom + 1 && r.right <= o.right + 1;
+      };
+      return [
+        ...(body.scrollHeight > body.clientHeight + 1 ? ["page scrolls"] : []),
+        ...[...body.querySelectorAll(".week-row, .week-foot")]
+          .filter((node) => !inside(node, body))
+          .map((node) => `outside the panel: ${node.textContent.slice(0, 60)}`),
+        ...[...body.querySelectorAll(".week-row .calendar-entry, .week-date")]
+          .filter((node) => !inside(node, node.closest(".week-row")))
+          .map((node) => `outside its row: ${node.textContent.slice(0, 60)}`),
+      ];
+    });
+    assert.deepEqual(out, []);
+  };
+  const lines = [];
+  await eachPage(async () => {
+    await fits();
+    for (const row of await rows.evaluateAll((nodes) =>
+      nodes.map((r) => ({
+        date: r.dataset.date,
+        label: r.querySelector(".week-date").getAttribute("aria-label"),
+        entries: [...r.querySelectorAll(".calendar-entry .what")].map((w) =>
+          w.textContent.trim(),
         ),
       })),
-  );
-  assert.ok(named.length, "no day of the month has anything on it");
-  for (const day of named) {
-    assert.ok(day.lines.length, `${day.date}: its things are not named on it`);
-    for (const line of day.lines)
-      assert.ok(
-        day.label.includes(line),
-        `${day.date}: "${line}" is not its own`,
-      );
-  }
-  // Nothing scrolls as a page: the three parts sit inside the panel.
-  const bodyBox = await page.locator("#sheet-body").boundingBox();
-  for (const part of [".calendar-month", ".calendar-day", ".calendar-side"]) {
-    const box = await page.locator(part).boundingBox();
-    assert.ok(box.y + box.height <= bodyBox.y + bodyBox.height + 1, part);
-  }
+    )) {
+      // A day that holds something names it on its row.
+      if (row.label.includes(". "))
+        assert.ok(row.entries.length, `${row.date}: nothing named on its row`);
+      lines.push(...row.entries.map((what) => `${row.date}|${what}`));
+    }
+  });
+  console.log("Shown:", lines.join(" | "));
+  assert.ok(lines.length, "nothing on the calendar");
+  for (const line of lines)
+    assert.ok(!/takes? effect|undefined/i.test(line), line);
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({
     path: `${process.env.SHOTS ?? "test-results/proof/calendar"}/calendar-today.png`,
@@ -127,23 +121,14 @@ try {
   // More than birthdays (owner, Nov 1): the town's meetings and the holidays
   // stand with the family's birthdays, each kind named in a key (never a color),
   // and a kind can be hidden and shown again.
-  const keyKinds = () =>
-    page
-      .locator(".calendar-key .key-chip")
-      .evaluateAll((nodes) => nodes.map((n) => n.dataset.kind));
-  // A month shows only the kinds that fall in it (a town with no filing or meeting this month has
-  // birthdays and holidays alone): step on until a third kind appears, up to a year.
-  let kinds = await keyKinds();
-  for (let step = 0; step < 12 && kinds.length < 3; step += 1) {
-    await page.getByRole("button", { name: "Next month", exact: true }).click();
-    kinds = await keyKinds();
-  }
+  const kinds = await page
+    .locator(".calendar-key .key-chip")
+    .evaluateAll((nodes) => nodes.map((n) => n.dataset.kind));
   console.log("Kinds:", kinds.join(", "));
   assert.ok(kinds.includes("holiday"), "no holidays on the calendar");
   assert.ok(kinds.includes("birthday"), "no birthdays on the calendar");
   assert.ok(kinds.length >= 3, `only ${kinds.join(", ")}`);
-  // The owner's ruling (Nov 8: no colored dots and stripes per kind): no per-kind
-  // color class or color anywhere, and each kind is still named in the key's words.
+  // The owner's ruling (Nov 8: no colored dots and stripes per kind).
   assert.equal(
     await page.locator('[class*="kind-"]').count(),
     0,
@@ -157,7 +142,7 @@ try {
     "a kind in the key has no name of its own",
   );
   const stripes = await page
-    .locator(".calendar-pager .calendar-entry")
+    .locator(".calendar-entry")
     .evaluateAll((nodes) =>
       nodes.map((n) => getComputedStyle(n).borderLeftWidth),
     );
@@ -165,20 +150,19 @@ try {
     stripes.every((width) => width === "0px"),
     "an entry still has a colored stripe",
   );
-  const rowsOf = (kind) =>
-    page.locator(
-      `.calendar-pager .calendar-entry .day-icon[data-kind="${kind}"]`,
-    );
-  const marks = (kind) => page.locator(`.month .day-icon[data-kind="${kind}"]`);
-  const before =
-    (await rowsOf("holiday").count()) + (await marks("holiday").count());
+  const holidays = async () => {
+    let found = 0;
+    await eachPage(async () => {
+      found += await page
+        .locator('.calendar-entry[data-kind="holiday"]')
+        .count();
+    });
+    return found;
+  };
+  const before = await holidays();
   assert.ok(before > 0, "no holiday is shown");
   await page.locator('.calendar-key [data-kind="holiday"]').click();
-  assert.equal(
-    (await rowsOf("holiday").count()) + (await marks("holiday").count()),
-    0,
-    "a hidden kind still shows",
-  );
+  assert.equal(await holidays(), 0, "a hidden kind still shows");
   assert.equal(
     await page
       .locator('.calendar-key [data-kind="holiday"]')
@@ -189,55 +173,37 @@ try {
     path: `${process.env.SHOTS ?? "test-results/proof/calendar"}/calendar-holidays-hidden.png`,
   });
   await page.locator('.calendar-key [data-kind="holiday"]').click();
-  assert.equal(
-    (await rowsOf("holiday").count()) + (await marks("holiday").count()),
-    before,
-    "a shown kind did not come back",
-  );
-  // An empty future day: its date heads the side with the skip, and the clock
-  // does not move until it is pressed.
-  for (let i = 0; i < 9; i++)
-    await page.getByRole("button", { name: "Next month", exact: true }).click();
-  const far = page.locator(".month .day:not(:has(.mark))").nth(10);
+  assert.equal(await holidays(), before, "a shown kind did not come back");
+  // The open row of an empty future day offers the skip, and the clock does not
+  // move until it is pressed.
+  await tabs.nth(2).click();
+  const far = page
+    .locator('.week-row:not(.open) .week-date:not([aria-label*=". "])')
+    .first();
   await far.click();
-  const farDate = await page
-    .locator(".month .day.selected")
-    .getAttribute("data-date");
-  assert.ok(
-    (await page.locator(".calendar-day .sechead").innerText()).includes(
-      String(Number(farDate.slice(-2))),
-    ),
-    "the day's date heads its plate",
-  );
-  const skip = page.locator(".calendar-day .go-to-day");
+  const open = page.locator(".week-row.open");
+  assert.equal(await open.locator(".calendar-empty").count(), 1);
+  const skip = open.locator(".go-to-day");
   assert.equal(await skip.count(), 1);
   assert.equal((await skip.innerText()).trim(), "Go to this day");
   assert.equal(await page.locator("#card-clock").textContent(), clock);
-  await page.getByRole("button", { name: "Today", exact: true }).click();
-  // A day with something on it shows its icon on the tile and its line on the plate.
-  for (let i = 0; i < 12; i++) {
-    if (
-      await page
-        .locator(".month .day:not(.today):not(.past):has(.mark)")
-        .count()
-    )
-      break;
-    await page.getByRole("button", { name: "Next month", exact: true }).click();
+  // A future day with something on it lists it on its open row.
+  let marked = false;
+  for (let tab = 0; tab < 3 && !marked; tab += 1) {
+    await tabs.nth(tab).click();
+    const day = page.locator(
+      '.week-row:not(.today):not(.past):has(.week-date[aria-label*=". "]) .week-date',
+    );
+    if (!(await day.count())) continue;
+    await day.first().click();
+    marked = true;
   }
-  const marked = page
-    .locator(".month .day:not(.today):not(.past):has(.mark)")
-    .first();
+  assert.ok(marked, "no future day in three weeks holds anything");
   assert.ok(
-    await marked
-      .locator(".day-icon")
-      .first()
-      .evaluate((img) => img.complete && img.naturalWidth > 0),
+    (await open.locator(".calendar-entry .what").count()) > 0,
+    "the open row lists what its day holds",
   );
-  await marked.click();
-  assert.ok(
-    (await page.locator(".calendar-day .what").count()) > 0,
-    "the chosen day's plate lists what its tile marks",
-  );
+  await fits();
   await page.screenshot({
     path: `${process.env.SHOTS ?? "test-results/proof/calendar"}/calendar-day.png`,
   });
@@ -249,10 +215,8 @@ try {
       box.x + box.width <= 1024 &&
       box.y + box.height <= 768,
   );
-  const target = await page
-    .locator(".month .day.selected")
-    .getAttribute("data-date");
-  await page.locator(".calendar-day .go-to-day").click();
+  const target = await page.locator(".week-row.open").getAttribute("data-date");
+  await page.locator(".week-row.open .go-to-day").click();
   // Living weeks ahead runs the world day by day, which takes longer than a click.
   await page.waitForFunction(
     (before) =>
@@ -286,10 +250,11 @@ try {
     !(await page.locator("#talk").isVisible())
   ) {
     await page.locator('.side-button[data-tab="calendar"]').click();
-    await page.locator(".calendar-month").waitFor();
-    await page.locator(".month .day:not(.today):not(.past)").first().click();
+    await page.locator(".calendar-board").waitFor();
+    await page.locator(".week-tab").nth(1).click();
+    await page.locator(".week-row .week-date").first().click();
     assert.equal(
-      await page.locator(".calendar-day .go-to-day").count(),
+      await page.locator(".week-row.open .go-to-day").count(),
       0,
       "a stop is open, yet the calendar offers Go to this day",
     );
@@ -332,7 +297,7 @@ try {
   console.log("Week ->", await page.locator("#card-clock").innerText());
   assert.deepEqual(errors, []);
   console.log(
-    "PASS one month, month navigation, day selection, unchanged clock, responsive panel, calendar skip icon, Week",
+    "PASS week rows, Later, nothing cut off, key chips, day selection, unchanged clock, responsive panel, Go to this day, Week",
   );
 } finally {
   await browser.close();

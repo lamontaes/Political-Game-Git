@@ -40,6 +40,7 @@ export function savesScreen({ lives, labels, onNew }) {
       el("div", { className: "save-words" }, who, role, where, when, acts),
     );
     node.dataset.testid = "saved-life";
+    node.style.setProperty("--face", `${column}px`);
     if (life.picture)
       node.prepend(
         el("div", {

@@ -6,7 +6,8 @@ import { budgetView, setPriority } from "../budget";
 import { lawChanges } from "../changes";
 import { lawDid } from "../law-did";
 import { economyView, worldPanels } from "../economy";
-import { calendarItems, filingNotices } from "../calendar";
+import { filingNotices } from "../calendar";
+import { calendarWeek } from "../calendar-week";
 import {
   politicsStates,
   stateLegislators,
@@ -107,10 +108,7 @@ export const governmentRoutes: readonly Route[] = [
     match: ({ request, url }) =>
       request.method === "GET" && url.pathname === "/api/calendar",
     run: async ({ url, send }) => {
-      send(200, {
-        date: requireCore().date,
-        items: calendarItems(requireCore(), url.searchParams.get("id") ?? ""),
-      });
+      send(200, calendarWeek(requireCore(), url.searchParams.get("id") ?? ""));
       return;
     },
   },

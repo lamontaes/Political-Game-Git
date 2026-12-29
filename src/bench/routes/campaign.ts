@@ -1,8 +1,21 @@
 import { handedIn } from "../filing-night";
+import {
+  askDonorRoom,
+  campaignFor,
+  donorMeetingFor,
+} from "../../core2/modules/campaigns";
+import { coreAPI } from "../../core2/state";
+import { fullName } from "../../english/said-as";
 import { keepVoice } from "../../director/speaker-voice";
 import { afterSpeech, atSquare, writtenFirstSpeech } from "../square-reaction";
 // The campaign screen's routes of the play server, moved from handler.ts by scripts/screens/split-routes.mjs.
-import { answerCall, lastCall, callSittingSoFar } from "../donor-call";
+import {
+  answerCall,
+  lastCall,
+  callSittingSoFar,
+  nextCall,
+  noteDecline,
+} from "../donor-call";
 import {
   campaignView,
   outingScene,
@@ -311,6 +324,13 @@ export const campaignRoutes: readonly Route[] = [
       const oneCall =
         url.searchParams.get("kind") === "raise-money" &&
         url.searchParams.get("oneCall") === "1";
+      const expected = oneCall ? url.searchParams.get("callIndex") : null;
+      const callFiling = url.searchParams.get("filingId") ?? "";
+      if (
+        expected !== null &&
+        expected !== String(nextCall(requireCore(), callFiling))
+      )
+        return send(409, { stale: true });
       if (
         oneCall &&
         (!hours ||
@@ -374,6 +394,8 @@ export const campaignRoutes: readonly Route[] = [
       // now, while the player is out with them.
       const id = state.player.personId as PersonId;
       if (day.kind === "canvass") state.director?.stageDoors(requireCore(), id);
+      if (expected !== null && day.calls.length === 1)
+        noteDecline(requireCore(), callFiling, Number(expected));
       const dialogue =
         oneCall && day.calls.length
           ? lastCall(requireCore(), url.searchParams.get("filingId")!)
@@ -419,6 +441,34 @@ export const campaignRoutes: readonly Route[] = [
           : {}),
       });
       return;
+    },
+  },
+  // Ask the room for money: the player's own press, once a meeting.
+  {
+    match: ({ request, url }) =>
+      request.method === "POST" && url.pathname === "/api/campaign/ask-room",
+    run: async ({ url, send }) => {
+      if (!state.player?.personId) throw new Error("Choose a resident first.");
+      const core = requireCore();
+      const api = coreAPI(core);
+      const meeting = donorMeetingFor(
+        api,
+        url.searchParams.get("meetingId") ?? "",
+      );
+      if (
+        campaignFor(api, meeting.filingId).candidateId !== state.player.personId
+      )
+        throw new Error("That is not your evening.");
+      const asked = askDonorRoom(api, meeting.id);
+      send(200, {
+        raisedMinor: asked.raisedMinor,
+        gifts: asked.answers
+          .filter((answer) => answer.givenMinor > 0)
+          .map((answer) => ({
+            name: fullName(core.people.get(answer.personId)!),
+            givenMinor: answer.givenMinor,
+          })),
+      });
     },
   },
   {

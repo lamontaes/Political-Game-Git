@@ -13,6 +13,7 @@ import {
   mountTalkKeys,
   mountSpeakers,
 } from "./ui/talk-box.mjs";
+import { drawMoneyRoom } from "./ui/money-room.mjs";
 import { showToast, hideToast } from "./ui/toast.mjs";
 import { noteLines } from "./ui/office-note.mjs";
 import { followBuild } from "./ui/loading-lines.mjs";
@@ -293,6 +294,10 @@ const screenContext = {
   get me() {
     return me;
   },
+  set budgetGovernment(id) {
+    budgetGovernment = id;
+    budgetLine = undefined;
+  },
   get officeParts() {
     return officeParts;
   },
@@ -506,6 +511,13 @@ function drawHere(scene, onClick) {
         ]
       : []),
   );
+  drawMoneyRoom(scene?.moneyRoom, {
+    labels: controls.moneyRoom,
+    when: $("card-clock").innerText,
+    money: moneyWords,
+    ask: (meetingId) =>
+      post(`/api/campaign/ask-room?${new URLSearchParams({ meetingId })}`),
+  });
   drawTalkStrip();
 }
 /**
@@ -2876,6 +2888,23 @@ function phoneScene({ filingId, ask, dial, once }) {
     },
     talk: (r, done) => {
       const d = r.dialogue;
+      if (
+        d.source === "H122" &&
+        d.givenMinor === 0 &&
+        !d.picks.length &&
+        d.opens.lines[0]?.at === 1116
+      ) {
+        exchange = undefined;
+        setWho(d.personId, d.name);
+        fillTalk({
+          lines: d.opens.lines.map((l) =>
+            talkLine({ kind: "speech", text: l.text }),
+          ),
+          replies: [],
+        });
+        onContinue = done;
+        return;
+      }
       showTurn(
         d,
         d.opens.lines.map((l) => l.text),
@@ -3887,13 +3916,22 @@ async function ownHistory() {
   );
   return card.history ?? [];
 }
+/** A record's words without its year: what happened, and who or where by name. */
+function lifeSentence(line, labels) {
+  if (line.key === "school.stage" && line.named)
+    return labels.startedStage.replace("{stage}", line.named.toLowerCase());
+  if (!line.named) return line.label;
+  const joiner = /\b(in|to|at|with|of)$/i.test(line.label) ? " " : ", ";
+  // A length of time follows the comma as words, not as a name.
+  const named =
+    line.key === "work.out-for" ? line.named.toLowerCase() : line.named;
+  return `${line.label}${joiner}${named}`;
+}
 /** The Journal's written opening for the player, or null where there is none to show. */
 async function journalOpening() {
   const response = await fetch(
     `/api/journal/opening?id=${encodeURIComponent(me.id)}`,
   );
-  // STOPGAP: take this line out when the Journal opening's route is joined.
-  if (response.status === 404) return null;
   const value = await response.json();
   if (!response.ok) throw new Error(value.error);
   return value.opening;
@@ -3903,7 +3941,12 @@ function kinOfMine() {
   return (me.card.home?.members ?? []).map((member) => ({
     name: member.name,
     face: member.face,
-    line: member.relation,
+    line: member.relation
+      ? controls.who.myRelation.replace(
+          "{relation}",
+          member.relation.toLowerCase(),
+        )
+      : controls.who.myHousemate,
     onOpen: () => {
       closeSheet();
       showPerson(member);
@@ -4249,12 +4292,19 @@ const sheets = {
   },
   // My life: your own dated records, the same rows a person's card shows, by stretch of life.
   async history() {
-    const [lines, opening] = await Promise.all([
+    const [records, opening] = await Promise.all([
       ownHistory(),
       journalOpening(),
     ]);
     const labels = controls.who;
     const year = today().slice(0, 4);
+    const lines = [...records]
+      .sort((a, b) => a.date.localeCompare(b.date))
+      .map((line) => ({
+        ...line,
+        year: line.years.join(", "),
+        text: lifeSentence(line, labels),
+      }));
     const of = (...kinds) => lines.filter((line) => kinds.includes(line.kind));
     const picks = {
       all: lines,
@@ -4286,7 +4336,11 @@ const sheets = {
     });
   },
   async journal() {
-    return journalScreen(controls.journal);
+    const owner = me;
+    const { opening } = await post(
+      `/api/journal/opening?id=${encodeURIComponent(owner.id)}`,
+    );
+    return journalScreen(controls.journal, me === owner ? opening : null);
   },
   async handoff() {
     const people = [
@@ -4396,7 +4450,11 @@ const sheets = {
       controller: { signal },
       hidden,
     } = calendarLife;
-    const { date: recordDate, items } = await api(
+    const {
+      date: recordDate,
+      weekStart,
+      items,
+    } = await api(
       `/api/calendar?id=${encodeURIComponent(me.id)}`,
       "GET",
       signal,
@@ -4412,9 +4470,18 @@ const sheets = {
     return [
       calendarScreen({
         date,
+        weekStart,
         items,
         hidden,
-        labels: { ...labels, fileForIt: controls.localRaces.fileForIt },
+        labels: {
+          ...labels,
+          fileForIt: controls.localRaces.fileForIt,
+          more: controls.here.more,
+        },
+        onPerson: (cardId) => {
+          closeSheet();
+          showPerson({ personId: cardId });
+        },
         held: packet?.kind === "stop",
         onFile: ({ contestId, filedWith }) => openFiling(filedWith, contestId),
         onAdvance: (day) => {

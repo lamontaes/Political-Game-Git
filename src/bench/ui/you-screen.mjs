@@ -3,7 +3,7 @@
 import { el } from "./dom.mjs";
 import { makeButton } from "./button.mjs";
 import { personCard } from "./person-card.mjs";
-import { dotRows, lifeRows, perkList } from "./strips.mjs";
+import { dotRows, perkList } from "./strips.mjs";
 
 const part = (heading, ...body) =>
   el(
@@ -16,6 +16,29 @@ const part = (heading, ...body) =>
 /** Written prose as paragraphs; nothing where the game holds none. */
 const prose = (text) =>
   text ? text.split("\n\n").map((line) => el("p", { textContent: line })) : [];
+
+/** The life's records, the year first; dev mode's rows open their record. */
+const yearRows = (lines, onOpen) =>
+  lines.map((line) => {
+    const row = el(
+      "div",
+      { className: "life-row" },
+      el("b", { textContent: line.year }),
+      el("span", { textContent: line.text }),
+    );
+    row.dataset.record = line.recordId;
+    if (!onOpen) return row;
+    row.classList.add("pick");
+    row.tabIndex = 0;
+    row.setAttribute("role", "button");
+    row.addEventListener("click", () => onOpen(line.recordId));
+    row.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      onOpen(line.recordId);
+    });
+    return row;
+  });
 
 const cast = (people) =>
   el(
@@ -124,7 +147,7 @@ export function lifeScreen({
           ? el(
               "div",
               { className: "life-rows" },
-              lifeRows(current.lines, onOpen),
+              ...yearRows(current.lines, onOpen),
             )
           : el("p", { className: "life-empty", textContent: empty }),
         ...(trace ? [trace] : []),
