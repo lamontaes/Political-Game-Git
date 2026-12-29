@@ -1735,10 +1735,7 @@
   },
   "campaignBoard": {
     "title": "Campaign",
-    "groupMeet": "Meet people",
     "groupBuy": "Buy",
-    "groupWith": "With me",
-    "groupComing": "Coming up",
     "money": "The money",
     "raised": "Raised",
     "spent": "Spent",

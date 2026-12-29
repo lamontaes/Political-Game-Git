@@ -354,7 +354,7 @@ export async function campaignParts(ctx) {
               who.reached,
             ),
             figure: poll?.answers[who.candidateId],
-            onclick: who.you ? undefined : openCard(who.candidateId),
+            onclick: who.hasCard ? openCard(who.candidateId) : undefined,
           }),
         ),
         ...(poll
@@ -376,7 +376,7 @@ export async function campaignParts(ctx) {
           : []),
       ),
       campaignRow(
-        T.groupMeet,
+        T.groupOut,
         petition?.gatherTarget
           ? `${T.asking}: ${petition.asksAtDoors ? T.askingSignatures : T.askingVotes}`
           : ctx.controls.campaignResults.doors.replace("{n}", campaign.doors),
@@ -414,7 +414,7 @@ export async function campaignParts(ctx) {
       ...(team_.length || runningMate
         ? [
             campaignRow(
-              T.groupWith,
+              T.team,
               "",
               ...(team_.length
                 ? [
@@ -442,13 +442,14 @@ export async function campaignParts(ctx) {
       campaignRow(
         ctx.controls.whereIStand.title,
         "",
-        ...(stood.length
-          ? stood
-              .slice(0, STANDS_ON_BOARD)
-              .map(({ stand, position }) =>
-                line(standWords(ctx, stand, position)),
-              )
-          : [line(ctx.controls.whereIStand.none)]),
+        line(
+          stood.length
+            ? stood
+                .slice(0, STANDS_ON_BOARD)
+                .map(({ stand, position }) => standWords(ctx, stand, position))
+                .join(" · ")
+            : ctx.controls.whereIStand.none,
+        ),
         ...(stood.length > STANDS_ON_BOARD
           ? [
               line(
@@ -462,7 +463,7 @@ export async function campaignParts(ctx) {
         change,
       ),
       campaignRow(
-        T.groupComing,
+        ctx.controls.calendar.upcoming,
         "",
         el(
           "div",
@@ -470,8 +471,12 @@ export async function campaignParts(ctx) {
           // A person or an outlet that has asked and waits for an answer.
           ...(race.manager
             ? [
-                ctx.row(race.manager.name, T.manager),
-                buttonRow(
+                el(
+                  "div",
+                  { className: "campaign-ask" },
+                  el("span", {
+                    textContent: `${race.manager.name} · ${T.manager}`,
+                  }),
                   managerAnswer("agree", ctx.controls.debate.accept),
                   managerAnswer("decline", ctx.controls.debate.decline),
                 ),

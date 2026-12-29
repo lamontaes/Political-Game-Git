@@ -84,7 +84,7 @@ try {
     .getByRole("button", { name: "Campaign", exact: true })
     .click();
   await page.locator(".campaign-board").first().waitFor();
-  const links = page.locator(".campaign-board .intro .nm");
+  const links = page.locator(".campaign-board button.campaign-person");
   assert.ok(
     await links.count(),
     "no candidate's name on the board opens a card",

@@ -5197,8 +5197,8 @@ body:not(.dev) .dev-only {
 }
 .campaign-face {
   flex: 0 0 auto;
-  width: 46px;
-  height: 46px;
+  width: 40px;
+  height: 40px;
 }
 .campaign-person-words {
   display: flex;
@@ -5214,12 +5214,33 @@ body:not(.dev) .dev-only {
   font: 400 var(--t-label) / 1.2 var(--ui);
   color: var(--muted);
 }
+#sheet-body .campaign-board .campaign-row-body > .campaign-person {
+  flex: 1 1 9em;
+  min-width: 0;
+  max-width: 14em;
+  gap: 4px;
+  padding: 2px 4px;
+}
+.campaign-ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+#sheet-body .campaign-ask button {
+  margin: 0;
+  padding-block: 1px;
+}
 .campaign-team {
   width: 100%;
 }
-.campaign-coming,
+.campaign-coming {
+  flex: 1.6 1 320px;
+  min-width: 0;
+  align-self: start;
+}
 .campaign-did {
-  flex: 1 1 320px;
+  flex: 1 1 280px;
   min-width: 0;
   align-self: start;
 }
@@ -5243,6 +5264,11 @@ body:not(.dev) .dev-only {
   }
   .campaign-row-body {
     column-gap: 4px;
+  }
+  #sheet-body .campaign-board .campaign-row-body > .act-button {
+    flex: 1 1 0;
+    min-width: 0;
+    white-space: normal;
   }
 }
 .campaign-did h4 {
