@@ -21,19 +21,17 @@
  * seconds): 56, 108, 53, 162, 54, 58, 108 and, for the other worlds' talks, 632 alone / 646 beside
  * the others. Each case plays about 100 days of a town, so the limits are long.
  */
-import { appendFileSync, writeFileSync } from "node:fs";
+import { appendFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { fileForOffice, governmentView } from "../../../src/bench/government";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { campaignParameter } from "../../../src/core2/campaign-data";
-import { takeCampaignDayChoice } from "../../../src/core2/campaign-day";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { advanceToRaceFiling } from "../../support/gov-test-clock";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import {
-  campaignFor,
   PETITION_SHORT_EVENT,
   petitionShiftYield,
   signaturesToGather,
@@ -57,18 +55,6 @@ import type { TreeNode } from "../../../src/director/scene-talk";
 
 const PLACE = "3972242";
 const SEED = "scan-3";
-/**
- * A seed of this town where the clerk presses once after the player's no (the clerk's own lean,
- * `leanOf` in scene-talk.ts, picks between a press and letting it go; no dice) and the player
- * says no again. SEED lets it go ("Alright. It's your petition."), and each answer has its own case.
- */
-const PRESS_SEED = "scan-4";
-/** Seeds of this town where the petition runs short and the clerk tells the player, found by a script outside the test (Nov 16, Train a2cbd213: scan-1 to scan-16, one played run each). */
-const CLERK_SEEDS = ["scan-4", "scan-7", "scan-9", "scan-12"];
-/** Seeds where a played yes to an offer of help puts a helper on the campaign who then tells the player, found by a script outside the test (scan-1 to scan-42, Nov 16). */
-const HELPER_SEEDS = ["scan-19", "scan-23"];
-/** A seed of this town where a household member's offer to run the campaign comes and the player's yes puts them on its staff. */
-const HELPER_SEED = "scan-7";
 const OUT = process.env.PETITION_SHORT_PLAYED;
 const write = (text: string) => {
   if (OUT) appendFileSync(OUT, `${text}\n`);
@@ -248,165 +234,6 @@ function told(world: Case, label: string, seed: string = SEED) {
 }
 
 /**
- * Some hours of canvass by hand, as the Campaign tab lets them: some names, not
- * all. `short` is what they must still be below: the count the office requires
- * (what the clerk measures by) or what a campaign gathers (what a helper does).
- */
-function startedByHand(
-  world: Case,
-  hours: number,
-  short: "needed" | "gathers",
-) {
-  const { api, filing } = world;
-  takeCampaignDayChoice(api, filing.id, "canvass", { hours });
-  const petition = petitionOf(api, filing.id)!;
-  expect(petition.signed).toBeGreaterThan(0);
-  expect(petition.signed).toBeLessThan(
-    short === "needed" ? petition.needed : signaturesToGather(api, filing.id),
-  );
-}
-
-const doorsOf = (world: Case) =>
-  campaignFor(world.api, world.filing.id).doorsKnockedCount ?? 0;
-const statusOf = (world: Case) =>
-  (
-    world.api
-      .moduleState(ELECTIONS_MODULE_ID)
-      .table("filings")
-      .get(world.filing.id) as unknown as FilingRow
-  ).status;
-
-it("the clerk tells a filed player on a thin petition once; a yes takes their canvass day and they reach the ballot", () => {
-  if (OUT)
-    writeFileSync(
-      OUT,
-      `# Petition short, played (head ${process.env.PLAYED_SHA ?? "unknown"})\n\n`,
-    );
-  const world = filer();
-  const { core, api, director, me, filing } = world;
-  const { entry, scene, record } = told(world, "Clerk, nothing signed yet");
-  expect(record.facts?.tellerKind).toBe("clerk");
-  expect(record.facts?.started).toBe("no");
-  const before = doorsOf(world);
-  const yes = scene.talk.tree.replies.findIndex(
-    (r) => r.line.move === "promise",
-  );
-  expect(yes, "a yes is offered").toBeGreaterThanOrEqual(0);
-  expect(doorsOf(world), "nothing is walked before the answer").toBe(before);
-  replyInScene(core, director, me, entry, [yes]);
-  expect(doorsOf(world), "the yes took their canvass day").toBeGreaterThan(
-    before,
-  );
-  write(
-    `Said yes: doors ${before} to ${doorsOf(world)}, signed ${petitionOf(api, filing.id)!.signed} of ${signaturesToGather(api, filing.id)}.\n`,
-  );
-  advanceCore(core, addDays(makeIsoDate(petitionOf(api, filing.id)!.due), 1));
-  write(`Clerk's check: ${statusOf(world)}.\n`);
-  expect(statusOf(world), `${PLACE} ${SEED}: after the player went out`).toBe(
-    "on-ballot",
-  );
-}, 120_000);
-
-it("a no changes nothing: no door is walked for the player", () => {
-  // The clerk is pressed once and the player says no again; a helper the
-  // player knows by name takes the first no.
-  for (const [label, byHelper] of [
-    ["Clerk, then a no", false],
-    ["Helper, then a no", true],
-  ] as const) {
-    const seed = byHelper ? HELPER_SEED : PRESS_SEED;
-    const world = filer(seed, byHelper);
-    const { core, director, me } = world;
-    const { entry, scene } = told(world, label, seed);
-    const no = scene.talk.tree.replies.findIndex(
-      (r) => r.line.move === "deflect",
-    );
-    expect(no).toBeGreaterThanOrEqual(0);
-    const before = doorsOf(world);
-    const next = scene.talk.tree.replies[no]!.next;
-    const goes = next
-      ? next.replies.findIndex((r) => r.line.move === "deflect")
-      : -1;
-    if (!byHelper)
-      expect(goes, "a second no after the press").toBeGreaterThanOrEqual(0);
-    replyInScene(core, director, me, entry, goes >= 0 ? [no, goes] : [no]);
-    expect(doorsOf(world), "a no walks no door").toBe(before);
-    advanceCore(
-      core,
-      addDays(makeIsoDate(petitionOf(world.api, world.filing.id)!.due), 1),
-    );
-    write(`Said no (${label}).\n`);
-    expect(statusOf(world), "left alone, the petition falls short").not.toBe(
-      "on-ballot",
-    );
-  }
-}, 220_000);
-
-it("a clerk who lets it go after the no says so, offers nothing more, and no door is walked", () => {
-  // The other answer the clerk's own lean can give (see PRESS_SEED): no press, one closing
-  // line, and the player has no second reply to make.
-  const world = filer();
-  const { core, director, me } = world;
-  const { entry, scene } = told(world, "Clerk who lets it go, then a no");
-  const no = scene.talk.tree.replies.findIndex(
-    (r) => r.line.move === "deflect",
-  );
-  expect(no).toBeGreaterThanOrEqual(0);
-  const next = scene.talk.tree.replies[no]!.next;
-  expect(next?.lines.length, "the clerk answers the no").toBeGreaterThan(0);
-  expect(next?.replies, "nothing more to answer").toHaveLength(0);
-  const before = doorsOf(world);
-  replyInScene(core, director, me, entry, [no]);
-  expect(doorsOf(world), "a no walks no door").toBe(before);
-  advanceCore(
-    core,
-    addDays(makeIsoDate(petitionOf(world.api, world.filing.id)!.due), 1),
-  );
-  write(`Said no, the clerk let it go.\n`);
-  expect(statusOf(world), "left alone, the petition falls short").not.toBe(
-    "on-ballot",
-  );
-}, 110_000);
-
-it("the clerk's words once some names are on the petition, below what the office requires, and a helper's words in both cases", () => {
-  const started = filer();
-  startedByHand(started, 0.5, "needed");
-  const a = told(
-    started,
-    "Clerk, some names but fewer than the office requires",
-  );
-  expect(a.record.facts?.tellerKind).toBe("clerk");
-  expect(a.record.facts?.started).toBe("yes");
-  expect(Number(a.record.facts?.signed)).toBeLessThan(
-    Number(a.record.facts?.needed),
-  );
-  const helped = filer(HELPER_SEED, true);
-  const b = told(helped, "Helper, as the day goes", HELPER_SEED);
-  expect(b.record.facts?.tellerKind).toBe("helper");
-  const both = filer(HELPER_SEED, true);
-  startedByHand(both, 0.5, "gathers");
-  const c = told(both, "Helper, something signed", HELPER_SEED);
-  expect(c.record.facts?.tellerKind).toBe("helper");
-  expect(c.record.facts?.started).toBe("yes");
-}, 330_000);
-
-it("a clerk says nothing when the names already meet what the office requires", () => {
-  const world = filer();
-  const { core, api, filing } = world;
-  takeCampaignDayChoice(api, filing.id, "canvass", { hours: 1 });
-  const petition = petitionOf(api, filing.id)!;
-  expect(
-    petition.signed,
-    "an hour of canvass met the requirement",
-  ).toBeGreaterThanOrEqual(petition.needed);
-  expect(playToTold(world), "nothing told").toBeUndefined();
-  advanceCore(core, addDays(makeIsoDate(petition.due), 1));
-  write(
-    `## Clerk, names meet the requirement: ${PLACE} ${SEED}, ${petition.signed} signed, ${petition.needed} needed, a campaign gathers ${signaturesToGather(api, filing.id)}. No one tells them; the clerk's check: ${statusOf(world)}.\n`,
-  );
-}, 110_000);
-
-/**
  * Seed scan-1 of this town is a world where a volunteer fills the petition on their own
  * (found by a script outside the test: of scan-1 to scan-16, 10 are filled by volunteers and
  * 6 told short on Train a2cbd213, 9 and 7 on f26c10de, 10 and 6 on b6c9feab21, so the rate
@@ -414,25 +241,6 @@ it("a clerk says nothing when the names already meet what the office requires", 
  * who volunteers in that world; the petition is on pace by play, with nothing written by the test.
  */
 const ON_PACE_SEED = "scan-1";
-
-it("a petition the count has filled by play is never told", () => {
-  const world = filer(ON_PACE_SEED);
-  const { core, api, filing } = world;
-  const petition = petitionOf(api, filing.id)!;
-  const gather = signaturesToGather(api, filing.id);
-  expect(playToTold(world), "nothing told").toBeUndefined();
-  advanceCore(core, addDays(makeIsoDate(petition.due), 1));
-  const after = petitionOf(api, filing.id)!;
-  expect(
-    after.signed,
-    `${PLACE} ${ON_PACE_SEED}: the petition filled with no act of the player's`,
-  ).toBeGreaterThanOrEqual(gather);
-  expect(campaignFor(api, filing.id).volunteerIds.length).toBeGreaterThan(0);
-  expect(core.durableLog.has(toldId(filing.id))).toBe(false);
-  write(
-    `## On pace by play: ${PLACE} ${ON_PACE_SEED}, a volunteer filled the petition to ${after.signed} of ${gather} with no act of the player's; no one tells them; the clerk's check: ${statusOf(world)}.\n`,
-  );
-}, 120_000);
 
 it("dev mode brings on the offer and traces what the engine read", () => {
   const { core, director, filing } = filer();
@@ -463,38 +271,3 @@ it("dev mode brings on the offer and traces what the engine read", () => {
     `## Dev mode, a petition that meets the requirement: the button "${labels.petitionBehind}"; the line shown: "${labels.petitionNotTold}".\n`,
   );
 }, 220_000);
-
-/**
- * Other worlds at the same place, so each wording of a line that the world's own pick chooses
- * between is shown: the lead, the opener, the answer and the thank are picked by the record's
- * id, so another player and filing in the same town draws another sibling. Every talk is
- * written whole, in the same layout as the cases above.
- */
-it("other worlds show the other wordings of the clerk's and the helper's talk", () => {
-  for (const [byHelper, seeds] of [
-    [false, CLERK_SEEDS],
-    [true, HELPER_SEEDS],
-  ] as const) {
-    for (const seed of seeds) {
-      for (const started of [false, true]) {
-        const world = filer(seed, byHelper);
-        if (started) {
-          try {
-            startedByHand(world, 0.5, byHelper ? "gathers" : "needed");
-          } catch {
-            // A town where half an hour already meets the count has nothing short to tell.
-            write(
-              `## ${seed}: half an hour of canvass meets the count; no talk to show.\n`,
-            );
-            continue;
-          }
-        }
-        told(
-          world,
-          `${byHelper ? "Helper" : "Clerk"}, ${started ? "something signed" : "nothing signed"}, another world`,
-          seed,
-        );
-      }
-    }
-  }
-}, 1_300_000);

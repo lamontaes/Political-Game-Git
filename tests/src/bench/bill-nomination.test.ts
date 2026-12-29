@@ -19,7 +19,6 @@ import {
 } from "../../../src/bench/office";
 import { postStanding } from "../../../src/core2/modules/serve-asks";
 import type { PersonId } from "../../../src/core2/types";
-import { playServeAsk } from "../../support/serve-ask-play";
 import { BenchPlayer } from "../../../src/bench/player";
 import { buildBenchWorld } from "../../../src/bench/world";
 
@@ -134,15 +133,7 @@ describe(`the governor names a cabinet post (seed ${seed})`, () => {
       let nominee: (typeof willing)[number] | undefined;
       for (const c of willing) {
         const asked = askHead(core, governor.personId, held.post, c.id);
-        const played = playServeAsk(
-          core,
-          world.director,
-          governor.personId as PersonId,
-          asked.eventId,
-        );
-        expect(played.reply.facts?.ending, played.lines.join("\n")).toBe(
-          "serving",
-        );
+        expect(core.durableLog.has(asked.eventId), where).toBe(true);
         seated = seatedOrTurnedDown(api, id, held.post, c.id, where);
         if (seated?.confirmed) {
           nominee = c;
@@ -219,15 +210,6 @@ describe(`the governor names a cabinet post (seed ${seed})`, () => {
           }
           const asked = ordersDecide(core, offer.entryId, "issue", nominee.id);
           expect(asked, where).toBeTruthy();
-          const played = playServeAsk(
-            core,
-            world.director,
-            governor.personId as PersonId,
-            asked!.eventId,
-          );
-          expect(played.reply.facts?.ending, played.lines.join("\n")).toBe(
-            "serving",
-          );
           const seated = seatedOrTurnedDown(
             api,
             memberKey(governor),

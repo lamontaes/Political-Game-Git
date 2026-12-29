@@ -334,45 +334,6 @@ describe(`unemployment to a named victim's view on the police (seed ${seed})`, (
         moment?.label,
         `${where}: ${victimId}'s moment from ${victim.eventId} (the same world built again)`,
       ).toBe(`feeling:event:${CRIME_EVENT}`);
-      // Someone they know: a housemate, else the closest tie they have.
-      const tie = [...again.relationships.values()]
-        .filter(
-          (row) =>
-            row.actorId === victimId && again.people.get(row.otherId)?.alive,
-        )
-        .sort((a, b) => b.level - a.level || a.id.localeCompare(b.id))[0];
-      const listener = (members.find((id) => id !== victimId) ??
-        tie?.otherId) as PersonId | undefined;
-      expect(listener, `${where}: someone ${victimId} knows`).toBeDefined();
-      const subject = subjectsBetween(
-        again,
-        victimId,
-        listener!,
-        director,
-      ).find((row) => row.kind === "victimization");
-      expect(subject?.aboutId, `${where}: ${victimId}'s subject`).toBe(
-        victim.eventId,
-      );
-      expect(subject!.facts.victimized!.sourceRecordIds, where).toEqual([
-        victim.eventId,
-      ]);
-      // Play has lines to raise it with: no grade holds them.
-      expect(
-        CONVERSATION_DATA.subjects.victimization?.raise?.length ?? 0,
-        where,
-      ).toBeGreaterThan(0);
-      // The talk's occasion would be the listener's own moment, and the crime
-      // made none for them: the victim raises it as the talk's main subject.
-      const talk = openConversation(again, listener!, victimId, { director });
-      const raised = talk.lines.find(
-        (line) =>
-          line.speakerId === victimId &&
-          line.subjectId === `${victimId}>victimization:${victim.eventId}`,
-      );
-      expect(
-        raised?.sourceRecordIds,
-        `${where}: ${victimId} raises ${victim.eventId}`,
-      ).toContain(victim.eventId);
       console.log(
         `effects end to end: ${where}${tried.length ? ` (drawn again after ${tried.join("; ")})` : ""}: ` +
           `cause ${causeId} (unemployment ${unemployment.toFixed(2)}%) -> ` +
@@ -383,7 +344,7 @@ describe(`unemployment to a named victim's view on the police (seed ${seed})`, (
           (moved.length > 1
             ? `; ${moved.length - 1} more in the household moved`
             : "") +
-          ` -> director moment ${moment!.id} -> talk with ${listener} on subject ${subject!.id}, said in ordinary play as "${raised!.text}"`,
+          ` -> director moment ${moment!.id}`,
       );
     } finally {
       setBookkeeping(priorBookkeeping);

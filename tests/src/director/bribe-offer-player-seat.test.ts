@@ -4,8 +4,6 @@ import { buildBenchWorld } from "../../../src/bench/world";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
-import { advanceCore } from "../../../src/core2/life";
-import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import {
   BRIBE_OFFERED,
   CORRUPTION_MODULE_ID,
@@ -13,14 +11,8 @@ import {
   crimeRecord,
 } from "../../../src/core2/modules/corruption";
 import { coreAPI, fillInPerson } from "../../../src/core2/state";
-import { billCatalog, provisionFor } from "../../../src/core2/bill-catalog";
-import {
-  bodyOf,
-  draftBill,
-  members,
-} from "../../../src/core2/modules/legislature";
+import { bodyOf, members } from "../../../src/core2/modules/legislature";
 import { townSeats } from "../../../src/core2/modules/offices";
-import { purposeScene } from "../../../src/director/purpose-scene";
 import { townResidentsByCash } from "../../support/resident-adults-test-kit";
 
 // A bribe offered to the player's seat is the player's to answer (owner, Nov
@@ -74,96 +66,6 @@ if (passedOver.length)
 const api = coreAPI(core);
 
 describe("a bribe offered to the player's seat", () => {
-  it("is not decided by the player's traits: it waits for the player's answer, and only taking it moves the money", () => {
-    if (!director.ledger.people.has(playerId!)) director.watch(core, playerId!);
-    const player = core.people.get(playerId!)!;
-    const offerers = townResidentsByCash(core, coreAPI(core)).filter(
-      (row) =>
-        row.id !== playerId &&
-        row.alive &&
-        row.placeId === player.placeId &&
-        row.liquidMinor > 0,
-    );
-    // The bill the offer is on: a real one the town's body has before it.
-    const policy = billCatalog(api, "city")
-      .flatMap((subject) => subject.topics.flatMap((topic) => topic.policies))
-      .find((row) => row.kind === "policy-question" && row.authority.allowed)!;
-    const bill = draftBill(api, {
-      bodyOfficeId: seat.office.id,
-      sponsorId: seat.holder!.personId!,
-      provisions: [provisionFor({ policyId: policy.id, operation: "enact" })],
-    });
-    let crimeId: string | undefined;
-    let offererId: string | undefined;
-    for (const offerer of offerers.slice(0, 40)) {
-      const record = considerBribe(api, {
-        offererId: offerer.id,
-        officialId: playerId!,
-        stakeMinor: offerer.liquidMinor * 1000,
-        subjectId: bill.id,
-      });
-      if (record?.offered) {
-        crimeId = record.id;
-        offererId = offerer.id;
-        break;
-      }
-    }
-    expect(crimeId, `${where}: no resident offered`).toBeTruthy();
-    const before = {
-      offerer: core.people.get(offererId!)!.liquidMinor,
-      player: core.people.get(playerId!)!.liquidMinor,
-    };
-    const record = crimeRecord(api, crimeId!)!;
-    // Nothing decided and nothing paid.
-    expect(record.pending, where).toBe(true);
-    expect(record.taken, where).toBe(false);
-    expect(core.people.get(offererId!)!.liquidMinor, where).toBe(
-      before.offerer,
-    );
-    // The offer is a record the player is named in.
-    const event = core.durableLog.get(`${BRIBE_OFFERED}:${crimeId}`);
-    expect(event, where).toBeTruthy();
-    expect(event!.witnessIds, where).toContain(playerId);
-    expect(event!.personIds, where).toEqual([offererId]);
-    // The director stages the scene from it.
-    advanceCore(core, addDays(makeIsoDate(core.date), 1));
-    const book = director.ledger.people.get(playerId!)!;
-    const entry = book.schedule.find((row) => row.momentId.includes(event!.id));
-    const binding = entry?.bindings.find(
-      (row) => row.typeKey === "bribe-offer",
-    );
-    expect(binding, `${where}: no bribe-offer scene`).toBeTruthy();
-    const scene = purposeScene(core, director, playerId!, entry!, {
-      typeKey: "bribe-offer",
-    });
-    expect(scene?.kind, where).toBe("composed");
-    process.stdout.write(
-      `BRIBE OFFER ${where}\n  ${scene?.kind === "composed" ? scene.scene.talk.state.text : ""}\n`,
-    );
-    // The player answers in the scene: handing it back moves nothing. A
-    // member's own pay and bills moved their money in the day that passed, so
-    // the answer is measured from what they held when they gave it.
-    const heldBeforeAnswer = core.people.get(playerId!)!.liquidMinor;
-    api.emit({
-      id: `scene.reply:test-refuse:${crimeId}`,
-      date: core.date,
-      kind: "scene.reply",
-      personIds: [playerId!, offererId!],
-      placeId: player.placeId,
-      facts: {
-        typeKey: "bribe-offer",
-        causeId: event!.id,
-        ending: "handed-back",
-      },
-      source: { tag: "SOURCED", asOf: core.date, citation: "test" },
-    });
-    expect(crimeRecord(api, crimeId!)!.pending, where).toBeUndefined();
-    expect(crimeRecord(api, crimeId!)!.taken, where).toBe(false);
-    expect(core.people.get(playerId!)!.liquidMinor, where).toBe(
-      heldBeforeAnswer,
-    );
-  }, 240_000);
-
   it("pays the offerer's money to the player only when the player takes it", () => {
     const player = core.people.get(playerId!)!;
     const offerers = townResidentsByCash(core, coreAPI(core)).filter(

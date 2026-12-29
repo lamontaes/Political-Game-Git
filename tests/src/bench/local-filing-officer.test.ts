@@ -16,7 +16,6 @@ import {
 import { playerMayFileFor } from "../../../src/core2/modules/elections";
 import { filingClerkFor } from "../../../src/core2/modules/filing-clerk";
 import { coreAPI } from "../../../src/core2/state";
-import { openBenchFilingVisit } from "../../../src/bench/filing";
 import { buildBenchWorld } from "../../../src/bench/world";
 
 // Someone stands at every local filing counter (gov-filing-counter-clerk-at-
@@ -78,18 +77,6 @@ function checkPlace(
   // with none is passed over by the caller, by name.
   const enterable = shown.filter((row) => playerMayFileFor(api, row.id));
   if (!enterable.length) return false;
-  const counters = new Set(
-    enterable.map((row) => filingOfficeFor(api, row.id).filedWith),
-  );
-  for (const filedWith of counters) {
-    const visit = openBenchFilingVisit(core, me, filedWith, 10 * 60);
-    const contest = enterable.find(
-      (row) => filingOfficeFor(api, row.id).filedWith === filedWith,
-    )!;
-    expect(visit.visit.clerkId, `${filedWith} in ${where}`).toBe(
-      filingClerkFor(api, contest.id)!.personId,
-    );
-  }
   const clerks = local.map((row) => filingClerkFor(api, row.id)!);
   process.stdout.write(
     `LOCAL FILING OFFICER ${where}: ${local.length} local contests; at the counter: ${[

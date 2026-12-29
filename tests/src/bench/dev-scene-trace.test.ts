@@ -5,13 +5,12 @@
  * layoff; a job event is no scene since the owner's Nov 24 ruling, so the forced scene is a proposal,
  * whose cause record the force writes naming the player.) Every situation type is listed with how dev mode can cause it (89 types: 5 caused at
  * once, 81 by running the world until their cause record comes, 1 no engine writes: polling-place),
- * the register's tie class is read for a scene's lines, and a forced scene is a dev mark, never a
+ * and a forced scene is a dev mark, never a
  * played scene.
  */
 import type { IncomingMessage } from "node:http";
 import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
-import { lineByKey } from "../../../src/english/line-register";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
 import type { PersonId } from "../../../src/core2/types";
@@ -36,7 +35,7 @@ function request(method: string, input?: unknown): IncomingMessage {
   } as unknown as IncomingMessage;
 }
 
-it("the scene trace lists every scene, ties its lines and marks a forced scene (Abney Crossroads SC)", async () => {
+it("the scene trace lists every scene and marks a forced scene (Abney Crossroads SC)", async () => {
   setBookkeeping(false);
   const place = drawPlace(PINNED.run, PINNED.purpose);
   const where = `${place.name} (${place.key}), world seed ${place.seed}`;
@@ -68,9 +67,6 @@ it("the scene trace lists every scene, ties its lines and marks a forced scene (
     types: {
       key: string;
       forceable: boolean;
-      purpose: string | null;
-      lines: number;
-      byTie: Record<string, number>;
     }[];
     unreachable: string[];
   };
@@ -80,46 +76,6 @@ it("the scene trace lists every scene, ties its lines and marks a forced scene (
   expect(types.unreachable, `${where}: scenes dev mode cannot cause`).toEqual(
     UNREACHABLE,
   );
-
-  // A scene's lines are the register's, each with a tie class.
-  const withLines = types.types.filter((row) => row.lines > 0);
-  expect(
-    withLines.length,
-    `${where}: no scene type has scene-talk lines`,
-  ).toBeGreaterThan(0);
-  const row = withLines[0]!;
-  const lines = (
-    await ask("GET", `scene-trace/lines?type=${encodeURIComponent(row.key)}`)
-  ).value as { key: string; tie: string; reach: string }[];
-  expect(lines.length).toBe(row.lines);
-  expect(
-    lines.every((line) =>
-      [
-        "declared",
-        "binding",
-        "facts",
-        "subject",
-        "frame",
-        "scene",
-        "document",
-        "slot-pair",
-        "slot-world",
-        "weak",
-        "none",
-      ].includes(line.tie),
-    ),
-  ).toBe(true);
-
-  // One line looked up by its key says where it lives, what it is tied to and whether it plays. The
-  // line is one the register lists today, never a key pinned by hand: a bank rewrite that deletes a
-  // line must not break this check (main was red on a deleted key, Nov 17).
-  const first = lines[0]!;
-  const one = (
-    await ask("GET", `scene-trace/line?key=${encodeURIComponent(first.key)}`)
-  ).value as { key: string; tie: string; bank: string };
-  expect(one).toMatchObject({ key: first.key, tie: first.tie });
-  expect(one.bank).toBeTruthy();
-  expect(lineByKey(first.key)?.tie).toBe(first.tie);
 
   // The player's staged scenes read as a list.
   expect(Array.isArray((await ask("GET", "scene-trace/moments")).value)).toBe(

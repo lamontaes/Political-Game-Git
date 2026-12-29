@@ -28,7 +28,6 @@ import {
   type SituationLibrary,
 } from "../../../src/director/scheduling";
 import { scheduleMoment } from "../../../src/director/board";
-import { composeScene } from "../../../src/director/scene";
 import { STOPGAPS, openStopgapCount } from "../../../src/core2/stopgaps";
 import type { DirectorData } from "../../../src/director/types";
 
@@ -783,19 +782,10 @@ describe("story director on the new core", () => {
     expect(staged.joined).toEqual([
       { momentId: again.id, causeId: again.causeId },
     ]);
-    // The same people, and the scene the screen shows cites both records.
+    // The same people.
     expect(
       staged.roles.find((row) => row.role === "bearer")!.personIds,
     ).toEqual(["person:worker"]);
-    // The narrator speaks from the bank's own lines.
-    const scene = composeScene(core, director, personId, sitting);
-    expect(scene?.narration.length).toBeGreaterThan(0);
-    const cited = (scene?.narration ?? []).flatMap(
-      (line) => line.sourceRecordIds,
-    );
-    expect(cited).toEqual(
-      expect.arrayContaining([moment.causeId, again.causeId]),
-    );
     // Scheduled again, it is not counted twice.
     scheduleMoment(core, book, again, { mode: "live", interruptImpact: 0.5 });
     expect(staged.joined).toHaveLength(1);

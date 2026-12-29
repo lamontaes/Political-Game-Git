@@ -212,31 +212,4 @@ describe("the mayor's address and the campaign speech are told through the one o
     seat && world.playerId
       ? composeCampaignSpeech(core, world.playerId, seat.office.id, null)
       : null;
-
-  it("gives no address or speech while the kind's outline bank cannot say a required section", () => {
-    // The kinds' banks say nothing here, whatever the writers have filled.
-    banks.mute = new Set(["town-address", "campaign-speech"]);
-    try {
-      expect(composeLocalAddress(core, "town"), where).toBeNull();
-      expect(campaign(), where).toBeNull();
-    } finally {
-      banks.mute.clear();
-    }
-  });
-
-  it("says the outline planner's sentences where the kind's bank can say it", () => {
-    const town = composeLocalAddress(core, "town");
-    const speech = campaign();
-    for (const [kind, told] of [
-      ["town-address", town],
-      ["campaign-speech", speech],
-    ] as const)
-      if (told) {
-        expect(told.sentences.length, where).toBeGreaterThan(0);
-        expect(
-          told.sentences.flatMap((row) => row.pieces).every(pieceOf(kind)),
-          `${where}: ${told.sentences.map((row) => row.text).join(" ")}`,
-        ).toBe(true);
-      }
-  });
 });

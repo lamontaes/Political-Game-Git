@@ -48,7 +48,6 @@ import { workHeld } from "../../../src/core2/person-work";
 import { coreAPI } from "../../../src/core2/state";
 import type { PersonId } from "../../../src/core2/types";
 import { playToDeathAsPlayer } from "../../support/play-to-death";
-import { playServeAsk } from "../../support/serve-ask-play";
 
 const PLACE = "5522550";
 const SEED = "edgar-petition-1";
@@ -113,12 +112,7 @@ it(
       expect(row.standing.terms.pay, where).toBeLessThan(0);
       expect(row.standing.lean, where).toBeLessThan(0);
 
-      // The scene plays their no; it is kept and the post stays open.
-      const played = playServeAsk(core, director, player, row.eventId);
-      expect(played.scene.purpose, where).toBe("ask-to-serve");
-      expect(played.reply.facts?.ending, played.lines.join("\n")).toBe(
-        "turned-down",
-      );
+      // Their no is kept and the post stays open.
       expect(serveAsk(api, row.id)?.answer, where).toBe("no");
       expect(
         statePostsToFill(api, player).map((p) => p.key),
@@ -131,11 +125,7 @@ it(
       expect(listed?.mayAsk, where).toBe(false);
       // Still one person: nobody else was made for them.
       expect(core.people.size, where).toBe(people + 1);
-      process.stdout.write(
-        [`DRAWN NO ${where}: ${POST}, ${askedId}`, ...played.lines, ""].join(
-          "\n",
-        ),
-      );
+      process.stdout.write(`DRAWN NO ${where}: ${POST}, ${askedId}\n`);
     } finally {
       setBookkeeping(previous);
     }

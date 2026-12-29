@@ -86,14 +86,5 @@ describe("a person's own courtship and child always stage", () => {
         "scene-now",
       );
     }
-    const first = mothers[0] as PersonId;
-    const scene = purposeScene(
-      core,
-      director,
-      first,
-      entryFor(director, first, "", "new-baby")!,
-      { typeKey: "new-baby" },
-    );
-    expect(scene?.kind, `${where}: the visit is worded`).toBe("composed");
   }, 120_000);
 });

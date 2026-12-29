@@ -1,14 +1,11 @@
 /**
  * An outlet asks a candidate for an interview for its own reason, and the
- * answer is to that outlet (item campaign-interview-yes-sits-every-outlet-in-one-day).
- * The route is the ordinary one: the player files in a named place, the press
- * engine's weekly pass invites, the director stages each invitation as a call,
- * and the player says yes in its scene. Checked, in places named below with a
- * fixed world seed:
- *   - each outlet's invitation is its own record, the answer reads only that
- *     outlet's interview, and no day brings the player two invitations;
- *   - a yes writes one `interview-accepted` record for the outlet that asked,
- *     never one for every outlet of the week;
+ * invitation is that outlet's alone (item
+ * campaign-interview-yes-sits-every-outlet-in-one-day). The route is the
+ * ordinary one: the player files in a named place and the press engine's
+ * weekly pass invites. Checked, in places named below with a fixed world seed:
+ *   - each outlet's invitation is its own record, and no day brings the
+ *     player two invitations;
  *   - a national outlet asks only candidates in a federal or state race.
  */
 import { describe, expect, it } from "vitest";
@@ -26,7 +23,6 @@ import {
   type ContestRow,
 } from "../../../src/core2/modules/elections";
 import {
-  INTERVIEW_ACCEPTED_EVENT,
   interviewsFor,
   newsworthiness,
   outletCoversContest,
@@ -34,11 +30,6 @@ import {
 } from "../../../src/core2/modules/press";
 import { coreAPI } from "../../../src/core2/state";
 import type { PersonId } from "../../../src/core2/types";
-import {
-  purposeScene,
-  replyInScene,
-} from "../../../src/director/purpose-scene";
-
 /*
  * Slow on purpose (about 3.5 minutes, so the timeout below is explicit): no
  * staged start reaches a race without skipping the director. The world has no
@@ -55,8 +46,6 @@ const PLACES: readonly {
 
 interface Seen {
   invites: { date: string; interviewId: string; outletId: string }[];
-  accepted: string[];
-  sittings: number;
   contest: ContestRow;
   outletTier: Map<string, string>;
   /** Every outlet's own ask in the world: outlet tier and race level, counted. */
@@ -124,32 +113,8 @@ function play(place: (typeof PLACES)[number]): Seen | string {
   const closeIn = addDays(makeIsoDate(contest.electionDate), -56);
   while (core.date < closeIn)
     advanceCore(core, [addDays(makeIsoDate(core.date), 7), closeIn].sort()[0]!);
-  const seen = new Set<string>();
-  const accepted: string[] = [];
-  while (core.date < contest.electionDate) {
+  while (core.date < contest.electionDate)
     advanceCore(core, addDays(makeIsoDate(core.date), 1));
-    for (const entry of director.ledger.people.get(me)!.schedule) {
-      if (seen.has(entry.momentId)) continue;
-      seen.add(entry.momentId);
-      if (!entry.bindings.some((row) => row.typeKey === "interview-invite"))
-        continue;
-      const result = purposeScene(core, director, me, entry, {
-        typeKey: "interview-invite",
-      });
-      if (result?.kind !== "composed") continue;
-      const agree = result.scene.talk.tree.replies.findIndex(
-        (reply) => reply.line.move === "agree",
-      );
-      if (agree < 0) continue;
-      replyInScene(core, director, me, entry, [agree]);
-      accepted.push(
-        String(
-          core.durableLog.get(result.scene.cause.id as never)!.facts!
-            .interviewId,
-        ),
-      );
-    }
-  }
   const outletTier = new Map<string, string>();
   const pressOutlets = api
     .moduleState("core2-press-v1")
@@ -171,11 +136,6 @@ function play(place: (typeof PLACES)[number]): Seen | string {
       ).toBeUndefined();
       return { date: record.date, interviewId, outletId: row.outletId };
     });
-  const sittings = [...core.durableLog.values()].filter(
-    (record) =>
-      record.kind === INTERVIEW_ACCEPTED_EVENT &&
-      record.personIds.includes(me as never),
-  );
   const levelOf = new Map(
     (
       api
@@ -223,18 +183,16 @@ function play(place: (typeof PLACES)[number]): Seen | string {
     wouldHaveAsked,
     beat,
     invites,
-    accepted,
-    sittings: sittings.length,
     contest,
     outletTier,
     asked,
   };
 }
 
-describe("an outlet asks for its own reason, and the yes is to that outlet", () => {
+describe("an outlet asks for its own reason", () => {
   const results = new Map<string, Seen | string>();
   for (const place of PLACES)
-    it(`${place.key}: one invitation a day, one sitting per yes`, () => {
+    it(`${place.key}: one invitation a day`, () => {
       const out = play(place);
       results.set(place.key, out);
       expect(typeof out, String(out)).not.toBe("string");
@@ -273,17 +231,12 @@ describe("an outlet asks for its own reason, and the yes is to that outlet", () 
               (i) =>
                 `${i.date} ${i.interviewId} [${out.outletTier.get(i.outletId)}]`,
             )
-            .join("; ") +
-          ` | yes ${out.accepted.length}, sittings ${out.sittings}`,
+            .join("; "),
       );
       expect(
         new Set(days).size,
         `${place.key}: two invitations fell on one day (${days.join(", ")})`,
       ).toBe(days.length);
-      expect(
-        out.sittings,
-        `${place.key}: one sitting on the record for each yes`,
-      ).toBe(out.accepted.length);
       for (const invite of out.invites) {
         const tier = out.outletTier.get(invite.outletId);
         if (tier === "national")

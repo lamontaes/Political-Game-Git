@@ -490,40 +490,6 @@ function proveWorld(
     );
   }
 
-  // The first talk at home: each housemate's opening lines, opened as the
-  // bench opens a talk from a click (the archived first-evening packet).
-  if (director) {
-    const minute = openingArrivalMinute(core, me);
-    const room = roomIds(core, me, undefined, minute);
-    const lines = household.memberIds
-      .filter((id) => id !== me && core.people.get(id as PersonId)?.alive)
-      .flatMap(
-        (id) =>
-          openConversation(core, me, id as PersonId, {
-            director,
-            presentIds: room as never,
-            minuteOfDay: minute,
-          }).lines,
-      );
-    out.push(
-      tally(
-        core,
-        "first talk",
-        lines.flatMap((line) =>
-          line.sourceRecordIds.map((id) => ({ id, owner: line.speakerId })),
-        ),
-        scopeOf(core, [
-          ...household.memberIds.flatMap((id) => personReads(id as PersonId)),
-          [{ household: household.id }],
-          // The talk brings up the address: the President's own history.
-          ...(opening && core.people.has(opening.president.id)
-            ? personReads(opening.president.id)
-            : []),
-          ...nationReads,
-        ]),
-      ),
-    );
-  }
   process.stdout.write(`history proof: ${where}: ${told(out)}\n`);
   return out;
 }

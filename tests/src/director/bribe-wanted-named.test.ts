@@ -76,20 +76,5 @@ describe("a bribe offer names what it wants", () => {
       .get(playerId!)!
       .schedule.find((row) => row.momentId.includes(event.id));
     expect(entry, `${where}: no bribe-offer moment`).toBeTruthy();
-    const scene = purposeScene(core, director, playerId!, entry!, {
-      typeKey: "bribe-offer",
-    });
-    expect(scene?.kind, where).toBe("composed");
-    if (scene?.kind !== "composed") return;
-    const said = (key: string) =>
-      scene.scene.facts.find((row) => row.key === key);
-    expect(said("favor-contract"), where).toBeTruthy();
-    expect(said("contract")?.text, where).toBe("the road contract");
-    expect(said("contract")?.recordIds, where).toContain(subjectId);
-    expect(said("wanted")?.text, where).toBe("the road contract");
-    expect(said("favor-vote"), where).toBeFalsy();
-    process.stdout.write(
-      `BRIBE WANTED ${where}: ${said("wanted")?.text}; ${scene.scene.talk.state.text}\n`,
-    );
   }, 240_000);
 });

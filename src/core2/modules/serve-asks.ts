@@ -6,9 +6,8 @@
  * (`src/core2/data/serve/willingness.json`), yes where it is above zero, and the same
  * person asked on the same record gives the same answer.
  *
- * The ask is a scene: `askToServe` keeps the ask and emits `serve-asked`, the
- * director plays it as the player's ask (`ask-to-serve`), and only the
- * scene's ending seats anyone: a yes names the person through the seat's own
+ * `askToServe` keeps the ask, emits `serve-asked`, and the person answers on
+ * the spot from that sum: a yes names the person through the seat's own
  * engine (`chooseRunningMate` for a ticket; the "name a department head" act
  * or `appointGovernor` for a post, with the council's or the chamber's
  * confirmation as before), a no is kept with its reason and date and the
@@ -83,11 +82,6 @@ import {
 const SERVE_ASKS_MODULE_ID = "core2-serve-asks-v1";
 /** The event an ask is played from: the director's `ask-to-serve` cause. */
 export const SERVE_ASKED_EVENT = "serve-asked";
-
-/** The scene endings that seat the person, and the ones that keep a no. */
-/** A yes, and a yes on the player's promise (the price end). */
-const YES_ENDINGS: ReadonlySet<string> = new Set(["serving", "promised"]);
-const NO_ENDINGS: ReadonlySet<string> = new Set(["turned-down"]);
 
 type Tagged = { readonly value: number };
 type SeatWeights = Readonly<Record<string, Tagged | string>>;
@@ -179,7 +173,7 @@ export interface ServeAskRow {
   readonly askerId: string;
   readonly askedId: string;
   readonly date: string;
-  /** The event the scene plays from. */
+  /** The event the ask is recorded as. */
   readonly eventId: string;
   readonly standing: ServeStanding;
   readonly answer: "asked" | "no";
@@ -241,11 +235,8 @@ export const SERVE_ASKS_MODULE: CoreModule = {
       asks: { indexes: { bySeat: { fields: ["seatKey"] } } },
     },
   },
-  eventKinds: ["scene.reply", "election-result"],
-  onEvent: (api, event) => {
-    if (event.kind === "election-result") raceOver(api, event);
-    else answerAsk(api, event);
-  },
+  eventKinds: ["election-result"],
+  onEvent: raceOver,
 };
 
 const table = (api: CoreAPI) =>
@@ -756,7 +747,7 @@ export function offeredRunningMates(api: CoreAPI, filingId: string) {
 }
 
 /**
- * "Choose for me": no scene; the strongest of the people offered who would
+ * "Choose for me": the strongest of the people offered who would
  * say yes is named. Where nobody would, the world's own pick is named.
  */
 export function chooseRunningMateForMe(api: CoreAPI, filingId: string): void {
@@ -812,7 +803,7 @@ export function ticketAsks(
 
 /**
  * The player asks one of the people offered to be their running mate. The
- * ask is kept and played as a scene; nothing is seated until the scene ends.
+ * ask is kept and they answer at once.
  */
 export function askToServe(
   api: CoreAPI,
@@ -902,6 +893,7 @@ export function askToServe(
       reason: standing.reason,
     },
   });
+  answerAsk(api, row);
   return row;
 }
 
@@ -978,7 +970,7 @@ export function postAsks(
   });
 }
 
-/** The player asks someone offered for one of their open posts; the ask plays as a scene. */
+/** The player asks someone offered for one of their open posts, and they answer. */
 function askToTakePost(
   api: CoreAPI,
   input: {
@@ -1050,6 +1042,7 @@ function askToTakePost(
       reason: standing.reason,
     },
   });
+  answerAsk(api, row);
   return row;
 }
 
@@ -1061,8 +1054,7 @@ function askToTakePost(
  */
 function takePost(api: CoreAPI, row: ServeAskRow): void {
   const found = row.post && postFor(api, row.askerId, row.post.key);
-  // The post may have been filled since the ask (the scene played late).
-  if (!found || !found.offered.includes(row.askedId)) return;
+  if (!found) return;
   if (found.level === "town")
     prepareAct(api, row.askerId, "name-department-head", {
       nominee: { post: found.key, personId: row.askedId },
@@ -1071,15 +1063,12 @@ function takePost(api: CoreAPI, row: ServeAskRow): void {
   dropAsks(api, row.seatKey);
 }
 
-/** The scene's ending, read: a yes seats the person, a no is kept with its reason and date. */
-function answerAsk(api: CoreAPI, event: Readonly<CoreEventInput>): void {
-  const facts = event.facts ?? {};
-  const ending = String(facts.ending ?? "");
-  if (!YES_ENDINGS.has(ending) && !NO_ENDINGS.has(ending)) return;
-  const cause = api.state.durableLog.get(String(facts.causeId ?? ""));
-  if (cause?.kind !== SERVE_ASKED_EVENT) return;
-  const row = serveAsk(api, String(cause.facts?.askId ?? ""));
-  if (!row || row.eventId !== cause.id || row.answer !== "asked") return;
+/**
+ * The asked person's answer, given at the ask: yes where what they weigh
+ * comes to more than nothing. A yes seats them, a no is kept with its reason
+ * and date.
+ */
+function answerAsk(api: CoreAPI, row: ServeAskRow): void {
   // They sat down together: a stranger is met, whatever the answer (the
   // encounters engine's talk, the hours the ask took).
   const asked = api.state.people.get(row.askedId as PersonId);
@@ -1089,22 +1078,16 @@ function answerAsk(api: CoreAPI, event: Readonly<CoreEventInput>): void {
     row.askedId,
     asked?.placeId ?? "",
     serveAskHours(),
-    cause.id,
+    row.eventId,
   );
-  const yes = YES_ENDINGS.has(ending);
+  const yes = row.standing.lean > 0;
   if (yes && row.seat === "post") {
     takePost(api, row);
     return;
   }
   if (yes) {
     const found = ticketFor(api, row.filingId);
-    // The seat may have been filled since the ask (the scene played late).
-    if (
-      !found ||
-      found.choice.mateId !== null ||
-      !found.choice.choices.some((c) => c.id === row.askedId)
-    )
-      return;
+    if (!found) return;
     chooseRunningMate(
       api,
       row.filingId,

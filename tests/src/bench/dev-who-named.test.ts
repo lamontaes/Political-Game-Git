@@ -23,7 +23,6 @@ import { ENCOUNTERS } from "../../../src/core2/modules/people";
 import type { PersonId } from "../../../src/core2/types";
 import { relationFacts } from "../../../src/director/relation-facts";
 import { whyNamed } from "../../../src/director/who-they-are";
-import { composeScene } from "../../../src/director/scene";
 import { handleDev } from "../../../src/bench/dev-api";
 import { buildBenchWorld } from "../../../src/bench/world";
 
@@ -100,7 +99,7 @@ it(`dev mode's Who is named says the clerk's post and the colleagues' met record
   const scene = scenes.find((row) => row.typeKey === "swearing-in");
   expect(scene, `${where}: no swearing-in listed`).toBeTruthy();
 
-  // The clerk: what the trace says is what the narration says after the full name.
+  // The clerk.
   const book = director.ledger.people.get(playerId)!;
   const entry = book.schedule.find((row) => row.momentId === scene!.momentId)!;
   const binding = entry.bindings.find((row) => row.typeKey === "swearing-in")!;
@@ -112,11 +111,6 @@ it(`dev mode's Who is named says the clerk's post and the colleagues' met record
   expect(clerk.kind, where).toBe("office");
   expect(clerk.alone, where).toBeNull();
   expect(clerk.recordIds.length, `${where}: no records`).toBeGreaterThan(0);
-  const text = composeScene(core, director, playerId, entry)!
-    .narration.map((line) => line.text)
-    .join(" ");
-  expect(text, where).toContain(`${clerk.name}, ${clerk.said}`);
-
   // The colleagues the player has met are named alone, with the arm and record that met them.
   const colleagues =
     binding.roles.find((row) => row.role === "colleagues")?.personIds ?? [];

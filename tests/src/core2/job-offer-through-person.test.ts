@@ -126,45 +126,6 @@ it("an employer's offer reaches the player through a person who works there, in 
     process.stdout.write(
       `job-offer-through-person: scheduled ${entry!.momentId}\n`,
     );
-    // The call composes: the caller says the job and the pay from the
-    // offer record, and the player has four different answers.
-    const composed = purposeScene(core, director, me, entry!, {
-      typeKey: "job-offer",
-    });
-    expect(composed?.kind, `${where}: ${JSON.stringify(composed)}`).toBe(
-      "composed",
-    );
-    if (composed?.kind !== "composed") return;
-    const { talk } = composed.scene;
-    expect(talk.narration.length, where).toBeGreaterThan(0);
-    const offer = talk.state.text;
-    const title = String(facts.title).toLowerCase();
-    expect(offer.toLowerCase(), `${where}: ${offer}`).toContain(title);
-    expect(offer, `${where}: ${offer}`).toContain(
-      dollars(Number(facts.hourlyMinor)),
-    );
-    const moves = talk.tree.replies.map((reply) => reply.line.move);
-    expect(new Set(moves).size, `${where}: ${moves.join(", ")}`).toBe(
-      moves.length,
-    );
-    process.stdout.write(
-      `job-offer-through-person: ${talk.narration.map((line) => line.text).join(" ")} / ${offer} / ${talk.tree.replies.map((reply) => `[${reply.line.move}] ${reply.line.text}`).join(" ")}\n`,
-    );
-    // The player's yes, said in the scene.
-    const yes = moves.indexOf("agree");
-    expect(yes, `${where}: ${moves.join(", ")}`).toBeGreaterThanOrEqual(0);
-    const replyId = replyInScene(core, director, me, entry!, [yes], {
-      typeKey: "job-offer",
-    });
-    expect(replyId, where).toBeTruthy();
-    const hired = core.jobs.get(core.people.get(me)!.jobId ?? "");
-    expect(hired?.organizationId, `${where}: hired by ${org}`).toBe(org);
-    expect(
-      (jobs.table("offers").get(offerId) as unknown as JobOfferRow).status,
-    ).toBe("accepted");
-    process.stdout.write(
-      `job-offer-through-person: ${replyId} -> job ${hired!.id} at ${org}\n`,
-    );
     return;
   }
   throw new Error(

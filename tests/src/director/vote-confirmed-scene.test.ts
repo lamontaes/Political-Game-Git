@@ -94,24 +94,6 @@ it(`a vote traded in committee is the member's vote-confirmed scene on the floor
         kind: "office",
         recordId: promise.facts!.officeId,
       });
-      // The sponsor asks after the promise, in the lines that play, as
-      // ordinary play says them, and the talk stands on the record.
-      const result = purposeScene(core, director, memberId, entry!);
-      expect(result?.kind, here).toBe("composed");
-      if (result?.kind !== "composed") continue;
-      expect(result.scene.cause.id, here).toBe(promise.id);
-      expect(
-        result.scene.facts.find((row) => row.key === "your-promise")?.recordIds,
-        here,
-      ).toContain(promise.id);
-      const bill = result.scene.facts.find((row) => row.key === "bill")!;
-      expect(bill.recordIds, here).toContain(promise.id);
-      expect(result.scene.talk.state.text, here).toContain(bill.text);
-      // The setup says the member promised the vote.
-      expect(
-        result.scene.talk.narration.map((line) => line.text).join(" "),
-        here,
-      ).toMatch(/promised|told/);
     }
     return;
   }

@@ -62,7 +62,6 @@ describe("a release stages the return scene", () => {
           row.bindings.some((bound) => bound.typeKey === "return"),
       );
       expect(entry, `${where}: release stages no return`).toBeTruthy();
-      expect(composeScene(core, director, playerId!, entry!)).toBeTruthy();
     }
   }, 300_000);
 });

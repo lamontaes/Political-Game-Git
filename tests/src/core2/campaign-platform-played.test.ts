@@ -75,10 +75,8 @@ import {
   makeIsoDate,
 } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
-import {
-  chooseAtCounter,
-  openBenchFilingVisit,
-} from "../../../src/bench/filing";
+import { fileAtCounter } from "../../../src/bench/filing";
+import { setPlatform } from "../../../src/bench/campaign";
 import { lawChain } from "../../../src/core2/modules/laws";
 import { localOfficesForPlace } from "../../../src/core2/offices-local";
 import { coreAPI } from "../../../src/core2/state";
@@ -400,36 +398,24 @@ function playYearIn(
       open.find(others) ?? open.find((c) => c.filingDeadline === core.date);
     if (!contest) return;
     tried.add(contest.id);
-    const filedWith = filingOfficeFor(api, contest.id).filedWith;
-    let counter = openBenchFilingVisit(core, me.id, filedWith, 10 * 60);
-    // As path-check files: the race picked where the counter offers a pick.
-    const pick = counter.visit.choices.find(
-      (row) =>
-        row.action.kind === "pick" &&
-        (row.action as { contestId?: string }).contestId === contest.id,
-    );
-    if (pick) counter = chooseAtCounter(core, counter, pick.key);
-    const platform = candidatePlatform(
-      api,
-      me.id,
-      null,
-      contestPositions(api, contest),
-    ).map((s) => `${s.question}=${s.position}`);
-    const file = counter.visit.choices.find(
-      (row) => row.action.kind === "file",
-    );
-    if (!file) {
-      player = `${player}; the counter at ${filedWith} offered no filing for ${contest.id} on ${core.date}`;
-      return;
-    }
-    counter = chooseAtCounter(core, counter, file.key, { platform });
-    const result = counter.result as
-      { status: string; filing?: { id: string } } | undefined;
-    if (result?.filing) {
+    const result = fileAtCounter(core, me.id, contest.id);
+    if (result.status !== "refused") {
+      // The stands the rule gives them, taken on Where I stand.
+      for (const { question, position } of candidatePlatform(
+        api,
+        me.id,
+        null,
+        contestPositions(api, contest),
+      ))
+        setPlatform(core, me.id, {
+          filingId: result.filing.id,
+          question,
+          position,
+        });
       filed = true;
       player = `the player ${me.id} filed ${result.filing.id} on ${core.date} (${others(contest) ? "against a filed candidate" : "on the deadline, no one else filed yet"})`;
     } else
-      player = `${player}; the counter refused ${contest.id} on ${core.date} (${result?.status ?? "no result"})`;
+      player = `${player}; the counter refused ${contest.id} on ${core.date} (${result.unmet.map((row) => row.rule).join(", ")})`;
   };
   const seenFilings = new Set<string>();
   const seenCampaigns = new Set<string>();

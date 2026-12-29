@@ -62,11 +62,8 @@
 import { createHash } from "node:crypto";
 import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
-import { campaignDay } from "../../../src/bench/campaign";
-import {
-  chooseAtCounter,
-  openBenchFilingVisit,
-} from "../../../src/bench/filing";
+import { campaignDay, setPlatform } from "../../../src/bench/campaign";
+import { fileAtCounter } from "../../../src/bench/filing";
 import { governmentView } from "../../../src/bench/government";
 import { BenchPlayer } from "../../../src/bench/player";
 import { buildBenchWorld, NoPlayerHereError } from "../../../src/bench/world";
@@ -376,12 +373,6 @@ function playRace(
         .join(", ")})`,
     };
   const contest = target.contest;
-  let visit = openBenchFilingVisit(core, me, target.filingOffice.filedWith, 0);
-  const pick = visit.visit.choices.find(
-    (row) => row.action.kind === "pick" && row.action.contestId === contest.id,
-  );
-  if (pick) visit = chooseAtCounter(core, visit, pick.key);
-  const file = visit.visit.choices.find((row) => row.action.kind === "file");
   // The player takes the stand a cause group of the town holds: the group of
   // the most members that holds one the seat takes up (ties by id), at the
   // position the group holds. A cause group endorses the platform that
@@ -431,18 +422,20 @@ function playRace(
       (s) => !standStances.some((g) => g.question === s.question),
     ),
     ...standStances,
-  ].map((stance) => `${stance.question}=${stance.position}`);
+  ];
   notes.push(
     `the player takes the stand of ${stand.organizationId} (${stand.memberIds.length} members): ${standStances.map((s) => `${s.question}=${s.position}`).join(", ")}`,
   );
-  if (file) visit = chooseAtCounter(core, visit, file.key, { platform });
+  const filedAt = fileAtCounter(core, me, contest.id);
   const filing = governmentView(core, me).filings.find(
     (row) => row.contestId === contest.id,
   );
   if (!filing)
     return {
-      tried: `${where}: the counter at ${target.filingOffice.filedWith} took no filing for ${contest.title} (${contest.id}): ${(visit.result as { status?: string } | undefined)?.status ?? "no result"}`,
+      tried: `${where}: the counter at ${target.filingOffice.filedWith} took no filing for ${contest.title} (${contest.id}): ${filedAt.status}`,
     };
+  for (const { question, position } of platform)
+    setPlatform(core, me, { filingId: filing.id, question, position });
   running = contest.id;
 
   // The petition: canvass each week until it holds the signatures it needs

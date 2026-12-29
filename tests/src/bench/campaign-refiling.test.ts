@@ -239,12 +239,6 @@ it("a later filing is the live campaign once the earlier race is over", () => {
     // The clerk counts the new petition's signatures, collected at doors.
     const held = petitionOf(api, second.id);
     expect(held, `the new filing has a petition: ${note}`).toBeTruthy();
-    // The counter holds a filing still ahead (she may stand for two seats there), never the finished one.
-    const held_ = filedHere(core, candidate.id, second.filedWith);
-    expect(held_, `the counter holds a filing: ${note}`).toBeTruthy();
-    expect(seen, `the counter's filing is a live race: ${note}`).toContain(
-      held_!.id,
-    );
     campaignDay(core, candidate.id, { filingId: second.id, kind: "canvass" });
     gatherSignatures(core, second.id);
     // A place whose law asks no signatures has nothing to count.

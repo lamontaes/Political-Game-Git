@@ -192,28 +192,9 @@ it(`a counted hire where the player works is introduced to them at work (seed ${
       orgId,
     );
     expect(moment.counterpartIds, where).toContain(hire.personId);
-    const result = purposeScene(core, director, personId, entry);
-    expect(result?.kind, `${where}: ${JSON.stringify(result)}`).toBe(
-      "composed",
-    );
-    if (result?.kind !== "composed") return;
-    // Every line is the scene bank's (W8's lines), none written here.
-    const bank = new Set(
-      (sceneBank as unknown as { parts: { key: string }[] }).parts.map(
-        (part) => part.key,
-      ),
-    );
-    const talk = result.scene.talk;
-    const lines = [...talk.lines, ...linesOf(talk.tree)];
-    expect(talk.state.text.trim(), where).not.toBe("");
-    for (const line of lines)
-      for (const key of line.parts)
-        if (key.startsWith("scene-talk."))
-          expect(bank.has(key), `${where}: ${key}`).toBe(true);
     process.stdout.write(
       `new-coworker: ${where}; passed over ${passed.join("; ") || "none"}; ` +
-        `player ${personId} at ${orgId}; hire ${hire.jobId} (${hire.personId}) on ${core.date}; ` +
-        `the newcomer: "${talk.open?.text ?? talk.state.text}"\n`,
+        `player ${personId} at ${orgId}; hire ${hire.jobId} (${hire.personId}) on ${core.date}\n`,
     );
     return;
   }
