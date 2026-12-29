@@ -48,13 +48,13 @@
       "skin": "Skin",
       "hair": "Hair",
       "hairColor": "Hair color",
-      "face": "Facial hair",
+      "face": "Beard",
       "top": "Top",
-      "topColor": "Top color",
+      "topColor": "Color",
       "shirt": "Shirt",
       "tie": "Tie",
       "jacket": "Jacket",
-      "shape": "Head"
+      "shape": "Face"
     },
     "swatches": {
       "unknown": "#8a8a8a",

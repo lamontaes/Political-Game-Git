@@ -1,0 +1,38 @@
+{
+  "filters": {
+    "office": [
+      "enterprise:professional-services",
+      "enterprise:legal-services",
+      "enterprise:insurance",
+      "enterprise:banking",
+      "enterprise:real-estate",
+      "enterprise:corporate-office",
+      "enterprise:political-consulting",
+      "service:municipal-government",
+      "service:county-government"
+    ],
+    "trades": [
+      "enterprise:construction",
+      "enterprise:repair",
+      "enterprise:manufacturing",
+      "enterprise:building-services",
+      "enterprise:utility",
+      "enterprise:mining",
+      "enterprise:agriculture",
+      "enterprise:transportation",
+      "enterprise:wholesale"
+    ],
+    "health": [
+      "service:clinic",
+      "service:hospital",
+      "enterprise:hospital",
+      "service:nursing-home",
+      "service:public-health"
+    ],
+    "schools": [
+      "service:school",
+      "service:private-school",
+      "service:public-school"
+    ]
+  }
+}

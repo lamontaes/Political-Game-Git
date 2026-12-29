@@ -5176,6 +5176,15 @@ function playerWorkWeek(api: CoreAPI, anchor: string) {
   };
 }
 
+/** A year of an hourly pay at the full-time week a hire of the player's gets. */
+export function fullTimeYearPay(api: CoreAPI, hourlyMinor: number): number {
+  const { weeklyMinutes } = playerWorkWeek(api, api.state.date);
+  return Math.round(
+    ((hourlyMinor * weeklyMinutes) / api.parameter("minutesPerHour")) *
+      (api.parameter("jobsDaysPerYear") / api.parameter("daysPerWeek")),
+  );
+}
+
 /** The offer and hire read the same player week, regardless of the
  * previous worker's part-time hours or overtime. */
 export function playerOfferHours(api: CoreAPI): number {

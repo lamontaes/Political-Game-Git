@@ -28,7 +28,7 @@
     "src/english/grounded-english.ts": 2
   },
   "dataHeldLines": {
-    "src/bench/data/whole-figures.json": 3,
+    "src/bench/data/whole-figures.json": 1,
     "src/director/data/local-address.json": 1
   },
   "controlLabels": {
@@ -190,8 +190,7 @@
     "/options/devMode": "0393e8dd79973e8ac13322399e44eda5f53cc9652ae5f3d2ecbef2c566a8657e",
     "/options/quitToTitle": "b849b1a3722e33f154211dba6f660156d06ec52d932456cc4ecf045321a84a3e",
     "/options/colorBlind": "8f1e0f2e7a6291df259a1a85c9531474fcb85f7f0c952c0e8ab387d083aa91a0",
-    "/options/sceneStop": "b13f5c15932d2f1ebeaf8894cb465995ab3ebf2fa128c1a4a189873d1ff66053",
-    "/options/sceneGroups/personal": "5717ead9a7e5c7e04d7d1520dce106d8dfdc9bb96d769716d43dac23eedaccb2",
+    "/options/sceneGroups/personal": "058d5d78c046a82a4ed31123b09933c1853cfe28f4f403cbabead6353241024e",
     "/polling/voteFor": "121730d32544541c26d77dc4a7ffea3633437832f954705064515089f555a6e7",
     "/polling/voteUpTo": "6354433af31d7f8685ba49898af86835404ea138107dac063444b550ce82d85b",
     "/polling/full": "95096611632221f41af96510ca479e7db279610ae9e3cf545785de38e61d704d",
@@ -319,8 +318,6 @@
     "/news/desk": "c784dedd577370e4b118c10240fda47614b42a3550a8802430a56bdd8ad63432",
     "/news/followsNone": "8f0520b2c836bf83342f82acb3f52b423a7af482c37df3ebd72c8c5185fbcb25",
     "/jobs/noJob": "63f18d5c78f9e84ab38f4f0013b213b944543531c0439bd91baf3c185dd7afcb",
-    "/jobs/workAndSchool": "25ee7988acb10d21621503dc7b4e48e6cbf9029f0b6ad0b5d1b5984a321da8c0",
-    "/jobs/openings": "9769eceb6531abb2a8ca39faa7028132fcfb4b738f6770b13d4e302e1888e3f8",
     "/jobs/noOpenings": "3cd268dbcabc7125a81b08ab79d929797f1e48a1487f88c6d748419535341228",
     "/jobs/leaveJob": "2beafb6f73ade8c9986e6eb2470b0d818891af7d952e8e4fa4a3f38c751e7c09",
     "/jobs/offer": "8a097e95d48161c764841994912d1b3e58cb85d933042721acd57e7f855d56c3",
@@ -494,7 +491,6 @@
     "/metrics/pay": "eaac71a97857036fb83e15a1d2c70e811f15443eaaa2d941ae357c75d83b1240",
     "/metrics/policyRate": "f60d62f49fcb3bd20a095b3c359aaa38a9d099baa745ca816ca23affc599e99c",
     "/metrics/lastYear": "5822754796c65d5b10fa248f363fe39e4c64443f8b803f5f6ff2cf54603ad5e4",
-    "/titles/jobs": "135ccdb8d0ad5f96d5d4723f42dcc65e5fca6a7802a5a9d4932408952d553349",
     "/titles/office": "adf74a00af7a4a7422f4941c968e45b550895977a8d1bd09a26977cc228db295",
     "/titles/patchNotes": "d8ffa5d97730b01e86151a574e9fb6b2a7a5a26f1714fe4a948ffd3353aafa3e",
     "/titles/saves": "57c3c93df1b95b3dcac126c322fbb1a85e912068b158c54d3a6668980c8525e3",
@@ -709,6 +705,16 @@
     "/actions/cut-ribbon": "52147ebb56b8e6f5a24d2e7cf7e95000d5c41ff49d03530147672888c5d08102",
     "/actions/sign": "997ea32e141f8deb5ba14824e833965fafdb1f313adaba945f6775658a39d140",
     "/actions/veto": "ec85248625bd6628f3e96dffb53d6dfaff6364a1bf4d58c74da992e5f4c2a9ab",
-    "/actions/state-of-the-city": "cdc0ca48df78e064761d76f733f5124d3a95748e34412956f256e3255f79fa88"
+    "/actions/state-of-the-city": "cdc0ca48df78e064761d76f733f5124d3a95748e34412956f256e3255f79fa88",
+    "/options/lessMotion": "62c15668f41677f16c9affdaf1ae946bf07da0f84ad94a74c5ebe7e54d23227d",
+    "/options/underlines": "9ae392cc881cf1930563c9b967e558314538fb1ef2e8024be26225e0f4b45073",
+    "/options/underlineAgain": "fc15e40e30e8329b058661979e77c50767bcf784c5b1dffb86d755cc422e209e",
+    "/options/saveNow": "b7d0a349ffa800658acc27475055c150fbdad86ca930ad232e1ddcb89a0fd2d8",
+    "/jobs/currentJob": "e30271c23670448248eb869f65dcd18810773c16caf48bd1f1574f27f40bb1d4",
+    "/jobs/leaveFirst": "ff2096089c1081da7f853d016550d05684087721b56342add823877a6d116843",
+    "/jobs/schooling/less-than-high-school": "d59f0b86b00e211328798cc850e88bcd20a64a198c644ef7e00efeca5977281b",
+    "/jobs/schooling/no-college": "a8757f994c666c02a78cdeb92eb87b4786162adea2ac4faffa50c78eae50df39",
+    "/jobs/schooling/some-college": "6319ca83faeec1efa831ef12e7b642797b231bf17cc8d74bdfb5f3740940aba5",
+    "/jobs/schooling/college": "8334e6731ce9d56188c290ba603873560884c272f9e3ee332ae10791181bbf9c"
   }
 }

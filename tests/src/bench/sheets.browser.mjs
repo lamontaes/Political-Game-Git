@@ -36,10 +36,9 @@ try {
     for (const tab of tabs) {
       if (tab === "jobs") {
         await page
-          .locator('#rings [data-tab="who"]')
+          .locator('#rings [data-tab="money"]')
           .evaluate((e) => e.click());
-        await page.locator('#sheet-tabs [data-tab="jobs"]').waitFor();
-        await page.locator('#sheet-tabs [data-tab="jobs"]').click();
+        await page.locator('[data-testid="money-find-job"]').click();
       } else
         await page
           .locator(`#rings [data-tab="${tab}"]`)

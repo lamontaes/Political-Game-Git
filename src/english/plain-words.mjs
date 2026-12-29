@@ -13,6 +13,15 @@ export const MONTH_NAMES = Array.from({ length: 12 }, (_, i) =>
   }),
 );
 
+/** The player's choice in Options: "2/3" in place of "February 3". */
+let numericDates = false;
+export function setNumericDates(on) {
+  numericDates = on;
+}
+export function numericDatesOn() {
+  return numericDates;
+}
+
 /**
  * A day in words: "January 20, 2025". `weekday` says the day of the week first;
  * `month: "short"` says "Jan 20"; `year: false` leaves the year out, and `year` set to
@@ -28,7 +37,7 @@ export function dateWords(
       : year;
   return noon(iso).toLocaleDateString("en-US", {
     ...(weekday ? { weekday: "long" } : {}),
-    month,
+    month: numericDates && month === "long" ? "numeric" : month,
     day: "numeric",
     ...(sayYear ? { year: "numeric" } : {}),
     timeZone: "UTC",
