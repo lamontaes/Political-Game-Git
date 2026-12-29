@@ -12441,3 +12441,16 @@ body.less-motion *::after {
   padding: 4px 10px;
   cursor: pointer;
 }
+/* Every Politics tab is the one standard page width. */
+#game.in-play #sheet.politics-wide:not(.options-sheet) {
+  width: min(1312px, calc(var(--vw) - var(--page-left) - 16px));
+  min-width: 0;
+  max-width: none;
+}
+.politics-wide #sheet-body,
+.politics-wide #sheet-body > * {
+  max-width: none;
+}
+.politics-wide .elections-board {
+  width: 100%;
+}

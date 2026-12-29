@@ -6064,7 +6064,12 @@ async function openSheet(tab) {
   } else {
     if (sheetBodyTab === undefined) {
       $("sheet-body").replaceChildren();
-      $("sheet").classList.remove("fits", "hugs", "strip-sheet");
+      $("sheet").classList.remove(
+        "fits",
+        "hugs",
+        "strip-sheet",
+        "politics-wide",
+      );
     }
     if (groupOf(sheetBodyTab) !== pressed) $("sheet-tabs").replaceChildren();
     $("sheet").classList.toggle("options-sheet", tab === "options");
@@ -6115,6 +6120,8 @@ async function openSheet(tab) {
   // The tab it left off on may be gone (a campaign that ended): Politics then opens on Government.
   if (fromRail && !tabNames.includes(tab)) return openSheet("government");
   if (group === "politics") politicsLast = { for: me?.id, tab };
+  // Every Politics tab is the one width, so the panel and its X stay put from tab to tab.
+  $("sheet").classList.toggle("politics-wide", group === "politics");
   // The sheet's tabs on the one tab bar (ui/tab.mjs).
   $("sheet-tabs").replaceChildren(
     ...(tabNames.length > 1
