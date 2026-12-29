@@ -1,6 +1,12 @@
 import { raceLive } from "../../core2/campaign-day";
 import { filingsOfPerson } from "../../core2/modules/elections";
-import { nextShift, rememberShift, usedShift } from "./next-shift";
+import {
+  campaignShiftDue,
+  rememberCampaignShift,
+  nextShift,
+  rememberShift,
+  usedShift,
+} from "./next-shift";
 import firstShiftOwner from "../../../data/english/exchanges/A002-owner.json" with { type: "json" };
 /**
  * Opens a writer's page. The spots are rows (src/director/data/spots.json): which page,
@@ -335,7 +341,6 @@ export function pageAt(
       if (
         voice === 4 &&
         themId !== playerId &&
-        world.fact("time.morning") &&
         knowsPlayer(core, playerId, themId)
       ) {
         const api = coreAPI(core as CoreState);
@@ -350,25 +355,29 @@ export function pageAt(
               known.learnedAt >= (row.announcedOn ?? row.filedOn) &&
               raceLive(api, row),
           );
-        if (filing && !everSaid(core, playerId, themId, `H121:${filing.id}`)) {
+        const returning =
+          filing && everSaid(core, playerId, themId, `H121:${filing.id}`);
+        const campaign = filing && {
+          ...moment,
+          contestId: filing.contestId,
+          recordId: filing.id,
+        };
+        if (
+          campaign &&
+          (returning
+            ? campaignShiftDue(campaign, voice)
+            : world.fact("time.morning"))
+        ) {
           const spot: SpotRow = {
-            key: "coworker-running",
+            key: returning ? "coworker-campaign-return" : "coworker-running",
             on,
             where: "our-work",
             page: "H121",
-            part: "P1",
+            part: returning ? "Y5" : "P1",
             when: [],
           };
           const start = partNamed(pageOf(spot.page).page, spot.part)!;
-          return (
-            playPart(
-              spot,
-              start,
-              { ...moment, contestId: filing.contestId, recordId: filing.id },
-              world,
-              voice,
-            ) ?? "none"
-          );
+          return playPart(spot, start, campaign, world, voice) ?? "none";
         }
       }
     }
@@ -444,6 +453,7 @@ export function openPage(
   const start = talkStart(core, playerId, themId!, at);
   keepVoice(core, themId!);
   if (spot.key === "shared-shift-return") usedShift(moment);
+  if (spot.key === "coworker-campaign-return") usedShift(moment, true);
   if (spot.key === "coworker-running") {
     keepHeard(core, playerId, themId!, `H121:${moment.recordId}`);
   }
@@ -504,6 +514,15 @@ export function answerPage(
       now.voice,
       pick ? String(pick.at) : "silent",
     );
+  // Only an actual reply to Y9 can lead to Y5. Respect the player's
+  // request to leave the campaign out of work (458), and silence.
+  if (
+    answer &&
+    now.spot.key === "coworker-running" &&
+    pick &&
+    [454, 456, 461].includes(pick.at)
+  )
+    rememberCampaignShift(moment, now.voice, String(pick.at));
   if (!answer) return over;
   if (now.spot.on === "party")
     for (const kept of answer.keeps)

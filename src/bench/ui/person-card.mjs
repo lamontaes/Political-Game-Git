@@ -32,6 +32,8 @@ import { stripSection, nameLink } from "./strips.mjs";
  * - `portrait`: the bust alone, `column` wide, over words the screen sets (Saved games).
  * - `holder`: a small bust with the name and line beside it, a button (the Guide).
  * - `kin`: a small bust over the name and what they are to you, a button (You, My life).
+ * - `record`: a bust beside the name, the line and `more`, what the records
+ *   say of the two of you (Ask for money).
  * - `beside`: a bust beside the name, then `figure` (a number about them) and
  *   the line (the Campaign page); a button when `onOpen` is given.
  */
@@ -57,6 +59,7 @@ export function personCard(
     return sectionCard(person, { heading, actions, column });
   if (layout === "head") return headCard(person, figure, crop);
   if (layout === "beside") return besideCard(person, figure);
+  if (layout === "record") return recordCard(person, column);
   const card = memberLayout(person, large);
   return person.more
     ? el("div", { className: "candidate" }, card, ...person.more)
@@ -172,6 +175,25 @@ function holderCard(person) {
   );
   card.addEventListener("click", person.onOpen);
   return card;
+}
+
+function recordCard(person, column) {
+  return el(
+    "div",
+    { className: "person-record" },
+    el(
+      "div",
+      { className: "person-record-face" },
+      drawFace(person.face, { shape: "bust", alt: person.name, column }),
+    ),
+    el(
+      "div",
+      { className: "person-record-facts" },
+      el("h3", { textContent: person.name }),
+      el("p", { textContent: person.line }),
+      ...(person.more ?? []),
+    ),
+  );
 }
 
 function headCard(person, figure, crop = "head") {

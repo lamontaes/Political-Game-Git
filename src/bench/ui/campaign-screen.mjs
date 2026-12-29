@@ -3,6 +3,7 @@
 import { line } from "./text.mjs";
 import { makeButton } from "./button.mjs";
 import { amountPage, everyonePage } from "./campaign-ask-screen.mjs";
+import { phoneWho } from "./phone-who-screen.mjs";
 import { dotRows } from "./strips.mjs";
 import { campaignRow } from "./campaign-rows.mjs";
 import { personCard } from "./person-card.mjs";
@@ -70,20 +71,38 @@ export async function campaignParts(ctx) {
       if (outing === "calls") {
         const choice = outings.find((o) => o.outing === "calls");
         if (!choice?.ask) return;
-        return ctx.phoneScene({
-          filingId: filing.id,
-          ask: choice.ask,
-          dial: (sitting) =>
-            ctx.post(
-              "/api/campaign/day?" +
-                new URLSearchParams({
+        const labels = ctx.controls.phoneWho;
+        const { people } = await ctx.api(
+          `/api/campaign/callees?filingId=${encodeURIComponent(filing.id)}`,
+        );
+        return ctx.openInsidePage({
+          title: labels.title,
+          back: () => ctx.backToCampaign(filing.id),
+          build: async () =>
+            phoneWho({
+              title: labels.title,
+              people,
+              today: ctx.today(),
+              labels,
+              onCall: (personId) =>
+                ctx.phoneScene({
                   filingId: filing.id,
-                  kind: "raise-money",
-                  oneCall: "1",
-                  ask: String(choice.ask.at),
-                  ...(sitting === undefined ? {} : { sitting }),
+                  ask: choice.ask,
+                  once: true,
+                  dial: (sitting) =>
+                    ctx.post(
+                      "/api/campaign/day?" +
+                        new URLSearchParams({
+                          filingId: filing.id,
+                          kind: "raise-money",
+                          oneCall: "1",
+                          personId,
+                          ask: String(choice.ask.at),
+                          ...(sitting === undefined ? {} : { sitting }),
+                        }),
+                    ),
                 }),
-            ),
+            }),
         });
       }
       const result = await ctx.post(
