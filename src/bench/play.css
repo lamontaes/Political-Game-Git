@@ -13267,6 +13267,86 @@ body.less-motion *::after {
   font-size: 19px;
 }
 
+/* Options sits over the side menu and the date card, from a room or a conversation. */
+#game #sheet.options-sheet {
+  z-index: 50;
+}
+/* An office tab with nothing in it says so. */
+#sheet-body .yo .yo-none {
+  padding: 24px 18px;
+  font: 500 18px/24px var(--ui);
+  color: var(--cream);
+}
+/* Government: nothing under 15 pixels, one size across a row, and long names take a second line. */
+#sheet-body
+  .government-screen
+  :is(
+    .gov-pos-item,
+    .gov-pos-item *,
+    .gov-subhead,
+    .gov-band-sub,
+    .gov-band-note,
+    .gov-exec-party,
+    .gov-exec-meta,
+    .gov-exec-meta *,
+    .gov-exec-age,
+    .gov-vp-role,
+    .gov-person-role,
+    .gov-person-party,
+    .gov-see-all,
+    .member-line
+  ),
+#sheet-body .government-screen .gov-council-member .member-name,
+#sheet-body .government-screen .gov-chamber-person .member-name,
+#sheet-body .government-screen .gov-vp-card .member-name {
+  font-size: 15px;
+  line-height: 1.2;
+}
+#sheet-body .government-screen :is(.gov-vote-row, .gov-vote-row *) {
+  font-size: 16px;
+  line-height: 1.2;
+}
+#sheet-body .government-screen :is(.gov-upcoming-row, .gov-upcoming-row *) {
+  font-size: 16px;
+  line-height: 1.25;
+}
+#sheet-body .government-screen .gov-upcoming-text {
+  overflow: visible;
+  white-space: normal;
+  text-overflow: clip;
+}
+#sheet-body .government-screen .gov-exec-party.party-none {
+  color: var(--cream);
+}
+#sheet-body
+  .government-screen
+  .gov-council-member
+  :is(.member-name, .member-line) {
+  align-self: stretch;
+  text-align: center;
+}
+/* A short window: the band headings set closer, so every band fits above the place buttons; where
+   a government has more to say than that, the bands scroll and never spill over the buttons. */
+@media (max-height: 760px) {
+  .government-screen .gov-bands {
+    min-height: 0;
+    overflow-y: auto;
+  }
+  #sheet-body
+    .government-screen
+    :is(.gov-band-council, .gov-band-chamber)
+    .gov-band-title {
+    font-size: 19px;
+    line-height: 1.15;
+  }
+  #sheet-body
+    .government-screen
+    :is(.gov-band-council, .gov-band-chamber)
+    .gov-see-all {
+    margin-top: 0;
+  }
+}
+
 /* Travel with nowhere to go (ui/travel-screen.mjs). */
 .travel-nothing {
   margin: 0;

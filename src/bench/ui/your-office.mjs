@@ -690,12 +690,16 @@ export function yourOffice(ctx, tabs, end) {
       ...end,
     );
     holder.replaceChildren(
-      el("div", { className: `yo-list yo-list-${key}` }, ...tabs[key]),
+      el(
+        "div",
+        { className: `yo-list yo-list-${key}` },
+        ...(tabs[key].length
+          ? tabs[key]
+          : [words("yo-none", ctx.controls.who.nothingYet)]),
+      ),
       bar,
     );
   };
-  // With nothing waiting, the office opens on who works there instead of an empty list.
-  if (shownTab === "todo" && !tabs.todo.length) draw("staff", false);
-  else draw(shownTab);
+  draw(shownTab);
   return [holder];
 }
