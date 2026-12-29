@@ -4249,7 +4249,7 @@ const sheets = {
       owner: o.owner && {
         name: o.owner.name,
         face: o.owner.face,
-        line: o.owner.title ?? labels.owner,
+        line: labels.owner,
         onOpen: () => {
           closeSheet();
           showPerson({ personId: o.owner.personId });

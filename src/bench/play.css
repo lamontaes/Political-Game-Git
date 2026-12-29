@@ -7230,6 +7230,12 @@ body.color-blind .meeting-member.vote-abstain {
   padding: 10px 12px;
   background: var(--wash);
 }
+/* The list starts level with the picture and runs the page's height. */
+#sheet-body .find-job .pick-list.roster {
+  margin: 0;
+  max-height: none;
+  height: auto;
+}
 #sheet-body .find-job .pick-list .pick {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -7291,8 +7297,6 @@ body.color-blind .meeting-member.vote-abstain {
   grid-template-columns: var(--job-label-w) minmax(0, 1fr);
   justify-items: start;
   text-align: left;
-}
-.find-job-facts > :not(.acts) > :first-child {
   color: var(--gold);
 }
 #sheet-body .find-job-facts .record-value {
@@ -7306,6 +7310,10 @@ body.color-blind .meeting-member.vote-abstain {
 .find-job-actions {
   justify-content: flex-end;
   margin-top: auto;
+}
+/* Leaving the job held now stands at the other end of Apply's line. */
+.find-job-actions > [data-testid="leave-job"] {
+  margin-right: auto !important;
 }
 #sheet-body .find-job-actions .action,
 #sheet-body .find-job-filters .action {
