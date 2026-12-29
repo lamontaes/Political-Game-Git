@@ -13264,3 +13264,8 @@ body.less-motion *::after {
   letter-spacing: 0;
   font-size: 19px;
 }
+
+/* Later's one button for the next dates, at the foot, on the right. */
+#sheet-body .calendar-key .week-next-dates {
+  margin-left: auto;
+}

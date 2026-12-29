@@ -987,8 +987,6 @@
   "calendar": {
     "today": "Today",
     "later": "Later",
-    "earlierDays": "Earlier days",
-    "laterDays": "Later days",
     "upcoming": "Coming up",
     "advance": "Go to this day",
     "attend": "Attend",
