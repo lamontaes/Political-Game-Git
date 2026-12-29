@@ -13,7 +13,7 @@ import {
   type BillRow,
   billForm,
 } from "../../../src/core2/modules/legislature";
-import { townSeats } from "../../../src/core2/modules/offices";
+import { officeById, townSeats } from "../../../src/core2/modules/offices";
 import { coreAPI } from "../../../src/core2/state";
 import { billPageView, billStage } from "../../../src/bench/bill-stage";
 import { seatAct, seatView } from "../../../src/bench/legislature";
@@ -347,6 +347,38 @@ describe(`the bill page's view (seed ${seed})`, () => {
     }
     throw new Error(
       `no drawn place showed the town's House member (seed ${seed}): ${tried.join("; ")}`,
+    );
+  }, 310_000);
+
+  // A member of Congress from a state the world has not loaded has no office rows; the page
+  // used to fail on their bill, so pressing it did nothing.
+  it("opens a House bill whose sponsor sits for a state the world has not loaded", () => {
+    const draw = drawPlace(`${seed}:far:0`, "bill-page-far");
+    const world = buildBenchWorld(draw.seed, gameStartDate(), {
+      twoLevel: true,
+      placeKey: draw.key,
+    });
+    const api = coreAPI(world.core);
+    const far = members(api, FEDERAL_HOUSE).find(
+      (term) => !officeById(api, term.officeId),
+    );
+    expect(far, `${draw.name}: a member from another state`).toBeDefined();
+    const dev = new DevMode(
+      world.core,
+      world.director,
+      new BenchPlayer(world.core, world.director),
+      world.placeId,
+    );
+    const filed = dev.introduce({
+      bodyOfficeId: FEDERAL_HOUSE,
+      sponsorId: memberKey(far!),
+      series: "minimum-wage",
+      value: 1500,
+    }).bill;
+    const page = billPageView(world.core, filed.id);
+    expect(page.sponsorSeat, draw.name).toContain("U.S. Representative");
+    process.stdout.write(
+      `far sponsor: ${draw.name} (${draw.key}, seed ${draw.seed}) ${page.sponsorSeat}\n`,
     );
   }, 310_000);
 
