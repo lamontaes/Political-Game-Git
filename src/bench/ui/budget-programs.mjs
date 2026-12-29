@@ -1,4 +1,4 @@
-import { dateWords, moneyWords } from "../../english/plain-words.mjs";
+import { dateWords } from "../../english/plain-words.mjs";
 import { el } from "./dom.mjs";
 import { makeButton } from "./button.mjs";
 import { budgetMoney } from "./budget-money.mjs";
@@ -96,7 +96,11 @@ export function renderOtherPrograms(gov, openLine, controls) {
               dateTime: payment.date,
               textContent: dateWords(payment.date),
             }),
-            el("b", { textContent: moneyWords(payment.amountMinor) }),
+            el("b", {
+              textContent: budgetMoney(payment.amountMinor, gov.level, {
+                entry: true,
+              }),
+            }),
           ),
         );
       }

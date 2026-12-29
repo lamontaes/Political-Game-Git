@@ -4666,6 +4666,7 @@ body:not(.dev) .dev-only {
   padding: 0;
 }
 .strip-screen.budget-overview {
+  align-items: stretch;
   height: 100%;
   min-height: 0;
   display: flex;
