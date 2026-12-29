@@ -771,6 +771,20 @@ ol {
 #front:has(#cr-screen:not([hidden])) {
   --panel-tint: rgba(26, 21, 17, 0.9);
 }
+/* The heavy tint stops short of the brass corners, so they stay bright as drawn. */
+#front:has(#front-main:not([hidden]))::before,
+#front:has(#cr-screen:not([hidden]))::before {
+  clip-path: polygon(
+    26px 0,
+    calc(100% - 26px) 0,
+    100% 26px,
+    100% calc(100% - 26px),
+    calc(100% - 26px) 100%,
+    26px 100%,
+    0 calc(100% - 26px),
+    0 26px
+  );
+}
 #front:has(#front-main:not([hidden])) {
   left: 5.4%;
   top: 48%;
