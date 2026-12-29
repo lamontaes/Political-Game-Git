@@ -9949,6 +9949,8 @@ body.less-motion *::after {
 }
 #sheet-body .bill-reading .board-cols > .mx3col {
   max-height: none;
+  min-width: 0;
+  overflow: visible;
   overflow-wrap: anywhere;
 }
 .bill-reading .sec {
@@ -10068,10 +10070,26 @@ body.less-motion *::after {
   color: var(--gold);
   font-size: 17px;
 }
-/* A column longer than the page scrolls in itself; nothing is cut off. */
-#sheet-body .bill-reading .board-cols > .mx3col {
-  min-height: 0;
-  overflow-y: auto;
+/* An opened bill longer than the panel has one scrollbar, for the whole page:
+   its columns stand at their own heights and none scrolls by itself. */
+.bill-reading .roster-page {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(214, 189, 132, 0.55) transparent;
+}
+#sheet-body .bill-reading .roster-page > .bill-board,
+#sheet-body .bill-reading .bill-board > .board-cols {
+  flex: 0 0 auto;
+  grid-template-rows: auto;
+  align-items: start;
+}
+/* Today's amount and the bill's share the narrow column they stand in. */
+.bill-reading .bill-compare {
+  gap: 8px;
+}
+.bill-reading .bill-compare-cell {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 8px;
 }
 /* An opened bill is as tall as what is on it. */
 #sheet:has(.bill-reading) #sheet-body,
