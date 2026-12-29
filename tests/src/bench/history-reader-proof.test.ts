@@ -39,7 +39,6 @@ import {
 } from "../../../src/bench/dev-trace";
 import { heardItems } from "../../../src/bench/calendar";
 import { knownCard } from "../../../src/bench/card";
-import { loadingStory } from "../../../src/bench/loading";
 import { nationStories } from "../../../src/bench/nation-news";
 import { openingArrivalMinute } from "../../../src/director/opening-evening";
 import { roomIds } from "../../../src/bench/scene";
@@ -407,19 +406,6 @@ function proveWorld(
       },
     ],
   ];
-
-  // The loading story: each sentence's record.
-  const loading = loadingStory(core, me).years.flatMap((year) =>
-    year.lines.map((line) => ({ id: line.recordId, owner: me })),
-  );
-  out.push(
-    tally(
-      core,
-      "loading story",
-      loading,
-      scopeOf(core, [...personReads(me), ...nationReads]),
-    ),
-  );
 
   // Every card the player can open at home and around town: each line of
   // their story, each seat reached, by its records.

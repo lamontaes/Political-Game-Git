@@ -1456,18 +1456,6 @@ input[type="range"]::-moz-range-thumb {
 #front-status:empty {
   display: none;
 }
-/* The loading messages: every step the build has passed, the current one lit. */
-#front-status span {
-  display: block;
-  opacity: 0.55;
-}
-#front-status span.now {
-  opacity: 1;
-}
-#front-status span.quip {
-  opacity: 0.8;
-  font-style: italic;
-}
 /* One header treatment for every title-side panel: the gold name, a thin
    gold rule, then room before the first control. */
 #front .title {
@@ -4162,72 +4150,6 @@ body:not(.dev) .dev-only {
     var(--raised);
   border-color: rgba(214, 189, 132, 0.55);
 }
-/* ---- Loading worth watching (Lane 4, path 3) ----
-   The built world's past while the first scene is drawn: a year counter
-   over a map that fills in and the journal writing itself. Never a scroll:
-   the journal keeps its newest lines at the foot and lets the oldest go. */
-#loading-story {
-  position: fixed;
-  /* Under the loading card at the top left, centered across the window. */
-  bottom: var(--gutter);
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 7;
-  width: min(640px, calc(var(--vw) - 2 * var(--gutter)));
-  /* The panel grows with its lines up to the cap, so a short story never
-     leaves the top half empty (the CTO, Nov 24). */
-  max-height: min(420px, calc(var(--vh) - 2 * var(--gutter) - 230px));
-  padding: 20px 24px;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  cursor: pointer;
-}
-.loading-year {
-  font: 600 var(--t-name)/1 var(--name);
-  letter-spacing: 0.04em;
-  color: var(--gold);
-  font-variant-numeric: tabular-nums;
-}
-.loading-body {
-  flex: 1;
-  min-height: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
-  gap: 24px;
-  margin-top: 14px;
-}
-.loading-journal {
-  min-height: 0;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-}
-.loading-journal p {
-  margin: 0 0 8px;
-  animation: loading-write 0.6s ease both;
-}
-.loading-journal.written p {
-  animation: none;
-}
-@keyframes loading-write {
-  from {
-    opacity: 0;
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    opacity: 1;
-    clip-path: inset(0 0 0 0);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .loading-journal p {
-    animation: none;
-  }
-}
-
 /* ---- The approved strip screens (owner, Nov 7, 2026; docs/mocks/2026-11-07-approved/):
    You, the person card, Government and Budgets. Section header strips of their own depth
    with spacing and type and no box (owner, Nov 5 and Nov 16), a bust that ends in a soft fade,

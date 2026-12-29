@@ -5989,8 +5989,6 @@ function openConversationNow(
     visitOrganizationId?: string;
     /** The talk is a phone call: words that fit only in person are held back by the fact "by-phone". */
     byPhone?: boolean;
-    /** A written exchange supplies both sides after the called person picks up. */
-    phoneOpeningOnly?: boolean;
     /** Only looking whether there is anything to say (the room's check): nothing is learned. */
     look?: boolean;
   } = {},
@@ -6071,11 +6069,6 @@ function openConversationNow(
         act: "tell",
         ...turn.line,
       });
-  if (options.byPhone && options.phoneOpeningOnly) {
-    // No automatic reply for the caller and no unrelated topic or news.
-    conversation.lines = conversation.lines.slice(0, 1);
-    return conversation;
-  }
   // At home, a scene with the household's hard news opens by asking for the player's attention
   // ("We need to talk.") instead of a greeting (owner, Oct 14, 2026, night: a
   // mother asking the player to sit down).

@@ -1,5 +1,4 @@
 import { applyCoreEvent } from "../core2/state";
-import { openConversation } from "../director/conversation";
 import { lossCall } from "../director/pages/world/race";
 import { winnerOnLine } from "./loss-call";
 import { electionNight, resultMomentOf } from "./election-night";
@@ -126,17 +125,7 @@ export function resultCall(url: URL) {
   }
   if (action === "dial") {
     if (c.receipt) return null;
-    const phone = openConversation(core, moment.playerId, moment.themId, {
-      byPhone: true,
-      phoneOpeningOnly: true,
-    });
-    const first = phone.lines[0];
-    const pickedUp =
-      phone.byPhone &&
-      phone.otherId === moment.themId &&
-      first?.speakerId === moment.themId &&
-      first.kind === "greet";
-    const open = pickedUp ? connected(c) : undefined;
+    const open = connected(c);
     if (!open) return null;
     applyCoreEvent(core, {
       ...event,

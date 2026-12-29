@@ -6,7 +6,6 @@ import type { Director } from "../director/ledger";
 import type { BenchPlayer } from "./player";
 import { openConversation } from "../director/conversation";
 import { type BenchFilingVisit } from "./filing";
-import { type LoadingStory } from "./loading";
 import type { openingFrames } from "./opening";
 import { openingArrivalMinute } from "../director/opening-evening";
 import { DevMode } from "./dev-mode";
@@ -62,9 +61,7 @@ export interface ServerState {
   nightsWatched: Set<string>;
   canvassedOn: Set<string>;
   /** What the loading screen plays, from the world being built (loading.ts). */
-  loadingPeek: LoadingStory | null;
   /** The loading card's dry lines for the build in progress, with its place said in them. */
-  loadingLines: Record<string, string[]> | null;
   /** Where the build is, for the loading screen's polls. */
   buildProgress: { stage: string; done: number; total: number };
   /** The opening, prepared during loading. */
@@ -93,8 +90,6 @@ export const state: ServerState = {
   tapped: undefined,
   nightsWatched: new Set<string>(),
   canvassedOn: new Set<string>(),
-  loadingPeek: null,
-  loadingLines: null,
   buildProgress: { stage: "done", done: 0, total: 0 },
   opening: undefined,
   marker: undefined,

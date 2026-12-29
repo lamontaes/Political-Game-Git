@@ -355,8 +355,6 @@ export type BuildStage =
   | "done";
 type BuildOptions = {
   placeKey?: string;
-  /** Told the start place the moment the build settles on it (the loading card says where it is). */
-  onPlace?: (place: { displayName: string; withinName: string | null }) => void;
   /**
    * Places a new game's draw already found no player in (every adult in group
    * quarters), each with its reason: the draw passes them over and takes the
@@ -408,11 +406,6 @@ type BuildOptions = {
    * (the speed guard measures and hashes it; scripts/core2-guard/month.mjs).
    */
   onOpening?: (input: CoreInput) => void;
-  /**
-   * The built world, once its past and people exist and before the opening
-   * story and first scene are drawn: the loading screen plays from it.
-   */
-  onWorld?: (core: CoreState, playerId: string | undefined) => void;
   /**
    * The bench's New game says whom the game opens on once the world is built
    * (`openTheGame`, handler.ts), so the address is recorded then, for them.
@@ -556,7 +549,6 @@ function* benchWorldStages(
         ),
       );
   if (!place) throw new Error(`Unknown place key: ${options.placeKey}`);
-  options.onPlace?.(place);
   const settings = options.settings ?? {};
   checkWorldSettings(settings);
   // Day one is what the century from 1925 left (owner, Dec 7: "It's all simulated by the game").
@@ -911,7 +903,6 @@ function* benchWorldStages(
     if (home) openHouseholdOutlets(coreAPI(core), home);
   }
   director.start(core);
-  options.onWorld?.(core, playerId);
   yield "opening";
   // The opening, told as a story from the records (owner, Oct 14, 2026): the
   // President's address and that night's news, composed once while the

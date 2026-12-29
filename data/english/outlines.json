@@ -528,53 +528,6 @@
         }
       ]
     },
-    "loading-story": {
-      "surface": "journal",
-      "budgets": {
-        "*": 3
-      },
-      "sections": [
-        {
-          "name": "born",
-          "shapes": ["loading-born"]
-        },
-        {
-          "name": "school",
-          "shapes": ["loading-school"]
-        },
-        {
-          "name": "moved",
-          "shapes": ["loading-moved"]
-        },
-        {
-          "name": "finished",
-          "shapes": ["loading-finished"]
-        },
-        {
-          "name": "college",
-          "shapes": ["loading-college"]
-        },
-        {
-          "name": "job",
-          "shapes": ["loading-job"]
-        },
-        {
-          "name": "lost",
-          "shapes": ["loading-lost"]
-        },
-        {
-          "name": "now",
-          "shapes": ["loading-now"],
-          "required": true
-        }
-      ],
-      "specificFloor": {
-        "value": 30,
-        "tag": "TUNABLE",
-        "spread": "6 to 60",
-        "note": "The loading story's sections hold 30 to 60 lines with one fact each and a few with two (the history facts); at the general floor of 6, a world with the history saw only its few two-fact lines and 127 of 360 lines never played (W7's draw count, Nov 24)."
-      }
-    },
     "journal-evening": {
       "surface": "journal",
       "budgets": {
@@ -1371,27 +1324,6 @@
       "needs": ["point-heard"],
       "pull": ["personality-v1:facet-calm"]
     },
-    "loading-born": {
-      "moves": ["born"]
-    },
-    "loading-school": {
-      "moves": ["school"]
-    },
-    "loading-moved": {
-      "moves": ["moved"]
-    },
-    "loading-finished": {
-      "moves": ["finished"]
-    },
-    "loading-college": {
-      "moves": ["college"]
-    },
-    "loading-lost": {
-      "moves": ["lost"]
-    },
-    "loading-now": {
-      "moves": ["now"]
-    },
     "watched-said-mine": {
       "moves": ["watched", "stance", "said?", "mine"],
       "needs": ["about"],
@@ -1454,9 +1386,6 @@
     "running-alone": {
       "moves": ["running"],
       "fallback": true
-    },
-    "loading-job": {
-      "moves": ["job"]
     },
     "chapter-open-born": {
       "moves": ["born"]

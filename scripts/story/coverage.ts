@@ -32,7 +32,6 @@ const KINDS = [
   "office",
   "campaign",
   "work-community",
-  "loading",
   "scenes",
 ] as const;
 
@@ -57,7 +56,6 @@ const BANK_KIND: Readonly<Record<string, string>> = {
   "bill-paper": "office",
   notice: "office",
   "campaign-standing": "campaign",
-  "outline-loading": "loading",
   "scene-talk": "scenes",
 };
 

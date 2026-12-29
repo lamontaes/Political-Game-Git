@@ -14,7 +14,6 @@ import {
 } from "./ui/talk-box.mjs";
 import { showToast, hideToast } from "./ui/toast.mjs";
 import { noteLines } from "./ui/office-note.mjs";
-import { loadingLines } from "./ui/loading-lines.mjs";
 import { metricsScreen } from "./ui/metrics-screen.mjs";
 import { mountRail } from "./ui/rail.mjs";
 import { chamberHeader } from "./ui/chamber.mjs";
@@ -1844,16 +1843,27 @@ function electionNight(night) {
       : night.steps;
     let at = 0;
     const phone = night.phone;
-    const request = (action, pick) => post("/api/election-night/call?" + new URLSearchParams({
-      id: me.id, contestId: night.contestId, to: phone.contact.id, action,
-      ...(pick === undefined ? {} : { pick: String(pick) }),
-    }));
-    const speak = ({contact, view}) => {
+    const request = (action, pick) =>
+      post(
+        "/api/election-night/call?" +
+          new URLSearchParams({
+            id: me.id,
+            contestId: night.contestId,
+            to: phone.contact.id,
+            action,
+            ...(pick === undefined ? {} : { pick: String(pick) }),
+          }),
+      );
+    const speak = ({ contact, view }) => {
       show("returns", false);
       showTalk(true);
       setWho(contact.id, contact.name, true);
-      setScales({available:false});
-      const heard = lines => lines.map(line => ({text: line.text, speakerId: line.who ? contact.id : undefined}));
+      setScales({ available: false });
+      const heard = (lines) =>
+        lines.map((line) => ({
+          text: line.text,
+          speakerId: line.who ? contact.id : undefined,
+        }));
       const greeting = heard(view.opens.lines);
       let answered = false;
       const closeCall = () => {
@@ -1870,14 +1880,27 @@ function electionNight(night) {
       };
       const answerWith = async (key) => {
         if (answered) return;
-        const {answer} = await request("reply",key);
+        const { answer } = await request("reply", key);
         answered = true;
         exchange = undefined;
-        const picked = view.picks.find(p => p.at === key);
+        const picked = view.picks.find((p) => p.at === key);
         const lines = [];
-        if (picked) lines.push(talkLine({kind: picked.act ? "speech narration" : "history mine", text:picked.text, ...(picked.act ? {} : {who:$("card-name").textContent})}));
-        for (const line of answer.lines) lines.push(talkLine({kind:line.who ? "speech" : "speech narration", text:line.text}));
-        fillTalk({lines,replies:[]});
+        if (picked)
+          lines.push(
+            talkLine({
+              kind: picked.act ? "speech narration" : "history mine",
+              text: picked.text,
+              ...(picked.act ? {} : { who: $("card-name").textContent }),
+            }),
+          );
+        for (const line of answer.lines)
+          lines.push(
+            talkLine({
+              kind: line.who ? "speech" : "speech narration",
+              text: line.text,
+            }),
+          );
+        fillTalk({ lines, replies: [] });
         onContinue = closeCall;
       };
       exchange = {
@@ -1890,7 +1913,10 @@ function electionNight(night) {
         },
         leave: hangUp,
       };
-      fillTalk({lines:spokenLines(greeting),replies:replies(view.picks,p=>talkPress(() => answerWith(p.at)))});
+      fillTalk({
+        lines: spokenLines(greeting),
+        replies: replies(view.picks, (p) => talkPress(() => answerWith(p.at))),
+      });
     };
     if (phone?.view) return speak(phone);
     let busy = false;
@@ -1912,9 +1938,10 @@ function electionNight(night) {
             if (busy) return;
             busy = true;
             if (phone) await request("close");
-            else await post(
-              `/api/election-night/watched?${new URLSearchParams({ id: me.id, contestId: night.contestId })}`,
-            );
+            else
+              await post(
+                `/api/election-night/watched?${new URLSearchParams({ id: me.id, contestId: night.contestId })}`,
+              );
             show("returns", false);
             resolve();
           },
@@ -1922,7 +1949,10 @@ function electionNight(night) {
       );
       if (phone && at === steps.length - 1) {
         const next = $("returns-next");
-        const dial = makeButton({className:"action",textContent:"☎ " + phone.contact.name});
+        const dial = makeButton({
+          className: "action",
+          textContent: "☎ " + phone.contact.name,
+        });
         dial.id = "returns-dial";
         dial.onclick = async () => {
           if (busy) return;
@@ -1935,7 +1965,7 @@ function electionNight(night) {
         };
         const row = buttonRow();
         next.replaceWith(row);
-        row.append(dial,next);
+        row.append(dial, next);
       }
     };
     draw();
@@ -3684,7 +3714,9 @@ const sheets = {
                                 });
                                 ask.dataset.testid = "ask-about-opening";
                                 ask.addEventListener("click", () =>
-                                  talkTo(o.ask.otherId, undefined, { position: o.recordId }),
+                                  talkTo(o.ask.otherId, undefined, {
+                                    position: o.recordId,
+                                  }),
                                 );
                                 return ask;
                               })(),
@@ -7378,76 +7410,11 @@ async function openLife(life) {
 }
 
 /**
- * Loading worth watching (Lane 4, path 3): while the first scene is drawn,
- * the world just built tells its past. A year counter runs through the
- * years of your life; each year writes its lines of your story into the
- * journal. Everything comes from the
- * built world's records (/api/newlife/story, loading.ts). A click, or the
- * end of the years, finishes it. Resolves when it is done.
+ * The loading card's bar follows the server's build (/api/newlife/progress): a new life's, or a
+ * saved life's while it loads. The server builds the world in steps (BuildStage in world.ts); the
+ * bar fills by one step for each step finished.
  */
-/** How long the loading story's last line stays before the card closes (ms). Engineering value, not a game number. */
-const LAST_LINE_MS = 2500;
-function playLoadingStory(story) {
-  const panel = $("loading-story");
-  const years = story?.years ?? [];
-  if (!years.length) return Promise.resolve();
-  const journal = $("loading-journal");
-  journal.replaceChildren();
-  show("loading-story", true);
-  // About six seconds in all, at most seven tenths of a second a year.
-  const step = Math.min(700, 6000 / years.length);
-  return new Promise((resolve) => {
-    let at = 0;
-    let shown = years[0].year;
-    let timer;
-    const finish = () => {
-      window.clearTimeout(timer);
-      panel.removeEventListener("click", finish);
-      // Every line shows whole once the story ends: a line still being
-      // written when the years run out or the player clicks is never left
-      // cut mid-word (the CTO, Nov 24: "Utah has its usual prob").
-      journal.classList.add("written");
-      $("loading-year").textContent = String(years.at(-1).year);
-      resolve();
-    };
-    panel.addEventListener("click", finish);
-    const next = () => {
-      // The last line is written whole and stays long enough to read before
-      // the card closes (pre-grade round 5, Nov 24: the card closed while
-      // "It's January 2025..." was still fading in).
-      if (at >= years.length) {
-        journal.classList.add("written");
-        timer = window.setTimeout(finish, LAST_LINE_MS);
-        return;
-      }
-      const year = years[at];
-      // The counter runs up to the year, a year at a time.
-      if (shown < year.year) {
-        shown += 1;
-        $("loading-year").textContent = String(shown);
-        timer = window.setTimeout(next, Math.min(80, step / 4));
-        return;
-      }
-      $("loading-year").textContent = String(year.year);
-      journal.append(
-        ...year.lines.map((row) => prose(row.text, "loading-line")),
-      );
-      at += 1;
-      timer = window.setTimeout(next, step);
-    };
-    next();
-  });
-}
-
-/**
- * The loading card's bar and line follow the server's build (/api/newlife/progress): a new
- * life's, or a saved life's while it loads. The server builds the world in twelve steps
- * (BuildStage in world.ts); a step is named while it runs and the bar fills one twelfth for
- * each step finished. `onStory` runs once the built world has its story to play.
- */
-/** How long a dry loading line stays before the next one (ms). Engineering value, not a game number. */
-const QUIP_MS = 3000;
-function followBuild(bar, onStory) {
+function followBuild(bar) {
   const STEPS = [
     "people",
     "past",
@@ -7463,74 +7430,23 @@ function followBuild(bar, onStory) {
     "warmup",
     "opening",
   ];
-  show("front-status", true);
+  $("front-status").textContent = "";
   bar.hidden = false;
   bar.firstElementChild.style.width = "0";
-  // A poll still in flight when the build ends leaves the line alone.
+  // A poll still in flight when the build ends leaves the bar alone.
   let built = false;
-  // The step's own dry lines (from the build's progress), one at a time, a new one every few seconds,
-  // never the same line twice in one load. Each load starts at the next place in the pool, so
-  // two loads in a row do not open on the same line.
-  let quip = { stage: "", text: "" };
-  // The pools come with the build's progress, said for the place being built.
-  let lines = {};
-  const used = new Set();
-  let started = 0;
-  try {
-    started = Number(localStorage.getItem("loading-quip-start") ?? 0) || 0;
-    localStorage.setItem("loading-quip-start", String(started + 1));
-  } catch {
-    // Private windows and blocked storage just start at the top of each pool.
-  }
-  const nextQuip = (stage) => {
-    const pool = lines[stage] ?? [];
-    const fresh = pool.filter((line) => !used.has(line));
-    if (!fresh.length) return quip.stage === stage ? quip.text : "";
-    const text = fresh[started % fresh.length];
-    used.add(text);
-    return text;
-  };
-  let lit = "";
-  const render = (stage, last) => {
-    const now = stage === "done" ? -1 : last - 1;
-    $("front-status").replaceChildren(
-      ...loadingLines(
-        STEPS.slice(0, last).map((step) => controls.loading?.[step] ?? ""),
-        now,
-        now >= 0 ? quip.text : "",
-      ),
-    );
-  };
-  const turn = setInterval(() => {
-    if (built || !lit) return;
-    quip = { stage: lit, text: nextQuip(lit) };
-    render(lit, STEPS.indexOf(lit) + 1);
-  }, QUIP_MS);
   const poll = setInterval(async () => {
     const p = await api("/api/newlife/progress").catch(() => undefined);
-    if (p?.story) onStory?.();
-    if (p?.lines) lines = p.lines;
     if (!p || built) return;
-    // The step in plain words, and a bar that shows how many steps are done; no counts.
     const at =
       p.stage === "done" ? STEPS.length : Math.max(STEPS.indexOf(p.stage), 0);
     bar.firstElementChild.style.width = `${Math.round((at / STEPS.length) * 100)}%`;
-    // Every step's line stays: each one the build has passed is listed in order, including any
-    // that finished between two polls, so the card reads as the loading messages, not one line.
-    const last = p.stage === "done" ? STEPS.length : at + 1;
-    lit = p.stage === "done" ? "" : p.stage;
-    // A new step opens on a new line at once.
-    if (lit && quip.stage !== lit) quip = { stage: lit, text: nextQuip(lit) };
-    render(p.stage, last);
   }, 400);
   return {
     stop() {
       clearInterval(poll);
-      clearInterval(turn);
       built = true;
-      // Built: the bar is full and no "Ready" line is left behind.
       bar.firstElementChild.style.width = "100%";
-      $("front-status").replaceChildren();
     },
   };
 }
@@ -7552,13 +7468,7 @@ async function startLife({ custom = false, pick = false, placeKey, person }) {
   document.querySelector("#front > .title").textContent =
     chosenName || GAME_TITLE;
   const bar = document.querySelector("#front .progress");
-  // The world's story plays once the world exists (playLoadingStory).
-  let playback = null;
-  const playStory = () =>
-    (playback ??= api("/api/newlife/story")
-      .catch(() => null)
-      .then((story) => playLoadingStory(story)));
-  const progress = followBuild(bar, playStory);
+  const progress = followBuild(bar);
   try {
     const settings = custom ? worldSettings() : undefined;
     // Outside Custom world, a fresh seed draws the world.
@@ -7578,10 +7488,6 @@ async function startLife({ custom = false, pick = false, placeKey, person }) {
     if (loadingTitle && life.placeName)
       loadingTitle.textContent = life.placeName;
     if (life.capitol) $("backdrop").src = capitolSrc(life.capitol);
-    // The story plays to its end (or a click) before the life opens (Advanced has none:
-    // nobody is picked yet).
-    await playStory();
-    show("loading-story", false);
     // Advanced: the world is built; choose whom to play, with no address.
     if (pick) {
       await offerPlayAs(life);

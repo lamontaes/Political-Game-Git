@@ -43,7 +43,6 @@ import {
 import { gameStartDate } from "../core2/game-start";
 import { personCard } from "./card";
 import { openingFrames } from "./opening";
-import { loadingStory } from "./loading";
 import { faceOf, scenePlace } from "./scene";
 import { TITLE_ROTATE_SECONDS, titleRotation } from "./title";
 
@@ -62,8 +61,6 @@ import type { CoreState, PersonId } from "../core2/types";
 import { recordOpeningStory } from "../director/opening-story";
 import { benchProgress } from "./progress";
 import { handleDev } from "./dev-api";
-import { loadingStepLines } from "../english/loading-step-words";
-import { spoken, stateInSentence } from "../director/words";
 /** What the server holds before any life, for a replay to start from. */
 const EMPTY_STATE: ServerState = { ...state };
 export const serialize = (value: unknown) =>
@@ -164,13 +161,11 @@ const ROUTES: readonly Route[] = [
         // The whole town, two-level (OPUS-CORE): full people for the
         // player's circle and officials, counts for everyone else.
         state.buildProgress = { stage: "people", done: 0, total: 0 };
-        state.loadingPeek = null;
         // The person chosen in the creator, read before the build: the
         // player is the resident born nearest the chosen birthday.
         const chosen = url.searchParams.get("person")
           ? readChosenPerson(url.searchParams.get("person")!)
           : undefined;
-        state.loadingLines = null;
         // Advanced: whom to play is picked once the world is built (/api/play).
         const pick = url.searchParams.get("pick") === "1";
         // Every game opens on the one start date (owner, Oct 14, 2026).
@@ -181,15 +176,6 @@ const ROUTES: readonly Route[] = [
             twoLevel: true,
             warmUpDays: OPENING_WARMUP_DAYS,
             opensLater: true,
-            // The loading card's dry lines name the place being built.
-            onPlace: (place) => {
-              state.loadingLines = loadingStepLines({
-                place: spoken(place),
-                ...(place.withinName
-                  ? { state: stateInSentence(place.withinName) }
-                  : {}),
-              });
-            },
             // Who the player is, chosen before the world's first weeks run.
             ...(chosen
               ? {
@@ -197,10 +183,6 @@ const ROUTES: readonly Route[] = [
                     applyChosenPerson(core, playerId, chosen),
                 }
               : {}),
-            onWorld: (built, id) => {
-              // The years told while it loads are the player's, who isn't picked yet in Advanced.
-              if (id && !pick) state.loadingPeek = loadingStory(built, id);
-            },
             ...(chosen
               ? {
                   playerBirthDate: chosenBirthDate(chosen),
@@ -320,19 +302,7 @@ const ROUTES: readonly Route[] = [
     run: async ({ send }) => {
       send(200, {
         ...state.buildProgress,
-        story: state.loadingPeek !== null,
-        // The dry line pool of each step, with the start place said in it.
-        lines: state.loadingLines ?? {},
       });
-      return;
-    },
-  },
-  // The loading screen's story, once the world exists (loading.ts).
-  {
-    match: ({ request, url }) =>
-      request.method === "GET" && url.pathname === "/api/newlife/story",
-    run: async ({ send }) => {
-      send(200, state.loadingPeek);
       return;
     },
   },
