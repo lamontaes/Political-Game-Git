@@ -84,7 +84,7 @@ const at = (node, x, y) => {
 };
 
 export function peopleMapScreen({ me, around, people, labels, onOpen }) {
-  const height = Math.min(HIGH, Math.max(420, viewHeight() - 242));
+  const height = Math.min(HIGH, Math.max(420, viewHeight() - 206));
   const scale = height / HIGH;
   const holder = el("div", { className: "people-map" });
   const stage = el("div", { className: "people-stage" });
@@ -204,10 +204,10 @@ export function peopleMapScreen({ me, around, people, labels, onOpen }) {
   search.classList.add("people-search");
   search.setAttribute("aria-label", labels.search);
   draw();
-  holder.append(
-    el("div", { className: "people-chips" }, ...chips),
-    stage,
-    search,
-  );
-  return [holder];
+  holder.append(stage, search);
+  // The groups stand on the title's own row, left of the close.
+  return {
+    tools: el("div", { className: "people-chips" }, ...chips),
+    body: [holder],
+  };
 }

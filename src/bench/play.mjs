@@ -3848,11 +3848,14 @@ const sheets = {
     const map = await api(
       `/api/people-map?${new URLSearchParams({ id: me.id })}`,
     );
-    return peopleMapScreen({
+    const screen = peopleMapScreen({
       ...map,
       labels: controls.peopleMap,
       onOpen: (personId) => showPerson({ personId }, () => openSheet("people")),
     });
+    // The group buttons stand on the title's own row.
+    if (openTab === "people") $("sheet-tabs").replaceChildren(screen.tools);
+    return screen.body;
   },
   /**
    * You, as the owner approved it on Nov 7 (item 53; the mock's you-ol-g): your

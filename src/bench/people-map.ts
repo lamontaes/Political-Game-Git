@@ -15,10 +15,74 @@ export type MapGroup = "home" | "family" | "work" | "town";
 /** The order the groups stand in around the player. */
 const AROUND: readonly MapGroup[] = ["family", "town", "work", "home"];
 
+/** The town's name without its state, as drawn. */
+function townOf(placeId: string): string {
+  const name = corePlaceByJurisdictionId(placeId as never)?.displayName;
+  if (!name) throw new Error(`No name for the place ${placeId}.`);
+  return name.split(",")[0]!.trim();
+}
+
+/** A House or a Senate is sat in; a council, a board or a commission is sat on. */
+const SAT_ON = /\b(council|board|commission|committee|court)\b/i;
+
+/**
+ * What one living person is to the player, in the words under their name,
+ * and the group that colors their line. Every page that says it reads this.
+ */
+export function whatTheyAreTo(
+  core: CoreState,
+  playerId: string,
+  otherId: string,
+): { readonly group: MapGroup; readonly label: string } {
+  const player = core.people.get(playerId as PersonId)!;
+  const person = core.people.get(otherId as PersonId)!;
+  const labels = controls.peopleMap;
+  const kind = [...(core.relationshipsByPerson.get(player.id) ?? [])]
+    .map((id) => core.relationships.get(id))
+    .find(
+      (row) => row && (row.actorId === otherId || row.otherId === otherId),
+    )?.kind;
+  const home = core.households
+    .get(player.householdId)
+    ?.memberIds.includes(person.id);
+  const relation = relationWord(
+    core,
+    otherId,
+    familyFactsOf(player).get(person.id)?.relation,
+  );
+  const mine = personWorkOf(core, playerId).job?.organizationId;
+  const work = personWorkOf(core, otherId);
+  const worksHere = mine !== undefined && work.job?.organizationId === mine;
+  const group: MapGroup = home
+    ? "home"
+    : relation || kind === "family"
+      ? "family"
+      : worksHere || kind === "coworker"
+        ? "work"
+        : "town";
+  const office = work.offices[0];
+  const label = relation
+    ? labels.myRelation.replace("{relation}", relation)
+    : home
+      ? labels.livesWithMe
+      : office
+        ? office.bodyName
+          ? (SAT_ON.test(office.bodyName)
+              ? labels.onBody
+              : labels.inBody
+            ).replace("{body}", office.bodyName)
+          : office.title
+        : group === "work"
+          ? worksHere
+            ? labels.worksWithMe
+            : labels.workedWithMe
+          : labels.livesIn.replace("{place}", townOf(person.placeId));
+  return { group, label };
+}
+
 export function peopleMap(core: CoreState, playerId: string) {
   const player = core.people.get(playerId as PersonId);
   if (!player) throw new Error("No such person.");
-  const labels = controls.peopleMap;
   // faceOf gives a child none: the name only.
   const faceFor = (id: string) => faceOf(core, id, facePlace(core, playerId));
   const ties = new Map(
@@ -33,45 +97,14 @@ export function peopleMap(core: CoreState, playerId: string) {
   const home = new Set(
     core.households.get(player.householdId)?.memberIds ?? [],
   );
-  const kin = familyFactsOf(player);
-  const employerOf = (id: string) => personWorkOf(core, id).job?.organizationId;
-  const mine = employerOf(playerId);
   const ids = [...new Set<string>([...home, ...ties.keys()])].filter(
     (id) => id !== playerId && core.people.get(id as PersonId)?.alive,
   );
   const shown = new Set(ids);
-  // The town's name without its state, as drawn.
-  const townOf = (placeId: string) => {
-    const name = corePlaceByJurisdictionId(placeId as never)?.displayName;
-    if (!name) throw new Error(`No name for the place ${placeId}.`);
-    return name.split(",")[0]!.trim();
-  };
   const people = ids.map((id) => {
     const person = core.people.get(id as PersonId)!;
     const tie = ties.get(id as PersonId);
-    const relation = relationWord(core, id, kin.get(id as PersonId)?.relation);
-    const worksHere = mine !== undefined && employerOf(id) === mine;
-    const group: MapGroup = home.has(id as PersonId)
-      ? "home"
-      : relation || tie?.kind === "family"
-        ? "family"
-        : worksHere || tie?.kind === "coworker"
-          ? "work"
-          : "town";
-    const office = personWorkOf(core, id).offices[0];
-    const label = relation
-      ? labels.myRelation.replace("{relation}", relation)
-      : group === "home"
-        ? labels.livesWithMe
-        : office
-          ? office.bodyName
-            ? labels.onBody.replace("{body}", office.bodyName)
-            : office.title
-          : group === "work"
-            ? worksHere
-              ? labels.worksWithMe
-              : labels.workedWithMe
-            : labels.livesIn.replace("{place}", townOf(person.placeId));
+    const { group, label } = whatTheyAreTo(core, playerId, id);
     const theirs = familyFactsOf(person);
     return {
       personId: id,

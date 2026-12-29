@@ -9897,13 +9897,13 @@ body.less-motion *::after {
   justify-content: flex-end;
   gap: 8px;
 }
-#sheet-body .people-chip {
+#sheet .people-chip {
   display: flex;
   align-items: center;
   gap: 9px;
   margin: 0;
 }
-#sheet-body .people-chip[aria-pressed="true"] {
+#sheet .people-chip[aria-pressed="true"] {
   background: var(--pick-on);
   color: var(--pick-ink);
 }
@@ -9952,7 +9952,8 @@ body.less-motion *::after {
   stroke-width: 4px;
   stroke-opacity: 1;
 }
-#sheet-body .people-stage .person-node {
+#sheet-body .people-stage .person-node,
+#sheet-body .people-stage .person-node:hover {
   position: absolute;
   transform: translateX(-50%);
   display: flex;

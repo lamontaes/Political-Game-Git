@@ -1091,6 +1091,7 @@
     "myRelation": "my {relation}",
     "livesWithMe": "lives with me",
     "onBody": "on the {body}",
+    "inBody": "in the {body}",
     "worksWithMe": "works with me",
     "workedWithMe": "worked with me",
     "livesIn": "lives in {place}"
