@@ -1,5 +1,4 @@
 import { drawing } from "./placement";
-import { spokenDate } from "../core2/kernel/dates";
 import { coreAPI, personOrFillIn } from "../core2/state";
 import {
   answerDonationAsk,
@@ -17,7 +16,6 @@ import {
   giveSpeech,
   runAd,
   sendMail,
-  freeMinor,
   hireCirculators,
   circulatorsCanWork,
   reachablePeople,
@@ -32,7 +30,6 @@ import {
   contestStanding,
   takeCampaignDayChoice,
   whyNotToday,
-  type CandidateStanding,
   type CampaignDayKind,
 } from "../core2/campaign-day";
 import {
@@ -70,15 +67,9 @@ import { questionAbout } from "../english/question-names";
 import { fullName } from "../english/said-as";
 import { doorPlaceFor } from "./scene-picture-steps";
 import { hasBackdrop } from "./backdrop-places";
-import { dollarsOf, nameList, standingLine, raceTitle } from "./race-words";
+import { raceTitle } from "./race-words";
 import { personName } from "./legislature";
-import { campaignAnswer } from "../director/campaign-answer";
-import {
-  isOutsideMarket,
-  spokenDate as dateSaid,
-  stateInSentence,
-} from "../director/words";
-import { seatSaid } from "../english/journal-words";
+import { isOutsideMarket, stateInSentence } from "../director/words";
 import { officeById, seatById } from "../core2/modules/offices";
 import { officeInSentence, personWorkOf, workHeld } from "../core2/person-work";
 import {
@@ -86,7 +77,7 @@ import {
   corePlaceStateIdentities,
 } from "../core2/place-lookup";
 import { filingDeadlineFor, ticketStageOf } from "../core2/modules/elections";
-import { candidateIdentity, votersWhoHeardOf } from "../core2/modules/voting";
+import { candidateIdentity } from "../core2/modules/voting";
 import { billById } from "../core2/modules/bodies-reads";
 import {
   askToServe,
@@ -243,8 +234,7 @@ export function campaignView(core: CoreState, personId: string) {
         ContestRow | undefined;
       return {
         filing,
-        // The other candidates on the contest's filings, by name: what the
-        // standing's opponents sentence names.
+        // The other candidates on the contest's filings, by name.
         opponents: causes.filter((who) => !who.you).map((who) => who.name),
         contest: contest
           ? {
@@ -284,16 +274,12 @@ export function campaignView(core: CoreState, personId: string) {
         causes,
         // The sample a poll asks, so the screen's Poll act and its price agree.
         pollSample: POLL_SAMPLE,
-        pollPrice: pollPrice(core, filing),
-        // Where the race stands, in the English engine's words, from the contest's records.
-        standing: raceStanding(
-          core,
-          filing,
-          polls.at(-1),
-          causes,
-          contest ? raceSaid(api, contest) : undefined,
-          votersWhoHeardOf(api, personId),
-        ),
+        pollMinor: POLL_SAMPLE * campaignParameter("pollCostPerInterviewMinor"),
+        // The day filing closes, while it is still ahead.
+        filingCloses:
+          contest && filingDeadlineFor(api, contest) >= core.date
+            ? filingDeadlineFor(api, contest)
+            : null,
         // Where the player can go out and meet people today: a street of doors, the phone bank.
         outings: campaignDayChoices(api, filing.id).flatMap((choice) => {
           const outing = OUTINGS[choice.kind];
@@ -503,62 +489,6 @@ function ticketView(api: CoreAPI, core: CoreState, filingId: string) {
   };
 }
 
-/** What the standing says about the race itself, each from the contest's own records. */
-export interface RaceSaid {
-  /** The seat as people say it ("a seat on the Mutual Village Council", "mayor"). */
-  readonly office: string;
-  /**
-   * The next day voters decide it, by which vote it is: the primary while it
-   * is ahead (`primary`), else the general (`general`). One of the two is set.
-   */
-  readonly when: { readonly primary: string } | { readonly general: string };
-  /** The day filing closes, while it is still ahead. */
-  readonly closes?: string;
-  /** The records these facts come from: the contest and its office. */
-  readonly recordIds: readonly string[];
-}
-
-/**
- * The race as the standing says it: the seat through the one seat reader
- * (`seatSaid`), the next vote and the filing deadline as dates people say,
- * all read from the contest and office records.
- */
-export function raceSaid(api: CoreAPI, contest: ContestRow): RaceSaid {
-  const office = officeById(api, contest.officeId) as unknown as
-    { seats?: number; bodyName?: string | null } | undefined;
-  const today = api.state.date;
-  const primaryAhead = !!contest.primaryDate && contest.primaryDate >= today;
-  const deadline = filingDeadlineFor(api, contest);
-  return {
-    office: seatSaid({
-      title: contest.title,
-      seats: office?.seats ?? 1,
-      bodyName: (office?.seats ?? 1) > 1 ? (office?.bodyName ?? null) : null,
-      district: contest.district,
-      level: contest.level,
-    }),
-    when: primaryAhead
-      ? { primary: dateSaid(contest.primaryDate!, today) }
-      : { general: dateSaid(contest.electionDate, today) },
-    ...(deadline >= today ? { closes: dateSaid(deadline, today) } : {}),
-    recordIds: [contest.id, contest.officeId],
-  };
-}
-
-/**
- * A candidate already named in full on this screen, said again: by first
- * name, unless another candidate shares it.
- */
-function saidAgain(
-  name: string,
-  all: readonly { readonly name: string }[],
-): string {
-  const first = name.split(" ")[0] ?? name;
-  return all.filter((who) => who.name.split(" ")[0] === first).length > 1
-    ? name
-    : first;
-}
-
 /**
  * The volunteers who are not on the staff: the one read behind the board's
  * count, the team list beside it and the shift's count, so the three agree.
@@ -568,142 +498,6 @@ function volunteersApart(campaign: {
   staffIds: readonly string[];
 }): string[] {
   return campaign.volunteerIds.filter((id) => !campaign.staffIds.includes(id));
-}
-
-/**
- * Where the race stands, as sentences from the English engine's
- * campaign-standing bank: the voters the player reached and how many moved,
- * the opponents on the contest's filings and how many voters each reached,
- * the last poll's answers, and what a poll would cost (the Poll action's
- * sample at the campaign engine's price per interview).
- */
-export function raceStanding(
-  core: CoreState,
-  filing: FilingRow,
-  lastPoll:
-    | { date: string; contacted: number; answers: Record<string, number> }
-    | undefined,
-  causes: readonly CandidateStanding[],
-  race?: RaceSaid,
-  // How many voters other than the candidate have heard of them (votersWhoHeardOf).
-  heardOf = 0,
-): string[] {
-  const mine = causes.find((who) => who.you);
-  const others = causes.filter((who) => !who.you);
-  const id = filing.id;
-  const line = (
-    move: string,
-    recordId: string,
-    slots: Readonly<Record<string, string | number>>,
-  ) => standingLine(core.seed, filing.personId, move, recordId, slots);
-  return [
-    ...(mine && mine.reached > 0
-      ? [
-          line(
-            mine.reached > 1
-              ? "reached"
-              : mine.warmer + mine.cooler > 0
-                ? "reached-one"
-                : "reached-one-unmoved",
-            id,
-            {
-              reached: mine.reached,
-              ...race?.when,
-            },
-          ),
-        ]
-      : // "No one has heard from you" only while the voting record says so:
-        // a player people in town know is not said to be unknown.
-        heardOf > 0
-        ? []
-        : [line("reached-none", id, { ...race?.when })]),
-    // One voter reached who did not move is said in the reached line itself.
-    ...(mine && (mine.reached > 1 || mine.warmer + mine.cooler > 0)
-      ? [
-          line(
-            mine.warmer > 0 && mine.cooler > 0
-              ? "moved-both"
-              : mine.warmer > 0
-                ? // Everyone reached moved the same way: said once, without the figure twice.
-                  mine.warmer >= mine.reached
-                  ? "moved-all-warmer"
-                  : "moved-warmer"
-                : mine.cooler > 0
-                  ? mine.cooler >= mine.reached
-                    ? "moved-all-cooler"
-                    : "moved-cooler"
-                  : "moved-none",
-            id,
-            {
-              // A side no one moved to is not a fact: the lines that need it say so.
-              ...(mine.warmer > 0 ? { warmer: mine.warmer } : {}),
-              ...(mine.cooler > 0 ? { cooler: mine.cooler } : {}),
-              reached: mine.reached,
-            },
-          ),
-        ]
-      : []),
-    others.length
-      ? line(others.length === 1 ? "opponent-one" : "opponents", id, {
-          opponents: nameList(others.map((who) => who.name)),
-        })
-      : line(
-          race?.closes ? "opponents-none" : "opponents-none-closed",
-          id,
-          race
-            ? {
-                office: race.office,
-                ...(race.closes ? { closes: race.closes } : {}),
-              }
-            : {},
-        ),
-    ...others
-      .filter((who) => who.reached > 0)
-      .map((who) =>
-        line(
-          who.reached === 1 ? "opponent-reached-one" : "opponent-reached",
-          `${id}|${who.candidateId}`,
-          // Named in full in the line before, then by first name (said-as).
-          { name: saidAgain(who.name, others), reached: who.reached },
-        ),
-      ),
-    ...(lastPoll
-      ? [
-          line(
-            lastPoll.contacted === 1 ? "poll-result-one" : "poll-result",
-            id,
-            {
-              date: spokenDate(lastPoll.date),
-              contacted: lastPoll.contacted,
-              // The candidates' answers, by name; the bank has no words for
-              // the undecided yet, so they are left out of the tally.
-              tally: Object.entries(lastPoll.answers)
-                .flatMap(([who, n]) => {
-                  const name = causes.find((c) => c.candidateId === who)?.name;
-                  return name ? [[name, n] as const] : [];
-                })
-                .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-                .map(([name, n]) => `${name} ${n}`)
-                .join(", "),
-            },
-          ),
-        ]
-      : []),
-  ];
-}
-
-/**
- * What a poll costs, said on the Poll act where it is bought (playtest
- * sitting C13: the price read as the race's summary when it closed the
- * standing lines). The sample is the one the Poll act asks.
- */
-export function pollPrice(core: CoreState, filing: FilingRow): string {
-  return standingLine(core.seed, filing.personId, "poll-cost", filing.id, {
-    sample: POLL_SAMPLE,
-    cost: dollarsOf(
-      POLL_SAMPLE * campaignParameter("pollCostPerInterviewMinor"),
-    ),
-  });
 }
 
 const summary = (causes: readonly CauseRow[]) => ({
@@ -768,27 +562,6 @@ export function campaignAct(
           personId: id,
           yes,
           name,
-          // What each said, in their own words: worded by their traits and
-          // their tie to the player (Lane 3, agreements/3-4.md); the name is
-          // the speaker's, shown beside the line.
-          line:
-            campaignAnswer(core, {
-              speakerId: id as PersonId,
-              playerId: personId as PersonId,
-              ask: "volunteer",
-              yes,
-              momentKey: `${input.filingId}|${id}`,
-            })?.text ?? "",
-          // Who said yes, in the Campaign bank's own words (empty until a piece is written).
-          said: yes
-            ? standingLine(
-                core.seed,
-                personId,
-                "volunteer-yes",
-                `${input.filingId}|${id}`,
-                { name },
-              )
-            : "",
         };
       });
       // The count shown is the campaign record's, the one the header reads.
@@ -823,25 +596,6 @@ export function campaignAct(
             personId: id,
             yes,
             name,
-            // What each said, in their own words (as the volunteer ask).
-            line:
-              campaignAnswer(core, {
-                speakerId: id as PersonId,
-                playerId: personId as PersonId,
-                ask: "endorse",
-                yes,
-                momentKey: `${input.filingId}|${id}`,
-              })?.text ?? "",
-            // Who endorsed, in the Campaign bank's own words (empty until a piece is written).
-            said: yes
-              ? standingLine(
-                  core.seed,
-                  personId,
-                  "endorse-yes",
-                  `${input.filingId}|${id}`,
-                  { name },
-                )
-              : "",
           };
         }),
         // The count shown is the campaign record's, as the volunteers' is.
@@ -861,34 +615,9 @@ export function campaignAct(
       );
       const after = campaignFor(api, input.filingId);
       const spentMinor = after.spentMinor - before;
-      const cashMinor = freeMinor(after);
-      // When nothing was bought, the line says why from the campaign's own
-      // books: nothing raised since filing, all of it spent, or money left.
-      const filedOn = (
-        filingOf(api, input.filingId) as { filedOn?: string } | undefined
-      )?.filedOn;
       return {
         ...rows,
         spentMinor,
-        line: standingLine(
-          core.seed,
-          personId,
-          spentMinor > 0
-            ? "ad-bought"
-            : after.raisedMinor <= 0
-              ? "ad-none-unraised"
-              : cashMinor <= 0
-                ? "ad-none-spent"
-                : "ad-none-unsold",
-          `${input.filingId}|ad|${before}`,
-          {
-            cost: dollarsOf(spentMinor),
-            reached: rows.reached,
-            raised: dollarsOf(after.raisedMinor),
-            cash: dollarsOf(Math.max(cashMinor, 0)),
-            ...(filedOn ? { filed: dateSaid(filedOn, core.date) } : {}),
-          },
-        ),
         scene: askScene(core, personId, OUTING_PLACES.ad!),
       };
     }
@@ -911,23 +640,8 @@ export function campaignAct(
         input.filingId,
         input.amountMinor ?? 0,
       );
-      const after = campaignFor(api, input.filingId);
-      const petition = petitionView(api, input.filingId);
-      // What the money bought, from the campaign and petition records: the
-      // amount set aside and the signatures held, or why nothing was.
       return {
         setAsideMinor,
-        line:
-          setAsideMinor > 0 && petition
-            ? controls.campaignGatherers.hired
-                .replace("{cost}", dollarsOf(setAsideMinor))
-                .replace("{due}", dateSaid(petition.due, core.date))
-            : after.raisedMinor > 0
-              ? controls.campaignGatherers.noMoney.replace(
-                  "{raised}",
-                  dollarsOf(after.raisedMinor),
-                )
-              : controls.campaignGatherers.noMoneyYet,
       };
     }
     case "poll":
@@ -1214,41 +928,19 @@ export function campaignDay(
   /** Doors that opened and were asked for the vote instead of a signature. */
   const votesAsked = canvassing ? opened - signAsks : null;
   const met = outingPeople(core, kind, result);
-  // Each person asked for money: their name, what they gave or why not, in words.
+  // Each person asked for money: their name, and what they gave or why not.
   const calls = result.answers.map((answer) => {
     const person = core.people.get(answer.personId);
     const name = person ? `${person.givenName} ${person.familyName}` : "";
-    const recordId = `${input.filingId}|${answer.personId}`;
     return {
       personId: answer.personId,
       name,
       givenMinor: answer.givenMinor,
       why: answer.why,
-      line: standingLine(
-        core.seed,
-        personId,
-        answer.why === "gave" ? "gave" : answer.why,
-        recordId,
-        { name, amount: dollarsOf(answer.givenMinor) },
-      ),
     };
   });
-  const gave = calls.filter((c) => c.givenMinor > 0).length;
-  const callsLine =
-    (kind !== "raise-money" && kind !== "donor-meeting") || calls.length === 0
-      ? ""
-      : gave > 0
-        ? standingLine(core.seed, personId, "total", input.filingId, {
-            amount: dollarsOf(result.raisedMinor),
-            gave,
-            asked: calls.length,
-          })
-        : standingLine(core.seed, personId, "none-gave", input.filingId, {
-            asked: calls.length,
-          });
   return {
     calls,
-    callsLine,
     /** The people the outing met, whom its scene shows (`goOutWith`). */
     met,
     households: [

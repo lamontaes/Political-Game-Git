@@ -12,15 +12,10 @@ import {
   CONVERSATION_BANK,
   MINED_CONVERSATION,
 } from "./mined/conversation-bank";
-import billPaperJson from "../../data/english/parts/bill-paper.json" with { type: "json" };
 import bringItUpJson from "../../data/english/parts/bring-it-up.json" with { type: "json" };
-import calendarJson from "../../data/english/parts/calendar.json" with { type: "json" };
-import campaignStandingJson from "../../data/english/parts/campaign-standing.json" with { type: "json" };
-import choiceNamesJson from "../../data/english/parts/choice-names.json" with { type: "json" };
 import conversationJson from "../../data/english/parts/conversation.json" with { type: "json" };
 import headlinesJson from "../../data/english/parts/headlines.json" with { type: "json" };
 import journalJson from "../../data/english/parts/journal.json" with { type: "json" };
-import meetingJson from "../../data/english/parts/meeting.json" with { type: "json" };
 import newsJson from "../../data/english/parts/news.json" with { type: "json" };
 import newscastJson from "../../data/english/parts/newscast.json" with { type: "json" };
 import noticeJson from "../../data/english/parts/notice.json" with { type: "json" };
@@ -31,7 +26,6 @@ import outlineDiaryJson from "../../data/english/parts/outline-diary.json" with 
 import outlineTalkJson from "../../data/english/parts/outline-talk.json" with { type: "json" };
 import outlineNewsJson from "../../data/english/parts/outline-news.json" with { type: "json" };
 import outlineJournalJson from "../../data/english/parts/outline-journal.json" with { type: "json" };
-import personHistoryJson from "../../data/english/parts/person-history.json" with { type: "json" };
 import sceneTalkJson from "../../data/english/parts/scene-talk.json" with { type: "json" };
 import sceneWordsJson from "../../data/english/parts/scene-words.json" with { type: "json" };
 
@@ -39,23 +33,7 @@ const BANKS: Record<
   string,
   { parts: RawPiece[]; slots?: Record<string, string> }
 > = {
-  "bill-paper": billPaperJson as unknown as {
-    parts: RawPiece[];
-    slots?: Record<string, string>;
-  },
   "bring-it-up": bringItUpJson as unknown as {
-    parts: RawPiece[];
-    slots?: Record<string, string>;
-  },
-  calendar: calendarJson as unknown as {
-    parts: RawPiece[];
-    slots?: Record<string, string>;
-  },
-  "campaign-standing": campaignStandingJson as unknown as {
-    parts: RawPiece[];
-    slots?: Record<string, string>;
-  },
-  "choice-names": choiceNamesJson as unknown as {
     parts: RawPiece[];
     slots?: Record<string, string>;
   },
@@ -68,10 +46,6 @@ const BANKS: Record<
     slots?: Record<string, string>;
   },
   journal: journalJson as unknown as {
-    parts: RawPiece[];
-    slots?: Record<string, string>;
-  },
-  meeting: meetingJson as unknown as {
     parts: RawPiece[];
     slots?: Record<string, string>;
   },
@@ -112,10 +86,6 @@ const BANKS: Record<
     slots?: Record<string, string>;
   },
   "outline-journal": outlineJournalJson as unknown as {
-    parts: RawPiece[];
-    slots?: Record<string, string>;
-  },
-  "person-history": personHistoryJson as unknown as {
     parts: RawPiece[];
     slots?: Record<string, string>;
   },

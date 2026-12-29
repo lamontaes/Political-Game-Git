@@ -23,7 +23,7 @@ import { readFile } from "node:fs/promises";
 import { patchNoteReleases } from "../patch-notes";
 import { searchGuideTerms, relatedGuideTerms } from "../guide-terms";
 import controls from "../data/controls.json" with { type: "json" };
-import { policyNames, budgetLineNames, actionNames } from "../words";
+import { policyNames, budgetLineNames } from "../words";
 import { benchProgress } from "../progress";
 import { stateRollCall } from "../states";
 import type { Route } from "../session-state";
@@ -162,7 +162,6 @@ export const pageRoutes: readonly Route[] = [
         ...controls,
         policyNames: { ...policyNames(), ...budgetLineNames() },
         // An act's name for the journal of acts and a place's reasons.
-        actions: actionNames(),
       });
       return;
     },

@@ -30,7 +30,7 @@ import {
   scenePlace,
 } from "./scene";
 import type { StoryRoom } from "./story";
-import { choiceName } from "./words";
+import controls from "./data/controls.json" with { type: "json" };
 
 // This is a reference to engine-owned state, not a parallel state or writer.
 /** Everything the play server holds between requests, in one place. */
@@ -353,9 +353,10 @@ export function namesFor(value: unknown): Record<string, string> {
     const org = current.organizations.get(targetId);
     if (person) out[targetId] = fullName(person);
     else if (org) out[targetId] = org.name;
-    // The choice's own name, from OPUS-WORDS' mined bank where it has one.
-    const named = choiceName(actionId, out[targetId]);
-    if (named) out[offerId] = named.text;
+    const named = (controls.actions as Readonly<Record<string, string>>)[
+      actionId
+    ];
+    if (named) out[offerId] = named;
   }
   // The employer whose shift a stop falls on, so the screen can say so.
   const work = (

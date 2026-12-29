@@ -20,7 +20,6 @@ import { leaveHoldsToCharacter, officeView } from "../../../src/bench/office";
 import { BenchPlayer } from "../../../src/bench/player";
 import { buildBenchWorld } from "../../../src/bench/world";
 import controls from "../../../src/bench/data/controls.json" with { type: "json" };
-import { actionNames } from "../../../src/bench/words";
 import {
   actHeading,
   actRow,
@@ -33,7 +32,7 @@ import {
 // act's kind and its key together. Places are drawn on a seed nobody chose; TOWN_ACT_SEED replays a run.
 const seed = process.env.TOWN_ACT_SEED ?? randomBytes(10).toString("hex");
 const words = controls.officeStops;
-const actions = actionNames();
+const actions: Record<string, string> = controls.actions;
 const townDetail = words.townActDetail as Record<
   string,
   Record<string, string>
@@ -121,7 +120,7 @@ describe("a town act's detail key reads as words", () => {
     ).toBe("Helped · Decided for me");
   });
 
-  it("the two kinds the English bank does not name have a heading", () => {
+  it("the two kinds with no button have a heading", () => {
     for (const kind of ["attend", "item-veto"]) {
       expect(actions[kind], kind).toBeUndefined();
       const heading = actHeading(

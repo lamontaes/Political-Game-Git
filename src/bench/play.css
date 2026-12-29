@@ -2490,7 +2490,7 @@ body:not(.dev) .dev-only {
   gap: 10px;
   font: var(--t-ui)/1.35 var(--ui);
 }
-.calendar-entry .attend-plan {
+.calendar-entry .attend-starts {
   display: block;
   margin: 4px 0 0;
   color: var(--muted, var(--text));

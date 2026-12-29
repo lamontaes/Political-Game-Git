@@ -26,10 +26,10 @@ it(`a card tells work out of town as work outside the town, ${place.name} (${pla
     const job = core.jobs.get(person.jobId);
     if (!job || !core.organizations.get(job.organizationId)?.outsideFlow)
       continue;
-    const summary = knownCard(core, playerId!, person.id).summary.join(" ");
-    const here = `${where}: ${person.givenName} ${person.familyName}`;
-    expect(summary, here).not.toMatch(/outside the town at|Works as works/);
-    if (/Works outside /.test(summary)) told += 1;
+    const work = knownCard(core, playerId!, person.id).summary.find(
+      (row) => row.label === "Work",
+    );
+    if (/^Outside \S/.test(work?.value ?? "")) told += 1;
   }
   expect(told, `${where}: no card told work outside the town`).toBeGreaterThan(
     0,

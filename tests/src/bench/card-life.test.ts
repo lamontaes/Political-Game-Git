@@ -5,7 +5,6 @@
  * the cards of the member and of the player opens a record in dev mode's Trace. The place and
  * seed are in every message; replay with LIFE_SEED and LIFE_PLACE_KEY.
  */
-import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
@@ -15,7 +14,6 @@ import { advanceCore } from "../../../src/core2/life";
 import { lifeOf } from "../../../src/core2/modules/people";
 import { coreAPI } from "../../../src/core2/state";
 import type { CoreEventInput, IsoDate } from "../../../src/core2/types";
-import { inOrderParagraphs } from "../../../src/bench/ui/strips.mjs";
 import { knownCard } from "../../../src/bench/card";
 import { traceNode } from "../../../src/bench/dev-trace";
 import { buildBenchWorld } from "../../../src/bench/world";
@@ -133,17 +131,20 @@ it.fails(
 
     const card = knownCard(core, playerId!, member!.id);
     expect(
-      card.history.find((line) => line.recordId === raised)?.text,
+      card.history.find((line) => line.recordId === raised)?.label,
       `${where}: fixture raise`,
-    ).toMatch(/got a raise when the minimum wage went up in \d{4}\./);
+    ).toBe("Pay raised");
     expect(
-      card.history.find((line) => line.recordId === primary)?.text,
+      card.history.find((line) => line.recordId === primary),
       `${where}: fixture primary`,
-    ).toMatch(/lost the primary for council member\./);
+    ).toMatchObject({
+      label: "Lost a primary for",
+      value: expect.stringMatching(/^Council member, \d{4}$/),
+    });
     const byRecord = new Map(card.history.map((line) => [line.recordId, line]));
     expect(byRecord.has(lost), `${where}: the job lost, ${lost}`).toBe(true);
     expect(byRecord.has(ill), `${where}: the illness, ${ill}`).toBe(true);
-    expect(byRecord.get(lost)!.text, where).toContain(
+    expect(byRecord.get(lost)!.value, where).toContain(
       core.organizations.get(orgId)!.name,
     );
     expect(byRecord.get(lost)!.kind, where).toBe("work");
@@ -157,10 +158,9 @@ it.fails(
         traceNode(core, director, line.recordId).answer === "not-a-record",
     );
     expect(
-      missing.map((line) => `${line.recordId}: ${line.text}`),
+      missing.map((line) => `${line.recordId}: ${line.label} ${line.value}`),
       where,
     ).toEqual([]);
-    // The player's own life is told to them, in the second person.
     expect(mine.history.length, where).toBeGreaterThan(0);
     console.log(
       `card-life: ${where}; ${member!.id} told ${card.history.length} lines, the player ${mine.history.length}; all ${lines.length} open in Trace`,
@@ -192,46 +192,21 @@ it("a partner the person was made with is told before their children", () => {
   console.log(`card-life order: ${where}; no partner dated after a child`);
 });
 
-it("My life and every card tell a life in the order it was lived, a new paragraph where the kind of thing changes (Fable A, Nov 13, rule 17)", () => {
-  const groups: string[][] = JSON.parse(
-    readFileSync(
-      new URL(
-        "./data/controls.json",
-        new URL("../../../src/bench/card-life.test.ts", import.meta.url).href,
-      ),
-      "utf8",
-    ),
-  ).lifeGroups;
-  // P2, Fruitland, Idaho (Nov 13): My life opened "I separated from
-  // Jeffrey Pennington in 2016." before "In 1979, I began school", and ended
-  // a 2020 hospital stay before a 1989 arrest. The card's lines come oldest
-  // first; the paragraphs keep them so.
-  const lines = [
-    { kind: "school", text: "In 1979, I began school.", recordId: "a" },
-    { kind: "law", text: "I was arrested in 1989.", recordId: "b" },
-    { kind: "law", text: "I was convicted of a crime in 1990.", recordId: "c" },
-    { kind: "work", text: "I worked at the mill.", recordId: "d" },
-    {
-      kind: "partner",
-      text: "I separated from Jeffrey Pennington in 2016.",
-      recordId: "e",
-    },
-    {
-      kind: "health",
-      text: "I spent time in the hospital in 2020.",
-      recordId: "f",
-    },
-  ];
-  const paragraphs = inOrderParagraphs(lines, groups);
-  expect(paragraphs.flat().map((line) => line.recordId)).toEqual(
-    lines.map((line) => line.recordId),
-  );
-  // The arrest and the conviction, one after the other, share a paragraph.
-  expect(paragraphs.map((rows) => rows.map((line) => line.recordId))).toEqual([
-    ["a"],
-    ["b", "c"],
-    ["d"],
-    ["e"],
-    ["f"],
-  ]);
+it("a card's life is dated rows, oldest first, each a label, a name and a year", () => {
+  const { core, playerId, where } = played();
+  let rows = 0;
+  for (const person of [...core.people.values()].slice(0, 60)) {
+    if (!person.alive) continue;
+    const { history } = knownCard(core, playerId!, person.id);
+    const dates = history.map((row) => row.date);
+    expect(dates, `${where}: ${person.id}`).toEqual([...dates].sort());
+    for (const row of history) {
+      const said = `${where}: ${row.label} | ${row.value}`;
+      expect(row.label, said).toMatch(/^[A-Z][^.{}]*$/);
+      expect(row.value, said).toMatch(/\d{4}$/);
+      expect(row.value, said).not.toMatch(/[{}]|undefined/);
+      rows += 1;
+    }
+  }
+  expect(rows, where).toBeGreaterThan(0);
 });

@@ -104,7 +104,7 @@ import {
   stripSection,
   perkList,
   introText,
-  lifeStory,
+  lifeRows,
   peopleSentence,
   nameLink,
   dotRows,
@@ -259,8 +259,8 @@ const screenContext = {
   get leanWord() {
     return leanWord;
   },
-  get lifeParagraphs() {
-    return lifeParagraphs;
+  get lifeSection() {
+    return lifeSection;
   },
   get markLife() {
     return markLife;
@@ -282,9 +282,6 @@ const screenContext = {
   },
   get plain() {
     return plain;
-  },
-  get playAsks() {
-    return playAsks;
   },
   get policyLabel() {
     return policyLabel;
@@ -622,10 +619,10 @@ async function showYouNote() {
   );
   const [line] = you.summary;
   $("you-note-label").textContent = you.name;
-  $("you-note-line").textContent = line;
+  $("you-note-line").textContent = `${line.label} · ${line.value}`;
   $("you-note-place").textContent = you.home;
   // A line that already names the town isn't followed by it.
-  $("you-note-place").hidden = !you.home || line.includes(you.home);
+  $("you-note-place").hidden = !you.home || line.value.includes(you.home);
   $("you-note-open").onclick = () => {
     hideToast($("you-note"));
     void openSheet("who");
@@ -1374,9 +1371,8 @@ function inMeeting() {
           );
         }),
       );
-      // A resident's one line under the title: an empty agenda, or what they can do here.
-      if (scene.note)
-        $("meeting-items").prepend(prose(scene.note, "meeting-note"));
+      if (!scene.items.length)
+        $("meeting-items").append(prose(words.emptyAgenda, "meeting-note"));
       // Said before the press, to someone with a vote: what Adjourn does with the items still open.
       $("meeting-adjourn-note")?.remove();
       if (scene.seated && scene.items.some((item) => !item.takenUp))
@@ -2540,7 +2536,7 @@ function volunteerCount(n) {
 
 // ---- Campaigning (step 4): each act answered by the people it reaches ----
 let campaignResult = "";
-// Each person the last call reached, in the English engine's words.
+// Each person the last act asked, and what came of it.
 let campaignLines = [];
 // The filing the last campaign act was for: Campaign opens on that race, and what the act did shows there.
 let campaignFrom;
@@ -2549,47 +2545,6 @@ let campaignFrom;
  * with each filer by name, from the filing records, marked unopposed or
  * unfilled where that is what the records hold.
  */
-/**
- * Asking people for something, played as a scene (owner: every campaign act is
- * a scene): the place with the player at it, each person asked the next
- * Continue (their name and bust, what they said from the ask's own record),
- * the last the total in the narrator's voice. An evening of donor calls and a
- * volunteer shift are this.
- */
-function playAsks({ asked: answers, summary, scene, said = [] }) {
-  // Someone with nothing worded to say is not drawn as an empty speech; the count after them
-  // is the record's.
-  const asked = answers.filter((answer) => answer.line);
-  closeSheet();
-  renderTalk(undefined);
-  if (scene) {
-    setBackdrop(scene.backdrop);
-    // Each person is heard by name and bust as they answer.
-    drawHere();
-  }
-  showTalk(true);
-  const step = (at) => {
-    setScales({ available: false });
-    if (at < asked.length) {
-      setWho(asked[at].personId, asked[at].name);
-      fillTalk({
-        lines: [talkLine({ kind: "speech", text: asked[at].line })],
-        replies: [],
-      });
-      onContinue = () => step(at + 1);
-      return;
-    }
-    setWho(null, null);
-    // Who said yes, then the campaign's count.
-    fillTalk({
-      lines: [...said, summary].map((text) =>
-        talkLine({ kind: "speech narration", text }),
-      ),
-      replies: [],
-    });
-  };
-  step(0);
-}
 /**
  * A governor's race that carries the office the law elects on its ticket: the running mate
  * once named, else the people of the player's party the world's own pick ranks, best first, to
@@ -3343,7 +3298,6 @@ async function ownHistory() {
   );
   return card.history ?? [];
 }
-/** A life's lines as sentences grouped by what mattered (controls.lifeGroups), one paragraph each. */
 /**
  * A tab of the You group as the approved strip screen: the player's name and
  * the one bust every tab of the group shows (the card's own face record), with
@@ -3361,11 +3315,12 @@ function ownStrip(columns) {
     columns,
   });
 }
-function lifeParagraphs(lines) {
-  // Dev mode: each sentence opens its record in the one Trace box, drawn under the story.
-  if (!devModeOn()) return lifeStory(lines, controls.lifeGroups);
+/** A life's dated rows, one for each record. */
+function lifeSection(lines) {
+  // Dev mode: each row opens its record in the one Trace box, drawn under the rows.
+  if (!devModeOn()) return [lifeRows(lines)];
   const { node, open } = traceBox(controls.devTrace.trace);
-  return [...lifeStory(lines, controls.lifeGroups, open), node];
+  return [lifeRows(lines, open), node];
 }
 /** A record image has no substitute when its producer has not supplied one. */
 
@@ -3422,7 +3377,7 @@ const sheets = {
     const labels = controls.who ?? {};
     const known = await api(
       `/api/known?${new URLSearchParams({ id: me.id, other: me.id })}`,
-    ).catch(() => ({ summaryFirst: [] }));
+    ).catch(() => ({ summary: [] }));
     const strengthWord = { strong: labels.strong, mild: labels.mild };
     const peopleLine = peopleSentence(
       (c.home?.members ?? []).map((member) => ({
@@ -3444,14 +3399,8 @@ const sheets = {
         face: c.face ?? null,
         columns: [
           [
-            ...(known.summaryFirst?.length
-              ? [
-                  stripSection(
-                    1,
-                    labels.whoIAm,
-                    introText(known.summaryFirst.join(" ")),
-                  ),
-                ]
+            ...(known.summary?.length
+              ? [stripSection(1, labels.whoIAm, dotRows(known.summary))]
               : []),
             // Where the player places themselves politically: the views engine's own label.
             ...(c.view
@@ -3675,11 +3624,7 @@ const sheets = {
                 ]
               : []),
           ]
-        : [
-            prose(labels.noJob, "record-empty"),
-            // Why, from the household's records (path 10).
-            ...(me.card.noJob ? [prose(me.card.noJob.text, "job-why")] : []),
-          ]),
+        : [prose(labels.noJob, "record-empty")]),
     );
     work.classList.add("job-plate");
     // The jobs open in town, from the position records; shown to a person with no job.
@@ -3744,17 +3689,17 @@ const sheets = {
               ]),
         ],
         worked.length
-          ? [stripSection(2, labels.workAndSchool, ...lifeParagraphs(worked))]
+          ? [stripSection(2, labels.workAndSchool, ...lifeSection(worked))]
           : [],
       ]),
     ];
   },
-  // Your own life as sentences, the same lines a person's card tells of anyone you open.
+  // Your own life in dated rows, the same rows a person's card shows of anyone you open.
   async history() {
     const life = await ownHistory();
     return [
       ownStrip([
-        [stripSection(1, controls.titles.history, ...lifeParagraphs(life))],
+        [stripSection(1, controls.titles.history, ...lifeSection(life))],
       ]),
     ];
   },

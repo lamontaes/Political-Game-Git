@@ -12,7 +12,6 @@
  */
 import { MINED_CONVERSATION } from "../../src/english/mined/conversation-bank";
 import { journalDataFromBank } from "../../src/english/mined/journal-bank";
-import { benchControlNames, stanceWords } from "./choice-names-bank";
 import { composeNewsStory } from "./newscast-bank";
 import {
   bringWordsFromBank,
@@ -27,6 +26,4 @@ export const MINED_WORDS = {
   bringItUp: { words: bringWordsFromBank() },
   /** A story on TV and in the paper: the broadcast, the headline and the lede. */
   news: { composeNewsStory },
-  /** The decision bench's button names, in its controls.json shape. */
-  choiceNames: { benchControlNames, stanceWords },
 };

@@ -16,7 +16,6 @@ import { leaveHoldsToCharacter, officeView } from "../../../src/bench/office";
 import { BenchPlayer } from "../../../src/bench/player";
 import { buildBenchWorld } from "../../../src/bench/world";
 import controls from "../../../src/bench/data/controls.json" with { type: "json" };
-import { actionNames } from "../../../src/bench/words";
 import { actHeading, actValue } from "../../../src/bench/ui/office-screen.mjs";
 
 // "What you have done" on Your office put a date and no name on a state officeholder's floor
@@ -26,7 +25,7 @@ import { actHeading, actValue } from "../../../src/bench/ui/office-screen.mjs";
 // Places are drawn on a seed nobody chose; STATE_ACT_SEED replays a run.
 const seed = process.env.STATE_ACT_SEED ?? randomBytes(10).toString("hex");
 const stateActs = controls.officeStops.stateActs as Record<string, string>;
-const actions = actionNames();
+const actions: Record<string, string> = controls.actions;
 const words = controls.officeStops;
 
 /** The short keys a state act's detail can hold, read from the engine function that makes them. */
@@ -76,9 +75,9 @@ describe("a state officeholder's acts have headings", () => {
     expect(actValue({ kind: "vote", detail: "yes" }, words)).toBe("Yes");
   });
 
-  it("an act the bank names keeps the bank's name", () => {
+  it("an act keeps its button's name", () => {
     expect(actHeading("vote", actions, stateActs)).toBe(actions["vote"]);
-    expect(actHeading("vote", actions, stateActs)).toBe("Cast your vote");
+    expect(actHeading("vote", actions, stateActs)).toBe("Vote");
   });
 
   it("an act with no name reads no name, never its kind", () => {

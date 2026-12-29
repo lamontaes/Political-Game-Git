@@ -40,7 +40,14 @@
     "accepted": "Accepted"
   },
   "raceStanding": {
-    "title": "Where the race stands"
+    "title": "Where the race stands",
+    "reached": "Voters reached",
+    "warmer": "Warmer to you",
+    "cooler": "Cooler to you",
+    "against": "Running against",
+    "closes": "Filing closes",
+    "poll": "Last poll",
+    "asked": "{n} asked"
   },
   "campaignAsks": {
     "title": "Asking you for money",
@@ -120,11 +127,6 @@
         ]
       }
     ]
-  },
-  "campaignGatherers": {
-    "hired": "{cost} set aside to pay people to gather signatures until {due}.",
-    "noMoneyYet": "The campaign has no money to pay anyone yet.",
-    "noMoney": "The campaign has no money left to pay anyone. All {raised} is spent or set aside."
   },
   "campaignVolunteers": {
     "one": "1 volunteer",
@@ -275,6 +277,16 @@
       "opening-family": "being family",
       "chosen-act": "something one of you chose to do",
       "recorded-relationship-update": "time together"
+    },
+    "workOutside": "Outside {place}",
+    "sinceYear": "since {year}",
+    "fromTo": "{from} to {to}",
+    "born": "Born",
+    "priorOffice": {
+      "vice-president": "Vice President",
+      "governor": "Governor",
+      "us-senate": "U.S. Senator",
+      "cabinet": "Cabinet"
     }
   },
   "devBills": {
@@ -560,7 +572,8 @@
     "speakFor": "Speak for",
     "speakAgainst": "Speak against",
     "spokeFor": "Spoke for",
-    "spokeAgainst": "Spoke against"
+    "spokeAgainst": "Spoke against",
+    "emptyAgenda": "Nothing on the agenda"
   },
   "filing": {
     "seat": "Seat",
@@ -821,7 +834,9 @@
     "totalChange": "Total change",
     "increased": "Up {amount} ({pct})",
     "decreased": "Down {amount} ({pct})",
-    "unchanged": "No change"
+    "unchanged": "No change",
+    "authorityDisputed": "Authority disputed by the {who}",
+    "counsel": "counsel to {body}"
   },
   "advanced": {
     "none": "No one holds an office that matches",
@@ -879,6 +894,21 @@
       "duty": "Office",
       "meeting": "Meetings",
       "holiday": "Holidays"
+    },
+    "seats": "{n} seats",
+    "lines": {
+      "filing-opens": "Filing opens",
+      "filing-deadline": "Filing closes",
+      "filing-missed": "Filing closed",
+      "own-filing-opens": "Your race, filing opens",
+      "own-filing-deadline": "Your race, filing closes",
+      "primary": "Primary",
+      "own-primary": "Your primary",
+      "election": "Election",
+      "own-election": "Your election",
+      "birthday": "Birthday",
+      "your-birthday": "Your birthday",
+      "meeting": "Meeting"
     }
   },
   "officeTold": {
@@ -1010,16 +1040,6 @@
     "veryConservative": "Very conservative",
     "notSure": "Not sure yet"
   },
-  "lifeGroups": [
-    ["partner", "child"],
-    ["school"],
-    ["work", "business"],
-    ["moved", "home"],
-    ["health"],
-    ["law"],
-    ["office"],
-    ["loss"]
-  ],
   "who": {
     "age": "Age",
     "born": "Born",
@@ -1408,7 +1428,8 @@
     "reached": "{n} reached",
     "answered": "{n} answered",
     "raised": "{amount} raised",
-    "spent": "{amount} spent"
+    "spent": "{amount} spent",
+    "gave": "{n} of {asked} gave"
   },
   "handoff": {
     "play": "Play"
@@ -1625,7 +1646,12 @@
     "keepStaffs": "Keep staff's",
     "keepMine": "Keep mine",
     "overrideTitle": "Override the veto",
-    "callOverride": "Take up the veto message"
+    "callOverride": "Take up the veto message",
+    "result": {
+      "passed": "Passed, {yes} to {no}",
+      "adopted": "Adopted, {yes} to {no}",
+      "defeated": "Defeated, {yes} to {no}"
+    }
   },
   "billFollow": {
     "empty": "No bill is before your town, county, state or Congress yet."
@@ -1953,5 +1979,104 @@
     "ties": "Also fit",
     "nothing": "nothing",
     "unplaced": "No use recorded"
+  },
+  "lifeEvents": {
+    "partner.home": "Moved in with",
+    "partner.moved-in": "Moved in with",
+    "partner.engaged": "Engaged to",
+    "partner.married": "Married",
+    "partner.separated": "Separated from",
+    "partner.widowed": "Widowed",
+    "partner.died": "Partner died",
+    "child.born": "Child born",
+    "loss.parent": "Death",
+    "loss.died": "Death",
+    "death.died": "Died",
+    "school.started": "Started school",
+    "school.joined": "School",
+    "school.stage": "Moved up to",
+    "school.elsewhere": "School in",
+    "school.honor": "School honor",
+    "school.finished": "Finished school",
+    "school.college": "Started college",
+    "school.degree": "College degree",
+    "school.college-left": "Left college",
+    "service.enlisted": "Joined the military",
+    "service.discharged": "Left the military",
+    "work.spell": "Job",
+    "work.elsewhere": "Work in",
+    "work.elsewhere-plain": "Work before",
+    "work.found": "New job",
+    "work.out": "Out of work",
+    "work.out-for": "Out of work",
+    "work.quit": "Quit",
+    "work.retired": "Retired from",
+    "work.retired-plain": "Retired",
+    "work.closed": "Employer closed",
+    "work.job-lost": "Laid off by",
+    "work.job-lost-plain": "Laid off",
+    "work.raised": "Pay raised",
+    "moved.in": "Moved to",
+    "moved.within": "Moved home in",
+    "moved.home": "Moved home",
+    "moved.away-to": "Moved to",
+    "moved.away": "Moved away",
+    "health.ill": "Serious illness",
+    "health.hospital": "Hospital stay",
+    "law.arrested": "Arrested",
+    "law.accused": "Accused of",
+    "law.victim": "Victim of a crime",
+    "law.charged": "Charged",
+    "law.convicted": "Convicted",
+    "law.imprisoned": "Prison",
+    "law.released": "Released from prison",
+    "home.bought": "Bought a home",
+    "home.evicted": "Evicted",
+    "home.damaged": "Home damaged",
+    "business.founded": "Opened a business",
+    "business.closed": "Closed a business",
+    "office.elected": "Elected",
+    "office.appointed": "Appointed",
+    "office.entered": "Took office",
+    "office.lost": "Lost a race for",
+    "office.lost-primary": "Lost a primary for",
+    "office.filed": "Filed for",
+    "office.left": "Left office"
+  },
+  "actions": {
+    "work-shift": "Work",
+    "attend-scheduled-work-date-segment": "Work",
+    "rest": "Rest",
+    "contact-known-person": "Call someone",
+    "care-for-relative": "Help a relative",
+    "join-association": "Join a group",
+    "approach-office": "Visit an office",
+    "look-up-local-institution": "Look it up",
+    "take-up-cause": "Take up a cause",
+    "share-cause": "Share a cause",
+    "found-cause-group": "Start a group",
+    "join-cause-group": "Join a cause",
+    "donate-to-cause": "Donate",
+    "volunteer-for-cause": "Volunteer",
+    "hold-grudge": "Hold a grudge",
+    "confront-grudge-target": "Confront someone",
+    "carry-on": "Continue",
+    "seek-standing": "Meet someone new",
+    "run-for-office": "Run for office",
+    "guard-family": "Look after family",
+    "answer-calling": "Offer help",
+    "organize-meeting": "Hold a meeting",
+    "office-hours": "Office hours",
+    "town-hall": "Town hall",
+    "interview": "Interview",
+    "name-department-head": "Appoint a department head",
+    "talk-to-colleague": "Talk to a colleague",
+    "cut-ribbon": "Ribbon cutting",
+    "vote": "Vote",
+    "sign": "Sign the bill",
+    "veto": "Veto the bill",
+    "case": "Casework",
+    "speak": "Speech",
+    "state-of-the-city": "Yearly address"
   }
 }

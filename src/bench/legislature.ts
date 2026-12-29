@@ -1,3 +1,4 @@
+import controls from "./data/controls.json" with { type: "json" };
 import { drawing } from "./placement";
 import { coreAPI } from "../core2/state";
 import { makeIsoDate } from "../core2/kernel/dates";
@@ -9,7 +10,6 @@ import {
   spokenDesignation,
 } from "../english/bill-names";
 import { moneySaid } from "../english/count-words";
-import { screenLine } from "../english/screen-words";
 import { questionReasons } from "../english/question-names";
 import { pronounSetOfGender, pronounWords } from "../english/pronoun-words";
 import { budgetLineNames, policyNames } from "./words";
@@ -539,16 +539,12 @@ function disputedWarning(
         /-(attorney|counsel)$/.test(row.post),
       )?.title
     : undefined;
-  if (lawyer)
-    return screenLine("bill-paper", "bill-paper.authority.disputed", {
-      lawyer: lawyer.toLowerCase(),
-      body: name,
-    });
   // Every body has counsel; where the executive engine seated none (a county board in a place a council runs, a township
   // board, a state chamber) the paper names the role by the body, never a person.
-  return screenLine("bill-paper", "bill-paper.authority.disputed-body", {
-    body: name,
-  });
+  return controls.bill.authorityDisputed.replace(
+    "{who}",
+    lawyer ?? controls.bill.counsel.replace("{body}", name),
+  );
 }
 
 /**

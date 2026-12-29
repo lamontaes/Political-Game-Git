@@ -126,64 +126,29 @@ export function sharedSaid(shared, words) {
 }
 
 /**
- * A life's lines as paragraphs, in the order they were lived (Fable A, Nov 13,
- * rule 17: "A life is told in order everywhere it is told"): the card's lines
- * come oldest first, and a new paragraph starts where the kind of thing
- * changes (`groups`: the kinds that belong together), so related lines sit
- * together without ever moving a line out of its year.
+ * A life as dated rows, oldest first: what happened, then who or where by name
+ * and the year. Each row stands on its record.
  */
-export function inOrderParagraphs(lines, groups) {
-  const at = new Map(
-    groups.flatMap((kinds, i) => kinds.map((kind) => [kind, i])),
-  );
-  const paragraphs = [];
-  let last;
-  for (const line of lines) {
-    // A stretch of life told as one telling is a paragraph of its own.
-    const group =
-      line.stretch !== undefined
-        ? `stretch ${line.stretch}`
-        : (at.get(line.kind) ?? groups.length);
-    if (!paragraphs.length || group !== last) paragraphs.push([]);
-    paragraphs.at(-1).push(line);
-    last = group;
-  }
-  return paragraphs;
-}
-
-/**
- * A life told as sentences, never a list of dates: the card's lines (oldest
- * first, each with its kind and the record behind it) in the order they were
- * lived (`inOrderParagraphs`), each paragraph in the story face, each sentence
- * on its record.
- */
-export function lifeStory(lines, groups, onOpen) {
-  const paragraphs = inOrderParagraphs(lines, groups);
-  return paragraphs
-    .filter((rows) => rows.length)
-    .map((rows) =>
-      introText(
-        ...rows.flatMap((row, i) => {
-          const sentence = el("span", { textContent: row.text });
-          sentence.dataset.record = row.recordId;
-          // Dev mode only: the sentence opens its record in the one Trace box.
-          if (onOpen && row.recordId) {
-            const open = () => onOpen(row.recordId);
-            sentence.classList.add("pick");
-            sentence.tabIndex = 0;
-            sentence.setAttribute("role", "button");
-            sentence.addEventListener("click", open);
-            sentence.addEventListener("keydown", (event) => {
-              if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                open();
-              }
-            });
-          }
-          return i ? [" ", sentence] : [sentence];
-        }),
-      ),
-    );
+export function lifeRows(lines, onOpen) {
+  const list = dotRows(lines);
+  [...list.children].forEach((node, i) => {
+    const { recordId } = lines[i];
+    node.dataset.record = recordId;
+    // Dev mode only: the row opens its record in the one Trace box.
+    if (!onOpen || !recordId) return;
+    const open = () => onOpen(recordId);
+    node.classList.add("pick");
+    node.tabIndex = 0;
+    node.setAttribute("role", "button");
+    node.addEventListener("click", open);
+    node.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        open();
+      }
+    });
+  });
+  return list;
 }
 
 /** A name that opens its card: bold gold in the sentence, a button for keyboard and screen reader. */

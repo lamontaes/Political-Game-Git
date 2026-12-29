@@ -45,7 +45,10 @@ it(`an officeholder's card tells the office, not the seat's pay as a job, ${plac
     const card = knownCard(core, playerId!, person.id);
     const here = `${where}: ${person.givenName} ${person.familyName}`;
     expect(work.job, here).toBeNull();
-    expect(card.summary.join(" "), here).not.toMatch(/\bWorks as\b/);
+    expect(
+      card.summary.map((row) => row.label),
+      here,
+    ).not.toContain("Work");
     told += 1;
   }
   // Every world seats a President, whose own job is the seat's.

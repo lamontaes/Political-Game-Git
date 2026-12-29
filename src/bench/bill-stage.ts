@@ -3,6 +3,7 @@
 // (ui/bill-stage.mjs) read this; every fact is a record read from the one legislature
 // module (committeeRecords, learnedStakesOf, votesOn), never a count made here, and no
 // player text is written here (the screens word the codes).
+import controls from "./data/controls.json" with { type: "json" };
 import { legislativeSessionsOf } from "../core2/modules/world-panels";
 import { coreAPI } from "../core2/state";
 import { composeBill } from "../english/bill-sections";
@@ -40,7 +41,6 @@ import {
 import { snapshotExplicitControlV1 } from "../core2/life";
 import { reachScopeOf } from "../core2/law-reach/applied";
 import type { CoreAPI, CoreState } from "../core2/types";
-import { screenLine } from "../english/screen-words";
 import { billPaper, personName } from "./legislature";
 import { townSeats, officeById } from "../core2/modules/offices";
 import { deskWaiting } from "../core2/modules/office-day";
@@ -185,9 +185,10 @@ export function billStage(core: CoreState, billId: string, asId?: string) {
         const no = youFirst(cast.filter((row) => row.vote === "no").map(named));
         // The result in words from the English engine's bank, by the roll call's own counts.
         const ending = override ? billEnding(api, bill.id) : undefined;
-        const threshold = ending?.how === "vetoed"
-          ? ending.override?.find((tally) => tally.chamber === chamber)
-          : undefined;
+        const threshold =
+          ending?.how === "vetoed"
+            ? ending.override?.find((tally) => tally.chamber === chamber)
+            : undefined;
         const carried = threshold
           ? threshold.yes >= threshold.needed
           : yes.length > no.length;
@@ -201,10 +202,9 @@ export function billStage(core: CoreState, billId: string, asId?: string) {
         return {
           chamber,
           chamberTitle: title(chamber),
-          result: screenLine("bill-paper", `bill-paper.result.${key}`, {
-            yes: yes.length,
-            no: no.length,
-          }),
+          result: controls.billStage.result[key]
+            .replace("{yes}", String(yes.length))
+            .replace("{no}", String(no.length)),
           yes,
           no,
           other: cast
@@ -475,7 +475,8 @@ function revisedSectionValue(
 ) {
   const scale = direction === "lower" ? 0.5 : 2;
   if (section.kind === "budget-line") {
-    const delta = Math.sign(section.value) * Math.round(Math.abs(section.value) * scale);
+    const delta =
+      Math.sign(section.value) * Math.round(Math.abs(section.value) * scale);
     if (!Number.isSafeInteger(delta) || today + delta < 0)
       throw new Error("That amendment would exceed the available amount.");
     return delta;

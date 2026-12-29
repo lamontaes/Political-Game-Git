@@ -1,8 +1,7 @@
 /* global process, URL, URLSearchParams, console, document */
-// Buying an ad is a scene (owner: every campaign act is a scene): the
-// outlet with the player at it, then what the buy cost and how many it reached. Usage: SEED=<seed> node tests/src/bench/ad-buy.browser.mjs [screenshot-dir]
+// Buying an ad shows on the board what it cost and how many it reached.
+// Usage: SEED=<seed> node tests/src/bench/ad-buy.browser.mjs [screenshot-dir]
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { chromium } from "playwright";
 import { fileWhenFilingOpens } from "../../support/start-life.mjs";
 import { boardButton, openCampaign } from "../../support/campaign-board.mjs";
@@ -10,19 +9,6 @@ import { devModeOn, devDonorsGive } from "../../support/dev-setup.mjs";
 
 const shots = process.argv[2];
 const base = `http://localhost:${process.env.BENCH_PORT ?? 3000}`;
-// Every wording the bank has for an ad that could not run before any money came in: none raised, or no time for sale.
-const NONE = Object.values(
-  JSON.parse(readFileSync("data/english/parts/campaign-standing.json", "utf8"))
-    .parts,
-)
-  .filter((part) => /^ad-none-(unraised|unsold)$/.test(part.tag?.key ?? ""))
-  .map(
-    (part) =>
-      new RegExp(
-        `^${part.text.replaceAll(/[.$]/g, "\\$&").replaceAll(/\{\w+\}/g, ".+")}$`,
-      ),
-  );
-assert.ok(NONE.length, "the bank has no line for an ad that could not run");
 const browser = await chromium.launch({
   executablePath: process.env.BENCH_BROWSER ?? "/usr/bin/chromium",
 });
@@ -69,22 +55,16 @@ try {
     );
     await boardButton(page, "ad").click();
     const result = await (await ask).json();
-    await page.locator("#talk:visible").waitFor();
-    await page.waitForTimeout(900);
     return {
       result,
-      text: (await page.locator("#talk-lines").innerText()).trim(),
+      text: (await page.locator(".campaign-board").first().innerText()).trim(),
     };
   };
   const none = await buy();
   assert.equal(none.result.spentMinor, 0);
-  assert.equal(none.text, none.result.line);
-  assert.ok(
-    NONE.some((line) => line.test(none.text)),
-    `not one of the bank's lines for an ad that could not run: ${none.text}`,
-  );
+  assert.match(none.text, /Ad: \$0/);
   // Money comes in from the donors, the campaign day's own raise-money choice (dev mode, on the Calendar).
-  // Options opens from the room, so the menu is closed once the ad's scene is lived through.
+  // Options opens from the room, so the menu is closed first.
   await openCampaign(page);
   await page.locator("#sheet-close").click();
   await devModeOn(page);
@@ -96,8 +76,7 @@ try {
   await openCampaign(page);
   const bought = await buy();
   assert.ok(bought.result.spentMinor > 0, "the buy spent nothing");
-  assert.equal(bought.text, bought.result.line);
-  assert.match(bought.text, /\$[\d,]+/);
+  assert.match(bought.text, /Ad: \$[1-9]/);
   assert.ok(bought.text.includes(String(bought.result.reached)), bought.text);
   console.log("Bought:", bought.text);
   if (shots) await page.screenshot({ path: `${shots}/ad-1-1440x900.png` });

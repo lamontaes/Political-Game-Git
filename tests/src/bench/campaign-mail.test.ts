@@ -301,9 +301,8 @@ it("offers the house party by its control word and runs the engine's donor meeti
   expect(out.calls.length, where).toBeGreaterThan(0);
   for (const call of out.calls) {
     expect(call.name, where).toBeTruthy();
-    expect(call.line, `${call.personId} ${call.why}: ${where}`).toBeTruthy();
+    expect(call.why, `${call.personId}: ${where}`).toBeTruthy();
   }
-  expect(out.callsLine, where).toBeTruthy();
   expect(out.raisedMinor, where).toBe(
     out.calls.reduce((t, c) => t + c.givenMinor, 0),
   );

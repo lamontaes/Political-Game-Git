@@ -154,16 +154,11 @@ it("Call donors names each person reached with their gift or why not, and the ra
         campaignFor(api, filing.id).raisedMinor,
         `campaign record: ${where}`,
       ).toBe(before + sum);
-      expect(
-        taken.callsLine,
-        `the call's summary sentence: ${where}`,
-      ).toBeTruthy();
       for (const call of taken.calls) {
         const person = core.people.get(call.personId)!;
         expect(call.name, where).toBe(
           `${person.givenName} ${person.familyName}`,
         );
-        expect(call.line, `${call.personId}: ${where}`).toContain(call.name);
         if (call.givenMinor > 0) {
           gifts++;
           expect(call.why, where).toBe("gave");
@@ -209,6 +204,6 @@ it("Call donors names each person reached with their gift or why not, and the ra
   ).toBeGreaterThan(0);
   expect(
     refusals,
-    `somebody did not, and the line says why; ${triedList}`,
+    `somebody did not, and the record says why; ${triedList}`,
   ).toBeGreaterThan(0);
 }, 600_000);
