@@ -1,7 +1,6 @@
-/* global process, console, document, URLSearchParams */
-// The journal is one cream page: "My life", the chapter's place and years, the story in
-// paragraphs, paged by chapter without a scroll. A drawn place by default; PLACE_KEY and
-// BENCH_SEED replay one. Run against a fresh bench: node tests/src/bench/journal-page.browser.mjs [shot-dir]
+/* global process, console */
+// Only the Journal shortcut may choose an opening. You and the filters just read it.
+import { startLife } from "../../support/start-life.mjs";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 
@@ -15,59 +14,54 @@ const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
 const base = `http://localhost:${process.env.BENCH_PORT ?? 3000}`;
 try {
-  const ready = page.waitForResponse((r) => r.url().endsWith("/api/title"));
-  await page.goto(`${base}/play`);
-  await ready;
-  const params = new URLSearchParams({
-    seed: process.env.BENCH_SEED ?? `journal-${Date.now()}`,
-  });
-  if (process.env.PLACE_KEY) params.set("placeKey", process.env.PLACE_KEY);
-  const made = await page.request.post(`${base}/api/newlife?${params}`, {
-    timeout: 600000,
-  });
-  assert.equal(made.status(), 200, await made.text());
-  await page.reload();
-  await page.locator("#front-continue").click();
-  await page.waitForFunction(() =>
-    document.getElementById("card-name").textContent.trim(),
-  );
-  console.log(
-    "Place:",
-    await page.locator("#card-place").innerText(),
-    "Seed:",
-    params.get("seed"),
-  );
-  await page
-    .locator('#rings [data-tab="journal"]')
-    .first()
-    .evaluate((e) => e.click());
-  // The Nov 8 play mock (pl-journal): "My story" lists the chapters, the chosen chapter is
-  // its title over the story in prose.
-  await page.locator(".journal-text").waitFor();
-  assert.equal(
-    await page.locator("#sheet-body .sechead").first().textContent(),
-    "My story",
-  );
-  assert.ok(
-    (await page.locator(".journal-text .intro").count()) > 0,
-    "the chapter tells the story",
-  );
-  // Nothing scrolls as a page.
-  const scrolls = await page.evaluate(() => {
-    const body = document.getElementById("sheet-body");
-    return body.scrollHeight > body.clientHeight + 1;
-  });
-  assert.equal(scrolls, false, "the sheet body scrolls");
-  if (shots) await page.screenshot({ path: `${shots}/journal.png` });
-  const chapters = page.locator("#sheet-body .roster-row");
-  if ((await chapters.count()) > 1) {
-    const first = await page.locator(".journal-text").innerText();
-    await chapters.first().click();
-    assert.notEqual(await page.locator(".journal-text").innerText(), first);
-    if (shots) await page.screenshot({ path: `${shots}/journal-earlier.png` });
-  }
+  await startLife(page, { fresh: true, url: base + "/play" });
+  const rail = (key) => page.locator(`.side-button[data-tab="${key}"]`);
+  const story = page.locator(".life-story");
+  const visit = async (button, method, label = "All of it") => {
+    const old = await story.elementHandles();
+    const response = page.waitForResponse((r) =>
+      r.url().includes("/api/journal/opening?"),
+    );
+    await button.click();
+    const r = await response;
+    assert.equal(r.request().method(), method);
+    assert.equal(r.status(), 200);
+    if (old.length)
+      await page.waitForFunction((node) => !node.isConnected, old[0]);
+    await page
+      .locator(".life-stretches .on")
+      .filter({ hasText: label })
+      .waitFor();
+    assert.equal(await page.locator("#sheet-title").innerText(), "My life");
+    assert.equal(await story.locator(".life-head h2").innerText(), label);
+    const { opening } = await r.json();
+    assert.deepEqual(
+      await story.locator(".life-opening p").allTextContents(),
+      opening && label === "All of it" ? opening.split("\n\n") : [],
+    );
+    return opening;
+  };
+  await rail("who").click();
+  await page.locator(".you-page").waitFor();
+  const history = page.locator('#sheet-tabs [data-tab="history"]');
+  assert.equal(await visit(history, "GET"), null);
+  const records = await story.innerText();
+  const family = page
+    .locator(".life-stretches")
+    .getByText("Family", { exact: true });
+  await visit(family, "GET", "Family");
+  const opening = await visit(rail("journal"), "POST");
+  if (!opening) assert.equal(await story.innerText(), records);
+  if (shots) await page.screenshot({ path: shots + "/journal.png" });
+  assert.equal(await visit(family, "GET", "Family"), opening);
+  await rail("journal").click();
+  await page.locator("#sheet").waitFor({ state: "hidden" });
+  assert.equal(await visit(rail("journal"), "POST"), opening);
+  await rail("who").click();
+  await page.locator(".you-page").waitFor();
+  assert.equal(await visit(history, "GET"), opening);
   assert.deepEqual(errors, []);
-  console.log("PASS the journal lists its chapters and tells the chosen one");
+  console.log("ok: Journal opens My life and preserves the selected opening");
 } finally {
   await browser.close();
 }
