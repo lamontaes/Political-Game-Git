@@ -12,7 +12,13 @@ const NS = "http://www.w3.org/2000/svg";
  */
 export function trendLine(
   history,
-  { width = 320, height = 90, amountOf = (point) => point.minor, labels } = {},
+  {
+    width = 320,
+    height = 90,
+    amountOf = (point) => point.minor,
+    labels,
+    everyDot = false,
+  } = {},
 ) {
   if (!history || history.length < 2) return null;
   const values = history.map(amountOf);
@@ -20,7 +26,7 @@ export function trendLine(
   const high = Math.max(...values);
   const span = high - low || 1;
   // A labeled line leaves room for the figure over each point and the year under it.
-  const padX = labels ? 44 : 10;
+  const padX = labels ? 58 : 10;
   const padTop = labels ? 30 : 10;
   const padBottom = labels ? 30 : 10;
   const at = (point, index) => [
@@ -38,13 +44,16 @@ export function trendLine(
   line.setAttribute("points", points.map((p) => p.join(",")).join(" "));
   line.setAttribute("class", "trend-path");
   svg.append(line);
-  const last = points.at(-1);
-  const dot = document.createElementNS(NS, "circle");
-  dot.setAttribute("cx", String(last[0]));
-  dot.setAttribute("cy", String(last[1]));
-  dot.setAttribute("r", "3.5");
-  dot.setAttribute("class", "trend-dot");
-  svg.append(dot);
+  points.forEach(([x, y], index) => {
+    const latest = index === points.length - 1;
+    if (!latest && !everyDot) return;
+    const dot = document.createElementNS(NS, "circle");
+    dot.setAttribute("cx", String(x));
+    dot.setAttribute("cy", String(y));
+    dot.setAttribute("r", latest && everyDot ? "6" : everyDot ? "4.5" : "3.5");
+    dot.setAttribute("class", "trend-dot");
+    svg.append(dot);
+  });
   // Every value written on the line (owner, Nov 12: "each value written on it"), its year
   // under the point; the words come from the caller, never made here.
   if (labels)

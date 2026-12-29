@@ -1,0 +1,30 @@
+{
+  "about": "The one or two sentences over a town area's numbers on Metrics, filled from that area's own years. The shapes are the approved Layout A page's (owner, Nov 12): the one-year move when it carries most of the change, otherwise first year to last, or a figure that never moved. A sentence says only what the table under it shows.",
+  "origin": "approved mock",
+  "author": "docs/mocks/2026-11-12-metrics",
+  "date": "2026-12-28",
+  "dominantMoveShare": 0.6,
+  "sentenceLimit": 2,
+  "rose": "rose",
+  "fell": "fell",
+  "moved": "{who} {verb} from {from} in {fromYear} to {to} in {toYear}.",
+  "movedThenStood": "{who} {verb} from {from} in {fromYear} to {to} in {toYear}, and stood at {now} in {nowYear}.",
+  "movedThenHeld": "{who} {verb} from {from} in {fromYear} to {to} in {toYear}, and held there through {nowYear}.",
+  "flat": "{who} stood at {value} in every year from {fromYear} to {toYear}.",
+  "subjects": {
+    "employed": "The number of residents with a job",
+    "seekers": "The number of people looking for work",
+    "openPositions": "The number of open positions",
+    "claims": "The number of people getting help for the unemployed",
+    "rentals": "The number of rental homes",
+    "vacant": "The number of rentals standing empty",
+    "rent": "The typical monthly rent",
+    "homeValue": "The typical home value",
+    "homeless": "The number of people without a home",
+    "evictionNotices": "The number of eviction notices",
+    "revenue": "Money coming in",
+    "spending": "Money going out",
+    "people": "The number of people in town",
+    "households": "The number of households"
+  }
+}

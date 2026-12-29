@@ -13,7 +13,6 @@ import {
   schoolingOn,
 } from "../core2/modules/jobs";
 import { ownerOf } from "../core2/modules/business";
-import { jobTitleSaid } from "../core2/person-work";
 import jobFilters from "./data/job-filters.json";
 import { backdropFor, faceOf, orgPlace } from "./scene";
 import { allPositions, hasApplied } from "../core2/jobs-reads";
@@ -95,13 +94,12 @@ function ownerCard(core: CoreState, organizationId: string) {
   const id = ownerOf(coreAPI(core), organizationId);
   const owner = id ? core.people.get(id as never) : undefined;
   if (!owner?.alive) return null;
-  const job = owner.jobId ? core.jobs.get(owner.jobId) : undefined;
+  // What the records say of them here is that they own the place, so that is
+  // the line: the work they also do in it can read like the opening itself.
   return {
     personId: owner.id,
     name: fullName(owner),
     face: faceOf(core, owner.id, orgPlace(core, organizationId) ?? "office"),
-    title:
-      job?.organizationId === organizationId ? jobTitleSaid(core, job) : null,
   };
 }
 

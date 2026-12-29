@@ -21,7 +21,12 @@ import {
 import { gameStartDate } from "../../core2/game-start";
 import { readFile } from "node:fs/promises";
 import { patchNoteReleases } from "../patch-notes";
-import { searchGuideTerms, relatedGuideTerms } from "../guide-terms";
+import {
+  searchGuideTerms,
+  relatedGuideTerms,
+  guideGroupOf,
+  GUIDE_GROUPS,
+} from "../guide-terms";
 import controls from "../data/controls.json" with { type: "json" };
 import { policyNames, budgetLineNames } from "../words";
 import { benchProgress } from "../progress";
@@ -146,6 +151,10 @@ export const pageRoutes: readonly Route[] = [
             contextNote: entry.contextNote ?? null,
             related: relatedGuideTerms(entry).map((row) => row.term),
             matched,
+            group: guideGroupOf(entry.semanticKey),
+            place: GUIDE_GROUPS.find((g) =>
+              g.terms.includes(entry.semanticKey),
+            )!.terms.indexOf(entry.semanticKey),
           }),
         ),
       );
