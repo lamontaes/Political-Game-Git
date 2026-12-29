@@ -48,7 +48,8 @@
               "Thank you for having me. I'm going to ask you for money tonight. I'm telling you now so you can eat, and you don't have to sit there wondering when it's coming."
             ],
             ["", "A few people laugh. You can feel them sit back."]
-          ]
+          ],
+          "when": "evening"
         },
         {
           "id": "HS05.looks.4",
@@ -78,7 +79,8 @@
               "you",
               "It costs money to run, and I don't have it. That's all. If I had it, I'd have used mine and not bothered you on a weeknight."
             ]
-          ]
+          ],
+          "when": "weeknight"
         },
         {
           "id": "HS05.why.4",
