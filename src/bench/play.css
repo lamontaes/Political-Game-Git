@@ -4675,6 +4675,7 @@ body:not(.dev) .dev-only {
   padding: 0;
 }
 .strip-screen.budget-overview {
+  align-items: stretch;
   height: 100%;
   min-height: 0;
   display: flex;
@@ -4928,8 +4929,15 @@ body:not(.dev) .dev-only {
   background: #ffffff12;
 }
 
+/* The payments scroll, so the signature's place below them stays in the panel. */
 .budget-payments {
-  flex-shrink: 0;
+  flex: 1 1 0;
+  min-height: 72px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.budget-entries .budget-signature {
+  flex: none;
 }
 .budget-payments summary {
   cursor: pointer;
@@ -9879,6 +9887,19 @@ body.less-motion *::after {
   color: var(--cream);
   text-align: left;
 }
+.bill-sponsored small {
+  align-self: stretch;
+  border-top: 1px solid var(--gold);
+  padding-top: 4px;
+  font: 700 17px/1.3 var(--ui);
+  color: var(--gold);
+}
+/* The bill's words are white; gold marks the opening line and what changes. */
+#sheet-body .bill-reading button.bill-section {
+  font: inherit;
+  color: var(--cream);
+  text-align: left;
+}
 .bill-reading .bill-clause {
   font: inherit;
   color: var(--cream);
@@ -12227,11 +12248,11 @@ body.less-motion *::after {
   left: var(--gutter);
   display: grid;
   padding: 10px 22px;
-  border-radius: var(--radius-6);
-  background: var(--c-folder-cover);
-  color: var(--c-paper);
   font: 500 var(--t-label) var(--ui);
-  box-shadow: var(--panel-shadow);
+}
+#folder .term {
+  font: inherit;
+  color: inherit;
 }
 .folder-plate b {
   font-size: var(--t-h3);
@@ -12622,4 +12643,18 @@ body.less-motion *::after {
 .signature-name {
   padding-top: 4px;
   font: 400 var(--t-label) var(--ui);
+}
+
+/* Every Politics tab is the one standard page width. */
+#game.in-play #sheet.politics-wide:not(.options-sheet) {
+  width: min(1312px, calc(var(--vw) - var(--page-left) - 16px));
+  min-width: 0;
+  max-width: none;
+}
+.politics-wide #sheet-body,
+.politics-wide #sheet-body > * {
+  max-width: none;
+}
+.politics-wide .elections-board {
+  width: 100%;
 }

@@ -581,6 +581,8 @@
     "/billPage/filedBy": "cb9efc5b2e9ec0f09eeba9c4189e85d2b76b068e93fcd6843b142a54f2b5175d",
     "/billPage/reached": "76069a389779e8058497d7f3d3cb034bceee5d060916ccce751c737fb38d21ca",
     "/billPage/clean": "fc89de3d862ecd6340816770e894c38c4806fd9a4cfba5169228abc07f55e327",
+    "/billPage/decides": "7a6bed2c4d7b32372eadcc35e815beb0c12b92550eec0a8ea7fb40ed8493731f",
+    "/billPage/currentLaw": "095810876bdfa73fcb72a504b5871c3d026c6a5b671ee17addffbab7485015b5",
     "/billPage/noParty": "c826bc4a20d12ae247aa3938e8689ebe08acfbc12d9e460cc767e2cc188c3f81",
     "/billPage/yours": "9c82f9672cfbbdf05eb98e2c6e53b70c5415e7fc3da5c33e82cdeb4e8346994e",
     "/billPage/yourMembers": "fc4be6da28f529a424a6a529bfa16b9bff897ea3be9ec7ace94144735769800b",
@@ -826,7 +828,6 @@
     "/budgetStrips/downSince": "f256670540cf195e4f5b78232a385fff592b9dbecbfa2c9feb1920fc092b14d5",
     "/budgetStrips/sameAsLast": "502cfd05735bca4057f7d230616c53b9bbd94e379db231ef5ee79d34c0a9c4b9",
     "/budgetStrips/upSince": "f5144fc33c9a01fa7b92ff5be54b9e4aac88671a5817a0c297a10941bf864df2",
-    "/budgetStrips/proposedBy": "3b48f0b6ae209df2bb5c2104dca6967172bb6a3cb73cbffa173a7ff5bc7b1dc4",
     "/budgetStrips/budgetOf/county": "ceb96221ed55402c46ed0d93fae67ae0c09a48b5779bb586cfefcfd2b2571957",
     "/politics/myRepresentative": "a8784dec6cb60cfe5d91764a7a892bc074026bacfe03d6bee418bbab924fc8b8",
     "/localRaces/nationalGovernment": "49dca65f362fee401292ed7ada96f96295eab1e589c52e4e66bf4aedda715fdd"

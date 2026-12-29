@@ -88,4 +88,8 @@ export function openThePast(core: CoreState, seed: string): PastSummary {
 // The past family's face for readers outside it (tests/guards/families.json).
 export { heldSinceRecord } from "./past-work";
 export { schoolsAttended } from "./past-school";
-export { PRIOR_ELECTION, presidencyRaces } from "./past-elections";
+export {
+  PAST_RACE_LOST,
+  PRIOR_ELECTION,
+  presidencyRaces,
+} from "./past-elections";

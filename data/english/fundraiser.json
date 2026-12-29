@@ -33,12 +33,7 @@
       ],
       "silent": {
         "id": "HS05.what.nothing",
-        "reply": [
-          [
-            "host",
-            "I'll just say your name, then. *(go to EVERYBODY LOOKS AT YOU)*"
-          ]
-        ]
+        "reply": [["host", "I'll just say your name, then."]]
       }
     },
     "looks": {
@@ -46,7 +41,7 @@
       "choices": [
         {
           "id": "HS05.looks.1",
-          "say": "(Tell them why you came, right away.)",
+          "say": "Thank you for having me. I'm going to ask you for money tonight. I'm telling you now so you can eat, and you don't have to sit there wondering when it's coming.",
           "reply": [
             [
               "you",
@@ -77,7 +72,7 @@
       "choices": [
         {
           "id": "HS05.why.2",
-          "say": "(Say it for the kind of year it is.)",
+          "say": "It costs money to run, and I don't have it. That's all. If I had it, I'd have used mine and not bothered you on a weeknight.",
           "reply": [
             [
               "you",
@@ -124,7 +119,7 @@
         },
         {
           "id": "HS05.how.4",
-          "say": "(Stop there. Don't really ask.)",
+          "say": "Well. So that's what it's for. Thank you for having me.",
           "reply": [
             ["you", "Well. So that's what it's for. Thank you for having me."],
             [
