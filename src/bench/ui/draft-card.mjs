@@ -57,6 +57,7 @@ export function draftCard({
   let picked = 0;
   let editing = null; // which lit number is being typed: "value", "by", "times" or a step
   let direction = 1;
+  let pressing = false; // the pointer is down on the card
 
   const heading = text("h2", "writing-title", item.label);
   const clause = el("div", { className: "writing-clause" });
@@ -88,7 +89,19 @@ export function draftCard({
         editing = null;
         const typed = input.value.replace(/[^0-9.-]/g, "");
         if (typed !== "" && Number.isFinite(Number(typed))) commit(typed);
-        draw();
+        // Leaving the box by pressing a button: redraw after that press lands,
+        // or the button is replaced under the pointer and the press is lost.
+        if (!pressing) return draw();
+        const at = generation;
+        globalThis.addEventListener(
+          "pointerup",
+          () =>
+            globalThis.setTimeout(() => {
+              // The press may have redrawn already, and opened a box of its own.
+              if (generation === at) draw();
+            }),
+          { once: true },
+        );
       };
       input.addEventListener("blur", done);
       input.addEventListener("keydown", (e) => {
@@ -512,7 +525,7 @@ export function draftCard({
       });
 
   draw();
-  return el(
+  const card = el(
     "div",
     { className: "draft-card" },
     box("writing-head", heading),
@@ -521,4 +534,11 @@ export function draftCard({
     members,
     el("div", { className: "writing-actions" }, byline, why, file),
   );
+  card.addEventListener("pointerdown", () => {
+    pressing = true;
+    globalThis.addEventListener("pointerup", () => (pressing = false), {
+      once: true,
+    });
+  });
+  return card;
 }
