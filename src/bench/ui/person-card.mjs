@@ -28,7 +28,8 @@ import { stripSection, nameLink } from "./strips.mjs";
  * - `saved`: a saved life, its own strip screen: the name over a bust,
  *   `note` (the game's date) and `actions` (Load).
  * - `head`: the head over the name, at the top of a column of what they say
- *   (Where I stand); a button when `onOpen` is given.
+ *   (Where I stand, the Money page's donors, with `figure` under the name); a
+ *   button when `onOpen` is given.
  * - `beside`: a bust beside the name, then `figure` (a number about them) and
  *   the line (the Campaign page); a button when `onOpen` is given.
  */
@@ -47,7 +48,7 @@ export function personCard(
   if (layout === "leader") return leaderCard(person, note);
   if (layout === "section")
     return sectionCard(person, { heading, actions, column });
-  if (layout === "head") return headCard(person);
+  if (layout === "head") return headCard(person, figure);
   if (layout === "beside") return besideCard(person, figure);
   if (layout === "saved")
     return el(
@@ -148,10 +149,13 @@ function besideCard(person, figure) {
   return card;
 }
 
-function headCard(person) {
+function headCard(person, figure) {
   const parts = [
     drawFace(person.face, { shape: "head" }),
     el("b", { textContent: person.name }),
+    ...(figure === undefined
+      ? []
+      : [el("strong", { textContent: String(figure) })]),
   ];
   if (!person.onOpen) return el("div", { className: "head-card" }, ...parts);
   const card = makeButton({ className: "head-card" }, ...parts);

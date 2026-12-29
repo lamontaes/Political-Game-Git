@@ -8,6 +8,7 @@ import {
   campaignFor,
   endorsementsOf,
   freeMinor,
+  giftsToCampaign,
   lastOwnPoll,
   townShareOfRace,
   unitPrice,
@@ -81,6 +82,38 @@ export function campaignPrices(
     ),
     signatureMinor: unitPrice(api, "petition-signature"),
   };
+}
+
+/** How many donors the Money page shows by face. */
+const DONORS_SHOWN = 5;
+
+/** Who has given: the largest givers by face, and everyone else counted together. The candidate's own money is not a donor's. */
+export function donorsOf(core: CoreState, api: CoreAPI, filing: FilingRow) {
+  const all = giftsToCampaign(api, filing.id);
+  const ownMinor =
+    all.find((gift) => gift.donorId === filing.personId)?.totalMinor ?? 0;
+  const gifts = all
+    .filter((gift) => gift.donorId !== filing.personId)
+    .sort(
+      (a, b) =>
+        b.totalMinor - a.totalMinor || a.donorId.localeCompare(b.donorId),
+    );
+  const shown: (CampaignPerson & { minor: number })[] = [];
+  let others = 0;
+  let othersMinor = 0;
+  for (const gift of gifts) {
+    const person =
+      shown.length < DONORS_SHOWN
+        ? personShown(core, filing.personId, gift.donorId)
+        : undefined;
+    if (person) shown.push({ ...person, minor: gift.totalMinor });
+    else {
+      // A gift row for a place outside the town stands for many givers.
+      others += gift.donors ?? 1;
+      othersMinor += gift.totalMinor;
+    }
+  }
+  return { shown, others, othersMinor, ownMinor };
 }
 
 /** The player's own last poll: how many named each candidate and how many named none of them. */

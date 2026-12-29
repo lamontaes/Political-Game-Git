@@ -2,6 +2,9 @@
 import { bankDeposit, personOutflowsForMonth } from "../core2/budgets-treasury";
 import { addDays, makeIsoDate } from "../core2/kernel/dates";
 import { HOUSING_MODULE_ID } from "../core2/modules/housing";
+import { BUDGETS_MODULE_ID, withholdingOf } from "../core2/modules/budgets";
+import { jobTitleSaid } from "../core2/person-work";
+import { backdropFor, homeOf, workplaceOf } from "./scene";
 import {
   bankBookRows,
   householdCreditMonths,
@@ -9,6 +12,9 @@ import {
 } from "../core2/credit-reads";
 import { coreAPI } from "../core2/state";
 import type { CoreState } from "../core2/types";
+
+/** The hour the job's and the home's paintings are shown at: midday. */
+const NOON = 12 * 60;
 
 /** How many of the credit engine's monthly rows the sheet lists. */
 // stopgapId: SG-BENCH-money-recent-months
@@ -96,6 +102,17 @@ export function bankView(core: CoreState, personId: string) {
         cashMinor: Number(row.cashMinor),
       })),
   };
+  const person_ = (id: string) => core.people.get(id)!;
+  const workOf = (id: string) => {
+    const jobId = person_(id).jobId;
+    const job = jobId ? core.jobs.get(jobId) : undefined;
+    return job
+      ? {
+          title: jobTitleSaid(core, job),
+          employer: core.organizations.get(job.organizationId)?.name,
+        }
+      : null;
+  };
   // Where last month's money went, by the ledger's reason: every transfer the
   // household's members paid in the month just closed, as the accounts engine
   // kept them. A member's month that began mid-watch is left out, never shown
@@ -121,6 +138,46 @@ export function bankView(core: CoreState, personId: string) {
       line.ids.push(out.lastTransferId);
       spending.set(out.reasonKey, line);
     }
+  // Everyone in the house who earns, by their paychecks' own records: what
+  // the month of each one's latest payday brought home after withholding, so
+  // somebody who has just started counts. The player's own first.
+  const earners = core.modules.has(BUDGETS_MODULE_ID)
+    ? [...members]
+        .sort((a, b) => Number(b!.id === personId) - Number(a!.id === personId))
+        .flatMap((member) => {
+          const paid = withholdingOf(api, member!.id);
+          const month = paid.reduce(
+            (latest, row) =>
+              row.date.slice(0, 7) > latest ? row.date.slice(0, 7) : latest,
+            "",
+          );
+          // Nobody who has had no payday since the closed month began.
+          if (month < closedMonth) return [];
+          const takeHomeMinor = paid
+            .filter((row) => row.date.startsWith(month))
+            .reduce(
+              (n, row) =>
+                n +
+                row.paidMinor -
+                row.lines.reduce((tax, line) => tax + line.minor, 0),
+              0,
+            );
+          const work = workOf(member!.id);
+          return [
+            {
+              personId: member!.id,
+              you: member!.id === personId,
+              name: member!.givenName,
+              employer: work?.employer ?? null,
+              title: work?.title ?? null,
+              takeHomeMinor,
+            },
+          ];
+        })
+    : [];
+  const work = workOf(personId);
+  const paintingAt = (place: string, viewer?: string) =>
+    backdropFor(core, place, NOON, viewer).url;
   // Assets: the deposit at the bank, and a home the household owns.
   const housing = core.modules.has(HOUSING_MODULE_ID)
     ? coreAPI(core).moduleState(HOUSING_MODULE_ID)
@@ -128,7 +185,8 @@ export function bankView(core: CoreState, personId: string) {
   const dwelling = housing
     ?.table("dwellings")
     .get(`dwelling:${person.householdId}`) as unknown as
-    { id: string; tenure: string; valueMinor?: number } | undefined;
+    | { id: string; tenure: string; valueMinor?: number; rentMinor?: number }
+    | undefined;
   const assets = [
     ...(deposit && deposit.balanceMinor > 0
       ? [
@@ -188,6 +246,23 @@ export function bankView(core: CoreState, personId: string) {
     id: bankId,
     name: organization.name,
     cash,
+    earners,
+    // The month the earners, spending and loan payments are read from.
+    closedMonth,
+    // The campaign's room, behind its figures.
+    campaignPicture: paintingAt("campaign-office-storefront"),
+    // Someone else lives here.
+    shared: members.length > 1,
+    job: work && {
+      ...work,
+      picture: paintingAt(workplaceOf(core, person)),
+    },
+    home: {
+      tenure: dwelling?.tenure ?? null,
+      valueMinor: dwelling?.valueMinor ?? null,
+      rentMinor: dwelling?.rentMinor ?? null,
+      picture: paintingAt(homeOf(core, personId, NOON), personId),
+    },
     spending: [...spending.values()],
     assets,
     debts,

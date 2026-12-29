@@ -93,6 +93,7 @@ import { guideScreen } from "./ui/guide-screen.mjs";
 import { travelScreen } from "./ui/travel-screen.mjs";
 
 import { meetingItem } from "./ui/meeting-item.mjs";
+import { moneyScreen } from "./ui/money-screen.mjs";
 
 import { line, prose, heading } from "./ui/text.mjs";
 import { show, mountCloseButtons, mountPanelHeads } from "./ui/panel.mjs";
@@ -109,7 +110,6 @@ import {
   typedRow,
   departmentRow,
   journalScreen,
-  moneyBoard,
   rowsBeside,
   settingRow,
   quitButton,
@@ -3758,135 +3758,151 @@ const sheets = {
     ];
   },
   async money() {
-    const [budget, bank] = await Promise.all([
-      api(`/api/budget?id=${encodeURIComponent(me.id)}`),
+    const [bank, campaigns] = await Promise.all([
       api(`/api/bank?id=${encodeURIComponent(me.id)}`),
+      api(`/api/campaign?id=${encodeURIComponent(me.id)}`),
     ]);
     const labels = controls.money;
-    const dwelling = me.card.dwelling;
-    const deductions = Object.entries(budget.withholding?.byLine ?? {});
-    // Cash, spending, assets and debts: the ledger's, the credit engine's and
-    // the housing engine's records for the household, served by /api/bank.
-    const named = (table, key) =>
-      table?.[key] ?? words(String(key).split(".").pop());
-    const owedWords = (paid, asked) =>
-      asked > paid
-        ? `${moneyWords(paid)} ${labels.loanPaid} · ${moneyWords(asked - paid)} ${labels.unpaid}`
-        : moneyWords(paid);
-    // Money as the Nov 8 play mock draws it (pl-money): strips of typed rows with dot leaders,
-    // never charts. My money (the cash in large type, then each month's balance), what went
-    // out last month, what I own and what I owe, and what comes out of my pay. Every figure
-    // is a record's own; a ledger line per day and the campaign's money (in the mock) wait on
-    // records the bank does not serve yet.
-    const shortMonth = (date) =>
-      (MONTH_NAMES[Number(String(date).slice(5, 7)) - 1] ?? "").slice(0, 3);
-    const months = [...(bank?.cash?.months ?? [])].reverse();
-    const spent = [
-      ...(bank?.spending ?? []).map((line) => ({
-        label: named(labels.reasons, line.reasonKey),
-        value: line.paidMinor,
-        unpaid: line.requestedMinor - line.paidMinor,
-      })),
-      ...(bank?.loanPayments ?? []).map((payment) => ({
-        label: labels.loanPayments,
-        value: payment.paidMinor,
-        unpaid: payment.dueMinor - payment.paidMinor,
-      })),
-    ]
-      .filter((part) => part.value > 0 || part.unpaid > 0)
-      .sort((a, b) => b.value - a.value);
-    const spentTotal = spent.reduce((n, part) => n + part.value, 0);
-    // The bank's figures are the household's; said so when you share it.
-    const shared = (me.card.home?.members ?? []).length > 0;
-    const homeValue = bank?.assets?.find((a) => a.kind === "home")?.valueMinor;
-    const owned = (bank?.assets ?? []).filter((a) => a.kind !== "home");
-    // The home has its own strip, named for whose it is (the household's when
-    // you share it): what kind of home, how it is held, and the figure the
-    // records put on it (its value when owned, the rent when rented). A rented
-    // home is never listed under what you own.
-    const held = dwelling?.tenure === "own" ? labels.owned : labels.rented;
-    const homeRow = dwelling && {
-      label: words(dwelling.kind ?? "") || labels.home,
-      value:
-        dwelling.tenure === "own" && homeValue
-          ? `${held} · ${roundedMoney(homeValue)}`
-          : dwelling.tenure !== "own" && dwelling.rentMinor !== undefined
-            ? `${held} · ${roundedMoney(dwelling.rentMinor)} ${labels.monthly}`
-            : held,
+    // Whole dollars, so the figures agree with the Campaign page to the
+    // dollar; only a home's worth, an estimate, is rounded further.
+    const dollars = (minor) =>
+      moneyWords(Math.round(minor / 100) * 100).replace(/\.00$/, "");
+    const debtName = (kind) => labels.debtKinds[kind] ?? words(kind);
+    // What was paid out in the month just closed, one row for each thing by
+    // its worded label, with what was left unpaid beside it.
+    const out = new Map();
+    const note = (label, paid, asked) => {
+      const row = out.get(label) ?? { paid: 0, short: 0 };
+      out.set(label, {
+        paid: row.paid + paid,
+        short: row.short + Math.max(0, asked - paid),
+      });
     };
-    const ownRows = owned.map((asset) => ({
-      label:
-        asset.kind === "savings" && bank.name
-          ? `${labels.assetKinds.savings} · ${bank.name}`
-          : labels.assetKinds[asset.kind],
-      value: roundedMoney(asset.valueMinor),
-    }));
-    const debtRows = (bank?.debts ?? []).map((debt) => ({
-      label: named(labels.debtKinds, debt.kind),
+    for (const line of bank?.spending ?? [])
+      note(
+        labels.reasons[line.reasonKey] ??
+          words(line.reasonKey.split(".").pop()),
+        line.paidMinor,
+        line.requestedMinor,
+      );
+    for (const payment of bank?.loanPayments ?? [])
+      if (payment.date.slice(0, 7) === bank.closedMonth)
+        note(labels.loanPayments, payment.paidMinor, payment.dueMinor);
+    const budget = [
+      ...(bank?.earners ?? []).map((earner) => ({
+        label: earner.you
+          ? (earner.title ?? earner.name)
+          : [earner.name, earner.title].filter(Boolean).join(" · "),
+        value: dollars(earner.takeHomeMinor),
+        income: true,
+      })),
+      ...[...out].map(([label, row]) => ({
+        label,
+        value: row.short
+          ? `${dollars(row.paid)} · ${dollars(row.short)} ${labels.unpaid}`
+          : dollars(row.paid),
+      })),
+    ];
+    const debts = (bank?.debts ?? []).map((debt) => ({
+      label: debtName(debt.kind),
       value:
         debt.pastDueMinor > 0
-          ? `${roundedMoney(debt.owedMinor)} · ${roundedMoney(debt.pastDueMinor)} ${labels.pastDue}`
-          : roundedMoney(debt.owedMinor),
+          ? `${dollars(debt.owedMinor)} · ${dollars(debt.pastDueMinor)} ${labels.pastDue}`
+          : dollars(debt.owedMinor),
     }));
+    const tenure = bank?.home.tenure;
+    const homeAmount =
+      tenure === "own" ? bank.home.valueMinor : bank?.home.rentMinor;
+    const row = campaigns?.campaigns?.[0];
+    const give = async (amountMinor) => {
+      await post(
+        `/api/campaign/act?${new URLSearchParams({ filingId: row.filing.id, kind: "contribute", amountMinor })}`,
+      );
+      await renderCard();
+      await openSheet("money");
+    };
     return [
-      moneyBoard({
-        columns: [
-          [
+      moneyScreen({
+        labels,
+        account: {
+          title: bank?.name ?? labels.cash,
+          figure: dollars(bank?.cash.nowMinor ?? me.card.liquidMinor),
+        },
+        budget,
+        debts,
+        job: bank?.job && {
+          title: bank.job.title,
+          note: bank.job.employer,
+          picture: bank.job.picture,
+        },
+        home: bank && {
+          title: bank.shared ? labels.ourHome : labels.myHome,
+          note: [
+            tenure === "own"
+              ? labels.owned
+              : tenure
+                ? labels.rented
+                : undefined,
+            homeAmount
+              ? tenure === "own"
+                ? roundedMoney(homeAmount)
+                : `${dollars(homeAmount)} ${labels.monthly}`
+              : undefined,
+          ]
+            .filter(Boolean)
+            .join(" · "),
+          picture: bank.home.picture,
+        },
+        campaign: row && {
+          title: row.contest
+            ? labels.forOffice
+                .replace("{name}", me.card.name)
+                .replace("{office}", row.contest.title)
+            : me.card.name,
+          figure: dollars(row.prices.cashMinor),
+          picture: bank?.campaignPicture,
+          books: [
             {
-              title: bank?.name ? `${labels.cash} · ${bank.name}` : labels.cash,
-              // The household's cash now, the same count as each month's row
-              // under it (the bank's figures are the household's).
-              figure: roundedMoney(bank?.cash?.nowMinor ?? me.card.liquidMinor),
-              rows: months.map((m) => ({
-                label: shortMonth(m.date),
-                value: roundedMoney(m.cashMinor),
-              })),
+              label: labels.raised,
+              value: dollars(row.campaign.raisedMinor),
+            },
+            {
+              label: labels.spent,
+              value: dollars(row.campaign.spentMinor),
             },
           ],
-          [
-            ...(spent.length
-              ? [
-                  {
-                    title: `${shared ? labels.householdLastMonth : labels.lastMonth} · ${roundedMoney(spentTotal)}`,
-                    rows: spent.map((part) => ({
-                      label: part.label,
-                      value:
-                        part.unpaid > 0
-                          ? owedWords(part.value, part.value + part.unpaid)
-                          : roundedMoney(part.value),
-                    })),
-                  },
-                ]
-              : []),
-            ...(deductions.length
-              ? [
-                  {
-                    title: labels.deductions,
-                    rows: deductions.map(([name, value]) => ({
-                      label: words(name),
-                      value: moneyWords(value),
-                    })),
-                  },
-                ]
-              : []),
-          ],
-          [
-            ...(homeRow
-              ? [
-                  {
-                    title: shared ? labels.householdHome : labels.home,
-                    rows: [homeRow],
-                  },
-                ]
-              : []),
-            ...(ownRows.length
-              ? [{ title: labels.assets, rows: ownRows }]
-              : []),
-            ...(debtRows.length
-              ? [{ title: labels.debts, rows: debtRows }]
-              : []),
-          ],
-        ].filter((column) => column.length),
+          spending: Object.entries(row.campaign.spentByKind ?? {})
+            .filter(([, minor]) => minor > 0)
+            .sort((a, b) => b[1] - a[1])
+            .map(([kind, minor]) => ({
+              label: controls.campaignActs[kind] ?? words(kind),
+              value: dollars(minor),
+            })),
+          donors: row.donors.shown.map((donor) => ({
+            face: donor.face,
+            name: donor.name,
+            figure: dollars(donor.minor),
+            onOpen: () => {
+              closeSheet();
+              showPerson({ personId: donor.personId });
+            },
+          })),
+          others: row.donors.others
+            ? labels.others
+                .replace("{n}", row.donors.others)
+                .replace("{sum}", dollars(row.donors.othersMinor))
+            : "",
+          steps: labels.contributeSteps.map((minor) => ({
+            text: dollars(minor),
+            disabled: minor > row.prices.ownMinor,
+            onclick: () => give(minor),
+          })),
+          contributed: row.donors.ownMinor
+            ? dollars(row.donors.ownMinor)
+            : null,
+          ask: () => openSheet("campaign"),
+        },
+        findJob: () => openSheet("jobs"),
       }),
     ];
   },

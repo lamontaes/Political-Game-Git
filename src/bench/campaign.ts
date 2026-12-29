@@ -63,7 +63,13 @@ import {
 } from "../core2/modules/press";
 import { readCall, donorAsk } from "./donor-call";
 import { campaignParameter } from "../core2/campaign-data";
-import { campaignPrices, comingUp, lastPollOf, withMe } from "./campaign-page";
+import {
+  campaignPrices,
+  comingUp,
+  donorsOf,
+  lastPollOf,
+  withMe,
+} from "./campaign-page";
 import { backdropFor, faceOf, homeOf, peopleHere } from "./scene";
 import { facePlace } from "./government";
 import { questionAbout } from "../english/question-names";
@@ -299,6 +305,7 @@ export function campaignView(core: CoreState, personId: string) {
           causes.map((who) => who.candidateId),
         ),
         withMe: withMe(core, api, filing as FilingRow),
+        donors: donorsOf(core, api, filing as FilingRow),
         comingUp: contest
           ? comingUp(core, api, filing as FilingRow, contest)
           : [],

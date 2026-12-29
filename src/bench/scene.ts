@@ -177,7 +177,7 @@ export function servingOfficeIds(core: CoreState, personId: string): string[] {
   return servingTermsOf(coreAPI(core), personId).map((term) => term.officeId);
 }
 
-function workplaceOf(core: CoreState, person: PersonState): string {
+export function workplaceOf(core: CoreState, person: PersonState): string {
   // An officeholder works where the office sits: the president in the Oval
   // Office, a governor in the governor's office.
   const office = firstPainted(

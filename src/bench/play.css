@@ -5447,17 +5447,142 @@ body:not(.dev) .dev-only {
   justify-self: end;
 }
 
-/* Money (Nov 8 play mock, pl-money): the cash in large type over typed rows. */
-.strip-board .money-figure {
-  margin: 0 0 6px;
-  font: 600 var(--t-name)/1.05 var(--f-ui);
-  font-variant-numeric: lining-nums tabular-nums;
-  color: var(--c-fbf6ea);
+/* Money (the approved drawing): the account at the left, then the job and the home, or the
+   campaign's money over its donors. */
+.money-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
 }
-.strip-board .dotrows .dotrow {
-  font-family: var(--ui);
-  font-size: var(--t-ui);
-  text-transform: none;
+.money-page.jobless > .money-tile {
+  grid-column: span 2;
+}
+.money-page.campaigning {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.money-account,
+.money-campaign,
+.money-donors {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px 20px;
+  background: rgb(255 255 255 / 5%);
+}
+.money-page.campaigning > .money-account {
+  grid-row: 1 / span 2;
+}
+.money-campaign {
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 40px;
+}
+.money-campaign > .money-list {
+  flex: 0 1 20em;
+}
+.money-page h3 {
+  margin: 0;
+  font: 700 var(--t-h2) / 1.2 var(--ui);
+  color: var(--cream);
+}
+.money-page .money-figure {
+  margin: 0;
+  font: 700 var(--t-display) / 1.05 var(--ui);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--cream);
+}
+.money-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+/* The budget's rows sit close, so a full house's month shows whole at 1280x720. */
+#sheet-body .money-list > .row {
+  min-height: 0;
+  margin: 0;
+  padding-block: 0;
+}
+@media (max-height: 800px) {
+  .money-page h3 {
+    font-size: var(--t-h3);
+  }
+  .money-page .money-figure {
+    font-size: var(--t-name);
+  }
+  .money-account {
+    gap: 8px;
+  }
+}
+.money-campaign {
+  position: relative;
+  isolation: isolate;
+}
+.money-campaign > img {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.22;
+}
+.money-income {
+  font-weight: 700;
+}
+.money-steps {
+  display: flex;
+  gap: 8px;
+}
+#sheet-body .money-steps .action {
+  flex: 1 1 0;
+  margin: 0;
+}
+.money-tile {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.money-tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.money-tile-words {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 40px 20px 14px;
+  background: linear-gradient(transparent, rgb(22 18 14 / 92%) 40%);
+}
+.money-tile-words span {
+  color: var(--muted);
+}
+.money-faces {
+  display: flex;
+  justify-content: space-around;
+  gap: 8px;
+}
+.money-faces .head-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.money-donors-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: auto;
 }
 
 /* News (Nov 8 play mock, pl-news): type on the dark panel, columns, a Briefs strip. */

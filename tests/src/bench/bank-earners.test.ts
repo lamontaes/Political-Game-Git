@@ -1,0 +1,83 @@
+/**
+ * The Money page's monthly budget counts everybody in the house who earns
+ * (the owner's note on the Money drawing). In the played world, in places drawn
+ * from all 56 on a seed nobody chose (BANK_EARNERS_SEED pins one).
+ */
+import { randomBytes } from "node:crypto";
+import { describe, expect, it } from "vitest";
+import { drawPlace } from "../../../scripts/core2-year/place";
+import { setBookkeeping } from "../../../src/core2/bookkeeping";
+import { gameStartDate } from "../../../src/core2/game-start";
+import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
+import { advanceCore } from "../../../src/core2/life";
+import { withholdingOf } from "../../../src/core2/modules/budgets";
+import { coreAPI } from "../../../src/core2/state";
+import { bankView } from "../../../src/bench/bank";
+import { buildBenchWorld } from "../../../src/bench/world";
+
+const seed = process.env.BANK_EARNERS_SEED ?? randomBytes(8).toString("hex");
+const maxPlaces = 12;
+
+describe("the Money page's earners", () => {
+  it("lists everyone in the player's house who has been paid, with what each took home", () => {
+    setBookkeeping(false);
+    try {
+      const tried: string[] = [];
+      for (let i = 0; i < maxPlaces; i += 1) {
+        const place = drawPlace(i ? `${seed}:${i}` : seed, "bank-earners");
+        const where = `${place.name} (${place.key}), seed ${place.seed}`;
+        const { core } = buildBenchWorld(place.seed, gameStartDate(), {
+          twoLevel: true,
+          placeKey: place.key,
+        });
+        const playerId = core.playerId!;
+        const members = core.households.get(
+          core.people.get(playerId)!.householdId,
+        )!.memberIds;
+        if (members.filter((id) => core.people.get(id)!.jobId).length < 2) {
+          tried.push(`${where}: fewer than two of the household hold a job`);
+          continue;
+        }
+        advanceCore(core, addDays(makeIsoDate(core.date), 75));
+        const view = bankView(core, playerId)!;
+        const api = coreAPI(core);
+        const paid = members.filter(
+          (id) =>
+            core.people.get(id)!.alive &&
+            withholdingOf(api, id).some(
+              (row) => row.date >= `${view.closedMonth}-01`,
+            ),
+        );
+        if (paid.length < 2) {
+          tried.push(`${where}: fewer than two of the household were paid`);
+          continue;
+        }
+        expect(
+          view.earners.map((earner) => earner.personId).sort(),
+          where,
+        ).toEqual([...paid].sort());
+        for (const earner of view.earners) {
+          const rows = withholdingOf(api, earner.personId);
+          const month = rows
+            .map((row) => row.date.slice(0, 7))
+            .sort()
+            .at(-1)!;
+          const gross = rows
+            .filter((row) => row.date.startsWith(month))
+            .reduce((total, row) => total + row.paidMinor, 0);
+          expect(earner.takeHomeMinor, where).toBeGreaterThan(0);
+          expect(earner.takeHomeMinor, where).toBeLessThan(gross);
+        }
+        process.stdout.write(
+          `bank earners: ${where}: ${view.earners.length} earners\n`,
+        );
+        return;
+      }
+      throw new Error(
+        `No drawn place had two paid in the player's house (seed ${seed}): ${tried.join("; ")}`,
+      );
+    } finally {
+      setBookkeeping(true);
+    }
+  }, 1_800_000);
+});
