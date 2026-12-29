@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { metricsView } from "../../../src/bench/metrics";
+import { metricsRows } from "../../support/metrics-rows";
+import { wordPrintedStory } from "../../../src/bench/archive-words";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { advanceCore } from "../../../src/core2/life";
@@ -39,9 +41,9 @@ describe("the jobless count on Metrics", () => {
     const june = months.get(`metrics:${placeId}:2025-06-02`) as unknown as {
       unemployed: number;
     };
-    const tab = metricsView(core, placeId)
-      .sections.find((s) => s.key === "city")!
-      .rows.find((r) => r.key === "seekers") as { now: number } | undefined;
+    const tab = metricsRows(metricsView(core, placeId), "city").find(
+      (r) => r.key === "seekers",
+    );
     expect(tab?.now, where).toBe(june.unemployed);
     expect(lastLooking, where).toBeGreaterThan(1);
   }, 150_000);

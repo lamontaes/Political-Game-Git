@@ -193,6 +193,9 @@
   --donor-face: 112px;
   --t-name: 40px;
   --t-display: 58px;
+  /* The drawn pages: a big figure, and a row of a table of figures. */
+  --t-figure: 42px;
+  --t-row: 19px;
   /* The UI system's sizes. Every control reads these, so one change here
      changes every screen (src/bench/ui/README.md). */
   --control-h: 34px;
@@ -222,6 +225,9 @@
   /* The chosen tab or row and the one main button: lit brass with dark type on it. */
   --pick-on: #a98a55;
   --pick-ink: #17120b;
+  /* A change for the better, and one for the worse. */
+  --good: #a9d39a;
+  --bad: #f0a390;
   /* The heading strip over a list or a section. */
   --head-font: 700 var(--t-ui) var(--name);
   --head-wash: linear-gradient(
@@ -6795,115 +6801,6 @@ body.color-blind .meeting-member.vote-abstain {
   display: none;
 }
 
-/* Metrics (owner, Nov 12 and Nov 17): the areas at the left, the area's measures beside them and
-   the chosen measure's timeline; it fills the panel and never scrolls as a page, and a long list
-   of measures scrolls inside its own column. */
-#sheet-body:has(.roster-screen.metrics) {
-  display: flex;
-  overflow: hidden;
-}
-.roster-screen.metrics {
-  flex: 1;
-  width: auto;
-  min-height: 0;
-  grid-template-columns: 230px minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
-  align-items: stretch;
-}
-.roster-screen.metrics > .roster-page {
-  min-height: 0;
-  overflow: hidden;
-}
-.metrics-page {
-  display: grid;
-  grid-template-columns: minmax(300px, 1fr) minmax(360px, 1.3fr);
-  gap: 26px;
-  height: 100%;
-  min-height: 0;
-}
-.metric-rows,
-.metric-timeline {
-  min-height: 0;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(214, 189, 132, 0.4) transparent;
-}
-.metric-rows {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.pick-list .metric-row,
-#sheet-body .pick-list .metric-row {
-  flex-wrap: wrap;
-  height: auto;
-}
-.metric-row small {
-  flex: 1 0 100%;
-  font: 400 var(--t-label) var(--ui);
-  color: var(--text-2);
-}
-.trend-value,
-.trend-year {
-  font: 500 var(--t-label) var(--ui);
-  font-variant-numeric: lining-nums tabular-nums;
-  fill: var(--cream);
-}
-.trend-year {
-  fill: var(--text-2);
-}
-.metric-timeline .trend-line {
-  max-width: none;
-  margin: 14px 0 0;
-}
-/* The years table under the timeline: a row per measure, a column per year, the newest last. */
-.metrics-years {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin-top: 14px;
-}
-#sheet-body .metrics-yrow {
-  display: grid;
-  /* A column for each year the record has, and the name takes the rest. */
-  grid-template-columns: minmax(0, 1fr);
-  grid-auto-flow: column;
-  grid-auto-columns: 64px;
-  align-items: baseline;
-  gap: 8px;
-  width: 100%;
-  min-height: 0;
-  padding: 3px 8px;
-  border: 0;
-  background: none;
-  box-shadow: none;
-  text-align: left;
-  font: 400 var(--t-label) / 1.3 var(--ui);
-  color: var(--text);
-  font-variant-numeric: lining-nums tabular-nums;
-}
-#sheet-body button.metrics-yrow {
-  cursor: pointer;
-}
-#sheet-body button.metrics-yrow:hover,
-#sheet-body button.metrics-yrow[aria-pressed="true"] {
-  background: var(--pick-hover);
-}
-#sheet-body button.metrics-yrow .metrics-ylabel {
-  color: var(--brass-hi);
-}
-.metrics-yhead {
-  font-weight: 600;
-  color: var(--text-3);
-}
-.metrics-ycell {
-  text-align: right;
-}
-.metrics-ycell.now {
-  font-weight: 700;
-  color: var(--text-strong);
-}
-
 /* Patch notes: headed sections of short bullets (owner, Nov 16: "like real patch notes"). */
 .patch-list {
   margin: 4px 0 6px;
@@ -7200,4 +7097,286 @@ body.color-blind .meeting-member.vote-abstain {
 .draft-card .writing-list,
 .draft-card .writing-areas {
   scroll-padding: 0;
+}
+
+/* ==== The drawn pages: Metrics (approved drawing, Dec 28). ==== */
+/* The panel is 1312 by 806 at the stage's 900 height, centered on a wide screen and clear of the
+   rail on a narrow one; the date, the place and the time stay on screen under it. */
+#game.in-play #sheet.fits.strip-sheet:has(.metrics-screen) {
+  left: max(104px, calc((var(--vw) - 1312px) / 2));
+  right: auto;
+  top: 10px;
+  bottom: auto;
+  width: 1312px;
+  max-width: calc(var(--vw) - 104px - var(--gutter));
+  height: 806px;
+  max-height: none;
+}
+#game #sheet:has(.metrics-screen) #sheet-body {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+#game.sheet-open:has(.metrics-screen) #card {
+  visibility: visible;
+}
+#game.sheet-open:has(.metrics-screen) #card .card-id {
+  position: static;
+  width: auto;
+  height: auto;
+  clip-path: none;
+}
+#game.sheet-open:has(.metrics-screen) #card-name {
+  display: none;
+}
+.metrics-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  min-height: 0;
+  font-family: var(--ui);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.metrics-main {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+  min-height: 0;
+}
+.metrics-page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.metrics-areas,
+.metrics-cards > *,
+.metrics-report,
+.metrics-chart,
+.metrics-table,
+.metrics-group {
+  border-radius: var(--section-radius);
+  background: var(--section-fill);
+}
+/* A tile is the shared section; its body takes no box of its own. */
+.metrics-screen .secbody {
+  display: contents;
+}
+/* A table inside an area's section has that section's fill, not a second one. */
+.metrics-screen .metrics-group .metrics-table {
+  background: none;
+}
+.metrics-areas {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 4px;
+  width: 238px;
+  padding: 8px;
+}
+#sheet-body .metrics-area,
+#sheet-body .metrics-level {
+  min-height: 0;
+  margin: 0;
+  border: 0;
+  border-radius: var(--control-radius);
+  box-shadow: none;
+  font: 500 var(--t-read) / 1.2 var(--ui);
+  color: var(--text-strong);
+}
+#sheet-body .metrics-area {
+  height: 66px;
+  padding: 0 14px;
+  background: none;
+  text-align: left;
+}
+.metrics-levels {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  /* 44 in from the panel's edge, clear of its corner. */
+  padding-left: 16px;
+}
+#sheet-body .metrics-level {
+  height: 38px;
+  padding: 0 13px;
+  background: var(--section-fill);
+  font-size: var(--t-label);
+}
+#sheet-body .metrics-area[aria-pressed="true"],
+#sheet-body .metrics-level[aria-pressed="true"],
+#sheet-body button.metrics-row[aria-pressed="true"],
+#sheet-body .metrics-area[aria-pressed="true"]:is(:hover, :focus-visible),
+#sheet-body .metrics-level[aria-pressed="true"]:is(:hover, :focus-visible),
+#sheet-body button.metrics-row[aria-pressed="true"]:is(:hover, :focus-visible) {
+  background: var(--pick-on);
+  color: var(--pick-ink);
+}
+.metrics-cards {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  height: 146px;
+}
+.metrics-card {
+  display: flex;
+  /* A long name takes width from its neighbors before it takes a second line. */
+  flex: 1 1 auto;
+  flex-direction: column;
+  padding: 10px 18px;
+  min-width: 0;
+}
+.metrics-card b {
+  font: 600 var(--t-figure) / 1.19 var(--ui);
+  color: var(--text-strong);
+  white-space: nowrap;
+}
+.metrics-card b small {
+  font-size: var(--t-read);
+  font-weight: 500;
+}
+.metrics-card span {
+  font: 500 var(--t-label) / 1.333 var(--ui);
+  color: var(--text-strong);
+}
+.metrics-card i {
+  font: 400 var(--t-label) / 1.278 var(--ui);
+  color: var(--brass-hi);
+}
+.metrics-change {
+  font: 500 normal var(--t-label) / 1.278 var(--ui);
+  color: var(--text-strong);
+}
+.metrics-change.good {
+  color: var(--good);
+}
+.metrics-change.bad {
+  color: var(--bad);
+}
+.metrics-report p {
+  margin: 0;
+}
+.metrics-report {
+  flex: none;
+  min-height: 84px;
+  margin: 0;
+  padding: 13px 18px;
+  font: 400 var(--t-read) / 1.45 var(--speech);
+  color: var(--text);
+}
+.metrics-chart {
+  flex: none;
+  height: 238px;
+  padding: 14px 0 0;
+}
+.metrics-chart h3,
+.metrics-group > h3 {
+  margin: 0;
+  font: 600 var(--t-h3) / 1.3 var(--ui);
+  color: var(--text-strong);
+}
+.metrics-chart h3 {
+  padding: 0 18px;
+}
+.metrics-chart .trend-line {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  margin: 0;
+}
+.metrics-chart .trend-value,
+.metrics-chart .trend-year {
+  font: 600 var(--t-label) var(--ui);
+  fill: var(--text-strong);
+}
+.metrics-chart .trend-year {
+  fill: var(--brass-hi);
+}
+.metrics-table {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 6px 8px;
+}
+#sheet-body .metrics-row {
+  display: flex;
+  flex: none;
+  align-items: center;
+  width: 100%;
+  height: 37px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--control-radius);
+  background: none;
+  box-shadow: none;
+  text-align: left;
+  font: 400 var(--t-row) / 1.947 var(--ui);
+  color: var(--text);
+  white-space: nowrap;
+}
+.metrics-name {
+  flex: 1;
+  padding-left: 10px;
+  font-weight: 500;
+  color: var(--text-strong);
+}
+.metrics-name u {
+  text-decoration: none;
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 2px;
+}
+#sheet-body button.metrics-row {
+  cursor: pointer;
+}
+#sheet-body button.metrics-row[aria-pressed="true"] .metrics-name,
+#sheet-body button.metrics-row[aria-pressed="true"] .metrics-cell {
+  color: inherit;
+}
+#sheet-body button.metrics-row[aria-pressed="true"] u {
+  border-color: transparent;
+}
+.metrics-cell {
+  width: 112px;
+  padding-right: 14px;
+  text-align: right;
+  color: var(--text);
+}
+.metrics-cell.now {
+  font-weight: 600;
+  color: var(--text-strong);
+}
+#sheet-body .metrics-head {
+  font-weight: 500;
+}
+.metrics-head .metrics-cell {
+  color: var(--brass-hi);
+}
+.metrics-head .metrics-cell.now {
+  color: var(--text-strong);
+}
+/* The state and the country: a year line over one block for each area. */
+.metrics-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+.metrics-groups > .metrics-head {
+  padding: 0 8px 0 246px;
+}
+.metrics-group {
+  display: flex;
+  gap: 8px;
+}
+.metrics-group > h3 {
+  flex: none;
+  width: 238px;
+  padding: 14px 18px;
 }
