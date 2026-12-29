@@ -5294,6 +5294,11 @@ export interface DonorMeetingRow extends ModuleRow {
   /** Who is there: the host first, then the guests who came. */
   readonly presentIds: readonly string[];
   readonly steps: readonly DonorMeetingStep[];
+  /** What each giver gave when the room was asked. */
+  readonly gifts?: readonly {
+    readonly personId: string;
+    readonly givenMinor: number;
+  }[];
 }
 
 /** One thing said at the meeting: the line chosen, who heard it and who spoke. */
@@ -5313,17 +5318,32 @@ export function donorMeetingFor(
   return row;
 }
 
-/** The meeting a host opened today, if any. */
+/** The donor meeting a candidate opened today, if any. */
 export function donorMeetingToday(
   api: CoreAPI,
-  hostId: string,
+  candidateId: string,
 ): DonorMeetingRow | null {
   for (const row of table(api, "donorMeetings").rows()) {
     const meeting = row as unknown as DonorMeetingRow;
-    if (meeting.hostId === hostId && meeting.date === api.state.date)
+    if (
+      meeting.date === api.state.date &&
+      campaignFor(api, meeting.filingId).candidateId === candidateId
+    )
       return meeting;
   }
   return null;
+}
+
+/** The candidate goes from the kitchen into the room. Nothing else changes. */
+export function enterDonorRoom(
+  api: CoreAPI,
+  meetingId: string,
+): DonorMeetingRow {
+  const meeting = donorMeetingFor(api, meetingId);
+  if (meeting.step !== "kitchen") return meeting;
+  const row = { ...meeting, step: "room" } as unknown as DonorMeetingRow;
+  table(api, "donorMeetings").put(row);
+  return row;
 }
 
 /**
@@ -5432,7 +5452,6 @@ export function recordDonorMeetingStep(
       });
   const row = {
     ...meeting,
-    step: "room",
     steps: [...meeting.steps, step],
   } as unknown as DonorMeetingRow;
   table(api, "donorMeetings").put(row);
@@ -5479,6 +5498,9 @@ export function askDonorRoom(
   table(api, "donorMeetings").put({
     ...meeting,
     step: "asked",
+    gifts: answers
+      .filter((a) => a.givenMinor > 0)
+      .map(({ personId, givenMinor }) => ({ personId, givenMinor })),
   } as unknown as ModuleRow);
   const donorIds = answers
     .filter((a) => a.givenMinor > 0)

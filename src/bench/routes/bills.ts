@@ -24,6 +24,7 @@ import {
   nominationDecide,
 } from "../office";
 import { decideHearing, officeFacts } from "../office-facts";
+import { morningFolder } from "../morning";
 import type { PersonId } from "../../core2/types";
 import type { Route } from "../session-state";
 import { requireCore, sitDown, state } from "../session-state";
@@ -35,6 +36,15 @@ export const billsRoutes: readonly Route[] = [
       request.method === "GET" && url.pathname === "/api/bill",
     run: async ({ url, send }) => {
       send(200, billPaper(requireCore(), url.searchParams.get("billId") ?? ""));
+      return;
+    },
+  },
+  // The President's morning folder.
+  {
+    match: ({ request, url }) =>
+      request.method === "GET" && url.pathname === "/api/office/morning",
+    run: async ({ send }) => {
+      send(200, morningFolder(requireCore(), state.player?.personId));
       return;
     },
   },
@@ -238,7 +248,8 @@ export const billsRoutes: readonly Route[] = [
     match: ({ request, url }) =>
       request.method === "GET" && url.pathname === "/api/office/facts",
     run: async ({ send }) => {
-      send(200, state.player?.personId ? officeFacts(requireCore()) : []);
+      const me = state.player?.personId;
+      send(200, me ? officeFacts(requireCore(), me) : []);
       return;
     },
   },

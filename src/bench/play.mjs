@@ -67,6 +67,7 @@ import { watchTerms } from "./ui/term-mark.mjs";
 import { clockLines } from "./ui/room.mjs";
 import { bustStrip } from "./ui/bust-strip.mjs";
 import { tvGlass } from "./ui/tv-set.mjs";
+import { folderScreen } from "./ui/folder-screen.mjs";
 import { electionsScreen } from "./ui/elections-screen.mjs";
 import { calendarScreen } from "./ui/calendar.mjs";
 import {
@@ -115,7 +116,6 @@ import {
   lifeRows,
   nameLink,
   dotRows,
-  journalScreen,
   rosterTitle,
 } from "./ui/strips.mjs";
 import { savesScreen } from "./ui/saves-screen.mjs";
@@ -283,6 +283,9 @@ const screenContext = {
   },
   get leanWord() {
     return leanWord;
+  },
+  get lifeSentence() {
+    return lifeSentence;
   },
   get lifeSection() {
     return lifeSection;
@@ -495,6 +498,8 @@ let hereClick;
  */
 function drawHere(scene, onClick) {
   here = { people: scene?.people ?? [], more: scene?.more ?? 0 };
+  const strangers = scene?.moneyRoom?.strangers ?? {};
+  const known = (person) => !strangers[person.personId] && openCard(person);
   hereClick = onClick;
   $("here").replaceChildren(
     ...(here.people.length
@@ -506,12 +511,12 @@ function drawHere(scene, onClick) {
             onClick: onClick
               ? (person) =>
                   !$("talk").hidden
-                    ? openCard(person)
+                    ? known(person)
                     : person.door
                       ? openDoor(person)
                       : hereClick?.(person)
               : undefined,
-            onCard: openCard,
+            onCard: known,
           }),
         ]
       : []),
@@ -520,10 +525,54 @@ function drawHere(scene, onClick) {
     labels: controls.moneyRoom,
     when: $("card-clock").innerText,
     money: moneyWords,
-    ask: (meetingId) =>
-      post(`/api/campaign/ask-room?${new URLSearchParams({ meetingId })}`),
+    people: here.people,
+    move: moveAtParty,
   });
   drawTalkStrip();
+  drawPartyTalk(scene?.moneyRoom);
+}
+async function moveAtParty(name, meetingId, more) {
+  await post(
+    `/api/campaign/party/${name}?${new URLSearchParams({ meetingId, ...more })}`,
+  );
+  await renderScene();
+}
+/** The evening's talk, on the one talk box; put away when the evening has none. */
+let partyTalking = false;
+function drawPartyTalk(room) {
+  const value = room?.talk;
+  if (!value) {
+    if (!partyTalking) return;
+    partyTalking = false;
+    exchange = undefined;
+    onContinue = undefined;
+    showTalk(false);
+    setWho(null, null);
+    return;
+  }
+  partyTalking = true;
+  showTalk(true);
+  setScales({ available: false });
+  setWho(value.speakerId, value.name);
+  const say = (choiceId) => moveAtParty("say", room.meetingId, { choiceId });
+  const leave = () => moveAtParty("leave", room.meetingId);
+  exchange = { silent: () => say(value.silent), leave };
+  // After the last reply, Continue walks into the room, or puts the box away.
+  onContinue = value.choices.length
+    ? undefined
+    : room.step === "kitchen"
+      ? () => moveAtParty("room", room.meetingId)
+      : async () => drawPartyTalk({ ...room, talk: undefined });
+  fillTalk({
+    lines: transcript(value.lines, {
+      mineWho: controls.talkBox.you,
+      theirWho: value.name,
+    }),
+    replies: replies(value.choices, (choice) =>
+      talkPress(() => say(choice.key)),
+    ),
+  });
+  $("talk-silent").hidden = !value.silent;
 }
 /**
  * The speaker of a talk: their bust on the talk box. The rest of the room stay in
@@ -1225,6 +1274,7 @@ async function refresh(scene = {}, week) {
   // notification that a law took effect?"): a law that reaches the player is
   // told by its own scene and story, which say how.
   if (await landOnFilingMorning()) return;
+  offerFolder().catch(console.error);
   if (openTab) await openSheet(openTab);
 }
 
@@ -1375,7 +1425,7 @@ const goOn = () =>
 /** The panel each office stop opens; a stop with none goes on. */
 const PANELS = {
   "office-day.meeting": inMeeting,
-  "office-day.desk": atDesk,
+  "office-day.desk": folderOr(atDesk),
   "office-day.duty": atOrders,
   "office-day.executive-order": atOrders,
   "office-day.state-of-the-state": atOrders,
@@ -1389,7 +1439,7 @@ const PANELS = {
   "office-day.budget-proposal": atOrders,
   "office-day-federal.budget-request": atOrders,
   "office-day-federal.joint-address": atOrders,
-  "office-day-federal.nomination": atNominations,
+  "office-day-federal.nomination": folderOr(atNominations),
   "office-day-federal.floor-vote": atFloor,
   "office-day-state.floor-vote": atFloor,
 };
@@ -1573,6 +1623,97 @@ function inMeeting() {
   });
 }
 // End Council wiring
+/** The morning the President last closed the folder, so it is offered once. */
+let folderShut = null;
+
+/** The President's morning folder, until it is closed or nothing is left in it. */
+function atFolder(first) {
+  return new Promise((resolve, reject) => {
+    let folder = first;
+    let open = null;
+    let choosing = false;
+    // The folder lies open in the Oval Office; the room behind returns when it closes.
+    const room = $("backdrop").getAttribute("src");
+    $("backdrop").src = "/art/backdrops/oval-office__morning.jpg";
+    const finish = () => {
+      folderShut = folder.date;
+      $("backdrop").src = room;
+      $("game").classList.remove("folder-open");
+      show("folder", false);
+      resolve();
+    };
+    const reload = async () => {
+      folder = await api("/api/office/morning");
+      open = null;
+      choosing = false;
+      if (folder.pages.length) draw();
+      else finish();
+    };
+    const act = (path) => () => post(path).then(reload).catch(reject);
+    const draw = () =>
+      $("folder").replaceChildren(
+        folderScreen({
+          pages: folder.pages,
+          open,
+          choosing,
+          labels: controls.folder,
+          desk: controls.desk,
+          when: `${dateWords(folder.date)}, ${timeWords(clockAt?.minuteOfDay ?? me.minuteOfDay)}`,
+          on: {
+            open: (i) => {
+              open = i;
+              draw();
+            },
+            close: () => {
+              if (open === null) return finish();
+              open = null;
+              choosing = false;
+              draw();
+            },
+            startVeto: () => {
+              choosing = true;
+              draw();
+            },
+            stopVeto: () => {
+              choosing = false;
+              draw();
+            },
+            nominate: (entry, nomineeId) =>
+              act(
+                `/api/nominations?${new URLSearchParams({ post: entry, nomineeId })}`,
+              )(),
+            sign: (billId) =>
+              act(
+                `/api/desk?${new URLSearchParams({ billId, how: "sign" })}`,
+              )(),
+            veto: (billId, reason) =>
+              act(
+                `/api/desk?${new URLSearchParams({ billId, how: "veto", reason })}`,
+              )(),
+          },
+        }),
+      );
+    draw();
+    $("game").classList.add("folder-open");
+    show("folder", true);
+  });
+}
+/** A President's stop opens the folder; anyone else gets the panel for it. */
+function folderOr(panel) {
+  return async () => {
+    const folder = await api("/api/office/morning");
+    return folder.president && folder.pages.length ? atFolder(folder) : panel();
+  };
+}
+/** Each morning the President has something waiting, the folder is on the desk. */
+async function offerFolder() {
+  const minute = clockAt?.minuteOfDay ?? me.minuteOfDay ?? 0;
+  // A stop's own panel comes first; the folder never opens over it.
+  if (packet?.kind === "stop") return;
+  if (!$("folder").hidden || minute >= 12 * 60) return;
+  const folder = await api("/api/office/morning");
+  if (folder.pages.length && folder.date !== folderShut) await atFolder(folder);
+}
 function atDesk() {
   return new Promise((resolve, reject) => {
     const words = controls.desk ?? {};
@@ -3932,14 +4073,13 @@ function lifeSentence(line, labels) {
     line.key === "work.out-for" ? line.named.toLowerCase() : line.named;
   return `${line.label}${joiner}${named}`;
 }
-/** The Journal's written opening for the player, or null where there is none to show. */
-async function journalOpening() {
-  const response = await fetch(
+/** Only a deliberate Journal visit may select an opening. */
+async function journalOpening(fromJournal) {
+  const { opening } = await api(
     `/api/journal/opening?id=${encodeURIComponent(me.id)}`,
+    fromJournal ? "POST" : "GET",
   );
-  const value = await response.json();
-  if (!response.ok) throw new Error(value.error);
-  return value.opening;
+  return opening;
 }
 /** The household as the faces You and My life show. */
 function kinOfMine() {
@@ -4295,12 +4435,52 @@ const sheets = {
       },
     });
   },
+  // Work and school: My life's layout with those two kinds of record, and the way to Find a job.
+  async workschool() {
+    const records = await ownHistory();
+    const labels = controls.who;
+    const lines = [...records]
+      .sort((a, b) => a.date.localeCompare(b.date))
+      .map((line) => ({
+        ...line,
+        year: line.years.join(", "),
+        text: lifeSentence(line, labels),
+      }));
+    const of = (...kinds) => lines.filter((line) => kinds.includes(line.kind));
+    const find = makeButton({
+      className: "action primary",
+      textContent: controls.titles.jobs,
+    });
+    find.addEventListener("click", () => openSheet("jobs"));
+    return lifeScreen({
+      stretches: Object.entries({
+        school: of("school"),
+        work: of("work", "business", "office", "service"),
+      }).map(([key, rows]) => ({
+        key,
+        label: labels.stretches[key],
+        lines: rows,
+      })),
+      chosen: workStretch,
+      opening: null,
+      people: [],
+      picture: me.scene?.backdrop?.url,
+      empty: labels.nothingYet,
+      onPick: (key) => {
+        workStretch = key;
+        void openSheet("workschool");
+      },
+      foot: find,
+    });
+  },
   // My life: your own dated records, the same rows a person's card shows, by stretch of life.
-  async history() {
+  async history(fromJournal) {
+    const owner = me.id;
     const [records, opening] = await Promise.all([
       ownHistory(),
-      journalOpening(),
+      journalOpening(fromJournal),
     ]);
+    if (owner !== me?.id) return [];
     const labels = controls.who;
     const year = today().slice(0, 4);
     const lines = [...records]
@@ -4339,13 +4519,6 @@ const sheets = {
       onOpen: trace?.open,
       trace: trace?.node,
     });
-  },
-  async journal() {
-    const owner = me;
-    const { opening } = await post(
-      `/api/journal/opening?id=${encodeURIComponent(owner.id)}`,
-    );
-    return journalScreen(controls.journal, me === owner ? opening : null);
   },
   async handoff() {
     const people = [
@@ -5289,10 +5462,7 @@ const sheets = {
       );
     const entryOf = (race, own) => ({
       key: race.contestId,
-      label:
-        race.officeLevel === "county"
-          ? `${race.title} · ${labels.countyOffice}`
-          : race.title,
+      label: race.title,
       // A race the player filed for says so before anything about filing:
       // its page offers no filing, so its line must not either. Every row has
       // an aside, so every row breaks alike: a race with no one filed says so.
@@ -5616,15 +5786,8 @@ const sheets = {
       await Promise.all([
         api("/api/asks"),
         localBodies(["local", "state", "federal"]),
-        gov.party?.member
-          ? api("/api/goto?id=" + encodeURIComponent(me.id))
-          : [],
+        api("/api/goto?id=" + encodeURIComponent(me.id)),
       ]);
-    const office = destinations.find(
-      (d) =>
-        d.organizationId === gov.party?.member?.organizationId &&
-        d.reasons.some((r) => r.kind === "member"),
-    );
     return [
       partiesPage({
         gov,
@@ -5635,7 +5798,7 @@ const sheets = {
         },
         bodies,
         controls,
-        office,
+        destinations,
         visit,
         state: partyView,
         dateWords,
@@ -5940,7 +6103,7 @@ const groups = {
     "budgets",
     "metrics",
   ],
-  who: ["who", "history"],
+  who: ["who", "workschool", "history"],
   // Dev mode's Watch has the Calendar's sheet to itself, as a second tab.
   calendar: ["calendar", "watch"],
 };
@@ -5948,6 +6111,9 @@ const groups = {
 let jobApplied = null;
 /** The stretch of your life My life has open. */
 let lifeStretch = "all";
+let workStretch = "school";
+// Keep Journal lit through My life filters and redraws without repeating the write.
+let journalLit = false;
 // A page opened from a button on another lights that one's rail icon.
 const railOf = { jobs: "money" };
 const groupOf = (tab) =>
@@ -5969,6 +6135,13 @@ async function openSheet(tab) {
   const calendarClosed = () => signal && (signal.aborted || !$("front").hidden);
   await controlsReady;
   if (calendarClosed()) return;
+  const fromJournal = tab === "journal";
+  if (fromJournal) {
+    tab = "history";
+    lifeStretch = "all";
+  }
+  journalLit =
+    fromJournal || (tab === "history" && openTab === "history" && journalLit);
   const fromRail = tab === "politics";
   if (fromRail)
     tab = (politicsLast.for === me?.id && politicsLast.tab) || "government";
@@ -5978,11 +6151,9 @@ async function openSheet(tab) {
   // The menu button lights and the frame and title show at the press; what goes in the page
   // loads after (CTO, Dec 29).
   const pressed = groupOf(tab);
+  const rail = journalLit ? "journal" : (railOf[pressed] ?? pressed);
   for (const b of document.querySelectorAll("[data-tab]"))
-    b.classList.toggle(
-      "active",
-      b.dataset.tab === (railOf[pressed] ?? pressed),
-    );
+    b.classList.toggle("active", b.dataset.tab === rail);
   $("sheet-title").textContent = controls.titles[pressed];
   if (!$("front").hidden) {
     // The title's own pages (Options, Patch notes) keep their centered panel.
@@ -6021,7 +6192,7 @@ async function openSheet(tab) {
     politics.holdsOffice ||
     politics.seats.some((s) => s.holder?.personId === me.id);
   for (const b of document.querySelectorAll("[data-tab]"))
-    b.classList.toggle("active", b.dataset.tab === (railOf[group] ?? group));
+    b.classList.toggle("active", b.dataset.tab === rail);
   $("sheet-title").textContent = controls.titles[group];
   // The tabs of the sheet's group that are the player's business today; a
   // group with one tab left (the Calendar outside dev mode) shows no tab row.
@@ -6045,17 +6216,15 @@ async function openSheet(tab) {
     ...(tabNames.length > 1
       ? [
           tabBar({
-            // You names its own tabs; its Work and school opens Find a job.
-            tabs: (group === "who" ? ["who", "jobs", "history"] : tabNames).map(
-              (name) => ({
-                key: name,
-                label:
-                  group === "who"
-                    ? controls.who.tabs[name]
-                    : controls.titles[name],
-                onSelect: () => openSheet(name),
-              }),
-            ),
+            // You names its own tabs.
+            tabs: tabNames.map((name) => ({
+              key: name,
+              label:
+                group === "who"
+                  ? controls.who.tabs[name]
+                  : controls.titles[name],
+              onSelect: () => openSheet(name),
+            })),
             active: tab,
           }),
         ]
@@ -6072,7 +6241,9 @@ async function openSheet(tab) {
   try {
     body = await (tab === "parties" || tab === "issues"
       ? sheets[tab](politics)
-      : sheets[tab]());
+      : tab === "history"
+        ? sheets.history(fromJournal)
+        : sheets[tab]());
   } catch (error) {
     if (signal && obsolete()) return;
     throw error;
@@ -6092,7 +6263,6 @@ async function openSheet(tab) {
     character ||
       tab === "budgets" ||
       tab === "metrics" ||
-      tab === "journal" ||
       tab === "money" ||
       tab === "jobs" ||
       tab === "campaign" ||
@@ -6282,12 +6452,14 @@ void controlsReady.then(() => {
   );
   for (const b of document.querySelectorAll("[data-tab]"))
     b.addEventListener("click", () =>
-      groupOf(openTab) === b.dataset.tab && b.classList.contains("side-button")
+      (journalLit ? "journal" : groupOf(openTab)) === b.dataset.tab &&
+      b.classList.contains("side-button")
         ? closeSheet()
         : openSheet(b.dataset.tab),
     );
 });
 function closeSheet() {
+  journalLit = false;
   openTab = undefined;
   sheetBack = undefined;
   sheetBodyTab = undefined;

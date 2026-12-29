@@ -364,9 +364,12 @@ function votes(core: CoreState, api: CoreAPI, me: string) {
  * Everything waiting on the player's office today and in the week ahead, with every fact behind it:
  * a mayor's, a governor's and a legislator's alike, each from the records its own engine keeps.
  */
-export function officeFacts(core: CoreState) {
+export function officeFacts(
+  core: CoreState,
+  // The player's person. A life just begun has no day played, so no control record yet.
+  me: string | undefined = controlledPerson(coreAPI(core)),
+) {
   const api = coreAPI(core);
-  const me = controlledPerson(api);
   if (!me) return [];
   const ahead = api.state.modules.has(OFFICE_DAY_STATE_MODULE_ID)
     ? stateDaysAhead(api, me, core.date, addDays(makeIsoDate(core.date), 7))

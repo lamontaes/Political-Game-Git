@@ -4,6 +4,7 @@ import { el, uiScale } from "./dom.mjs";
 import { tabBar, chooseTab } from "./tab.mjs";
 import { face } from "./face.mjs";
 import { rosterScreen } from "./roster-screen.mjs";
+import { officeHeading } from "./find-a-race-screen.mjs";
 import { monthWords } from "../../english/plain-words.mjs";
 
 const section = (cls, ...children) =>
@@ -44,7 +45,7 @@ function pastDetail(race, labels) {
     el(
       "header",
       {},
-      words("h3", race.title),
+      words("h3", officeHeading(race, labels.localRaces)),
       ...(race.choices.length
         ? [
             words(
@@ -69,6 +70,8 @@ function pastDetail(race, labels) {
             words("b", c.name),
             c.party && words("span", c.party),
             c.votes != null && words("strong", count(c.votes)),
+            // Each one's share of every vote cast for the office.
+            c.share != null && words("span", `${c.share}%`),
             c.won && words("b", labels.results.won),
           ),
         ),

@@ -4,7 +4,11 @@ import { makeButton } from "./button.mjs";
 import { tabBar } from "./tab.mjs";
 import { pager } from "./pager.mjs";
 import { personCard } from "./person-card.mjs";
+<<<<<<< HEAD
 import { dateWords } from "../../english/plain-words.mjs";
+=======
+import { capitalized, dateWords } from "../../english/plain-words.mjs";
+>>>>>>> origin/codex/mac-playtest
 
 /**
  * Politics, Bills, as drawn (bills-list): each stage named once beside its own
@@ -44,7 +48,10 @@ export function billsList(ctx, items, { places = {}, onNew = null } = {}) {
     });
   }
 
+<<<<<<< HEAD
   const sentence = (text) => text.charAt(0).toUpperCase() + text.slice(1);
+=======
+>>>>>>> origin/codex/mac-playtest
   const role = (seat) =>
     seat === "us-senate" || /upper|unicameral/.test(seat)
       ? words.mySenator
@@ -67,7 +74,11 @@ export function billsList(ctx, items, { places = {}, onNew = null } = {}) {
       box(
         "bill-what",
         el("b", { textContent: b.short ?? b.title }),
+<<<<<<< HEAD
         ...(b.about ? [el("span", { textContent: sentence(b.about) })] : []),
+=======
+        ...(b.about ? [el("span", { textContent: capitalized(b.about) })] : []),
+>>>>>>> origin/codex/mac-playtest
       ),
       box(
         "bill-sponsor",

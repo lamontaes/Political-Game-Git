@@ -1,11 +1,8 @@
+import { goOnAtFundraiser, sayAtFundraiser } from "../fundraiser";
 import { handedIn } from "../filing-night";
-import {
-  askDonorRoom,
-  campaignFor,
-  donorMeetingFor,
-} from "../../core2/modules/campaigns";
+import { donorMeetingToday } from "../../core2/modules/campaigns";
 import { coreAPI } from "../../core2/state";
-import { fullName } from "../../english/said-as";
+import { playerNowV1 } from "../../core2/player-stops-v1";
 import { keepVoice } from "../../director/speaker-voice";
 import { afterSpeech, atSquare, writtenFirstSpeech } from "../square-reaction";
 // The campaign screen's routes of the play server, moved from handler.ts by scripts/screens/split-routes.mjs.
@@ -28,6 +25,7 @@ import {
   setPlatform,
   speechGive,
   campaignDay,
+  partyOuting,
   campaignDayHours,
   debateAnswer,
   debateAccept,
@@ -443,32 +441,37 @@ export const campaignRoutes: readonly Route[] = [
       return;
     },
   },
-  // Ask the room for money: the player's own press, once a meeting.
+  // The player's own moves at their donor meeting: into the room, out of it,
+  // back again, and the ask, once a meeting.
   {
     match: ({ request, url }) =>
-      request.method === "POST" && url.pathname === "/api/campaign/ask-room",
+      request.method === "POST" &&
+      url.pathname.startsWith("/api/campaign/party/"),
     run: async ({ url, send }) => {
       if (!state.player?.personId) throw new Error("Choose a resident first.");
       const core = requireCore();
       const api = coreAPI(core);
-      const meeting = donorMeetingFor(
-        api,
-        url.searchParams.get("meetingId") ?? "",
-      );
-      if (
-        campaignFor(api, meeting.filingId).candidateId !== state.player.personId
-      )
-        throw new Error("That is not your evening.");
-      const asked = askDonorRoom(api, meeting.id);
-      send(200, {
-        raisedMinor: asked.raisedMinor,
-        gifts: asked.answers
-          .filter((answer) => answer.givenMinor > 0)
-          .map((answer) => ({
-            name: fullName(core.people.get(answer.personId)!),
-            givenMinor: answer.givenMinor,
-          })),
-      });
+      const id = state.player.personId;
+      const meeting = donorMeetingToday(api, id);
+      if (!meeting || meeting.id !== url.searchParams.get("meetingId"))
+        throw new Error("That evening is over.");
+      const move = url.pathname.slice("/api/campaign/party/".length);
+      if (move === "room") goOnAtFundraiser(core, meeting.id);
+      else if (move === "say")
+        sayAtFundraiser(
+          core,
+          meeting.id,
+          url.searchParams.get("choiceId") ?? "",
+        );
+      else if (move === "leave") state.outing = undefined;
+      else if (move === "return") {
+        state.visit = undefined;
+        state.outing = {
+          ...partyOuting(core, id)!,
+          date: playerNowV1(core, id).date,
+        };
+      } else throw new Error("No such move.");
+      send(200, {});
     },
   },
   {
