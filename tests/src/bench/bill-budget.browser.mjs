@@ -192,7 +192,14 @@ try {
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/budget.png` });
   // Raise a card by an amount, see it struck through and written anew, then leave the table.
   await page.locator(".bt-card").first().click();
-  await page.locator('[data-testid="bt-field"]').fill("1 million");
+  const field = page.locator('[data-testid="bt-field"]');
+  await field.pressSequentially("1 million");
+  assert.equal(await field.inputValue(), "$1 million");
+  assert.equal(
+    await page.locator('.bt-card[data-line="fire"]').count(),
+    0,
+    "a line with nothing in it has no card",
+  );
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/budget-raised.png` });
   await page.locator('[data-testid="bt-write"]').click();
   await page.locator(".bt-card .bt-amount s").first().waitFor();

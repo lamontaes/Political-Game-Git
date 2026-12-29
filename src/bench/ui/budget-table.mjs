@@ -31,13 +31,16 @@ export function budgetTable({ controls, stamp, load, write, leave }) {
 
   const money = (minor) => budgetMoney(minor, gov.level);
   const changes = () => gov.priorities?.changes ?? {};
-  const rows = () =>
-    gov.latest.spending.map((row) => ({
-      ...row,
-      name: controls.budgetStrips.shortNames[row.line] ?? row.name,
-    }));
   const lastYear = (line) =>
     gov.prior?.spending.find((row) => row.line === line)?.minor;
+  // A line with nothing this year and nothing last year gets no card.
+  const rows = () =>
+    gov.latest.spending
+      .filter((row) => row.minor || lastYear(row.line))
+      .map((row) => ({
+        ...row,
+        name: controls.budgetStrips.shortNames[row.line] ?? row.name,
+      }));
 
   // The change the card in hand would make: null while nothing usable is typed.
   const drafted = () => {
@@ -154,6 +157,12 @@ export function budgetTable({ controls, stamp, load, write, leave }) {
     field.dataset.testid = "bt-field";
     // Typing redraws the totals and the result, never the field under the hand.
     field.oninput = () => {
+      // An amount wears its dollar sign as it is typed.
+      if (draft.mode === "amount" && /^\s*\d/.test(field.value)) {
+        const at = field.selectionStart + 1;
+        field.value = "$" + field.value.trimStart();
+        field.setSelectionRange(at, at);
+      }
       draft.text = field.value;
       delete draft.exact;
       root.querySelector(".bt-totals").replaceWith(totals());
