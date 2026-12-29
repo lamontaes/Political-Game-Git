@@ -4894,22 +4894,6 @@ body:not(.dev) .dev-only {
   color: var(--muted);
 }
 
-/* Saved games (Nov 8 front mock, fr-saves): a strip per life, centered. */
-.saves-row .sec {
-  max-width: 340px;
-}
-.saves-row .secbody {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
-.saves-row .save-date {
-  margin: 0;
-  font: 500 var(--t-read) var(--f-ui);
-  color: var(--cream);
-}
-
 /* Options (Nov 8 front mock, fr-options): a label over its On and Off toggles. */
 .strip-screen .setting {
   display: flex;
@@ -7200,4 +7184,125 @@ body.color-blind .meeting-member.vote-abstain {
 .draft-card .writing-list,
 .draft-card .writing-areas {
   scroll-padding: 0;
+}
+
+/* ---- Saved games (ui/saves-screen.mjs) ---- */
+#game #sheet.options-sheet:has(.saves-page) {
+  width: min(1312px, calc(var(--vw) - 2 * var(--gutter)));
+  padding: 30px 24px 22px;
+}
+.saves-page {
+  display: grid;
+  grid-template-columns: repeat(var(--across), minmax(0, 1fr));
+  gap: 8px;
+}
+.save-life {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 4px;
+  overflow: hidden;
+  background: rgba(214, 190, 140, 0.09);
+}
+.save-life.latest {
+  box-shadow:
+    0 0 0 3px #a98a55,
+    0 0 18px 3px rgba(240, 205, 140, 0.4);
+}
+.save-room {
+  position: absolute;
+  inset: 0;
+  background: center / cover no-repeat;
+  opacity: 0.8;
+  mask-image: linear-gradient(180deg, #000 45%, transparent 72%);
+}
+.saves-page .save-face {
+  position: relative;
+  align-self: flex-start;
+  margin: 24px 0 0 35px;
+}
+.save-words {
+  position: relative;
+  align-self: stretch;
+  display: grid;
+  gap: 4px;
+  padding: 10px 16px 14px;
+  font: 400 18px var(--ui);
+  color: var(--cream);
+}
+.save-words b {
+  font: 600 23px var(--ui);
+}
+.save-role {
+  font-style: normal;
+  font-weight: 500;
+  font-size: 19px;
+  color: var(--gold2);
+  min-height: 1.2em;
+}
+.save-words .acts {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+.saves-page[data-count="many"] .save-face {
+  margin: 18px 0 0 14px;
+}
+.saves-page[data-count="many"] .save-words {
+  grid-template-columns: auto auto;
+  grid-auto-flow: row;
+  justify-content: space-between;
+}
+.saves-page[data-count="many"] .save-words b {
+  grid-area: 1 / 1;
+}
+.saves-page[data-count="many"] .save-role {
+  grid-area: 2 / 1;
+}
+.saves-page[data-count="many"] .save-words span {
+  grid-column: 2;
+  justify-self: end;
+}
+.saves-page[data-count="many"] .save-words span:first-of-type {
+  grid-row: 1;
+}
+.saves-page[data-count="many"] .save-words span:last-of-type {
+  grid-row: 2;
+}
+.saves-page[data-count="one"] .save-life {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  height: 396px;
+}
+.saves-page[data-count="one"] .save-room {
+  mask-image: linear-gradient(90deg, #000 45%, transparent 68%);
+}
+.saves-page[data-count="one"] .save-face {
+  align-self: flex-end;
+  margin: 0 0 0 60px;
+}
+.saves-page[data-count="one"] .save-words {
+  align-self: center;
+  width: 440px;
+}
+.saves-page[data-count="one"] .save-words b {
+  font-size: 34px;
+}
+.saves-page[data-count="many"] {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.saves-page[data-count="many"] .save-life {
+  grid-column: span 2;
+}
+.saves-page[data-count="many"][data-total="5"] .save-life:nth-child(n + 4) {
+  grid-column: span 3;
+}
+.saves-foot {
+  grid-column: 1 / -1;
+}
+.saves-foot .action {
+  min-width: 284px;
 }
