@@ -27,11 +27,11 @@ export const SAID_AS_DATA = data;
 import { pronounWords, pronounSetOfGender } from "./pronoun-words";
 import {
   employerSaid,
-  JOURNAL_WORDS,
+  relationWord,
   kinAddress,
   withArticle,
   type EmployerRecord,
-} from "./journal-words";
+} from "./name-words";
 import { isPresent, mentionsOf, noteMention, type Telling } from "./telling";
 
 /** A person as the records hold them, enough to say them. */
@@ -186,8 +186,7 @@ function relationSaid(
   person: SaidPerson,
   whose: "yours" | "mine",
 ): string | undefined {
-  const forms = JOURNAL_WORDS.relationWords[relation];
-  const word = forms?.[person.gender ?? "other"] ?? forms?.other;
+  const word = relationWord(relation, person.gender ?? "other");
   return word
     ? data.relation[whose]
         .replace("{relation}", word)

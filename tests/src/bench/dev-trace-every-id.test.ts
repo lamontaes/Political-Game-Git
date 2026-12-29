@@ -1,7 +1,7 @@
 /**
  * Dev mode's Trace answers for every record id the game itself shows. A drawn
  * place is played 45 days through dev mode's own advance; then every id the
- * Journal's lines and the News name as their sources (read through the view
+ * News names as its sources (read through the view
  * functions the screens call), plus a law row in force, a bill, a vote, a
  * printed story, a counted household and person, a cash account and a
  * director moment, is traced. None may answer "not-a-record", and the picked
@@ -19,7 +19,6 @@ import { LEGISLATURE_MODULE_ID } from "../../../src/core2/modules/legislature";
 import { residentsRuntime } from "../../../src/core2/modules/residents";
 import { coreAPI } from "../../../src/core2/state";
 import { keepsWhy } from "../../../src/core2/why-kept";
-import { composeJournal } from "../../../src/director/journal";
 import { heardItems, newsItems } from "../../../src/bench/calendar";
 import controls from "../../../src/bench/data/controls.json" with { type: "json" };
 import { DevMode } from "../../../src/bench/dev-mode";
@@ -58,7 +57,7 @@ const rows = (moduleId: string, table: string) =>
     : [];
 
 describe(`dev trace, every id: ${where}`, () => {
-  it("Trace answers for every record id the Journal and the News name, and for one of each kept kind", () => {
+  it("Trace answers for every record id the News names, and for one of each kept kind", () => {
     dev.advance(addDays(makeIsoDate(core.date), DAYS));
 
     // Every id the screens name as a source, with the screen that named it.
@@ -66,12 +65,6 @@ describe(`dev trace, every id: ${where}`, () => {
     const name = (id: unknown, from: string) => {
       if (typeof id === "string" && id && !named.has(id)) named.set(id, from);
     };
-    for (const chapter of composeJournal(core, director!, playerId!))
-      for (const line of chapter.lines) {
-        for (const id of line.sourceRecordIds) name(id, "journal source");
-        for (const id of line.momentIds) name(id, "journal moment");
-        for (const id of line.link?.recordIds ?? []) name(id, "journal link");
-      }
     // The News as its route builds it: what the player heard, the town's public
     // record, then the nation's.
     const stories = [
@@ -161,7 +154,7 @@ describe(`dev trace, every id: ${where}`, () => {
       (node) => node.engine === ID_PARTS_ENGINE,
     ).length;
     console.log(
-      `dev-trace-every-id: ${where}; ${DAYS} days to ${date}; ${named.size} ids (${shown} named by the Journal and the News, ${picked.size} picked); by answer: ${counts(byAnswer)}; by engine: ${counts(byEngine)}; ${composed} kept nowhere and answered by the records their ids name; ${Date.now() - started} ms`,
+      `dev-trace-every-id: ${where}; ${DAYS} days to ${date}; ${named.size} ids (${shown} named by the News, ${picked.size} picked); by answer: ${counts(byAnswer)}; by engine: ${counts(byEngine)}; ${composed} kept nowhere and answered by the records their ids name; ${Date.now() - started} ms`,
     );
 
     expect(shown, where).toBeGreaterThanOrEqual(15);

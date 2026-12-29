@@ -3,8 +3,7 @@
  * and the record says so (owner's card, Nov 14 2026, 06:08Z: "It becomes law
  * unsigned ... and the Journal says so"). The lapse writes the same
  * executive-action record a signature or a veto writes, with action
- * "unsigned"; the press reads it, the reporter's question is bound to it, and
- * the Journal tells it in the executive's own words.
+ * "unsigned"; the press reads it and the reporter's question is bound to it.
  *
  * Pinned: Gates, Tennessee, drawn by the label "desk-c:0" for
  * "desk-report-mayor" (the desk report's draw, /mnt/project-files/words-lead/desk/report-1.md);
@@ -33,9 +32,8 @@ import {
 import { seatWinner, townSeats } from "../../../src/core2/modules/offices";
 import { coreAPI } from "../../../src/core2/state";
 import type { PersonId } from "../../../src/core2/types";
-import { composeJournal } from "../../../src/director/journal";
 
-it("a bill left on the mayor's desk past its deadline becomes law, and the record and the Journal say it was never signed", () => {
+it("a bill left on the mayor's desk past its deadline becomes law, and the record says it was never signed", () => {
   const place = drawPlace("desk-c:0", "desk-report-mayor");
   const where = `${place.name} (${place.key})`;
   expect(place.key, "the pinned draw moved").toBe("4728740");
@@ -121,22 +119,7 @@ it("a bill left on the mayor's desk past its deadline becomes law, and the recor
     `${where}: the player has no moment for the lapse`,
   ).toBeTruthy();
 
-  // Nothing tells it as a signature: the Journal's signed lines and the
-  // paper's signed pieces need the "signed" stage, which a lapse never is.
-  // (The Journal's own unsigned lines come with the Journal's bank, #9119.)
-  const lines = composeJournal(core, director, playerId).flatMap((chapter) =>
-    chapter.lines.map((line) => line.text),
-  );
   process.stdout.write(
-    `DESK-UNSIGNED ${where}: ${bill.number} lapsed on ${record!.date}; Journal ends ${JSON.stringify(lines.slice(-3))}\n`,
+    `DESK-UNSIGNED ${where}: ${bill.number} lapsed on ${record!.date}\n`,
   );
-  expect(
-    lines.filter(
-      (line) =>
-        line.includes(bill.number) &&
-        /\bsigned\b/.test(line) &&
-        !/never signed/.test(line),
-    ),
-    where,
-  ).toEqual([]);
 }, 240_000);

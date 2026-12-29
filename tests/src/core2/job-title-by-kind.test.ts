@@ -5,7 +5,7 @@ import { buildBenchWorld } from "../../../src/bench/world";
 import controls from "../../../src/bench/data/controls.json" with { type: "json" };
 import { searchCorePlaces } from "../../../src/core2/place-lookup";
 import { knownCard, personCard } from "../../../src/bench/card";
-import { employerIsGovernment } from "../../../src/english/journal-words";
+import { employerIsGovernment } from "../../../src/english/name-words";
 import { jobTitleByKind, jobTitleSaid } from "../../../src/core2/person-work";
 
 /**

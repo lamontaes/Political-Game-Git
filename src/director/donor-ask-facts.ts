@@ -27,7 +27,7 @@ import type { CoreState, PersonId } from "../core2/types";
 import type { Fact } from "../english/scene-talk-words";
 import { billQuestionRead, type LeanOf } from "./bill-question-facts";
 import { billTitleOf, billTitleSaid } from "../english/bill-names";
-import { employerSaid } from "../english/journal-words";
+import { employerSaid } from "../english/name-words";
 import { DEFAULT_DIRECTOR_DATA } from "./ledger";
 import { businessNameSaid } from "./words";
 

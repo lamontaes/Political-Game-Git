@@ -6,7 +6,7 @@
  * morning offers a canvass and the choice to vote; staying home casts no
  * ballot; that night the returns come in place by place to the call, citing
  * the count's record; and the scene that follows (a concession call or the
- * victory night) writes the player's reply as a record the journal reads.
+ * victory night) writes the player's reply as a record.
  * Seed from GOLDEN_PATH_SEED (random when unset), printed with the place.
  */
 import { randomBytes } from "node:crypto";
@@ -24,8 +24,6 @@ import {
 } from "../../../src/core2/modules/elections";
 import { ballotOf, pollingPlaceOf } from "../../../src/core2/modules/voting";
 import { coreAPI } from "../../../src/core2/state";
-import type { PersonId } from "../../../src/core2/types";
-import { composeJournal } from "../../../src/director/journal";
 import { campaignDay } from "../../../src/bench/campaign";
 import {
   canvassedLine,
@@ -272,17 +270,6 @@ it("election morning offers a canvass and the vote, staying home casts nothing, 
     expect(scene, `${where}: a concession or victory scene`).toBeDefined();
     const reply = storyReply(core, director!, playerId!, scene!.momentId, [0]);
     expect(core.durableLog.has(reply.recordId as EntityId), where).toBe(true);
-    const journal = composeJournal(
-      core,
-      director!,
-      playerId! as PersonId,
-    ).flatMap((chapter) => chapter.lines);
-    expect(
-      journal.some((line) =>
-        (line.sourceRecordIds ?? []).includes(night!.recordId),
-      ),
-      `${where}: the journal tells the race`,
-    ).toBe(true);
     console.log(
       `election-day: ${night!.mine?.won ? "won" : "lost"}; scene ${scene!.bindings[0]!.typeKey} reply ${reply.recordId}`,
     );

@@ -3,24 +3,21 @@ import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
-import type { PersonId } from "../../../src/core2/types";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import { gatherSignatures } from "../../support/campaign-petition-kit";
 import { playerContests } from "../../../src/core2/modules/elections";
 import { coreAPI } from "../../../src/core2/state";
-import { composeJournal } from "../../../src/director/journal";
 import { fileForOffice, governmentView } from "../../../src/bench/government";
 import { ownRace } from "../../../src/bench/results";
 import { buildBenchWorld } from "../../../src/bench/world";
 
-// The morning after a race the player ran in, the Journal and the
-// Government screen each tell its result, each citing the count's public
-// record. The player files for the first race the records let them enter in
+// The morning after a race the player ran in, the
+// Government screen tells its result, citing the count's public record. The player files for the first race the records let them enter in
 // a drawn place once they turn 18, and the played world counts it.
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 
-it("the day after the player's race, Journal and Government cite its result record", () => {
+it("the day after the player's race, Government cites its result record", () => {
   const tried: string[] = [];
   for (let draw = 0; draw < 6; draw += 1) {
     const place = drawPlace(`${seed}:${draw}`, "own-race-morning-after");
@@ -84,20 +81,6 @@ it("the day after the player's race, Journal and Government cite its result reco
     }
     expect(core.durableLog.has(race.recordId as never), where).toBe(true);
 
-    // Journal: the race's line says how it went and stands on the count.
-    const lines = composeJournal(
-      core,
-      director!,
-      playerId! as PersonId,
-    ).flatMap((chapter) => chapter.lines);
-    const told = lines.filter((line) =>
-      line.sourceRecordIds?.includes(race.recordId),
-    );
-    expect(told.length, `${where}: a journal line on ${race.recordId}`).toBe(1);
-    expect(told[0]!.text, where).toMatch(
-      race.won ? /\b(won|elected)\b/i : /\b(lost|didn't win)\b/i,
-    );
-
     // Government: the seat's own-race line, by the same contest and record.
     const view = governmentView(core, playerId!);
     expect(view.ownRace?.contestId, where).toBe(race.contestId);
@@ -107,7 +90,7 @@ it("the day after the player's race, Journal and Government cite its result reco
       `${where}: ${race.seatId} on the Government screen`,
     ).toBe(true);
     console.log(
-      `${where}: ${race.contestId} ${race.won ? "won" : "lost"} ${race.votes} to ${race.rival?.votes ?? 0}; journal "${told[0]!.text}"`,
+      `${where}: ${race.contestId} ${race.won ? "won" : "lost"} ${race.votes} to ${race.rival?.votes ?? 0}`,
     );
     return;
   }

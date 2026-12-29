@@ -8,7 +8,7 @@
  */
 import { familyFactsOf } from "../core2/closeness";
 import type { CoreState, PersonId } from "../core2/types";
-import { kinAddress } from "../english/journal-words";
+import { kinAddress } from "../english/name-words";
 import type { SaidPerson } from "../english/said-as";
 import type { Telling } from "../english/telling";
 import { tieSide } from "./relation-facts";

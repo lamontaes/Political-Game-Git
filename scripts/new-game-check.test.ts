@@ -34,7 +34,6 @@ describe("new-game check", () => {
       "POST /api/advance?mode=week",
       "POST /api/advance?mode=week",
       "GET /api/scene?id=p1",
-      "GET /api/journal",
     ]);
   });
 

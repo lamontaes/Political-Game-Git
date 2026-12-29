@@ -244,13 +244,6 @@ const READ_THROUGH_THE_READER: readonly {
       "its past (work spans, school spans) comes from historyOf; the household, kin, jobs held and campaigns it reads are present state",
   },
   {
-    name: "laterRecordsOf",
-    file: "src/director/journal-later.ts",
-    scope: "function",
-    reason:
-      "a Journal entry's later offices and bills come from historyOf (the offices engine's terms, the legislature's bills); each bill is opened by its id",
-  },
-  {
     name: "chamberChanges",
     file: "src/bench/states.ts",
     scope: "function",

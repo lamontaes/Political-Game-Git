@@ -1,7 +1,6 @@
 /* global process, console, document, URL */
 // Turning eighteen is golden-path step one: a life begun at 17 lists its own
-// birthday under Coming up, and pressing Week across that day stops on it
-// with the journal saying so.
+// birthday under Coming up, and pressing Week across that day stops on it.
 // Run against a fresh bench: node tests/src/bench/birthday.browser.mjs [screenshot-dir]
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
@@ -126,12 +125,6 @@ try {
     }
   }
   console.log("Stopped on:", await clockDate());
-  await page.waitForFunction(() =>
-    document.getElementById("journal-line").textContent.trim(),
-  );
-  const line = await page.locator("#journal-line").innerText();
-  console.log("Journal:", line);
-  assert.match(line, /eighteen/i, "the journal does not name the birthday");
   if (shots) await page.screenshot({ path: `${shots}/turned-eighteen.png` });
   assert.deepEqual(errors, []);
   console.log("PASS the 18th birthday is coming up and the day stops on it");

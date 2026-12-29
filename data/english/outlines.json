@@ -528,45 +528,6 @@
         }
       ]
     },
-    "journal-evening": {
-      "surface": "journal",
-      "budgets": {
-        "*": 2,
-        "about": 1,
-        "theme-name": 1
-      },
-      "sections": [
-        {
-          "name": "evening",
-          "required": true,
-          "shapes": [
-            "watched-said-mine",
-            "said-then-mine",
-            "watched-theme-stance",
-            "watched-said"
-          ]
-        },
-        {
-          "name": "ahead",
-          "joins": true,
-          "shapes": ["looking-ahead"],
-          "optional": true,
-          "pull": [
-            "personality-v1:facet-ambitious",
-            "personality-v1:facet-work-centered",
-            "personality-v1:facet-persistent",
-            "personality-v1:facet-excitable"
-          ]
-        }
-      ],
-      "terse": [
-        "personality-v1:facet-guarded",
-        "personality-v1:facet-practical",
-        "personality-v1:facet-meticulous",
-        "personality-v1:facet-blunt",
-        "personality-v1:facet-skeptical"
-      ]
-    },
     "news-address-headline": {
       "surface": "dialogue",
       "sections": [
@@ -1089,21 +1050,6 @@
         "about": "TUNABLE: the shortest stump speech the planner tells, at the low end of the planner of record's 4 to 10 sentences (src/director/data/speech-outlines.json `campaign-speech`; a stump speech is short and repeated at every stop, Wikipedia, Stump speech) until the writer's pre-grade sets it."
       }
     },
-    "journal-chapter-open": {
-      "surface": "journal",
-      "sections": [
-        {
-          "name": "born",
-          "when": ["chapter-born"],
-          "shapes": ["chapter-open-born"]
-        },
-        {
-          "name": "moved",
-          "when": ["chapter-moved"],
-          "shapes": ["chapter-open-moved"]
-        }
-      ]
-    },
     "floor-speech": {
       "surface": "dialogue",
       "budgets": {
@@ -1466,25 +1412,6 @@
     "typhoon": "typhoon",
     "drought": "drought",
     "tropical storm": "tropical storm"
-  },
-  "journalEvening": {
-    "about": "Read by src/director/journal-evening.ts.",
-    "watchersNamed": {
-      "value": 2,
-      "tag": "TUNABLE",
-      "spread": "2 to 3",
-      "note": "Past this many housemates, the entry says the whole house watched instead of naming each one."
-    },
-    "self": {
-      "subject": "I",
-      "object": "me"
-    },
-    "letterDays": {
-      "value": 30,
-      "tag": "TUNABLE",
-      "spread": "14 to 45",
-      "note": "How many days back a relative's letter (family.contact) is still this evening's news for the entry."
-    }
   },
   "pointFacts": {
     "note": "The facts that belong to one point of a text (its stand): a section said on a further point (`point`) leaves the text's own out before its point's facts are laid over them, so a line gated on the first point's stance, law or question never plays on the second (Story Speeches, Dec 2: 2,035 of 34,339 second-point sentences played a line gated on the stance the second point does not hold).",

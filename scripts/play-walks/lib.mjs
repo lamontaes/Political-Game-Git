@@ -85,7 +85,7 @@ export const talkOf = (page) =>
     ),
   }));
 
-/** The toasts on screen now: the Journal's newest line and the news. */
+/** The toast on screen now: the news. */
 export const toastsOf = (page) =>
   page.evaluate(() => {
     const on = (id) => {
@@ -95,9 +95,6 @@ export const toastsOf = (page) =>
       return style.display !== "none" && style.visibility !== "hidden";
     };
     return {
-      journal: on("journal-note")
-        ? (document.getElementById("journal-line")?.textContent ?? "")
-        : "",
       news: on("news-surface")
         ? (document.getElementById("news-surface")?.innerText ?? "").replace(
             /\n+/g,
@@ -199,7 +196,6 @@ export async function pressDay(walk, button = "day") {
     );
   await page.waitForTimeout(1200);
   const toasts = await toastsOf(page);
-  if (toasts.journal) walk.say(`    JOURNAL NOTE: ${toasts.journal}`);
   if (toasts.news) walk.say(`    NEWS: ${toasts.news}`);
 }
 

@@ -5,7 +5,7 @@ import {
   jobSaid,
   seatSaid,
   withArticle,
-} from "../../../src/english/journal-words";
+} from "../../../src/english/name-words";
 
 // How a job and an employer are said inside a sentence, from the kind of the
 // employer's record (words-first-journal-note-says-the-same-sentence-twice).

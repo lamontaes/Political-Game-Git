@@ -25,7 +25,7 @@ import { corePlaceByJurisdictionId } from "../../../src/core2/place-lookup";
 import { spokenOffice } from "../../../src/director/filing-visit";
 import { spoken } from "../../../src/director/words";
 import { expectUpToFourDifferent } from "../../support/reply-set-check";
-import { seatSaid } from "../../../src/english/journal-words";
+import { seatSaid } from "../../../src/english/name-words";
 import type { PersonId } from "../../../src/core2/types";
 import controls from "../../../src/bench/data/controls.json" with { type: "json" };
 import {

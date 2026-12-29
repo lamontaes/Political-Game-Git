@@ -35,7 +35,7 @@ import {
   type Conversation,
 } from "../../../src/director/conversation";
 import { expectUpToFourDifferent } from "../../support/reply-set-check";
-import { kinAddress } from "../../../src/english/journal-words";
+import { kinAddress } from "../../../src/english/name-words";
 import { familyFactsOf } from "../../../src/core2/closeness";
 import { viewOf } from "../../../src/core2/modules/views";
 import {

@@ -6,7 +6,7 @@
  */
 import { P } from "../core2/parameters";
 import type { CoreState } from "../core2/types";
-import type { RaceMargin } from "../english/journal-words";
+import type { RaceMargin } from "../english/name-words";
 import { DEFAULT_DIRECTOR_DATA } from "./ledger";
 
 /**

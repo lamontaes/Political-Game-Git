@@ -93,15 +93,13 @@ export async function newGameCheck(
     }
     if (step.status !== 200 || !cleared) return { place, steps, failure: step };
   }
-  // The player's own scene now, and the journal, as the screen asks for them.
-  for (const route of [
+  // The player's own scene now, as the screen asks for it.
+  const scene = await call(
+    "GET",
     `/api/scene?id=${encodeURIComponent(personId)}`,
-    "/api/journal",
-  ]) {
-    const step = await call("GET", route);
-    steps.push(step);
-    if (step.status !== 200) return { place, steps, failure: step };
-  }
+  );
+  steps.push(scene);
+  if (scene.status !== 200) return { place, steps, failure: scene };
   return { place, steps, failure: null };
 }
 

@@ -5,15 +5,10 @@
 // right, each a header strip of its own depth under a broken gold outline.
 // Every screen of that look builds from these parts, never its own markup.
 import { el } from "./dom.mjs";
-import { picture } from "./picture.mjs";
 import { rosterScreen } from "./roster-screen.mjs";
 import { partyClass as partyClassOf } from "./map.mjs";
 import { makeButton } from "./button.mjs";
 import { face as drawFace } from "./face.mjs";
-
-/** Characters a chapter needs to run in two columns, and a first paragraph to take a drop cap (layout, not game rules). */
-const JOURNAL_TWO_COLUMNS = 700;
-const JOURNAL_DROP_CAP = 120;
 
 /**
  * A section: its header strip (`depth` 1 to 5 sets how deep the strip's
@@ -400,75 +395,15 @@ export function patchNotesScreen({ builds, title }) {
   });
 }
 
-/**
- * The journal as the Nov 8 play mock draws it (pl-journal), on the one list-beside-detail
- * part (`rosterScreen`): "My story" lists the chapters, each with its years, the newest
- * chosen; the chosen chapter is its title over two columns of prose with a drop cap.
- * `chapters`: [{ title, from, through, lines: [{ text }] }].
- */
-export function journalScreen({ chapters, labels, yearOf }) {
-  const yearsOf = (chapter) => {
-    const from = yearOf(chapter.from);
-    const through = yearOf(chapter.through);
-    return from === through ? from : `${from} to ${through}`;
-  };
-  if (!chapters.length)
-    return [
-      stripSection(
-        1,
-        labels.title,
-        el("p", { className: "intro", textContent: labels.empty }),
-      ),
-    ];
-  return rosterScreen({
-    title: labels.title,
-    className: "journal",
-    chosenKey: String(chapters.length - 1),
-    groups: [
-      {
-        entries: chapters.map((chapter, at) => ({
-          key: String(at),
-          label: chapter.title,
-          aside: yearsOf(chapter),
-          chapter,
-        })),
-      },
-    ],
-    render: ({ chapter }) => [
-      // The chapter's title is the chosen row beside it; the page does not say it again.
-      stripSectionBare(
-        2,
-        // The picture of the place the chapter's lines happened in; none on record, no slot.
-        ...(chapter.picture
-          ? [
-              picture({
-                src: chapter.picture.url,
-                className: "journal-picture",
-              }),
-            ]
-          : []),
-        // Two columns and a drop cap only where the words fill them: a short
-        // chapter is one column and a one-line first paragraph has no drop cap.
-        el(
-          "div",
-          {
-            className: `journal-text${
-              chapter.lines.reduce((n, l) => n + l.text.length, 0) <
-              JOURNAL_TWO_COLUMNS
-                ? " one-column"
-                : ""
-            }`,
-          },
-          ...chapter.lines.map((line, at) =>
-            el("p", {
-              className: `intro${at === 0 && line.text.length >= JOURNAL_DROP_CAP ? " lead" : ""}`,
-              textContent: line.text,
-            }),
-          ),
-        ),
-      ),
-    ],
-  });
+/** The journal: its title, and that nothing is written yet. */
+export function journalScreen(labels) {
+  return [
+    stripSection(
+      1,
+      labels.title,
+      el("p", { className: "intro", textContent: labels.empty }),
+    ),
+  ];
 }
 
 /**

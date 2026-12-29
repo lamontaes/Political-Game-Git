@@ -110,7 +110,7 @@ import {
 } from "../core2/modules/news";
 import { MOVED_AWAY_EVENT, departureOf } from "../core2/modules/moves";
 import { disasterSaid, homeSaid } from "../english/disaster-words";
-import { jobSaid, seatSaid, withArticle } from "../english/journal-words";
+import { jobSaid, seatSaid, withArticle } from "../english/name-words";
 import { opposingGroup } from "./veto-talk";
 import { contractSaid } from "../english/contract-words";
 import {

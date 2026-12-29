@@ -160,7 +160,7 @@ import {
   kinAddress,
   relationPhrase,
   withArticle,
-} from "../english/journal-words";
+} from "../english/name-words";
 import { OFFICES_MODULE_ID, servingTermsOf } from "../core2/modules/offices";
 import {
   JUSTICE_MODULE_ID,
@@ -970,7 +970,7 @@ function relativeNewsFacts(
     const said =
       (shared?.relation === tie.relation
         ? kinAddress(tie.relation, gender)
-        : undefined) ?? relationPhrase(tie.relation, gender, "journal");
+        : undefined) ?? relationPhrase(tie.relation, gender);
     if (said)
       facts.kin = { text: said, sourceRecordIds: [tie.factId, ...cites] };
   }
@@ -1216,11 +1216,7 @@ function evictionSubjects(
           ? core.people.get(hostId as PersonId)
           : undefined;
       const phrase = kin
-        ? relationPhrase(
-            kin.relation,
-            host?.looks?.gender ?? "other",
-            "journal",
-          )
+        ? relationPhrase(kin.relation, host?.looks?.gender ?? "other")
         : undefined;
       // A relative the listener shares by the same tie is said as the two
       // of them say it ("Mom"), never "my mother" to her own child.
@@ -2871,7 +2867,7 @@ export function subjectsBetween(
     const about = core.people.get(aboutId);
     const row = familyFactsOf(listener).get(aboutId);
     const phrase = row
-      ? relationPhrase(row.relation, about?.looks?.gender ?? "other", "scene")
+      ? relationPhrase(row.relation, about?.looks?.gender ?? "other")
       : undefined;
     if (!about || !row || !phrase) continue;
     out.push({
@@ -3085,7 +3081,6 @@ export function subjectsBetween(
     const phrase = relationPhrase(
       row.relation,
       relative.looks?.gender ?? "other",
-      "journal",
     );
     if (!phrase) continue;
     // Where they live, when it is not the speaker's town, and where they
@@ -3161,7 +3156,7 @@ export function subjectsBetween(
         kinAddress(row.relation, gender) ??
         (row.relation === "sibling" ? relative.givenName : undefined);
       sourceRecordIds = [row.factId, theirs.factId];
-    } else phrase = relationPhrase(row.relation, gender, "scene");
+    } else phrase = relationPhrase(row.relation, gender);
     if (!phrase) continue;
     const shared = listener.familyIds.has(id);
     const news = familyNews(core, director, speakerId, id);
@@ -3190,7 +3185,6 @@ export function subjectsBetween(
     const phrase = relationPhrase(
       row.relation,
       relative.looks?.gender ?? "other",
-      "scene",
     );
     if (!phrase) continue;
     out.push({

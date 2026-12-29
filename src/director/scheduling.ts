@@ -27,7 +27,7 @@ import { attendedSchool } from "../core2/past";
 import type { Moment, PersonLedger } from "./types";
 import { cardsByString, causesOnMoment } from "./strings";
 import type { EntryBoard } from "./board";
-import { isPayrollOrganization } from "../english/journal-words";
+import { isPayrollOrganization } from "../english/name-words";
 
 const zero = P.zero;
 const one = P.one;

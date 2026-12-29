@@ -48,7 +48,6 @@ import { coreAPI } from "../../../src/core2/state";
 import type { PersonId } from "../../../src/core2/types";
 import controls from "../../../src/bench/data/controls.json" with { type: "json" };
 import { DevMode } from "../../../src/bench/dev-mode";
-import { composeJournal } from "../../../src/director/journal";
 import {
   purposeScene,
   replyInScene,
@@ -248,14 +247,6 @@ function told(world: Case, label: string, seed: string = SEED) {
   return { entry: entry!, scene: result.scene, record, day: day! };
 }
 
-/** The Journal's lines about the petition, once the player has answered. */
-function journalAbout(world: Case): string[] {
-  return composeJournal(world.core, world.director, world.me)
-    .flatMap((chapter) => chapter.lines)
-    .filter((line) => line.date >= world.filedOn)
-    .map((line) => `${line.date}: ${line.text}`);
-}
-
 /**
  * Some hours of canvass by hand, as the Campaign tab lets them: some names, not
  * all. `short` is what they must still be below: the count the office requires
@@ -310,7 +301,6 @@ it("the clerk tells a filed player on a thin petition once; a yes takes their ca
     `Said yes: doors ${before} to ${doorsOf(world)}, signed ${petitionOf(api, filing.id)!.signed} of ${signaturesToGather(api, filing.id)}.\n`,
   );
   advanceCore(core, addDays(makeIsoDate(petitionOf(api, filing.id)!.due), 1));
-  write(`Journal: ${journalAbout(world).join(" | ")}\n`);
   write(`Clerk's check: ${statusOf(world)}.\n`);
   expect(statusOf(world), `${PLACE} ${SEED}: after the player went out`).toBe(
     "on-ballot",
@@ -319,8 +309,7 @@ it("the clerk tells a filed player on a thin petition once; a yes takes their ca
 
 it("a no changes nothing: no door is walked for the player", () => {
   // The clerk is pressed once and the player says no again; a helper the
-  // player knows by name takes the first no. The Journal names the helper, and
-  // says "the clerk" for a clerk the player has no name for.
+  // player knows by name takes the first no.
   for (const [label, byHelper] of [
     ["Clerk, then a no", false],
     ["Helper, then a no", true],
@@ -346,13 +335,7 @@ it("a no changes nothing: no door is walked for the player", () => {
       core,
       addDays(makeIsoDate(petitionOf(world.api, world.filing.id)!.due), 1),
     );
-    write(`Said no (${label}). Journal: ${journalAbout(world).join(" | ")}\n`);
-    const journal = journalAbout(world).join(" ");
-    expect(journal, "the Journal keeps the no").toMatch(
-      byHelper
-        ? /said my petition was short\. I let it wait\./
-        : /[Tt]he clerk said my .+ petition was short\. I waited\./,
-    );
+    write(`Said no (${label}).\n`);
     expect(statusOf(world), "left alone, the petition falls short").not.toBe(
       "on-ballot",
     );
@@ -379,12 +362,7 @@ it("a clerk who lets it go after the no says so, offers nothing more, and no doo
     core,
     addDays(makeIsoDate(petitionOf(world.api, world.filing.id)!.due), 1),
   );
-  write(
-    `Said no, the clerk let it go. Journal: ${journalAbout(world).join(" | ")}\n`,
-  );
-  expect(journalAbout(world).join(" "), "the Journal keeps the no").toMatch(
-    /[Tt]he clerk said my .+ petition was short\. I waited\./,
-  );
+  write(`Said no, the clerk let it go.\n`);
   expect(statusOf(world), "left alone, the petition falls short").not.toBe(
     "on-ballot",
   );

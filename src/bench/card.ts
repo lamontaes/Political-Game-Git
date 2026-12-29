@@ -31,7 +31,7 @@ import { PAST_MODULE_ID } from "../core2/past-module";
 const BIRTHPLACE = "birthplace";
 import { publicKnowledgeOf } from "../core2/past-public";
 import type { CoreState, PersonId, PersonState, PlaceId } from "../core2/types";
-import { employerIsGovernment, employerSaid } from "../english/journal-words";
+import { employerIsGovernment, employerSaid } from "../english/name-words";
 import controls from "./data/controls.json" with { type: "json" };
 import { pronounSetOfGender, pronounWords } from "../english/pronoun-words";
 import { capitalized } from "../english/plain-words.mjs";

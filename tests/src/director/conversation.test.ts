@@ -30,7 +30,7 @@ import {
   createDirector,
   DEFAULT_DIRECTOR_DATA,
 } from "../../../src/director/ledger";
-import { kinAddress, relationPhrase } from "../../../src/english/journal-words";
+import { kinAddress, relationPhrase } from "../../../src/english/name-words";
 import type { PersonId } from "../../../src/core2/types";
 
 // M4-02, conversations (audit 1, Oct 12; the count is up to four since Nov 10,

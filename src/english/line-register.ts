@@ -14,14 +14,11 @@ import {
 } from "./mined/conversation-bank";
 import bringItUpJson from "../../data/english/parts/bring-it-up.json" with { type: "json" };
 import conversationJson from "../../data/english/parts/conversation.json" with { type: "json" };
-import journalJson from "../../data/english/parts/journal.json" with { type: "json" };
 import outlineCallJson from "../../data/english/parts/outline-call.json" with { type: "json" };
 import outlineLocalJson from "../../data/english/parts/outline-local.json" with { type: "json" };
 import outlineThemeJson from "../../data/english/parts/outline-theme.json" with { type: "json" };
-import outlineDiaryJson from "../../data/english/parts/outline-diary.json" with { type: "json" };
 import outlineTalkJson from "../../data/english/parts/outline-talk.json" with { type: "json" };
 import outlineNewsJson from "../../data/english/parts/outline-news.json" with { type: "json" };
-import outlineJournalJson from "../../data/english/parts/outline-journal.json" with { type: "json" };
 import sceneTalkJson from "../../data/english/parts/scene-talk.json" with { type: "json" };
 import sceneWordsJson from "../../data/english/parts/scene-words.json" with { type: "json" };
 
@@ -37,10 +34,6 @@ const BANKS: Record<
     parts: RawPiece[];
     slots?: Record<string, string>;
   },
-  journal: journalJson as unknown as {
-    parts: RawPiece[];
-    slots?: Record<string, string>;
-  },
   "outline-call": outlineCallJson as unknown as {
     parts: RawPiece[];
     slots?: Record<string, string>;
@@ -53,19 +46,11 @@ const BANKS: Record<
     parts: RawPiece[];
     slots?: Record<string, string>;
   },
-  "outline-diary": outlineDiaryJson as unknown as {
-    parts: RawPiece[];
-    slots?: Record<string, string>;
-  },
   "outline-talk": outlineTalkJson as unknown as {
     parts: RawPiece[];
     slots?: Record<string, string>;
   },
   "outline-news": outlineNewsJson as unknown as {
-    parts: RawPiece[];
-    slots?: Record<string, string>;
-  },
-  "outline-journal": outlineJournalJson as unknown as {
     parts: RawPiece[];
     slots?: Record<string, string>;
   },

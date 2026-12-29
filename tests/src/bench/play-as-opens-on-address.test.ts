@@ -101,12 +101,4 @@ it("never has the President hear their own speech", async () => {
   const president = holders.find((row) => row.title === "President")!.personId;
   const opened = await ask("POST", "/api/play", { id: president, opens: "1" });
   expect(opened.sceneMomentId, where).toBeNull();
-  const chapters: { key: string }[] = await ask("GET", "/api/journal", {
-    id: president,
-  });
-  console.log(`${where}: ${chapters.length} chapters in the Journal`);
-  expect(
-    chapters.filter((row) => row.key.startsWith("evening:")),
-    `${where}: the Journal says they watched it`,
-  ).toEqual([]);
 }, 900_000);

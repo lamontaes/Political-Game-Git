@@ -18,7 +18,7 @@ import { jobPositionSaid } from "../core2/person-work";
 import { coreAPI } from "../core2/state";
 import { DEATH_CAUSE_FACT_KEY } from "../core2/modules/health";
 import type { CoreState, PersonId } from "../core2/types";
-import { withArticle } from "../english/journal-words";
+import { withArticle } from "../english/name-words";
 import { RELATIVE_NEWS_WORDS } from "../english/relative-news-words";
 import { sayableJobTitle } from "../english/said-as";
 import { spanSaid } from "../english/span-words";

@@ -35,7 +35,7 @@ import {
 } from "../english/scene-talk-words";
 import { dayOpening } from "../english/day-words";
 import { filedSaid, filedSoFarSaid } from "../english/count-words";
-import { seatSaid, type SeatRecord } from "../english/journal-words";
+import { seatSaid, type SeatRecord } from "../english/name-words";
 import { agencyHeadSaid, counterSaid } from "../english/said-as";
 import { corePlaceByJurisdictionId } from "../core2/place-lookup";
 import { placeCounty } from "../core2/place-map";

@@ -13,7 +13,7 @@ import { addDays, makeIsoDate } from "../core2/kernel/dates";
 import { jobPositionSaid } from "../core2/person-work";
 import { FAMILY_MARRIED } from "../core2/modules/partnerships";
 import type { CoreState, PersonId } from "../core2/types";
-import { withArticle } from "../english/journal-words";
+import { withArticle } from "../english/name-words";
 import rulesFile from "./data/scene-talk-rules.json" with { type: "json" };
 import { newsSince, seekerWithoutJob, type NewsFact } from "./life-news";
 import { organizationName } from "./words";

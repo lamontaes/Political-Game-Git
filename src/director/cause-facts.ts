@@ -14,7 +14,7 @@ import { P } from "../core2/parameters";
 import { coreAPI } from "../core2/state";
 import type { CoreState, PersonId } from "../core2/types";
 import { monthsOfRentDays } from "../english/count-words";
-import { jobSaid, memberOfBody, seatSaid } from "../english/journal-words";
+import { jobSaid, memberOfBody, seatSaid } from "../english/name-words";
 import { spanSaid } from "../english/span-words";
 import type { Fact } from "../english/scene-words";
 import { billName, lawName, lawTopic } from "./law-names";

@@ -1497,7 +1497,7 @@
   },
   "journal": {
     "title": "My story",
-    "empty": "Nothing is written here yet."
+    "empty": "Nothing yet"
   },
   "metrics": {
     "state": "Your state",

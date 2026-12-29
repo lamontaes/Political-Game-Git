@@ -17,8 +17,6 @@ import { openCheckout, respondAtCheckout } from "../checkout-talk";
 import { noteTalk, talkStart, keepWorkReply } from "../../director/talks";
 import { parameter } from "../../core2/parameters";
 import type { PersonId } from "../../core2/types";
-import { composeJournal } from "../../director/journal";
-import { chapterPicture } from "../journal-pictures";
 import { SITUATION_LIBRARY } from "../../director/scheduling";
 import { storyScene, storyPass, storyReply } from "../story";
 import { writeLineGrade } from "../grade-line";
@@ -401,34 +399,6 @@ export const talkRoutes: readonly Route[] = [
       send(
         200,
         packet ? { packet, names: namesFor(packet), ...morning } : morning,
-      );
-      return;
-    },
-  },
-  {
-    match: ({ request, url }) =>
-      request.method === "GET" && url.pathname === "/api/journal",
-    run: async ({ url, send }) => {
-      if (!state.director) throw new Error("Generate a town first.");
-      const who = url.searchParams.get("id") ?? "";
-      const chapters = composeJournal(
-        requireCore(),
-        state.director,
-        who,
-        // The player's own journal reads to their clock, which stands at
-        // the start of a day the core has yet to run (a birthday morning).
-        state.player?.packet && state.player.personId === who
-          ? { through: state.player.packet.at.date }
-          : {},
-      );
-      // A chapter carries the picture of the place its lines were written from;
-      // with no place on record it carries none.
-      send(
-        200,
-        chapters.map((chapter) => {
-          const picture = chapterPicture(requireCore(), who, chapter);
-          return picture ? { ...chapter, picture } : chapter;
-        }),
       );
       return;
     },

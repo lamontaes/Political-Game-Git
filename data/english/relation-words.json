@@ -1,0 +1,67 @@
+{
+  "version": "words-relations-v1",
+  "about": "The words a relative is called by. They are names: no sentence is kept here.",
+  "relationWords": {
+    "parent": {
+      "female": "mother",
+      "male": "father",
+      "other": "parent"
+    },
+    "other-parent": {
+      "female": "mother",
+      "male": "father",
+      "other": "parent"
+    },
+    "child": {
+      "female": "daughter",
+      "male": "son",
+      "other": "child"
+    },
+    "sibling": {
+      "female": "sister",
+      "male": "brother",
+      "other": "sibling"
+    },
+    "grandparent": {
+      "female": "grandmother",
+      "male": "grandfather",
+      "other": "grandparent"
+    },
+    "grandchild": {
+      "female": "granddaughter",
+      "male": "grandson",
+      "other": "grandchild"
+    },
+    "aunt-or-uncle": {
+      "female": "aunt",
+      "male": "uncle",
+      "other": "relative"
+    },
+    "niece-or-nephew": {
+      "female": "niece",
+      "male": "nephew",
+      "other": "relative"
+    },
+    "partner": {
+      "female": "partner",
+      "male": "partner",
+      "other": "partner"
+    }
+  },
+  "kinAddress": {
+    "about": "How two relatives speak of a relative they share, by that relative's relation to both and recorded gender: a brother and sister call their father Dad. A relation with no word here (a shared sibling) is said by first name; a gender with no word, not at all.",
+    "parent": {
+      "female": "Mom",
+      "male": "Dad"
+    },
+    "other-parent": {
+      "female": "Mom",
+      "male": "Dad"
+    },
+    "grandparent": {
+      "female": "Grandma",
+      "male": "Grandpa"
+    }
+  },
+  "possessive": "your"
+}

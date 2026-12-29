@@ -5,7 +5,7 @@ import { familyFactsOf } from "../core2/modules/people";
 import { corePlaceByJurisdictionId } from "../core2/place-lookup";
 import { P } from "../core2/parameters";
 import type { CoreState, PersonId } from "../core2/types";
-import { relationPhrase } from "../english/journal-words";
+import { relationPhrase } from "../english/name-words";
 import { causeRecordFacts } from "./cause-facts";
 import { happenedSaid } from "../english/happened-words";
 import { moneySaid } from "../english/count-words";
@@ -145,7 +145,7 @@ export function composeScene(
     if (!row) return null;
     const kin = relation.get(id);
     const phrase = kin
-      ? relationPhrase(kin.relation, row.looks?.gender ?? "other", "scene")
+      ? relationPhrase(kin.relation, row.looks?.gender ?? "other")
       : undefined;
     if (kin && phrase) return { text: phrase, sourceRecordIds: [kin.factId] };
     if (!person.knownIds.has(id)) return null;

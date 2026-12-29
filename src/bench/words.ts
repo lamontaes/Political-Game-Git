@@ -1,5 +1,5 @@
 // The words the bench shows for records, all from the English engine's data.
-import { JOURNAL_WORDS } from "../english/journal-words";
+import { relationWord as wordOf } from "../english/name-words";
 import { properName } from "../director/words";
 import { schoolNameWords } from "../english/school-names";
 import type { CoreState } from "../core2/types";
@@ -14,10 +14,9 @@ export function relationWord(
   kin: string | null | undefined,
 ): string | null {
   if (!kin) return null;
-  const words = JOURNAL_WORDS.relationWords[kin];
-  if (!words) return null;
-  const gender = core.people.get(otherId)?.looks?.gender ?? "other";
-  return words[gender as keyof typeof words] ?? words.other ?? null;
+  return (
+    wordOf(kin, core.people.get(otherId)?.looks?.gender ?? "other") ?? null
+  );
 }
 
 /** The schools a person attended, in order, named from each school's own record (the school engine's run before the start and its record in play). */

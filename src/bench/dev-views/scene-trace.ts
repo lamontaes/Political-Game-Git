@@ -122,7 +122,7 @@ const view: DevView = {
       "No engine writes this scene's cause yet, so dev mode cannot cause it",
     reasons: {
       "journal-line":
-        "A bare record of its cause only makes a journal line: forcing it takes its module's own writer",
+        "A bare record of its cause makes no scene: forcing it takes its module's own writer",
       circumstance:
         "Its cause is a circumstance or a turn in a tie that the engines write over time: dev mode runs the world until it comes",
       "no-event":

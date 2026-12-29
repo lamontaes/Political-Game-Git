@@ -37,7 +37,7 @@ const view: DevView = {
     outcomes: {
       "scene-now": "A scene now",
       "scene-waiting": "A scene waiting",
-      "journal-line": "A journal line",
+      "journal-line": "No scene",
     },
     reasons: {
       "season-cap": "The scene's season was full",

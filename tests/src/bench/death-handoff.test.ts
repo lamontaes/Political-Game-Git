@@ -1,7 +1,7 @@
 /**
  * When the player's character dies, the game goes on: the card offers the
  * living people connected to them, choosing one continues the clock with that
- * person, and their own journal is told from their own records. The death is
+ * person. The death is
  * the engine's own call (`updatePerson`, as the health module makes it). A
  * random place from all 56.
  */
@@ -11,7 +11,6 @@ import { buildBenchWorld } from "../../../src/bench/world";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { coreAPI } from "../../../src/core2/state";
-import { composeJournal } from "../../../src/director/journal";
 import { personCard } from "../../../src/bench/card";
 import { BenchPlayer } from "../../../src/bench/player";
 
@@ -58,11 +57,4 @@ it("offers the living people connected to a character who died, and plays on as 
   expect(next.controlledPersonId, where).toBe(chosen);
   expect(core.date > before, where).toBe(true);
   expect(core.people.get(dying)!.alive, where).toBe(false);
-
-  // Their journal is told from their own records, not the dead character's.
-  const journal = composeJournal(core, director, chosen);
-  expect(
-    journal.flatMap((chapter) => chapter.lines).length,
-    `the new character's journal: ${where}`,
-  ).toBeGreaterThan(0);
 }, 900_000);

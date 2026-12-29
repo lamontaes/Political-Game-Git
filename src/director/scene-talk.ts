@@ -28,7 +28,7 @@ import { traitLean } from "../core2/choice";
 import { decisionKinds } from "../core2/trait-decision-table";
 import { P } from "../core2/parameters";
 import { stableHash } from "../core2/kernel/ids";
-import { seatAgain } from "../english/journal-words";
+import { seatAgain } from "../english/name-words";
 import type { CoreState, PersonId } from "../core2/types";
 import arcsFile from "./data/purpose-arcs.json" with { type: "json" };
 import { variantArc, variantFamilies } from "./arc-variant";

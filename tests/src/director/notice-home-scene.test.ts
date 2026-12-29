@@ -18,7 +18,6 @@ import {
 import { P } from "../../../src/core2/parameters";
 import { advancePlayerV1, resumePlayerV1 } from "../../../src/core2/player-v1";
 import { coreAPI } from "../../../src/core2/state";
-import { composeJournal } from "../../../src/director/journal";
 import {
   purposeScene,
   replyInScene,
@@ -30,7 +29,7 @@ import type { ScheduleEntry } from "../../../src/director/scheduling";
 // (the housing engine's notice record, circumstance row notice-home), someone
 // they live with brings it to them at home: what is owed and the day it is
 // due, from the record. The player's answer is written back, and a promise to
-// pay is kept on its record and told in their journal.
+// pay is kept on its record.
 //
 // Who the landlord serves is the housing engine's own weighing of months
 // owed and months late, so the test first plays a drawn place's year to learn
@@ -218,10 +217,7 @@ it(`a notice to pay or leave is talked over at home, from the record (seed ${see
       expect(promised, `${where}: no path keeps a promise`).toBeTruthy();
       const id = replyInScene(core, director, personId, entry, promised!);
       expect(core.durableLog.get(id!)?.facts?.keeps, where).toBe("promise");
-      const told = composeJournal(core, director, personId)
-        .flatMap((chapter) => chapter.lines)
-        .find((line) => line.momentIds.includes(id!));
-      const note = `NOTICE HOME ${where}: ${core.date}, cause ${moment.causeId}, ${personId} with ${scene.askerId} (owed ${owed?.text}); reply ${id}; journal "${told?.text ?? "(other unnamed)"}"\n  ${said}`;
+      const note = `NOTICE HOME ${where}: ${core.date}, cause ${moment.causeId}, ${personId} with ${scene.askerId} (owed ${owed?.text}); reply ${id}\n  ${said}`;
       if (process.env.SCENE_LOG) writeFileSync(process.env.SCENE_LOG, note);
       return;
     }

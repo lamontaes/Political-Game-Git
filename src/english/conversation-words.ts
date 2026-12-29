@@ -10,7 +10,7 @@
 import { P } from "../core2/parameters";
 import type { PersonId } from "../core2/types";
 import { conversationPacket, renderLine, type Fact } from "./bank-line";
-import { RELATION_WORDS } from "./journal-words";
+import { RELATION_WORDS } from "./name-words";
 import {
   CONVERSATION_BANK,
   MINED_CONVERSATION,

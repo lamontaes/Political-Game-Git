@@ -14,7 +14,7 @@ import {
 import { printStory } from "../../../src/core2/modules/news";
 import { coreAPI } from "../../../src/core2/state";
 import type { PersonId } from "../../../src/core2/types";
-import { lawName, lawTopic } from "../../../src/director/journal";
+import { lawName, lawTopic } from "../../../src/director/law-names";
 import { composeScene } from "../../../src/director/scene";
 
 /**

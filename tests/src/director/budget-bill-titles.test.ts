@@ -8,7 +8,7 @@ import { advanceCore } from "../../../src/core2/life";
 import { LEGISLATURE_MODULE_ID } from "../../../src/core2/modules/legislature";
 import { coreAPI } from "../../../src/core2/state";
 import billNames from "../../../data/english/bill-names.json" with { type: "json" };
-import { billName } from "../../../src/director/journal";
+import { billName } from "../../../src/director/law-names";
 
 // A member's bill to raise or cut one spending line is named for that line,
 // so a meeting's agenda does not list "the Budget Ordinance" twice (pool item

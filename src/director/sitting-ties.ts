@@ -11,7 +11,7 @@ import type { Facts } from "./sitting";
 import { organizationName, properName } from "./words";
 import { ELECTIONS_MODULE_ID } from "../core2/modules/elections";
 import { OFFICES_MODULE_ID } from "../core2/modules/offices";
-import { seatSaid } from "../english/journal-words";
+import { seatSaid } from "../english/name-words";
 import { P } from "../core2/parameters";
 
 const one = P.one;

@@ -47,7 +47,7 @@ import { OFFICES_MODULE_ID, officeById } from "../core2/modules/offices";
 import { P } from "../core2/parameters";
 import { coreAPI } from "../core2/state";
 import type { CoreState, PersonId } from "../core2/types";
-import { seatSaid } from "../english/journal-words";
+import { seatSaid } from "../english/name-words";
 import type { Fact } from "../english/scene-talk-words";
 import { publicReasons, type SaidPosition } from "./floor-debate-facts";
 

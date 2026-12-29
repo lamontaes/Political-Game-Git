@@ -2146,20 +2146,6 @@ body:not(.dev) .dev-only {
 #talk-leave {
   margin-right: 0;
 }
-/* A journal line, bottom right. */
-.journal {
-  right: var(--gutter);
-  bottom: 26px;
-  width: 300px;
-  padding: 10px 14px;
-}
-.journal .prose {
-  margin-top: 5px;
-}
-#journal-note:has(#journal-line:empty) {
-  display: none;
-}
-
 /* ---- Menus: the rail on the left, the open screen beside it ---- */
 #sheet {
   left: calc(var(--gutter) + 98px);
@@ -2320,7 +2306,6 @@ body:not(.dev) .dev-only {
 }
 #game.sheet-open #talk,
 #game.sheet-open #person,
-#game.sheet-open #journal-note,
 #game.sheet-open #news-surface,
 #game.sheet-open #you-note,
 #game.sheet-open #filing-note,
@@ -2654,8 +2639,7 @@ body:not(.dev) .dev-only {
    choices glowing one at a time. A cinema scene hides the HUD. Positions
    only: the look is kit12's own components. */
 #game.cinema #rings,
-#game.cinema #card,
-#game.cinema #journal-note {
+#game.cinema #card {
   display: none;
 }
 #news-surface,
@@ -3831,9 +3815,8 @@ body:not(.dev) .dev-only {
   max-height: none;
   overflow: visible;
 }
-/* Patch notes and the journal run long: their page scrolls inside its own box, never the sheet. */
-.roster-screen.patch-notes .roster-page,
-.roster-screen.journal .roster-page {
+/* Patch notes run long: their page scrolls inside its own box, never the sheet. */
+.roster-screen.patch-notes .roster-page {
   max-height: calc(100vh - 250px);
   overflow-y: auto;
   scrollbar-width: thin;
@@ -4917,40 +4900,6 @@ body:not(.dev) .dev-only {
   text-decoration: underline;
 }
 
-/* The journal's page takes the whole panel, so the page is never half empty (owner,
-   Nov 8 and Nov 23; N8-C32). */
-.roster-screen.journal {
-  width: 100%;
-}
-/* Journal (Nov 8 play mock, pl-journal): two columns of prose with a drop cap. */
-.journal-text {
-  column-count: 2;
-  column-gap: 32px;
-}
-.journal-text .intro {
-  margin: 0 0 12px;
-  break-inside: avoid-column;
-}
-.journal-text.one-column {
-  column-count: 1;
-}
-/* The drop cap's type box rises above its first line: its line height (0.85) is under its face's
-   (about 1.33), half the difference above and half below, less its 2px top margin. A chapter's page
-   has no header strip over it, so the words start that far down and the page's top never cuts the
-   letter (ui-look, Ashwood SC, seed 3459324a: the cap's box began 5px above the page). */
-.journal-text:has(> .intro.lead:first-child) {
-  padding-top: calc(var(--t-display) * 0.24 - 2px);
-}
-.journal-text .intro.lead::first-letter {
-  float: left;
-  margin: 2px 3px 0 0;
-  font:
-    600 var(--t-display)/0.85 "Playfair Display",
-    Georgia,
-    serif;
-  color: var(--cream);
-}
-
 /* The campaign board: where the race stands, where the player stands, the money and every act.
    The money column keeps room for its figures, so a row such as "Signatures
    0 of 21, due May 1, 2026" sits on one line, and the button keeps its words
@@ -5973,24 +5922,6 @@ body.color-blind .meeting-member.vote-abstain {
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: rgba(214, 189, 132, 0.4) transparent;
-}
-
-/* The journal chapter's picture: the place its lines happened in (no caption).
-   No line box: its sides and lower edge fade into the panel, as the bust does. */
-.journal-picture {
-  display: block;
-  width: 100%;
-  max-height: 220px;
-  object-fit: cover;
-  margin-bottom: 12px;
-  -webkit-mask-image:
-    linear-gradient(180deg, black 62%, transparent 100%),
-    linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(180deg, black 62%, transparent 100%),
-    linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
-  mask-composite: intersect;
 }
 
 /* Government in Dev mode: Bills and Bribe sit in the main column under the members; the chamber picture gives them its room. */

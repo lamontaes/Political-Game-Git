@@ -926,45 +926,6 @@ function showTalk(on) {
   renderPacket();
 }
 
-/** The newest line of the journal, bottom right. */
-let shownJournalLine = "";
-$("journal-note-close").addEventListener("click", () =>
-  hideToast($("journal-note")),
-);
-async function renderJournalNote() {
-  const chapters = await api(
-    `/api/journal?id=${encodeURIComponent(me.id)}`,
-  ).catch(() => null);
-  // A read that failed leaves the pop-up as it is: only a Journal that is really empty takes
-  // a waiting pop-up down (N16-24, "I didn't even get to see the journal stuff there").
-  if (!chapters) return;
-  const newest = chapters.at(-1)?.lines.at(-1);
-  const line = newest?.text ?? "";
-  // A line that follows another ("Two years after that, ...") is shown with the line it
-  // follows, from its own link record, so a pop-up never opens on "that" with nothing before
-  // it (owner, Nov 23, P20).
-  const lead = newest?.link?.earlierId
-    ? chapters
-        .flatMap((chapter) => chapter.lines)
-        .find((earlier) => earlier.id === newest.link.earlierId)
-    : undefined;
-  // The line that stands first in the pop-up stands alone, so it is shown without the words that
-  // joined it to a line the pop-up does not show ("Because of that, ...": S5, King William).
-  $("journal-line").textContent = lead?.text
-    ? `${lead.plain ?? lead.text} ${line}`
-    : (newest?.plain ?? line);
-  // A new line is a toast: it holds, fades and goes, or goes at once on its close.
-  if (!line) hideToast($("journal-note"));
-  else if (line !== shownJournalLine) {
-    showToast($("journal-note"));
-    // A new line since the Journal was last open: a dot on its icon until it is read.
-    if (shownJournalLine && openTab !== "journal")
-      document
-        .querySelector('#rings [data-tab="journal"]')
-        ?.classList.add("unread");
-  }
-  shownJournalLine = line;
-}
 /**
  * A race the player announced for whose filing is open, or closes within the week, is a toast
  * until they file: the Calendar's own line for it, and File for it opens the counter. Derived from
@@ -1042,7 +1003,6 @@ async function refresh(scene = {}) {
   await Promise.all([
     renderScene(scene),
     renderCard(),
-    renderJournalNote(),
     renderFilingNote(),
     renderOfficeNote(),
     markNews(false),
@@ -2962,15 +2922,13 @@ function endStoryOnWholeLine(facts) {
   if (body) endOnWholeLine(body);
 }
 /**
- * A page of running text that scrolls in its own box (a journal chapter, the patch notes) ends on its
+ * A page of running text that scrolls in its own box (the patch notes) ends on its
  * last whole line too, measured as the story's is; the box is measured again when the page changes
  * and once its faces and pictures are in.
  */
 function endPagesOnWholeLine(root) {
   const pages = () =>
-    root.querySelectorAll(
-      ".roster-screen:is(.journal, .patch-notes) > .roster-page",
-    );
+    root.querySelectorAll(".roster-screen.patch-notes > .roster-page");
   const fit = () => {
     for (const page of pages()) endOnWholeLine(page);
   };
@@ -3701,15 +3659,7 @@ const sheets = {
     ];
   },
   async journal() {
-    const chapters = await api(`/api/journal?id=${encodeURIComponent(me.id)}`);
-    // One story from birth, a page to each chapter of the life, with no heading over any
-    // part of it (owner, Oct 27: "written like a story, not individual sections... from
-    // birth"; "remove all those subheadings").
-    return journalScreen({
-      chapters,
-      labels: controls.journal,
-      yearOf: (iso) => iso.slice(0, 4),
-    });
+    return journalScreen(controls.journal);
   },
   async handoff() {
     const people = [
@@ -6156,13 +6106,6 @@ async function openSheet(tab) {
   if (tab === "news") {
     markNews(true);
     hideNewsToast();
-  }
-  if (tab === "journal") {
-    // Opening the Journal is reading the pop-up.
-    hideToast($("journal-note"));
-    document
-      .querySelector('#rings [data-tab="journal"]')
-      ?.classList.remove("unread");
   }
   show("tip", false);
   const group = groupOf(tab);

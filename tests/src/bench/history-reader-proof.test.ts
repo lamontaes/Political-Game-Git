@@ -24,7 +24,6 @@ import {
 } from "../../../src/core2/past";
 import type { CoreState, PersonId } from "../../../src/core2/types";
 import { openConversation } from "../../../src/director/conversation";
-import { composeJournal } from "../../../src/director/journal";
 import { coreAPI } from "../../../src/core2/state";
 import { LAW_ENACTED } from "../../../src/core2/modules/laws";
 import { BILL_INTRODUCED } from "../../../src/core2/modules/legislature";
@@ -46,7 +45,7 @@ import { BenchPlayer } from "../../../src/bench/player";
 
 // The owner, Nov 25: "THE JOURNAL, DIRECTOR, PERSON CARDS, ETC ALL PULL FROM
 // THE SAME HISTORY". Every past event a system shows (the loading story, a
-// person's card, the Journal, the news, the President's address, the first
+// person's card, the news, the President's address, the first
 // talk at home) cites records. Each cited record is
 // put in exactly one bucket, in this order, and a record in none fails:
 // - the past: a stored record of the past or of play (the pre-start history,
@@ -435,29 +434,8 @@ function proveWorld(
     );
   }
 
-  // The Journal: each line's records, as the player's session composes it.
-  if (director) {
-    new BenchPlayer(core, director).select(me);
-    const journal = composeJournal(core, director, me, {
-      through: core.date as never,
-    }).flatMap((chapter) =>
-      chapter.lines.flatMap((line) =>
-        line.sourceRecordIds.map((id) => ({ id, owner: me })),
-      ),
-    );
-    out.push(
-      tally(
-        core,
-        "Journal",
-        journal,
-        scopeOf(core, [
-          ...household.memberIds.flatMap((id) => personReads(id as PersonId)),
-          [{ household: household.id }],
-          ...nationReads,
-        ]),
-      ),
-    );
-  }
+  // The player is followed from here on, as play has it.
+  if (director) new BenchPlayer(core, director).select(me);
 
   // The news: every story the player has heard and the nation's laws, by
   // the records each story cites.
@@ -595,7 +573,7 @@ describe("every past event a system shows comes from the one history reader", ()
         where = `${place.name} (${place.key}), seed ${drawSeed}`;
         try {
           // Built as a new life is, the opening's warm-up included, so the
-          // Journal and the news hold what a player meets.
+          // news holds what a player meets.
           world = await buildBenchWorldInStages(
             place.seed,
             gameStartDate(),

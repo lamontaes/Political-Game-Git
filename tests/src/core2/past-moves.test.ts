@@ -3,15 +3,13 @@
  * owner, Oct 28, 2026: "simulate to the birth year"), in the played world: a
  * place drawn from all 56, the bench's full build, a 60-year-old player.
  * Every move into the county is a dated record naming where the person came
- * from, the record that says so and the month that carried them; the Journal
- * tells it; the working life before it ran in the place they came from; and
+ * from, the record that says so and the month that carried them; the working life before it ran in the place they came from; and
  * a second seed in the same place gives other moves.
  */
 import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { buildBenchWorld } from "../../../src/bench/world";
-import { composeJournal } from "../../../src/director/journal";
 import { gameStartDate } from "../../../src/core2/game-start";
 import {
   PAST_WORK_SPELL,
@@ -62,7 +60,7 @@ for (const place of candidates) {
 if (!found)
   throw new Error(`No place held a move in the run: ${passed.join("; ")}`);
 const { place, world } = found;
-const { core, director } = world;
+const { core } = world;
 const label = `${place.name} (${place.key}), seed ${place.seed}; passed over: ${passed.join("; ") || "none"}`;
 const moves = preStartHistory(core, { kind: PERSON_MOVED_IN });
 
@@ -125,19 +123,6 @@ describe(`moves before the start, ${label}`, () => {
     console.log(
       `MOVES ${label}: ${moves.length} moves, ${checked} spells before a move`,
     );
-  });
-
-  it("is told in the Journal from its record", () => {
-    const row = moves[0]!;
-    const id = row.facts.personId as PersonId;
-    director.watch(core, id);
-    const lines = composeJournal(core, director, id).flatMap(
-      (chapter) => chapter.lines,
-    );
-    const line = lines.find((entry) => entry.sourceRecordIds.includes(row.id));
-    expect(line, `${label}: ${row.id}`).toBeDefined();
-    expect(line!.text, row.id).toMatch(/moved|came/i);
-    console.log(`MOVE LINE ${label}: "${line!.text}" (${row.id})`);
   });
 
   it("gives other moves with a second seed in the same place", () => {
