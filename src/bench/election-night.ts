@@ -21,12 +21,7 @@ import {
   type FilingRow,
 } from "../core2/modules/elections";
 import { lawChain } from "../core2/modules/laws";
-import {
-  candidateIdentity,
-  pollingPlaceOf,
-  resultOf,
-  returnsOf,
-} from "../core2/modules/voting";
+import { pollingPlaceOf, resultOf, returnsOf } from "../core2/modules/voting";
 import { corePlaceByJurisdictionId } from "../core2/place-lookup";
 import { coreAPI } from "../core2/state";
 import { addDays, makeIsoDate } from "../core2/kernel/dates";
@@ -53,11 +48,6 @@ const count = (n: number) => n.toLocaleString("en-US");
 function townName(api: CoreAPI): string | null {
   const town = corePlaceByJurisdictionId(lawChain(api).townPlaceId as EntityId);
   return town ? (town.formalName ?? town.displayName.split(",")[0]!) : null;
-}
-
-function nameOf(api: CoreAPI, id: string): string | null {
-  const who = candidateIdentity(api, id);
-  return who ? `${who.givenName} ${who.familyName}` : null;
 }
 
 /** The player's own filing on a ballot that day, if they are a candidate. */

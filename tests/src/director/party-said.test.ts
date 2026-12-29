@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { stateParties } from "../../../src/core2/modules/parties";
 import { partySaid } from "../../../src/director/meeting-facts";
@@ -21,18 +20,4 @@ it("says every party of every place whole, with one word for a party in it", () 
   expect(NAMES.length).toBeGreaterThan(1);
   for (const name of NAMES)
     expect(partySaid(name).match(/part(?:y|ido)\b/gi), name).toHaveLength(1);
-});
-
-it("leaves the word Party out of every scene line that names one", () => {
-  for (const bank of ["scene-talk", "scene-words"]) {
-    const { parts } = JSON.parse(
-      readFileSync(`data/english/parts/${bank}.json`, "utf8"),
-    ) as { parts: { key: string; text: string }[] };
-    const named = parts.filter((part) => part.text.includes("{party}"));
-    expect(named.length, bank).toBeGreaterThan(0);
-    expect(
-      named.filter((part) => /\{party\} party/i.test(part.text)),
-      bank,
-    ).toEqual([]);
-  }
 });

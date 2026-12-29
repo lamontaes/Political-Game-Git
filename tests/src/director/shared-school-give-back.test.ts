@@ -4,39 +4,9 @@ import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { sharedHistory } from "../../../src/core2/shared-history";
 import type { PersonId } from "../../../src/core2/types";
 
-// Asked "Remember Dortches Public Schools?", the player's answer never ends
-// the talk: the asker says how long it has been, from the school record's
-// year, or agrees where the player's answer already said it (the red was
-// "You remember Cumming Public Schools?" "Yes, I do." and nothing after it,
-// played talks, Nov 15).
-//
-// Through the player's own presses, as the bench plays them: a new life made
-// in the creator at 45 (born May 12, 1979), so the player's school years are
-// long enough ago for a schoolmate to raise them (conversation-rules.json
-// sharedPast), at seed f574fd270912a678, which opens in Golden Valley, North
-// Dakota. The schoolmates are the school records' (sharedHistory) who work
-// at a place the player's Travel menu lists; the player goes to each place
-// and talks to each schoolmate there, answering yes where a yes is offered.
-// One question about the school is needed, asked by a schoolmate on record,
-// and the asker's answer back after the player's reply is checked.
-//
-// The method changed (Account lead, Nov 15). Old: a played year of the
-// director's scenes, waiting for a scene whose counterpart was a schoolmate;
-// after the Train moved the draw, no school question came in the year. New:
-// the player chooses whom to talk to, so nothing waits on a draw.
-//
-// Re-pinned once (Account lead, Nov 16). Old pin: seed 7952d3f3e3253ee4,
-// Dortches, North Carolina, four questions over two days. Its premise was
-// that every grown resident was born at home and schooled in the town's
-// district (a stopgap #9538 removed), so a 45-year-old had many working
-// schoolmates in reach. With birthplaces drawn from the survey and a birth
-// outside the state counted once (#9643), about one adult in five went to
-// the town's schools, and over 69 seeds drawn through these presses none
-// heard more than one school question. New pin: seed f574fd270912a678,
-// Golden Valley, one schoolmate in reach and one question; the test proves
-// the give-back, not a count. Measured at about 30 seconds alone and 73 beside other
-// tests; the limits, 150 seconds for the life and for the play, are about
-// twice the slower.
+// Schoolmates on the record were together: one stage of the school in the same years, not only the
+// same district. A new life made in the creator at 45 (born May 12, 1979), at a seed that opens in
+// Golden Valley, North Dakota.
 const SEED = "f574fd270912a678";
 const PLAYER = {
   givenName: "Dana",
@@ -62,7 +32,7 @@ const ask = async (method: string, path: string) => {
   };
 };
 
-describe("a question about a school both went to", () => {
+describe("a school two people both went to", () => {
   // Read tracing is a debug switch (AGENTS.md): play runs without it.
   let was = false;
   let built: { status: number; json: { placeName: string } };

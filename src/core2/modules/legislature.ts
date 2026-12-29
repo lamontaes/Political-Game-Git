@@ -47,7 +47,6 @@ import dischargeData from "../data/legislature/discharge.json" with { type: "jso
 import replyMoves from "../data/legislature/vote-replies.json" with { type: "json" };
 
 const carryEndings = replyMoves.carry;
-const signOnMoves = replyMoves.signOn;
 import ties from "../../../data/research/elections/tie-rules-2026.json" with { type: "json" };
 import provisionQuestions from "../../../data/research/legislature/provision-questions.json" with { type: "json" };
 import { POLICY_QUESTIONS, policySeriesAtLevel } from "../policy-answers";
@@ -613,10 +612,6 @@ function keepReply(api: CoreAPI, event: CoreEventInput): void {
   const move = String(event.facts?.move ?? "");
   if (causeId.startsWith("carry-asked:")) {
     answerCarryInScene(api, event, causeId.slice("carry-asked:".length));
-    return;
-  }
-  if (causeId.startsWith("sign-on:")) {
-    answerSignOn(api, event, causeId);
     return;
   }
   const sign = replyMoves.favor.includes(move)
@@ -2909,9 +2904,8 @@ function signedOn(
 }
 
 /**
- * The player drafts a bill and goes to the colleagues they know to sign on: one ask each, a record
- * the director stages as the player's own ask (`bill-sign-on`). The bill carries no co-sponsor until
- * one says yes in that scene (`answerSignOn`), which reads the ask from its own record.
+ * The player drafts a bill and goes to the colleagues they know to sign on: one ask each, on the
+ * record, and each colleague gives their own answer (`answerSignOn`).
  */
 function askToSignOn(api: CoreAPI, bill: BillRow): void {
   const section = bill.provisions[0];
@@ -2937,64 +2931,42 @@ function askToSignOn(api: CoreAPI, bill: BillRow): void {
         ...(section?.question ? { question: section.question } : {}),
       },
     });
+    answerSignOn(api, bill.id, askedId, id);
   }
 }
 
 /**
- * The colleague's answer to the player's ask to sign on, said in the scene: a yes (or a yes after a
- * plea) puts their name on the bill; a no is kept as a turned-down ask with the position it weighed,
- * so its reason can be said and read back when the player asks again (`declinedAsks`, kind
- * `sign-on`). A not-yet changes nothing.
+ * The colleague's answer to the player's ask to sign on, on the same weighing that signs any other
+ * member's colleagues (`signedOn`): one who backs the bill puts their name on it, and anyone else's no
+ * is kept as a turned-down ask with the position it weighed (`declinedAsks`, kind `sign-on`).
  */
-function answerSignOn(api: CoreAPI, event: CoreEventInput, causeId: string) {
-  const facts = api.state.durableLog.get(causeId)?.facts;
-  const ask = facts?.billId
-    ? {
-        billId: String(facts.billId),
-        askedId: String(facts.askedId),
-        askerId: String(facts.askerId),
-      }
-    : undefined;
-  if (!ask || event.personIds[0] !== ask.askedId) return;
-  const bill = table(api, "bills").get(ask.billId) as unknown as
-    BillRow | undefined;
-  if (!bill || bill.status !== "drafted") return;
-  const move = String(event.facts?.move ?? "");
-  if (signOnMoves.yes.includes(move)) {
-    if (bill.cosponsors?.includes(ask.askedId)) return;
+function answerSignOn(
+  api: CoreAPI,
+  billId: string,
+  askedId: string,
+  askId: string,
+): void {
+  const bill = table(api, "bills").get(billId) as unknown as BillRow;
+  const position = memberPosition(api, billId, askedId);
+  if (position.total > 0) {
     table(api, "bills").put({
       ...bill,
-      cosponsors: [...(bill.cosponsors ?? []), ask.askedId],
+      cosponsors: [...(bill.cosponsors ?? []), askedId],
     } as unknown as ModuleRow);
-    // A yes given after the player pleaded is a favor owed, kept where a
-    // deal's debts are, until the colleague calls it in.
-    if (String(event.facts?.asked ?? "") === "plea")
-      table(api, "obligations").put({
-        id: `obligation:${bill.id}:${ask.askedId}:sign-on`,
-        owedBy: ask.askerId,
-        owedTo: ask.askedId,
-        kind: "favor",
-        billId: bill.id,
-        measure: bill.number,
-        date: event.date,
-        settled: false,
-        replyId: event.id,
-      } as unknown as ModuleRow);
     return;
   }
-  if (!signOnMoves.no.includes(move)) return;
   table(api, "carryAsks").put({
-    id: `${causeId}:${event.id}`,
+    id: `${askId}:answer`,
     kind: "sign-on",
-    askerId: ask.askerId,
-    memberId: ask.askedId,
+    askerId: bill.sponsorId,
+    memberId: askedId,
     bodyOfficeId: bill.bodyOfficeId,
-    date: event.date,
+    date: api.state.date,
     provisions: bill.provisions,
-    position: memberPosition(api, bill.id, ask.askedId),
-    standing: favorWorth(api, ask.askedId, ask.askerId),
+    position,
+    standing: favorWorth(api, askedId, bill.sponsorId),
     carried: false,
-    billId: bill.id,
+    billId,
   } satisfies CarryRequest as unknown as ModuleRow);
 }
 
@@ -3028,7 +3000,10 @@ export function draftBill(
     cosponsors: own ? [] : signedOn(api, titled, playerId),
   };
   table(api, "bills").put(titled as unknown as ModuleRow);
-  if (own) askToSignOn(api, titled);
+  if (own) {
+    askToSignOn(api, titled);
+    titled = { ...titled, cosponsors: billOf(api, titled.id)!.cosponsors };
+  }
   // A local body drafting under the state's grant of home rule is in that
   // law's reach; a screen's check of what a body may do records nothing.
   const level = bodyLevel(api, input.bodyOfficeId);
@@ -4359,34 +4334,6 @@ export function publicDeclineReason(
   if (views < 0 || constituents < 0)
     return views <= constituents ? "views" : "constituents";
   return "standing";
-}
-
-/**
- * The member's no vote on an earlier bill on the same question and in the
- * same direction, which a no to signing on may cite (`votedAgainst`).
- */
-export function signOnRecord(
-  api: CoreAPI,
-  memberId: string,
-  bill: BillRow,
-): { votedAgainst?: string } {
-  const question = bill.provisions[0]?.question;
-  if (!question) return {};
-  for (const row of table(api, "bills").rows() as unknown as BillRow[]) {
-    if (
-      row.id === bill.id ||
-      row.provisions[0]?.question !== question ||
-      (row.provisions[0]?.value ?? 0) * (bill.provisions[0]?.value ?? 0) <= 0
-    )
-      continue;
-    if (
-      votesOn(api, row.id).some(
-        (v) => v.memberId === memberId && v.vote === "no",
-      )
-    )
-      return { votedAgainst: row.id };
-  }
-  return {};
 }
 
 /**
@@ -8767,9 +8714,10 @@ export function voteAmendment(api: CoreAPI, amendmentId: string): AmendmentRow {
   };
   const votes: NonNullable<AmendmentRow["votes"]>[number][] = [];
   // Whether the amendment makes the change from the law in force larger (1) or smaller (-1).
-  const today = row.struck.kind === "budget-line"
-    ? 0
-    : billForm(api, bill).sections[row.index]?.before.value;
+  const today =
+    row.struck.kind === "budget-line"
+      ? 0
+      : billForm(api, bill).sections[row.index]?.before.value;
   const sizeShift =
     today == null
       ? 0

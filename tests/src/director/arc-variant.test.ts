@@ -1,4 +1,3 @@
-import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { ageOnDate, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { enrichCivicInputs } from "../../../src/core2/civic-inputs";
@@ -9,12 +8,8 @@ import variantFile from "../../../src/director/data/arc-variants.json" with { ty
 import { createDirector } from "../../../src/director/ledger";
 import { chooseVariant } from "../../../src/director/arc-variant";
 
-// One kind of scene, several arcs (owner, Nov 8, 9:50 voice note): the
+// One kind of scene, several arcs (owner, Nov 8): the
 // variants of the corruption scenes, picked from the records by one engine.
-// The first half composes every variant from a generic fixture; the second
-// plays a world drawn from all 56 places on a seed the builder did not
-// choose, where different causes in one played year give different variants.
-const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 
 type Row = { purpose: string; pull?: readonly string[] };
 const FAMILIES = (

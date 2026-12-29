@@ -52,7 +52,7 @@ function openWorld() {
     `no drawn place had a lawmaking body: ${passedOver.join("; ")}`,
   );
 }
-const { core, director, where, seat } = openWorld();
+const { core, where, seat } = openWorld();
 // The player's seat is a seat on the body the bill is before: an official with
 // no say over a bill cannot be bribed for it (`bribeRefusal`), so the player
 // is the member who holds the seat.

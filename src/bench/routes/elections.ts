@@ -224,13 +224,8 @@ export const electionsRoutes: readonly Route[] = [
       request.method === "POST" && url.pathname === "/api/polling-place/leave",
     run: async ({ send }) => {
       if (!state.player) throw new Error("Generate a town first.");
-      const date = state.player.pollingPlace?.record.electionDate;
-      const record = state.player.leavePolls();
-      send(200, {
-        record,
-        pollingPlace: null,
-        // Leaving casts nothing, whatever was marked on the paper.
-      });
+      // Leaving casts nothing, whatever was marked on the paper.
+      send(200, { record: state.player.leavePolls(), pollingPlace: null });
       return;
     },
   },
