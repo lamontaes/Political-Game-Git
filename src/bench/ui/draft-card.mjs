@@ -57,6 +57,7 @@ export function draftCard({
   let picked = 0;
   let editing = null; // which lit number is being typed: "value", "by", "times" or a step
   let direction = 1;
+  let pressing = false; // the pointer is down on the card
 
   const heading = text("h2", "writing-title", item.label);
   const clause = el("div", { className: "writing-clause" });
@@ -69,10 +70,15 @@ export function draftCard({
   });
 
   // What the lit number shows and takes: a fee its percent change, money in dollars.
-  const shown = (n) => (fee ? round((n / base - 1) * 100) : n / scale);
-  const read = (typed) =>
+  // Each step of a fee says its change from the step before it, as the filed
+  // bill words it.
+  const change = (n, from) => Number((Math.abs(n / from - 1) * 100).toFixed(1));
+  const before = (i) => (i ? steps[i - 1].value : base);
+  const shown = (n, from = base) =>
+    fee ? Number(((n / from - 1) * 100).toFixed(1)) : n / scale;
+  const read = (typed, from = base) =>
     fee
-      ? round(base * (1 + Number(typed) / 100))
+      ? round(from * (1 + Number(typed) / 100))
       : round(Number(typed) * scale);
 
   const lit = (label, key, raw, commit, on = false) => {
@@ -88,7 +94,19 @@ export function draftCard({
         editing = null;
         const typed = input.value.replace(/[^0-9.-]/g, "");
         if (typed !== "" && Number.isFinite(Number(typed))) commit(typed);
-        draw();
+        // Leaving the box by pressing a button: redraw after that press lands,
+        // or the button is replaced under the pointer and the press is lost.
+        if (!pressing) return draw();
+        const at = generation;
+        globalThis.addEventListener(
+          "pointerup",
+          () =>
+            globalThis.setTimeout(() => {
+              // The press may have redrawn already, and opened a box of its own.
+              if (generation === at) draw();
+            }),
+          { once: true },
+        );
       };
       input.addEventListener("blur", done);
       input.addEventListener("keydown", (e) => {
@@ -179,7 +197,7 @@ export function draftCard({
   const check = () => {
     const unchanged = steps.length
       ? steps.every((s) => s.value === base)
-      : value === item.current;
+      : value === base;
     const reason = !ordered()
       ? words.dateNeeded
       : unchanged
@@ -202,8 +220,7 @@ export function draftCard({
   function drawEstimate() {
     const before = inForce() ? worth(base) : words.none;
     const year = steps.length ? steps.at(-1).date.slice(0, 4) : "";
-    const after =
-      end() === item.current && !steps.length ? before : worth(end());
+    const after = end() === base && !steps.length ? before : worth(end());
     estimate.replaceChildren(
       text("h3", "writing-heading", bill.estimate),
       figure(bill.before, before),
@@ -232,18 +249,26 @@ export function draftCard({
             : i === steps.length - 2
               ? words.and
               : ",";
-        const [number, unit] = parted(
-          stepCopies[i]?.token ?? item.display(step.value),
-        );
+        const [number, unit] = fee
+          ? [String(change(step.value, before(i))), ` ${words.percentWord}`]
+          : parted(stepCopies[i]?.token ?? item.display(step.value));
         const line = el(
           "div",
           { className: "draft-raise-line" },
           lit(
             number,
             `step:${i}`,
-            shown(step.value),
+            fee ? change(step.value, before(i)) : shown(step.value),
             (typed) => {
-              step.value = read(typed);
+              const was = step.value;
+              step.value = read(
+                fee ? direction * Math.abs(Number(typed)) : typed,
+                before(i),
+              );
+              // The later steps keep their own percents.
+              if (fee && was)
+                for (const later of steps.slice(i + 1))
+                  later.value = round((later.value * step.value) / was);
               picked = i;
             },
             picked === i,
@@ -272,7 +297,7 @@ export function draftCard({
       });
     } else {
       // Nothing changed yet asks how much, never "raised from $5 to $5".
-      const blank = inForce() && value === base;
+      const blank = value === base;
       const [number, unit] = blank
         ? [words.howMuch, ""]
         : parted(copy?.token ?? item.display(value));
@@ -512,7 +537,7 @@ export function draftCard({
       });
 
   draw();
-  return el(
+  const card = el(
     "div",
     { className: "draft-card" },
     box("writing-head", heading),
@@ -521,4 +546,11 @@ export function draftCard({
     members,
     el("div", { className: "writing-actions" }, byline, why, file),
   );
+  card.addEventListener("pointerdown", () => {
+    pressing = true;
+    globalThis.addEventListener("pointerup", () => (pressing = false), {
+      once: true,
+    });
+  });
+  return card;
 }
