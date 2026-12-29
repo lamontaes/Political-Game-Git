@@ -37,11 +37,12 @@ export function partiesPage({
   ];
   if (!names.length) return box("record-empty", words.noParties);
   if (!names.includes("Independent")) names.push("Independent");
+  // The country is named as the country, not by the chamber its seat is in.
   const levels = places(
     gov,
     bodies,
     bodies.map((b) => b.level),
-  );
+  ).map(([k, name]) => [k, k === "federal" ? controls.metrics.nation : name]);
   if (!levels.some(([k]) => k === state.level)) state.level = levels[0]?.[0];
   // A party that has asked the player to a meeting opens first.
   if (!names.includes(state.party)) {
@@ -80,10 +81,13 @@ export function partiesPage({
     state: w.theState,
     federal: w.theCountry,
   };
+  // A party whose own name already says party gets no second one.
   const full = (name) =>
     words.partyPlural[name] && name === "Independent"
       ? words.partyPlural[name]
-      : fill(w.party, { name });
+      : /\b(party|partido)\b/i.test(name)
+        ? name
+        : fill(w.party, { name });
   function portrait(person, role) {
     const button = makeButton(
       { className: "party-person", onclick: () => open(person.cardId) },

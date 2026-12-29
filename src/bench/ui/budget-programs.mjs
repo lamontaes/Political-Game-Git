@@ -1,8 +1,7 @@
-import { dateWords, moneyWords } from "../../english/plain-words.mjs";
+import { dateWords } from "../../english/plain-words.mjs";
 import { el } from "./dom.mjs";
 import { makeButton } from "./button.mjs";
-
-const amount = (minor) => moneyWords(minor).replace(/\.00$/, "");
+import { budgetMoney } from "./budget-money.mjs";
 
 /** Keep selected department IDs stable when another fiscal year or government is opened. */
 export function budgetDepartments(gov, controls) {
@@ -18,10 +17,13 @@ export function budgetDepartments(gov, controls) {
       priorMinor: groups.priorMinor,
       changeMinor: groups.changeMinor,
       programs: true,
-      subtitle: groups.remaining
-        .slice(0, 3)
-        .map((id) => rows.get(id).name)
-        .join(", "),
+      subtitle: controls.budgetStrips.andMore.replace(
+        "{names}",
+        groups.remaining
+          .slice(0, 2)
+          .map((id) => rows.get(id).name)
+          .join(", "),
+      ),
     });
   }
   return departments;
@@ -31,6 +33,7 @@ export function budgetDepartments(gov, controls) {
 export function renderOtherPrograms(gov, openLine, controls) {
   const groups = gov.departmentGroups;
   const byLine = new Map(gov.latest.spending.map((row) => [row.line, row]));
+  const amount = (minor) => budgetMoney(minor, gov.level);
   const section = el("section", { className: "budget-programs" });
   section.append(
     el("h2", { textContent: controls.politics.everythingElse }),
@@ -93,7 +96,11 @@ export function renderOtherPrograms(gov, openLine, controls) {
               dateTime: payment.date,
               textContent: dateWords(payment.date),
             }),
-            el("b", { textContent: moneyWords(payment.amountMinor) }),
+            el("b", {
+              textContent: budgetMoney(payment.amountMinor, gov.level, {
+                entry: true,
+              }),
+            }),
           ),
         );
       }

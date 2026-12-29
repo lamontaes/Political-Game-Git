@@ -425,6 +425,12 @@ async function calendarRequest(path, method, signal) {
     remove();
   }
 }
+// The card's place line. At home it repeats the town shown beside it, so the clock
+// bar leaves it out there (play.css).
+function showPlace(name) {
+  $("card-place").textContent = name;
+  $("card-place").classList.toggle("at-home", name === me.placeName);
+}
 /** The player card's date, and the time under it: the only place either appears. */
 function setClock(at) {
   $("card-clock").replaceChildren(
@@ -520,14 +526,53 @@ function drawHere(scene, onClick) {
     when: $("card-clock").innerText,
     money: moneyWords,
     people: here.people,
-    move: async (name, meetingId) => {
-      await post(
-        `/api/campaign/party/${name}?${new URLSearchParams({ meetingId })}`,
-      );
-      await renderScene();
-    },
+    move: moveAtParty,
   });
   drawTalkStrip();
+  drawPartyTalk(scene?.moneyRoom);
+}
+async function moveAtParty(name, meetingId, more) {
+  await post(
+    `/api/campaign/party/${name}?${new URLSearchParams({ meetingId, ...more })}`,
+  );
+  await renderScene();
+}
+/** The evening's talk, on the one talk box; put away when the evening has none. */
+let partyTalking = false;
+function drawPartyTalk(room) {
+  const value = room?.talk;
+  if (!value) {
+    if (!partyTalking) return;
+    partyTalking = false;
+    exchange = undefined;
+    onContinue = undefined;
+    showTalk(false);
+    setWho(null, null);
+    return;
+  }
+  partyTalking = true;
+  showTalk(true);
+  setScales({ available: false });
+  setWho(value.speakerId, value.name);
+  const say = (choiceId) => moveAtParty("say", room.meetingId, { choiceId });
+  const leave = () => moveAtParty("leave", room.meetingId);
+  exchange = { silent: () => say(value.silent), leave };
+  // After the last reply, Continue walks into the room, or puts the box away.
+  onContinue = value.choices.length
+    ? undefined
+    : room.step === "kitchen"
+      ? () => moveAtParty("room", room.meetingId)
+      : async () => drawPartyTalk({ ...room, talk: undefined });
+  fillTalk({
+    lines: transcript(value.lines, {
+      mineWho: controls.talkBox.you,
+      theirWho: value.name,
+    }),
+    replies: replies(value.choices, (choice) =>
+      talkPress(() => say(choice.key)),
+    ),
+  });
+  $("talk-silent").hidden = !value.silent;
 }
 /**
  * The speaker of a talk: their bust on the talk box. The rest of the room stay in
@@ -739,7 +784,7 @@ async function renderCard() {
   clockAt = card.at ?? clockAt;
   me.names = { ...me.names, [me.id]: card.name };
   $("card-name").textContent = card.name;
-  $("card-place").textContent = me.placeName;
+  showPlace(me.placeName);
   $("card-town").textContent = card.town;
   setClock(clockAt ?? { date: today(), minuteOfDay: me.minuteOfDay ?? 0 });
 }
@@ -1587,8 +1632,13 @@ function atFolder(first) {
     let folder = first;
     let open = null;
     let choosing = false;
+    // The folder lies open in the Oval Office; the room behind returns when it closes.
+    const room = $("backdrop").getAttribute("src");
+    $("backdrop").src = "/art/backdrops/oval-office__morning.jpg";
     const finish = () => {
       folderShut = folder.date;
+      $("backdrop").src = room;
+      $("game").classList.remove("folder-open");
       show("folder", false);
       resolve();
     };
@@ -1608,6 +1658,7 @@ function atFolder(first) {
           choosing,
           labels: controls.folder,
           desk: controls.desk,
+          when: `${dateWords(folder.date)}, ${timeWords(clockAt?.minuteOfDay ?? me.minuteOfDay)}`,
           on: {
             open: (i) => {
               open = i;
@@ -1643,6 +1694,7 @@ function atFolder(first) {
         }),
       );
     draw();
+    $("game").classList.add("folder-open");
     show("folder", true);
   });
 }
@@ -1656,6 +1708,8 @@ function folderOr(panel) {
 /** Each morning the President has something waiting, the folder is on the desk. */
 async function offerFolder() {
   const minute = clockAt?.minuteOfDay ?? me.minuteOfDay ?? 0;
+  // A stop's own panel comes first; the folder never opens over it.
+  if (packet?.kind === "stop") return;
   if (!$("folder").hidden || minute >= 12 * 60) return;
   const folder = await api("/api/office/morning");
   if (folder.pages.length && folder.date !== folderShut) await atFolder(folder);
@@ -3778,7 +3832,7 @@ async function visit(organizationId) {
   setBackdrop(v.backdrop);
   drawHere(v, (p) => talkTo(p.personId));
   me.scene = v;
-  $("card-place").textContent = v.name;
+  showPlace(v.name);
   // The visit's hour moved the clock: the card shows the new time.
   if (v.packet) renderPacket(v.packet);
   // Someone here was waited on by a scene: it plays now.
@@ -3791,7 +3845,7 @@ async function goHome() {
   renderTalk(undefined);
   const v = await post("/api/goto/home");
   me.names = { ...me.names, ...(v.names ?? {}) };
-  $("card-place").textContent = me.placeName;
+  showPlace(me.placeName);
   if (v.packet) renderPacket(v.packet);
   await renderScene();
 }
@@ -4382,6 +4436,44 @@ const sheets = {
               }
             : null,
       },
+    });
+  },
+  // Work and school: My life's layout with those two kinds of record, and the way to Find a job.
+  async workschool() {
+    const records = await ownHistory();
+    const labels = controls.who;
+    const lines = [...records]
+      .sort((a, b) => a.date.localeCompare(b.date))
+      .map((line) => ({
+        ...line,
+        year: line.years.join(", "),
+        text: lifeSentence(line, labels),
+      }));
+    const of = (...kinds) => lines.filter((line) => kinds.includes(line.kind));
+    const find = makeButton({
+      className: "action primary",
+      textContent: controls.titles.jobs,
+    });
+    find.addEventListener("click", () => openSheet("jobs"));
+    return lifeScreen({
+      stretches: Object.entries({
+        school: of("school"),
+        work: of("work", "business", "office", "service"),
+      }).map(([key, rows]) => ({
+        key,
+        label: labels.stretches[key],
+        lines: rows,
+      })),
+      chosen: workStretch,
+      opening: null,
+      people: [],
+      picture: me.scene?.backdrop?.url,
+      empty: labels.nothingYet,
+      onPick: (key) => {
+        workStretch = key;
+        void openSheet("workschool");
+      },
+      foot: find,
     });
   },
   // My life: your own dated records, the same rows a person's card shows, by stretch of life.
@@ -5373,10 +5465,7 @@ const sheets = {
       );
     const entryOf = (race, own) => ({
       key: race.contestId,
-      label:
-        race.officeLevel === "county"
-          ? `${race.title} · ${labels.countyOffice}`
-          : race.title,
+      label: race.title,
       // A race the player filed for says so before anything about filing:
       // its page offers no filing, so its line must not either. Every row has
       // an aside, so every row breaks alike: a race with no one filed says so.
@@ -6017,7 +6106,7 @@ const groups = {
     "budgets",
     "metrics",
   ],
-  who: ["who", "history"],
+  who: ["who", "workschool", "history"],
   // Dev mode's Watch has the Calendar's sheet to itself, as a second tab.
   calendar: ["calendar", "watch"],
 };
@@ -6025,6 +6114,7 @@ const groups = {
 let jobApplied = null;
 /** The stretch of your life My life has open. */
 let lifeStretch = "all";
+let workStretch = "school";
 // Keep Journal lit through My life filters and redraws without repeating the write.
 let journalLit = false;
 // A page opened from a button on another lights that one's rail icon.
@@ -6073,7 +6163,12 @@ async function openSheet(tab) {
   } else {
     if (sheetBodyTab === undefined) {
       $("sheet-body").replaceChildren();
-      $("sheet").classList.remove("fits", "hugs", "strip-sheet");
+      $("sheet").classList.remove(
+        "fits",
+        "hugs",
+        "strip-sheet",
+        "politics-wide",
+      );
     }
     if (groupOf(sheetBodyTab) !== pressed) $("sheet-tabs").replaceChildren();
     $("sheet").classList.toggle("options-sheet", tab === "options");
@@ -6124,22 +6219,22 @@ async function openSheet(tab) {
   // The tab it left off on may be gone (a campaign that ended): Politics then opens on Government.
   if (fromRail && !tabNames.includes(tab)) return openSheet("government");
   if (group === "politics") politicsLast = { for: me?.id, tab };
+  // Every Politics tab is the one width, so the panel and its X stay put from tab to tab.
+  $("sheet").classList.toggle("politics-wide", group === "politics");
   // The sheet's tabs on the one tab bar (ui/tab.mjs).
   $("sheet-tabs").replaceChildren(
     ...(tabNames.length > 1
       ? [
           tabBar({
-            // You names its own tabs; its Work and school opens Find a job.
-            tabs: (group === "who" ? ["who", "jobs", "history"] : tabNames).map(
-              (name) => ({
-                key: name,
-                label:
-                  group === "who"
-                    ? controls.who.tabs[name]
-                    : controls.titles[name],
-                onSelect: () => openSheet(name),
-              }),
-            ),
+            // You names its own tabs.
+            tabs: tabNames.map((name) => ({
+              key: name,
+              label:
+                group === "who"
+                  ? controls.who.tabs[name]
+                  : controls.titles[name],
+              onSelect: () => openSheet(name),
+            })),
             active: tab,
           }),
         ]

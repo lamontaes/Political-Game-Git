@@ -1,4 +1,5 @@
 import { pronounSetOfGender, pronounWords } from "../english/pronoun-words";
+import { eveningOver, fundraiserTalk } from "./fundraiser";
 import { drawing, townArt } from "./placement";
 import { playerNowV1 } from "../core2/player-stops-v1";
 import { coreAPI, personOrFillIn } from "../core2/state";
@@ -949,7 +950,7 @@ function pronounOf(core: CoreState, otherId: string) {
  */
 export function partyLeft(core: CoreState, personId: string) {
   const meeting = donorMeetingToday(coreAPI(core), personId);
-  if (!meeting || meeting.step === "asked") return undefined;
+  if (!meeting || eveningOver(meeting)) return undefined;
   return {
     back: meeting.id,
     hostName: core.people.get(meeting.hostId)!.givenName,
@@ -1049,6 +1050,7 @@ export function outingScene(
     moneyRoom: {
       meetingId: meeting.id,
       step: meeting.step,
+      talk: fundraiserTalk(core, meeting),
       hostName: core.people.get(hostId)!.givenName,
       host: kitchen
         ? room.people.find((person) => person.personId === hostId)

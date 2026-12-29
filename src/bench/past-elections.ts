@@ -1,7 +1,9 @@
 import type { CoreState } from "../core2/types";
 import { coreAPI } from "../core2/state";
 import { atLargeGroup, contestOf } from "../core2/modules/elections";
-import { pastElections, townSeats } from "../core2/modules/offices";
+import { officeById, pastElections, townSeats } from "../core2/modules/offices";
+import { PAST_RACE_LOST, PRIOR_ELECTION, preStartHistory } from "../core2/past";
+import { fullName } from "../english/said-as";
 import { ballotOf, placesOf, resultOf } from "../core2/modules/voting";
 import { electionResults } from "./results";
 import { raceTitle } from "./race-words";
@@ -50,6 +52,7 @@ export function pastRaces(core: CoreState, playerId: string) {
       }),
     );
     const room = officeRoom(core, contest.officeId);
+    const total = race.candidates.reduce((sum, c) => sum + (c.votes ?? 0), 0);
     const places = new Map(
       placesOf(api, contest.id).map((p) => [p.placeId, p]),
     );
@@ -57,6 +60,8 @@ export function pastRaces(core: CoreState, playerId: string) {
       {
         key: race.contestId,
         title: race.title,
+        place: officeById(api, contest.officeId)?.governmentName ?? null,
+        district: contest.district ?? null,
         date: race.date,
         image: picture(room),
         choices: [...picked].flatMap((id) => names.get(id) ?? []),
@@ -67,6 +72,10 @@ export function pastRaces(core: CoreState, playerId: string) {
             name: c.name,
             party: c.party,
             votes: c.votes,
+            share:
+              c.votes == null || !total
+                ? null
+                : Math.round((c.votes / total) * 100),
             won: won.has(c.id),
             face: room ? faceOf(core, c.id, room) : null,
           })),
@@ -84,15 +93,30 @@ export function pastRaces(core: CoreState, playerId: string) {
       },
     ];
   });
-  // Opening terms provide a dated winner and party, with no count of ballots.
+  // Races before the game's first day keep who lost, with both counts, where the loser was a
+  // person of the town.
+  const lost = new Map(
+    preStartHistory(core, { kind: PAST_RACE_LOST }).map((row) => [
+      String(row.facts.contestId),
+      row,
+    ]),
+  );
+  // Opening terms provide a dated winner and party, and a count where the loser is on record.
   const earlier = seats.flatMap(({ seat, office, holder }) => {
     if (!holder?.elected || covered.has(seat.id + "@" + holder.elected.date))
       return [];
     const room = officeRoom(core, office.id);
+    const race = lost.get(`${PRIOR_ELECTION}${seat.id}:${holder.elected.date}`);
+    const loserId = race?.personIds?.[0];
+    const loser = loserId ? core.people.get(loserId) : undefined;
+    const votes = race ? Number(race.facts.votes) : undefined;
+    const winnerVotes = race ? Number(race.facts.winnerVotes) : undefined;
     return [
       {
         key: JSON.stringify([office.id, seat.district, holder.elected.date]),
         title: raceTitle(office.title, seat.district),
+        place: office.governmentName ?? null,
+        district: seat.district ?? null,
         date: holder.elected.date,
         image: picture(room),
         choices: [],
@@ -100,11 +124,27 @@ export function pastRaces(core: CoreState, playerId: string) {
           {
             name: holder.identity.givenName + " " + holder.identity.familyName,
             party: holder.party,
+            // The winner's share as the term records it; no count of ballots
+            // and nobody else who ran is on record before the game's first day.
+            share: Math.round(holder.elected.share * 100),
+            ...(winnerVotes === undefined ? {} : { votes: winnerVotes }),
             won: true,
             face: room
               ? faceOf(core, holder.personId ?? holder.id, room)
               : null,
           },
+          ...(loser && votes !== undefined && winnerVotes !== undefined
+            ? [
+                {
+                  name: fullName(loser),
+                  party: null,
+                  share: Math.round((votes / (votes + winnerVotes)) * 100),
+                  votes,
+                  won: false,
+                  face: room ? faceOf(core, loser.id, room) : null,
+                },
+              ]
+            : []),
         ],
         places: [],
         history: history.filter(

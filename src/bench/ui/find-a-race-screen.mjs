@@ -4,6 +4,31 @@ import { personCard } from "./person-card.mjs";
 import { nameLink } from "./strips.mjs";
 import { dateWords, moneyWords } from "../../english/plain-words.mjs";
 
+/**
+ * The office named with its place: "Mayor of Abingdon", or "Delegate (District 44), Virginia".
+ * A national office needs none.
+ */
+export function officeHeading({ title, place, district }, labels) {
+  if (!place || place === labels.nationalGovernment) return title;
+  // Some records hold a government's name in capitals; it is said as a name.
+  const said =
+    place === place.toUpperCase()
+      ? place
+          .toLowerCase()
+          .replace(
+            /(^|[\s-])(\p{L})/gu,
+            (_, gap, first) => gap + first.toUpperCase(),
+          )
+          .replace(/ Of /g, " of ")
+      : place;
+  return (district ? labels.officeIn : labels.officeOf)
+    .replace("{title}", title)
+    .replace(
+      "{place}",
+      said.replace(new RegExp(`^(${labels.governmentLeads}) of `), ""),
+    );
+}
+
 export function raceGroups(races, entryOf, dayWords, labels) {
   const days = [...new Set(races.map((race) => race.electionDate))].sort();
   const entries = (day) =>
@@ -146,7 +171,7 @@ export function findRacePage({
     el(
       "header",
       { className: "race-heading" },
-      text("h3", race.title),
+      text("h3", officeHeading(race, labels)),
       text(
         "span",
         [
@@ -214,7 +239,8 @@ export function findRacePage({
     if (check.rule === "residency")
       add(labels.home, check.required, check.actual);
   }
-  if (race.signaturesAsked > 0) add(labels.signatures, race.signaturesAsked);
+  if (race.signaturesAsked > 0)
+    add(labels.signatures, race.signaturesAsked.toLocaleString("en-US"));
   add(
     labels.filing,
     [race.filingOpens, race.filingDeadline]
@@ -228,7 +254,10 @@ export function findRacePage({
   if (race.annualPayMinor != null)
     add(
       labels.pay,
-      labels.perYear.replace("{amount}", moneyWords(race.annualPayMinor)),
+      labels.perYear.replace(
+        "{amount}",
+        moneyWords(race.annualPayMinor, { rounded: true }),
+      ),
     );
   const actions = el(
     "div",
