@@ -15,18 +15,45 @@ const seed = process.env.GOLDEN_PATH_SEED ?? drawn.seed;
 const key = process.env.GOLDEN_PATH_PLACE_KEY ?? drawn.key;
 
 describe(`business names: ${key} (seed ${seed})`, () => {
-  it("a new business takes the first of its kind's styles not already in town", () => {
-    const context = {
-      town: "Riverton",
-      state: "Ohio",
-      family: "Okafor",
-      county: "Lake County",
-    };
-    const [first, second] = businessNameStyles("restaurant").map((style) =>
-      fillBusinessName(style, context),
+  const context = {
+    town: "Riverton",
+    state: "Ohio",
+    family: "Okafor",
+    first: "Ada",
+    county: "Lake County",
+  };
+  const filled = (kind: string) =>
+    businessNameStyles(kind).map((style) => fillBusinessName(style, context));
+  const last = (name: string) => name.split(" ").at(-1)!;
+
+  it("each business takes its own style, the same one every time", () => {
+    const picks = Array.from({ length: 30 }, (_, i) =>
+      businessName("restaurant", context, new Set(), `business-${i}`),
     );
-    expect(businessName("restaurant", context, new Set())).toBe(first);
-    expect(businessName("restaurant", context, new Set([first!]))).toBe(second);
+    expect(picks).toEqual(
+      picks.map((_, i) =>
+        businessName("restaurant", context, new Set(), `business-${i}`),
+      ),
+    );
+    expect(new Set(picks).size).toBeGreaterThan(1);
+  });
+
+  it("a town uses every ending once before it repeats one, and every name once before a name", () => {
+    for (const kind of Object.keys(names.kinds)) {
+      const all = new Set(filled(kind));
+      const endings = new Set([...all].map(last)).size;
+      const taken = new Set<string>();
+      const opened: string[] = [];
+      for (let i = 0; i < all.size; i++) {
+        const name = businessName(kind, context, taken, `${kind}-${i}`)!;
+        opened.push(name);
+        taken.add(name);
+      }
+      expect(new Set(opened).size, kind).toBe(all.size);
+      expect(new Set(opened.slice(0, endings).map(last)).size, kind).toBe(
+        endings,
+      );
+    }
     // No style carries the raw kind id or a phrase Americans don't use.
     for (const styles of Object.values(names.kinds))
       for (const style of styles)
@@ -47,7 +74,7 @@ describe(`business names: ${key} (seed ${seed})`, () => {
       expect(row.name).not.toMatch(/\{\w+\}/);
     }
     // The place's own names are what a style fills in.
-    const context = businessNameContext(employers[0]!.placeId, "Okafor");
+    const context = businessNameContext(employers[0]!.placeId, "Okafor", "Ada");
     expect(context.town.length).toBeGreaterThan(0);
     expect(context.county.length).toBeGreaterThan(0);
   }, 600_000);

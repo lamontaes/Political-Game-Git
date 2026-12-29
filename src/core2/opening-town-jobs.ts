@@ -489,8 +489,9 @@ function writeTownEmployer(
     institution?.name ??
     businessName(
       workplace.key,
-      businessNameContext(town, founder.familyName),
+      businessNameContext(town, founder.familyName, founder.givenName),
       taken,
+      id,
     ) ??
     founder.familyName;
   createOrganization(draft, {

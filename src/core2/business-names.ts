@@ -1,10 +1,11 @@
 /**
- * Business names (owner, Oct 14): each kind of employer's name styles, in
- * order, from data: a local family's, the town's or the county's name with
+ * Business names (owner, Oct 14): each kind of employer's name styles, from
+ * data: a local family's, the town's or the county's name with
  * the words Americans use on that kind of door. No real brands; a business
  * with other locations carries its first location's name, so chains grow
  * from local names. Read-only and pure.
  */
+import { stableHash } from "./kernel/ids";
 import { governmentProperName } from "./government-proper-name";
 import names from "./data/business/names.json" with { type: "json" };
 import { corePlaceByJurisdictionId } from "./place-lookup";
@@ -15,6 +16,8 @@ export interface BusinessNameContext {
   readonly state: string;
   /** The founder's family, or a family of the town's. */
   readonly family: string;
+  /** The founder's first name. */
+  readonly first: string;
   /** The county's name, such as "Humphreys County". */
   readonly county: string;
 }
@@ -32,25 +35,44 @@ export function fillBusinessName(
   context: BusinessNameContext,
 ): string {
   return style
+    .replaceAll("{first}", context.first)
     .replaceAll("{family}", context.family)
     .replaceAll("{town}", context.town)
     .replaceAll("{county}", context.county)
     .replaceAll("{state}", context.state);
 }
 
+/** The last word of a name, the one a street is full of when names repeat. */
+const ending = (name: string) =>
+  name.slice(name.lastIndexOf(" ") + 1).toLowerCase();
+
 /**
- * A new business's name: the first of its kind's styles that no business in
- * town already carries, in the styles' order; the usual style when all are
- * taken.
+ * A new business's name. Each business tries its kind's styles in its own
+ * order, fixed by its id, so one world always gives the same names. Of the
+ * names no business in town carries, it takes the one whose last word the
+ * town has used least; when every style's name is taken, its first choice.
  */
+// stopgapId: SG-CORE-business-names-temporary
 export function businessName(
   kind: string,
   context: BusinessNameContext,
   taken: ReadonlySet<string>,
+  businessId: string,
 ): string | undefined {
-  const styles = businessNameStyles(kind);
-  const filled = styles.map((style) => fillBusinessName(style, context));
-  return filled.find((name) => !taken.has(name)) ?? filled[0];
+  const rank = (style: string) =>
+    stableHash(`business-name:${businessId}:${style}`);
+  const inOwnOrder = [...businessNameStyles(kind)]
+    .sort((a, b) => rank(a).localeCompare(rank(b)))
+    .map((style) => fillBusinessName(style, context));
+  const uses = new Map<string, number>();
+  for (const name of taken)
+    uses.set(ending(name), (uses.get(ending(name)) ?? 0) + 1);
+  const used = (name: string) => uses.get(ending(name)) ?? 0;
+  return (
+    inOwnOrder
+      .filter((name) => !taken.has(name))
+      .sort((a, b) => used(a) - used(b))[0] ?? inOwnOrder[0]
+  );
 }
 
 /**
@@ -70,6 +92,7 @@ export function countyDisplayName(
 export function businessNameContext(
   placeId: string,
   family: string,
+  first: string,
 ): BusinessNameContext {
   const place = corePlaceByJurisdictionId(placeId as never);
   const [town = family, state = ""] = (place?.displayName ?? "")
@@ -82,6 +105,7 @@ export function businessNameContext(
     town,
     state,
     family,
+    first,
     county: unit ? countyDisplayName(unit.name, unit.id) : town,
   };
 }
