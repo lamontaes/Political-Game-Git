@@ -490,6 +490,8 @@ let hereClick;
  */
 function drawHere(scene, onClick) {
   here = { people: scene?.people ?? [], more: scene?.more ?? 0 };
+  const strangers = scene?.moneyRoom?.strangers ?? {};
+  const known = (person) => !strangers[person.personId] && openCard(person);
   hereClick = onClick;
   $("here").replaceChildren(
     ...(here.people.length
@@ -501,12 +503,12 @@ function drawHere(scene, onClick) {
             onClick: onClick
               ? (person) =>
                   !$("talk").hidden
-                    ? openCard(person)
+                    ? known(person)
                     : person.door
                       ? openDoor(person)
                       : hereClick?.(person)
               : undefined,
-            onCard: openCard,
+            onCard: known,
           }),
         ]
       : []),
@@ -515,8 +517,13 @@ function drawHere(scene, onClick) {
     labels: controls.moneyRoom,
     when: $("card-clock").innerText,
     money: moneyWords,
-    ask: (meetingId) =>
-      post(`/api/campaign/ask-room?${new URLSearchParams({ meetingId })}`),
+    people: here.people,
+    move: async (name, meetingId) => {
+      await post(
+        `/api/campaign/party/${name}?${new URLSearchParams({ meetingId })}`,
+      );
+      await renderScene();
+    },
   });
   drawTalkStrip();
 }

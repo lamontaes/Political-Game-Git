@@ -11491,11 +11491,47 @@ body.less-motion *::after {
   position: absolute;
   right: var(--gutter);
   bottom: var(--gutter);
+  display: flex;
+  gap: 10px;
   padding: 12px 18px;
 }
-#game:has(#talk:not([hidden])) .money-room-acts,
-#game.sheet-open .money-room-acts,
-#game:has(#front:not([hidden])) .money-room-acts {
+.money-room-host,
+.money-room-stranger {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 26px;
+  font: 600 var(--t-ui)/1.4 var(--ui);
+  color: var(--cream);
+}
+.money-room-host {
+  bottom: calc(var(--gutter) + 90px);
+  left: 50%;
+  translate: -50%;
+}
+.money-room-stranger {
+  top: 210px;
+  right: var(--gutter);
+  width: 320px;
+}
+.money-room-stranger button {
+  align-self: flex-end;
+}
+.money-room-host .mxbust,
+.money-room-stranger .mxbust {
+  height: min(230px, 26vh);
+}
+.money-room-elsewhere {
+  display: block;
+  padding: 4px 12px;
+  font: 700 var(--t-ui) var(--ui);
+  color: var(--cream);
+  text-align: right;
+}
+#game:has(:is(#talk, #front):not([hidden]))
+  :is(.money-room-acts, .money-room-host, .money-room-stranger),
+#game.sheet-open :is(.money-room-acts, .money-room-host, .money-room-stranger) {
   display: none;
 }
 /* A talk has its own card up there, and an open page covers the room. */
@@ -11762,4 +11798,8 @@ body.less-motion *::after {
   flex: none;
   margin: 0;
   padding: 0;
+}
+/* A standing notice waits while the evening's title has that corner. */
+#game:has(.money-room-title) #filing-note {
+  visibility: hidden;
 }

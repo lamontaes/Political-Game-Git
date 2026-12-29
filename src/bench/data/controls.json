@@ -1609,8 +1609,31 @@
   },
   "moneyRoom": {
     "title": "Asking for money at {host}’s",
+    "kitchen": "{host}’s kitchen",
+    "elsewhere": "In the living room",
+    "goIn": "Go into the living room",
     "ask": "Ask the room for money",
-    "raised": "Raised {money}"
+    "leave": "Leave conversation",
+    "back": "Back to {host}’s",
+    "raised": "Raised {money}",
+    "someone": "Someone you haven’t met",
+    "close": "Close",
+    "noName": {
+      "she": "I don’t know her name",
+      "he": "I don’t know his name",
+      "they": "I don’t know their name"
+    },
+    "notMet": "We haven’t met",
+    "why": {
+      "she": "Why she’s here",
+      "he": "Why he’s here",
+      "they": "Why they’re here"
+    },
+    "asked": {
+      "she": "{host} asked her to come",
+      "he": "{host} asked him to come",
+      "they": "{host} asked them to come"
+    }
   },
   "here": {
     "more": "and {count} more"

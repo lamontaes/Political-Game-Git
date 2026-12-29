@@ -924,6 +924,46 @@ export interface CampaignOuting {
   readonly date: string;
 }
 
+/** Whether the player may be told who someone is: family, or someone they have met. */
+function knows(core: CoreState, personId: string, otherId: string): boolean {
+  const viewer = core.people.get(personId)!;
+  return (
+    viewer.knownIds.has(otherId as PersonId) ||
+    viewer.familyIds.has(otherId as PersonId)
+  );
+}
+
+/** "she", "he" or "they" for someone the player has only seen. */
+function pronounOf(core: CoreState, otherId: string): "she" | "he" | "they" {
+  const looks = core.people.get(otherId)?.looks;
+  return looks?.pronouns === "she/her" || looks?.gender === "female"
+    ? "she"
+    : looks?.pronouns === "he/him" || looks?.gender === "male"
+      ? "he"
+      : "they";
+}
+
+/**
+ * The way back to a donor meeting the player left today and has not asked
+ * yet, for whatever room they are standing in now.
+ */
+export function partyLeft(core: CoreState, personId: string) {
+  const meeting = donorMeetingToday(coreAPI(core), personId);
+  if (!meeting || meeting.step === "asked") return undefined;
+  return {
+    back: meeting.id,
+    hostName: core.people.get(meeting.hostId)!.givenName,
+  };
+}
+
+/** The meeting a return to the party goes back to, as the outing it was. */
+export function partyOuting(core: CoreState, personId: string) {
+  const meeting = donorMeetingToday(coreAPI(core), personId);
+  return meeting
+    ? { kind: "donor-meeting" as const, met: meeting.presentIds }
+    : undefined;
+}
+
 /**
  * Doors and calls where they happen: the street the first household that answered
  * lives on (by its kind of dwelling) or the phone bank, the candidate up front;
@@ -940,9 +980,12 @@ export function outingScene(
   const dwelling = (first && dwellingKind(coreAPI(core), first)) || "house";
   const party = kind === "donor-meeting" && !!met[0];
   const minute = startMinute ?? playerNowV1(core, personId).minuteOfDay;
-  // Use the host’s living room regardless of when guests arrive (homeRoomByHour).
+  const meeting = party ? donorMeetingToday(coreAPI(core), personId) : null;
+  const kitchen = meeting?.step === "kitchen";
+  // The host's kitchen first, then their living room, whenever the guests
+  // arrive (homeRoomByHour names the hour each room is shown at).
   const place = party
-    ? homeOf(core, met[0]!, 20 * 60)
+    ? homeOf(core, met[0]!, (kitchen ? 17 : 20) * 60)
     : kind === "canvass"
       ? doorPlaceFor(dwelling)
       : OUTING_PLACES[OUTINGS[kind] ?? "calls"]!;
@@ -971,39 +1014,57 @@ export function outingScene(
                 core.people.get(met[0]!)?.alive
               ? drawing("Walkup-Landing")
               : backdropFor(core, place, minute, party ? met[0] : undefined);
-  const meeting = party ? donorMeetingToday(coreAPI(core), met[0]!) : null;
+  const room = peopleHere(
+    core,
+    backdrop.file,
+    ids.map((id) => {
+      const row = core.people.get(id)!;
+      const unmet = meeting && !knows(core, personId, id);
+      return {
+        id,
+        name: unmet
+          ? controls.moneyRoom.someone
+          : `${row.givenName} ${row.familyName}`,
+        // A stranger's strip line says nothing about them.
+        ...(unmet ? { role: "" } : {}),
+        reason:
+          id === personId
+            ? ("you" as const)
+            : speaking.has(id)
+              ? ("moment" as const)
+              : ("reached" as const),
+      };
+    }),
+  );
+  if (!meeting) return { place, backdrop, ...room };
+  const hostId = meeting.hostId;
   return {
     place,
     backdrop,
-    // Whose house the evening is at (the page's title names them), and the
-    // meeting whose room is still to be asked.
-    ...(party
-      ? {
-          moneyRoom: {
-            hostName: core.people.get(met[0]!)!.givenName,
-            ...(meeting && meeting.step !== "asked"
-              ? { meetingId: meeting.id }
-              : {}),
-          },
-        }
-      : {}),
-    ...peopleHere(
-      core,
-      backdrop.file,
-      ids.map((id) => {
-        const row = core.people.get(id)!;
-        return {
-          id,
-          name: `${row.givenName} ${row.familyName}`,
-          reason:
-            id === personId
-              ? ("you" as const)
-              : speaking.has(id)
-                ? ("moment" as const)
-                : ("reached" as const),
-        };
-      }),
-    ),
+    ...room,
+    // In the kitchen the host is with the player; the rest are through the door.
+    people: kitchen
+      ? room.people.filter((person) => person.personId !== hostId)
+      : room.people,
+    moneyRoom: {
+      meetingId: meeting.id,
+      step: meeting.step,
+      hostName: core.people.get(hostId)!.givenName,
+      host: kitchen
+        ? room.people.find((person) => person.personId === hostId)
+        : undefined,
+      strangers: Object.fromEntries(
+        room.people
+          .filter((person) => !knows(core, personId, person.personId))
+          .map((person) => [person.personId, pronounOf(core, person.personId)]),
+      ),
+      gifts: meeting.gifts?.map((gift) => ({
+        name: knows(core, personId, gift.personId)
+          ? fullName(core.people.get(gift.personId)!)
+          : controls.moneyRoom.someone,
+        givenMinor: gift.givenMinor,
+      })),
+    },
   };
 }
 
