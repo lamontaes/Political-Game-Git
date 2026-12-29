@@ -1670,7 +1670,9 @@
     "whoWrote": "Who wrote it",
     "adoptedBy": "Adopted by",
     "fiscalYear": "Fiscal year",
-    "asked": "Asked",
+    "asked": "Requested",
+    "total": "Total",
+    "andMore": "{names} and more",
     "myChange": "My change"
   },
   "saves": {

@@ -5,23 +5,13 @@ import { tabBar } from "./tab.mjs";
 import { typedRow } from "./strips.mjs";
 import { dateWords, moneyWords } from "../../english/plain-words.mjs";
 import { budgetDepartments, renderOtherPrograms } from "./budget-programs.mjs";
+import { budgetMoney } from "./budget-money.mjs";
 
-const wholeDollars = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "USD",
-  maximumFractionDigits: 0,
-  minimumFractionDigits: 0,
-});
-const money = (minor) => wholeDollars.format(minor / 100);
 const label = (tag, text) => el(tag, { textContent: text });
-function amount(tag, minor, largeGovernment = false) {
-  const exact = moneyWords(minor);
+function amount(tag, minor, level) {
   return el(tag, {
-    textContent:
-      largeGovernment && Math.abs(minor) >= 1e8
-        ? moneyWords(minor, { rounded: true })
-        : money(minor),
-    title: exact,
+    textContent: budgetMoney(minor, level),
+    title: moneyWords(minor),
   });
 }
 const pane = (kind, ...children) =>
@@ -52,7 +42,7 @@ function illustrate(node, line) {
     );
   return node;
 }
-function choice(row, selected, open, largeGovernment) {
+function choice(row, selected, open, level) {
   const button = makeButton({
     className: "budget-choice bsdept" + (selected ? " sel" : ""),
   });
@@ -60,7 +50,7 @@ function choice(row, selected, open, largeGovernment) {
   button.setAttribute("aria-pressed", String(selected));
   if (row.headRecord?.face)
     button.append(face(row.headRecord.face, { shape: "bust-small" }));
-  button.append(label("b", row.name), amount("em", row.minor, largeGovernment));
+  button.append(label("b", row.name), amount("em", row.minor, level));
   const sub =
     [row.head, row.headRecord?.title].filter(Boolean).join(", ") ||
     row.subtitle;
@@ -68,7 +58,7 @@ function choice(row, selected, open, largeGovernment) {
   button.onclick = () => open(row.line);
   return illustrate(button, row.line);
 }
-function movement(row, controls) {
+function movement(row, controls, level) {
   if (row.changeMinor == null) return null;
   if (row.changeMinor === 0) return controls.bill.unchanged;
   const template =
@@ -81,25 +71,35 @@ function movement(row, controls) {
           maximumFractionDigits: 1,
         }).format(Math.abs(row.changePct) / 100);
   return template
-    .replace("{amount}", money(Math.abs(row.changeMinor)))
+    .replace("{amount}", budgetMoney(Math.abs(row.changeMinor), level))
     .replace(" ({pct})", percent ? ` (${percent})` : "");
 }
 function selectedProgram(gov, row, side, controls, setPriority) {
   const head = row.headRecord;
+  const money = (minor) => budgetMoney(minor, gov.level);
   const hero = pane("hero");
   if (head?.face) hero.append(face(head.face, { shape: "bust-small" }));
   const facts = pane(
     "hero-facts",
     label("h3", row.name),
-    amount("strong", row.minor, ["state", "federal"].includes(gov.level)),
+    amount("strong", row.minor, gov.level),
   );
-  const delta = movement(row, controls);
+  const delta = movement(row, controls, gov.level);
   if (delta)
     facts.append(label("small", controls.bill.sinceLastYear + " · " + delta));
   hero.append(facts);
   illustrate(hero, row.line);
   const ledger = pane("entries");
   const prior = gov.prior?.[side]?.find((item) => item.line === row.line);
+  if (side === "revenue" && row.line === "chargesAndFees") {
+    for (const fee of gov.serviceFees)
+      ledger.append(typedRow(fee.name, money(fee.yearlyMinor)));
+  }
+  ledger.append(typedRow(controls.budgetStrips.total, money(row.minor)));
+  if (row.askedMinor != null)
+    ledger.append(typedRow(controls.budgetStrips.asked, money(row.askedMinor)));
+  if (prior)
+    ledger.append(typedRow(controls.bill.lastYear, money(prior.minor)));
   if (side === "spending") {
     const entries = gov.transactionsByLine?.[row.line] ?? [];
     if (entries.length) {
@@ -119,15 +119,6 @@ function selectedProgram(gov, row, side, controls, setPriority) {
       ledger.append(payments);
     }
   }
-  if (side === "revenue" && row.line === "chargesAndFees") {
-    for (const fee of gov.serviceFees)
-      ledger.append(typedRow(fee.name, money(fee.yearlyMinor)));
-  }
-  ledger.append(typedRow(controls.politics[side], money(row.minor)));
-  if (row.askedMinor != null)
-    ledger.append(typedRow(controls.budgetStrips.asked, money(row.askedMinor)));
-  if (prior)
-    ledger.append(typedRow(controls.bill.lastYear, money(prior.minor)));
   if (gov.youAreExecutive && side === "spending") {
     const change = gov.priorities?.changes?.[row.line] ?? 0;
     const signed =
@@ -161,14 +152,21 @@ function selectedProgram(gov, row, side, controls, setPriority) {
     }
   }
   if (head)
+    // The place for the signature, which is drawn as its own part.
     ledger.append(
-      el("footer", {}, label("b", head.name), label("small", head.title)),
+      el(
+        "footer",
+        { className: "budget-signature" },
+        label("b", head.name),
+        label("small", head.title),
+      ),
     );
   return pane("selected", hero, ledger);
 }
 function summary(gov, controls, showLeader) {
   const { latest, prior, executive, books } = gov;
   const words = controls.budgetStrips;
+  const money = (minor) => budgetMoney(minor, gov.level);
   const totals = pane(
     "totals",
     label("h3", gov.name),
@@ -189,9 +187,7 @@ function summary(gov, controls, showLeader) {
       figure.append(
         label("small", controls.bill.lastYear + " " + money(prior[key])),
       );
-    figure.append(
-      amount("strong", latest[key], ["state", "federal"].includes(gov.level)),
-    );
+    figure.append(amount("strong", latest[key], gov.level));
     totals.append(figure);
   }
   if (books) totals.append(typedRow(words.savings, money(books.cashMinor)));
@@ -288,7 +284,7 @@ export function budgetOverview({
           (row.programs &&
             gov.departmentGroups.remaining.includes(opened?.line)),
         openLine,
-        ["state", "federal"].includes(gov.level),
+        gov.level,
       ),
     ),
   );
