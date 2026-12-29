@@ -7888,6 +7888,13 @@ body.color-blind .meeting-member.vote-abstain {
   color: #f1cf87;
   border-bottom: 2px solid #b08c4e;
 }
+/* The percent, the years and the first day sit side by side on the paper. */
+.draft-card .draft-rise:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+}
 .draft-card .writing-author {
   margin-left: auto;
   text-align: center;
@@ -7897,6 +7904,7 @@ body.color-blind .meeting-member.vote-abstain {
 .draft-card .writing-actions {
   display: flex;
   justify-content: flex-start;
+  align-items: flex-end;
   gap: 10px;
   grid-area: 4/1/5/-1;
 }
@@ -10404,6 +10412,12 @@ body.less-motion *::after {
 }
 .bill-start-side.no-requests {
   grid-template-rows: 216px minmax(0, 1fr);
+}
+/* With nobody asking, the sponsored bills end under their last row. */
+.bill-start-side.no-requests .bill-start-sponsored {
+  align-self: start;
+  max-height: 100%;
+  overflow-y: auto;
 }
 .bill-start-card {
   padding: 14px 16px;

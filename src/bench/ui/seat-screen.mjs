@@ -23,7 +23,15 @@ const itemKey = (item) =>
       ? `question:${item.question}`
       : `line:${item.line}`;
 
+// A state's say over its towns' own rule on a question reads as that, not as its record name.
+const LOCAL_SAY = "local-power:";
+
 function measureName(ctx, item) {
+  if (item.series?.startsWith(LOCAL_SAY))
+    return (ctx.controls.billStart?.localSay ?? "").replace(
+      "{name}",
+      ctx.policyLabel(item.series.slice(LOCAL_SAY.length)).toLowerCase(),
+    );
   return item.series
     ? ctx.policyLabel(item.series)
     : item.question
@@ -32,6 +40,11 @@ function measureName(ctx, item) {
 }
 
 function measureToday(ctx, item) {
+  // Towns may make their own rule unless the state's law says they may not.
+  if (item.series?.startsWith(LOCAL_SAY))
+    return ctx.controls.billStart?.[
+      item.today?.value === 0 ? "notAllowed" : "allowed"
+    ];
   return item.charge
     ? ctx.feeToday(item.charge)
     : item.today?.value == null
@@ -311,7 +324,7 @@ export async function seatBillStart(
     onBody,
     groups,
     jurisdiction: body.government || body.title,
-    seatsCount: body.members?.length ?? 0,
+    seatsCount: body.seats ?? body.members?.length ?? 0,
     cloture: body.cloture ?? 0,
     bills: v.bills ?? [],
     requests: v.requests ?? [],

@@ -127,9 +127,12 @@ export function bodiesOf(core: CoreState, personId: string) {
     const presides = office.presidesOverBody === true;
     return officesInJurisdiction(api, office.jurisdiction).flatMap(
       (chamber) => {
-        // Only the government's own body: a state's U.S. senators share its jurisdiction.
+        // Only the government's own lawmaking body: a state's U.S. senators share its
+        // jurisdiction, and a three-seat commission passes no bills.
         const body =
-          chamber.seats >= 2 && chamber.level === office.level
+          chamber.seats >= 2 &&
+          chamber.level === office.level &&
+          bodyRow(chamber.kind)
             ? bodyOf(api, chamber.id)
             : undefined;
         if (!body || sitting.has(chamber.id)) return [];
@@ -140,6 +143,7 @@ export function bodiesOf(core: CoreState, personId: string) {
             title: body.bodyName ?? body.governmentName,
             level: chamber.level,
             kind: chamber.kind,
+            seats: chamber.seats,
             // Sent through a member, never in the executive's own name, unless the executive
             // presides over this body and puts the bill before it as its chair.
             ...(presides ? { presides: true } : { byRequest: true }),
@@ -175,6 +179,7 @@ function seatedBody(core: CoreState, officeId: string, personId: string) {
       title: office.title,
       level: office.level,
       kind: office.kind,
+      seats: office.seats,
       members: members.map((row) => ({
         key: memberKey(row),
         name: personName(core, memberKey(row)),
