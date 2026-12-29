@@ -10,6 +10,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
+import controls from "../../../src/bench/data/controls.json" with { type: "json" };
 import { knownCard } from "../../../src/bench/card";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
@@ -63,12 +64,15 @@ describe.each(CASES)("a past race's loser in $name (seed $seed)", (pinned) => {
     const line = card.history.find((entry) => entry.records.includes(first.id));
     expect(
       line,
-      `${where}: ${first.personIds[0]}'s card does not tell ${first.id} (${card.history.map((entry) => entry.text).join(" | ")})`,
+      `${where}: ${first.personIds[0]}'s card does not tell ${first.id} (${card.history.map((entry) => `${entry.label}: ${entry.value}`).join(" | ")})`,
     ).toBeDefined();
-    expect(line!.kind, `${where}: ${line!.text}`).toBe("office");
-    expect(line!.date.slice(0, 4), `${where}: ${line!.text}`).toBe(
-      first.date.slice(0, 4),
+    expect(line!.kind, `${where}: ${line!.label}: ${line!.value}`).toBe(
+      "office",
     );
-    expect(line!.text, `${where}`).toMatch(/lost the race for/);
+    expect(
+      line!.date.slice(0, 4),
+      `${where}: ${line!.label}: ${line!.value}`,
+    ).toBe(first.date.slice(0, 4));
+    expect(line!.label, where).toBe(controls.lifeEvents["office.lost"]);
   }, 120_000);
 });

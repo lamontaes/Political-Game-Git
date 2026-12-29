@@ -95,7 +95,7 @@ it("an adult who came to town after school has an employer named where they came
     expect(employer, `${where}: ${person.id} employer named`).toBeTruthy();
     const card = () =>
       knownCard(core, core.playerId!, person.id).history.map(
-        (line) => `${line.kind}: ${line.text}`,
+        (line) => `${line.kind}: ${line.label}: ${line.value}`,
       );
     const first = card();
     expect(
@@ -112,7 +112,7 @@ it("an adult who came to town after school has an employer named where they came
     restoreWorld(loaded, JSON.parse(JSON.stringify(snapshotWorld(core))));
     expect(
       knownCard(loaded, loaded.playerId!, person.id as PersonId).history.map(
-        (line) => `${line.kind}: ${line.text}`,
+        (line) => `${line.kind}: ${line.label}: ${line.value}`,
       ),
       `${where}: after a reload`,
     ).toEqual(first);

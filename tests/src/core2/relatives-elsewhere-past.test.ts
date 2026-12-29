@@ -110,7 +110,7 @@ describe.each(CASES)("a relative elsewhere has a past ($label)", (row) => {
         `${label}: the card tells no work (${keys.join(", ")})`,
       ).toBe(true);
       console.log(
-        `relatives-elsewhere: ${label}:\n${card.history.map((line) => `  [${line.kind}] ${line.text}`).join("\n")}`,
+        `relatives-elsewhere: ${label}:\n${card.history.map((line) => `  [${line.kind}] ${line.label}: ${line.value}`).join("\n")}`,
       );
     }
     // The same world built again, opened in the other order, one twice: the same rows.

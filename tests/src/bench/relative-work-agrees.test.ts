@@ -24,6 +24,10 @@ setBookkeeping(false);
 
 const base = process.env.RELATIVE_WORK_SEED ?? randomBytes(8).toString("hex");
 
+/** The card's summary rows, each as its label and value. */
+const told = (card: ReturnType<typeof knownCard>) =>
+  card.summary.map((row) => `${row.label}: ${row.value}`);
+
 describe.each(["a", "b"])("a relative's work and office (case %s)", (draw) => {
   it("is told the same on the card and on Travel", () => {
     const passed: string[] = [];
@@ -54,7 +58,7 @@ describe.each(["a", "b"])("a relative's work and office (case %s)", (draw) => {
         const office = work.offices[0]!;
         // The card names the office.
         expect(
-          card.summary.join(" "),
+          told(card).join(" "),
           `${where}: ${id}'s card does not name ${office.title} (${office.termId})`,
         ).toMatch(/office|commission|council|board|since|serv/i);
         if (work.job) {
@@ -64,17 +68,17 @@ describe.each(["a", "b"])("a relative's work and office (case %s)", (draw) => {
           // Both on the card: the office line and the job line.
           expect(
             card.summary.length,
-            `${where}: ${id} ${card.summary.join(" | ")}`,
+            `${where}: ${id} ${told(card).join(" | ")}`,
           ).toBeGreaterThanOrEqual(2);
           expect(
-            card.summary.some((text) =>
+            told(card).some((text) =>
               employer
                 ? text
                     .toLowerCase()
                     .includes(employer.toLowerCase().split(" ")[0]!)
                 : false,
             ),
-            `${where}: ${id}'s card does not name ${employer} beside the office: ${card.summary.join(" | ")}`,
+            `${where}: ${id}'s card does not name ${employer} beside the office: ${told(card).join(" | ")}`,
           ).toBe(true);
           // Travel lists the job's employer as a family workplace, where it is pictured.
           const listed = townPlaces(core, player).find(
@@ -87,7 +91,7 @@ describe.each(["a", "b"])("a relative's work and office (case %s)", (draw) => {
             ).toBe(true);
         }
         said.push(
-          `${id}: card "${card.summary.join(" | ")}"; office ${office.termId}${work.job ? `; job ${work.job.id}` : ""}`,
+          `${id}: card "${told(card).join(" | ")}"; office ${office.termId}${work.job ? `; job ${work.job.id}` : ""}`,
         );
       }
       appendFileSync(

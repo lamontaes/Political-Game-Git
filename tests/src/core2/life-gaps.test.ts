@@ -141,11 +141,11 @@ describe(`the life record's gaps in ${where}`, () => {
           `${where}: the card of loser ${person} holds the race's record`,
         ).toBeTruthy();
         expect(
-          line!.text.toLowerCase(),
+          `${line!.label}: ${line!.value}`.toLowerCase(),
           `${where}: the card of loser ${person} names the office of ${contestId}`,
         ).toContain(String(lost!.facts?.office).toLowerCase());
         note(
-          `life-gaps 1: ${where}; ${person} lost ${contestId} on ${race.date} with ${lost!.facts?.votes ?? "?"} votes to ${lost!.facts?.winnerVotes ?? "?"}: "${line!.text}"; played ${guardDays()} days, ${Math.round((Date.now() - started) / 1000)} s`,
+          `life-gaps 1: ${where}; ${person} lost ${contestId} on ${race.date} with ${lost!.facts?.votes ?? "?"} votes to ${lost!.facts?.winnerVotes ?? "?"}: "${line!.label}: ${line!.value}"; played ${guardDays()} days, ${Math.round((Date.now() - started) / 1000)} s`,
         );
       }
     }
@@ -196,10 +196,10 @@ describe(`the life record's gaps in ${where}`, () => {
         );
         const name = core.organizations.get(hire.organizationId)!.name;
         if (line) {
-          expect(line.text, where).toContain(name);
+          expect(line.value, where).toContain(name);
           shown += 1;
           note(
-            `life-gaps 3: ${where}; ${hire.personId} hired ${hire.date}: "${line.text}"`,
+            `life-gaps 3: ${where}; ${hire.personId} hired ${hire.date}: "${line.label}: ${line.value}"`,
           );
         }
       }
@@ -311,7 +311,7 @@ describe(`the life record's gaps in ${where}`, () => {
     const withRecord = away.filter((person) => named.has(person.id));
     for (const person of withRecord.slice(0, 3))
       note(
-        `life-gaps 5 card: ${where}; ${person.id}: ${JSON.stringify(knownCard(core, core.playerId!, person.id).history.map((row) => row.text))}`,
+        `life-gaps 5 card: ${where}; ${person.id}: ${JSON.stringify(knownCard(core, core.playerId!, person.id).history.map((row) => `${row.label}: ${row.value}`))}`,
       );
     for (const person of withRecord.slice(0, 3))
       note(

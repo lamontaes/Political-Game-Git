@@ -292,11 +292,11 @@ describe(`the whole past in ${where}`, () => {
       ),
     );
     expect(
-      missing.map((line) => `${line.recordId}: ${line.text}`),
+      missing.map((line) => `${line.recordId}: ${line.label}: ${line.value}`),
       where,
     ).toEqual([]);
     console.log(
-      `whole-past 8: ${where}; ${person.id}:\n${lines.map((l) => `  ${l.text}`).join("\n")}`,
+      `whole-past 8: ${where}; ${person.id}:\n${lines.map((l) => `  ${l.label}: ${l.value}`).join("\n")}`,
     );
   }, 600_000);
 
@@ -386,7 +386,7 @@ describe(`the card story reads well (${where})`, () => {
     for (const person of picks) {
       const card = knownCard(core, core.playerId!, person.id);
       console.log(
-        `whole-past 12: ${where}; ${person.id} born ${person.birthDate}:\n${card.history.map((l) => `  [${l.kind}] ${l.text}`).join("\n")}`,
+        `whole-past 12: ${where}; ${person.id} born ${person.birthDate}:\n${card.history.map((l) => `  [${l.kind}] ${l.label}: ${l.value}`).join("\n")}`,
       );
       expect(card.history.length, `${where}: ${person.id}`).toBeGreaterThan(0);
     }
@@ -453,7 +453,7 @@ describe("the named repro: Caño Martín Peña, Puerto Rico, seed 50fe2d1143af",
     const lines = told(person);
     const earlier = lifeOf(c, person.id).filter((e) => e.date < from);
     console.log(
-      `whole-past 9: ${label}; ${person.id} born ${person.birthDate}, ${earlier.length} events before ${from}:\n${lines.map((l) => `  ${l.text}`).join("\n")}`,
+      `whole-past 9: ${label}; ${person.id} born ${person.birthDate}, ${earlier.length} events before ${from}:\n${lines.map((l) => `  ${l.label}: ${l.value}`).join("\n")}`,
     );
     expect(earlier.length, `${label}: ${person.id}`).toBeGreaterThan(0);
     expect(
