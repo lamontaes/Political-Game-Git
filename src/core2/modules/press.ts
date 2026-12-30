@@ -702,6 +702,8 @@ const PRESS_MODULE: CoreModule & CountedNewsModule = {
        * is read by every engine that reads who follows what.
        */
       follows: { indexes: { byPerson: { fields: ["personId"] } } },
+      /** Who follows each outlet, as the press last settled it (settleAudiences). */
+      audiences: {},
       digs: {},
       tips: {},
       // Stories the press wrote about the year before day one.
@@ -1437,7 +1439,7 @@ export function openPress(core: CoreState): readonly OutletRow[] {
   const specs = planOutlets(core, api, chain, town);
   const opened = specs.map((spec) => openOutlet(core, api, chain, town, spec));
   settleOutletLeans(api, opened);
-  followCache.delete(api.state);
+  settleAudiences(api);
   pressStaffChanged(api);
   // Revenue: its readers' subscriptions and the town's businesses' ads, each
   // paid from the payer's own account. A national outlet's money is outside
@@ -1674,11 +1676,6 @@ export const habitScore = (p: Readonly<PersonState>, core: CoreState) => {
   return engaged + term;
 };
 
-const followCache = new WeakMap<
-  object,
-  { date: string; map: Map<string, readonly string[]> }
->();
-
 /**
  * Each adult's habit, worked out once and kept: a person's engagement and
  * traits do not change after they are built, and the audiences are rebuilt
@@ -1727,21 +1724,32 @@ function audienceOfKind(api: CoreAPI, kind: OutletKind): readonly string[] {
   return followers.map((row) => row.p.id);
 }
 
+/** Who follows an outlet, as the press last settled it. */
+type AudienceRow = {
+  /** The outlet's id. */
+  id: string;
+  followerIds: readonly string[];
+};
+
 /**
- * The adults in town who read, watch or listen to an outlet. A kind's
- * audience (`audienceOfKind`) each follows the outlet of that kind whose
- * lean is nearest their own (selective exposure: Stroud 2011).
+ * The adults in town who read, watch or listen to an outlet, as the press last
+ * settled them (`settleAudiences`). Reading them never changes them.
  */
 export function followersOf(api: CoreAPI, outletId: string): readonly string[] {
-  // Who follows what is settled once a week (the press's own cycle), or
-  // again when something changes it (an attack on an outlet).
-  const cached = followCache.get(api.state);
-  if (
-    cached &&
-    cached.date <= api.state.date &&
-    api.state.date < addDays(makeIsoDate(cached.date), 7)
-  )
-    return cached.map.get(outletId) ?? [];
+  const row = table(api, "audiences").get(outletId) as unknown as
+    AudienceRow | undefined;
+  if (row) return row.followerIds;
+  throw new Error(`No audience is settled for the outlet ${outletId}`);
+}
+
+/**
+ * Settle who follows what: when the press opens, when the player's household
+ * takes its outlets, at the start of each press week, and when a speech
+ * attacks an outlet. A kind's audience (`audienceOfKind`) each follows the
+ * outlet of that kind whose lean is nearest their own (selective exposure:
+ * Stroud 2011).
+ */
+function settleAudiences(api: CoreAPI): void {
   const map = new Map<string, readonly string[]>();
   const outlets = outletsHere(api);
   for (const kind of ALL_KINDS) {
@@ -1772,12 +1780,23 @@ export function followersOf(api: CoreAPI, outletId: string): readonly string[] {
   // What a person chose themselves stands over the audiences' shares.
   for (const raw of table(api, "follows").rows() as unknown as FollowRow[]) {
     const list = map.get(raw.outletId);
-    if (!list) continue;
+    if (!list || !api.state.people.get(raw.personId as EntityId)?.alive)
+      continue;
     const without = list.filter((p) => p !== raw.personId);
     map.set(raw.outletId, raw.follows ? [...without, raw.personId] : without);
   }
-  followCache.set(api.state, { date: api.state.date, map });
-  return map.get(outletId) ?? [];
+  for (const [id, followerIds] of map) putAudience(api, id, followerIds);
+}
+
+function putAudience(
+  api: CoreAPI,
+  outletId: string,
+  followerIds: readonly string[],
+): void {
+  table(api, "audiences").put({
+    id: outletId,
+    followerIds,
+  } as unknown as ModuleRow);
 }
 
 type FollowRow = {
@@ -1805,7 +1824,8 @@ export function setFollow(
     follows,
     since: api.state.date,
   } as unknown as ModuleRow);
-  followCache.delete(api.state);
+  const others = followersOf(api, outletId).filter((id) => id !== personId);
+  putAudience(api, outletId, follows ? [...others, personId] : others);
 }
 
 /**
@@ -1837,6 +1857,7 @@ export function openHouseholdOutlets(api: CoreAPI, householdId: string): void {
         setFollow(api, id, nearest.id, true);
     }
   }
+  settleAudiences(api);
 }
 
 /**
@@ -4958,6 +4979,7 @@ function pressIssue(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
 function pressWeek(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
   if (work.kind !== "press-week") return;
   scheduleWeek(api, api.state.date);
+  settleAudiences(api);
   refreshPressStaff(api);
   // Revenue: each month's yearly rate.
   reviewOutletRevenue(
@@ -5686,7 +5708,7 @@ export function attackOutlet(
     id,
     input.audienceIds,
   );
-  followCache.delete(api.state);
+  settleAudiences(api);
   return id;
 }
 
