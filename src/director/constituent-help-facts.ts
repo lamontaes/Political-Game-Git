@@ -54,19 +54,28 @@ export function lastLayoff(
   );
 }
 
+/** The fact each problem a case is opened for sets, one for every problem the cases engine knows. */
+const PROBLEM_FACT: Readonly<Record<CaseRow["problem"], string>> = {
+  "paid-under-minimum-wage": "problem-wage",
+  "rent-notice": "problem-rent",
+  "looking-for-work": "problem-work",
+  "family-in-custody": "problem-custody",
+};
+
 /**
  * What the constituent's case on the office's books says (constituent-cases.ts
  * CaseRow), for the moves of the case-help set (data/english/scene-move-sets.json):
  *
- * - `problem-work` / `problem-wage` / `problem-rent`: the problem the case
- *   was opened for;
+ * - `problem-work` / `problem-wage` / `problem-rent` / `problem-custody`: the
+ *   problem the case was opened for;
  * - `agency`: the office the official refers it to by taking it up;
  * - `respond-in`: when the office decides it if nobody does sooner ("in
  *   seven days"), from the case's deadline;
  * - `employer` and `since` (a job seeker's last layoff), `money-left` (how
  *   a job seeker's savings or a rent notice household's cash stand, in
  *   words), `pay` and `floor` (a wage complaint),
- *   `owed` and `deadline` (a rent notice's back rent and the day it runs out);
+ *   `owed` and `deadline` (a rent notice's back rent and the day it runs out),
+ *   `relative` (whom someone with family in custody has inside);
  * - `other-cases`: the official's other open cases; `staffer`: the aide who
  *   would take the case, where the official has staff.
  *
@@ -86,13 +95,7 @@ export function caseFacts(
   if (!row) return facts;
   const ids = [caseId];
   const said = (text: string) => ({ text, sourceRecordIds: ids });
-  facts[
-    row.problem === "paid-under-minimum-wage"
-      ? "problem-wage"
-      : row.problem === "rent-notice"
-        ? "problem-rent"
-        : "problem-work"
-  ] = said("yes");
+  facts[PROBLEM_FACT[row.problem]] = said("yes");
   const agency = (rules.agencyByProblem.value as Record<string, string>)[
     row.problem
   ];
@@ -125,6 +128,15 @@ export function caseFacts(
       (row_) => row.severity >= row_.atLeast,
     );
     if (band && row.severity > P.zero) facts["money-left"] = said(band.said);
+  } else if (row.problem === "family-in-custody") {
+    // The relative serving the term, by the case's own custody record: not a
+    // job seeker, so nothing of a layoff or of savings is said.
+    const kin = core.people.get(String(row.facts.relativeId) as PersonId);
+    if (kin)
+      facts.relative = {
+        text: kin.givenName,
+        sourceRecordIds: [caseId, String(row.facts.custodyId), kin.id],
+      };
   } else {
     const loss = lastLayoff(core, askerId, cause.date);
     const org = loss ? core.organizations.get(loss.organizationId) : undefined;
