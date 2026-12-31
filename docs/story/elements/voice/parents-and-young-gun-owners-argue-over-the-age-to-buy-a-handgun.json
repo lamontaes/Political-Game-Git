@@ -1,0 +1,38 @@
+{
+  "id": "parents-and-young-gun-owners-argue-over-the-age-to-buy-a-handgun",
+  "kind": "voice",
+  "summary": "Supporters of a higher age to buy a handgun say the years right after high school are when a bad night can turn deadly, that young adults commit gun homicides at higher rates than older adults, and that waiting a few years costs little; opponents say a person old enough to vote, sign a lease and serve in uniform is old enough to buy a gun, that young women living alone need a way to protect themselves, and that the rule punishes law-abiding young adults for others' crimes.",
+  "realLife": "At a Colorado House committee hearing on raising the age to buy guns, supporters said young adults commit gun homicides at higher rates and pointed to age limits on alcohol and driving, while veterans and a youth firearms instructor said people old enough to serve or vote should keep full gun rights and hunters said it would hurt youth shooting sports (Colorado General Assembly, committee summary, Mar 20, 2023). In a Florida House hearing on lowering the age back down, the sponsor said young adults old enough to serve in the military should have their full rights and a parent said his daughter needs to protect herself living away from home, while an opponent said eighteen-year-olds are not ready yet (Orlando Weekly, reprinted by Yahoo News).",
+  "sources": [
+    "Colorado General Assembly, House State, Civic, Military and Veterans Affairs Committee summary on SB23-169 (Mar 20, 2023)",
+    "Orlando Weekly, on a Florida House subcommittee hearing on lowering the age to buy long guns (reprinted by Yahoo News)"
+  ],
+  "inGame": "A governor or a candidate for state office takes a stand for or against raising the age to buy a handgun, in a State of the State, an inaugural or a stump speech; where the higher age is already law, the stand is to keep it or lower it.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says a young adult old enough to vote and serve is old enough to buy a handgun.",
+      "pulledBy": "stance-against on raise-handgun-purchase-age",
+      "writesBack": "Voters weigh adult rights against the risks of the years after high school."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter answers that most young adults would never misuse a gun, but a few more years cost them little.",
+      "pulledBy": "stance-for on raise-handgun-purchase-age",
+      "writesBack": "Voters weigh what a short wait costs against a life."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age"
+  ]
+}
