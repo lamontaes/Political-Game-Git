@@ -5203,6 +5203,126 @@
       "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
     },
     {
+      "key": "person-history.summary.office.one.place",
+      "move": "summary",
+      "text": "Has served {place} as {seat} since {year}.",
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
+    },
+    {
+      "key": "person-history.summary.office.one.place.you",
+      "move": "summary",
+      "text": "You have served {place} as {seat} since {year}.",
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
+    },
+    {
+      "key": "person-history.summary.office.one.place.first",
+      "move": "summary",
+      "text": "I have served {place} as {seat} since {year}.",
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
+    },
+    {
+      "key": "person-history.summary.office.run.place",
+      "move": "summary",
+      "text": "Has served {place} as {seat} since {year}, winning every race for the office.",
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
+    },
+    {
+      "key": "person-history.summary.office.run.place.you",
+      "move": "summary",
+      "text": "You have served {place} as {seat} since {year}, winning every race for the office.",
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
+    },
+    {
+      "key": "person-history.summary.office.run.place.first",
+      "move": "summary",
+      "text": "I have served {place} as {seat} since {year}, winning every race for the office.",
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
+    },
+    {
+      "key": "person-history.summary.held.year",
+      "move": "summary",
+      "text": "Served {place} as {seat} in {year}.",
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
+    },
+    {
+      "key": "person-history.summary.held.year.you",
+      "move": "summary",
+      "text": "You served {place} as {seat} in {year}.",
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
+    },
+    {
+      "key": "person-history.summary.held.year.first",
+      "move": "summary",
+      "text": "I served {place} as {seat} in {year}.",
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
+    },
+    {
+      "key": "person-history.summary.held.years",
+      "move": "summary",
+      "text": "Served {place} as {seat} from {from} to {to}.",
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
+    },
+    {
+      "key": "person-history.summary.held.years.you",
+      "move": "summary",
+      "text": "You served {place} as {seat} from {from} to {to}.",
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
+    },
+    {
+      "key": "person-history.summary.held.years.first",
+      "move": "summary",
+      "text": "I served {place} as {seat} from {from} to {to}.",
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
+    },
+    {
       "key": "person-history.summary.office.one",
       "move": "summary",
       "text": "Has served as {seat} since {year}.",
