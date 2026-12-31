@@ -1,0 +1,37 @@
+{
+  "id": "budget-hawks-and-service-backers-argue-over-a-balanced-budget-rule",
+  "kind": "voice",
+  "summary": "Supporters say a budget rule stops a government from spending more than it takes in and leaving the bill to the next one; opponents say a strict rule forces cuts in a recession or a disaster and invites accounting tricks.",
+  "realLife": "A county supervisor's op-ed on closing a deficit before the deadline, in Times of San Diego (Mar 24, 2025), argued against patches that kick the problem down the road and warned that a late or unbalanced budget hurts the county's credit and the services it exists to provide. At Miami-Dade County's first budget hearing (CBS News Miami, Sept 5, 2025), the mayor argued against tapping emergency reserves for ordinary bills because they are needed for hurricanes and floods, and a resident said those funds had helped her after a storm. Testimony to the U.S. House Budget Committee on a balanced budget amendment (Brookings, Feb 5, 1997) set out the case against a strict rule: deficits linger after recessions, forced cuts fall hardest on what isn't protected, states under such rules turn to tricks like selling and leasing back buildings, and courts end up refereeing the budget.",
+  "sources": [
+    "Times of San Diego, opinion by a county supervisor on passing a balanced county budget on time (Mar 24, 2025)",
+    "CBS News Miami, Miami-Dade commissioners debate using emergency reserves at the first budget hearing (Sept 5, 2025)",
+    "Brookings, testimony to the House Budget Committee on the proposed balanced budget amendment (Feb 5, 1997)"
+  ],
+  "inGame": "A governor, mayor or candidate takes a stand for or against requiring a balanced operating budget, in a State of the State, an inaugural, a town address or a stump speech.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:fiscal.balanced-operating-budget"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says a rule that forces cuts in a recession hits families when they need help most.",
+      "pulledBy": "stance-against on balanced-operating-budget",
+      "writesBack": "Voters weigh a budget that always adds up against services that hold in a bad year."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter answers that money borrowed to cover this year's bills is paid back later with interest.",
+      "pulledBy": "stance-for on balanced-operating-budget",
+      "writesBack": "Voters weigh who pays for today's spending."
+    }
+  ],
+  "issues": ["question:us-policy-positions:fiscal.balanced-operating-budget"]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "tenants-and-landlords-argue-over-a-lawyer-in-eviction-court",
+  "kind": "voice",
+  "summary": "Supporters say tenants facing eviction should have a lawyer, as landlords usually do, and that keeping a family housed costs less than rehousing it; landlords say government shouldn't pay one side of a private case and that the money would do more as rent help.",
+  "realLife": "Philadelphia City Council's committee hearing on a right to counsel for tenants, as reported by WHYY (Oct 29, 2019): tenants told how a lawyer kept them housed when a landlord ignored repairs, a city housing official said most tenants before her office had no lawyer, and the only written opposition, from a realtors' group, said the bill tilted the system toward tenants and had the government take one side between two private parties. LAist's reporting on Los Angeles's draft right-to-counsel ordinance (Aug 7, 2024) adds that tenants have only days to answer an eviction, that advocates expect the cost to be offset by less spending on rehousing, and that landlord groups say the money would be better spent on rent relief.",
+  "sources": [
+    "WHYY, \"'Everyone deserves an attorney': City Council advances bill guaranteeing legal aide to renters facing eviction\" (Oct 29, 2019)",
+    "LAist, reporting on the Los Angeles City Council's draft right-to-counsel ordinance (Aug 7, 2024)"
+  ],
+  "inGame": "A governor, mayor or candidate takes a stand for or against guaranteeing tenants a lawyer in eviction cases, in a State of the State, an inaugural, a town address or a stump speech.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says a small landlord can't wait months for rent while lawyers argue.",
+      "pulledBy": "stance-against on right-to-counsel-in-eviction",
+      "writesBack": "Voters weigh a fair fight in court against landlords who sell and homes that leave the market."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter answers that with a lawyer, more cases end in a payment plan and the landlord gets paid.",
+      "pulledBy": "stance-for on right-to-counsel-in-eviction",
+      "writesBack": "Voters weigh who comes out ahead when both sides have help."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction"
+  ]
+}
