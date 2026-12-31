@@ -1,0 +1,39 @@
+{
+  "id": "job-seekers-and-agencies-argue-over-asking-about-records-on-public-job-applications",
+  "kind": "voice",
+  "summary": "Supporters say people with old convictions are screened out by a box on the application before anyone meets them, and that a steady job keeps people from going back; opponents say jobs that go into homes or handle money need the question early, and that interviewing someone who can't be hired wastes time.",
+  "realLife": "Colorado's House Judiciary Committee on removing the criminal history question from job applications, as reported by CBS Colorado (Jan 29, 2019): a job seeker with a decades-old felony said he stopped applying anywhere that asked, a sponsor said people with records walk around with a scarlet letter, and supporters said finding work is the biggest factor in whether someone goes back. VTDigger (Mar 4, 2016) reported Vermont's human resources commissioner saying the state still asks later in hiring for state jobs but the question no longer colors the process, and a retailers' group saying some jobs, like handling money, justify knowing early. The Maryland Association of Counties' testimony on fire and rescue hiring (Conduit Street, Mar 13, 2020) said first responders enter people's homes, that the public holds them to a higher standard, and that the review process would pull staff away from serving the community.",
+  "sources": [
+    "CBS News Colorado, \"State Lawmakers: Criminal History Box On Applications Needs To Go\" (Jan 29, 2019)",
+    "VTDigger, on a bill to remove the criminal history checkbox from job applications (Mar 4, 2016)",
+    "Maryland Association of Counties, Conduit Street, \"Public Safety Employers Shouldn't 'Ban the Box'\" (Mar 13, 2020)"
+  ],
+  "inGame": "A governor or a candidate for state office takes a stand for or against taking the criminal record question off applications for public jobs, in a State of the State, an inaugural or a stump speech.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says a job that goes into people's homes needs the question asked up front.",
+      "pulledBy": "stance-against on ban-the-box-public-hiring",
+      "writesBack": "Voters weigh a fair first look against the trust some jobs carry."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter answers that the record is still checked before anyone is hired.",
+      "pulledBy": "stance-for on ban-the-box-public-hiring",
+      "writesBack": "Voters weigh when the question is asked, not whether."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:labor-workforce.ban-the-box-public-hiring"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "tax-writers-argue-over-a-graduated-income-tax",
+  "kind": "voice",
+  "summary": "Supporters say a single income tax rate leans hardest on working families and that higher rates on the highest incomes would give the state steady money; opponents say the burden lands on small business owners who file business income on their own returns, that the brackets can be raised a bit at a time, and that the problem is spending.",
+  "realLife": "A forum on Illinois's graduated income tax amendment, as reported by the Daily Herald (Oct 14, 2020): a former state senator backing it said the flat tax is tilted toward the very wealthy and against the middle class and working poor, and that the state was an outlier; the yes campaign's chair said the state couldn't keep waiting for something perfect; the opposing coalition's treasurer said the burden would fall on job creators, small businesses and farmers, and a state senator called it a Trojan horse that would let lawmakers raise narrow brackets one at a time. The Minnesota House Taxes Committee's hearing on adding a higher top tier (Session Daily, Apr 11, 2023) adds supporters saying a one-time surplus can't pay for ongoing needs and that high earners hadn't fled, and opponents saying the state has a spending problem, not a revenue problem, and that higher rates on business owners drive business away.",
+  "sources": [
+    "Daily Herald, \"Graduated tax opponents say small business will suffer\" (Oct 14, 2020)",
+    "Minnesota House Session Daily, on the House Taxes Committee hearing on adding a fifth income tax tier (Apr 11, 2023)"
+  ],
+  "inGame": "A governor or a candidate for state office takes a stand for or against replacing a single income tax rate with rates that rise with income, in a State of the State, an inaugural or a stump speech.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": ["policy:question:us-policy-positions:fiscal.graduated-income-tax"],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says small business owners pay the top rate on what their business earns.",
+      "pulledBy": "stance-against on graduated-income-tax",
+      "writesBack": "Voters weigh a lighter bill for working families against owners who may take their business elsewhere."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter answers that most small business owners earn well under the top bracket and would pay less.",
+      "pulledBy": "stance-for on graduated-income-tax",
+      "writesBack": "Voters weigh who actually lands in the top bracket."
+    }
+  ],
+  "issues": ["question:us-policy-positions:fiscal.graduated-income-tax"]
+}
