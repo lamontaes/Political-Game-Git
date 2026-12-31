@@ -1,0 +1,37 @@
+{
+  "id": "employers-and-churches-argue-over-a-ban-on-discrimination-in-housing-and-work",
+  "kind": "voice",
+  "summary": "Supporters of a ban on discrimination in housing and work say nobody should lose a job or a home for who they are, and that fair treatment helps employers attract workers; opponents say the law invites lawsuits, some without merit, against small business owners, and that people of faith who run businesses or rent homes shouldn't have to choose between their beliefs and their livelihood.",
+  "realLife": "At a Missouri Senate committee hearing on adding protections in employment and housing, the sponsor called them common business sense and a large employer said they helped attract and keep talent, while the state chamber of commerce opposed a new protected class and warned of more lawsuits, and Catholic and Baptist groups said the bill could conflict with business owners' faith (Associated Press, via The Washington Times, Apr 9, 2014).",
+  "sources": [
+    "Associated Press, via The Washington Times, on a Missouri Senate committee hearing on protections in employment and housing (Apr 9, 2014)"
+  ],
+  "inGame": "A governor or a candidate for state office takes a stand for or against a law that bans turning someone away from a job or a home for who they are, in a State of the State, an inaugural or a stump speech; where the law is already in force, the stand is to keep it or repeal it.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says the law invites lawsuits against small business owners who can least afford them.",
+      "pulledBy": "stance-against on a ban on discrimination in housing and work",
+      "writesBack": "Voters weigh fair treatment against lawsuits and conscience."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter answers that nobody should lose a job or a home for who they are.",
+      "pulledBy": "stance-for on a ban on discrimination in housing and work",
+      "writesBack": "Voters weigh who the law protects."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work"
+  ]
+}

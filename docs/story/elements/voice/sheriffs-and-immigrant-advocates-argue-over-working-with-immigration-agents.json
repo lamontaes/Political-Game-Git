@@ -1,0 +1,38 @@
+{
+  "id": "sheriffs-and-immigrant-advocates-argue-over-working-with-immigration-agents",
+  "kind": "voice",
+  "summary": "Supporters of having local police and jails work with federal immigration agents say a jail should tell agents when it holds someone they want, and that releasing that person gambles with public safety; opponents say immigration is a federal job, that local police have enough to do, and that people afraid to call the police leave crimes unreported and witnesses silent.",
+  "realLife": "At a Wisconsin Assembly committee hearing on a bill requiring sheriffs to notify and hold people for federal immigration agents, sponsors said it would help remove dangerous criminals and that checking a name would not burden jails, while a civil liberties group said it would make victims and witnesses afraid to come forward, and the sheriffs' associations wrote that immigration enforcement is a federal job and the reporting could strain short-staffed departments (WPR, Feb 26, 2025). At a Michigan House committee hearing on similar bills, opponents feared more racial profiling (Michigan Public, Apr 9, 2019).",
+  "sources": [
+    "WPR, on a Wisconsin Assembly committee hearing on a bill requiring sheriffs to work with federal immigration agents (Feb 26, 2025)",
+    "Michigan Public, on a Michigan House committee hearing on bills requiring local police to work with federal immigration officers (Apr 9, 2019)"
+  ],
+  "inGame": "A governor or a candidate for state office takes a stand for or against having local police and jails work with federal immigration agents, in a State of the State, an inaugural or a stump speech; where they already do, the stand is to keep the partnership or end it.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says people afraid to call the police leave crimes unreported.",
+      "pulledBy": "stance-against on working with federal immigration enforcement",
+      "writesBack": "Voters weigh trust in local police against federal enforcement."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter answers that a jail shouldn't release someone federal agents asked it to hold.",
+      "pulledBy": "stance-for on working with federal immigration enforcement",
+      "writesBack": "Voters weigh public safety and who enforces immigration law."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement"
+  ]
+}
