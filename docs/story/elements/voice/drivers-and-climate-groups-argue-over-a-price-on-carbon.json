@@ -1,0 +1,40 @@
+{
+  "id": "drivers-and-climate-groups-argue-over-a-price-on-carbon",
+  "kind": "voice",
+  "summary": "Supporters of a price on carbon say the biggest polluters now pay nothing for what they put in the air, that a cost on pollution makes companies find ways to make less of it, that the money can help families cut their energy bills, that no place should excuse itself because its share is small, and that repeal would not promise cheaper gas; opponents say the cost shows up at the pump, on the heating and power bill and in groceries, that one place's share of the world's carbon is too small for the cost to change much, and that factories and jobs would move to places that charge nothing.",
+  "realLife": "New Hampshire's 2019 carbon pricing hearing drew supporters who said every place has to start somewhere and opponents who said the bill would hurt the economy without slowing warming (NHPR, Jan 30, 2019). Pennsylvania senators heard that a carbon cap would close coal plants and hurt nearby towns, shift power generation to other states, and bring in money to help towns where plants retire (StateImpact Pennsylvania, Jun 24, 2020), and the Senate later voted to repeal it over workers' jobs (StateImpact Pennsylvania, Sep 17, 2024). Washington's repeal campaign called the program a hidden gas tax passed to drivers, while defenders said repeal promised no lower prices, would let the largest emitters pollute more and would cut money for air, wildfire and transit programs (Spokesman-Review, Oct 10, 2024; OPB, Oct 14, 2024). Virginia's return to a carbon program was argued over a monthly charge on power bills against money for flood protection and home weatherization (WHRO, Jul 1, 2026).",
+  "sources": [
+    "NHPR, on the first hearing for a bill to price carbon emissions (Jan 30, 2019)",
+    "StateImpact Pennsylvania, on lawmakers hearing industry and environmental advocates on a carbon cap (Jun 24, 2020)",
+    "StateImpact Pennsylvania, on the state Senate's vote to repeal the carbon program (Sep 17, 2024)",
+    "Spokesman-Review, \"Here are takeaways from debate over Initiative 2117, which would repeal Washington's climate law\" (Oct 10, 2024)",
+    "OPB (AP), \"Washington state's landmark climate law hangs in the balance this election\" (Oct 14, 2024)",
+    "WHRO, on Virginia rejoining the Regional Greenhouse Gas Initiative (Jul 1, 2026)"
+  ],
+  "inGame": "A governor or a candidate for state office takes a stand for or against putting a price on carbon pollution, in a State of the State, an inaugural or a stump speech; where a carbon price is already the law, the stand is to keep it or repeal it.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:environment-energy.price-carbon"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says a price on carbon shows up at the pump, on the power bill and in groceries, and working families pay it first.",
+      "pulledBy": "stance-against on price-carbon",
+      "writesBack": "Voters weigh what the carbon price costs a household against the pollution it charges for."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter answers that repealing the price promises no cheaper gas and only lets the biggest polluters pollute for free.",
+      "pulledBy": "stance-for on price-carbon",
+      "writesBack": "Voters weigh who pays for carbon pollution: the polluter or everyone."
+    }
+  ],
+  "issues": ["question:us-policy-positions:environment-energy.price-carbon"]
+}
