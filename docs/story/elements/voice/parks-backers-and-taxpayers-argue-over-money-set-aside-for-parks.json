@@ -1,0 +1,38 @@
+{
+  "id": "parks-backers-and-taxpayers-argue-over-money-set-aside-for-parks",
+  "kind": "voice",
+  "summary": "Supporters say parks need their own steady money so broken playgrounds get fixed; opponents say locking money in one line raises taxes and ties the budget's hands.",
+  "realLife": "Readers' letters on Lexington, Kentucky's 2024 ballot question for a dedicated parks fund, as printed by the Lexington Herald-Leader (Nov 5, 2024): supporters wrote about worn-out playgrounds, safety and access, and fair repairs across the city's many parks; opponents wrote that it raises property taxes on retirees with fixed incomes, that other ways to pay (such as a sales tax that ends on a set date) were passed over, and that the money needs someone accountable for it. OPB's reporting on Portland's parks levy (Oct 24, 2025) shows the same split over whether parks should get money set apart from the rest of the budget.",
+  "sources": [
+    "Lexington Herald-Leader, readers' letters on the parks fund ballot question (Nov 5, 2024)",
+    "OPB, reporting on the Portland parks levy (Oct 24, 2025)"
+  ],
+  "inGame": "A governor, mayor or candidate takes a stand for or against setting aside money for parks, in a State of the State, an inaugural, a town address or a stump speech.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:civil-family-community.dedicated-parks-funding"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says money locked away for parks can't be moved when a water main breaks or a storm hits.",
+      "pulledBy": "stance-against on dedicated-parks-funding",
+      "writesBack": "Voters weigh fixed playgrounds against a budget that can bend."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter answers that parks always lose when money's tight unless they have their own share.",
+      "pulledBy": "stance-for on dedicated-parks-funding",
+      "writesBack": "Voters weigh whether parks should make their case every year."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:civil-family-community.dedicated-parks-funding"
+  ]
+}
