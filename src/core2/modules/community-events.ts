@@ -44,8 +44,9 @@ function openingEvents(state: CoreState): void {
           if (date <= state.date)
             writeEvent(api, { eventId: event.id, placeId, placeType }, date);
   }
-  // The rest of this year's events are booked tomorrow; each later year's on its January 1st.
-  scheduleBooking(state, addDays(makeIsoDate(state.date), 1));
+  // Opening already knows the year's rules: make the actual future work visible now.
+  bookYear(api, Number(state.date.slice(0, 4)));
+  scheduleBooking(state, day(Number(state.date.slice(0, 4)) + 1, 1, 1));
 }
 
 export const COMMUNITY_EVENTS_MODULE_ID = "core2-community-events-v1";

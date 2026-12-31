@@ -1,3 +1,4 @@
+import { actionableMeetingAgenda } from "../events-attendance-records";
 import type { ItemVetoSelection } from "../state-item-veto";
 /**
  * The officeholder's day (office play, OFFICE-LOCAL; one engine for every
@@ -962,6 +963,7 @@ export function meetingToAttend(
     player === undefined ||
     !row ||
     row.status !== "scheduled" ||
+    actionableMeetingAgenda(api, row).length === 0 ||
     snapshotExplicitControlV1(api.state).personId !== player ||
     members(api, officeId).some(sits(player)) ||
     hourReached(api, row, player) ||
@@ -1081,6 +1083,10 @@ export function leaveMeeting(api: CoreAPI, meetingIdValue: string): void {
  */
 function holdPlayerIfDue(api: CoreAPI, row: MeetingRow): void {
   if (row.status !== "scheduled" || row.date < api.state.date) return;
+  if (actionableMeetingAgenda(api, row).length === 0) {
+    releaseHeld(api, row.id);
+    return;
+  }
   const player = playerOf(api);
   if (player !== undefined && members(api, row.officeId).some(sits(player)))
     // The floor speaks the day the agenda is posted, so a member the player

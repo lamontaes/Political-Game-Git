@@ -37,7 +37,6 @@ import { corePlaceByKey } from "../place-lookup";
 import { personLean } from "../campaign-views";
 import { campaignParameter, PLATFORM_QUESTIONS } from "../campaign-data";
 import { homeDistanceMiles } from "../home-distance";
-import { viewOn } from "./views";
 import { deliverSpeech, meetAtMeeting, SPEECH_MODULE_ID } from "./people";
 import { MOVED_AWAY_EVENT } from "../moved-away-event";
 import { closenessBetween } from "../closeness";
@@ -50,6 +49,11 @@ import {
 import type { ModuleCalendarWork } from "../module-calendar";
 import { addDays, ageInYears, makeIsoDate } from "../kernel/dates";
 import { PARTIES_MODULE_ID, partiesHere, partyTie } from "../elections-reads";
+import {
+  recordPartyMeetingPlans,
+  partyMeetingPlan,
+  hasPartyInvitationReason,
+} from "../events-attendance-records";
 export {
   PARTIES_MODULE_ID,
   partiesHere,
@@ -96,6 +100,7 @@ export const PARTIES_MODULE: CoreModule = {
       },
       meetings: { indexes: { byParty: { fields: ["partyId"] } } },
       chairs: { indexes: { byParty: { fields: ["partyId"] } } },
+      plans: { indexes: { byParty: { fields: ["partyId"] } } },
       /** Who took a member under their wing when the party asked them to run (`takeUnderWing`), by the member. */
       mentors: {},
       /** The local committees' next meeting day, kept when it is set (`scheduleMeeting`). */
@@ -117,13 +122,22 @@ export const PARTIES_MODULE: CoreModule = {
       answerMeetingInvite(api, event);
       return;
     }
+    let chairChanged = false;
     for (const party of partiesHere(api))
-      if (party.leaderId && event.personIds.includes(party.leaderId))
+      if (party.leaderId && event.personIds.includes(party.leaderId)) {
         chooseChair(
           api,
           party,
           event.kind === "life.death" ? "death" : "moved away",
         );
+        chairChanged = true;
+      }
+    if (!chairChanged) return;
+    const next = api
+      .moduleState(PARTIES_MODULE_ID)
+      .table("schedule")
+      .get("next");
+    if (typeof next?.date === "string") recordPartyMeetingPlans(api, next.date);
   },
   onCalendarWork: (api, work) => partyMeeting(api, work),
 };
@@ -536,7 +550,10 @@ export function joinParty(
       .moduleState(PARTIES_MODULE_ID)
       .table("schedule")
       .get("next") as unknown as { date: string } | undefined;
-    if (next) invitePlayer(api, next.date);
+    if (next) {
+      recordPartyMeetingPlans(api, next.date);
+      invitePlayer(api, next.date);
+    }
   }
   return { tie: partyTie(api, personId)!, agreement };
 }
@@ -547,6 +564,7 @@ export const PARTY_MEETING_INVITED = "party-meeting-invited";
 interface PlayerAttendsRow {
   readonly id: string;
   readonly partyId: string;
+  readonly personId: PersonId;
   readonly date: string;
   readonly answer: "asked" | "yes" | "no";
 }
@@ -571,15 +589,21 @@ function invitePlayer(api: CoreAPI, date: string): void {
     : partiesHere(api).find(
         (p) => p.side !== 0 && p.side === Math.sign(ownLeanOf(api, player)),
       );
-  if (!party) return;
+  if (
+    !party ||
+    !hasPartyInvitationReason(api, party, player.id, ownLeanOf(api, player))
+  )
+    return;
+  if (!partyMeetingPlan(api, party.id, date)) return;
   const member = partyMemberIds(api, party.id).includes(player.id);
   if (partyId && !member) return;
   const attends = api.moduleState(PARTIES_MODULE_ID).table("playerAttends");
   const id = `${party.id}:${date}`;
-  if (attends.get(id)) return;
+  if (attends.get(id)?.personId === player.id) return;
   attends.put({
     id,
     partyId: party.id,
+    personId: player.id,
     date,
     answer: "asked",
   } satisfies PlayerAttendsRow as unknown as ModuleRow);
@@ -611,6 +635,7 @@ function invitePlayer(api: CoreAPI, date: string): void {
       askedId: player.id,
       // Invited as a member, or as someone with no party who leans its way.
       member: member ? "yes" : "no",
+      invitationReason: member ? "member" : "known-to-chair",
       ...(chairId ? { chairId } : {}),
     },
   });
@@ -628,7 +653,15 @@ function answerMeetingInvite(
   const attends = api.moduleState(PARTIES_MODULE_ID).table("playerAttends");
   const held = attends.get(String(cause.facts?.inviteId ?? "")) as unknown as
     PlayerAttendsRow | undefined;
-  if (!held) return;
+  if (
+    !held ||
+    held.personId !== cause.facts?.askedId ||
+    held.personId !== (api.state as CoreState).playerId ||
+    held.date < api.state.date ||
+    api.moduleCalendar(PARTIES_MODULE_ID).get(`party-meeting:${held.date}`)
+      ?.status !== "pending"
+  )
+    return;
   const move = String(facts.move);
   const yes = ACCEPTING_MOVES.has(move);
   if (!yes && !REFUSING_MOVES.has(move)) return;
@@ -641,7 +674,10 @@ function playerSaidYes(api: CoreAPI, partyId: string, date: string): boolean {
     .moduleState(PARTIES_MODULE_ID)
     .table("playerAttends")
     .get(`${partyId}:${date}`) as unknown as PlayerAttendsRow | undefined;
-  return held?.answer === "yes";
+  return (
+    held?.personId === (api.state as CoreState).playerId &&
+    held.answer === "yes"
+  );
 }
 
 /**
@@ -754,7 +790,7 @@ function scheduleMeeting(api: CoreAPI, from: string): void {
     .moduleState(PARTIES_MODULE_ID)
     .table("schedule")
     .put({ id: "next", date } as unknown as ModuleRow);
-  invitePlayer(api, date);
+  recordPartyMeetingPlans(api, date);
   api.moduleCalendar(PARTIES_MODULE_ID).schedule({
     key: `party-meeting:${date}`,
     date,
@@ -767,6 +803,7 @@ function scheduleMeeting(api: CoreAPI, from: string): void {
     },
     sourceRecordIds: [`party-meeting:${api.state.placeMetadata.placeKey}`],
   });
+  invitePlayer(api, date);
 }
 
 /** A party's choice of a new chair, kept as its record. */
@@ -1108,7 +1145,7 @@ function partyMeeting(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
   scheduleMeeting(api, api.state.date);
   const rule = townTieRule(api);
   if (!rule) return;
-  const { adults, partyFor, townLean } = rule;
+  const { adults, partyFor } = rule;
   const parties = partiesHere(api);
   const core = api.state as CoreState;
   const date = core.date;
@@ -1133,6 +1170,7 @@ function partyMeeting(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
       recruited.set(party.id, [...(recruited.get(party.id) ?? []), p.id]);
   }
   const here = new Set(adults.map((a) => a.p.id));
+  recordPartyMeetingPlans(api, date);
   for (const party of parties) {
     const members = partyMemberIds(api, party.id)
       .filter((id) => here.has(id))
@@ -1146,26 +1184,21 @@ function partyMeeting(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
     const attendeeIds = meetTheChair(api, party.id, leaderId, members);
     // The leader addresses the room on what they feel most strongly about.
     const audienceIds = attendeeIds.filter((id) => id !== leaderId);
-    const leader = core.people.get(leaderId)!;
-    const leaderLean = personLean(core.people, leader, townLean);
-    const topic = [...PLATFORM_QUESTIONS]
-      .map((question) => ({
-        question,
-        want: viewOn(api, leaderId, question, leaderLean),
-      }))
-      .filter((row) => row.want !== 0)
-      .sort(
-        (a, b) =>
-          Math.abs(b.want) - Math.abs(a.want) ||
-          a.question.localeCompare(b.question),
-      )[0];
-    if (topic && audienceIds.length && core.modules.has(SPEECH_MODULE_ID))
+    if (partyMeetingPlan(api, party.id, date)?.leaderId !== leaderId)
+      recordPartyMeetingPlans(api, date);
+    const plan = partyMeetingPlan(api, party.id, date);
+    if (
+      plan &&
+      plan.leaderId === leaderId &&
+      audienceIds.length &&
+      core.modules.has(SPEECH_MODULE_ID)
+    )
       deliverSpeech(api, {
         id: `speech:party-meeting:${party.id}:${date}`,
         speakerId: leaderId,
         placeId: town,
-        topic: topic.question,
-        desiredChange: topic.want > 0 ? "enact" : "repeal",
+        topic: plan.topic,
+        desiredChange: plan.desiredChange,
         audienceIds,
         occasion: {
           recordId: `party-meeting:${party.id}:${date}`,

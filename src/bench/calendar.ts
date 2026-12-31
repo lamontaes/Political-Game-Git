@@ -1,4 +1,9 @@
 import { historyOf } from "../core2/past";
+import {
+  acceptedPartyCalendarItems,
+  scheduledCommunityCalendarItems,
+} from "./events-calendar-records";
+import type { PersonId } from "../core2/types";
 import { addDays, makeIsoDate } from "../core2/kernel/dates";
 import { CLOSENESS, familyFactsOf } from "../core2/modules/people";
 import { bodyOf, nextSittingOf } from "../core2/modules/legislature";
@@ -74,6 +79,7 @@ export interface CalendarItem {
    * File for it opens that counter.
    */
   file?: { contestId: string; filedWith: string };
+  eventAttend?: { invitationId: string; marked: boolean; date: string };
 }
 
 /** A meeting's hour as people say it: "7 p.m.", "6:30 p.m.", from its record's start minute. */
@@ -456,6 +462,12 @@ export function calendarItems(
           recordIds: [`federal-holiday:${id}:${date}`],
         });
     }
+  items.push(...scheduledCommunityCalendarItems(core, from, through));
+  items.push(
+    ...acceptedPartyCalendarItems(core, personId as PersonId).filter((item) =>
+      inWindow(item.date),
+    ),
+  );
   return items.sort(
     (a, b) =>
       a.date.localeCompare(b.date) ||

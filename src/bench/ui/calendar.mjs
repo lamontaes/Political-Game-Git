@@ -23,14 +23,16 @@ const ROW_FACES = 4;
 // (owner, Nov 1: "be able to hide them if you want").
 const GROUPS = [
   { key: "duty", kinds: ["duty"] },
-  { key: "meeting", kinds: ["meeting"] },
+  { key: "meeting", kinds: ["meeting", "party-meeting"] },
   { key: "election", kinds: ["primary", "election", "takes-office"] },
   { key: "deadline", kinds: ["filing-opens", "filing-deadline"] },
   { key: "birthday", kinds: ["birthday", "your-birthday"] },
   { key: "holiday", kinds: ["holiday"] },
 ];
 const groupOf = (kind) =>
-  GROUPS.find((group) => group.kinds.includes(kind))?.key ?? "meeting";
+  kind === "community-event"
+    ? null
+    : (GROUPS.find((group) => group.kinds.includes(kind))?.key ?? "meeting");
 // The kinds the player hides hold for this play session only: every launch opens with every
 // kind on (owner, Dec 1: the filing dates and elections filters start on).
 const hiddenKinds = new Set();
@@ -89,6 +91,7 @@ export function calendarScreen({
   labels,
   onAdvance,
   onAttend,
+  onEventAttend,
   onFile,
   onPerson,
   held = false,
@@ -178,6 +181,22 @@ export function calendarScreen({
           "action small file-for-it",
         ),
       );
+    if (item.eventAttend && onEventAttend) {
+      const b = button(
+        item.eventAttend.marked ? labels.attending : labels.attend,
+        async () => {
+          b.disabled = true;
+          every = await onEventAttend(
+            item.eventAttend,
+            !item.eventAttend.marked,
+          );
+          draw();
+        },
+        "action small attend-event",
+      );
+      b.setAttribute("aria-pressed", String(item.eventAttend.marked));
+      acts.push(b);
+    }
     if (item.attend && onAttend) {
       const b = button(
         item.attend.marked ? labels.attending : labels.attend,
@@ -288,12 +307,7 @@ export function calendarScreen({
       what.dataset.count = String(things.length);
       what.append(
         ...(!things.length
-          ? [
-              el("p", {
-                className: "calendar-empty",
-                textContent: labels.nothing,
-              }),
-            ]
+          ? []
           : things.length > 2
             ? things.map((item) =>
                 item === lead ? openEntry(item, 4) : closedEntry(item),

@@ -98,6 +98,12 @@ export function calendarWeek(core: CoreState, personId: string) {
           ].flatMap(resident),
           room: picture(scenePlaces.electionNight.voted),
         };
+      case "party-meeting":
+        return {
+          ...item,
+          people: (item.with ?? []).flatMap(resident),
+          room: null,
+        };
       case "meeting": {
         const officeId = item.recordIds[0]!;
         return { ...item, people: seated(officeId), room: bodyRoom(officeId) };
